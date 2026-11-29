@@ -27,16 +27,26 @@ if(!args.includes('--sans-paquet')){
   const crypto = require('crypto'), page = path.join(DEST, 'index.html'), html = fs.readFileSync(page, 'utf8');
   const re = /<script defer src="(js\/[^"]+\.js)"><\/script>\s*/g, srcs = [...html.matchAll(re)].map(m => m[1]);
   if(srcs.length > 1){
-    const corps = 'void 0;\n' + srcs.map(f => '// ── ' + f + '\n' + fs.readFileSync(path.join(ICI, f), 'utf8') + '\n;').join('\n');
+    // v10.16 : chaque script est compacté (esbuild, outil de développement) — espaces, commentaires et noms internes raccourcis ;
+    // les noms globaux partagés entre scripts ne sont jamais renommés (transformation fichier par fichier, sans regroupement).
+    // Sans esbuild installé, ou avec --sans-compacter : le paquet reste lisible, comme avant.
+    let esb = null; if(!args.includes('--sans-compacter')){ try{ esb = require('esbuild'); }catch(e){ console.log('ℹ esbuild absent : paquet non compacté (npm install)'); } }
+    const lire = f => { const t = fs.readFileSync(path.join(ICI, f), 'utf8'); return esb ? esb.transformSync(t, { minify:true, charset:'utf8', legalComments:'none', sourcefile:f }).code : t; };
+    const corps = 'void 0;\n' + srcs.map(f => '// ── ' + f + '\n' + lire(f) + '\n;').join('\n');
     const nom = 'js/paquet-' + crypto.createHash('sha256').update(corps).digest('hex').slice(0, 10) + '.js';
     fs.writeFileSync(path.join(DEST, nom), corps);
+    // v10.16 : versions déjà compressées du paquet (Brotli et gzip, au plus fort) : le serveur Apache les envoie telles quelles
+    // aux navigateurs qui les acceptent (.htaccess) — environ 30 % de moins à télécharger que la compression à la volée.
+    if(!APPLI){ const z = require('zlib'), brut = Buffer.from(corps);   // l'appli Android lit ses fichiers sur place : inutile d'y mettre ces copies
+      fs.writeFileSync(path.join(DEST, nom + '.br'), z.brotliCompressSync(brut, { params:{ [z.constants.BROTLI_PARAM_QUALITY]:11, [z.constants.BROTLI_PARAM_LGWIN]:24, [z.constants.BROTLI_PARAM_SIZE_HINT]:brut.length } }));
+      fs.writeFileSync(path.join(DEST, nom + '.gz'), z.gzipSync(brut, { level:9 })); }
     let premier = true;
     fs.writeFileSync(page, html.replace(re, m => { if(!premier) return ''; premier = false; return '<script defer src="' + nom + '"></script>\n'; }));
     const sw = path.join(DEST, 'sw.js');
     if(fs.existsSync(sw)){ const t = fs.readFileSync(sw, 'utf8'), m = t.match(/const FICHIERS = (\[[\s\S]*?\]);/), c = t.match(/const CACHE = '([^']+)';/);
       if(m && c){ const liste = JSON.parse(m[1]).filter(f => !srcs.includes(f)).concat(nom);
         fs.writeFileSync(sw, t.replace(m[0], 'const FICHIERS = ' + JSON.stringify(liste, null, 1) + ';').replace(c[0], "const CACHE = '" + c[1] + '-' + nom.slice(10, 16) + "';")); } }
-    console.log('✔ paquet : ' + srcs.length + ' scripts → ' + nom + ' (' + (Buffer.byteLength(corps) / 1048576).toFixed(1) + ' Mo)');
+    console.log('✔ paquet : ' + srcs.length + ' scripts → ' + nom + ' (' + (Buffer.byteLength(corps) / 1048576).toFixed(1) + ' Mo' + (esb ? ', compacté' : '') + ' ; ' + (APPLI ? 'appli' : (fs.statSync(path.join(DEST, nom + '.br')).size / 1048576).toFixed(1) + ' Mo à télécharger en Brotli') + ')');
   }
 }
 console.log('✔ ' + n + ' fichiers (' + (taille / 1048576).toFixed(1) + ' Mo) → ' + DEST);

@@ -39,6 +39,36 @@ AddType model/gltf-binary .glb
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+# v10.16 : le paquet de scripts existe déjà compressé (js/paquet-….js.br et .gz, créés par outils/preparer-www.js).
+# Apache envoie la version Brotli (ou gzip) au navigateur qui l'accepte, sans recompresser. Le nom du paquet change à chaque
+# version (empreinte), il peut donc être gardé un an par le navigateur sans risque de rester sur une ancienne version.
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTP:Accept-Encoding} br
+  RewriteCond %{REQUEST_FILENAME}.br -s
+  RewriteRule ^(js/paquet-[0-9a-f]{10}\.js)$ $1.br [L]
+  RewriteCond %{HTTP:Accept-Encoding} gzip
+  RewriteCond %{REQUEST_FILENAME}.gz -s
+  RewriteRule ^(js/paquet-[0-9a-f]{10}\.js)$ $1.gz [L]
+</IfModule>
+<FilesMatch "^paquet-[0-9a-f]{10}\.js\.(br|gz)$">
+  ForceType "application/javascript; charset=utf-8"
+  # déjà compressé : surtout ne pas recompresser à la volée (sinon double gzip illisible)
+  <IfModule mod_env.c>
+    SetEnv no-gzip 1
+  </IfModule>
+  <IfModule mod_headers.c>
+    Header set Content-Encoding br "expr=%{REQUEST_FILENAME} =~ /\.br$/"
+    Header set Content-Encoding gzip "expr=%{REQUEST_FILENAME} =~ /\.gz$/"
+    Header append Vary Accept-Encoding
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+</FilesMatch>
+<IfModule mod_headers.c>
+  <FilesMatch "^paquet-[0-9a-f]{10}\.js$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header append Vary Accept-Encoding
+  </FilesMatch>
+</IfModule>
 <FilesMatch "^(config.*\.php|.*\.(pem|p8|key|sqlite|sql|log|bak))$">
   Require all denied
 </FilesMatch>

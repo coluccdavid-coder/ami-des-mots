@@ -5,6 +5,118 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.24.0
+
+- HGGSP au niveau ST2S : `js/mat-hggsp-programme.js` ajoute 11 chapitres de 20 questions expliquées, soit 220 questions. La matière passe de 60 à 280 questions.
+  - Terminale : un chapitre par thème. Les titres indiquent ce qui peut tomber à l'écrit en 2027 : thèmes 2, 4, 5 et 6, selon la rotation des années impaires du BO spécial n° 4 du 17 septembre 2026. Les thèmes 1 et 3 restent au programme.
+  - Première : un chapitre pour chacun des cinq thèmes (démocratie, puissances, frontières, information, États et religions).
+  - Questions traduites en anglais et en espagnol (`js/mat-trad-en-hggsp.js`, `js/mat-trad-es-hggsp.js`, dans le paquet), en italien et en portugais (`js/mat-trad-it-geopol.js`, `js/mat-trad-pt-geopol.js`, chargés à la demande) ; noms des chapitres traduits dans les cinq langues.
+- `js/cours-fiches-hggsp.js` : une fiche de cours par chapitre, avec un exemple corrigé (introduction de dissertation, plan, présentation de document…), plus une fiche de méthode de l'épreuve 2027.
+- Épreuve de HGGSP :
+  - Les deux sujets de dissertation sur les thèmes 1 et 3 (océans, mémoires de la Seconde Guerre mondiale), qui ne peuvent pas tomber à l'écrit en 2027, sont remplacés par des sujets sur les thèmes 2 et 6. Un sujet sur le cyberespace est ajouté.
+  - Les six sujets ont un corrigé : problématique, plan en trois parties, exemples datés.
+  - Description de l'épreuve mise à jour : un sujet au choix parmi deux, étude critique sur un autre thème.
+- Test v10.24.
+
+## Version 10.23.0
+
+- SES au niveau ST2S : `js/mat-ses-programme.js` ajoute 13 chapitres de 20 questions expliquées, soit 260 questions. La matière passe de 60 à 320 questions.
+  - Terminale : un chapitre pour chacun des neuf questionnements évaluables en 2027 (croissance, commerce international, chômage, politiques européennes, structure sociale, mobilité sociale, mutations du travail, engagement politique, environnement).
+  - Première : quatre chapitres (marchés et défaillances ; financement et monnaie ; socialisation, liens sociaux et déviance ; opinion, vote, risques et entreprises).
+  - Questions traduites en anglais et en espagnol (`js/mat-trad-en-ses.js`, `js/mat-trad-es-ses.js`), comme l'exigent les règles des spécialités. Noms des chapitres traduits aussi en allemand, en italien et en portugais.
+- `js/cours-fiches-ses.js` : une fiche de cours par chapitre, avec un exemple corrigé (taux de chômage, avantages comparatifs, élasticité, table de mobilité…), plus une fiche de méthode de l'épreuve 2027.
+- Corrigés des cinq dissertations de SES (problématique, plan détaillé, documents à exploiter).
+- Épreuve de SES : barème de l'épreuve composée mis à jour (3,5 + 5,5 + 9 points, plus 2 points de maîtrise de la langue). Le sujet de dissertation sur les inégalités et l'action publique, qui relevait d'un questionnement non évaluable en 2027, est remplacé par un sujet sur l'action publique pour l'environnement.
+- Test v10.23.
+
+## Version 10.22.0
+
+- Nouveau `js/mod-spe-sujets.js` : sujets rédigés de spécialité, au format du bac 2027 (BO spécial n° 4 du 17 septembre 2026), avec corrigé détaillé et barème.
+  - Mathématiques : 2 sujets de 4 exercices (probabilités conditionnelles et loi binomiale, suites, exponentielle et intégrale, géométrie dans l'espace ; équation différentielle, dénombrement, récurrence, Bienaymé-Tchebychev). 18 points + 2 points de maîtrise de la langue.
+  - Physique-chimie : 2 sujets de 3 exercices (titrage d'un vinaigre, mouvement d'un ballon, diffraction ; cinétique d'ordre 1, bouilloire, condensateur). 18 points + 2 points de langue.
+  - SVT : 2 sujets sur 15 points (synthèse sur 6, documents sur 7, langue sur 2) : méiose et fécondation, climats du passé ; réflexe myotatique, datation d'un granite.
+  - Carte « Sujets rédigés de spécialité » dans les matières maths, physique-chimie et SVT ; les sujets sont aussi proposés dans « Ma copie » depuis les bacs blancs de spécialité.
+  - « Ma copie » vérifie la méthode propre à chaque spécialité : calculs posés et justifiés, formules et unités, documents cités, schéma, raisonnement.
+- Barèmes et durées mis à jour d'après le BO :
+  - LLCA latin et grec : 4 h (au lieu de 3 h 30).
+  - SVT : partie écrite sur 15 (6 + 7 + 2 points de langue) et ECE sur 5.
+  - Maths et physique-chimie : 2 points de maîtrise de la langue précisés.
+- Test v10.22 : numérotation, total des points de chaque sujet, points de chaque question, résultats recalculés.
+
+## Version 10.21.0
+
+- Nouveau `js/corriges-ecrits.js` : propositions de corrigés pour les écrits les plus travaillés.
+  - Brevet : les 6 sujets de rédaction (réflexion et imagination) et les 2 thèmes de développement construit.
+  - Bac de français : les 4 commentaires et les 12 dissertations, une par œuvre du programme 2027, avec la même problématique que le sujet.
+  - Philosophie : les 12 sujets de dissertation, avec analyse du sujet, problématique, plan en trois parties et références.
+- « Ma copie » affiche la proposition après la vérification. Elle n'est pas enregistrée dans la copie, donc les copies déjà commencées en profitent aussi. Elle précise qu'un autre plan est juste s'il répond au problème posé.
+- Navigation : la flèche ← et le retour du navigateur, sur un écran de pays (États-Unis, Italie, Angleterre…), ramènent au programme d'où l'on vient par les onglets, jusqu'à la table des matières française. Avant, l'écran des États-Unis renvoyait sur lui-même ou sur l'écran d'ouverture.
+- Tests v10.21 (corrigés et navigation).
+
+## Version 10.20.0
+
+- 📚 SVT, physique-chimie et technologie : une fiche de cours rédigée pour chacun des 55 chapitres, de la 6e à la terminale (39 fiches) : l’essentiel (formules, valeurs et unités), un exemple corrigé pas à pas (calcul ou raisonnement type brevet/bac), la méthode, les pièges et une vanne de Plumo.
+- Format du brevet 2027 rappelé : épreuve de sciences d’1 heure, deux disciplines parmi physique-chimie, SVT et technologie.
+- Test v10.20.
+
+## Version 10.19.0
+
+- 📚 Histoire-géographie-EMC : une fiche de cours rédigée pour chacun des 64 chapitres, de la 6e à la terminale (33 fiches, partagées entre les chapitres qui traitent la même période) : l’essentiel avec les repères datés, un exemple corrigé pas à pas (souvent une question type brevet ou bac), la méthode, les pièges et une vanne de Plumo.
+- 📖 « Je n’ai pas compris la leçon » affiche désormais la fiche de cours rédigée quand le chapitre en a une (histoire-géo-EMC, français, anglais, ST2S…), avant les règles tirées des exercices.
+- Test v10.19.
+
+## Version 10.18.0
+
+- 🖊️ Sujets rédigés type bac 2027 pour STMG et STI2D, avec corrigé détaillé et barème question par question, d’après les définitions d’épreuves du BO spécial n° 4 du 17 septembre 2026 :
+  - STMG, management, sciences de gestion et numérique (4 h, plusieurs dossiers, 2 points de langue) : « L’atelier Roue Libre » (SCIC, seuil de rentabilité, amortissement, RGPD) et « La biscuiterie Kerlo » (turnover, absentéisme, part de marché, prix psychologique, PGI, sauvegarde, IA générative).
+  - STMG, droit et économie (4 h, 10 + 10 points, langue 1,5 + 0,5) : responsabilité du commettant et inflation-pouvoir d’achat-taux directeurs ; dol et nullité, chômage structurel.
+  - STI2D, 2I2D (partie écrite 3 h 30) : le vélo cargo électrique (énergie, autonomie, chaînes d’énergie et d’information, matériaux, recharge solaire).
+  - STI2D, physique-chimie et mathématiques (3 h, 5,5 + 12,5 + 2) : décharge exponentielle, énergie cinétique, combustion du méthane, loi d’Ohm.
+- « Ma copie » vérifie la méthode de ces épreuves (toutes les questions, calculs avec unités, notions de gestion, démarche juridique en cinq étapes, chaînes fonctionnelles, formules).
+- Bac blanc : chaque épreuve STMG et STI2D propose sa partie rédigée ; la STI2D a désormais ses deux épreuves (2I2D et physique-chimie-maths) ; durées et barèmes mis à jour pour 2027.
+- Test v10.18.
+
+## Version 10.17.0
+
+- 🌍 ST2S traduite en anglais, espagnol, allemand, italien et portugais : les 225 questions (BPH, STSS, chimie pour la santé, politiques de santé et sociales, démarche de projet), avec leurs réponses, leurs « pourquoi pas » et leurs explications. Même ordre et même bonne réponse que le français. Les institutions, lois et numéros d’urgence restent ceux de la France (le programme est français) ; les sigles français sont expliqués.
+- L’italien et le portugais se chargent à la demande (comme les autres traductions it/pt), l’anglais, l’espagnol et l’allemand sont dans le paquet.
+- Test v10.17 : 225 questions par langue, même nombre de propositions, vannes acceptées par le juge, séries ST2S servies dans la langue de l’interface.
+
+## Version 10.16.0
+
+- ⚡ Démarrage plus rapide sur le site (OVH) : le paquet de scripts est compacté (esbuild, outil de développement seulement) et préparé d’avance en Brotli et gzip. À télécharger au premier lancement : environ 2,5 Mo au lieu de 3,8 Mo (−33 %). Le paquet porte une empreinte dans son nom : le navigateur le garde un an sans risque de rester sur une ancienne version.
+- .htaccess : envoi de la copie Brotli ou gzip selon le navigateur, sans recompression ; vérifié avec un vrai Apache 2.4 et Chrome (contenu décompressé identique, jeu complet chargé).
+- L’appli Android n’embarque pas ces copies (inutile sur place). Sans esbuild installé, le paquet reste lisible comme avant (--sans-compacter pour le forcer).
+- Test paquet ajouté (7 au lieu de 6).
+
+## Version 10.15.0
+
+- 📊 Espace parents : progression par matière — réponses, réussite, estimation sur 20 (à partir de 10 réponses, signalée comme une estimation d’entraînement), chapitres maîtrisés et chapitres fragiles (avec un bouton pour les retravailler), notes des contrôles, trimestres et examens blancs, avancement du parcours infirmier.
+- ⌨️ Accessibilité : sur une question, les touches 1 à 4 (ou A à D) choisissent une proposition, Entrée ou → passe à la suite ; le numéro de la touche s’affiche sur les propositions (écran large) ; focus toujours visible au clavier.
+- Test v10.15.
+
+## Version 10.14.0
+
+- 🩺 Parcours « Devenir infirmier·ère » (carte dans la matière ST2S) : test de positionnement d’environ 20 questions sans vanne, réussite calculée chapitre par chapitre ; plan semaine par semaine jusqu’au bac (16-17 juin 2027 en Tle), qui commence par les chapitres fragiles, avec un sujet rédigé toutes les trois semaines et le bac blanc ST2S les deux dernières semaines ; chaque semaine se coche (gardé sur l’appareil) ; l’après-bac (Parcoursup, 3 ans d’IFSI, diplôme d’État au grade de licence) et un lien vers l’espace IFSI.
+- 🔎 Correction plus complète partout : après la règle, « Pourquoi pas les autres propositions ? » reprend chaque mauvaise proposition avec son explication (les blagues qui visent l’élève sont écartées).
+- Anglais 6e et 5e : deux chapitres de 20 questions qui manquaient au programme — articles, premiers prétérits irréguliers, contes et légendes (6e) ; intensité (too, enough, so … that), condition (if + présent, will), discours indirect (said, told, asked if) (5e).
+- Test v10.14.
+
+## Version 10.13.0
+
+- F5 (rafraîchir) ne ramène plus à l’accueil : l’appli retient, pour cet onglet, le dernier écran ouvert (matière, trimestres, annales, sujets…) avec la classe et la matière choisies, et y revient après le rechargement. Une série en cours ne peut pas être reprise : on revient alors au dernier menu. Seules des actions qui ouvrent un écran sont rejouées, jamais un réglage ni une réponse. Vérifié dans Chrome (Mes trimestres · ST2S → F5 → Mes trimestres).
+- ST2S plus corsée : 60 questions de niveau examen ajoutées (225 au total) — cas cliniques à raisonner (infarctus, hypoglycémie, infertilité, cancer localisé), résultats d’analyses à interpréter (NFS, HbA1c, VEMS), calculs en plusieurs étapes (débit cardiaque, prévalence et incidence, écart en points et taux d’évolution, conversion mmol/L → mg/L, doses), pièges proches de la bonne réponse.
+- Programmes des pays : la carte « Maths dans ma langue » laissait croire à des maths en français ; elle s’appelle maintenant « Maths en allemand », « en italien », « en espagnol », « en portugais » ou « en anglais » selon le pays.
+- Test v10.13.
+
+## Version 10.12.0
+
+Entraînement à l’écrit en français.
+
+- ✍️ Réécriture (exercice du brevet, 10 points), dans la matière Français : 8 passages écrits pour l’exercice (changer de personne, de temps, de genre et de nombre, passer au discours indirect). Correction automatique sans IA, mot par mot : chaque transformation demandée rapporte sa part des 10 points, chaque faute ajoutée ailleurs retire un demi-point. La correction surligne les mots faux et ce qui manquait, et explique la règle.
+- 📋 Grille d’auto-évaluation après la vérification d’une copie (rédaction /40, développement construit, commentaire, dissertation, philosophie /20). L’élève coche ce qui est réussi, le total se calcule en direct. Les grilles sur 20 comptent la langue en quatre critères : orthographe grammaticale, orthographe lexicale, syntaxe, ponctuation et vocabulaire. C’est un repère, pas le barème officiel.
+- Test v10.12.
+
 ## Version 10.11.0
 
 - Le bouton « retour » du navigateur (Alt + ←, geste retour, bouton retour du téléphone) fait maintenant comme la flèche ← de l’écran : il remonte d’un écran dans le jeu (et ferme d’abord une fenêtre ouverte) au lieu de quitter tout le site. Sur l’écran d’ouverture, sans flèche, il quitte le site comme avant.

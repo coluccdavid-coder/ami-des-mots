@@ -559,6 +559,32 @@
   // Couleur de chaque thème (cartes, barre de progression, accents).
   const COUL_THEME = { animaux:'#FF8A3D', manger:'#FF5D6C', maison:'#4D7CFE', habits:'#F06BB1', nature:'#25B26A', ville:'#7A5CFA', musique:'#B04CF0', atelier:'#0FAFBF' };
   const couleurDe = th => COUL_THEME[th] || '#7A5CFA';
+  // v10.13 : F5 (rafraîchir) garde l'écran où l'on était. On retient, pour cet onglet seulement (sessionStorage), la dernière action
+  // qui a ouvert un écran de menu (matière, trimestres, annales, sujets…). Au rechargement, on la rejoue. Une série en cours ne peut
+  // pas être reprise : on revient alors au dernier menu, jamais à l'accueil. Seules des actions qui ouvrent un écran sont rejouées
+  // (jamais un réglage qui bascule, jamais une réponse).
+  const RESTAURABLES = new Set(['bienvenue', 'matieres', 'matiere', 'matieres-tout', 'matiere-niveau', 'ma-classe', 'maths', 'maths-niveau', 'sciences', 'examens', 'annales', 'officiel', 'bac-tle',
+    'devoirs', 'lecon-chap', 'mat-tri', 'maths-tri', 'st2s-sujets', 'reec', 'infirmier', 'ifsi', 'copies', 'carnet', 'carnet-erreurs', 'reglages', 'apropos', 'trophees', 'anglais', 'pieges', 'themes', 'histoires', 'situations', 'dictee', 'battle', 'potes', 'accueil', 'docs', 'documents']);
+  const CLE_ECRAN = 'ami_ecran';
+  let dernierClic = null, restauration = false, aClique = false;
+  function memoriserEcran(html){
+    if(restauration || !dernierClic) return;
+    if(/class="[^"]*\b(piege-opt|piege-ecran|battle-ecran|salle)\b|data-a="qz-|chrono-veille/.test(String(html))) return;   // série, partie ou épreuve : pas un menu
+    try{ const e = etatMatieres(); sessionStorage.setItem(CLE_ECRAN, JSON.stringify(Object.assign({}, dernierClic, { niveau:e.niveau, derniere:e.derniere || '' }))); }catch(e){}
+  }
+  function restaurerEcran(){
+    let x = null; try{ x = JSON.parse(sessionStorage.getItem(CLE_ECRAN) || 'null'); }catch(e){}
+    if(!x || !RESTAURABLES.has(x.a)) return false;
+    // La classe et la matière choisies font partie de l'écran (ex. « Mes trimestres · ST2S · 1re ») : on les remet d'abord.
+    try{ const j = J(), N = window.MATIERES ? MATIERES.NIVEAUX : []; j.matieres = j.matieres && typeof j.matieres === 'object' ? j.matieres : {};
+      if(N.includes(x.niveau)) j.matieres.niveau = x.niveau; if(x.derniere && window.MATIERES && MATIERES.trouver(x.derniere)) j.matieres.derniere = x.derniere; }catch(e){}
+    if(typeof bienvenue === 'function') bienvenue.entre = true;
+    const b = document.createElement('button'); b.dataset.a = x.a; if(x.v != null) b.dataset.v = x.v; b.hidden = true;
+    restauration = true;
+    try{ document.body.appendChild(b); b.click(); }catch(e){} finally{ b.remove(); restauration = false; }
+    dernierClic = x;
+    return !!document.querySelector('#app main');
+  }
   let majPrete = false;   // v10.9 : une nouvelle version est installée et attend le prochain écran d'accueil
   function poser(html, ecran){
     // v10.9 : une nouvelle version attend ? On recharge en revenant à un écran d'accueil (jamais au milieu d'une série).
@@ -570,6 +596,7 @@
     try{ r.querySelectorAll('h2').forEach(h => { const n = h.firstChild; if(!n || n.nodeType !== 3) return; const m = n.data.match(/^\s*((?:\p{Extended_Pictographic}|\p{Regional_Indicator})[\uFE0F\u200D\p{Extended_Pictographic}\p{Regional_Indicator}]*)\s*/u);
       if(!m) return; const sp = document.createElement('span'); sp.className = 'emoji-titre'; sp.setAttribute('aria-hidden', 'true'); sp.textContent = m[1]; n.data = ' ' + n.data.slice(m[0].length); h.insertBefore(sp, n); }); }catch(e){}
     r.dataset.ecran = ecran || '';
+    memoriserEcran(html);
     r.classList.remove('entree'); if(!sobre()){ void r.offsetWidth; r.classList.add('entree'); }
     document.documentElement.lang = base.ui;
     document.documentElement.dir = RTL.includes(base.ui) ? 'rtl' : 'ltr';
@@ -2905,7 +2932,7 @@
       // v6.71 : réponse écrite — l'élève tape d'abord sa réponse ; les choix n'apparaissent que s'il se trompe ou les demande.
       (z.libre ? '<div class="reponse-libre"><label for="qz-libre">' + esc(TXT('✍️ Écris ta réponse')) + '</label><p class="libre-aide" id="qz-libre-aide">' + esc(aideLibre(q)) + '</p> <input aria-describedby="qz-libre-aide" id="qz-libre" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" lang="' + (z.lang || q.lang || 'fr') + '"> ' +
         '<button class="moyen plein" data-a="qz-libre-ok">' + esc(TXT('Valider')) + '</button> <button class="petit-bouton" data-a="qz-libre-choix">' + esc(TXT('Je ne sais pas : montre les choix')) + '</button></div>' : '') +
-      '<div class="piege-options"' + (z.libre ? ' hidden' : '') + '>' + z.options.map((o, i) => '<button class="moyen piege-opt" data-a="qz-rep" data-v="' + i + '" lang="' + (z.lang || q.lang || 'en') + '">' + esc(o) + '</button>').join('') + '</div>' +
+      '<div class="piege-options"' + (z.libre ? ' hidden' : '') + '>' + z.options.map((o, i) => '<button class="moyen piege-opt" data-a="qz-rep" data-v="' + i + '" aria-keyshortcuts="' + (i + 1) + '" lang="' + (z.lang || q.lang || 'en') + '">' + esc(o) + '</button>').join('') + '</div>' +
       '<div class="piege-retour" id="qz-retour" role="status" aria-live="polite"></div></main>');
     if(q.ecoute) direEcoute(q.ecoute, 'en');
     if(!q.vanneDe && q.faux && q.faux.length && !z.sansVanne){
@@ -3042,6 +3069,15 @@
     for(let i = l.length - 1; i > 0; i--){ const k = Math.floor(Math.random() * (i + 1)); [l[i], l[k]] = [l[k], l[i]]; }
     questionsGo(l.slice(0, 20).map(x => Object.assign({}, x, { faux:x.faux.map(f => Object.assign({}, f)) })), { titre:'🎯 Mes erreurs', retour:'matieres', fin:() => ouvrir() });
   }
+  // v10.14 : correction complète — après la règle, « Pourquoi pas les autres ? » reprend chaque mauvaise proposition avec son
+  // explication (celle que Plumo aurait donnée si on l'avait choisie). On ne garde que les explications : pas les simples blagues.
+  const BLAGUE = /\b(Plumo|Prof Pi|bien tenté|même un|GPS|branche|médaille|nice try|your)\b|(^|[\s«(])(ta|ton|tes|t’es|tu)\s|^\s*(non|raté|nope|no)\s*[.!]?\s*\S{0,3}\s*$/i;   // pas les blagues qui visent l’élève
+  function pourquoiPasAutres(q, choisi){
+    const z = qz, l = (q.faux || []).filter(f => f && f.vanne && String(f.vanne).replace(/\p{Extended_Pictographic}|\uFE0F/gu, '').trim().length >= 12 && !BLAGUE.test(f.vanne) && (!z || z.options[choisi] !== f.en));
+    if(!l.length) return '';
+    return '<details class="pourquoi-pas"><summary>🔎 ' + esc(TXT('Pourquoi pas les autres propositions ?')) + '</summary><ul>' +
+      l.map(f => '<li><strong>' + esc(String(f.en)) + '</strong> — ' + esc(String(f.vanne).replace(/\s*(\p{Extended_Pictographic}|\uFE0F)+\s*$/u, '')) + '</li>').join('') + '</ul></details>';
+  }
   function repondreQuestion(i){
     const z = qz; if(!z || z.repondu) return;
     const q = z.liste[z.i], choix = z.options[i]; if(choix == null) return;
@@ -3114,7 +3150,7 @@
       bande.potes.map((p, k) => '<p class="pote" style="animation-delay:' + (k * 0.45).toFixed(2) + 's"><span class="pote-ic" aria-hidden="true">' + (window.BANDE && BANDE.svg(p.id) || p.ic) + '</span><span><strong>' + esc(p.nom) + '</strong> ' + esc(p.dit) + '</span></p>').join('') + '</div>' : '';
     if(r) r.innerHTML = (raccrochage ? '<p class="raccroche">' + esc(raccrochage) + '</p>' : '') + bandeHtml + (juste && bande ? '<p class="piege-bravo">🏆 ' + esc(z.suite + TXT(' d’affilée !')) + '</p>' : juste ? '<p class="piege-bravo">' + esc(bravoTrash || (z.bravo ? z.bravo() : fr_ ? TXT('Bravo ! 🎉') : 'Yes! 🎉')) + '</p>' : '<p class="piege-vanne">' + (z.prof ? '🦝 ' : '😂 ') + esc(f && f.vanne ? f.vanne : fr_ ? TXT('Presque !') : 'Nearly!') + '</p>') +
       ((!juste && f && f.vanne) || (juste && bravoTrash) ? '<p class="avis-vanne"><button class="petit-bouton" data-a="qz-avis" data-v="1">😂 ' + (fr_ ? TXT('Trop drôle') : 'Funny') + '</button> <button class="petit-bouton" data-a="qz-avis" data-v="-1">🙄 ' + (fr_ ? TXT('Pas drôle') : 'Not funny') + '</button></p>' : '') +
-      '<p class="piege-bon" lang="' + (fr_ ? 'fr' : 'en') + '">✅ ' + esc(q.bonTexte || q.bon) + '</p>' + (q.regle ? '<p class="piege-regle">💡 ' + esc(q.regle) + '</p>' : '') +
+      '<p class="piege-bon" lang="' + (fr_ ? 'fr' : 'en') + '">✅ ' + esc(q.bonTexte || q.bon) + '</p>' + (q.regle ? '<p class="piege-regle">💡 ' + esc(q.regle) + '</p>' : '') + pourquoiPasAutres(q, i) +
       (z.confiance === 'sur' && !juste ? '<p class="conf-alerte">🎯 ' + esc(TXT('Tu étais sûr(e) de toi : c’est l’erreur à retenir en priorité. Relis bien la règle.')) + '</p>' : '') +
       (z.confiance === 'doute' && juste ? '<p class="conf-doute">🤔 ' + esc(TXT('Juste, mais tu hésitais : cette question reviendra demain pour bien l’ancrer.')) + '</p>' : '') +
       ((z.prof || q.matiere) && !q.vanneDe ? '<p class="signaler"><button class="petit-bouton" data-a="qz-signaler">🚩 ' + esc(TXT('Signaler une erreur')) + '</button></p>' : '') +
@@ -4157,6 +4193,8 @@
   document.addEventListener('click', ev => {
     const b = ev.target.closest('[data-a]'); if(!b) return;
     const v = b.dataset.v;
+    if(!restauration) aClique = true;
+    dernierClic = RESTAURABLES.has(b.dataset.a) ? { a:b.dataset.a, v:b.dataset.v == null ? null : String(b.dataset.v).slice(0, 120) } : null;   // v10.13
     if(Object.prototype.hasOwnProperty.call(MODULES.actions, b.dataset.a)) return MODULES.actions[b.dataset.a](v, b, ev);
     if(COIN_DE[b.dataset.a] && !coinOuvert(COIN_DE[b.dataset.a])){ ev.preventDefault(); return ecranPlus(retourCoin(COIN_DE[b.dataset.a])); }
     if(b.tagName === 'A' && b.dataset.a === 'plus') ev.preventDefault();
@@ -4449,6 +4487,15 @@
   });
   document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && $('#fenetre')) fermerFenetre(); });
   document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'qz-libre'){ ev.preventDefault(); libreValider(); } });
+  // v10.15 : clavier — sur une question, les touches 1 à 4 (ou A à D) choisissent une proposition ; après la réponse, Entrée ou
+  // → passe à la suite. Jamais quand on écrit dans un champ. Les propositions affichent leur numéro (aria-keyshortcuts).
+  document.addEventListener('keydown', ev => {
+    const t = ev.target, tag = t && t.tagName; if(ev.ctrlKey || ev.metaKey || ev.altKey || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    const opts = [...document.querySelectorAll('#app .piege-options:not([hidden]) .piege-opt:not([disabled])')];
+    const k = /^[1-6]$/.test(ev.key) ? +ev.key - 1 : /^[a-fA-F]$/.test(ev.key) && opts.length ? ev.key.toLowerCase().charCodeAt(0) - 97 : -1;
+    if(k >= 0 && opts[k]){ ev.preventDefault(); opts[k].click(); return; }
+    if((ev.key === 'Enter' || ev.key === 'ArrowRight') && !(t && t.closest && t.closest('button, a'))){ const s = document.querySelector('#app [data-a="qz-suivant"], #app [data-a="piege-suivant"], #app [data-a="battle-suivant"]'); if(s){ ev.preventDefault(); s.click(); } }
+  });
   document.addEventListener('click', ev => { if(ev.target.id === 'fenetre') fermerFenetre(); });
   document.addEventListener('click', ev => {
     const c = ev.target.closest('#carte'); if(!c) return;
@@ -4547,7 +4594,7 @@
   // v6.0 : liens d'invitation (?ligue=, ?classe=, ?parrain=) et autres démarrages de modules.
   { const go = () => setTimeout(() => { for(const f of (window.AMI_MODULES.auDemarrage || [])) try{ f(); }catch(e){} }, 0);
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
-  window.AmiDesMots = { retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
+  window.AmiDesMots = { restaurerEcran, retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
     get etat(){ return J(); } };
   garder();
   if(lienDefi || lienSalon){
@@ -4569,5 +4616,9 @@
     accueilDepart();
     // Les modules (aide aux devoirs, outils de révision) se chargent après jeu.js : on redessine l'écran d'arrivée une fois la page prête.
     if(CONFIG.OUVRIR_MATIERES && document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { if(!partie && document.querySelector('main.matieres-ecran')) matieresAccueil(); }, { once:true });
+    // v10.13 : après un F5, on revient sur l'écran où l'on était (les modules sont chargés : on attend la fin du démarrage).
+    // (Après l'événement « load » : les tableaux construits au démarrage, comme les trimestres de chaque matière, sont prêts.)
+    { const retour = () => setTimeout(() => { if(!partie && !aClique) restaurerEcran(); }, 30);   // jamais si l’on a déjà commencé à naviguer
+      if(document.readyState !== 'complete') window.addEventListener('load', retour, { once:true }); else retour(); }
   }
 })();

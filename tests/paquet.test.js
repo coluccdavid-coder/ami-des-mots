@@ -36,7 +36,7 @@ const pageDev = fs.readFileSync(path.join(ICI, 'index.html'), 'utf8'), pageProd 
 test('les traductions italiennes et portugaises restent des fichiers à part, copiés et gardés hors connexion', () => {
   const C = fs.readFileSync(path.join(ICI, 'js/charge-langues.js'), 'utf8'), lazy = [...C.matchAll(/'(js\/mat-trad-(?:it|pt)-[a-z]+\.js)'/g)].map(m => m[1]);
   const paquet = srcs(pageProd)[0], corps = fs.readFileSync(path.join(DEST, paquet), 'utf8'), sw = fs.readFileSync(path.join(DEST, 'sw.js'), 'utf8');
-  assert.strictEqual(lazy.length, 12);
+  assert.strictEqual(lazy.length, 16);
   for(const f of lazy){ assert.ok(fs.existsSync(path.join(DEST, f)), f); assert.ok(!corps.includes('// ── ' + f), f + ' hors du paquet'); assert.ok(sw.includes('"' + f + '"'), f + ' hors connexion'); }
   assert.ok(corps.includes('// ── js/charge-langues.js'), 'le chargeur est dans le paquet');
 });
@@ -52,6 +52,15 @@ test('le service worker garde le paquet hors connexion, à la place des scripts 
   const sw = fs.readFileSync(path.join(DEST, 'sw.js'), 'utf8'), liste = JSON.parse(sw.match(/const FICHIERS = (\[[\s\S]*?\]);/)[1]);
   assert.ok(liste.includes(srcs(pageProd)[0])); assert.ok(!liste.includes('js/jeu.js')); assert.ok(liste.includes('index.html') && liste.includes('css/jeu.css'));
   assert.notStrictEqual(sw.match(/const CACHE = '([^']+)'/)[1], fs.readFileSync(path.join(ICI, 'sw.js'), 'utf8').match(/const CACHE = '([^']+)'/)[1], 'nouveau cache');
+});
+// v10.16 : paquet compacté (esbuild) et déjà compressé (Brotli, gzip) ; .htaccess envoie ces copies sans recompresser.
+test('paquet compacté, copies Brotli et gzip identiques au paquet, règles Apache présentes', () => {
+  const zlib = require('zlib'), nom = srcs(pageProd)[0], brut = fs.readFileSync(path.join(DEST, nom));
+  assert.ok(brut.length < srcs(pageDev).reduce((t, f) => t + fs.statSync(path.join(ICI, f)).size, 0) * 0.95, 'plus petit que les scripts réunis');
+  assert.ok(zlib.brotliDecompressSync(fs.readFileSync(path.join(DEST, nom + '.br'))).equals(brut), '.br');
+  assert.ok(zlib.gunzipSync(fs.readFileSync(path.join(DEST, nom + '.gz'))).equals(brut), '.gz');
+  const h = fs.readFileSync(path.join(ICI, '.htaccess'), 'utf8');
+  assert.match(h, /RewriteRule \^\(js\/paquet-\[0-9a-f\]\{10\}\\\.js\)\$ \$1\.br \[L\]/); assert.match(h, /SetEnv no-gzip 1/); assert.match(h, /immutable/);
 });
 test('le jeu chargé par le paquet est le même que celui des scripts séparés', () => {
   const a = charger(ICI, srcs(pageDev)), b = charger(DEST, srcs(pageProd));

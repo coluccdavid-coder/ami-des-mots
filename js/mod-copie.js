@@ -12,6 +12,8 @@
   const M = window.AMI_MODULES; if(!M) return;
   const api = () => M.api, tx = (...a) => M.tx(...a);
   M.textes({
+    'Ma grille d’auto-évaluation':['My self-assessment grid', 'Mi rejilla de autoevaluación', 'Mein Selbstbewertungsraster', 'La mia griglia di autovalutazione', 'A minha grelha de autoavaliação'],
+    'Relis ta copie et coche honnêtement ce qui est réussi. C’est un repère, pas le barème officiel.':['Reread your paper and honestly tick what you did well. It is a guide, not the official marking scheme.', 'Relee tu ejercicio y marca con honestidad lo que está logrado. Es una referencia, no el baremo oficial.', 'Lies deine Arbeit noch einmal und hake ehrlich ab, was gelungen ist. Das ist eine Orientierung, nicht das offizielle Bewertungsschema.', 'Rileggi l’elaborato e spunta con onestà ciò che è riuscito. È un riferimento, non il punteggio ufficiale.', 'Relê a tua prova e assinala com honestidade o que está conseguido. É uma referência, não a grelha oficial.'],
     'Corrigé et barème : ce qui rapporte des points':['Model answer and marking scheme: what earns points', 'Corrección y baremo: lo que da puntos', 'Musterlösung und Bewertung: was Punkte bringt', 'Correzione e punteggio: cosa fa guadagnare punti', 'Correção e grelha: o que vale pontos'],
     'Compare ta copie point par point : chaque élément présent et juste rapporte les points indiqués entre parenthèses.':['Compare your paper point by point: each correct element present earns the points shown in brackets.', 'Compara tu ejercicio punto por punto: cada elemento presente y correcto da los puntos indicados entre paréntesis.', 'Vergleiche deine Arbeit Punkt für Punkt: Jedes richtige Element bringt die in Klammern angegebenen Punkte.', 'Confronta il tuo elaborato punto per punto: ogni elemento presente e corretto vale i punti tra parentesi.', 'Compara a tua prova ponto por ponto: cada elemento presente e correto vale os pontos indicados entre parênteses.'],
     '🖊️ Rédiger ma copie':['🖊️ Write my paper', '🖊️ Redactar mi ejercicio', '🖊️ Meine Arbeit schreiben', '🖊️ Scrivere il mio elaborato', '🖊️ Escrever a minha prova'],
@@ -34,6 +36,8 @@
     'Ta copie part au serveur du jeu puis à l’IA (Anthropic) pour être corrigée. Rien n’est gardé. L’IA peut se tromper : c’est une estimation, pas une note d’examen. N’écris ni ton nom ni ton école.':['Your paper goes to the game server and then to the AI (Anthropic) to be marked. Nothing is kept. The AI can make mistakes: it is an estimate, not an exam mark. Do not write your name or school.', 'Tu ejercicio va al servidor del juego y luego a la IA (Anthropic) para ser corregido. No se guarda nada. La IA puede equivocarse: es una estimación, no una nota de examen. No escribas tu nombre ni tu colegio.', 'Deine Arbeit geht an den Spielserver und dann an die KI (Anthropic) zur Korrektur. Nichts wird gespeichert. Die KI kann sich irren: Es ist eine Schätzung, keine Prüfungsnote. Schreib weder deinen Namen noch deine Schule.', 'Il tuo elaborato va al server del gioco e poi all’IA (Anthropic) per essere corretto. Non viene conservato nulla. L’IA può sbagliare: è una stima, non un voto d’esame. Non scrivere il tuo nome né la tua scuola.', 'A tua prova vai para o servidor do jogo e depois para a IA (Anthropic) para ser corrigida. Nada é guardado. A IA pode enganar-se: é uma estimativa, não uma nota de exame. Não escrevas o teu nome nem a tua escola.'],
     'La correction par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).':['AI marking must first be allowed by a parent (Parents’ area, homework help).', 'La corrección por IA debe ser autorizada antes por un padre o madre (Espacio padres, ayuda con los deberes).', 'Die KI-Korrektur muss zuerst von einem Elternteil erlaubt werden (Elternbereich, Hausaufgabenhilfe).', 'La correzione dell’IA deve prima essere autorizzata da un genitore (Area genitori, aiuto compiti).', 'A correção pela IA tem de ser autorizada primeiro por um pai ou mãe (Espaço pais, ajuda nos trabalhos de casa).'],
     'Coût : {0} plumes.':['Cost: {0} feathers.', 'Coste: {0} plumas.', 'Kosten: {0} Federn.', 'Costo: {0} piume.', 'Custo: {0} penas.'],
+    'Proposition de corrigé : plan, idées et exemples':['Suggested answer: plan, ideas and examples', 'Propuesta de corrección: plan, ideas y ejemplos', 'Lösungsvorschlag: Gliederung, Ideen und Beispiele', 'Proposta di correzione: piano, idee ed esempi', 'Proposta de correção: plano, ideias e exemplos'],
+    'C’est une proposition : un autre plan est juste s’il répond au problème posé. Vérifie les citations dans ton édition.':['This is a suggestion: another plan is right if it answers the question. Check the quotations in your edition.', 'Es una propuesta: otro plan es válido si responde al problema planteado. Comprueba las citas en tu edición.', 'Das ist ein Vorschlag: Eine andere Gliederung ist richtig, wenn sie die Frage beantwortet. Prüfe die Zitate in deiner Ausgabe.', 'È una proposta: un altro piano va bene se risponde al problema posto. Controlla le citazioni nella tua edizione.', 'É uma proposta: outro plano está certo se responder ao problema. Confere as citações na tua edição.'],
     'L’IA corrige des copies d’au moins {0} mots : continue d’écrire !':['The AI marks papers of at least {0} words: keep writing!', 'La IA corrige ejercicios de al menos {0} palabras: ¡sigue escribiendo!', 'Die KI korrigiert Arbeiten ab {0} Wörtern: Schreib weiter!', 'L’IA corregge elaborati di almeno {0} parole: continua a scrivere!', 'A IA corrige provas com pelo menos {0} palavras: continua a escrever!'],
     'Plumo lit ta copie…':['Plumo is reading your paper…', 'Plumo lee tu ejercicio…', 'Plumo liest deine Arbeit…', 'Plumo legge il tuo elaborato…', 'O Plumo está a ler a tua prova…'],
     'L’IA ne répond pas pour l’instant. Tes plumes ont été rendues ; réessaie plus tard.':['The AI is not answering right now. Your feathers were given back; try again later.', 'La IA no responde por ahora. Te devolvimos las plumas; inténtalo más tarde.', 'Die KI antwortet gerade nicht. Deine Federn wurden zurückgegeben; versuch es später.', 'L’IA non risponde per ora. Le piume ti sono state restituite; riprova più tardi.', 'A IA não responde de momento. As penas foram devolvidas; tenta mais tarde.'],
@@ -61,7 +65,7 @@
     return d ? { key:'eaf:d' + d.idx, sorte:'dissertation', titre:'Dissertation — « ' + d.oeuvre + ' »', sujet:d.sujet, texteSujet:'', oeuvre:d.auteur + ', « ' + d.oeuvre + ' » — parcours « ' + d.parcours + ' »', cles, titreOeuvre:d.oeuvre }
       : { key:'eaf:c' + S.com.idx, sorte:'commentaire', titre:'Commentaire — « ' + S.com.titre + ' »', sujet:'Vous commenterez ce texte (objet d’étude : ' + S.com.objet + ').', texteSujet:'« ' + S.com.titre + ' »\n' + S.com.texte, oeuvre:'', cles:'', titreOeuvre:'' };
   }
-  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle' }, COURTS = ['redaction', 'developpement'];
+  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle', msgn:'Tle', droiteco:'Tle', i2d:'Tle', pcm:'Tle', spemaths:'Tle', spepc:'Tle', spesvt:'Tle' }, COURTS = ['redaction', 'developpement'];
   // v7.8 : les autres écrits d'examen (rédaction du brevet, développement construit d'histoire-géo, dissertation de philosophie).
   function depuisEcrit(ep, i){ const e = ep && ep.ecrits && ep.ecrits[+i]; if(!e) return null;
     return Object.assign({ key:'ecrit:' + e.key, sorte:e.sorte, genre:e.genre || '', titre:e.titre, sujet:e.sujet, texteSujet:e.texteSujet || '', oeuvre:'', cles:'', titreOeuvre:'', duree:e.duree || 240 }, e.corrige ? { corrige:e.corrige } : {}); }
@@ -88,7 +92,15 @@
     synthese:{ mots:600, court:300, paras:4, connect:6, pages:'pour ce dossier court, environ 600 à 1 000 mots (au CRFPA : quatre pages au plus)' },
     // v10.10 : ST2S — épreuve de STSS (réponses rédigées aux questions d’un dossier) et partie biologie de CBPH (cas clinique).
     stss:{ mots:600, court:300, paras:6, connect:6, pages:'en 3 heures, environ 600 à 1 000 mots : une réponse rédigée par question' },
-    cbph:{ mots:500, court:250, paras:5, connect:5, pages:'environ 500 à 900 mots : une réponse rédigée par question' }
+    cbph:{ mots:500, court:250, paras:5, connect:5, pages:'environ 500 à 900 mots : une réponse rédigée par question' },
+    // v10.18 : STMG (management, sciences de gestion et numérique ; droit et économie) et STI2D (2I2D ; physique-chimie et maths).
+    msgn:{ mots:700, court:350, paras:8, connect:6, pages:'en 4 heures, environ 700 à 1 200 mots : une réponse rédigée et justifiée par question, calculs posés' },
+    droiteco:{ mots:700, court:350, paras:7, connect:6, pages:'en 4 heures, environ 700 à 1 200 mots : une réponse rédigée par question ; la question d’analyse juridique suit la démarche en cinq étapes' },
+    i2d:{ mots:450, court:220, paras:6, connect:4, pages:'environ 450 à 800 mots : une réponse justifiée par question, calculs posés avec les unités' },
+    pcm:{ mots:300, court:150, paras:6, connect:3, pages:'des réponses courtes mais rédigées : formule, application numérique, résultat avec unité, phrase de conclusion' },
+    spemaths:{ mots:500, court:250, paras:10, connect:6, pages:'en 4 heures, une réponse justifiée par question : définitions et théorèmes cités, calculs détaillés, conclusion' },
+    spepc:{ mots:450, court:220, paras:9, connect:5, pages:'une réponse rédigée par question : formule littérale, application numérique, résultat avec unité, phrase de conclusion' },
+    spesvt:{ mots:600, court:300, paras:7, connect:6, pages:'exercice 1 : une synthèse construite (introduction, paragraphes, conclusion, schéma) ; exercice 2 : une réponse par question appuyée sur les documents' }
   };
   const AUTEURS = /\b(Platon|Socrate|Aristote|Épicure|Épictète|Sénèque|Marc Aurèle|Augustin|Thomas d[’']Aquin|Montaigne|Machiavel|Descartes|Pascal|Spinoza|Hobbes|Locke|Leibniz|Hume|Rousseau|Voltaire|Diderot|Kant|Hegel|Marx|Nietzsche|Schopenhauer|Kierkegaard|Freud|Bergson|Alain|Husserl|Heidegger|Sartre|Beauvoir|Camus|Arendt|Merleau-Ponty|Levinas|Weil|Lévi-Strauss|Foucault|Bachelard|Popper|Rawls|Jonas|Tocqueville|Mill|Durkheim|Weber)\b/gu;
   function analyser(x){
@@ -152,6 +164,38 @@
       v(annonce >= 2 || /\b(I\.|II\.|I –|II –|première partie|seconde partie)/u.test(t), 'Plan annoncé et apparent', 'Ton plan est annoncé et visible.', 'Annonce ton plan en fin d’introduction, puis fais apparaître deux parties (I, II) et leurs sous-parties (A, B) avec des titres.'); }
     // v10.10 : ST2S. Ce que vérifie un correcteur de STSS ou de CBPH : chaque question traitée, les documents ou le cas exploités,
     // des chiffres avec leurs unités, le vocabulaire du programme, un raisonnement en étapes.
+    // v10.18 : STMG et STI2D. Mêmes exigences de base que la ST2S (toutes les questions, des calculs avec leurs unités),
+    // plus ce que chaque correcteur attend : notions de gestion, démarche juridique en étapes, chaînes d'énergie et d'information, formules.
+    if(['msgn', 'droiteco', 'i2d', 'pcm', 'spemaths', 'spepc'].includes(so)){
+      const nq = (String(x.texteSujet || '').match(/^\d+\.\s/gm) || []).length, rep = new Set((t.match(/^\s*(\d+)\s*[.)\-–]/gm) || []).map(s => s.replace(/\D/g, ''))).size;
+      if(nq) v(rep >= nq, 'Toutes les questions traitées (' + rep + '/' + nq + ')', 'Chaque question a sa réponse, numérotée comme dans le sujet.', 'Numérote tes réponses comme le sujet (1., 2., 3.…) et ne laisse aucune question sans réponse : chaque question rapporte des points.');
+      const chiffres = compte(t, /\d+(?:[,.]\d+)?\s?(%|€|euros?|points?|k?Wh|kWc|Wc|W|V|Ah|A|Ω|J|MJ|kg|g|mol|m\/s|km\/h|km|h|dm³|ans|salariés|réparations|millions?)(?![\p{L}])/giu);
+      if(so !== 'droiteco' && so !== 'spemaths') v(chiffres >= 4, 'Calculs avec leurs unités (' + chiffres + ')', 'Tes calculs sont posés et tes résultats ont une unité.', 'Pose chaque calcul (formule, application numérique, résultat) et écris toujours l’unité : €, %, Wh, kg, J, Ω… Un résultat sans unité perd des points.');
+      if(so === 'msgn'){ const n = compte(t, /\b(finalités?|gouvernance|diagnostic|forces?|faiblesses?|opportunités?|menaces?|stratégie|marge|seuil de rentabilité|charges? fixes?|amortissement|taux|indicateurs?|RGPD|données personnelles|minimisation|motivation|style de direction|part de marché|PGI|système d[’']information|sauvegarde|cybersécurité)\b/giu);
+        v(n >= 8, 'Notions de gestion (' + n + ')', 'Tu emploies le vocabulaire précis du management et de la gestion.', 'Utilise les notions du programme : finalité, gouvernance, diagnostic, stratégie, marge, seuil de rentabilité, RGPD, PGI… et relie-les à la situation.');
+        v(compte(t, /\b(doc(?:ument)?\.?\s*n?°?\s*\d)/giu) >= 3, 'Références aux documents', 'Tu appuies tes réponses sur les documents.', 'Justifie avec les documents : « (doc. 2) », « d’après le document 4 ». Une réponse sans preuve tirée du dossier reste fragile.'); }
+      if(so === 'droiteco'){ const etapes = compte(t, /\b(faits|problème (?:de droit|juridique)|règles?|article|application|solution|en l[’']espèce|en conclusion)\b/giu);
+        v(etapes >= 5, 'Démarche juridique (' + etapes + ')', 'Ton analyse suit la démarche : faits, problème de droit, règles, application, solution.', 'Pour la question d’analyse, suis les cinq étapes : faits qualifiés, problème de droit (une question), règles (articles), application « en l’espèce », solution.');
+        const eco = compte(t, /\b(inflation|pouvoir d[’']achat|taux directeurs?|BCE|crédit|demande|croissance|chômage|population active|structurel|politique (?:de l[’']emploi|monétaire|budgétaire)|formation|coût du travail)\b/giu);
+        v(eco >= 5, 'Notions d’économie (' + eco + ')', 'Ta partie économique mobilise les notions du programme.', 'Dans la partie économique, nomme les mécanismes : taux directeurs, crédit, demande, pouvoir d’achat, chômage structurel… et enchaîne cause → conséquence.');
+        v(chiffres >= 2, 'Calculs avec leurs unités (' + chiffres + ')', 'Tes calculs économiques sont posés, avec leur unité.', 'Pose les calculs de la partie économique (taux, évolution, écart en points) et écris l’unité (%, points).'); }
+      if(so === 'i2d'){ const n = compte(t, /\b(alimenter|distribuer|convertir|transmettre|acquérir|traiter|communiquer|capteurs?|actionneurs?|contrôleur|chaîne d[’']énergie|chaîne d[’']information|rendement|cahier des charges|ACV|cycle de vie|énergie grise|matériau)\b/giu);
+        v(n >= 6, 'Vocabulaire technologique (' + n + ')', 'Tu emploies le vocabulaire de l’ingénierie.', 'Nomme les fonctions (alimenter, distribuer, convertir, transmettre ; acquérir, traiter, communiquer) et les notions (rendement, cahier des charges, ACV).');
+        v(compte(t, /\b(respecté|conforme|suffit|suffisant|≥|≤|supérieur|inférieur|donc)\b/giu) >= 3, 'Conclusions face au cahier des charges', 'Tu compares tes résultats aux exigences.', 'Après chaque calcul, conclus : le résultat respecte-t-il le cahier des charges ? Le correcteur attend cette phrase.'); }
+      // v10.22 : spécialités maths et physique-chimie : formules posées, justifications nommées (théorème, propriété, loi).
+      if(so === 'spemaths'){ v(compte(t, /=/g) >= 10, 'Calculs détaillés', 'Tes calculs sont posés étape par étape.', 'Détaille chaque calcul : l’égalité de départ, les étapes, puis le résultat encadré.');
+        v(compte(t, /\b(d[’']après|car|donc|or|on en déduit|théorème|propriété|par récurrence|par croissances comparées|formule)\b/giu) >= 8, 'Justifications', 'Tu justifies chaque étape.', 'Justifie : « d’après le théorème… », « or… donc… ». Un résultat juste sans justification ne rapporte pas tous les points.'); }
+      if(so === 'spepc') v(compte(t, /=/g) >= 8, 'Formules et applications numériques', 'Tu écris les formules avant de calculer.', 'Écris la formule littérale, puis l’application numérique, puis le résultat avec son unité et le bon nombre de chiffres significatifs.');
+      if(so === 'pcm') v(compte(t, /=/g) >= 6, 'Formules et applications numériques', 'Tu écris les formules avant de calculer.', 'Écris la formule littérale (Ec = ½ m v², n = m ÷ M…), puis l’application numérique, puis le résultat avec son unité.');
+    }
+    // v10.22 : spécialité SVT : synthèse construite (exercice 1) et exploitation des documents (exercice 2).
+    if(so === 'spesvt'){
+      const nq = (String(x.texteSujet || '').match(/^\d+\.\s/gm) || []).length, rep = new Set((t.match(/^\s*(\d+)\s*[.)\-–]/gm) || []).map(s => s.replace(/\D/g, ''))).size;
+      if(nq) v(rep >= nq, 'Toutes les questions traitées (' + rep + '/' + nq + ')', 'Chaque question a sa réponse, numérotée comme dans le sujet.', 'Numérote tes réponses comme le sujet (1., 2., 3.…) : l’exercice 1 est la question 1, l’exercice 2 commence à la question 2.');
+      v(compte(t, /\b(doc(?:ument)?\.?\s*n?°?\s*\d)/giu) >= 3, 'Références aux documents', 'Tu cites les documents qui prouvent chaque idée.', 'Dans l’exercice 2, indique d’où vient chaque information : « (doc. 1) », « d’après le document 2 ».');
+      v(/\bschéma\b/iu.test(t), 'Schéma annoncé', 'Tu annonces ton schéma.', 'La synthèse attend un schéma titré et légendé : fais-le sur papier et annonce-le dans ta copie (« voir schéma »).');
+      v(compte(t, /\b(donc|car|ce qui|par conséquent|ainsi|d[’']où|or|on en déduit)\b/giu) >= 6, 'Raisonnement en étapes', 'Tu enchaînes observations, connaissances et conclusions.', 'Raisonne : « je vois (doc.) → je sais (cours) → j’en déduis ». Les connecteurs (or, donc, ainsi…) montrent ton raisonnement.');
+    }
     if(so === 'stss' || so === 'cbph'){
       const nq = (String(x.texteSujet || '').match(/^\d+\.\s/gm) || []).length, rep = new Set((t.match(/^\s*(\d+)\s*[.)\-–]/gm) || []).map(s => s.replace(/\D/g, ''))).size;
       if(nq) v(rep >= nq, 'Toutes les questions traitées (' + rep + '/' + nq + ')', 'Chaque question a sa réponse, numérotée comme dans le sujet.', 'Numérote tes réponses comme le sujet (1., 2., 3.…) et ne laisse aucune question sans réponse : chaque question rapporte des points.');
@@ -223,17 +267,43 @@
     x.corrections = (x.corrections || []).concat([{ date:Date.now(), forme:r.ok + '/' + r.sur }]).slice(-10); A.garder();
     A.poser(A.barre('copies') + '<main class="coin-anglais copie-ecran"><h2>' + esc(tx('Vérification de ta copie')) + '</h2>' + sujetHtml(x) +
       '<p class="gros-score">' + r.ok + '/' + r.sur + '</p><p>' + esc(tx('{0} points de méthode réussis sur {1}. Ce n’est pas une note : c’est ce qu’un correcteur regarde en premier.', r.ok, r.sur)) + '</p>' +
-      '<ul class="copie-verif">' + r.liste.map(i => '<li class="' + (i.ok ? 'ok' : 'ko') + '"><strong>' + (i.ok ? '✅ ' : '✏️ ') + esc(i.titre) + '</strong><br>' + esc(i.detail) + '</li>').join('') + '</ul>' + corrigeHtml(x) +
+      '<ul class="copie-verif">' + r.liste.map(i => '<li class="' + (i.ok ? 'ok' : 'ko') + '"><strong>' + (i.ok ? '✅ ' : '✏️ ') + esc(i.titre) + '</strong><br>' + esc(i.detail) + '</li>').join('') + '</ul>' + corrigeHtml(x) + grilleHtml(x) +
       '<div class="actions serrees"><button class="moyen plein" data-a="copie-reprendre" data-v="' + esc(x.key) + '">' + esc(tx('✏️ Reprendre ma copie')) + '</button>' +
       (M.serveur('copie.php') && A.base().devoirsAccord === true ? '<button class="moyen" data-a="copie-ia">' + esc(tx('✨ Correction détaillée par l’IA')) + '</button>' : '') + '</div></main>');
   }
   // v10.10 : corrigé type et barème (sujets qui en ont un), montré APRÈS la vérification : on rédige d'abord, on compare ensuite.
   function corrigeHtml(x){
-    const esc = api().esc; if(!Array.isArray(x.corrige) || !x.corrige.length) return '';
+    const esc = api().esc;
+    // v10.21 : sans corrigé joint au sujet, on cherche une proposition de corrigé (js/corriges-ecrits.js), sans l'enregistrer dans la copie.
+    const cor = Array.isArray(x.corrige) && x.corrige.length ? x.corrige : (window.CORRIGES_ECRITS && window.CORRIGES_ECRITS.trouver(x));
+    if(!Array.isArray(cor) || !cor.length) return '';
+    const points = cor.some(([, l]) => (l || []).some(s => /\(\d+(?:[.,]\d+)?\)/.test(s)));
+    if(!points) return '<details class="corrige-type"><summary>📘 ' + esc(tx('Proposition de corrigé : plan, idées et exemples')) + '</summary>' +
+      cor.map(([q, l]) => '<h3>' + esc(q) + '</h3><ul>' + (l || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>').join('') +
+      '<p class="petit">' + esc(tx('C’est une proposition : un autre plan est juste s’il répond au problème posé. Vérifie les citations dans ton édition.')) + '</p></details>';
     return '<details class="corrige-type" open><summary>📘 ' + esc(tx('Corrigé et barème : ce qui rapporte des points')) + '</summary>' +
-      x.corrige.map(([q, l]) => '<h3>' + esc(q) + '</h3><ul>' + (l || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>').join('') +
+      cor.map(([q, l]) => '<h3>' + esc(q) + '</h3><ul>' + (l || []).map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>').join('') +
       '<p class="petit">' + esc(tx('Compare ta copie point par point : chaque élément présent et juste rapporte les points indiqués entre parenthèses.')) + '</p></details>';
   }
+  // v10.12 : grille d'auto-évaluation par type d'écrit, cochée par l'élève après la vérification (total calculé en direct).
+  // Repère inspiré des attendus des épreuves, pas le barème officiel du jour J. La langue y a toujours sa place :
+  // orthographe grammaticale, orthographe lexicale, syntaxe, ponctuation et vocabulaire.
+  const LANGUE = [['Accords et conjugaison sans erreur (orthographe grammaticale)', 1], ['Mots bien orthographiés (orthographe lexicale)', 1], ['Phrases complètes et bien construites (syntaxe)', 1], ['Ponctuation juste et vocabulaire précis', 1]];
+  const GRILLES = {
+    redaction:{ sur:40, l:[['Je respecte le sujet : forme demandée (récit, lettre, argumentation), point de vue, consignes', 8], ['Mon texte est cohérent et organisé en paragraphes', 8], ['Mes idées ou mon récit sont riches : détails, émotions ou arguments illustrés', 8], ['Mon vocabulaire est précis et varié', 6], ['Accords et conjugaison sans erreur', 6], ['Phrases bien construites et ponctuées', 4]] },
+    developpement:{ sur:20, l:[['Je réponds exactement à la question posée', 5], ['Je cite des connaissances précises : dates, acteurs, lieux', 6], ['Mon texte est organisé : introduction, paragraphes, conclusion', 5]].concat(LANGUE) },
+    commentaire:{ sur:20, l:[['Mon introduction présente le texte, pose une problématique et annonce le plan', 3], ['Mon plan répond à la problématique et progresse', 4], ['J’analyse des citations précises (procédé → effet → interprétation)', 6], ['Ma conclusion répond à la problématique et ouvre', 3]].concat(LANGUE) },
+    dissertation:{ sur:20, l:[['J’analyse les termes du sujet et pose une problématique', 3], ['Mon plan est logique et progressif', 4], ['Chaque argument s’appuie sur un exemple précis de l’œuvre', 6], ['J’utilise le parcours et ma culture littéraire', 3]].concat(LANGUE) },
+    philo:{ sur:20, l:[['Je définis les notions et formule le problème', 4], ['Ma réflexion progresse en étapes (thèse, objection, dépassement)', 5], ['J’appuie mes idées sur des auteurs et des exemples analysés', 5], ['Ma conclusion répond clairement à la question', 2]].concat(LANGUE) }
+  };
+  function grilleHtml(x){
+    const g = GRILLES[x.sorte], esc = api().esc; if(!g) return '';
+    return '<details class="grille-auto" open><summary>📋 ' + esc(tx('Ma grille d’auto-évaluation')) + ' (/' + g.sur + ')</summary><p class="petit">' + esc(tx('Relis ta copie et coche honnêtement ce qui est réussi. C’est un repère, pas le barème officiel.')) + '</p>' +
+      '<ul>' + g.l.map(([t, p], k) => '<li><label><input type="checkbox" data-pts="' + p + '" id="grille-' + k + '"> ' + esc(t) + ' <strong>(' + p + ')</strong></label></li>').join('') + '</ul>' +
+      '<p class="gros-score" id="grille-total" role="status">0/' + g.sur + '</p></details>';
+  }
+  document.addEventListener('change', ev => { const z = ev.target.closest && ev.target.closest('.grille-auto'); if(!z) return;
+    const t = [...z.querySelectorAll('input[data-pts]')].reduce((s, c) => s + (c.checked ? +c.dataset.pts : 0), 0), sur = z.querySelector('#grille-total'); if(sur) sur.textContent = t + '/' + sur.textContent.split('/')[1]; });
   async function corrigerIA(){
     lireChamps(); const x = cour, A = api(); if(!x) return liste();
     if(!(M.serveur('copie.php') && A.base().devoirsAccord === true)) return ecrire(x, tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).'));
@@ -281,5 +351,5 @@
     '<button class="moyen" data-a="copie-ecrit" data-v="' + i + '">' + api().esc(tx('🖊️ Rédiger ma copie')) + '</button></div>').join('') + '</section>' : '';
   // Bouton « Rédiger ma copie » placé par jeu.js sur l'écran du sujet du bac de français.
   M.boutonCopie = v => '<button class="moyen" data-a="copie-rediger" data-v="' + api().esc(v) + '">' + api().esc(tx('🖊️ Rédiger ma copie')) + '</button>';
-  window.AMI_COPIE = { analyser, depuisEpreuve, depuisEcrit, PROFILS, copies, afficherIA };
+  window.AMI_COPIE = { analyser, depuisEpreuve, depuisEcrit, PROFILS, copies, afficherIA, GRILLES };
 })();
