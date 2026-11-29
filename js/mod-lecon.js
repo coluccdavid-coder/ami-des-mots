@@ -10,6 +10,8 @@
     '📖 Je n’ai pas compris la leçon': ['📖 I didn’t understand the lesson', '📖 No he entendido la lección', '📖 Ich habe die Lektion nicht verstanden', '📖 Non ho capito la lezione', '📖 Não percebi a lição'],
     'Pas compris en classe ? Pas grave : Plumo reprend la leçon tranquillement, à ton rythme.': ['Didn’t get it in class? No problem: Plumo goes over the lesson again, at your pace.', '¿No lo entendiste en clase? No pasa nada: Plumo repasa la lección contigo, a tu ritmo.', 'Im Unterricht nicht verstanden? Kein Problem: Plumo erklärt die Lektion noch einmal, in deinem Tempo.', 'Non hai capito in classe? Nessun problema: Plumo riprende la lezione con calma, al tuo ritmo.', 'Não percebeste na aula? Não faz mal: o Plumo retoma a lição com calma, ao teu ritmo.'],
     '🧠 L’essentiel': ['🧠 The key points', '🧠 Lo esencial', '🧠 Das Wichtigste', '🧠 L’essenziale', '🧠 O essencial'],
+    '📚 La fiche de cours': ['📚 The lesson sheet', '📚 La ficha del curso', '📚 Das Lernblatt', '📚 La scheda del corso', '📚 A ficha da aula'],
+    '📌 Les règles des exercices': ['📌 Rules from the exercises', '📌 Las reglas de los ejercicios', '📌 Die Regeln aus den Übungen', '📌 Le regole degli esercizi', '📌 As regras dos exercícios'],
     '✏️ Des exemples': ['✏️ Examples', '✏️ Ejemplos', '✏️ Beispiele', '✏️ Esempi', '✏️ Exemplos'],
     '🤖 Plumo t’explique avec ses mots': ['🤖 Plumo explains it in his own words', '🤖 Plumo te lo explica con sus palabras', '🤖 Plumo erklärt es mit seinen Worten', '🤖 Plumo te lo spiega con parole sue', '🤖 O Plumo explica-te por palavras dele'],
     '✨ Explique-moi la leçon': ['✨ Explain the lesson to me', '✨ Explícame la lección', '✨ Erklär mir die Lektion', '✨ Spiegami la lezione', '✨ Explica-me a lição'],
@@ -40,10 +42,18 @@
   function ecran(v){
     const A = api(), c = chapitre(v); if(!c) return A.matieresAccueil();
     const f = fiche(c), esc = A.esc, cle = c.id + '|' + c.cid, n = echanges[cle] || 0, ia = !!M.serveur('lecon.php');
+    const F = window.AMI_COURS && AMI_COURS.get && AMI_COURS.get(c.id + '/' + c.cid, A.base().ui);
     A.poser(A.barre('matiere') + '<main class="coin-anglais lecon-ecran"><h2>' + tx('📖 Je n’ai pas compris la leçon') + '</h2>' +
       '<p class="lecon-chapitre"><strong>' + esc(c.ch && c.m.ic || '') + ' ' + esc(c.nom) + '</strong> · ' + esc(c.matiere) + ' · ' + esc(f.niveau) + '</p>' +
       '<p class="pieges-intro">' + tx('Pas compris en classe ? Pas grave : Plumo reprend la leçon tranquillement, à ton rythme.') + '</p>' +
-      '<section class="lecon-bloc"><h3>' + tx('🧠 L’essentiel') + '</h3><ul>' + f.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></section>' +
+      // v10.19 : quand le chapitre a une fiche de cours rédigée, elle passe en premier (l'essentiel, un exemple corrigé, la méthode, les pièges) ;
+      // les règles tirées des questions suivent, en complément.
+      (F ? '<section class="lecon-bloc fiche-cours" lang="' + esc(F.lang || 'fr') + '"><h3>' + tx('📚 La fiche de cours') + ' : ' + esc(F.titre) + '</h3><ul>' + F.essentiel.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
+        (F.exemple ? '<h4>' + tx('✏️ Exemple corrigé') + '</h4><p><strong>' + esc(F.exemple.enonce) + '</strong></p><ol>' + F.exemple.etapes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') +
+        (F.methode && F.methode.length ? '<h4>' + tx('🧭 Méthode') + '</h4><ul>' + F.methode.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+        (F.pieges && F.pieges.length ? '<h4>' + tx('⚠️ Pièges') + '</h4><ul>' + F.pieges.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
+        (F.vanne ? '<p class="vanne-fiche">🦜 ' + esc(F.vanne) + '</p>' : '') + '</section>' : '') +
+      '<section class="lecon-bloc"><h3>' + (F ? tx('📌 Les règles des exercices') : tx('🧠 L’essentiel')) + '</h3><ul>' + f.points.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul></section>' +
       (f.exemples.length ? '<section class="lecon-bloc"><h3>' + tx('✏️ Des exemples') + '</h3><ul>' + f.exemples.map(e => '<li>' + esc(e.q) + ' → <strong>' + esc(e.r) + '</strong></li>').join('') + '</ul></section>' : '') +
       '<section class="lecon-bloc lecon-ia"><h3>' + tx('🤖 Plumo t’explique avec ses mots') + '</h3>' +
         (ia ? '<p><button class="moyen plein" data-a="lecon-ia" data-v="' + esc(cle) + '">' + tx('✨ Explique-moi la leçon') + '</button></p><div id="lecon-ia-texte" aria-live="polite"></div>' +

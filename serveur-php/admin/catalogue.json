@@ -1996,6 +1996,20 @@
     ]
    ],
    [
+    "ang-6e-compl",
+    "Anglais 6e : articles, premiers prétérits, contes et légendes",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "ang-5e-compl",
+    "Anglais 5e : intensité, condition (if), discours indirect",
+    [
+     "5e"
+    ]
+   ],
+   [
     "ecrire",
     "Écrire en anglais : l’expression écrite (B1 → B2)",
     [
@@ -2371,6 +2385,97 @@
     ]
    ],
    [
+    "ses-t-croissance",
+    "Tle : sources et défis de la croissance économique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-commerce",
+    "Tle : commerce international et internationalisation de la production",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-chomage",
+    "Tle : comment lutter contre le chômage ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-europe",
+    "Tle : politiques économiques dans le cadre européen",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-structure",
+    "Tle : la structure de la société française actuelle",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-mobilite",
+    "Tle : la mobilité sociale",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-travail",
+    "Tle : les mutations du travail et de l’emploi",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-engagement",
+    "Tle : l’engagement politique dans les sociétés démocratiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-environnement",
+    "Tle : quelle action publique pour l’environnement ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-p-marches",
+    "1re : marchés concurrentiels, imparfaits et défaillances",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-p-financement",
+    "1re : financement de l’économie et monnaie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-p-socialisation",
+    "1re : socialisation, liens sociaux et déviance",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-p-opinion",
+    "1re : opinion publique, vote, risques et entreprises",
+    [
+     "1re"
+    ]
+   ],
+   [
     "cours-ses",
     "SES 1re-Tle : marché, monnaie, croissance, socialisation, chômage, action publique",
     [
@@ -2393,6 +2498,83 @@
     "Espace, mémoire, patrimoine, environnement",
     [
      "Tle"
+    ]
+   ],
+   [
+    "hg-t-conquete",
+    "Tle · thème 1 : de nouveaux espaces de conquête (non évaluable à l’écrit en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-t-guerre",
+    "Tle · thème 2 : faire la guerre, faire la paix (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-t-memoires",
+    "Tle · thème 3 : histoire et mémoires (non évaluable à l’écrit en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-t-patrimoine",
+    "Tle · thème 4 : identifier, protéger et valoriser le patrimoine (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-t-environnement",
+    "Tle · thème 5 : l’environnement, entre exploitation et protection (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-t-connaissance",
+    "Tle · thème 6 : l’enjeu de la connaissance (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-p-democratie",
+    "1re · thème 1 : comprendre un régime politique, la démocratie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg-p-puissances",
+    "1re · thème 2 : analyser les dynamiques des puissances internationales",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg-p-frontieres",
+    "1re · thème 3 : étudier les divisions politiques du monde, les frontières",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg-p-information",
+    "1re · thème 4 : s’informer, un regard critique sur les sources",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg-p-religions",
+    "1re · thème 5 : analyser les relations entre États et religions",
+    [
+     "1re"
     ]
    ],
    [

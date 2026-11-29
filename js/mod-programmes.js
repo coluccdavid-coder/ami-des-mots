@@ -45,9 +45,15 @@
     const A = api(), n = A.carnetDe ? A.carnetDe(prog).length : 0; if(!n) return '';
     return M.carte('carnet-erreurs', prog, '🎯', A.esc(titre ? titre.replace('{0}', n) : tx('🎯 Mes erreurs ({0})', n)).replace(/^🎯 /, ''), A.esc(sous || tx('Les questions ratées de ce programme : elles reviennent jusqu’à ce qu’elles soient maîtrisées')));
   }
+  const pile = [];
+  // Où mène la flèche ← d'un écran de pays : au programme précédent s'il y en a un, sinon à l'écran donné.
+  const retour = defaut => pile.length ? 'programme-retour' : defaut;
   const avant = { gb:M.actions['gb-programme'], pays:M.actions['pays-choisir'] };
   Object.assign(M.actions, {
-    'programme-pays':v => { choisir(v); return ouvrir(); },
+    // v10.21 : la flèche ← (et le retour du navigateur) d'un écran de pays ramène au programme d'où l'on vient par les onglets,
+    // au lieu de tourner en rond sur le même pays ou de repartir sur l'écran d'ouverture.
+    'programme-pays':v => { const avant = courant(); if(choisir(v)){ const id = courant(); if(id === 'fr') pile.length = 0; else if(id !== avant){ const k = pile.indexOf(id); if(k >= 0) pile.length = k; else pile.push(avant); } } return ouvrir(); },
+    'programme-retour':() => { const p = pile.pop(); if(p) choisir(p); return ouvrir(); },
     'matieres':() => ouvrir(),
     'gb-programme':v => { choisir(v === 'gb' ? 'uk' : 'fr'); return ouvrir(); },
     // L'ancien écran « Choisis ton pays » garde son comportement (fiche du pays), en réglant aussi le programme.
@@ -56,7 +62,7 @@
     'pays-ecran-uk':() => { choisir('uk'); return M.actions['pays-ecran'] ? M.actions['pays-ecran']() : ouvrir(); },
     'pays-gb':() => { choisir('uk'); return ouvrir(); }
   });
-  window.AMI_PROGRAMMES = { courant, choisir, ouvrir, onglets, carteErreurs, programmeDe, liste:() => ids().map(id => ({ id, nom:nom(id), drapeau:drapeau(id) })) };
+  window.AMI_PROGRAMMES = { courant, choisir, ouvrir, onglets, retour, carteErreurs, programmeDe, liste:() => ids().map(id => ({ id, nom:nom(id), drapeau:drapeau(id) })) };
   // La page d'accueil est dessinée avant ce module : on la redessine pour que « Mon programme » propose tous les pays.
   try{ const app = document.getElementById('app'); if(app && app.dataset.ecran === 'bienvenue' && api() && api().bienvenue) api().bienvenue(); }catch(e){}
 })();

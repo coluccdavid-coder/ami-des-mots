@@ -1,6 +1,6 @@
 {
   "name": "ami-des-mots",
-  "version": "10.11.0",
+  "version": "10.24.0",
   "private": true,
   "description": "Ami des mots — un jeu pour apprendre des mots en images.",
   "scripts": {
@@ -12,6 +12,7 @@
     "publication": "node outils/verifier-publication.js"
   },
   "devDependencies": {
+    "esbuild": "0.25.12",
     "jsdom": "24.1.3"
   },
   "engines": {

@@ -286,14 +286,17 @@
     'Comment les pouvoirs publics peuvent-ils lutter contre le chômage ?',
     'Quels sont les fondements du commerce international ?',
     'Comment la mobilité sociale peut-elle s’expliquer ?',
-    'Dans quelle mesure l’action des pouvoirs publics permet-elle de réduire les inégalités ?'
+    // v10.23 : la justice sociale ne fait pas partie des questionnements évaluables en 2027 : sujet remplacé par l’environnement.
+    'Dans quelle mesure les instruments de l’action publique permettent-ils de faire face aux problèmes environnementaux ?'
   ];
   const HGGSP_DISS = [
     'Faire la paix : un défi permanent depuis 1945 ?',
-    'Les océans, des espaces de conquête et de rivalités depuis les années 1960.',
-    'Histoire et mémoires de la Seconde Guerre mondiale en France depuis 1945.',
+    // v10.24 : thèmes 1 et 3 non évaluables à l’écrit en 2027 (rotation des années impaires) : remplacés par les thèmes 2 et 6.
+    'La guerre a-t-elle changé de visage depuis 1945 ?',
+    'La connaissance, un enjeu de puissance depuis le XXe siècle.',
     'Le patrimoine, un enjeu de tensions et de rivalités.',
-    'L’environnement, un enjeu des relations internationales depuis 1972.'
+    'L’environnement, un enjeu des relations internationales depuis 1972.',
+    'Le cyberespace, entre conflictualité et coopération.'
   ];
   // Études critiques : textes officiels historiques, extraits exacts et courts.
   const HGGSP_ETUDES = [
@@ -307,21 +310,24 @@
   const PHILO_DISS = ['La science doit-elle être utile ?', 'L’artiste sait-il ce qu’il fait ?', 'Peut-on être libre sans les autres ?', 'Le travail nous rend-il meilleurs ?',
     'La vérité est-elle toujours bonne à dire ?', 'Faut-il craindre la technique ?', 'Le bonheur est-il une affaire privée ?', 'Peut-on se connaître soi-même ?',
     'L’État est-il l’ennemi de la liberté ?', 'Avons-nous des devoirs envers la nature ?', 'Le langage trahit-il la pensée ?', 'Une croyance peut-elle être raisonnable ?'];
+  // v10.22 : sujets rédigés de spécialité avec corrigé (js/mod-spe-sujets.js), proposés dans « Ma copie ».
+  function sujetsSpe(quoi, r){ const S = window.SUJETS_SPE && window.SUJETS_SPE.SORTES[quoi]; if(!S || !S.length) return [];
+    const x = S[Math.floor(r() * S.length)]; return [{ key:'spe:' + x.id, sorte:quoi, titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }]; }
   const P = {
-    'spe-maths':{ titre:'Spécialité mathématiques', duree:'4 h', officiel:'4 exercices (5 + 5 + 4 + 6 points), calculatrice autorisée',
-      faire:r => [speProba(r), speVF(r), speEspace(r), speAnalyse(r)], matiere:'maths' },
-    'spe-pc':{ titre:'Spécialité physique-chimie', duree:'3 h 30', officiel:'3 exercices (11 + 5 + 4 points)',
-      faire:r => [pcHarpe(r), pcNickel(r), pcAspirine(r)], matiere:'physique', nonNote:'Au vrai sujet, les démarches et les schémas se rédigent : l’appli vérifie les résultats.' },
-    'spe-svt':{ titre:'Spécialité SVT', duree:'3 h 30', officiel:'Exercice 1 : question de synthèse (7 pts) · exercice 2 : documents (8 pts)',
-      faire:r => [exoQS('Connaissances pour la synthèse', 7, 'Thème : système nerveux, stress, immunité, génétique, climat.', SVT_COURS, r, 6), svtDatation(r)], matiere:'svt',
+    'spe-maths':{ titre:'Spécialité mathématiques', duree:'4 h', officiel:'4 exercices indépendants de 4 à 8 points, dont 2 points de maîtrise de la langue (session 2027) ; calculatrice autorisée en mode examen',
+      faire:r => [speProba(r), speVF(r), speEspace(r), speAnalyse(r)], ecrits:r => sujetsSpe('spemaths', r), matiere:'maths' },
+    'spe-pc':{ titre:'Spécialité physique-chimie', duree:'3 h 30', officiel:'Partie écrite : 3 exercices indépendants, sur 20 dont 2 points de maîtrise de la langue (×0,8) · partie pratique 1 h sur 20 (×0,2)',
+      faire:r => [pcHarpe(r), pcNickel(r), pcAspirine(r)], ecrits:r => sujetsSpe('spepc', r), matiere:'physique', nonNote:'Au vrai sujet, les démarches et les schémas se rédigent : l’appli vérifie les résultats.' },
+    'spe-svt':{ titre:'Spécialité SVT', duree:'3 h 30', officiel:'Partie écrite sur 15 (session 2027) : exercice 1 (6 pts) · exercice 2 sur documents (7 pts) · maîtrise de la langue (2 pts) · ECE 1 h sur 5',
+      faire:r => [exoQS('Connaissances pour la synthèse', 6, 'Thème : système nerveux, stress, immunité, génétique, climat.', SVT_COURS, r, 6), svtDatation(r)], ecrits:r => sujetsSpe('spesvt', r), matiere:'svt',
       nonNote:'Synthèse rédigée à faire sur papier, par exemple : « Montrez comment le système nerveux permet une réaction de fuite efficace face à un danger. »' },
-    'spe-ses':{ titre:'Spécialité SES', duree:'4 h', officiel:'Dissertation OU épreuve composée (4 + 6 + 10 points)',
+    'spe-ses':{ titre:'Spécialité SES', duree:'4 h', officiel:'Dissertation (dossier de 3 ou 4 documents) OU épreuve composée (3,5 + 5,5 + 9 points), 2 points de maîtrise de la langue (session 2027)',
       faire:r => [exoQS('Partie 1 · Mobilisation des connaissances', 4, '', SES_P1, r, 3), sesDocument(r), exoQS('Partie 3 · Raisonnement sur dossier documentaire', 10, 'Sujet : montrez que les politiques de soutien de la demande peuvent lutter contre le chômage conjoncturel.', SES_P3, r, 4)], matiere:'histoire',
       // v8.6 : deux sujets de dissertation à rédiger dans l'appli (au bac, un dossier documentaire accompagne le sujet).
       ecrits:r => tirer(r, SES_DISS, 2).map(sujet => ({ key:'ses:' + SES_DISS.indexOf(sujet), sorte:'ses', titre:'Dissertation de SES', sujet, duree:240,
         texteSujet:'Sujet d’entraînement : au bac, un dossier de trois à quatre documents (textes, tableaux, graphiques) accompagne le sujet. Ici, appuie-toi sur tes connaissances et sur des exemples chiffrés que tu connais.' })),
       nonNote:'Dissertation possible : « Les ressources et configurations familiales suffisent-elles à expliquer la mobilité sociale ? » — tu peux aussi rédiger une dissertation de SES dans l’appli.' },
-    'spe-hggsp':{ titre:'Spécialité HGGSP', duree:'4 h', officiel:'Dissertation (10 pts) + étude critique de document (10 pts)',
+    'spe-hggsp':{ titre:'Spécialité HGGSP', duree:'4 h', officiel:'Dissertation (un sujet au choix parmi deux) + étude critique d’un ou deux documents sur un autre thème ; thèmes 2, 4, 5 et 6 de terminale évaluables en 2027',
       faire:r => [exoQS('Connaissances et méthode', 20, 'Thèmes : guerre et paix, environnement, patrimoine, connaissance, mémoires, océans et espace.', HGGSP, r, 8)], matiere:'histoire',
       // v8.6 : comme le jour J, une dissertation ET une étude critique de document, à rédiger dans l'appli.
       ecrits:r => { const d = un(r, HGGSP_DISS), e = un(r, HGGSP_ETUDES);

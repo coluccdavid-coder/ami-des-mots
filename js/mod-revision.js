@@ -41,6 +41,7 @@
     'Une nouvelle version d’Ami des mots est prête.':['A new version of Ami des mots is ready.', 'Hay una nueva versión de Ami des mots lista.', 'Eine neue Version von Ami des mots ist bereit.', 'Una nuova versione di Ami des mots è pronta.', 'Uma nova versão do Ami des mots está pronta.'],
     'Mettre à jour':['Update', 'Actualizar', 'Aktualisieren', 'Aggiorna', 'Atualizar'],
     'Plus tard':['Later', 'Más tarde', 'Später', 'Più tardi', 'Mais tarde'],
+    'Pourquoi pas les autres propositions ?':['Why not the other options?', '¿Por qué no las otras opciones?', 'Warum nicht die anderen Antworten?', 'Perché non le altre risposte?', 'Porque não as outras opções?'],
     'Valider':['Check', 'Comprobar', 'Prüfen', 'Verifica', 'Validar'],
     'Je ne sais pas : montre les choix':['I don’t know: show the choices', 'No lo sé: muestra las opciones', 'Ich weiß es nicht: Zeig die Auswahl', 'Non lo so: mostra le scelte', 'Não sei: mostra as opções'],
     'Réponse écrite juste : +1 plume bonus !':['Written answer correct: +1 bonus feather!', 'Respuesta escrita correcta: ¡+1 pluma extra!', 'Schriftliche Antwort richtig: +1 Bonusfeder!', 'Risposta scritta giusta: +1 piuma bonus!', 'Resposta escrita certa: +1 pena de bónus!'],

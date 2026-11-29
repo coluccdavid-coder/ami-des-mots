@@ -164,6 +164,9 @@
   // v10.10 : la partie rédigée du bac blanc ST2S : un sujet tiré au sort, avec son corrigé et son barème (js/mod-st2s-sujets.js).
   function sujetsST2S(quoi, r){ const S = window.SUJETS_ST2S && window.SUJETS_ST2S[quoi]; if(!S || !S.length) return [];
     const x = S[Math.floor(r() * S.length)]; return [{ key:'st2s:' + x.id, sorte:quoi.toLowerCase(), titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }]; }
+  // v10.18 : partie rédigée du bac blanc STMG et STI2D : un sujet tiré au sort, avec corrigé et barème (js/mod-techno-sujets.js).
+  function sujetsTechno(quoi, r){ const S = window.SUJETS_TECHNO && window.SUJETS_TECHNO.SORTES[quoi]; if(!S || !S.length) return [];
+    const x = S[Math.floor(r() * S.length)]; return [{ key:'techno:' + x.id, sorte:quoi, titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }]; }
   function banqueST2S(ids, r, nGen = 0){
     const m = window.MATIERES && MATIERES.trouver('st2s'); if(!m) return ST2S;
     const l = m.chapitres.filter(c => ids.includes(c.id)).flatMap(c => c.banque || []);
@@ -216,17 +219,18 @@
     'spe-arts-danse':{ titre:'Spécialité arts · danse', duree:'3 h 30', officiel:'Partie écrite + partie pratique', faire:r => [bloc('Notions et repères', 20, '', DANSE, r, 3)], matiere:'histoire' },
     'spe-bioeco':{ titre:'Spécialité biologie-écologie', duree:'3 h 30', officiel:'Exercices sur documents', faire:r => [bloc('Écologie et agronomie', 20, '', BIOECO, r, 6)], matiere:'svt' },
     'spe-eppcs':{ titre:'Spécialité EPPCS (sport)', duree:'3 h 30', officiel:'Partie écrite + évaluation pratique', faire:r => [bloc('Physiologie, entraînement et culture sportive', 20, '', EPPCS, r, 6)], matiere:'svt' },
-    'spe-latin':{ titre:'Spécialité LLCA latin', duree:'3 h 30', officiel:'Traduction, commentaire et culture', faire:r => [bloc('Langue et culture latines', 20, '', LATIN, r, 5)], matiere:'francais' },
-    'spe-grec':{ titre:'Spécialité LLCA grec', duree:'3 h 30', officiel:'Traduction, commentaire et culture', faire:r => [bloc('Langue et culture grecques', 20, '', GREC, r, 4)], matiere:'francais' },
+    'spe-latin':{ titre:'Spécialité LLCA latin', duree:'4 h', officiel:'Traduction, commentaire et culture', faire:r => [bloc('Langue et culture latines', 20, '', LATIN, r, 5)], matiere:'francais' },
+    'spe-grec':{ titre:'Spécialité LLCA grec', duree:'4 h', officiel:'Traduction, commentaire et culture', faire:r => [bloc('Langue et culture grecques', 20, '', GREC, r, 4)], matiere:'francais' },
     'spe-espagnol':{ titre:'Spécialité LLCER espagnol', duree:'3 h 30', officiel:'Synthèse (16 pts) + traduction (4 pts)', faire:r => [bloc('Traduction, faux amis et grammaire', 20, 'Traduis ou choisis le bon sens.', ES, r, 6)], matiere:'anglais', nonNote:'Synthèse d’environ 500 mots en espagnol, à faire sur papier.' },
     'spe-allemand':{ titre:'Spécialité LLCER allemand', duree:'3 h 30', officiel:'Synthèse (16 pts) + traduction (4 pts)', faire:r => [bloc('Traduction, faux amis et grammaire', 20, 'Traduis ou choisis le bon sens.', DE, r, 6)], matiere:'anglais', nonNote:'Synthèse d’environ 500 mots en allemand, à faire sur papier.' },
     'spe-italien':{ titre:'Spécialité LLCER italien', duree:'3 h 30', officiel:'Synthèse (16 pts) + traduction (4 pts)', faire:r => [bloc('Traduction, faux amis et grammaire', 20, 'Traduis ou choisis le bon sens.', IT, r, 5)], matiere:'anglais', nonNote:'Synthèse d’environ 500 mots en italien, à faire sur papier.' },
     'spe-portugais':{ titre:'Spécialité LLCER portugais', duree:'3 h 30', officiel:'Synthèse (16 pts) + traduction (4 pts)', faire:r => [bloc('Traduction, faux amis et grammaire', 20, 'Traduis ou choisis le bon sens.', PT, r, 4)], matiere:'anglais', nonNote:'Synthèse d’environ 500 mots en portugais, à faire sur papier.' },
     'spe-amc':{ titre:'Spécialité anglais monde contemporain', duree:'3 h 30', officiel:'Synthèse (16 pts) + traduction ou transposition (4 pts)', faire:r => [bloc('Vocabulaire et thématiques', 20, '', AMC, r, 4)], matiere:'anglais', nonNote:'Synthèse d’environ 500 mots en anglais, à faire sur papier.' },
     // Bac technologique : deux épreuves de spécialité par série (coefficient 16 chacune).
-    'tech-stmg-msgn':{ titre:'STMG · management, sciences de gestion et numérique', duree:'4 h', officiel:'Étude de gestion', faire:r => [stmgGestion(r)], matiere:'maths' },
-    'tech-stmg-droit':{ titre:'STMG · droit et économie', duree:'4 h', officiel:'Économie + droit', faire:r => [bloc('Droit et économie', 20, '', DROIT_ECO, r, 6)], matiere:'histoire' },
-    'tech-sti2d':{ titre:'STI2D · ingénierie + physique-chimie et maths', duree:'4 h + 3 h', officiel:'2I2D et physique-chimie-maths', faire:r => [sti2d(r)], matiere:'physique' },
+    'tech-stmg-msgn':{ titre:'STMG · management, sciences de gestion et numérique', duree:'4 h', officiel:'Plusieurs dossiers (documents et questions) sur l’enseignement commun de terminale ; 20 points dont 2 de maîtrise de la langue', faire:r => [stmgGestion(r)], ecrits:r => sujetsTechno('msgn', r), matiere:'maths' },
+    'tech-stmg-droit':{ titre:'STMG · droit et économie', duree:'4 h', officiel:'Deux parties indépendantes de 10 points (juridique, puis économique), chacune un dossier de documents ; maîtrise de la langue : 1,5 point en droit, 0,5 point en économie', faire:r => [bloc('Droit et économie', 20, '', DROIT_ECO, r, 6)], ecrits:r => sujetsTechno('droiteco', r), matiere:'histoire' },
+    'tech-sti2d':{ titre:'STI2D · ingénierie, innovation et développement durable (2I2D)', duree:'3 h 30', officiel:'Partie écrite : analyse d’un produit pluritechnologique (matière, énergie, information), puis une problématique de l’enseignement spécifique choisi ; 20 points dont 2 de maîtrise de la langue (une partie pratique s’ajoute au vrai bac)', faire:r => [sti2d(r)], ecrits:r => sujetsTechno('i2d', r), matiere:'physique' },
+    'tech-sti2d-pcm':{ titre:'STI2D · physique-chimie et mathématiques', duree:'3 h', officiel:'Trois à cinq exercices indépendants : 5,5 points de mathématiques, 12,5 points de physique-chimie, 2 points de maîtrise de la langue', faire:r => [sti2d(r)], ecrits:r => sujetsTechno('pcm', r), matiere:'physique' },
     // v10.8 : conforme à la note de service du 11-09-2026 (session 2027) : CBPH 4 h (chimie ≈ 1 h, coef. 3 ; BPH ≈ 3 h, coef. 13)
     // et STSS 3 h (5 + 13 + 2 points). Les questions viennent de la matière ST2S (js/mat-st2s*.js).
     'tech-st2s':{ titre:'ST2S · chimie, biologie et physiopathologie humaines (CBPH)', duree:'4 h', officiel:'Partie chimie (≈ 1 h, coefficient 3, deux exercices) + partie biologie et physiopathologie humaines (≈ 3 h, coefficient 13, cas clinique et documents) ; 2 points sur 20 de maîtrise de la langue dans chaque partie', faire:r => [bloc('Partie chimie (≈ 1 h)', 4, '', banqueST2S(['st2s-chimie', 'st2s-pcs'], r), r, 4), bloc('Partie biologie et physiopathologie humaines (≈ 3 h)', 16, '', banqueST2S(['st2s-milieu', 'st2s-immuno', 'st2s-repro', 'st2s-genes'], r), r, 10)], ecrits:r => sujetsST2S('CBPH', r), matiere:'st2s' },
@@ -242,11 +246,11 @@
   for(const id of GENERALES) E.BLANCS['tle-' + id] = { titre:P[id].titre, ic:'🎒', niveau:'Tle', epreuves:[[id, 1]], tle:true };
   // Bac technologique : par série, les deux spécialités (coefficient 16) + la philosophie (coefficient 4 en voie technologique).
   E.SERIES_TECHNO = {
-    stmg:['STMG', ['tech-stmg-msgn', 'tech-stmg-droit']], sti2d:['STI2D', ['tech-sti2d']], st2s:['ST2S', ['tech-st2s', 'tech-st2s-stss']], stl:['STL', ['tech-stl']],
+    stmg:['STMG', ['tech-stmg-msgn', 'tech-stmg-droit']], sti2d:['STI2D', ['tech-sti2d', 'tech-sti2d-pcm']], st2s:['ST2S', ['tech-st2s', 'tech-st2s-stss']], stl:['STL', ['tech-stl']],
     std2a:['STD2A', ['tech-std2a']], sthr:['STHR', ['tech-sthr']], s2tmd:['S2TMD', ['tech-s2tmd']]
   };
   for(const [k, [nom, eps]] of Object.entries(E.SERIES_TECHNO))
     E.BLANCS['techno-' + k] = { titre:'Bac techno ' + nom + ' blanc', ic:'🛠️', niveau:'Tle', techno:true, epreuves:eps.map(id => [id, 16]).concat(E.EPREUVES.philo ? [['philo', 4]] : []),
       bilan:'Au vrai bac technologique, chaque série a deux épreuves de spécialité (coefficient 16 chacune), plus la philosophie, le français, le grand oral et le contrôle continu.' };
-  E._test.plus = { stmgGestion, sti2d, stl, sthr };
+  E._test.plus = { stmgGestion, sti2d, stl, sthr, sujetsTechno };
 })();

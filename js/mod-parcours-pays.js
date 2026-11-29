@@ -40,6 +40,12 @@
     'Questions écrites dans la langue du pays. Ta classe choisit la partie collège ou lycée.':['Questions written in the country’s language. Your year group picks the lower or upper secondary part.', 'Preguntas escritas en el idioma del país. Tu curso elige la parte de ESO o de Bachillerato.', 'Fragen in der Landessprache. Deine Klasse wählt den Teil Sekundarstufe I oder Oberstufe.', 'Domande scritte nella lingua del paese. La tua classe sceglie la parte media o superiore.', 'Perguntas escritas na língua do país. A tua turma escolhe a parte do básico ou do secundário.'],
     '▶ S’entraîner ({0})':['▶ Practise ({0})', '▶ Practicar ({0})', '▶ Üben ({0})', '▶ Allenati ({0})', '▶ Praticar ({0})'],
     '📅 Trimestres et contrôles':['📅 Terms and tests', '📅 Trimestres y controles', '📅 Trimester und Tests', '📅 Trimestri e verifiche', '📅 Períodos e testes'],
+    '🔢 Maths en allemand':['🔢 Maths in German', '🔢 Matemáticas en alemán', '🔢 Mathe auf Deutsch', '🔢 Matematica in tedesco', '🔢 Matemática em alemão'],
+    '🔢 Maths en italien':['🔢 Maths in Italian', '🔢 Matemáticas en italiano', '🔢 Mathe auf Italienisch', '🔢 Matematica in italiano', '🔢 Matemática em italiano'],
+    '🔢 Maths en espagnol':['🔢 Maths in Spanish', '🔢 Matemáticas en español', '🔢 Mathe auf Spanisch', '🔢 Matematica in spagnolo', '🔢 Matemática em espanhol'],
+    '🔢 Maths en portugais':['🔢 Maths in Portuguese', '🔢 Matemáticas en portugués', '🔢 Mathe auf Portugiesisch', '🔢 Matematica in portoghese', '🔢 Matemática em português'],
+    '🔢 Maths en anglais':['🔢 Maths in English', '🔢 Matemáticas en inglés', '🔢 Mathe auf Englisch', '🔢 Matematica in inglese', '🔢 Matemática em inglês'],
+    '🔢 Maths dans la langue du pays':['🔢 Maths in the country’s language', '🔢 Matemáticas en la lengua del país', '🔢 Mathe in der Landessprache', '🔢 Matematica nella lingua del paese', '🔢 Matemática na língua do país'],
     '🔢 Maths dans ma langue':['🔢 Maths in my language', '🔢 Matemáticas en mi idioma', '🔢 Mathe in meiner Sprache', '🔢 Matematica nella mia lingua', '🔢 Matemática na minha língua'],
     '{0} questions de ta classe, dans la langue du pays, avec les vannes de Plumo':['{0} questions for your year group, in the country’s language, with Plumo’s teasing', '{0} preguntas de tu curso, en el idioma del país, con las bromas de Plumo', '{0} Fragen für deine Klasse, in der Landessprache, mit Plumos Sprüchen', '{0} domande della tua classe, nella lingua del paese, con le battute di Plumo', '{0} perguntas da tua turma, na língua do país, com as piadas do Plumo'],
     'Le programme anglais complet, de Year 6 à l’A level : matières, chapitres, étoiles.':['The full English curriculum, Year 6 to A level: subjects, topics, stars.', 'El programa inglés completo, de Year 6 al A level: asignaturas, temas, estrellas.', 'Der komplette englische Lehrplan, von Year 6 bis A level: Fächer, Themen, Sterne.', 'Il programma inglese completo, dallo Year 6 all’A level: materie, capitoli, stelle.', 'O programa inglês completo, do Year 6 ao A level: disciplinas, capítulos, estrelas.'],
@@ -71,7 +77,7 @@
     const blancs = (B()[id] || []).map(b => '<button class="carte-anglais" data-a="pays-blanc" data-v="' + esc(b.id) + '"><span class="ic">📝</span><strong>' + esc(b.titre) + '</strong><small>' + esc(tx('{0} questions · {1} min · dans la langue du pays, sans vanne, corrigé à la fin', b.n, b.minutes)) +
       (nt[b.id] ? ' · ' + esc(tx('Meilleure note : {0}', noteDe(Math.round(nt[b.id].best * b.n), b.n, b.bareme))) : '') + '</small></button>').join('');
     const P = window.AMI_PROGRAMMES;
-    A.poser(A.barre(P && A.CONFIG && A.CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'matieres') + '<main class="coin-anglais pays-ecran"><h2>' + s.drapeau + ' ' + esc(s.nom) + '</h2>' + (P ? P.onglets(id) : '') +
+    A.poser(A.barre(P ? P.retour(A.CONFIG && A.CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') : 'matieres') + '<main class="coin-anglais pays-ecran"><h2>' + s.drapeau + ' ' + esc(s.nom) + '</h2>' + (P ? P.onglets(id) : '') +
       '<h3>' + esc(tx('Ma classe')) + '</h3><div class="ma-classe pays-classes">' + s.classes.map(([nom, eq], i) => '<button class="petit-bouton' + (eq === niv ? ' actif' : '') + '" data-a="pays-classe" data-v="' + i + '" aria-pressed="' + (eq === niv) + '">' + esc(nom) + ' <small>' + esc(tx('≈ {0} en France', eq)) + '</small></button>').join('') + '</div>' +
       matieres(id, s, niv) + (P ? '<div class="cartes-anglais">' + P.carteErreurs(id) + '</div>' : '') +
       '<h3>' + esc(tx('Mes examens')) + '</h3>' + s.examens.map(fiche).join('') +
@@ -83,7 +89,9 @@
   const gbNiveau = nom => { const m = /Year (\d+)/.exec(nom || ''); return m ? 'Y' + m[1] : null; };
   function matieres(id, s, niv){
     const A = api(), esc = A.esc, Ms = window.MATIERES, l = (s.matieres || []).map(x => Ms && Ms.trouver(x)).filter(Boolean);
-    const maths = window.MATHS && MATHS.NIVEAUX.includes(niv) && id !== 'fr' ? M.carte('pays-maths', '', '🔢', esc(tx('🔢 Maths dans ma langue')).replace(/^🔢 /, ''), esc(tx('{0} questions de ta classe, dans la langue du pays, avec les vannes de Plumo', 20))) : '';
+    // v10.13 : le titre dit dans quelle langue sont les maths (« dans ma langue » laissait croire au français).
+    const LANGUE_PAYS = { de:'🔢 Maths en allemand', it:'🔢 Maths en italien', es:'🔢 Maths en espagnol', pt:'🔢 Maths en portugais', uk:'🔢 Maths en anglais', us:'🔢 Maths en anglais' };
+    const maths = window.MATHS && MATHS.NIVEAUX.includes(niv) && id !== 'fr' ? M.carte('pays-maths', '', '🔢', esc(tx(LANGUE_PAYS[id] || '🔢 Maths dans la langue du pays')).replace(/^🔢 /, ''), esc(tx('{0} questions de ta classe, dans la langue du pays, avec les vannes de Plumo', 20))) : '';
     const gb = id === 'uk' && window.ENGLAND && M.actions['gb-programme'] ? M.carte('pays-gb', '', '🏴', 'England curriculum', esc(tx('Le programme anglais complet, de Year 6 à l’A level : matières, chapitres, étoiles.'))) +
       M.carte('pays-gb-mocks', '', '📝', 'Mocks', esc(tx('SATs, GCSE et A level blancs, et les sujets jumeaux 2026.'))) : '';
     if(!l.length && !maths && !gb) return '';
