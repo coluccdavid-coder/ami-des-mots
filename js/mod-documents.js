@@ -239,6 +239,7 @@
 
   M.textes({
     '📄 Études de documents ({0})':['📄 Document studies ({0})', '📄 Estudios de documentos ({0})', '📄 Dokumentanalysen ({0})', '📄 Analisi di documenti ({0})', '📄 Estudos de documentos ({0})'],
+    'Un texte ou des mesures, puis des questions : apprends à lire un document.':['A text or measurements, then questions: learn to read a document.', 'Un texto o unas medidas y luego preguntas: aprende a leer un documento.', 'Ein Text oder Messwerte, dann Fragen: Lerne, ein Dokument zu lesen.', 'Un testo o delle misure, poi domande: impara a leggere un documento.', 'Um texto ou medições, depois perguntas: aprende a ler um documento.'],
     'Un texte ou des mesures, puis des questions : comme au brevet et au bac.':['A text or measurements, then questions: just like in exams.', 'Un texto o unas medidas y luego preguntas: como en los exámenes.', 'Ein Text oder Messwerte, dann Fragen: wie in der Prüfung.', 'Un testo o delle misure, poi domande: come all’esame.', 'Um texto ou medições, depois perguntas: como nos exames.'],
     '📄 Études de documents':['📄 Document studies', '📄 Estudios de documentos', '📄 Dokumentanalysen', '📄 Analisi di documenti', '📄 Estudos de documentos'],
     'Lis le document, puis réponds : la réponse est souvent dans le texte, ou se calcule à partir de lui.':['Read the document, then answer: the answer is often in the text, or can be worked out from it.', 'Lee el documento y responde: la respuesta suele estar en el texto o se calcula a partir de él.', 'Lies das Dokument und antworte: Die Antwort steht oft im Text oder lässt sich daraus berechnen.', 'Leggi il documento, poi rispondi: la risposta è spesso nel testo o si calcola a partire da esso.', 'Lê o documento e responde: a resposta está muitas vezes no texto ou calcula-se a partir dele.'],
@@ -271,7 +272,7 @@
         '<div class="actions serrees"><button class="moyen plein" data-a="docs" data-v="' + A.esc(id) + '">' + A.esc(tx('Autres documents')) + '</button></div></main>'); } });
   }
   M.cartes['matiere-ecran'].push(() => { const id = api().etatMatieres().derniere, n = id ? pour(id).length : 0;
-    return n ? '<div class="cartes-anglais">' + M.carte('docs', api().esc(id), '📄', api().esc(tx('📄 Études de documents ({0})', n)).replace(/^📄 /, ''), api().esc(tx('Un texte ou des mesures, puis des questions : comme au brevet et au bac.'))) + '</div>' : ''; });
+    return n ? '<div class="cartes-anglais">' + M.carte('docs', api().esc(id), '📄', api().esc(tx('📄 Études de documents ({0})', n)).replace(/^📄 /, ''), api().esc(tx(['6e', '5e', '4e'].includes(api().etatMatieres().niveau) ? 'Un texte ou des mesures, puis des questions : apprends à lire un document.' : 'Un texte ou des mesures, puis des questions : comme au brevet et au bac.'))) + '</div>' : ''; });
   Object.assign(M.actions, {
     'docs':v => ecran(v),
     'doc-go':v => { const d = DOCS.find(x => x.id === v); return d ? lancer([d], d.matiere) : api().matieresAccueil(); },

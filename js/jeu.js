@@ -93,7 +93,7 @@
   // v6.0 : les nouveautés vivent dans des modules séparés (js/mod-*.js) pour ne plus grossir ce fichier.
   // Un module ajoute des actions (data-a), des cartes dans les écrans, et écoute les réponses ; il passe par AMI_MODULES.api.
   const MODULES = window.AMI_MODULES = Object.assign({ actions:{}, hooks:{ reponse:[], question:[] }, cartes:{ battle:[], matiere:[], parents:[], anglais:[], accueil:[], plus:[] } }, window.AMI_MODULES || {});
-  if(!MODULES.cartes.plus) MODULES.cartes.plus = []; if(!MODULES.cartes.maths) MODULES.cartes.maths = []; if(!MODULES.cartes['matiere-ecran']) MODULES.cartes['matiere-ecran'] = []; if(!MODULES.cartes.officiel) MODULES.cartes.officiel = [];   // v6.65 : cartes dans le coin maths (contrôles du trimestre)
+  if(!MODULES.cartes.plus) MODULES.cartes.plus = []; if(!MODULES.cartes.maths) MODULES.cartes.maths = []; if(!MODULES.cartes['matiere-ecran']) MODULES.cartes['matiere-ecran'] = []; if(!MODULES.cartes.officiel) MODULES.cartes.officiel = []; if(!MODULES.cartes.reglages) MODULES.cartes.reglages = [];   // v10.48 : réglages d’entraînement (réponse écrite)   // v6.65 : cartes dans le coin maths (contrôles du trimestre)
   if(!MODULES.hooks.question) MODULES.hooks.question = [];
   const cartesModules = zone => (MODULES.cartes[zone] || []).map(f => { try{ return f(base.ui) || ''; }catch(e){ return ''; } }).join('');
   // v5.99.3 : textes des écrans dans la langue de l'interface (js/textes-ecrans.js) ; le français reste le français.
@@ -3524,7 +3524,7 @@
         ['fr', 'gb'].map(k => '<button class="moyen' + (progActuel === k ? ' plein' : '') + '" data-a="programme-choix" data-v="' + k + '" aria-pressed="' + (progActuel === k) + '">' + esc(progTx(k)) + '</button>').join('') + '</div></section>' +
       '<div class="reglage reglage-facile"><span><strong>📖 ' + esc(t('facile')) + '</strong><span class="petit">' + esc(t('facile_aide')) + '</span></span><button class="moyen' + (facile() ? ' plein' : '') + '" data-a="facile" aria-pressed="' + facile() + '">' + esc(facile() ? t('oui') : t('non')) + '</button></div>' +
       '<div class="reglage"><span>🔔 ' + esc(t('son')) + '</span><button class="moyen' + (base.son ? ' plein' : '') + '" data-a="son" aria-pressed="' + base.son + '">' + esc(base.son ? t('oui') : t('non')) + '</button></div>' +
-      '<section class="reglage-humour"><h3>😂 ' + (base.ui === 'en' ? 'Plumo’s joke level' : TXT('Le niveau des blagues de Plumo')) + '</h3><p class="petit">' + (base.ui === 'en' ? 'Plumo only teases himself, the words or the situation — never the player.' : TXT('Plumo se moque de lui-même, des mots ou de la situation — jamais du joueur.')) + '</p>' +
+      (cartesModules('reglages') ? '<section class="reglage-entrainement"><h3>' + TXT('🎯 Entraînement') + '</h3>' + cartesModules('reglages').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') + '</section>' : '') + '<section class="reglage-humour"><h3>😂 ' + (base.ui === 'en' ? 'Plumo’s joke level' : TXT('Le niveau des blagues de Plumo')) + '</h3><p class="petit">' + (base.ui === 'en' ? 'Plumo only teases himself, the words or the situation — never the player.' : TXT('Plumo se moque de lui-même, des mots ou de la situation — jamais du joueur.')) + '</p>' +
         (facile() ? '<p class="petit">📖 ' + (base.ui === 'en' ? 'Easy reading is on: Plumo stays “gentle”, with short jokes.' : TXT('Lecture facile activée : Plumo reste « Tout doux », avec des vannes courtes.')) + '</p>' : '') + '<div class="choix-humour">' +
       [TXT('Tout doux'),TXT('Taquin'),TXT('Piquant'),TXT('Corsé 🪶')].map((nom, i) => '<button class="moyen' + (niveauHumour() === i ? ' plein' : '') + '" data-a="humour" data-v="' + i + '" aria-pressed="' + (niveauHumour() === i) + '">' + (base.ui === 'en' ? ['Gentle','Playful','Spicy','Extra cheeky 🪶'][i] : nom) + '</button>').join('') +
       '</div><p class="petit">' + (base.ui === 'en' ? 'Even the spiciest level stays kind.' : TXT('Même le niveau le plus corsé reste bienveillant.')) + '</p>' +
@@ -3710,7 +3710,7 @@
       TXT('<p class="ton-prof">Ton de Prof Pi : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === e.ton ? ' actif' : '') + '" data-a="maths-ton" data-v="' + k + '" aria-pressed="' + (k === e.ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       TXT('<div class="actions serrees"><button class="moyen plein" data-a="maths-melange">🔁 Entraînement mélangé</button>') +
         (niv.examen && M.EXAMENS[niv.examen] ? '<button class="moyen" data-a="maths-examen">📝 ' + esc(M.tr.examen(niv.examen)) + (e.examens[e.niveau] != null ? ' (' + window.MATHS.nb(e.examens[e.niveau], 1) + '/20)' : '') + '</button>' : '') +
-        TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + cartesModules('maths') +
+        TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + cartesModules('maths').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v10.48 : les cartes du coin maths côte à côte, dans une seule grille (comme les matières)
       // v5.75 : les chapitres rangés par domaine, en blocs côte à côte (plus de longue colonne à moitié vide).
       '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.tr.domaine(d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' + d.l.map(c => M.disponible(c[0])
         ? '<button class="chap" data-a="maths-chap" data-v="' + esc(c[0]) + '"><span>' + esc(M.tr.chap(c)) + '</span><em>' + (etoiles(c[0]) || '▶ ' + SERIE_N) + '</em></button>'
@@ -4586,7 +4586,7 @@
   }
   // v6.0 : ce que les modules peuvent utiliser (rien d'autre).
   MODULES.api = { base:() => base, J, garder, carnetAujourdhui, carnetDe, programmeDe, bienvenue, mathsAccueil, INTERVALLES_CARNET, poser, barre, esc, t, tt, TXT, jour, questionsGo, ami, annonce, bruit, plus, accueil, CONFIG,
-    etatMatieres, matiereAccueil, matieresAccueil, matiereSerie, noterErreur, codePlumes, plumesActives, retour:() => { qz = null; return accueil(); },
+    etatMatieres, matiereAccueil, matieresAccueil, reglages, matiereSerie, noterErreur, codePlumes, plumesActives, retour:() => { qz = null; return accueil(); },
     serieMatiere:(id, cible, n, niveau) => window.MATIERES ? MATIERES.serie(id, cible, niveau || etatMatieres().niveau, n, Math.floor(Math.random() * 1e9), etatMaths().ton) : [],
     serieMaths:(n, niveau, graine) => window.MATHS ? MATHS.serie(niveau || etatMaths().niveau, n, graine != null ? graine : Math.floor(Math.random() * 1e9), etatMaths().ton) : [], etatMaths, questionsBattle:typeof questionsBattle === 'function' ? questionsBattle : null, cartesModules,
     epreuveCourante:() => (blanc && blanc.ep) || annaleEnCours || null,

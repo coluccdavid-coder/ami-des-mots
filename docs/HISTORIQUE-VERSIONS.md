@@ -5,6 +5,45 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.49 — Section internationale étoffée (1/3) : 6e et 5e
+
+- 5 nouveaux chapitres par classe en 6e et en 5e (20 questions chacun, tout en anglais, avec vannes et règles) :
+  - grammar workshop (temps, questions, pronoms, comparatifs ; en 5e : passé continu, present perfect, modaux, passif, conditionnels, discours indirect) ;
+  - vocabulary and spelling (familles de mots, homophones, faux amis, préfixes et suffixes ; en 5e : idioms et phrasal verbs) ;
+  - reading (6e : mythes grecs, légendes arthuriennes, Robin Hood, fables, contes ; 5e : romans d’aventure — Treasure Island, Robinson Crusoe, Oliver Twist, The Jungle Book — et poésie : strophes, rimes, figures de style) ;
+  - writing and speaking (phrase, ponctuation, paragraphe, lettre, description, dialogue ; en 5e : récit, « show, don’t tell », critique de livre, exposé oral) ;
+  - DNL géographie en anglais (6e : habiter les villes, les littoraux, les déserts ; 5e : population, ressources, développement durable).
+- Nouveau domaine « Expression écrite et orale » ; noms des chapitres dans les 6 langues de l’interface.
+- La section internationale passe de 340 à 540 questions. Prochaines étapes : 4e et 3e, puis le lycée jusqu’au BFI.
+- Test v10.49 ajouté.
+
+## Version 10.48 — Cartes rangées par classe, coin maths et camp d’entraînement
+
+- Les cartes d’examen n’apparaissent plus dans les classes qui ne sont pas concernées :
+  - « Réécriture (brevet) » : à partir de la 3e ;
+  - « Examens de la section internationale » (brevet option internationale, BFI) : à partir de la 3e ;
+  - « Sujets rédigés de spécialité (bac 2027) » et « Sujets rédigés STMG et STI2D » : en 1re et en terminale (et dans les matières du supérieur comme le droit et le niveau mathématicien).
+- « Études de documents » : en 6e, 5e et 4e, la carte ne parle plus du brevet et du bac (« apprends à lire un document »).
+- Coin maths : les cartes (camp d’entraînement, trimestres, révision du jour…) sont côte à côte dans une seule grille, comme dans les autres matières, au lieu d’être empilées l’une sous l’autre.
+- Camp d’entraînement : la flèche de retour ramène là d’où l’on vient (coin maths ou liste des matières) ; les écrans du camp (base de connaissances, fiches, séries, examens) reviennent au camp. Les séries sans filet sont rangées en deux lignes (programme, puis niveaux experts) et « Prendre de l’avance » a son titre.
+- « Réponse écrite » (écrire la réponse avant de voir les choix) est un réglage : sa carte quitte les outils pour réviser et le coin maths, et se trouve dans ⚙️ Réglages → 🎯 Entraînement. La fonction est conservée.
+- Veille de contrôle : seules les matières du programme français de la classe sont proposées (les programmes italien, espagnol, allemand, américain, portugais ont leur propre écran), avec une phrase qui explique le principe.
+- Test v10.48 ajouté ; les tests de la réécriture et du BFI passent désormais par une classe où la carte existe. Les tests de la réponse écrite passent par les réglages.
+
+## Version 10.47 — Astrophysique en allemand
+
+- La spécialité astrophysique (10 chapitres, 200 questions) était traduite en anglais, espagnol, italien et portugais, mais pas en allemand. Elle l’est désormais, avec les mêmes pièges et les mêmes vannes, et les noms allemands des chapitres et des domaines.
+- Nouveau fichier js/mat-trad-de-specialites.js, chargé au démarrage ; il accueillera aussi les prochaines spécialités en allemand (philosophie, SES, HGGSP, HLP, NSI).
+- Test v10.47 ajouté.
+
+## Version 10.46 — Droit en allemand, en italien et en portugais (3/3, matière complète)
+
+- Les 7 derniers chapitres de droit sont traduits en allemand, en italien et en portugais : droit des affaires et des sociétés, droit du travail, organisation de la justice, et les 4 chapitres « Devenir avocat » (parcours, examen du CRFPA, déontologie, pratique). 140 questions par langue, mêmes pièges et mêmes vannes.
+- Le droit (23 chapitres, 460 questions) existe désormais dans les 6 langues de l’interface.
+- Les sigles et institutions françaises (CRFPA, CAPA, CARPA, bâtonnier, commissaire de justice…) restent présentés comme français, avec une explication dans la langue.
+- Le test v8.0 prenait un chapitre de droit comme exemple de contenu resté en français : il utilise maintenant la matière « Français », qui reste en français par nature.
+- Test v10.46 ajouté.
+
 ## Version 10.45 — Droit en allemand, en italien et en portugais (2/3)
 
 - 8 chapitres de droit de plus traduits en allemand, en italien et en portugais : libertés fondamentales, finances publiques et fiscalité, droit de l’Union européenne et CEDH, droit international public, droit des personnes et de la famille, contrats et responsabilité, droit des biens, droit pénal et procédure pénale (160 questions par langue, mêmes pièges et mêmes vannes).

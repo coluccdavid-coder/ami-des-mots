@@ -61,8 +61,11 @@
   const carteRevision = ecran => { const n = dus().length; return n ? '<div class="cartes-anglais">' + M.carte('revision-jour', ecran, '🗓️', api().esc(tx('🗓️ Révision du jour ({0})', n)).replace(/^🗓️ /, ''), api().esc(tx('Les questions ratées reviennent le lendemain, puis 3, 7 et 21 jours après : 10 minutes suffisent.'))) + '</div>' : ''; };
   const carteLibre = ecran => { const on = api().J().reponseLibre === true;
     return '<div class="cartes-anglais">' + M.carte('reponse-libre', ecran, '✍️', api().esc(tx(on ? '✍️ Réponse écrite : activée' : '✍️ Réponse écrite : désactivée')).replace(/^✍️ /, ''), api().esc(tx('Écrire la réponse avant de voir les choix : c’est plus dur, et on retient bien mieux. +1 plume si c’est juste.'))) + '</div>'; };
-  M.cartes.matiere.unshift(() => carteRevision('matieres'), () => carteLibre('matieres'));
-  M.cartes.maths.push(() => carteRevision('maths'), () => carteLibre('maths'));
+  // v10.48 : « Réponse écrite » est un réglage, pas un outil : sa carte est dans ⚙️ Réglages (plus dans les outils pour réviser ni le coin maths).
+  M.cartes.matiere.unshift(() => carteRevision('matieres'));
+  M.cartes.maths.push(() => carteRevision('maths'));
+  if(!M.cartes.reglages) M.cartes.reglages = [];
+  M.cartes.reglages.push(() => carteLibre('reglages'));
 
   function revision(retour){
     const A = api(), l = dus().slice(0, N);
@@ -93,7 +96,7 @@
 
   Object.assign(M.actions, {
     'revision-jour':v => revision(v === 'maths' ? 'maths' : 'matieres'),
-    'reponse-libre':v => { const A = api(), j = A.J(); j.reponseLibre = j.reponseLibre !== true; A.garder(); return v === 'maths' ? A.mathsAccueil() : A.matieresAccueil(); },
+    'reponse-libre':v => { const A = api(), j = A.J(); j.reponseLibre = j.reponseLibre !== true; A.garder(); return v === 'reglages' && A.reglages ? A.reglages() : v === 'maths' ? A.mathsAccueil() : A.matieresAccueil(); },
     'signalements-vider':(v, b) => { const A = api(); A.base().signalements = []; A.garder(); const s = b && b.closest('.signalements'); if(s) s.remove(); }
   });
   window.AMI_REVISION = { revision };

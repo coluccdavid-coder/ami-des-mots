@@ -202,7 +202,7 @@
   function ecranFiche(v, depuis){
     const A = api(), esc = A.esc, [mid, cid] = String(v || '').split('/'), n = notions(mid, true).find(x => x.cid === cid); if(!n) return base(mid);
     const c = camp(), acq = c.acquis.includes(cle(n)), perso = mesFiches(mid);
-    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran fiche-cours"><h2>' + esc((window.AMI_COURS && AMI_COURS.get(cle(n), A.base().ui) || {}).titre || n.nom) + (acq ? ' <small>' + esc(tx('✅ acquise')) + '</small>' : '') + '</h2>' +
+    A.poser(A.barre('camp') + '<main class="coin-anglais matieres-ecran fiche-cours"><h2>' + esc((window.AMI_COURS && AMI_COURS.get(cle(n), A.base().ui) || {}).titre || n.nom) + (acq ? ' <small>' + esc(tx('✅ acquise')) + '</small>' : '') + '</h2>' +
       htmlFiche(n) +
       '<div class="actions"><button class="moyen plein" data-a="camp-entrainer" data-v="' + esc(cle(n) + '|' + (depuis || '')) + '">' + esc(tx('💪 M’entraîner (10 questions)')) + '</button> ' +
       '<button class="moyen" data-a="camp-sansfilet-notion" data-v="' + esc(cle(n)) + '">' + esc(tx('🪂 Sans filet')) + '</button> ' +
@@ -213,11 +213,11 @@
   function entrainer(v){
     const A = api(), [k, depuis] = String(v || '').split('|'), [mid, cid] = k.split('/'), n = notions(mid, true).find(x => x.cid === cid); if(!n) return accueil();
     const l = questions(n, 10); if(!l.length) return A.annonce ? (A.annonce(tx('Plus de questions de ce type pour l’instant.')), ecranFiche(k, depuis)) : ecranFiche(k, depuis);
-    A.questionsGo(copie(l), { titre:'💪 ' + n.nom, retour:'matieres', prof:mid === 'maths', fin:z => {
+    A.questionsGo(copie(l), { titre:'💪 ' + n.nom, retour:'camp', prof:mid === 'maths', fin:z => {
       const c = camp(), ok = z.bonnes >= Math.ceil(z.liste.length * 0.7), esc = A.esc;
       if(ok && !c.acquis.includes(k)){ c.acquis.push(k); gagner(30); } else gagner(z.bonnes);
       if(depuis === 'mission') etapeFaite('lecon');
-      A.poser(A.barre('matieres') + '<main class="centre"><div class="ami-moyen">' + A.ami(ok ? 'fete' : 'malin') + '</div><h2>' + esc(ok ? tx('Notion validée : {0} / {1}. +30 points !', z.bonnes, z.liste.length) : tx('Pas encore : {0} / {1}. Il en faut 7. Relis la fiche et retente : c’est comme ça qu’on progresse.', z.bonnes, z.liste.length)) + '</h2>' +
+      A.poser(A.barre('camp') + '<main class="centre"><div class="ami-moyen">' + A.ami(ok ? 'fete' : 'malin') + '</div><h2>' + esc(ok ? tx('Notion validée : {0} / {1}. +30 points !', z.bonnes, z.liste.length) : tx('Pas encore : {0} / {1}. Il en faut 7. Relis la fiche et retente : c’est comme ça qu’on progresse.', z.bonnes, z.liste.length)) + '</h2>' +
         '<div class="actions">' + (ok ? '' : '<button class="moyen" data-a="camp-fiche" data-v="' + esc(k + '|' + (depuis || '')) + '">' + esc(tx('📚 fiche')) + '</button> ') + '<button class="moyen plein" data-a="camp">' + esc(tx('↩️ Retour au camp')) + '</button></div></main>');
     } });
   }
@@ -231,12 +231,12 @@
     if(mid.includes('/')){ const [m, cid] = mid.split('/'), n = notions(m, true).find(x => x.cid === cid); l = n ? questions(n, N_SANS_FILET) : []; titre = '🪂 ' + (n ? n.nom : ''); }
     else { l = questionsMelange(mid, N_SANS_FILET); const x = MATS.find(y => y[0] === mid); titre = '🪂 ' + (x ? tx(x[2]) : tx('Tout mélangé')); }
     if(!l.length) return accueil();
-    A.questionsGo(copie(l), { titre, retour:'matieres', sansFilet:true, prof:mid === 'maths', finA:Date.now() + l.length * SECONDES_PAR_Q * 1000, fin:z => {
+    A.questionsGo(copie(l), { titre, retour:'camp', sansFilet:true, prof:mid === 'maths', finA:Date.now() + l.length * SECONDES_PAR_Q * 1000, fin:z => {
       const c = camp(), esc = A.esc, n = z.brise ? Math.max(0, z.bonnes) : z.bonnes, parfait = !z.brise && n === z.liste.length;
       const k = mid, record = n > (Math.floor(+c.records[k]) || 0); if(record) c.records[k] = n;
       gagner(n * 2 + (parfait ? 20 : 0)); if(depuis === 'mission') etapeFaite('commando');
       const phrase = parfait ? tx('Sans-faute ! Plumo range son sifflet : il n’a rien trouvé à redire. Respect, soldat. 🫡') : tx(PHRASES_BRISEES[Math.floor(Math.random() * PHRASES_BRISEES.length)]);
-      A.poser(A.barre('matieres') + '<main class="centre fin-sans-filet"><div class="ami-moyen">' + A.ami(parfait ? 'fete' : 'malin') + '</div>' +
+      A.poser(A.barre('camp') + '<main class="centre fin-sans-filet"><div class="ami-moyen">' + A.ami(parfait ? 'fete' : 'malin') + '</div>' +
         '<h2>' + esc(parfait ? tx('Série parfaite : {0} / {0} !', n) : tx('Série arrêtée à {0} bonne(s) réponse(s).', n)) + (record && n ? ' ' + esc(tx('Nouveau record !')) : '') + '</h2><p>' + esc(phrase) + '</p>' +
         '<div class="actions"><button class="moyen plein" data-a="camp-sansfilet" data-v="' + esc(mid) + '">' + esc(tx('🔁 Recommencer')) + '</button> <button class="moyen" data-a="camp">' + esc(tx('↩️ Retour au camp')) + '</button></div></main>');
     } });
@@ -247,12 +247,12 @@
     const A = api(), m = mission(); const e = ETAPES.find(x => !m[x]); if(!e) return accueil();
     if(e === 'revision'){ const l = A.carnetAujourdhui('fr').slice(0, 10);
       if(!l.length){ etapeFaite('revision'); if(A.annonce) A.annonce(tx('Rien à revoir : étape validée.')); return accueil(); }
-      return A.questionsGo(copie(l), { titre:tx('1. Revoir mes erreurs'), retour:'matieres', fin:z => { etapeFaite('revision'); gagner(z.bonnes); accueil(); } }); }
+      return A.questionsGo(copie(l), { titre:tx('1. Revoir mes erreurs'), retour:'camp', fin:z => { etapeFaite('revision'); gagner(z.bonnes); accueil(); } }); }
     if(e === 'lecon'){ const n = leconDuJour(); if(!n){ etapeFaite('lecon'); return accueil(); } return ecranFiche(cle(n), 'mission'); }
     if(e === 'commando') return sansFilet('tout', 'mission');
     if(e === 'fiches'){ const C = window.AMI_CAHIER, lec = mesFiches(''), l = C && lec.length ? melanger(C.questionsLocales(lec, '')).slice(0, 10) : [];
       if(!l.length){ etapeFaite('fiches'); if(A.annonce) A.annonce(tx('Pas de fiche perso avec « question = réponse » : étape validée. Écris-en une dans ton cahier pour la prochaine fois !')); return accueil(); }
-      return A.questionsGo(copie(l), { titre:tx('4. Mes fiches perso'), retour:'matieres', fin:z => { etapeFaite('fiches'); gagner(z.bonnes); accueil(); } }); }
+      return A.questionsGo(copie(l), { titre:tx('4. Mes fiches perso'), retour:'camp', fin:z => { etapeFaite('fiches'); gagner(z.bonnes); accueil(); } }); }
   }
 
   // ───── Séries d'examen : 20 questions au format de l'examen, 20 minutes, sans vanne pendant, note sur 20 et corrigé ─────
@@ -280,14 +280,14 @@
   const virg = n => String(n).replace('.', ',');
   function serieExamen(k){
     const A = api(), x = EXAMENS.find(e => e[0] === k), l = questionsExamen(k); if(!x || !l.length) return accueil();
-    A.questionsGo(copie(l), { titre:'📝 ' + tx(x[1]), retour:'matieres', sansVanne:true, finA:Date.now() + MINUTES_EXAMEN * 60000, fin:z => {
+    A.questionsGo(copie(l), { titre:'📝 ' + tx(x[1]), retour:'camp', sansVanne:true, finA:Date.now() + MINUTES_EXAMEN * 60000, fin:z => {
       const c = camp(), esc = A.esc, n = z.liste.length, note = Math.round(z.bonnes / n * 40) / 2;
       c.examens = c.examens && typeof c.examens === 'object' ? c.examens : {};
       const e = c.examens[k] = c.examens[k] && typeof c.examens[k] === 'object' ? c.examens[k] : {}; e.derniere = note; e.meilleure = Math.max(+e.meilleure || 0, note);
       gagner(z.bonnes * 2 + (note >= 10 ? 20 : 0));
       const rep = new Map((z.reponses || []).map(r => [r.q, r])), fautes = z.liste.filter(q => !(rep.get(q) || {}).juste);
       const phrase = note >= 18 ? 'Plumo a lu ta copie trois fois pour trouver une faute. Il est reparti bredouille. Chapeau ! 🎩' : note >= 10 ? 'Plumo a sorti son stylo rouge, mais il a aussi vu de belles réponses. Le corrigé est là pour la suite. 🖍️' : 'Le stylo rouge de Plumo a bien travaillé aujourd’hui. Bonne nouvelle : chaque erreur corrigée ici ne sera plus faite le jour J. 💪';
-      A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran fin-examen"><div class="ami-moyen">' + A.ami(note >= 10 ? 'fete' : 'malin') + '</div>' +
+      A.poser(A.barre('camp') + '<main class="coin-anglais matieres-ecran fin-examen"><div class="ami-moyen">' + A.ami(note >= 10 ? 'fete' : 'malin') + '</div>' +
         '<h2>' + esc(tx('Note : {0} / 20', virg(note))) + '</h2><p>' + esc(tx('{0} bonne(s) réponse(s) sur {1}.', z.bonnes, n)) + '</p><p>' + esc(tx(phrase)) + '</p>' +
         '<h3>' + esc(tx('✏️ Corrigé')) + '</h3>' + (fautes.length ? '<ol class="corrige-examen">' + fautes.map(q => { const r = rep.get(q);
           return '<li><p><strong>' + esc(q.enonce || '') + '</strong></p><p>' + esc(tx('Ta réponse :')) + ' ' + esc(r ? r.choix : tx('Pas de réponse (temps écoulé)')) + '</p><p>' + esc(tx('Bonne réponse :')) + ' <strong>' + esc(q.bon) + '</strong></p>' + (q.regle ? '<p class="petit">' + esc(q.regle) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '<p>' + esc(tx('Tout est juste : rien à corriger.')) + '</p>') +
@@ -303,7 +303,7 @@
     return A.serieMatiere ? A.serieMatiere(mid, 'melange', nb, niv) : []; }
   function annee(){
     const A = api(), esc = A.esc, c = camp();
-    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran camp-avance"><h2>' + esc(tx('🚀 Prendre de l’avance')) + '</h2>' +
+    A.poser(A.barre('camp') + '<main class="coin-anglais matieres-ecran camp-avance"><h2>' + esc(tx('🚀 Prendre de l’avance')) + '</h2>' +
       '<p class="pieges-intro">' + esc(tx('Tu as appris toutes les leçons de ton année ? Passe le test de passage ({0} / 20 pour réussir) : la classe suivante s’ouvre, matière par matière. Tes erreurs continuent de revenir en révision.', SEUIL_PASSAGE)) + '</p>' +
       PROGRAMME.map(mid => { const b = bilan(mid), nx = suivant(mid, b.niv), p = (c.passages || {})[mid + '/' + b.niv];
         return '<section class="avance-matiere"><h3>' + esc(tx(NOMS_MAT[mid])) + ' · ' + esc(b.niv) + (enAvance(mid) ? ' <small>' + esc(tx('(en avance)')) + '</small>' : '') + '</h3>' +
@@ -315,13 +315,13 @@
   function passage(mid){
     const A = api(), niv = niveauDe(mid), nx = suivant(mid, niv); if(!nx) return annee();
     const l = questionsNiveau(mid, niv, N_EXAMEN); if(!l.length) return annee();
-    A.questionsGo(copie(melanger(l)), { titre:tx('📝 Test de passage en {0}', nx) + ' · ' + tx(NOMS_MAT[mid]), retour:'matieres', sansVanne:true, finA:Date.now() + MINUTES_EXAMEN * 60000, fin:z => {
+    A.questionsGo(copie(melanger(l)), { titre:tx('📝 Test de passage en {0}', nx) + ' · ' + tx(NOMS_MAT[mid]), retour:'camp', sansVanne:true, finA:Date.now() + MINUTES_EXAMEN * 60000, fin:z => {
       const c = camp(), esc = A.esc, n = z.liste.length, note = Math.round(z.bonnes / n * 40) / 2, ok = note >= SEUIL_PASSAGE;
       c.passages = c.passages && typeof c.passages === 'object' ? c.passages : {}; c.passages[mid + '/' + niv] = note;
       c.avance = c.avance && typeof c.avance === 'object' ? c.avance : {};
       if(ok){ c.avance[mid] = nx; gagner(100); } else gagner(z.bonnes);
       const rep = new Map((z.reponses || []).map(r => [r.q, r])), fautes = z.liste.filter(q => !(rep.get(q) || {}).juste);
-      A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran fin-examen"><div class="ami-moyen">' + A.ami(ok ? 'fete' : 'malin') + '</div>' +
+      A.poser(A.barre('camp') + '<main class="coin-anglais matieres-ecran fin-examen"><div class="ami-moyen">' + A.ami(ok ? 'fete' : 'malin') + '</div>' +
         '<h2>' + esc(tx('Note : {0} / 20', virg(note))) + '</h2><p>' + esc(ok ? tx('Bravo ! La {0} s’ouvre en {1} : leçons du jour, séries et fiches passent au niveau supérieur. +100 points.', nx, tx(NOMS_MAT[mid])) : tx('Pas encore : il faut {0} / 20. Révise les notions ratées ci-dessous et retente quand tu veux.', SEUIL_PASSAGE)) + '</p>' +
         (fautes.length ? '<h3>' + esc(tx('✏️ Corrigé')) + '</h3><ol class="corrige-examen">' + fautes.map(q => { const r = rep.get(q);
           return '<li><p><strong>' + esc(q.enonce || '') + '</strong></p><p>' + esc(tx('Ta réponse :')) + ' ' + esc(r ? r.choix : tx('Pas de réponse (temps écoulé)')) + '</p><p>' + esc(tx('Bonne réponse :')) + ' <strong>' + esc(q.bon) + '</strong></p>' + (q.regle ? '<p class="petit">' + esc(q.regle) + '</p>' : '') + '</li>'; }).join('') + '</ol>' : '') +
@@ -338,15 +338,15 @@
   function accueil(){
     const A = api(), esc = A.esc, c = camp(), m = mission(), g = gradeDe(c.pts), p = prochainGrade(c.pts), n = leconDuJour(), rb = rebours();
     const ligne = (e, t) => '<li class="' + (m[e] ? 'fait' : '') + '">' + (m[e] ? '✅ ' : '⬜ ') + esc(t) + '</li>';
-    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran camp-ecran"><h2>' + esc(tx('🎖️ Camp d’entraînement')) + '</h2>' +
+    A.poser(A.barre(origine) + '<main class="coin-anglais matieres-ecran camp-ecran"><h2>' + esc(tx('🎖️ Camp d’entraînement')) + '</h2>' +
       '<div class="camp-grade"><p><strong>' + esc(tx('Grade : {0}', tx(g[1]))) + '</strong></p><p>' + esc(tx('{0} points · {1} jour(s) de service d’affilée', c.pts, c.serie)) + '</p>' +
       (p ? '<p class="petit">' + esc(tx('Prochain grade : {0} ({1} points)', tx(p[1]), p[0])) + '</p>' : '') + (rb ? '<p class="camp-rebours">⏳ ' + esc(rb) + '</p>' : '') + '</div>' +
       '<section><h3>' + esc(tx('🎯 Mission du jour')) + '</h3><ol class="camp-mission">' + ligne('revision', tx('1. Revoir mes erreurs')) + ligne('lecon', tx('2. Leçon du jour : {0}', n ? n.nom : '—')) +
       ligne('commando', tx('3. Série commando sans filet')) + ligne('fiches', tx('4. Mes fiches perso')) + '</ol>' +
       (m.fini ? '<p>' + esc(tx('✅ Mission accomplie ! Repos, soldat. Reviens demain pour la suivante.')) + '</p>' : '<div class="actions"><button class="gros plein" data-a="camp-etape">' + esc(tx('▶️ Étape suivante')) + '</button></div>') + '</section>' +
-      '<section><h3>' + esc(tx('🪂 Séries sans filet')) + '</h3><div class="cartes-anglais">' + MATS.concat([['tout', '🎲', 'Tout mélangé']]).filter(x => x[0] === 'maths' || x[0] === 'tout' || (MATR() && MATR().trouver(x[0]))).map(x =>
-        M.carte('camp-sansfilet', x[0], x[1], esc(tx(x[2])), esc(tx('Chrono serré, aucun indice : une erreur et la série s’arrête. Record : {0}.', Math.floor(+c.records[x[0]]) || 0)))).join('') + '</div></section>' +
-      '<section><div class="cartes-anglais">' + M.carte('camp-annee', '', '🚀', esc(tx('🚀 Prendre de l’avance')).replace(/^🚀 /, ''), esc(PROGRAMME.map(mid => tx(NOMS_MAT[mid]) + ' ' + niveauDe(mid) + (enAvance(mid) ? ' ⏩' : '')).join(' · '))) + '</div></section>' +
+      '<section><h3>' + esc(tx('🪂 Séries sans filet')) + '</h3>' + [MATS.concat([['tout', '🎲', 'Tout mélangé']]).filter(x => !EXPERTS.includes(x[0])), MATS.filter(x => EXPERTS.includes(x[0]))].map(g => g.filter(x => x[0] === 'maths' || x[0] === 'tout' || (MATR() && MATR().trouver(x[0])))).filter(g => g.length).map(g => '<div class="cartes-anglais">' + g.map(x =>
+        M.carte('camp-sansfilet', x[0], x[1], esc(tx(x[2])), esc(tx('Chrono serré, aucun indice : une erreur et la série s’arrête. Record : {0}.', Math.floor(+c.records[x[0]]) || 0)))).join('') + '</div>').join('') + '</section>' +   // v10.48 : programme d’abord, niveaux experts ensuite
+      '<section><h3>' + esc(tx('🚀 Prendre de l’avance')) + '</h3><div class="cartes-anglais">' + M.carte('camp-annee', '', '🚀', esc(tx('🚀 Prendre de l’avance')).replace(/^🚀 /, ''), esc(PROGRAMME.map(mid => tx(NOMS_MAT[mid]) + ' ' + niveauDe(mid) + (enAvance(mid) ? ' ⏩' : '')).join(' · '))) + '</div></section>' +
       '<section><h3>' + esc(tx('📝 Séries d’examen')) + '</h3><div class="cartes-anglais">' + EXAMENS.filter(e => e[0]).sort((a, b) => (b[0] === c.objectif.examen) - (a[0] === c.objectif.examen)).map(e => { const ex = (c.examens || {})[e[0]];
         return M.carte('camp-examen', e[0], '📝', esc(tx(e[1])), esc(tx('20 questions au format de l’examen, 20 minutes, sans vanne ni correction pendant l’épreuve : note sur 20 et corrigé à la fin. Meilleure note : {0}.', ex && ex.meilleure != null ? virg(ex.meilleure) + ' / 20' : tx('— (pas encore)')))); }).join('') +
         (window.AMI_GRAND_ORAL ? M.carte('camp-go', '', '🎤', esc(tx('🎤 Grand oral blanc')).replace(/^🎤 /, ''), esc(tx('Au format 2027 : tes deux questions, 20 min de préparation, 10 min de présentation, 10 min d’échange avec le jury, puis la grille d’évaluation.'))) : '') + '</div></section>' +
@@ -358,7 +358,7 @@
   function base(v, toutes){
     const A = api(), esc = A.esc, mid = MATS.some(x => x[0] === v) ? v : 'francais', c = camp(), F = window.AMI_COURS;
     const l = notions(mid, !!toutes), perso = mesFiches(mid);
-    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran base-connaissances"><h2>' + esc(tx('📚 Base de connaissances')) + '</h2>' +
+    A.poser(A.barre('camp') + '<main class="coin-anglais matieres-ecran base-connaissances"><h2>' + esc(tx('📚 Base de connaissances')) + '</h2>' +
       '<div class="onglets-matieres" role="tablist">' + MATS.filter(x => x[0] === 'maths' || (MATR() && MATR().trouver(x[0]))).map(x => '<button class="onglet' + (x[0] === mid ? ' actif' : '') + '" role="tab" aria-selected="' + (x[0] === mid) + '"' + (x[0] === mid ? '' : ' data-a="camp-base" data-v="' + x[0] + '"') + '>' + x[1] + ' ' + esc(tx(x[2])) + '</button>').join('') + '</div>' +
       (EXPERTS.includes(mid) ? '' : '<p>' + esc(tx('Classe : {0}', niveauDe(mid)) + (enAvance(mid) ? ' ' + tx('(en avance)') : '')) + ' · <button class="petit-bouton" data-a="' + (toutes ? 'camp-base' : 'camp-base-tout') + '" data-v="' + mid + '">' + esc(tx(toutes ? 'Ma classe seulement' : 'Toutes les classes')) + '</button></p>') +
       '<ul class="liste-notions">' + l.map(n => '<li><button class="petit-bouton" data-a="camp-fiche" data-v="' + esc(cle(n)) + '">' + esc(n.nom) + '</button>' + (toutes ? ' <small>(' + esc(n.niv) + ')</small>' : '') +
@@ -379,13 +379,15 @@
       (Object.keys(ex).length ? '<p>' + esc(tx('Séries d’examen (meilleure note) :')) + ' ' + EXAMENS.filter(e => ex[e[0]]).map(e => esc(tx(e[1])) + ' ' + virg(ex[e[0]].meilleure) + '/20').join(' · ') + '</p>' : '') + '</section>';
   });
 
-  const carteCamp = () => '<div class="cartes-anglais">' + M.carte('camp', '', '🎖️', api().esc(tx('🎖️ Camp d’entraînement')).replace(/^🎖️ /, ''), api().esc(tx('Mission du jour, séries sans filet, fiches de cours : l’entraînement intensif pour réussir ses examens.'))) + '</div>';
-  M.cartes.matiere.unshift(carteCamp);
-  M.cartes.maths.unshift(carteCamp);
+  // v10.48 : le retour du camp ramène là d’où l’on vient (coin maths ou matières) ; ses sous-écrans reviennent au camp.
+  let origine = 'matieres';
+  const carteCamp = (d) => '<div class="cartes-anglais">' + M.carte('camp', d, '🎖️', api().esc(tx('🎖️ Camp d’entraînement')).replace(/^🎖️ /, ''), api().esc(tx('Mission du jour, séries sans filet, fiches de cours : l’entraînement intensif pour réussir ses examens.'))) + '</div>';
+  M.cartes.matiere.unshift(() => carteCamp('matieres'));
+  M.cartes.maths.unshift(() => carteCamp('maths'));
   M.cartes.maths.push(() => MATR() && MATR().trouver('mathematicien') ? '<div class="cartes-anglais">' + M.carte('matiere', 'mathematicien', '🧠', api().esc(tx('Niveau mathématicien')), api().esc(tx('Raisonnement, arithmétique, nombres complexes : au-delà du programme.'))) + '</div>' : '');
 
   Object.assign(M.actions, {
-    'camp':() => accueil(),
+    'camp':v => { if(v === 'maths' || v === 'matieres') origine = v; return accueil(); },
     'camp-etape':() => etapeSuivante(),
     'camp-base':v => base(v, false), 'camp-base-tout':v => base(v, true),
     'camp-fiche':v => { const [k, d] = String(v || '').split('|'); return ecranFiche(k, d); },

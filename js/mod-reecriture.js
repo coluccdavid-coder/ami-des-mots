@@ -101,6 +101,6 @@
   M.actions.reec = v => ecran(v);
   M.actions['reec-corriger'] = () => correction();
   if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
-  M.cartes['matiere-ecran'].push(() => { const A = api(); if(A.etatMatieres().derniere !== 'francais') return '';
+  M.cartes['matiere-ecran'].push(() => { const A = api(); if(A.etatMatieres().derniere !== 'francais' || !['3e', '2nde', '1re', 'Tle'].includes(A.etatMatieres().niveau)) return '';   // v10.48 : exercice du brevet, pas avant la 3e
     return '<div class="cartes-anglais">' + M.carte('reec', '0', '✍️', A.esc(tx('✍️ Réécriture (brevet)')).replace(/^✍️ /, ''), A.esc(tx('Réécris le passage selon la consigne : l’appli corrige mot par mot, sur 10 points, comme au brevet.'))) + '</div>'; });
 })();
