@@ -1,14 +1,18 @@
 # Ami des mots — mise en ligne automatique chez OVH (v5.97).
-# À chaque mise à jour de main (ou à la main : Actions → « Mise en ligne OVH » → Run workflow) :
-#   tests → dossier du jeu + dossier serveur/ → envoi en SFTP dans www/ de l'hébergement.
+# À chaque mise à jour de main, par « Publication » (publier.yml) une fois les tests verts ; ou à la main :
+# Actions → « Mise en ligne OVH » → Run workflow (il refait alors les tests) → dossier du jeu + serveur/ → SFTP dans www/.
 # Ne fait RIEN tant que les secrets OVH ne sont pas réglés (voir docs/MISE-EN-LIGNE-OVH.md).
 # Jamais envoyés : config-ami.php, la clé privée, les clés Google / Apple (déposés une fois à la main AU-DESSUS de www/).
 # Rien n'est effacé chez OVH : les fichiers sont seulement ajoutés ou remplacés.
 name: Mise en ligne OVH
+# v10.62 : appelé par « Publication » (publier.yml) après les tests ; lancé à la main, il refait les tests lui-même.
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      tester: { type: boolean, default: true }
   workflow_dispatch:
+    inputs:
+      tester: { type: boolean, default: true, description: 'Refaire les tests avant de publier' }
 permissions:
   contents: read
 concurrency:
@@ -29,9 +33,15 @@ jobs:
       - uses: actions/setup-node@v5
         if: steps.pret.outputs.ok == '1'
         with: { node-version: 22 }
-      - name: Tests
+      - name: Dépendances
         if: steps.pret.outputs.ok == '1'
-        run: npm ci && npm run verifier
+        run: npm ci
+      - name: Tests (seulement si lancé à la main)
+        if: steps.pret.outputs.ok == '1' && inputs.tester
+        run: npm run verifier
+      - name: Fichiers fabriqués (sw.js, catalogue)
+        if: steps.pret.outputs.ok == '1'
+        run: node outils/construire-sw.js && node outils/construire-catalogue.js
       - name: Préparer les fichiers
         if: steps.pret.outputs.ok == '1'
         run: |
