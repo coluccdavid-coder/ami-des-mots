@@ -95,7 +95,7 @@
         '<button class="moyen plein" data-a="notes-ajouter">' + esc(tx('Ajouter')) + '</button></p><p class="petit" id="note-msg" role="status"></p></section>' +
       formulaireVerif() + '</main>');
     const f = document.getElementById('verif-fichiers'); if(f) f.addEventListener('change', () => preparer(f.files));
-    const cam = document.getElementById('verif-photo-cam'); if(cam) cam.addEventListener('change', () => { preparer(cam.files, true); cam.value = ''; });   // v10.60 : une page après l'autre
+    const cam = document.getElementById('verif-photo-cam'); if(cam) cam.addEventListener('change', () => { preparer(Array.from(cam.files || []), true).then(() => { cam.value = ''; }); });   // v10.60 : une page après l'autre
   }
   function formulaireVerif(){
     const A = api(), esc = A.esc, n = verif && verif.id ? carnet().liste.find(x => x.id === verif.id) : null;
@@ -118,7 +118,7 @@
     const z = document.getElementById('verif-fichiers-etat'); if(!ajout) fichiers = [];
     const l = Array.from(liste || []).slice(0, Math.max(0, 4 - fichiers.length));
     try{ for(const f of l) fichiers.push(await M.devoirs.convertir(f)); if(z) z.textContent = tx('{0} page(s)', fichiers.length) + ' ✓'; }
-    catch(e){ fichiers = []; if(z) z.textContent = tx('Ajoute au moins une photo ou un PDF (4 au plus, 4 Mo chacun).'); }
+    catch(e){ if(!ajout) fichiers = []; if(z) z.textContent = M.devoirs.convertir.message ? M.devoirs.convertir.message(e) : tx('Ajoute au moins une photo ou un PDF (4 au plus, 4 Mo chacun).'); }
   }
   function ajouter(){
     const v = id => (document.getElementById(id) || {}).value, note = num(v('note-note')), sur = num(v('note-sur')), coef = num(v('note-coef')), date = /^\d{4}-\d{2}-\d{2}$/.test(v('note-date') || '') ? v('note-date') : aujourdhui();

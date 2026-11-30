@@ -5,6 +5,15 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.61 — la vraie spécialité SVT de terminale
+
+- `js/mat-svt-programme.js` : 13 chapitres qui suivent le programme de spécialité de terminale (BO spécial n° 8 du 25 juillet 2019, en vigueur pour la session 2027), 20 questions chacun (260 questions), avec pièges, vannes et explication :
+  méiose et brassages ; complexification des génomes ; évolution des génomes dans les populations (Hardy-Weinberg, dérive, sélection, spéciation) ; autres mécanismes de la diversité (symbioses, comportements) ; le temps et les roches (datations) ; traces du passé de la Terre (chaînes de montagnes) ; organisation des plantes et photosynthèse ; reproduction et domestication des plantes ; climats passés ; réchauffement actuel et actions ; système nerveux et mouvement ; contraction musculaire, énergie et glycémie ; stress.
+- `js/cours-fiches-svt-spe.js` : une fiche de cours par chapitre (l'essentiel, un exemple corrigé pas à pas, la méthode, les pièges).
+- Les chapitres entrent dans l'entraînement, les révisions, le coach et les contrôles par trimestre ; noms des chapitres et des domaines dans les 5 langues ; questions traduites en anglais, espagnol et allemand (`js/mat-trad-en-svt-spe.js`, `js/mat-trad-es-svt-spe.js`, `js/mat-trad-de-svt-spe.js`) ; test v10.61.
+- **Réponse directe de l'IA, sans accord parental** (demande de l'éditeur) : vérification de note, photos de leçon, contrôles par l'IA, correction de copie et aide aux devoirs répondent tout de suite. L'Espace parents explique ce qui part à l'IA. Interrupteur pour remettre l'accord vérifié par e-mail : `ACCORD_PARENT:true` dans `js/config-site.js` et `'accord_parent_obligatoire' => true` dans la config du serveur (les tests serveur le gardent allumé pour continuer à tester ce parcours). `legal.html` et `docs/IA.md` mis à jour.
+- Photos prises au téléphone : lecture plus robuste (type de fichier vide sous Firefox Android, photos jusqu'à 40 Mo, décodage par `createImageBitmap`) ; message clair selon la raison (trop lourde, format HEIC, illisible) ; l'aide aux devoirs utilise la même conversion. Le champ photo n'est plus vidé avant la lecture de la photo : sur iPhone et Android, la photo de l'appareil est un fichier temporaire qui devenait illisible.
+
 ## Version 10.60 — photos de la leçon
 
 - Cahier de leçons : « 📷 Prendre une photo » (appareil photo, une page à la fois) et « 🖼️ Choisir des photos » (plusieurs d'un coup, PDF accepté), 8 pages au plus par leçon ; miniatures, page en grand, retrait d'une page.

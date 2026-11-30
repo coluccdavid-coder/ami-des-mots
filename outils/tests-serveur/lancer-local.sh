@@ -55,6 +55,7 @@ return [
       ['systeme' => 'fr', 'sorte' => 'questions', 'matiere' => 'francais', 'classe' => '5e', 'url' => 'http://127.0.0.1:8791/doc-fr5.html']]],
   'veille_publication_auto' => ['epreuve', 'questions'], 'veille_chapitres_max' => 1,
   'mail_fichier' => '$TMP/mails.txt', 'adresse_serveur' => 'https://ami-des-mots.fr/serveur',
+  'accord_parent_obligatoire' => true,   // v10.61 : éteint en production ; allumé ici pour continuer à tester le parcours complet
 ];
 EOF
 cd "$ICI"

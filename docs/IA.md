@@ -19,3 +19,5 @@ Coût : surveiller la console Anthropic les premières semaines ; y fixer une li
 
 ## Plumes magiques (v5.99)
 Allumées dans l'admin, chaque vanne écrite par l'IA coûte une plume (le tri du Clash libre aussi). Quota mensuel inclus dans Plus, packs en vente (Stripe, Google Play, App Store). Sans plumes, Plumo reprend ses vannes. Mise en route : docs/ADMIN.md.
+
+**v10.61 : accord parental désactivé par défaut.** L'élève a la réponse de l'IA tout de suite (devoirs, copies, contrôles, photos de leçon, vérification de note). Pour remettre l'accord vérifié par e-mail : `ACCORD_PARENT:true` dans `js/config-site.js` **et** `'accord_parent_obligatoire' => true` dans la config du serveur.
