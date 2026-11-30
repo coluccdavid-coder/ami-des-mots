@@ -48,6 +48,8 @@ function ami_accord_parent_ok($appareil): bool {
   return ami_val(ami_db(), 'SELECT statut FROM ami_accords_parent WHERE appareil = ?', [hash('sha256', $appareil)]) === 'actif';
 }
 function ami_exiger_accord_parent(array $d): void {
+  // v10.61 : exigé seulement si 'accord_parent_obligatoire' => true dans la config (par défaut : réponse directe).
+  if (empty(ami_config()['accord_parent_obligatoire'])) return;
   if (($d['accord_parent'] ?? null) !== true || !ami_accord_parent_ok($d['appareil'] ?? '')) ami_json(['erreur' => 'accord_parent'], 403);
 }
 

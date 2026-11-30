@@ -7,9 +7,13 @@
   'use strict';
   const M = window.AMI_MODULES; if(!M) return;
   M.textes({
+    'Cette photo est trop lourde (40 Mo au plus, PDF 4 Mo au plus).':['This photo is too large (40 MB at most, PDF 4 MB at most).', 'Esta foto pesa demasiado (40 MB como máximo, PDF 4 MB como máximo).', 'Dieses Foto ist zu groß (höchstens 40 MB, PDF höchstens 4 MB).', 'Questa foto è troppo pesante (al massimo 40 MB, PDF al massimo 4 MB).', 'Esta foto é demasiado pesada (40 MB no máximo, PDF 4 MB no máximo).'],
+    'Photo au format HEIC, que le navigateur ne sait pas lire : règle l’appareil photo en JPEG (« format le plus compatible ») ou envoie une capture d’écran.':['HEIC photo, which the browser cannot read: set the camera to JPEG (“most compatible”) or send a screenshot.', 'Foto en formato HEIC, que el navegador no sabe leer: configura la cámara en JPEG («más compatible») o envía una captura de pantalla.', 'HEIC-Foto, das der Browser nicht lesen kann: Stelle die Kamera auf JPEG („maximale Kompatibilität“) oder sende einen Screenshot.', 'Foto in formato HEIC, che il browser non sa leggere: imposta la fotocamera in JPEG («più compatibile») o invia uno screenshot.', 'Foto em formato HEIC, que o navegador não consegue ler: configura a câmara em JPEG («mais compatível») ou envia uma captura de ecrã.'],
+    'Cette photo n’a pas pu être lue. Réessaie, ou choisis-la avec « Choisir des photos ».':['This photo could not be read. Try again, or pick it with “Choose photos”.', 'No se pudo leer esta foto. Inténtalo de nuevo o elígela con «Elegir fotos».', 'Dieses Foto konnte nicht gelesen werden. Versuche es noch einmal oder wähle es mit „Fotos auswählen“.', 'Impossibile leggere questa foto. Riprova, oppure sceglila con «Scegli foto».', 'Não foi possível ler esta foto. Tenta de novo ou escolhe-a com «Escolher fotos».'],
     // v10.52 : accord parental vérifié par e-mail.
     'Le parent reçoit un e-mail et confirme d’un clic. L’accord est gardé par le serveur pour cet appareil ; le lien de l’e-mail permet de le retirer à tout moment.':['The parent receives an email and confirms with one click. The server keeps the consent for this device; the link in the email lets you withdraw it at any time.', 'El padre o la madre recibe un correo y confirma con un clic. El servidor guarda el consentimiento para este dispositivo; el enlace del correo permite retirarlo en cualquier momento.', 'Ein Elternteil erhält eine E-Mail und bestätigt mit einem Klick. Der Server speichert die Zustimmung für dieses Gerät; über den Link in der E-Mail lässt sie sich jederzeit widerrufen.', 'Il genitore riceve un’e-mail e conferma con un clic. Il server conserva il consenso per questo dispositivo; il link dell’e-mail permette di ritirarlo in qualsiasi momento.', 'O encarregado de educação recebe um e-mail e confirma com um clique. O servidor guarda o consentimento para este dispositivo; a ligação do e-mail permite retirá-lo a qualquer momento.'],
     'E-mail du parent':['Parent’s email', 'Correo del padre o la madre', 'E-Mail eines Elternteils', 'E-mail del genitore', 'E-mail do encarregado de educação'],
+    'L’énoncé, les photos ou le PDF choisis par l’enfant (devoirs, leçons, contrôles, copies, notes à vérifier) sont envoyés au serveur du jeu puis à l’IA (Anthropic). Ami des mots ne les conserve pas.':['The instructions, photos or PDF chosen by the child (homework, lessons, tests, essays, marks to check) are sent to the game’s server and then to the AI (Anthropic). Ami des mots does not keep them.', 'El enunciado, las fotos o el PDF que elige el niño (deberes, lecciones, exámenes, redacciones, notas que comprobar) se envían al servidor del juego y luego a la IA (Anthropic). Ami des mots no los conserva.', 'Die Aufgabe, die Fotos oder das PDF, die das Kind auswählt (Hausaufgaben, Lektionen, Tests, Aufsätze, zu prüfende Noten), werden an den Server des Spiels und dann an die KI (Anthropic) geschickt. Ami des mots speichert sie nicht.', 'Il testo, le foto o il PDF scelti dal bambino (compiti, lezioni, verifiche, temi, voti da controllare) vengono inviati al server del gioco e poi all’IA (Anthropic). Ami des mots non li conserva.', 'O enunciado, as fotos ou o PDF escolhidos pela criança (trabalhos de casa, lições, testes, redações, notas a verificar) são enviados para o servidor do jogo e depois para a IA (Anthropic). O Ami des mots não os guarda.'],
     'Envoyer la demande d’accord':['Send the consent request', 'Enviar la solicitud de consentimiento', 'Zustimmungsanfrage senden', 'Invia la richiesta di consenso', 'Enviar o pedido de consentimento'],
     'J’ai confirmé : vérifier':['I have confirmed: check', 'Ya he confirmado: comprobar', 'Ich habe bestätigt: prüfen', 'Ho confermato: verifica', 'Já confirmei: verificar'],
     'Retirer l’accord':['Withdraw consent', 'Retirar el consentimiento', 'Zustimmung widerrufen', 'Ritira il consenso', 'Retirar o consentimento'],
@@ -112,7 +116,10 @@
   // v10.52 : avec un serveur, l'accord est VÉRIFIÉ : le parent confirme par e-mail et le serveur le garde pour ce jeton
   // d'appareil (M.jeton). L'appli ne garde qu'une copie de l'état pour l'affichage ; le serveur décide.
   // Sans serveur, rien ne part de toute façon : l'interrupteur local suffit.
-  const accord = () => api().base().devoirsAccord === true;
+  // v10.61 : l'accord parental n'est plus exigé par défaut (CONFIG_JEU.ACCORD_PARENT absent ou false) : l'élève a la réponse
+  // de l'IA tout de suite. ACCORD_PARENT:true remet tout le parcours (e-mail au parent, vérification par le serveur).
+  const exige = () => !!(window.CONFIG_JEU && window.CONFIG_JEU.ACCORD_PARENT === true);
+  const accord = () => !exige() || api().base().devoirsAccord === true;
   const avecAccordServeur = () => !!M.serveur('accord.php');
   const statut = () => ['aucun', 'attente', 'actif', 'retire'].includes(api().base().accordStatut) ? api().base().accordStatut : 'aucun';
   function poserStatut(st){ const b = api().base(); b.accordStatut = ['aucun', 'attente', 'actif', 'retire'].includes(st) ? st : 'aucun'; b.devoirsAccord = b.accordStatut === 'actif'; api().garder(); }
@@ -122,6 +129,8 @@
   function carteAccord(){
     const esc = api().esc, intro = '<section class="reglage-devoirs"><div class="reglage"><span><strong>' + tx('📚 Aide aux devoirs par l’IA') + '</strong><span class="petit">' +
       tx('Si vous l’autorisez, l’énoncé, la photo ou le PDF choisis par l’enfant sont envoyés au serveur du jeu puis à l’IA (Anthropic) pour l’aider à démarrer. Ami des mots ne les conserve pas. Sans autorisation, l’enfant garde une méthode pas à pas, sans rien envoyer.');
+    if(!exige()) return '<section class="reglage-devoirs"><div class="reglage"><span><strong>' + tx('📚 Aide aux devoirs par l’IA') + '</strong><span class="petit">' +
+      tx('L’énoncé, les photos ou le PDF choisis par l’enfant (devoirs, leçons, contrôles, copies, notes à vérifier) sont envoyés au serveur du jeu puis à l’IA (Anthropic). Ami des mots ne les conserve pas.') + '</span></span></div></section>';
     if(!avecAccordServeur()) return intro + '</span></span><button class="moyen' + (accord() ? ' plein' : '') + '" data-a="devoirs-accord" aria-pressed="' + accord() + '">' + tx(accord() ? 'Autorisé' : 'Non autorisé') + '</button></div></section>';
     // Vérification discrète auprès du serveur (au plus toutes les 30 s), puis mise à jour de la carte.
     if(Date.now() - verifie > 30000){ verifie = Date.now(); setTimeout(() => verifier(false), 0); }
@@ -179,35 +188,39 @@
   // Une photo est réduite (1 600 px, JPEG) avant l'envoi ; un PDF part tel quel (4 Mo au plus).
   function lireBase64(blob){ return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(blob); }); }
   // v10.54 : partagé avec « Mon carnet de notes » (photo réduite à 1 600 px en JPEG, ou PDF de 4 Mo au plus).
+  // v10.60 bis : plus robuste sur téléphone. Firefox Android donne parfois un type vide aux photos de l'appareil ;
+  // les photos de 12 à 50 Mpx dépassent souvent 15 Mo ; le décodage passe d'abord par createImageBitmap (moins gourmand),
+  // puis par une image classique. Erreurs nommées : « lourd », « heic » (format que le navigateur ne sait pas lire), « image ».
   async function convertir(f){
-    const pdf = f && f.type === 'application/pdf', image = f && /^image\//.test(f.type);
-    if((!pdf && !image) || f.size > (pdf ? 4 : 15) * 1024 * 1024) throw new Error('fichier');
-    let r;
-    if(pdf) r = { type:'application/pdf', data:await lireBase64(f) };
-    else {
-      const url = URL.createObjectURL(f), img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
-      const k = Math.min(1, 1600 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), c = document.createElement('canvas');
-      c.width = Math.round((img.naturalWidth || 1) * k); c.height = Math.round((img.naturalHeight || 1) * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-      r = { type:'image/jpeg', data:c.toDataURL('image/jpeg', .82).split(',')[1] || '' };
+    if(!f) throw new Error('image');
+    const nom = String(f.name || '').toLowerCase(), type = String(f.type || '').toLowerCase();
+    const pdf = type === 'application/pdf' || (!type && /\.pdf$/.test(nom));
+    const heic = /hei[cf]/.test(type) || /\.hei[cf]$/.test(nom);
+    if(pdf){ if(f.size > 4 * 1024 * 1024) throw new Error('lourd'); return { type:'application/pdf', data:await lireBase64(f) }; }
+    if(type && !/^image\//.test(type)) throw new Error('image');
+    if(f.size > 40 * 1024 * 1024) throw new Error('lourd');
+    let src = null, url = null;
+    try{ if(window.createImageBitmap) src = await createImageBitmap(f); }catch(e){ src = null; }
+    if(!src){
+      try{ url = URL.createObjectURL(f); src = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; }); }
+      catch(e){ if(url) URL.revokeObjectURL(url); throw new Error(heic ? 'heic' : 'image'); }
     }
-    if(!r.data || r.data.length > 5600000) throw new Error('lourd');
-    return r;
+    const L = src.naturalWidth || src.width || 1, H = src.naturalHeight || src.height || 1, k = Math.min(1, 1600 / Math.max(L, H)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(L * k)); c.height = Math.max(1, Math.round(H * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    if(url) URL.revokeObjectURL(url); if(src.close) try{ src.close(); }catch(e){}
+    const data = c.toDataURL('image/jpeg', .82).split(',')[1] || '';
+    if(data.length < 200) throw new Error(heic ? 'heic' : 'image');
+    if(data.length > 5600000) throw new Error('lourd');
+    return { type:'image/jpeg', data };
   }
+  // Message clair pour l'élève selon la raison du refus.
+  convertir.message = e => tx(e && e.message === 'lourd' ? 'Cette photo est trop lourde (40 Mo au plus, PDF 4 Mo au plus).'
+    : e && e.message === 'heic' ? 'Photo au format HEIC, que le navigateur ne sait pas lire : règle l’appareil photo en JPEG (« format le plus compatible ») ou envoie une capture d’écran.'
+    : 'Cette photo n’a pas pu être lue. Réessaie, ou choisis-la avec « Choisir des photos ».');
   async function preparer(f){
     const z = document.getElementById('dev-fichier-etat'); fichier = null; if(!f){ if(z) z.textContent = ''; return; }
-    const pdf = f.type === 'application/pdf', image = /^image\//.test(f.type);
-    if((!pdf && !image) || f.size > (pdf ? 4 : 15) * 1024 * 1024){ if(z) z.textContent = tx('Ce fichier est trop lourd (4 Mo au plus) ou d’un type non accepté (photo ou PDF).'); return; }
-    try{
-      if(pdf) fichier = { type:'application/pdf', data:await lireBase64(f) };
-      else {
-        const url = URL.createObjectURL(f), img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
-        const k = Math.min(1, 1600 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), c = document.createElement('canvas');
-        c.width = Math.round((img.naturalWidth || 1) * k); c.height = Math.round((img.naturalHeight || 1) * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-        fichier = { type:'image/jpeg', data:c.toDataURL('image/jpeg', .82).split(',')[1] || '' };
-      }
-      if(fichier && fichier.data.length > 5600000){ fichier = null; throw new Error('lourd'); }
-      if(z) z.textContent = tx('Fichier prêt : {0}', f.name);
-    }catch(e){ fichier = null; if(z) z.textContent = tx('Ce fichier est trop lourd (4 Mo au plus) ou d’un type non accepté (photo ou PDF).'); }
+    try{ fichier = await convertir(f); if(z) z.textContent = tx('Fichier prêt : {0}', f.name || 'photo'); }
+    catch(e){ fichier = null; if(z) z.textContent = convertir.message(e); }
   }
 
   const erreur = r => tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : r.statut === 400 ? 'Colle l’énoncé ou ajoute une photo.' : r.statut === 429 ? 'Trop de demandes d’un coup : attends une minute.' : 'L’aide n’est pas disponible pour l’instant. Réessaie plus tard.');

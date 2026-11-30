@@ -12,6 +12,7 @@ window.CONFIG_JEU = Object.assign({
   MOTS_CITY_CACHE:true,    // Mots City
   ACCUEIL_SIMPLE:true,     // accueil en 4 grandes portes (false = l'ancien accueil avec tous les boutons)
   OUVRIR_MATIERES:true,   // v6.38 : l'appli s'ouvre à chaque visite sur la table des matières (false = sur l'accueil des jeux)
+  ACCORD_PARENT:false,     // v10.61 : true = l'IA attend l'accord d'un parent (e-mail) ; false = l'élève a la réponse tout de suite
   SERVEUR:'https://ami-des-mots.fr/serveur/',
   CLE_PUBLIQUE:null,
   LIEN_PAIEMENT:'',

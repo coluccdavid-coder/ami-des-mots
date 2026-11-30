@@ -174,7 +174,7 @@
       '<div class="actions serrees"><button class="moyen plein" data-a="cahier-enregistrer" data-v="' + esc(l.id) + '">' + esc(tx('💾 Enregistrer')) + '</button>' +
       (l.id ? '<button class="moyen" data-a="cahier-suppr" data-v="' + esc(l.id) + '">' + esc(tx('🗑️ Supprimer')) + '</button>' : '') + '</div></main>');
     if(photosPour !== (l.id || '')){ photos = []; photosPour = l.id || ''; if(l.id) PHOTOS.lire(l.id).then(p => { if(photosPour === l.id){ photos = p; montrerPhotos(); } }); }
-    for(const i of ['cahier-photo-cam', 'cahier-photo-choix']){ const e = document.getElementById(i); if(e) e.addEventListener('change', () => { ajouterPhotos(e.files); e.value = ''; }); }
+    for(const i of ['cahier-photo-cam', 'cahier-photo-choix']){ const e = document.getElementById(i); if(e) e.addEventListener('change', () => { ajouterPhotos(Array.from(e.files || [])).then(() => { e.value = ''; }); }); }   // v10.61 : on ne vide le champ qu'une fois la photo lue (fichier temporaire sur téléphone)
     montrerPhotos();
   }
   function montrerPhotos(){
@@ -191,7 +191,7 @@
   async function ajouterPhotos(liste){
     const etat = document.getElementById('cahier-photos-etat'), l = Array.from(liste || []); if(etat) etat.textContent = '';
     for(const f of l){ if(photos.length >= MAX_PHOTOS){ if(etat) etat.textContent = tx('8 photos au plus par leçon.'); break; }
-      try{ photos.push(await M.devoirs.convertir(f)); }catch(e){ if(etat) etat.textContent = tx('Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).'); } }
+      try{ photos.push(await M.devoirs.convertir(f)); if(etat) etat.textContent = ''; }catch(e){ if(etat) etat.textContent = M.devoirs.convertir.message ? M.devoirs.convertir.message(e) : tx('Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).'); } }
     montrerPhotos();
   }
   function voirPhoto(i){ const p = photos[+i]; if(!p || p.type === 'application/pdf') return; const esc = api().esc, old = document.getElementById('cahier-photo-grande'); if(old) old.remove();
@@ -233,7 +233,7 @@
     const MT = window.MATIERES, m = MT && MT.trouver(mid), chaps = m ? MT.chapitres(mid, e.niveau).filter(x => !x.theme) : [];
     const lecons = c.lecons.filter(l => l.matiere === mid);
     const opts = mats.map(([v, n]) => '<option value="' + esc(v) + '"' + (v === mid ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
-    const serveur = !!M.serveur('controle.php'), accord = A.base().devoirsAccord === true;
+    const serveur = !!M.serveur('controle.php'), accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok());
     A.poser(A.barre('cahier') + '<main class="coin-anglais cahier-ecran"><h2>' + esc(tx('📝 Construire mon contrôle')) + '</h2>' +
       '<p><label>' + esc(tx('Matière')) + ' <select id="ctl-matiere">' + opts + '</select></label></p>' +
       '<fieldset class="cahier-choix"><legend>' + esc(tx('Ce qui est évalué')) + '</legend>' +
@@ -256,7 +256,7 @@
   async function lancer(mode){
     const A = api(), ch = choix(); if(!ch.lecons.length && !ch.chaps.length) return erreur(tx('Choisis au moins une leçon ou un chapitre.'));
     let ia = [], note = '';
-    if(mode === 'ia' && ch.lecons.length && A.base().devoirsAccord === true && M.serveur('controle.php')){
+    if(mode === 'ia' && ch.lecons.length && window.AMI_ACCORD && AMI_ACCORD.ok() && M.serveur('controle.php')){
       erreur(tx('Plumo prépare les questions…'));
       // v10.60 : les photos des leçons choisies partent aussi (8 au plus) : le contrôle peut se faire sur les pages photographiées.
       const fichiers = []; for(const l of ch.lecons) if(l.photos) for(const p of await PHOTOS.lire(l.id)) if(fichiers.length < MAX_PHOTOS) fichiers.push(p);

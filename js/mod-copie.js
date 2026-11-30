@@ -256,7 +256,7 @@
       (x.texteSujet ? '<blockquote class="texte-sujet">' + esc(x.texteSujet).replace(/\n/g, '<br>') + '</blockquote>' : '') + '</details>'; }
   function ecrire(x, msg){
     const A = api(), esc = A.esc; cour = x; const n = (String(x.texte).match(/\S+/g) || []).length;
-    const serveur = !!M.serveur('copie.php'), accord = A.base().devoirsAccord === true;
+    const serveur = !!M.serveur('copie.php'), accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok());
     A.poser(A.barre('copies') + '<main class="coin-anglais copie-ecran"><h2>' + esc(tx('🖊️ Ma copie')) + '</h2>' + sujetHtml(x) +
       '<p id="copie-chrono" class="petit" role="timer"></p>' + (msg ? '<p class="petit" role="status">' + esc(msg) + '</p>' : '') +
       '<p><label>' + esc(tx('Brouillon (problématique, plan, idées, citations)')) + '<textarea id="copie-brouillon" rows="6" maxlength="8000">' + esc(x.brouillon) + '</textarea></label></p>' +
@@ -285,7 +285,7 @@
       '<p class="gros-score">' + r.ok + '/' + r.sur + '</p><p>' + esc(tx('{0} points de méthode réussis sur {1}. Ce n’est pas une note : c’est ce qu’un correcteur regarde en premier.', r.ok, r.sur)) + '</p>' +
       '<ul class="copie-verif">' + r.liste.map(i => '<li class="' + (i.ok ? 'ok' : 'ko') + '"><strong>' + (i.ok ? '✅ ' : '✏️ ') + esc(i.titre) + '</strong><br>' + esc(i.detail) + '</li>').join('') + '</ul>' + corrigeHtml(x) + grilleHtml(x) +
       '<div class="actions serrees"><button class="moyen plein" data-a="copie-reprendre" data-v="' + esc(x.key) + '">' + esc(tx('✏️ Reprendre ma copie')) + '</button>' +
-      (M.serveur('copie.php') && A.base().devoirsAccord === true ? '<button class="moyen" data-a="copie-ia">' + esc(tx('✨ Correction détaillée par l’IA')) + '</button>' : '') + '</div></main>');
+      (M.serveur('copie.php') && window.AMI_ACCORD && AMI_ACCORD.ok() ? '<button class="moyen" data-a="copie-ia">' + esc(tx('✨ Correction détaillée par l’IA')) + '</button>' : '') + '</div></main>');
   }
   // v10.10 : corrigé type et barème (sujets qui en ont un), montré APRÈS la vérification : on rédige d'abord, on compare ensuite.
   function corrigeHtml(x){
@@ -323,7 +323,7 @@
     const t = [...z.querySelectorAll('input[data-pts]')].reduce((s, c) => s + (c.checked ? +c.dataset.pts : 0), 0), sur = z.querySelector('#grille-total'); if(sur) sur.textContent = t + '/' + sur.textContent.split('/')[1]; });
   async function corrigerIA(){
     lireChamps(); const x = cour, A = api(); if(!x) return liste();
-    if(!(M.serveur('copie.php') && A.base().devoirsAccord === true)) return ecrire(x, tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).'));
+    if(!(M.serveur('copie.php') && window.AMI_ACCORD && AMI_ACCORD.ok())) return ecrire(x, tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).'));
     if((String(x.texte).match(/\S+/g) || []).length < (COURTS.includes(x.sorte) ? 80 : 150)) return ecrire(x, tx('L’IA corrige des copies d’au moins {0} mots : continue d’écrire !', COURTS.includes(x.sorte) ? 80 : 150));
     const e = document.getElementById('copie-etat') || document.querySelector('main p.petit'); if(e) e.textContent = tx('Plumo lit ta copie…');
     const r = await M.envoyer('copie.php', Object.assign({ accord_parent:true, appareil:M.jeton(), sorte:x.sorte, sujet:x.sujet, texte_sujet:x.texteSujet, oeuvre:x.oeuvre, copie:x.texte, niveau:NIVEAU[x.sorte] || '1re', langue:A.base().ui || 'fr' }, A.codePlumes()));
