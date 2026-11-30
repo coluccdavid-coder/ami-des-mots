@@ -5,6 +5,15 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.58 — l'appli reliée à son serveur OVH
+
+- `node outils/configurer.js --serveur https://ami-des-mots.fr/serveur/` : l'aide aux devoirs, l'accord parental, la vérification des notes par l'IA et les autres fonctions du serveur s'ouvrent quand le site tourne chez OVH.
+- `outils/generer-cles.js` n'affiche plus la clé privée (une capture d'écran suffisait à la divulguer) ; option `--supabase` pour l'ancien affichage.
+- Serveur compatible PHP 8.5 : `curl_close()` retiré (inutile depuis PHP 8.0, obsolète en 8.5).
+- `outils/configurer.js` ne remplace plus que les lignes SERVEUR, CLE_PUBLIQUE et liens Stripe de `js/config-site.js` : les autres réglages et leurs commentaires sont gardés.
+- GitHub Actions : `actions/checkout@v5` et `actions/setup-node@v5` (la version 4 tournait sur Node 20, en fin de vie).
+- Doc de mise en ligne : le secret `OVH_HOTE` est le serveur **FTP/SFTP** (`ftp.cluster130.hosting.ovh.net`), le SSH peut rester désactivé ; étapes faites cochées.
+
 ## Version 10.57 — le coach rangé dans les outils pour réviser
 
 - Le grand encadré « 🎯 Ton coach du jour » ne s'affiche plus en haut de la table des matières.
