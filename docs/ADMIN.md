@@ -5,7 +5,7 @@
    `php -r 'echo password_hash("ton-mot-de-passe-long", PASSWORD_DEFAULT), "\n";'`
    Copie la ligne obtenue (elle commence par `$2y$`) dans `config-ami.php` : `'admin_mdp_hash' => '$2y$…',`
    Le mot de passe lui-même n'est écrit nulle part : seule son empreinte est sur le serveur.
-2. **Ouvrir** `https://amidesmots.fr/serveur/admin/` (ton domaine, une fois le site chez OVH).
+2. **Ouvrir** `https://ami-des-mots.fr/serveur/admin/` (ton domaine, une fois le site chez OVH).
 3. Taper le mot de passe → **Entrer**. 5 essais par minute au plus ; la session se ferme avec « Se déconnecter ».
    Mot de passe oublié : refais l'étape 1 avec un nouveau mot de passe.
 

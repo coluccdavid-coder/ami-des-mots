@@ -7,6 +7,20 @@
   'use strict';
   const M = window.AMI_MODULES; if(!M) return;
   M.textes({
+    // v10.52 : accord parental vérifié par e-mail.
+    'Le parent reçoit un e-mail et confirme d’un clic. L’accord est gardé par le serveur pour cet appareil ; le lien de l’e-mail permet de le retirer à tout moment.':['The parent receives an email and confirms with one click. The server keeps the consent for this device; the link in the email lets you withdraw it at any time.', 'El padre o la madre recibe un correo y confirma con un clic. El servidor guarda el consentimiento para este dispositivo; el enlace del correo permite retirarlo en cualquier momento.', 'Ein Elternteil erhält eine E-Mail und bestätigt mit einem Klick. Der Server speichert die Zustimmung für dieses Gerät; über den Link in der E-Mail lässt sie sich jederzeit widerrufen.', 'Il genitore riceve un’e-mail e conferma con un clic. Il server conserva il consenso per questo dispositivo; il link dell’e-mail permette di ritirarlo in qualsiasi momento.', 'O encarregado de educação recebe um e-mail e confirma com um clique. O servidor guarda o consentimento para este dispositivo; a ligação do e-mail permite retirá-lo a qualquer momento.'],
+    'E-mail du parent':['Parent’s email', 'Correo del padre o la madre', 'E-Mail eines Elternteils', 'E-mail del genitore', 'E-mail do encarregado de educação'],
+    'Envoyer la demande d’accord':['Send the consent request', 'Enviar la solicitud de consentimiento', 'Zustimmungsanfrage senden', 'Invia la richiesta di consenso', 'Enviar o pedido de consentimento'],
+    'J’ai confirmé : vérifier':['I have confirmed: check', 'Ya he confirmado: comprobar', 'Ich habe bestätigt: prüfen', 'Ho confermato: verifica', 'Já confirmei: verificar'],
+    'Retirer l’accord':['Withdraw consent', 'Retirar el consentimiento', 'Zustimmung widerrufen', 'Ritira il consenso', 'Retirar o consentimento'],
+    '✅ Autorisé par un parent (confirmé par e-mail).':['✅ Allowed by a parent (confirmed by email).', '✅ Autorizado por un padre o una madre (confirmado por correo).', '✅ Von einem Elternteil erlaubt (per E-Mail bestätigt).', '✅ Autorizzato da un genitore (confermato via e-mail).', '✅ Autorizado pelo encarregado de educação (confirmado por e-mail).'],
+    '⏳ E-mail envoyé : le parent doit cliquer sur le lien reçu, puis sur « J’autorise ».':['⏳ Email sent: the parent must click the link received, then “I allow”.', '⏳ Correo enviado: el padre o la madre debe hacer clic en el enlace recibido y luego en «Autorizo».', '⏳ E-Mail gesendet: Ein Elternteil muss auf den Link und dann auf „Ich erlaube“ klicken.', '⏳ E-mail inviata: il genitore deve cliccare sul link ricevuto, poi su «Autorizzo».', '⏳ E-mail enviado: o encarregado de educação deve clicar na ligação recebida e depois em «Autorizo».'],
+    '🚫 Pas encore autorisé.':['🚫 Not allowed yet.', '🚫 Todavía no autorizado.', '🚫 Noch nicht erlaubt.', '🚫 Non ancora autorizzato.', '🚫 Ainda não autorizado.'],
+    '🚫 Accord retiré.':['🚫 Consent withdrawn.', '🚫 Consentimiento retirado.', '🚫 Zustimmung widerrufen.', '🚫 Consenso ritirato.', '🚫 Consentimento retirado.'],
+    'Adresse e-mail invalide.':['Invalid email address.', 'Dirección de correo no válida.', 'Ungültige E-Mail-Adresse.', 'Indirizzo e-mail non valido.', 'Endereço de e-mail inválido.'],
+    'Un e-mail vient d’être envoyé : patiente un peu avant d’en redemander un.':['An email has just been sent: wait a little before asking for another.', 'Se acaba de enviar un correo: espera un poco antes de pedir otro.', 'Gerade wurde eine E-Mail gesendet: Warte kurz, bevor du eine neue anforderst.', 'È appena stata inviata un’e-mail: aspetta un po’ prima di chiederne un’altra.', 'Acabou de ser enviado um e-mail: espera um pouco antes de pedir outro.'],
+    'Le serveur ne peut pas encore envoyer d’e-mail.':['The server cannot send emails yet.', 'El servidor todavía no puede enviar correos.', 'Der Server kann noch keine E-Mails senden.', 'Il server non può ancora inviare e-mail.', 'O servidor ainda não pode enviar e-mails.'],
+    'Pas de connexion avec le serveur. Réessaie plus tard.':['No connection to the server. Try again later.', 'Sin conexión con el servidor. Inténtalo más tarde.', 'Keine Verbindung zum Server. Versuch es später noch einmal.', 'Nessuna connessione con il server. Riprova più tardi.', 'Sem ligação ao servidor. Tenta mais tarde.'],
     '📚 Aide aux devoirs par l’IA':['📚 AI homework help', '📚 Ayuda con los deberes por IA', '📚 Hausaufgabenhilfe mit KI', '📚 Aiuto compiti con l’IA', '📚 Ajuda nos trabalhos de casa com IA'],
     'Si vous l’autorisez, l’énoncé, la photo ou le PDF choisis par l’enfant sont envoyés au serveur du jeu puis à l’IA (Anthropic) pour l’aider à démarrer. Ami des mots ne les conserve pas. Sans autorisation, l’enfant garde une méthode pas à pas, sans rien envoyer.':['If you allow it, the text, photo or PDF your child chooses is sent to the game server and then to the AI (Anthropic) to help them get started. Ami des mots does not keep it. Without permission, your child still gets a step-by-step method, and nothing is sent.', 'Si lo autoriza, el enunciado, la foto o el PDF que elija el niño se envían al servidor del juego y luego a la IA (Anthropic) para ayudarle a empezar. Ami des mots no los conserva. Sin autorización, el niño tiene un método paso a paso, sin enviar nada.', 'Wenn Sie es erlauben, werden der Aufgabentext, das Foto oder das PDF, das Ihr Kind auswählt, an den Server des Spiels und dann an die KI (Anthropic) gesendet, um beim Einstieg zu helfen. Ami des mots speichert nichts davon. Ohne Erlaubnis erhält Ihr Kind eine Schritt-für-Schritt-Methode, und nichts wird gesendet.', 'Se lo autorizza, il testo, la foto o il PDF scelti dal bambino vengono inviati al server del gioco e poi all’IA (Anthropic) per aiutarlo a cominciare. Ami des mots non li conserva. Senza autorizzazione, il bambino ha comunque un metodo passo per passo, senza inviare nulla.', 'Se autorizar, o enunciado, a foto ou o PDF escolhidos pela criança são enviados para o servidor do jogo e depois para a IA (Anthropic) para a ajudar a começar. O Ami des mots não os guarda. Sem autorização, a criança tem um método passo a passo, sem enviar nada.'],
     'L’aide par l’IA doit d’abord être autorisée par un parent (Espace parents). En attendant, voici une méthode pour bien démarrer :':['AI help must first be allowed by a parent (Parents’ area). Meanwhile, here is a method to get started:', 'La ayuda de la IA debe autorizarla primero un padre o una madre (Espacio para padres). Mientras tanto, aquí tienes un método para empezar bien:', 'Die KI-Hilfe muss zuerst von einem Elternteil erlaubt werden (Elternbereich). Bis dahin hier eine Methode für den Einstieg:', 'L’aiuto dell’IA deve prima essere autorizzato da un genitore (Area genitori). Intanto, ecco un metodo per cominciare bene:', 'A ajuda da IA tem primeiro de ser autorizada por um pai ou uma mãe (Espaço dos pais). Entretanto, aqui está um método para começar bem:'],
@@ -95,11 +109,53 @@
 
   // v6.79 : l'envoi d'un devoir à l'IA (texte, photo, PDF) doit d'abord être autorisé par un parent, dans l'Espace parents,
   // comme l'oral noté. Sans accord : la méthode locale, rien n'est envoyé. Le serveur refuse aussi une demande sans accord.
+  // v10.52 : avec un serveur, l'accord est VÉRIFIÉ : le parent confirme par e-mail et le serveur le garde pour ce jeton
+  // d'appareil (M.jeton). L'appli ne garde qu'une copie de l'état pour l'affichage ; le serveur décide.
+  // Sans serveur, rien ne part de toute façon : l'interrupteur local suffit.
   const accord = () => api().base().devoirsAccord === true;
+  const avecAccordServeur = () => !!M.serveur('accord.php');
+  const statut = () => ['aucun', 'attente', 'actif', 'retire'].includes(api().base().accordStatut) ? api().base().accordStatut : 'aucun';
+  function poserStatut(st){ const b = api().base(); b.accordStatut = ['aucun', 'attente', 'actif', 'retire'].includes(st) ? st : 'aucun'; b.devoirsAccord = b.accordStatut === 'actif'; api().garder(); }
+  window.AMI_ACCORD = { ok:accord, corps:() => ({ accord_parent:accord(), appareil:M.jeton() }), poserStatut };
   if(!M.cartes.parents) M.cartes.parents = [];
-  M.cartes.parents.push(() => '<section class="reglage-devoirs"><div class="reglage"><span><strong>' + tx('📚 Aide aux devoirs par l’IA') + '</strong><span class="petit">' +
-    tx('Si vous l’autorisez, l’énoncé, la photo ou le PDF choisis par l’enfant sont envoyés au serveur du jeu puis à l’IA (Anthropic) pour l’aider à démarrer. Ami des mots ne les conserve pas. Sans autorisation, l’enfant garde une méthode pas à pas, sans rien envoyer.') +
-    '</span></span><button class="moyen' + (accord() ? ' plein' : '') + '" data-a="devoirs-accord" aria-pressed="' + accord() + '">' + tx(accord() ? 'Autorisé' : 'Non autorisé') + '</button></div></section>');
+  let messageAccord = '', verifie = 0;
+  function carteAccord(){
+    const esc = api().esc, intro = '<section class="reglage-devoirs"><div class="reglage"><span><strong>' + tx('📚 Aide aux devoirs par l’IA') + '</strong><span class="petit">' +
+      tx('Si vous l’autorisez, l’énoncé, la photo ou le PDF choisis par l’enfant sont envoyés au serveur du jeu puis à l’IA (Anthropic) pour l’aider à démarrer. Ami des mots ne les conserve pas. Sans autorisation, l’enfant garde une méthode pas à pas, sans rien envoyer.');
+    if(!avecAccordServeur()) return intro + '</span></span><button class="moyen' + (accord() ? ' plein' : '') + '" data-a="devoirs-accord" aria-pressed="' + accord() + '">' + tx(accord() ? 'Autorisé' : 'Non autorisé') + '</button></div></section>';
+    // Vérification discrète auprès du serveur (au plus toutes les 30 s), puis mise à jour de la carte.
+    if(Date.now() - verifie > 30000){ verifie = Date.now(); setTimeout(() => verifier(false), 0); }
+    const st = statut(), txSt = { actif:'✅ Autorisé par un parent (confirmé par e-mail).', attente:'⏳ E-mail envoyé : le parent doit cliquer sur le lien reçu, puis sur « J’autorise ».', retire:'🚫 Accord retiré.', aucun:'🚫 Pas encore autorisé.' }[st];
+    return intro + ' ' + tx('Le parent reçoit un e-mail et confirme d’un clic. L’accord est gardé par le serveur pour cet appareil ; le lien de l’e-mail permet de le retirer à tout moment.') + '</span>' +
+      '<span class="accord-statut"><strong>' + tx(txSt) + '</strong></span>' +
+      (st === 'actif' ? '' : '<label>' + tx('E-mail du parent') + ' <input type="email" id="accord-email" maxlength="190" autocomplete="email"></label>') +
+      (messageAccord ? '<span class="petit accord-message" role="status">' + esc(messageAccord) + '</span>' : '') + '</span>' +
+      '<span class="actions serrees">' + (st === 'actif' ? '<button class="moyen" data-a="accord-retirer">' + tx('Retirer l’accord') + '</button>'
+        : '<button class="moyen plein" data-a="accord-demander">' + tx('Envoyer la demande d’accord') + '</button>' + (st === 'attente' ? '<button class="moyen" data-a="devoirs-accord">' + tx('J’ai confirmé : vérifier') + '</button>' : '')) +
+      '</span></div></section>';
+  }
+  function remettreCarte(){ const s = document.querySelector('.reglage-devoirs'); if(s) s.outerHTML = carteAccord(); }
+  async function verifier(afficher){
+    if(!avecAccordServeur()) return;
+    const r = await M.envoyer('accord.php', { action:'etat', appareil:M.jeton() });
+    if(r.ok && r.d && r.d.statut){ const avant = statut(); poserStatut(r.d.statut); if(afficher || avant !== statut()) { messageAccord = ''; remettreCarte(); } }
+    else if(afficher){ messageAccord = tx('Pas de connexion avec le serveur. Réessaie plus tard.'); remettreCarte(); }
+  }
+  async function demander(){
+    const ch = document.getElementById('accord-email'), email = ch ? String(ch.value || '').trim() : '';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ messageAccord = tx('Adresse e-mail invalide.'); return remettreCarte(); }
+    const r = await M.envoyer('accord.php', { action:'demander', appareil:M.jeton(), email });
+    if(r.ok && r.d){ poserStatut(r.d.statut || 'attente'); messageAccord = ''; }
+    else messageAccord = tx(r.d && r.d.erreur === 'email' ? 'Adresse e-mail invalide.' : r.statut === 429 ? 'Un e-mail vient d’être envoyé : patiente un peu avant d’en redemander un.'
+      : r.d && /mail/.test(r.d.erreur || '') ? 'Le serveur ne peut pas encore envoyer d’e-mail.' : 'Pas de connexion avec le serveur. Réessaie plus tard.');
+    remettreCarte();
+  }
+  async function retirer(){
+    const r = await M.envoyer('accord.php', { action:'retirer', appareil:M.jeton() });
+    poserStatut(r.ok && r.d && r.d.statut ? r.d.statut : 'retire');   // côté appli, on arrête d'envoyer quoi qu'il arrive
+    messageAccord = r.ok ? '' : tx('Pas de connexion avec le serveur. Réessaie plus tard.'); remettreCarte();
+  }
+  M.cartes.parents.push(carteAccord);
   function ecran(){
     const A = api(), esc = A.esc, e = A.etatMatieres(), d = e.derniere || 'francais'; fichier = null; dernier = null;
     const opts = matieres().map(([id, n]) => '<option value="' + esc(id) + '"' + (id === d ? ' selected' : '') + '>' + esc(n) + '</option>').join('');
@@ -122,6 +178,21 @@
 
   // Une photo est réduite (1 600 px, JPEG) avant l'envoi ; un PDF part tel quel (4 Mo au plus).
   function lireBase64(blob){ return new Promise((ok, ko) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1] || ''); r.onerror = ko; r.readAsDataURL(blob); }); }
+  // v10.54 : partagé avec « Mon carnet de notes » (photo réduite à 1 600 px en JPEG, ou PDF de 4 Mo au plus).
+  async function convertir(f){
+    const pdf = f && f.type === 'application/pdf', image = f && /^image\//.test(f.type);
+    if((!pdf && !image) || f.size > (pdf ? 4 : 15) * 1024 * 1024) throw new Error('fichier');
+    let r;
+    if(pdf) r = { type:'application/pdf', data:await lireBase64(f) };
+    else {
+      const url = URL.createObjectURL(f), img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+      const k = Math.min(1, 1600 / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)), c = document.createElement('canvas');
+      c.width = Math.round((img.naturalWidth || 1) * k); c.height = Math.round((img.naturalHeight || 1) * k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      r = { type:'image/jpeg', data:c.toDataURL('image/jpeg', .82).split(',')[1] || '' };
+    }
+    if(!r.data || r.data.length > 5600000) throw new Error('lourd');
+    return r;
+  }
   async function preparer(f){
     const z = document.getElementById('dev-fichier-etat'); fichier = null; if(!f){ if(z) z.textContent = ''; return; }
     const pdf = f.type === 'application/pdf', image = /^image\//.test(f.type);
@@ -143,7 +214,7 @@
   function corps(mode, extra){
     const A = api(), e = A.etatMatieres(), sel = document.getElementById('dev-matiere'), id = sel ? sel.value : 'autre';
     const nom = (matieres().find(x => x[0] === id) || [id, id])[1].replace(/^\S+\s/, '');
-    return Object.assign({ mode, matiere:id, nom_matiere:nom, niveau:e.classe || e.niveau, langue:A.base().ui, accord_parent:accord() }, extra, A.codePlumes());
+    return Object.assign({ mode, matiere:id, nom_matiere:nom, niveau:e.classe || e.niveau, langue:A.base().ui, accord_parent:accord(), appareil:M.jeton() }, extra, A.codePlumes());
   }
   async function aide(){
     if(!accord()) return ecran();
@@ -185,8 +256,10 @@
       (r.d.pistes && r.d.pistes.length ? '<h3>' + tx('🛠️ Comment t’y prendre') + '</h3>' + liste(r.d.pistes) : '') + '<p class="petit">' + tx('🤖 L’IA peut se tromper : vérifie avec ta leçon, et demande à ton professeur en cas de doute.') + '</p>';
   }
   // v6.38 : l'entrée est la grande carte en tête de l'écran Matières (js/jeu.js).
-  Object.assign(M.actions, { 'devoirs-accord':(v, b) => { const base = api().base(); base.devoirsAccord = !accord(); api().garder();
+  Object.assign(M.actions, { 'devoirs-accord':(v, b) => { if(avecAccordServeur()) return verifier(true);
+      const base = api().base(); base.devoirsAccord = !accord(); api().garder();
       if(b){ b.textContent = tx(accord() ? 'Autorisé' : 'Non autorisé'); b.classList.toggle('plein', accord()); b.setAttribute('aria-pressed', String(accord())); } },
+    'accord-demander':() => demander(), 'accord-retirer':() => retirer(),
     'devoirs':() => ecran(), 'devoirs-aide':() => aide(), 'devoirs-suite':() => suite(), 'devoirs-relire':() => relire() });
-  M.devoirs = { METHODES, famille, COUT };
+  M.devoirs = { METHODES, famille, COUT, matieres, convertir };
 })();

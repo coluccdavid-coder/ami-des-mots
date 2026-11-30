@@ -40,7 +40,8 @@ const SYSTEME_COPIE = "Tu es Plumo, professeur de l'application « Ami des mots 
   . "\"ameliorer\":[{\"passage\":\"court extrait de la copie ou vide\",\"probleme\":\"…\",\"conseil\":\"…\"}],\"langue\":[\"remarque sur l'orthographe ou la syntaxe\"],\"conseil\":\"le conseil le plus important pour la prochaine copie\"}.";
 
 $d = ami_corps_json(60000);
-if (($d['accord_parent'] ?? null) !== true) ami_json(['erreur' => 'accord_parent'], 403);
+// v10.52 : l'accord doit avoir été confirmé par un parent (e-mail) et être gardé par le serveur pour cet appareil.
+ami_exiger_accord_parent($d);
 $txt = fn($v, int $max) => mb_substr(trim(str_replace(['<', '>'], '', (string) $v)), 0, $max);
 $sorte = array_key_exists($d['sorte'] ?? '', BAREMES) ? (string) $d['sorte'] : 'commentaire';
 $sujet = $txt($d['sujet'] ?? '', 600); $texteSujet = $txt($d['texte_sujet'] ?? '', 5000); $oeuvre = $txt($d['oeuvre'] ?? '', 200);

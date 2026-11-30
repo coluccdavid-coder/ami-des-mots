@@ -17,7 +17,7 @@
   // ── Réglages du produit ───────────────────────────────────────────
   const CONFIG = window.CONFIG_JEU = Object.assign({
     // Où trouver les voix enregistrées (dossier audio/ de ReParole).
-    CONTACT:'',   // adresse de contact affichée aux parents (ex. contact@amidesmots.fr), réglée par outils/configurer.js
+    CONTACT:'',   // adresse de contact affichée aux parents (ex. contact@ami-des-mots.fr), réglée par outils/configurer.js
     AUDIO_BASE:'audio/',   // v6.0 : les sons sont servis par le site lui-même (outils/copier-sons.js) ; absent → voix du téléphone
     // ── Gratuit / Ami des mots Plus (abonnement mensuel) ──
     // Phase de lancement : tout l'univers est ouvert gratuitement.
@@ -3783,7 +3783,7 @@
     const nErr = carnetDe('fr').length, outils = cartesModules('matiere') + (nErr ? c('carnet-erreurs', 'fr', '🎯', 'Mes erreurs (' + nErr + ')', TXT('Toutes les questions ratées : elles reviennent jusqu’à ce qu’elles soient maîtrisées')) : '') +
       (window.SCIENCES ? c('sciences', '', '🚀', TXT('Sciences rigolotes'), TXT('Planètes, fusées, médecine… avec des clashs')) : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme de la 6e au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
-      (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
+      (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
       '<div class="cartes-anglais">' +
         c('matiere', 'francais', '📝', TXT('Français'), TXT('Conjugaison, orthographe, grammaire, figures de style, littérature')) +
         (M.trouver('lespagnol') ? c('matiere', 'lespagnol', '🇪🇸', TXT('Espagnol (LVB, 5e → bac)'), TXT('Ser ou estar, passé, subjonctif, faux amis')) : '') +

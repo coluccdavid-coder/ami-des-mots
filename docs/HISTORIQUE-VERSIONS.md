@@ -5,6 +5,69 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.54 — Mon carnet de notes, avec vérification d'une note par l'IA
+
+- 📒 Mon carnet de notes (carte dans les outils de la table des matières) :
+  - noter chaque contrôle rendu : matière, titre, date, note, sur combien, coefficient (le trimestre se déduit de la date) ;
+  - moyenne par matière (pondérée, ramenée sur 20), tendance (↗ ↘ →), moyenne générale ; sur l'année ou par trimestre ;
+  - suppression d'une note ; résumé dans l'Espace parents ; tout reste sur l'appareil.
+- 🔍 Faire vérifier une note par l'IA (`serveur-php/verif-controle.php`) :
+  - 1 à 4 photos ou PDF du contrôle corrigé, la note du professeur, des précisions facultatives ;
+  - l'IA revérifie chaque question (juste, partiel, faux, illisible), avec les points et une explication ; la note estimée est recalculée par le serveur ;
+  - l'écart avec la note du professeur est affiché ; en cas d'écart, conseil d'en parler poliment au professeur ; le professeur reste celui qui note ;
+  - accord parental vérifié (v10.52), payé en plumes si elles sont allumées (`verif_plumes`), 10 par jour au plus (`verif_par_jour`), rien n'est gardé ;
+  - la note (et la note estimée) peut être gardée dans le carnet.
+- Mentions légales et docs/IA.md mises à jour.
+- Tests : v10.54 (appli) et 9 nouveaux tests du serveur (93 en tout).
+
+## Version 10.53 — Moteur adaptatif et coach du jour
+
+- Nouveau moteur adaptatif des matières et des maths (`js/moteur-adaptatif.js`, testé à part : `tests/moteur-adaptatif.test.js`) :
+  - maîtrise de chaque chapitre (les 12 dernières réponses comptent double) ;
+  - révision espacée : un chapitre revient après 1, 2, 4, 8 ou 16 jours selon la maîtrise, avant d'être oublié ;
+  - rythme : monter d'un cran après une série presque parfaite, consolider après une série difficile.
+- 🎯 Coach du jour, en haut de la table des matières : maîtrise estimée sur 20, chapitres à revoir et maîtrisés, point fort et point à consolider,
+  et un plan de 3 chapitres (à consolider, à revoir avant d'oublier, à découvrir dans sa classe), chacun avec son bouton.
+- 🎯 Entraînement sur mesure : 20 questions réparties entre les chapitres du plan (les plus urgents en ont plus), chapitres alternés,
+  questions ratées qui reviennent, questions de la classe suivante pour un chapitre presque parfait ; le plan se met à jour à la fin.
+- Tout reste sur l'appareil (réponses récentes par chapitre et questions ratées, dans la sauvegarde du joueur).
+- Le suivi du vocabulaire (« Ton apprentissage ») est inchangé.
+- Tests : v10.53 (appli) et 15 assertions du moteur.
+
+## Version 10.52 — Accord parental vérifié par le serveur
+
+- Correction de l'audit externe : jusqu'ici, le serveur croyait l'appli sur parole (« accord_parent: true »). Désormais :
+  - dans l'Espace parents, on saisit l'e-mail d'un parent ; le serveur (`serveur-php/accord.php`) lui envoie un lien pour autoriser et un lien pour retirer ;
+  - le parent confirme par un bouton (ouvrir le lien ne suffit pas : les logiciels qui vérifient les liens des e-mails ne peuvent pas confirmer à sa place) ; lien valable 7 jours ;
+  - le serveur garde l'accord pour le jeton de l'appareil ; l'aide aux devoirs, la correction de copie et les contrôles par l'IA le vérifient à chaque envoi (`ami_exiger_accord_parent`) ;
+  - retrait à tout moment, par le lien de l'e-mail ou depuis l'Espace parents ; un refus du serveur efface l'accord gardé sur l'appareil ;
+  - rien en clair sur le serveur : empreintes du jeton, de l'adresse (au plus 5 demandes par jour et par adresse) et des liens ; un e-mail toutes les 2 minutes au plus.
+- Nouvelle table `ami_accords_parent` (réimporter `schema.sql`) ; réglages `mail_expediteur` et `adresse_serveur` (docs/MISE-EN-LIGNE-OVH.md, étape 2 bis).
+- Domaine définitif : `ami-des-mots.fr` (documentation, exemples, configuration).
+- Mentions légales : ligne « Accord parental vérifié ».
+- Tests : v10.52 (appli) et 19 nouveaux tests du serveur (84 en tout).
+
+## Version 10.51 — Section internationale étoffée (3/3) : lycée
+
+- 4 nouveaux chapitres par classe au lycée (20 questions chacun, tout en anglais) :
+  - 2nde : grammaire (B2), vocabulaire (société, médias, environnement), fiction contemporaine et nouvelles (Ishiguro, Salinger, Adichie, Bradbury, Haddon, Zadie Smith…), méthode (commentaire, description d'image, médiation, oral) ;
+  - BFI 1re : grammaire C1 (subjonctif, inversion, phrases clivées), poésie et théâtre (Keats, Blake, Whitman, Dickinson, Miller, Williams, Beckett), littérature américaine (Twain, Melville, Hemingway, Steinbeck, Baldwin, Morrison), DNL histoire et institutions britanniques et américaines ;
+  - BFI Tle : grammaire et style C1 → C2 (registre, nominalisation, nuances), littératures du monde en anglais (Rushdie, Roy, Coetzee, Walcott, Adichie, Levy…), grandes questions de « Connaissance du monde », DNL Royaume-Uni et États-Unis contemporains.
+- La section internationale passe de 740 à 980 questions (6 à 8 chapitres par classe, de la 6e à la terminale).
+- Examens de la section internationale : en 3e, seulement le brevet option internationale ; au lycée, seulement le BFI (carte et page adaptées, chapitres de la classe concernée).
+- Test v10.51 ajouté ; test v6.78 adapté.
+
+## Version 10.50 — Section internationale étoffée (2/3) : 4e et 3e
+
+- 5 nouveaux chapitres par classe en 4e et en 3e (20 questions chacun, tout en anglais) :
+  - grammar workshop (4e : temps du perfect, conditionnels, passif, gérondif et infinitif, causatif ; 3e : conditionnels mixtes, modaux de déduction, inversion, regrets, phrases clivées) ;
+  - vocabulary (4e : idioms, formation des mots, faux amis, collocations ; 3e : registre formel, vocabulaire académique et historique, connotation) ;
+  - reading (4e : Shakespeare, roman gothique — Frankenstein, Dracula, Jekyll et Hyde —, Sherlock Holmes, Poe ; 3e : Orwell, Steinbeck, Harper Lee, Golding, Anne Frank, poésie de la Première Guerre mondiale, dystopie, satire) ;
+  - writing and speaking (4e : argumentation, débat, lettre formelle, discours ; 3e : brevet option internationale — analyse de texte, citation, étude de document, oral) ;
+  - DNL géographie en anglais (4e : mondialisation, mobilités, tourisme ; 3e : le territoire français, métropoles, espaces de faible densité, Union européenne).
+- La section internationale passe de 540 à 740 questions. Prochaine étape : le lycée (2nde, BFI 1re et terminale).
+- Test v10.50 ajouté.
+
 ## Version 10.49 — Section internationale étoffée (1/3) : 6e et 5e
 
 - 5 nouveaux chapitres par classe en 6e et en 5e (20 questions chacun, tout en anglais, avec vannes et règles) :

@@ -27,7 +27,8 @@ const SYSTEME_CONTROLE = "Tu es le professeur de l'application « Ami des mots �
   . "Réponds UNIQUEMENT par un tableau JSON : [{\"q\":\"…\",\"bon\":\"…\",\"faux\":[\"…\",\"…\",\"…\"],\"regle\":\"…\"}], sans texte autour.";
 
 $d = ami_corps_json(40000);
-if (($d['accord_parent'] ?? null) !== true) ami_json(['erreur' => 'accord_parent'], 403);
+// v10.52 : l'accord doit avoir été confirmé par un parent (e-mail) et être gardé par le serveur pour cet appareil.
+ami_exiger_accord_parent($d);
 $txt = fn($v, int $max) => mb_substr(trim(preg_replace('/[ \t]+/u', ' ', str_replace(['<', '>'], '', (string) $v))), 0, $max);
 $matiere = $txt($d['matiere'] ?? '', 60); $niveau = $txt($d['niveau'] ?? '', 12); $titre = $txt($d['titre'] ?? '', 120);
 $texte = $txt($d['texte'] ?? '', 6000);
