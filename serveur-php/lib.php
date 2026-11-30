@@ -156,7 +156,7 @@ function ami_http(string $methode, string $url, array $entetes, ?string $corps =
   curl_setopt_array($h, [CURLOPT_CUSTOMREQUEST => $methode, CURLOPT_RETURNTRANSFER => true, CURLOPT_HTTPHEADER => $entetes,
     CURLOPT_TIMEOUT => $delai, CURLOPT_CONNECTTIMEOUT => 10, CURLOPT_FOLLOWLOCATION => false]);
   if ($corps !== null) curl_setopt($h, CURLOPT_POSTFIELDS, $corps);
-  $r = curl_exec($h); $code = (int) curl_getinfo($h, CURLINFO_HTTP_CODE); curl_close($h);
+  $r = curl_exec($h); $code = (int) curl_getinfo($h, CURLINFO_HTTP_CODE);
   return [$code, $r === false ? '' : $r];
 }
 function ami_base(string $cle, string $defaut): string { return rtrim(ami_config()[$cle] ?? $defaut, '/'); }

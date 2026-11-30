@@ -15,9 +15,18 @@ if(lire('--cle-publique') !== undefined){ const k = JSON.parse(lire('--cle-publi
 if(lire('--paiement') !== undefined) c.LIEN_PAIEMENT = lire('--paiement') ? https(lire('--paiement'), '--paiement').href : '';
 if(lire('--contact') !== undefined){ const m = String(lire('--contact') || '').trim(); if(m && !/^[^@\s]{1,64}@[^@\s]{1,190}\.[a-z]{2,}$/i.test(m)){ console.error('--contact doit être une adresse e-mail'); process.exit(1); } c.CONTACT = m; }
 if(lire('--gestion') !== undefined) c.LIEN_GESTION = lire('--gestion') ? https(lire('--gestion'), '--gestion').href : '';
-fs.writeFileSync(f, "// Ami des mots — réglages PUBLICS du site (aucun secret ici). Fabriqué par : node outils/configurer.js\n" +
-  "// Vide : le jeu marche sans serveur (pas d'abonnement, pas de salon en direct, pas d'IA).\n" +
-  'window.CONFIG_JEU = Object.assign(' + JSON.stringify(c, null, 2) + ', window.CONFIG_JEU || {});\n');
+// v10.58 : seules les lignes SERVEUR, CLE_PUBLIQUE, LIEN_PAIEMENT et LIEN_GESTION sont remplacées : les autres réglages
+// (MODE_PAYANT, VILLAGE_CACHE…) et leurs commentaires restent tels quels.
+const enJs = v => v === null ? 'null' : typeof v === 'string' ? "'" + v.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'" : JSON.stringify(v);
+let texte = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+if(!/window\.CONFIG_JEU = Object\.assign\(\{/.test(texte)) texte = "// Ami des mots — réglages PUBLICS du site (aucun secret ici). Fabriqué par : node outils/configurer.js\n" +
+  "// Vide : le jeu marche sans serveur (pas d'abonnement, pas de salon en direct, pas d'IA).\nwindow.CONFIG_JEU = Object.assign({\n}, window.CONFIG_JEU || {});\n";
+for(const k of ['SERVEUR', 'CLE_PUBLIQUE', 'LIEN_PAIEMENT', 'LIEN_GESTION']){
+  const re = new RegExp('^(\\s*)' + k + ':.*?(,?)\\s*$', 'm');
+  if(re.test(texte)) texte = texte.replace(re, (m, esp, virg) => esp + k + ':' + enJs(c[k]) + virg);
+  else texte = texte.replace(/\n\}, window\.CONFIG_JEU/, (/\{\s*$/.test(texte.split(/\n\}, window\.CONFIG_JEU/)[0]) ? '' : ',') + '\n  ' + k + ':' + enJs(c[k]) + '\n}, window.CONFIG_JEU');
+}
+fs.writeFileSync(f, texte);
 // CSP : 'self' + Supabase (option) + l'origine du serveur si elle est ailleurs.
 const ih = path.join(ICI, 'index.html'); let h = fs.readFileSync(ih, 'utf8');
 const origine = c.SERVEUR ? new URL(c.SERVEUR).origin : '';

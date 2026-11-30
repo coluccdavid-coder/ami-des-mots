@@ -24,9 +24,9 @@ jobs:
         id: pret
         run: |
           if [ -z "$HOTE" ]; then echo "Secrets OVH absents : rien à envoyer (voir docs/MISE-EN-LIGNE-OVH.md)."; echo "ok=0" >> "$GITHUB_OUTPUT"; else echo "ok=1" >> "$GITHUB_OUTPUT"; fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.pret.outputs.ok == '1'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.pret.outputs.ok == '1'
         with: { node-version: 22 }
       - name: Tests

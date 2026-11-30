@@ -1203,7 +1203,7 @@ await test('aucune promesse de santé, aucun traceur ; un seul envoi : le code d
   assert.match(J, /fetch\(CONFIG\.API_VANNES_DIRECT, /); assert.match(J, /API_VANNES_DIRECT = b \+ 'vannes-direct\.php'/);
   assert.match(J, /fetch\(String\(CONFIG\.SERVEUR\)\.replace\(\/\\\/\?\$\/, '\/'\) \+ 'programme\.php\?quoi=maths'/);
   assert.match(J, /fetch\(CONFIG\.API_ABONNEMENT \+/); assert.match(J, /fetch\(CONFIG\.API_VANNES, /);
-  assert.match(lire('index.html'), /connect-src 'self' https:\/\/\*\.supabase\.co wss:\/\/\*\.supabase\.co;/);
+  assert.match(lire('index.html'), /connect-src 'self'( https:\/\/ami-des-mots\.fr)? https:\/\/\*\.supabase\.co wss:\/\/\*\.supabase\.co;/);   // v10.58 : + le serveur du site, rien d'autre
   // Le salon en direct : une seule connexion WebSocket, seulement si le parent a configuré SALON_URL (vide par défaut),
   // et seulement quand on ouvre le salon. Ce qui est envoyé : pseudo, couleur, réponses, réactions (et chat privé si autorisé).
   const S = lire('js/salon.js');
@@ -3855,6 +3855,17 @@ await test('v6.84 : physique-chimie du collège en italien et en portugais — 1
   assert.ok(M.serie('francais', 'homophones', '6e', 5, 2, 'taquin').every(q => q.lang === 'fr'), 'chapitre non traduit (français : homophones) : reste en français (l’EMC est traduite depuis la v7.5)'); A.base.ui = 'fr';
 });
 
+await test('v10.58 : appli reliée au serveur OVH, clé privée jamais affichée, serveur prêt pour PHP 8.5', async () => {
+  const w = { CONFIG_JEU:undefined }; new Function('window', lire('js/config-site.js'))(w);
+  assert.strictEqual(w.CONFIG_JEU.SERVEUR, 'https://ami-des-mots.fr/serveur/'); assert.strictEqual(w.CONFIG_JEU.CLE_PUBLIQUE, null);
+  assert.match(lire('index.html'), /connect-src 'self' https:\/\/ami-des-mots\.fr /);
+  const g = lire('outils/generer-cles.js'); assert.match(g, /if\(process\.argv\.includes\('--supabase'\)\) console\.log/); assert.ok(!/^console\.log\([^\n]*JSON\.stringify\(priv\)/m.test(g), 'clé privée jamais affichée par défaut');
+  const os = require('os'), fs = require('fs'), path = require('path'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'cle-'));
+  const sortie = require('child_process').execFileSync('node', [path.join(__dirname, '../outils/generer-cles.js'), d]).toString();
+  assert.ok(/CLE_PUBLIQUE/.test(sortie) && !/"d"\s*:/.test(sortie) && fs.existsSync(path.join(d, 'ami-cle-privee.pem'))); fs.rmSync(d, { recursive:true });
+  for(const f of fs.readdirSync(path.join(__dirname, '../serveur-php')).filter(x => x.endsWith('.php'))) assert.ok(!/curl_close\(/.test(lire('serveur-php/' + f)), f);
+  assert.match(lire('docs/MISE-EN-LIGNE-OVH.md'), /ftp\.cluster130\.hosting\.ovh\.net/);
+});
 await test('v10.57 : le coach du jour est rangé dans les outils pour réviser — petite carte, écran ouvert au clic, plus de grand encadré en haut des matières', async () => {
   const w = page('fr-FR'), d = w.document;
   bouton(w, 'ma-classe', '6e|matieres'); bouton(w, 'matieres');

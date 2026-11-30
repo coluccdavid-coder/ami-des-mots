@@ -126,7 +126,7 @@ function telecharger(string $url, string $sys = 'fr'): array {
       CURLOPT_USERAGENT => 'AmiDesMots-veille/1.0 (programmes officiels)', CURLOPT_MAXFILESIZE => 15 << 20,
       CURLOPT_PROTOCOLS => CURLPROTO_HTTPS | CURLPROTO_HTTP]);
     $r = curl_exec($h); $st = (int) curl_getinfo($h, CURLINFO_HTTP_CODE); $type = (string) curl_getinfo($h, CURLINFO_CONTENT_TYPE);
-    $suite = (string) curl_getinfo($h, CURLINFO_REDIRECT_URL); curl_close($h);
+    $suite = (string) curl_getinfo($h, CURLINFO_REDIRECT_URL);
     if ($st >= 300 && $st < 400 && $suite !== '') { $url = $suite; continue; }
     return [$st, $r === false ? '' : $r, strtolower($type)];
   }
