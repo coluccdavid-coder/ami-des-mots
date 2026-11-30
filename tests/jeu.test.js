@@ -3855,6 +3855,39 @@ await test('v6.84 : physique-chimie du collège en italien et en portugais — 1
   assert.ok(M.serie('francais', 'homophones', '6e', 5, 2, 'taquin').every(q => q.lang === 'fr'), 'chapitre non traduit (français : homophones) : reste en français (l’EMC est traduite depuis la v7.5)'); A.base.ui = 'fr';
 });
 
+await test('v10.57 : le coach du jour est rangé dans les outils pour réviser — petite carte, écran ouvert au clic, plus de grand encadré en haut des matières', async () => {
+  const w = page('fr-FR'), d = w.document;
+  bouton(w, 'ma-classe', '6e|matieres'); bouton(w, 'matieres');
+  assert.ok(!d.querySelector('.coach-du-jour'), 'plus de grand encadré en haut');
+  const c = d.querySelector('.outils-revision [data-a="coach"]'); assert.ok(c, 'carte dans les outils pour réviser');
+  assert.match(c.textContent, /Mon coach du jour[\s\S]*programme sur mesure/);
+  c.click(); assert.match(d.querySelector('main').textContent, /Ton coach du jour[\s\S]*Retour aux matières/);
+  assert.ok(d.querySelector('[data-a="adapt-serie"]'), 'entraînement sur mesure proposé');
+  clic(w, 'main [data-a="matieres"]'); assert.ok(d.querySelector('.matieres-ecran'));
+  for(const k of ['Mon coach du jour', 'Ton programme sur mesure, mis à jour chaque jour']) assert.strictEqual(w.TRAD_ECRANS[k].length, 5, k);
+});
+await test('v10.56 : SES traduites en allemand — les 16 chapitres (320 questions), mêmes pièges, noms des chapitres et des domaines, séries en allemand', async () => {
+  const w = page('de'), M = w.MATIERES, m = M.trouver('ses'), T = w.MATIERES_LANGUES.de; let n = 0;
+  const avec = m.chapitres.filter(c => (c.banque || []).length); assert.strictEqual(avec.length, 16);
+  for(const c of avec){ const t = T.q['ses/' + c.id]; assert.ok(t && t.length === c.banque.length, c.id);
+    t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, c.id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]);
+      assert.strictEqual(new Set([x[1]].concat(x[2].map(f => f[0]))).size, 1 + x[2].length, 'réponses distinctes ' + c.id + ' #' + i); n++; });
+    assert.ok(T.noms.ses.ch[c.id], 'nom ' + c.id); assert.ok(T.noms.ses.dom[c.dom], 'domaine ' + c.dom); }
+  assert.strictEqual(n, 320);
+  for(const id of ['ses-1re', 'ses-t-chomage', 'cours-ses']){ const s = M.serie('ses', id, 'Tle', 8, 7, 'taquin'); assert.ok(s.length && s.every(q => q.lang === 'de'), 'série ' + id); }
+  assert.match(T.q['ses/ses-1re'][0][0], /BIP/);
+});
+await test('v10.55 : philosophie traduite en allemand — les 21 chapitres (420 questions), mêmes pièges, noms des chapitres et des domaines, séries en allemand', async () => {
+  const w = page('de'), M = w.MATIERES, m = M.trouver('philo'), T = w.MATIERES_LANGUES.de; let n = 0;
+  const avec = m.chapitres.filter(c => (c.banque || []).length); assert.strictEqual(avec.length, 21);
+  for(const c of avec){ const t = T.q['philo/' + c.id]; assert.ok(t && t.length === c.banque.length, c.id);
+    t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, c.id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]);
+      assert.strictEqual(new Set([x[1]].concat(x[2].map(f => f[0]))).size, 1 + x[2].length, 'réponses distinctes ' + c.id + ' #' + i); n++; });
+    assert.ok(T.noms.philo.ch[c.id], 'nom ' + c.id); assert.ok(T.noms.philo.dom[c.dom], 'domaine ' + c.dom); }
+  assert.strictEqual(n, 420);
+  for(const id of ['r-philo', 'n-liberte', 'grand-oral']){ const s = M.serie('philo', id, 'Tle', 8, 7, 'taquin'); assert.ok(s.length && s.every(q => q.lang === 'de'), 'série ' + id); }
+  assert.match(T.q['philo/r-philo'][0][0], /Ich denke, also bin ich/);
+});
 await test('v10.54 : mon carnet de notes — notes des contrôles, moyennes pondérées par matière et par trimestre, tendance ; vérification d’une note par l’IA (photos, accord parental, note estimée, écart)', async () => {
   // Sans serveur : carnet complet, vérification annoncée pour plus tard.
   let w = page('fr-FR'), d = w.document, A = w.AmiDesMots;
@@ -3892,7 +3925,7 @@ await test('v10.54 : mon carnet de notes — notes des contrôles, moyennes pond
 await test('v10.53 : moteur adaptatif — coach du jour en haut de la table des matières (bilan, plan fragile / oubli / nouveau), entraînement sur mesure de 20 questions, réponses et questions ratées retenues', async () => {
   const w = page('fr-FR'), d = w.document, A = w.AmiDesMots, MT = w.MATIERES, AD = w.AMI_ADAPTATIF;
   assert.ok(AD && w.AMI_COACH, 'moteur et coach chargés');
-  bouton(w, 'ma-classe', '6e|matieres'); bouton(w, 'matieres');
+  bouton(w, 'ma-classe', '6e|matieres'); bouton(w, 'matieres'); bouton(w, 'coach');
   let t = d.querySelector('.coach-du-jour').textContent; assert.match(t, /Ton coach du jour[\s\S]*première série/);
   // Réponses dans un chapitre : retenues par le moteur (et la question ratée aussi).
   const ch = MT.chapitres('francais', '6e').filter(c => c.banque && c.banque.length), c1 = ch[0], c2 = ch[1];
@@ -3901,7 +3934,7 @@ await test('v10.53 : moteur adaptatif — coach du jour en haut de la table des 
   const mem = A.J().adapt; assert.strictEqual(mem.c['mat:francais:' + c1.id].r, '100000'); assert.ok(Object.keys(mem.q).some(k => k.startsWith('francais:' + c1.id + ':#')), 'questions ratées notées');
   // Un chapitre de maths vu il y a longtemps, bien maîtrisé.
   const mc = w.MATHS.chapitresDe('6e').find(x => w.MATHS.disponible(x[0]))[0]; A.J().maths = A.J().maths || {}; const em = w.AMI_MODULES.api.etatMaths(); em.chap[mc] = { ok:19, n:20 }; mem.c['maths:' + mc] = { r:'111111111111', d:'2026-01-05' };
-  bouton(w, 'matieres'); t = d.querySelector('.coach-du-jour').textContent;
+  bouton(w, 'coach'); t = d.querySelector('.coach-du-jour').textContent;
   assert.match(t, /Maîtrise estimée : [\d,]+\/20[\s\S]*À consolider/); const items = [...d.querySelectorAll('.coach-plan li')];
   assert.strictEqual(items.length, 3); assert.match(items[0].textContent, /À consolider/); assert.match(items[1].textContent, /avant d’oublier/); assert.match(items[2].textContent, /À découvrir/);
   assert.strictEqual(items[0].querySelector('button').dataset.v, 'francais|' + c1.id, 'bouton vers le chapitre fragile');
@@ -3985,6 +4018,7 @@ await test('v10.48 : chaque carte d’examen n’apparaît que dans les classes 
   for(const mid of ['physique', 'svt']){ v = voir(mid, '6e'); assert.ok(!v('spe-sujets') && !v('techno-sujets'), 'pas de sujets de spécialité en 6e : ' + mid);
     v = voir(mid, 'Tle'); assert.ok(v('spe-sujets'), 'sujets de spécialité en terminale : ' + mid); }
   v = voir('physique', '1re'); assert.ok(v('techno-sujets'), 'STMG/STI2D en 1re');
+  v = voir('droit', 'Sup'); assert.ok(!v('techno-sujets'), 'pas de sujets STMG/STI2D dans le droit de licence'); bouton(w, 'ma-classe', '1re|matieres');
   // Réponse écrite : dans les réglages, plus dans les outils pour réviser ; veille : seulement le programme français.
   bouton(w, 'matieres'); assert.ok(!d.querySelector('[data-a="reponse-libre"]'), 'pas de réponse écrite dans les outils');
   w.AMI_MODULES.api.reglages(); assert.ok(d.querySelector('[data-a="reponse-libre"]'), 'réponse écrite dans les réglages');
@@ -4521,7 +4555,7 @@ await test('v10.18 : STMG et STI2D — sujets rédigés type bac 2027 (MSGN, dro
   assert.strictEqual(JSON.stringify(E.SERIES_TECHNO.sti2d[1]), JSON.stringify(['tech-sti2d', 'tech-sti2d-pcm']));
   for(const [id, so] of [['tech-stmg-msgn', 'msgn'], ['tech-stmg-droit', 'droiteco'], ['tech-sti2d', 'i2d'], ['tech-sti2d-pcm', 'pcm']]){ const e = E.EPREUVES[id].ecrits(M.hasard(3)); assert.strictEqual(e.length, 1, id); assert.strictEqual(e[0].sorte, so); assert.ok(e[0].corrige.length >= 8, id); }
   // Depuis une matière proche : liste → copie → vérification → corrigé.
-  w.AMI_MODULES.api.matieresAccueil(); clic(w, '[data-a="matiere"][data-v="droit"]'); assert.ok(d.querySelector('[data-a="techno-sujets"]'), 'carte des sujets');
+  bouton(w, 'ma-classe', '1re|matieres'); clic(w, '[data-a="matiere"][data-v="physique"]'); assert.ok(d.querySelector('[data-a="techno-sujets"]'), 'carte des sujets');
   clic(w, '[data-a="techno-sujets"]'); assert.strictEqual(d.querySelectorAll('[data-a="techno-sujet"]').length, S.tous().length);
   clic(w, '[data-a="techno-sujet"][data-v="msgn-roue-libre"]'); const t = d.getElementById('copie-texte'); assert.ok(t, 'écran de copie');
   t.value = '1. Roue Libre est une SCIC : sa finalité est sociale, sa gouvernance démocratique (doc. 1).\n\n2. Diagnostic : forces, faiblesses, opportunités et menaces (doc. 1).\n\n3. Stratégie de différenciation.\n\n4. Marge = 35 − 14 = 21 € ; taux 60 % ; seuil de rentabilité 2000 réparations, soit 70000 €.\n\n5. Résultat 12600 € (doc. 2).\n\n6. Amortissement 3600 €.\n\n7. Taux 7,5 %.\n\n8. RGPD : minimisation des données personnelles.\n\n9. Un indicateur de risque : la cybersécurité. En conclusion, le projet est solide.';
