@@ -2,6 +2,23 @@
 // Ami des mots — outils communs du serveur PHP (aucune dépendance : PHP 8.1+, PDO MySQL, OpenSSL, cURL).
 declare(strict_types=1);
 
+// v10.62 bis : toute erreur imprévue répond en JSON { erreur:'serveur', detail } au lieu d'une page 500 vide, pour qu'on sache
+// d'où vient le problème. Le détail ne contient que le type d'erreur, son code (ex. SQLSTATE) et la ligne : jamais de message,
+// de chemin complet ni de réglage. Le message complet part seulement dans le journal d'erreurs de l'hébergeur.
+set_exception_handler(function (Throwable $e): void {
+  error_log('ami ' . get_class($e) . ' ' . $e->getMessage() . ' @' . basename($e->getFile()) . ':' . $e->getLine());
+  if (!headers_sent()) { http_response_code(500); header('Content-Type: application/json; charset=utf-8'); }
+  $code = (string) $e->getCode();
+  echo json_encode(['erreur' => 'serveur', 'detail' => (new ReflectionClass($e))->getShortName() . ($code !== '' && $code !== '0' ? ' ' . $code : '') . ' @' . basename($e->getFile()) . ':' . $e->getLine()]);
+});
+register_shutdown_function(function (): void {
+  $x = error_get_last();
+  if (!$x || !in_array($x['type'], [E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR], true) || headers_sent()) return;
+  http_response_code(500); header('Content-Type: application/json; charset=utf-8');
+  $m = (string) $x['message'];
+  echo json_encode(['erreur' => 'serveur', 'detail' => (str_contains($m, 'Allowed memory') ? 'memoire' : (str_contains($m, 'Maximum execution time') ? 'delai' : 'fatal')) . ' @' . basename((string) $x['file']) . ':' . $x['line']]);
+});
+
 const AMI_FORMAT_CODE = '/^AMI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/';
 // v5.94 : a_vie (paiement unique), cadeau (code cadeau), magasin (Google Play / App Store vérifié).
 const AMI_ACTIFS = ['active', 'trialing', 'past_due', 'a_vie', 'cadeau', 'magasin'];

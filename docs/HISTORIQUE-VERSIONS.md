@@ -5,6 +5,13 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.63 — erreurs du serveur expliquées, état du serveur, cases à cocher lisibles
+
+- **Serveur** : une erreur imprévue (base de données, fonction manquante, mémoire, délai) répond maintenant en JSON `{ erreur:'serveur', detail }` au lieu d'une page 500 vide. Le détail donne seulement le type d'erreur, son code (ex. SQLSTATE) et la ligne, jamais le message ni un réglage ; le message complet va dans le journal de l'hébergeur. L'appli l'affiche à la suite du code (« code 500 · serveur · PDOException 1045 @lib.php:42 »).
+- **`serveur/etat.php`** (nouveau) : à ouvrir dans un navigateur pour vérifier l'installation : version de PHP, config trouvée, clé d'IA présente (oui/non), cURL, base joignable, tables manquantes, `pret`. Aucune clé, aucun mot de passe, aucun chemin.
+- **« Construire mon contrôle »** : les chapitres et les leçons à cocher utilisaient la classe `case` des cases du jeu de lettres (texte géant, lignes qui se chevauchaient) ; ce sont maintenant de vraies cases à cocher lisibles.
+- Tests v10.62 bis ; tests serveur : 104.
+
 ## Version 10.62 — photos de leçon lues page par page, publication plus rapide
 
 - **Photos d'une leçon** (« Recopier le texte des photos ») : les pages partent par lots de 2, l'une après l'autre, avec l'avancement affiché (« pages 3 à 4 sur 8 »). Une leçon de 8 pages manuscrites donnait une réponse trop longue pour l'IA, qui échouait (« pas disponible pour l'instant »). Le texte et les fiches s'ajoutent au fur et à mesure ; si un lot échoue, ce qui est déjà recopié reste, et le message dit quelles pages restent.
