@@ -11,6 +11,7 @@
     'Pas compris en classe ? Pas grave : Plumo reprend la leçon tranquillement, à ton rythme.': ['Didn’t get it in class? No problem: Plumo goes over the lesson again, at your pace.', '¿No lo entendiste en clase? No pasa nada: Plumo repasa la lección contigo, a tu ritmo.', 'Im Unterricht nicht verstanden? Kein Problem: Plumo erklärt die Lektion noch einmal, in deinem Tempo.', 'Non hai capito in classe? Nessun problema: Plumo riprende la lezione con calma, al tuo ritmo.', 'Não percebeste na aula? Não faz mal: o Plumo retoma a lição com calma, ao teu ritmo.'],
     '🧠 L’essentiel': ['🧠 The key points', '🧠 Lo esencial', '🧠 Das Wichtigste', '🧠 L’essenziale', '🧠 O essencial'],
     '📚 La fiche de cours': ['📚 The lesson sheet', '📚 La ficha del curso', '📚 Das Lernblatt', '📚 La scheda del corso', '📚 A ficha da aula'],
+    '💻 Le code commenté': ['💻 Commented code', '💻 El código comentado', '💻 Kommentierter Code', '💻 Il codice commentato', '💻 O código comentado'],
     '📌 Les règles des exercices': ['📌 Rules from the exercises', '📌 Las reglas de los ejercicios', '📌 Die Regeln aus den Übungen', '📌 Le regole degli esercizi', '📌 As regras dos exercícios'],
     '✏️ Des exemples': ['✏️ Examples', '✏️ Ejemplos', '✏️ Beispiele', '✏️ Esempi', '✏️ Exemplos'],
     '🤖 Plumo t’explique avec ses mots': ['🤖 Plumo explains it in his own words', '🤖 Plumo te lo explica con sus palabras', '🤖 Plumo erklärt es mit seinen Worten', '🤖 Plumo te lo spiega con parole sue', '🤖 O Plumo explica-te por palavras dele'],
@@ -50,6 +51,8 @@
       // les règles tirées des questions suivent, en complément.
       (F ? '<section class="lecon-bloc fiche-cours" lang="' + esc(F.lang || 'fr') + '"><h3>' + tx('📚 La fiche de cours') + ' : ' + esc(F.titre) + '</h3><ul>' + F.essentiel.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' +
         (F.exemple ? '<h4>' + tx('✏️ Exemple corrigé') + '</h4><p><strong>' + esc(F.exemple.enonce) + '</strong></p><ol>' + F.exemple.etapes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') +
+        // v10.26 : une fiche peut contenir du code commenté (NSI) : [[titre, code], …], affiché tel quel, en police à chasse fixe.
+        (F.code && F.code.length ? '<h4>' + tx('💻 Le code commenté') + '</h4>' + F.code.map(([t, c]) => '<p><strong>' + esc(t) + '</strong></p><pre class="code-fiche" lang="zxx"><code>' + esc(c) + '</code></pre>').join('') : '') +
         (F.methode && F.methode.length ? '<h4>' + tx('🧭 Méthode') + '</h4><ul>' + F.methode.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
         (F.pieges && F.pieges.length ? '<h4>' + tx('⚠️ Pièges') + '</h4><ul>' + F.pieges.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '') +
         (F.vanne ? '<p class="vanne-fiche">🦜 ' + esc(F.vanne) + '</p>' : '') + '</section>' : '') +

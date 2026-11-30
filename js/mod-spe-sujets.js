@@ -263,27 +263,260 @@
         LANGUE_SVT
       ] }
   ];
-  const SORTES = { spemaths:MATHS, spepc:PC, spesvt:SVT };
-  const BAREME = { spemaths:'4 h · 4 exercices · 20 points', spepc:'3 h 30 · 3 exercices · 20 points', spesvt:'3 h 30 · 6 + 7 + 2 = 15 points' };
+  // v10.26 : NSI, partie écrite (3 h 30, trois exercices indépendants, sur 20 ; la partie pratique d'1 h compte à part pour 25 %).
+  // Situations et données inventées. Le code Python s'écrit sur la copie, avec une indentation visible.
+  const NSI = [
+    { id:'nsi-a', titre:'NSI — sujet A (SQL, piles et POO, routage et HTTPS)', duree:210,
+      sujet:'Le sujet comporte trois exercices indépendants, sur 20 points. Les réponses en Python doivent être indentées clairement. La calculatrice n’est pas autorisée.',
+      texteSujet:[
+        'EXERCICE 1 (6 points) — Bases de données : une médiathèque (données inventées)',
+        'Schéma relationnel : Adherent(id, nom, ville) ; Livre(id, titre, auteur, annee) ; Emprunt(#id_adherent, #id_livre, date_retour). Les clés primaires sont id ; # signale une clé étrangère.',
+        '1. Donner la clé primaire de la relation Livre et les clés étrangères de la relation Emprunt, en précisant la table à laquelle chacune fait référence.',
+        '2. Écrire une requête qui renvoie les titres des livres parus en 2020 ou après, classés par ordre alphabétique.',
+        '3. Écrire une requête qui renvoie le nombre d’emprunts de l’adhérent dont l’id vaut 12.',
+        '4. Écrire une requête qui renvoie les noms des adhérents ayant emprunté le livre intitulé « Dune ».',
+        '5. Écrire une requête qui ajoute le livre d’id 301, intitulé « Fondation », d’Isaac Asimov, paru en 1951.',
+        '6. La requête DELETE FROM Livre WHERE id = 7; est refusée par le SGBD alors que le livre 7 existe. Expliquer pourquoi.',
+        'EXERCICE 2 (6 points) — Piles et programmation orientée objet',
+        'On dispose du début de classe suivant : class Pile: def __init__(self): self.contenu = []',
+        '7. Écrire les méthodes est_vide, empiler(x) et depiler() de la classe Pile (depiler renvoie l’élément retiré).',
+        '8. On exécute : p = Pile() ; p.empiler(5) ; p.empiler(2) ; p.empiler(9) ; a = p.depiler() ; p.empiler(4) ; b = p.depiler() ; c = p.depiler(). Donner les valeurs de a, b, c et le contenu final de la pile.',
+        '9. Écrire une fonction inverser(mot) qui renvoie le mot écrit à l’envers en utilisant uniquement une Pile.',
+        '10. Écrire une fonction bien_parenthesee(texte) qui renvoie True si les parenthèses ( et ) de texte sont correctement imbriquées, en utilisant une Pile.',
+        '11. Quelle est la complexité de bien_parenthesee en fonction de la longueur n du texte ? Justifier.',
+        'EXERCICE 3 (8 points) — Routage et sécurisation des communications',
+        'Un réseau relie cinq routeurs par les liaisons suivantes : R1–R2 à 100 Mbit/s ; R2–R5 à 10 Mbit/s ; R1–R3 à 1 Gbit/s ; R3–R4 à 1 Gbit/s ; R4–R5 à 1 Gbit/s. Pour OSPF, le coût d’une liaison vaut 10⁸ / débit (débit en bit/s). Pour RIP, la distance est le nombre de liaisons traversées.',
+        '12. Donner la table de routage RIP de R1 (destination, passerelle, distance) une fois les échanges stabilisés.',
+        '13. Quel chemin un paquet de R1 vers R5 suit-il avec RIP ? Justifier.',
+        '14. Calculer le coût OSPF de chaque liaison.',
+        '15. Quel chemin un paquet de R1 vers R5 suit-il avec OSPF ? Donner son coût.',
+        '16. La liaison R3–R4 tombe en panne. Quel est le nouveau chemin OSPF de R1 vers R5 et son coût ?',
+        '17. Un client se connecte en HTTPS à un serveur web placé derrière R5. Expliquer pourquoi HTTPS utilise à la fois un chiffrement asymétrique et un chiffrement symétrique, et à quoi sert le certificat du serveur.'
+      ].join('\n'),
+      corrige:[
+        ['1. Clés (1 point)', ['Clé primaire de Livre : id (0,5).', 'Clés étrangères d’Emprunt : id_adherent, qui référence Adherent.id, et id_livre, qui référence Livre.id (0,5).']],
+        ['2. Livres récents (1 point)', ['SELECT titre FROM Livre WHERE annee >= 2020 (0,5).', 'ORDER BY titre; (ASC par défaut) (0,5).']],
+        ['3. Nombre d’emprunts (1 point)', ['SELECT COUNT(*) FROM Emprunt (0,5).', 'WHERE id_adherent = 12; (0,5).']],
+        ['4. Jointure (1,5 point)', ['SELECT Adherent.nom FROM Adherent (0,25).', 'JOIN Emprunt ON Emprunt.id_adherent = Adherent.id JOIN Livre ON Emprunt.id_livre = Livre.id (1).', 'WHERE Livre.titre = \'Dune\'; (0,25).']],
+        ['5. Insertion (0,5 point)', ['INSERT INTO Livre (id, titre, auteur, annee) VALUES (301, \'Fondation\', \'Isaac Asimov\', 1951); (0,5).']],
+        ['6. Intégrité référentielle (1 point)', ['Le livre 7 est encore référencé dans Emprunt par une clé étrangère (0,5).', 'Le supprimer violerait la contrainte d’intégrité référentielle : il faut d’abord supprimer ou modifier les emprunts correspondants (0,5).']],
+        ['7. Méthodes de Pile (1,5 point)', ['def est_vide(self): return self.contenu == [] (0,5).', 'def empiler(self, x): self.contenu.append(x) (0,5).', 'def depiler(self): assert not self.est_vide() ; return self.contenu.pop() (0,5).']],
+        ['8. Trace (1 point)', ['a = 9 (le sommet après les trois empilements) (0,25).', 'b = 4 (dernier empilé) (0,25).', 'c = 2 (0,25).', 'Il reste [5] dans la pile (0,25).']],
+        ['9. Inverser (1,5 point)', ['Créer une pile et empiler chaque lettre du mot (0,5).', 'Dépiler tant que la pile n’est pas vide en concaténant les lettres dans une chaîne résultat (0,75).', 'Renvoyer la chaîne (return) (0,25).']],
+        ['10. Parenthèses (1,5 point)', ['Parcourir le texte ; empiler à chaque « ( » (0,5).', 'À chaque « ) » : si la pile est vide, renvoyer False ; sinon dépiler (0,5).', 'À la fin, renvoyer True seulement si la pile est vide (0,5).']],
+        ['11. Complexité (0,5 point)', ['Linéaire, O(n) : un seul parcours, chaque opération de pile en temps constant (0,5).']],
+        ['12. Table RIP de R1 (1,5 point)', ['R2 : passerelle R2 (direct), distance 1 ; R3 : passerelle R3 (direct), distance 1 (0,5).', 'R4 : passerelle R3, distance 2 (0,5).', 'R5 : passerelle R2, distance 2 (0,5).']],
+        ['13. Chemin RIP (1 point)', ['R1 → R2 → R5 (0,5).', 'Il ne traverse que 2 liaisons, contre 3 par R3 et R4 : RIP ignore les débits (0,5).']],
+        ['14. Coûts OSPF (2 points)', ['R1–R2 : 10⁸ / 10⁸ = 1 (0,5).', 'R2–R5 : 10⁸ / 10⁷ = 10 (0,5).', 'R1–R3, R3–R4 et R4–R5 : 10⁸ / 10⁹ = 0,1 chacune (1).']],
+        ['15. Chemin OSPF (1 point)', ['Par R2 : 1 + 10 = 11 ; par R3 et R4 : 0,1 + 0,1 + 0,1 = 0,3 (0,5).', 'OSPF choisit R1 → R3 → R4 → R5, de coût 0,3 (0,5).']],
+        ['16. Panne (1 point)', ['R3 n’est plus relié à R5 que par R4 : le chemin par R3 est coupé (0,5).', 'Nouveau chemin : R1 → R2 → R5, coût 11 (0,5).']],
+        ['17. HTTPS (1,5 point)', ['Le chiffrement asymétrique (clé publique du serveur) permet d’échanger une clé de session secrète sans qu’elle puisse être lue en route (0,5).', 'Ensuite, le chiffrement symétrique, beaucoup plus rapide, chiffre les données avec cette clé de session (0,5).', 'Le certificat, signé par une autorité reconnue, prouve que la clé publique appartient bien au serveur visité (contre l’homme du milieu) (0,5).']]
+      ] },
+    { id:'nsi-b', titre:'NSI — sujet B (arbres binaires de recherche, graphes, programmation dynamique)', duree:210,
+      sujet:'Le sujet comporte trois exercices indépendants, sur 20 points. Les réponses en Python doivent être indentées clairement. La calculatrice n’est pas autorisée.',
+      texteSujet:[
+        'EXERCICE 1 (6 points) — Arbres binaires de recherche',
+        'On insère successivement, dans un arbre binaire de recherche initialement vide, les clés : 15, 8, 20, 4, 11, 17, 25, 9. On utilise la classe Noeud, dont les attributs sont v (la clé), g et d (les sous-arbres gauche et droit, None s’ils sont vides). Convention : un arbre réduit à sa racine a une hauteur de 1.',
+        '1. Dessiner l’arbre obtenu.',
+        '2. Donner la taille et la hauteur de cet arbre.',
+        '3. Donner les parcours infixe et préfixe de cet arbre. Que remarque-t-on pour le parcours infixe ?',
+        '4. Écrire une fonction récursive rechercher(a, x) qui renvoie True si la clé x est présente dans l’arbre a, False sinon.',
+        '5. Quelle est la complexité de rechercher dans un arbre équilibré de n nœuds ? Et dans le pire cas ? Donner un ordre d’insertion qui produit ce pire cas.',
+        'EXERCICE 2 (6 points) — Graphes : un réseau d’amis (données inventées)',
+        'Six personnes A, B, C, D, E, F. Relations d’amitié (non orientées) : A–B, A–C, B–D, C–D, D–E, E–F.',
+        '6. Représenter ce graphe par un dictionnaire de listes d’adjacence en Python, voisins classés par ordre alphabétique.',
+        '7. Donner l’ordre de visite d’un parcours en largeur depuis A.',
+        '8. Donner l’ordre de visite d’un parcours en profondeur depuis A.',
+        '9. Quelle est la distance (en nombre de relations) entre A et F ? Quel parcours permet de la calculer ?',
+        '10. Écrire une fonction distances(G, s) qui renvoie un dictionnaire associant à chaque sommet sa distance à s, à l’aide d’un parcours en largeur.',
+        'EXERCICE 3 (8 points) — Programmation dynamique : rendre la monnaie',
+        'On dispose de pièces de valeurs 1, 6 et 10 (en nombre illimité). On veut rendre une somme s avec le moins de pièces possible.',
+        '11. L’algorithme glouton prend toujours la plus grande pièce possible. Quel rendu donne-t-il pour s = 12 ? Est-il optimal ?',
+        '12. On note nb(x) le nombre minimal de pièces pour rendre x. Justifier que nb(0) = 0 et que, pour x ≥ 1, nb(x) = 1 + min(nb(x − p)) pour les pièces p ≤ x.',
+        '13. Calculer nb(x) pour x allant de 0 à 12 et en déduire nb(12).',
+        '14. Écrire une fonction rendu(pieces, s) qui calcule nb(s) de bas en haut avec une liste.',
+        '15. Une version récursive directe de nb, sans mémorisation, est très lente. Expliquer pourquoi et nommer la technique qui y remédie.',
+        '16. Donner la complexité de rendu en fonction de s et du nombre k de pièces.'
+      ].join('\n'),
+      corrige:[
+        ['1. Arbre (1 point)', ['Racine 15 ; à gauche 8 (fils 4 et 11, avec 9 fils gauche de 11) ; à droite 20 (fils 17 et 25) (1).']],
+        ['2. Taille et hauteur (1 point)', ['Taille : 8 nœuds (0,5).', 'Hauteur : 4, par le chemin 15 → 8 → 11 → 9 (0,5).']],
+        ['3. Parcours (1,5 point)', ['Infixe : 4, 8, 9, 11, 15, 17, 20, 25 (0,5).', 'Préfixe : 15, 8, 4, 11, 9, 20, 17, 25 (0,5).', 'Le parcours infixe d’un ABR donne les clés dans l’ordre croissant (0,5).']],
+        ['4. Recherche (1,5 point)', ['Cas de base : si a is None, renvoyer False (0,5).', 'Si x == a.v, renvoyer True (0,25).', 'Si x < a.v, renvoyer rechercher(a.g, x), sinon rechercher(a.d, x) (0,75).']],
+        ['5. Complexité (1 point)', ['Arbre équilibré : O(log n), car la hauteur est proche de log₂ n (0,5).', 'Pire cas O(n), arbre filiforme, obtenu par exemple en insérant les clés dans l’ordre croissant 4, 8, 9, 11… (0,5).']],
+        ['6. Liste d’adjacence (1 point)', ['G = {"A": ["B", "C"], "B": ["A", "D"], "C": ["A", "D"], "D": ["B", "C", "E"], "E": ["D", "F"], "F": ["E"]} (1).']],
+        ['7. Largeur (1 point)', ['A, B, C, D, E, F (1).']],
+        ['8. Profondeur (1 point)', ['A, B, D, C, E, F : depuis D on va à C (non visité), on revient, puis E et F (1).']],
+        ['9. Distance (1 point)', ['A → B → D → E → F : 4 relations (0,5).', 'Le parcours en largeur, qui visite les sommets par distance croissante (0,5).']],
+        ['10. Fonction distances (2 points)', ['Initialiser dist = {s: 0} et une file contenant s (0,5).', 'Tant que la file n’est pas vide, défiler un sommet u (0,5).', 'Pour chaque voisin v de u absent de dist : dist[v] = dist[u] + 1 et enfiler v (0,75).', 'Renvoyer dist (0,25).']],
+        ['11. Glouton (1 point)', ['10 + 1 + 1 : 3 pièces (0,5).', 'Non optimal : 6 + 6 utilise 2 pièces (0,5).']],
+        ['12. Relation de récurrence (1,5 point)', ['Rendre 0 ne demande aucune pièce : nb(0) = 0 (0,5).', 'Un rendu optimal de x commence par une pièce p ; il reste x − p à rendre de façon optimale (0,5).', 'On essaie toutes les pièces possibles et on garde la meilleure : 1 + min(nb(x − p)) (0,5).']],
+        ['13. Tableau (1,5 point)', ['nb : 0, 1, 2, 3, 4, 5, 1, 2, 3, 4, 1, 2, 2 pour x = 0 à 12 (1).', 'nb(12) = 2 (0,5).']],
+        ['14. Fonction rendu (1,5 point)', ['nb = [0] + [une très grande valeur] * s (0,5).', 'Pour x de 1 à s, pour chaque pièce p ≤ x : nb[x] = min(nb[x], nb[x − p] + 1) (0,75).', 'Renvoyer nb[s] (0,25).']],
+        ['15. Récursivité naïve (1,5 point)', ['Les mêmes sous-problèmes nb(x) sont recalculés de très nombreuses fois (0,5).', 'Le nombre d’appels croît de façon exponentielle (0,5).', 'Mémoïsation : stocker chaque nb(x) calculé dans un dictionnaire (programmation dynamique) (0,5).']],
+        ['16. Complexité (1 point)', ['Deux boucles imbriquées : O(s × k) (1).']]
+      ] },
+    { id:'nsi-c', titre:'NSI — sujet C (chiffrement, sécurité d’une application web, processus)', duree:210,
+      sujet:'Le sujet comporte trois exercices indépendants, sur 20 points. Les réponses en Python doivent être indentées clairement. La calculatrice n’est pas autorisée. Les situations sont inventées ; on se place du point de vue de l’équipe qui protège son propre système.',
+      texteSujet:[
+        'EXERCICE 1 (6 points) — Chiffrement',
+        'On rappelle que ord("A") vaut 65 et chr(65) vaut "A".',
+        '1. Le chiffrement de César de clé k décale chaque lettre majuscule de k rangs dans l’alphabet, de façon circulaire. Chiffrer « NSI » avec k = 3.',
+        '2. Écrire une fonction cesar(texte, k) qui chiffre un texte en majuscules et laisse les autres caractères inchangés.',
+        '3. Expliquer pourquoi ce chiffrement est symétrique et pourquoi il est facile à casser.',
+        '4. Dans un chiffrement asymétrique, Alice publie sa clé publique et garde sa clé privée. Bob veut envoyer un message confidentiel à Alice : quelle clé utilise-t-il ? Avec quelle clé Alice déchiffre-t-elle ?',
+        '5. Alice veut signer un document. Quelle clé utilise-t-elle, et comment Bob vérifie-t-il la signature ? Que garantit-elle ?',
+        'EXERCICE 2 (6 points) — Protéger une application web (point de vue du développeur)',
+        'Le site d’un club enregistre ses membres dans une base SQLite. Un audit, demandé par le club, révèle que les mots de passe sont stockés en clair et que la requête de connexion est construite ainsi : requete = "SELECT * FROM Membre WHERE nom = \'" + nom + "\'".',
+        '6. Expliquer le risque lié au stockage des mots de passe en clair et proposer une façon correcte de les stocker. Préciser le rôle du sel.',
+        '7. Expliquer le risque de la construction de la requête par concaténation (injection SQL), sans donner d’exemple d’attaque.',
+        '8. Réécrire l’appel avec une requête paramétrée en Python (module sqlite3).',
+        '9. Le site affiche les commentaires des membres. Quel risque y a-t-il à les afficher tels quels ? Quelle protection appliquer ?',
+        '10. Pourquoi les vérifications des saisies faites en JavaScript dans le navigateur ne suffisent-elles pas ?',
+        'EXERCICE 3 (8 points) — Processus et ordonnancement',
+        'Trois processus arrivent au temps 0 dans l’ordre P1, P2, P3, avec des durées d’exécution de 5, 2 et 3 unités de temps.',
+        '11. Rappeler les trois états principaux d’un processus et une raison de passer de l’état « élu » à l’état « bloqué ».',
+        '12. Avec l’ordonnancement « premier arrivé, premier servi », donner le temps de fin de chaque processus et le temps moyen de fin.',
+        '13. Avec l’ordonnancement du tourniquet, quantum de 2 unités, donner l’ordre d’exécution unité par unité et le temps de fin de chaque processus.',
+        '14. Avec l’ordonnancement « le plus court d’abord » (sans préemption), donner le temps de fin de chaque processus et le temps moyen de fin. Comparer.',
+        '15. P1 a obtenu le verrou du fichier F et attend l’imprimante I ; P2 a obtenu I et attend F. Nommer la situation et proposer une règle qui l’empêche.',
+        '16. Citer deux commandes Linux utiles pour observer ou arrêter un processus, avec leur rôle.'
+      ].join('\n'),
+      corrige:[
+        ['1. César (0,5 point)', ['N → Q, S → V, I → L : « QVL » (0,5).']],
+        ['2. Fonction cesar (1,5 point)', ['Parcourir le texte et construire une chaîne résultat (0,25).', 'Pour une majuscule c : chr((ord(c) − 65 + k) % 26 + 65), le modulo assure le décalage circulaire (1).', 'Les autres caractères sont recopiés ; renvoyer le résultat (0,25).']],
+        ['3. Symétrique et faible (1,5 point)', ['La même clé k sert à chiffrer et à déchiffrer (avec −k) : c’est symétrique (0,5).', 'Il n’y a que 25 clés utiles : on les essaie toutes (force brute) (0,5).', 'L’analyse de fréquences des lettres permet aussi de retrouver la clé (0,5).']],
+        ['4. Confidentialité (1 point)', ['Bob chiffre avec la clé publique d’Alice (0,5).', 'Alice déchiffre avec sa clé privée, qu’elle seule possède (0,5).']],
+        ['5. Signature (1,5 point)', ['Alice signe (l’empreinte du document) avec sa clé privée (0,5).', 'Bob vérifie avec la clé publique d’Alice (0,5).', 'La signature garantit l’authenticité de l’auteur et l’intégrité du document (0,5).']],
+        ['6. Mots de passe (1,5 point)', ['En cas de fuite de la base, tous les mots de passe sont lisibles, et souvent réutilisés ailleurs (0,5).', 'On stocke une empreinte obtenue par une fonction de hachage lente et adaptée (bcrypt, Argon2, PBKDF2) ; à la connexion, on hache la saisie et on compare (0,5).', 'Le sel, aléatoire et propre à chaque compte, rend différentes les empreintes de mots de passe identiques et empêche les tables précalculées (0,5).']],
+        ['7. Injection SQL (1 point)', ['La saisie de l’utilisateur est insérée dans le texte de la requête : des caractères spéciaux peuvent être interprétés comme du code SQL (0,5).', 'On risque la lecture, la modification ou la suppression de données non autorisées (0,5).']],
+        ['8. Requête paramétrée (1 point)', ['cur.execute("SELECT * FROM Membre WHERE nom = ?", (nom,)) (0,75).', 'La saisie est transmise comme une valeur et n’est jamais interprétée comme du code (0,25).']],
+        ['9. XSS (1,5 point)', ['Un commentaire contenant du code HTML ou JavaScript serait exécuté dans le navigateur des autres visiteurs (XSS) (0,75).', 'Échapper les caractères spéciaux (<, >, &, guillemets), par exemple avec html.escape, et valider les saisies (0,75).']],
+        ['10. Vérification côté serveur (1 point)', ['Tout ce qui s’exécute dans le navigateur peut être modifié ou contourné par l’utilisateur (0,5).', 'Les vérifications doivent donc être refaites sur le serveur ; celles du navigateur ne servent qu’au confort (0,5).']],
+        ['11. États (1 point)', ['Prêt, élu, bloqué (0,5).', 'Passage à « bloqué » : attente d’une entrée-sortie ou d’une ressource (lecture d’un fichier, clavier…) (0,5).']],
+        ['12. Premier arrivé, premier servi (1,5 point)', ['P1 de 0 à 5, P2 de 5 à 7, P3 de 7 à 10 : fins 5, 7, 10 (1).', 'Temps moyen de fin : (5 + 7 + 10) ÷ 3 ≈ 7,3 (0,5).']],
+        ['13. Tourniquet (2 points)', ['Ordre : P1, P1, P2, P2, P3, P3, P1, P1, P3, P1 (1).', 'Fins : P2 à 4, P3 à 9, P1 à 10 (1).']],
+        ['14. Le plus court d’abord (1,5 point)', ['P2 de 0 à 2, P3 de 2 à 5, P1 de 5 à 10 : fins 2, 5, 10 (0,75).', 'Temps moyen (2 + 5 + 10) ÷ 3 ≈ 5,7 : meilleur que le premier arrivé, premier servi, mais un long processus peut attendre longtemps (0,75).']],
+        ['15. Interblocage (1 point)', ['C’est un interblocage : chacun attend une ressource tenue par l’autre (0,5).', 'Règle : demander toujours les ressources dans le même ordre (par exemple F avant I) (0,5).']],
+        ['16. Commandes (1 point)', ['ps ou top : lister ou observer les processus et leur PID (0,5).', 'kill PID : envoyer un signal pour arrêter un processus (0,5).']]
+      ] }
+  ];
+  // v10.27 : NSI, partie pratique (1 h sur ordinateur, sur 20, coefficient 0,25). Sujets d'entraînement : on programme
+  // à partir d'un document fourni (énoncé, squelette de code à compléter, tests). Répartition des points propre à ces sujets.
+  const NSI_PRAT = [
+    { id:'nsi-pratique-a', titre:'NSI pratique — sujet A (chaînes, dictionnaire de stock)', duree:60,
+      sujet:'Partie pratique : 1 heure sur ordinateur. Écris ton code dans un éditeur Python (par exemple Thonny), exécute-le, vérifie les tests, puis recopie ici ton programme final et tes explications. Sujet en deux parties, sur 20 points.',
+      texteSujet:[
+        'PARTIE 1 (8 points) — Compter des caractères',
+        '1. Écrire une fonction occurrences(c, mot) qui renvoie le nombre de fois où le caractère c apparaît dans la chaîne mot, sans utiliser la méthode count.',
+        '2. Écrire au moins quatre tests avec assert, dont un avec une chaîne vide et un avec un caractère absent. Exemple : occurrences("a", "banana") vaut 3.',
+        'PARTIE 2 (12 points) — Gérer un stock (programme à compléter)',
+        'Le stock d’un magasin est un dictionnaire qui associe à chaque produit sa quantité, par exemple : stock = {"stylo": 12, "cahier": 0, "gomme": 5}.',
+        'Squelette fourni :',
+        'def ajouter(stock, produit, q):\n    """Ajoute q unités du produit (le crée s’il n’existe pas)."""\n    ...\n\ndef retirer(stock, produit, q):\n    """Retire q unités si c’est possible ; renvoie True si le retrait a eu lieu, False sinon."""\n    ...\n\ndef ruptures(stock):\n    """Renvoie la liste triée des produits dont la quantité vaut 0."""\n    ...',
+        '3. Compléter la fonction ajouter.',
+        '4. Compléter la fonction retirer : on ne retire rien si le produit est absent ou si la quantité est insuffisante.',
+        '5. Compléter la fonction ruptures.',
+        '6. Vérifier avec le stock ci-dessus : après ajouter(stock, "règle", 3) et retirer(stock, "gomme", 5), ruptures(stock) doit valoir ["cahier", "gomme"]. Écrire les assert correspondants.'
+      ].join('\n'),
+      corrige:[
+        ['1. Fonction occurrences (5 points)', ['Un compteur initialisé à 0 (1).', 'Un parcours de toute la chaîne : for lettre in mot (1,5).', 'Le test if lettre == c et l’incrémentation n = n + 1 (1,5).', 'return n à la fin, après la boucle (1).']],
+        ['2. Tests (3 points)', ['assert occurrences("a", "banana") == 3 (0,75).', 'Chaîne vide : assert occurrences("a", "") == 0 (0,75).', 'Caractère absent : assert occurrences("z", "banana") == 0 (0,75).', 'Un quatrième cas, par exemple une majuscule : assert occurrences("B", "banana") == 0 (0,75).']],
+        ['3. ajouter (3 points)', ['Si le produit est dans le stock : stock[produit] = stock[produit] + q (1,5).', 'Sinon : stock[produit] = q (1,5).']],
+        ['4. retirer (3 points)', ['Test de présence et de quantité : if produit in stock and stock[produit] >= q (1,5).', 'Dans ce cas, on retire q et on renvoie True (1).', 'Sinon on renvoie False sans rien modifier (0,5).']],
+        ['5. ruptures (3 points)', ['Sélection des produits de quantité nulle : [p for p in stock if stock[p] == 0] (2).', 'Résultat trié avec sorted (1).']],
+        ['6. Vérification (3 points)', ['assert retirer(stock, "gomme", 5) == True, puis stock["gomme"] vaut 0 (1).', 'assert stock["règle"] == 3 après l’ajout (1).', 'assert ruptures(stock) == ["cahier", "gomme"] (1).']]
+      ] },
+    { id:'nsi-pratique-b', titre:'NSI pratique — sujet B (moyenne pondérée, tri et recherche)', duree:60,
+      sujet:'Partie pratique : 1 heure sur ordinateur. Écris ton code dans un éditeur Python, exécute-le, vérifie les tests, puis recopie ici ton programme final. Sujet en deux parties, sur 20 points.',
+      texteSujet:[
+        'PARTIE 1 (8 points) — Moyenne pondérée',
+        '1. Écrire une fonction moyenne_ponderee(notes, coefs) qui renvoie la moyenne des notes pondérées par les coefficients (deux listes de même longueur, la somme des coefficients étant non nulle).',
+        '2. Écrire des tests : moyenne_ponderee([10, 16], [1, 2]) vaut 14 ; prévoir aussi un test avec une seule note et un assert qui vérifie la précondition sur les longueurs.',
+        'PARTIE 2 (12 points) — Trier puis chercher (programme à compléter)',
+        'Squelette fourni :',
+        'def tri_insertion(t):\n    """Trie la liste t sur place par ordre croissant et la renvoie."""\n    for i in range(1, len(t)):\n        x = t[i]\n        j = i\n        while ... :\n            t[j] = t[j - 1]\n            j = j - 1\n        ...\n    return t\n\ndef dichotomie(t, x):\n    """t est triée ; renvoie True si x est dans t, False sinon."""\n    g, d = 0, len(t) - 1\n    while g <= d:\n        m = ...\n        ...\n    return False',
+        '3. Compléter la condition de la boucle while du tri par insertion.',
+        '4. Compléter la ligne qui place x à sa position.',
+        '5. Compléter la fonction dichotomie.',
+        '6. Écrire un programme principal qui trie [17, 3, 11, 8, 1], affiche le résultat, puis teste la présence de 11 et de 4. Donner la complexité de chaque fonction.'
+      ].join('\n'),
+      corrige:[
+        ['1. moyenne_ponderee (5 points)', ['Deux accumulateurs : somme des produits note × coef et somme des coefficients (1,5).', 'Un parcours par indice : for i in range(len(notes)) (1,5).', 'return somme_produits / somme_coefs (1,5).', 'Précondition vérifiée : assert len(notes) == len(coefs) (0,5).']],
+        ['2. Tests (3 points)', ['assert moyenne_ponderee([10, 16], [1, 2]) == 14 (1).', 'assert moyenne_ponderee([12], [3]) == 12 (1).', 'Un test de cas limite ou un message clair si les longueurs diffèrent (1).']],
+        ['3. Condition du tri (3 points)', ['while j > 0 and t[j - 1] > x (2).', 'Le test j > 0 est placé en premier pour ne pas lire t[−1] (1).']],
+        ['4. Placement de x (2 points)', ['t[j] = x, après la boucle while, dans la boucle for (2).']],
+        ['5. dichotomie (4 points)', ['m = (g + d) // 2 (1).', 'Si t[m] == x : return True (1).', 'Si t[m] < x : g = m + 1, sinon d = m − 1 (2).']],
+        ['6. Programme principal et complexité (3 points)', ['t = tri_insertion([17, 3, 11, 8, 1]) affiche [1, 3, 8, 11, 17] ; dichotomie(t, 11) vaut True, dichotomie(t, 4) vaut False (1,5).', 'Tri par insertion : O(n²) dans le pire cas ; dichotomie : O(log n) (1,5).']]
+      ] },
+    { id:'nsi-pratique-c', titre:'NSI pratique — sujet C (maximum, pile et notation polonaise inverse)', duree:60,
+      sujet:'Partie pratique : 1 heure sur ordinateur. Écris ton code dans un éditeur Python, exécute-le, vérifie les tests, puis recopie ici ton programme final. Sujet en deux parties, sur 20 points.',
+      texteSujet:[
+        'PARTIE 1 (8 points) — Maximum et position',
+        '1. Écrire une fonction max_et_indice(t) qui renvoie le couple (maximum, indice de sa première apparition) d’une liste non vide d’entiers, sans utiliser max ni index.',
+        '2. Écrire des tests : max_et_indice([1, 5, 3, 5]) vaut (5, 1) ; max_et_indice([-4]) vaut (-4, 0) ; ajouter un test avec des nombres tous négatifs.',
+        'PARTIE 2 (12 points) — Évaluer une expression en notation polonaise inverse',
+        'En notation polonaise inverse, l’opérateur suit ses opérandes : « 3 4 + 2 * » vaut (3 + 4) × 2 = 14. On évalue avec une pile : chaque nombre est empilé ; pour un opérateur, on dépile deux nombres, on calcule et on empile le résultat.',
+        'Squelette fourni :',
+        'class Pile:\n    def __init__(self):\n        self.contenu = []\n    def est_vide(self):\n        ...\n    def empiler(self, x):\n        ...\n    def depiler(self):\n        ...\n\ndef evaluer(expression):\n    """expression : chaîne de nombres entiers et d’opérateurs + - * séparés par des espaces."""\n    p = Pile()\n    for element in expression.split():\n        ...\n    return p.depiler()',
+        '3. Compléter les trois méthodes de la classe Pile.',
+        '4. Compléter la boucle de la fonction evaluer.',
+        '5. Attention à l’ordre des opérandes pour la soustraction : vérifier que evaluer("10 4 -") vaut 6.',
+        '6. Tester evaluer("3 4 + 2 *") et evaluer("5 1 2 + 4 * + 3 -"), puis indiquer ce qui se passe si l’expression est mal formée (par exemple « 3 + »).'
+      ].join('\n'),
+      corrige:[
+        ['1. max_et_indice (5 points)', ['Initialiser avec le premier élément : m = t[0] et im = 0 (1,5).', 'Parcourir les indices : for i in range(1, len(t)) (1).', 'Mise à jour seulement si t[i] > m (strictement, pour garder la première apparition) (1,5).', 'return (m, im) (1).']],
+        ['2. Tests (3 points)', ['assert max_et_indice([1, 5, 3, 5]) == (5, 1) (1).', 'assert max_et_indice([-4]) == (-4, 0) (1).', 'Liste de négatifs : assert max_et_indice([-3, -1, -2]) == (-1, 1) (1).']],
+        ['3. Pile (3 points)', ['est_vide : return self.contenu == [] (1).', 'empiler : self.contenu.append(x) (1).', 'depiler : return self.contenu.pop() (1).']],
+        ['4. Boucle d’évaluation (4 points)', ['Si l’élément est un opérateur (+, -, *) : b = p.depiler() puis a = p.depiler() (1,5).', 'On calcule a + b, a − b ou a × b selon l’opérateur et on empile le résultat (1,5).', 'Sinon, on empile int(element) (1).']],
+        ['5. Ordre des opérandes (1 point)', ['Le premier dépilé est le second opérande : a − b avec a = 10 et b = 4 donne 6 (1).']],
+        ['6. Tests et erreurs (4 points)', ['evaluer("3 4 + 2 *") vaut 14 (1).', 'evaluer("5 1 2 + 4 * + 3 -") vaut 14 (1).', 'Avec « 3 + », on dépile une pile vide : erreur (IndexError) (1).', 'Amélioration : tester est_vide avant de dépiler et signaler une expression mal formée (1).']]
+      ] },
+    { id:'nsi-pratique-d', titre:'NSI pratique — sujet D (palindromes, distances dans un graphe)', duree:60,
+      sujet:'Partie pratique : 1 heure sur ordinateur. Écris ton code dans un éditeur Python, exécute-le, vérifie les tests, puis recopie ici ton programme final. Sujet en deux parties, sur 20 points.',
+      texteSujet:[
+        'PARTIE 1 (8 points) — Palindromes',
+        '1. Écrire une fonction est_palindrome(mot) qui renvoie True si le mot se lit de la même façon dans les deux sens, sans utiliser mot[::-1].',
+        '2. Écrire des tests : "radar" et "elle" sont des palindromes, "nsi" non ; tester aussi la chaîne vide et un mot d’une seule lettre.',
+        'PARTIE 2 (12 points) — Distances dans un réseau (programme à compléter)',
+        'Un réseau est un graphe non orienté donné par ses listes d’adjacence, par exemple : G = {"A": ["B", "C"], "B": ["A", "D"], "C": ["A", "D"], "D": ["B", "C", "E"], "E": ["D"]}.',
+        'Squelette fourni :',
+        'from collections import deque\n\ndef distances(G, depart):\n    """Renvoie un dictionnaire sommet -> nombre minimal d’arêtes depuis depart."""\n    dist = {depart: 0}\n    file = deque([depart])\n    while ...:\n        s = ...\n        for v in G[s]:\n            ...\n    return dist',
+        '3. Compléter la condition de la boucle while et la ligne qui défile le sommet s.',
+        '4. Compléter la boucle sur les voisins.',
+        '5. Vérifier que distances(G, "A") vaut {"A": 0, "B": 1, "C": 1, "D": 2, "E": 3}.',
+        '6. Écrire une fonction plus_loin(G, depart) qui renvoie un sommet le plus éloigné de depart, et expliquer pourquoi on utilise une file et non une pile.'
+      ].join('\n'),
+      corrige:[
+        ['1. est_palindrome (5 points)', ['Deux indices, l’un au début (i = 0), l’autre à la fin (j = len(mot) − 1) (1,5).', 'Tant que i < j : si mot[i] != mot[j], renvoyer False (1,5).', 'Sinon, rapprocher les indices : i = i + 1 et j = j − 1 (1).', 'Après la boucle, renvoyer True (1).']],
+        ['2. Tests (3 points)', ['assert est_palindrome("radar") et assert est_palindrome("elle") (1).', 'assert not est_palindrome("nsi") (1).', 'Cas limites : assert est_palindrome("") et assert est_palindrome("a") (1).']],
+        ['3. Boucle et défilement (2 points)', ['while file: (la file n’est pas vide) (1).', 's = file.popleft() (1).']],
+        ['4. Voisins (4 points)', ['Tester si le voisin n’a pas encore de distance : if v not in dist (1,5).', 'dist[v] = dist[s] + 1 (1,5).', 'file.append(v) pour l’explorer plus tard (1).']],
+        ['5. Vérification (2 points)', ['assert distances(G, "A") == {"A": 0, "B": 1, "C": 1, "D": 2, "E": 3} (2).']],
+        ['6. plus_loin et choix de la file (4 points)', ['d = distances(G, depart) puis renvoyer un sommet de distance maximale, par exemple max(d, key=d.get) (2).', 'La file traite les sommets dans l’ordre de leur découverte, donc par distance croissante : c’est le parcours en largeur (1).', 'Avec une pile, on ferait un parcours en profondeur qui ne donne pas les plus courtes distances (1).']]
+      ] }
+  ];
+  const SORTES = { spemaths:MATHS, spepc:PC, spesvt:SVT, spensi:NSI, nsiprat:NSI_PRAT };
+  const BAREME = { spemaths:'4 h · 4 exercices · 20 points', spepc:'3 h 30 · 3 exercices · 20 points', spesvt:'3 h 30 · 6 + 7 + 2 = 15 points', spensi:'3 h 30 · 3 exercices · 20 points (partie écrite)', nsiprat:'1 h sur ordinateur · 20 points (partie pratique, 25 % de la note)' };
   const tous = () => Object.entries(SORTES).flatMap(([s, l]) => l.map(x => Object.assign({ sorte:s }, x)));
-  window.SUJETS_SPE = { MATHS, PC, SVT, SORTES, tous };
+  window.SUJETS_SPE = { MATHS, PC, SVT, NSI, NSI_PRAT, SORTES, tous };
   if(!M) return;
   const api = () => M.api, tx = (...a) => M.tx(...a);
   M.textes({
     '🖊️ Sujets rédigés de spécialité (bac 2027)':['🖊️ Specialty written papers (2027 exam)', '🖊️ Temas redactados de especialidad (bac 2027)', '🖊️ Prüfungsaufgaben der Vertiefungsfächer (Abitur 2027)', '🖊️ Prove scritte di specialità (maturità 2027)', '🖊️ Provas escritas de especialidade (bac 2027)'],
-    'Maths, physique-chimie et SVT : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.':['Maths, physics-chemistry and biology: write, check your method, then compare with the model answer and its marking scheme.', 'Matemáticas, física-química y biología: redacta, revisa tu método y compara con la corrección y su baremo.', 'Mathe, Physik-Chemie und Biologie: Schreib, prüfe deine Methode und vergleiche dann mit der Musterlösung und ihrer Punkteverteilung.', 'Matematica, fisica-chimica e scienze: scrivi, controlla il tuo metodo, poi confronta con la correzione e il punteggio.', 'Matemática, física-química e biologia: escreve, verifica o teu método e compara com a correção e a pontuação.']
+    'Maths, physique-chimie, SVT et NSI : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.':['Maths, physics-chemistry, biology and computer science: write, check your method, then compare with the model answer and its marking scheme.', 'Matemáticas, física-química, biología e informática: redacta, revisa tu método y compara con la corrección y su baremo.', 'Mathe, Physik-Chemie, Biologie und Informatik: Schreib, prüfe deine Methode und vergleiche dann mit der Musterlösung und ihrer Punkteverteilung.', 'Matematica, fisica-chimica, scienze e informatica: scrivi, controlla il tuo metodo, poi confronta con la correzione e il punteggio.', 'Matemática, física-química, biologia e informática: escreve, verifica o teu método e compara com a correção e a pontuação.']
   });
   function ecran(){
     const A = api(), esc = A.esc, grp = (t, s) => '<h3>' + esc(t) + '</h3><ul class="liste-chap">' + tous().filter(x => x.sorte === s).map(x => '<li><button class="chap" data-a="spe-sujet" data-v="' + esc(x.id) + '"><span>' + esc(x.titre) + '</span><em>' + esc(BAREME[x.sorte]) + '</em></button></li>').join('') + '</ul>';
-    A.poser(A.barre('matiere') + '<main class="coin-anglais copie-ecran"><h2>' + esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')) + '</h2><p class="pieges-intro">' + esc(tx('Maths, physique-chimie et SVT : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.')) + '</p>' +
-      grp('Mathématiques', 'spemaths') + grp('Physique-chimie', 'spepc') + grp('SVT', 'spesvt') + '</main>');
+    A.poser(A.barre('matiere') + '<main class="coin-anglais copie-ecran"><h2>' + esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')) + '</h2><p class="pieges-intro">' + esc(tx('Maths, physique-chimie, SVT et NSI : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.')) + '</p>' +
+      grp('Mathématiques', 'spemaths') + grp('Physique-chimie', 'spepc') + grp('SVT', 'spesvt') + grp('NSI', 'spensi') + grp('NSI — partie pratique', 'nsiprat') + '</main>');
   }
   M.actions['spe-sujets'] = () => ecran();
   M.actions['spe-sujet'] = v => { const x = tous().find(s => s.id === v); if(!x || !M.copieOuvrir) return ecran();
     return M.copieOuvrir({ key:'spe:' + x.id, sorte:x.sorte, titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }); };
   // La carte apparaît dans les matières concernées, au lycée.
-  const PROCHES = ['maths', 'mathematicien', 'physique', 'svt'];
+  const PROCHES = ['maths', 'mathematicien', 'physique', 'svt', 'nsi'];
   if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
   M.cartes['matiere-ecran'].push(() => { const A = api(); if(!PROCHES.includes(A.etatMatieres().derniere)) return '';
-    return '<div class="cartes-anglais">' + M.carte('spe-sujets', '', '🖊️', A.esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')).replace(/^🖊️ /, ''), A.esc(tx('Maths, physique-chimie et SVT : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.'))) + '</div>'; });
+    return '<div class="cartes-anglais">' + M.carte('spe-sujets', '', '🖊️', A.esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')).replace(/^🖊️ /, ''), A.esc(tx('Maths, physique-chimie, SVT et NSI : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.'))) + '</div>'; });
 })();

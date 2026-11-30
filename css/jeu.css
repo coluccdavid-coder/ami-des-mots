@@ -2192,3 +2192,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .tableau-progression th,.tableau-progression td{ padding:8px 10px; border-bottom:1px solid rgba(255,255,255,.12); vertical-align:middle; }
 .tableau-progression .detail-prog td{ font-size:.88rem; opacity:.9; padding-top:2px; }
 .jauge-prog{ display:inline-block; width:70px; height:8px; border-radius:6px; background:linear-gradient(90deg,#3ddc97 var(--p),rgba(255,255,255,.15) var(--p)); vertical-align:middle; }
+/* v10.25 : accueil, bloc « Jeux et entraînement » — la carte de saison et l’alerte de série ne se chevauchent plus
+   (l’ancienne marge négative de .serie-danger la faisait remonter sur la carte de saison) ; même largeur, texte plus sobre. */
+.jeux-matieres .carte-saison, .jeux-matieres .serie-danger{ max-width:620px; width:100%; box-sizing:border-box; font-size:1rem; line-height:1.35; }
+.jeux-matieres .serie-danger{ margin:0 auto 12px; }
+.jeux-matieres .carte-saison{ margin:4px auto 10px; }
+/* v10.26 : code commenté dans les fiches de cours (NSI) */
+.code-fiche{ white-space:pre; overflow-x:auto; text-align:left; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em; line-height:1.45; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:.7rem .9rem; margin:.3rem 0 .8rem; color:#e9e6ff; }

@@ -1185,6 +1185,55 @@
      "4e",
      "3e"
     ]
+   ],
+   [
+    "pc2-solutions",
+    "2nde · Corps purs, mélanges et solutions (concentration, dilution, étalonnage)",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-atome",
+    "2nde · Atome, tableau périodique, ions, molécules et mole",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-transfo",
+    "2nde · Transformations physiques, chimiques et nucléaires",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-mouvement",
+    "2nde · Mouvement et interactions (référentiel, vitesse, forces, principe d’inertie)",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-son",
+    "2nde · Ondes sonores : émission, propagation, fréquence, intensité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-lumiere",
+    "2nde · Lumière, spectres, réfraction et lentilles",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-signaux",
+    "2nde · Signaux électriques et capteurs (lois des circuits, loi d’Ohm)",
+    [
+     "2nde"
+    ]
    ]
   ],
   "medecine": [
@@ -2275,6 +2324,67 @@
      "4e",
      "3e"
     ]
+   ],
+   [
+    "es-2-vivre",
+    "2nde · Vivre entre générations, le monde du travail, le village, le quartier, la ville",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "es-2-soi",
+    "2nde · Représentation de soi, sports et société, la création et les arts",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "es-2-planete",
+    "2nde · Sauver la planète, le passé dans le présent",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "es-2-gram",
+    "2nde · Grammaire : passé simple, imparfait, passé composé, futur, impératif, por / para",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "es-t-axes1",
+    "1re-Tle · Identités et échanges, espace privé et public, art et pouvoir, citoyenneté et mondes virtuels",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es-t-axes2",
+    "1re-Tle · Fictions et réalités, innovations scientifiques, diversité et inclusion, territoire et mémoire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es-t-gram",
+    "1re-Tle · Grammaire : subjonctif, hypothèse, concordance, style indirect, traduire « devenir » et « dont »",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es-methode",
+    "Lycée · Méthode : comprendre un document, s’exprimer, argumenter, médiation (A2 → B1)",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "lallemand": [
@@ -2365,6 +2475,67 @@
     [
      "4e",
      "3e"
+    ]
+   ],
+   [
+    "de-2-vivre",
+    "2nde · Vivre entre générations, le monde du travail, le village, le quartier, la ville",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "de-2-soi",
+    "2nde · Représentation de soi, sports et société, la création et les arts",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "de-2-planete",
+    "2nde · Sauver la planète, le passé dans le présent",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "de-2-gram",
+    "2nde · Grammaire : parfait, prétérit, subordonnées, prépositions mixtes, comparatif, um… zu",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "de-t-axes1",
+    "1re-Tle · Identités et échanges, espace privé et public, art et pouvoir, citoyenneté et mondes virtuels",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "de-t-axes2",
+    "1re-Tle · Fictions et réalités, innovations scientifiques, diversité et inclusion, territoire et mémoire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "de-t-gram",
+    "1re-Tle · Grammaire : subjonctif II, passif, relatives, discours indirect, je… desto, déclinaison",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "de-methode",
+    "Lycée · Méthode : comprendre un document, s’exprimer, argumenter, médiation (A2 → B1)",
+    [
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ]
   ],
@@ -2603,6 +2774,62 @@
     ]
    ],
    [
+    "hlp-t-education",
+    "Tle · La recherche de soi : éducation, transmission et émancipation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-t-sensibilite",
+    "Tle · La recherche de soi : les expressions de la sensibilité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-t-moi",
+    "Tle · La recherche de soi : les métamorphoses du moi",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-t-creation",
+    "Tle · L’humanité en question : création, continuités et ruptures",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-t-violence",
+    "Tle · L’humanité en question : histoire et violence",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-t-limites",
+    "Tle · L’humanité en question : l’humain et ses limites",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-p-parole",
+    "1re · Les pouvoirs de la parole (de l’Antiquité à l’âge classique)",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp-p-monde",
+    "1re · Les représentations du monde (Renaissance, âge classique, Lumières)",
+    [
+     "1re"
+    ]
+   ],
+   [
     "cours-hlp",
     "HLP 1re-Tle : pouvoirs de la parole, représentations du monde, l’humain, la recherche de soi",
     [
@@ -2624,6 +2851,132 @@
     "nsi-tle",
     "Structures de données et algorithmes",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-poo",
+    "Tle · Structures de données : interface, implémentation, programmation objet",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-lineaires",
+    "Tle · Listes, piles, files et dictionnaires",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-arbres",
+    "Tle · Arbres, arbres binaires et arbres binaires de recherche",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-graphes",
+    "Tle · Graphes : représentations et parcours",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-bdd",
+    "Tle · Bases de données : modèle relationnel et SQL",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-systemes",
+    "Tle · Architectures et systèmes : processus, ordonnancement, SoC",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-reseaux",
+    "Tle · Réseaux : routage (RIP, OSPF) et sécurisation des communications",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-langages",
+    "Tle · Langages et programmation : récursivité, calculabilité, paradigmes, tests",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-t-algo",
+    "Tle · Algorithmique : diviser pour régner, programmation dynamique, recherche textuelle",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-cyber-menaces",
+    "Cybersécurité · Menaces et bons réflexes",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-cyber-defense",
+    "Cybersécurité · Protéger les réseaux, les serveurs et les applications web",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-donnees",
+    "1re · Représentation des données : binaire, hexadécimal, entiers, flottants, booléens, texte",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-construits",
+    "1re · Types construits et données en tables (tuples, listes, dictionnaires, CSV)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-web",
+    "1re · Interactions homme-machine sur le web (HTML, CSS, JavaScript, HTTP, formulaires)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-archi",
+    "1re · Architectures matérielles, réseaux et systèmes d’exploitation",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-python",
+    "1re · Langages et programmation en Python : constructions, spécification, tests",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-algo",
+    "1re · Algorithmique : recherches, tris, gloutons, k plus proches voisins",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -3214,6 +3567,60 @@
      "4e",
      "3e"
     ]
+   ],
+   [
+    "ap-lycee",
+    "Lycée · Arts plastiques : mouvements, artistes et notions (forme, espace, lumière, matière…)",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "mu-lycee",
+    "Lycée · Musique : périodes, formes, écriture, jazz et musiques actuelles",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hda-lycee",
+    "Lycée · Histoire des arts : de Lascaux à l’architecture contemporaine",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cine-lycee",
+    "Lycée · Cinéma-audiovisuel : plans, montage, histoire du cinéma",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "theatre-lycee",
+    "Lycée · Théâtre : vocabulaire de la scène, genres, metteurs en scène",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "danse-lycee",
+    "Lycée · Danse : composantes du mouvement, histoire, chorégraphes",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "eps": [
@@ -3235,6 +3642,43 @@
      "5e",
      "4e",
      "3e"
+    ]
+   ],
+   [
+    "eps-bac",
+    "Lycée · Le bac d’EPS : CCF, champs d’apprentissage, AFL, spécialité EPPCS",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eps-effort",
+    "Lycée · Physiologie de l’effort et entraînement : cœur, VMA, filières, échauffement, récupération",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eps-activites",
+    "Lycée · Règles et sécurité des activités : badminton, volley, sports collectifs, natation, escalade, athlétisme",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eps-secours",
+    "3e-Tle · Premiers secours : protéger, alerter, secourir",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ]
   ],
@@ -3260,6 +3704,59 @@
     "Grec ancien 3e : alphabet, mythes et racines grecques",
     [
      "3e"
+    ]
+   ],
+   [
+    "la-gram-college",
+    "Latin 4e-3e · Grammaire : cas, déclinaisons, conjugaisons, traduction",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "lca-civ-college",
+    "LCA 5e-3e · Rome, la Grèce, la mythologie et l’étymologie",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "la-langue-lycee",
+    "Latin lycée · La langue : ablatif absolu, infinitive, subjonctif, participes, métrique",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-langue-lycee",
+    "Grec lycée · La langue : alphabet, article, cas, verbes, aoriste, voix moyenne",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lca-programme-lycee",
+    "LCA et LLCA · Objets d’étude, programme limitatif, épreuves",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lca-auteurs-lycee",
+    "LCA lycée · Auteurs et œuvres grecs et latins",
+    [
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ]
   ],
