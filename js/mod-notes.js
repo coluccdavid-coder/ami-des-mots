@@ -117,7 +117,7 @@
   async function preparer(liste, ajout){
     const z = document.getElementById('verif-fichiers-etat'); if(!ajout) fichiers = [];
     const l = Array.from(liste || []).slice(0, Math.max(0, 4 - fichiers.length));
-    try{ for(const f of l) fichiers.push(await M.devoirs.convertir(f)); if(z) z.textContent = tx('{0} page(s)', fichiers.length) + ' ✓'; }
+    try{ for(const f of l) fichiers.push(await M.devoirs.convertir(f, { max:2400 })); if(z) z.textContent = tx('{0} page(s)', fichiers.length) + ' ✓'; }
     catch(e){ if(!ajout) fichiers = []; if(z) z.textContent = M.devoirs.convertir.message ? M.devoirs.convertir.message(e) : tx('Ajoute au moins une photo ou un PDF (4 au plus, 4 Mo chacun).'); }
   }
   function ajouter(){

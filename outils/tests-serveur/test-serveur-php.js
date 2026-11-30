@@ -259,6 +259,18 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     claude.texte = JSON.stringify({ lisible:true, titre:'', texte:'Suite de la leçon : les anticorps.', fiches:[], illisible:'' });
     r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO, PHOTO], debut:3, total:8, suite:true });
     verif('photos de leçon (v10.62) : lot suivant, pages annoncées à l’IA, 8000 jetons', r.st === 200 && /Pages 3 à 4 d'une leçon de 8 pages \(c'est la suite/.test(claude.dernier.corps.messages[0].content[2].text) && claude.dernier.corps.max_tokens === 8000, claude.dernier.corps.messages[0].content[2]);
+    // v10.65 : une page manuscrite en 3 bandes : comptée comme 1 page, l'IA est prévenue ; consignes de lecture de l'écriture.
+    require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO, PHOTO, PHOTO], bandes:3, debut:2, total:8, suite:true });
+    { const t = (claude.dernier.corps.messages[0].content[3] || {}).text || '', sy = claude.dernier.corps.system;
+      verif('photos de leçon (v10.65) : page en 3 bandes, une seule page annoncée, écriture manuscrite et abréviations', r.st === 200 && /^Matière[\s\S]*Page 2 d'une leçon de 8 pages[\s\S]*3 bandes horizontales/.test(t) && /MANUSCRITES/.test(sy) && /cell → cellule/.test(sy) && /dernier recours/.test(sy), t); }
+    // v10.66 : lecture renforcée choisie par l'élève : IA forte (opus par défaut), limite du jour en pages.
+    require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });
+    claude.texte = JSON.stringify({ lisible:true, titre:'', texte:'Les PRR reconnaissent les PAMP des pathogènes.', fiches:[], illisible:'' });
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO, PHOTO, PHOTO], bandes:3, forte:true });
+    verif('photos de leçon (v10.66) : lecture renforcée → modèle fort', r.st === 200 && claude.dernier.corps.model === 'claude-opus-5-5', claude.dernier.corps.model);
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO], forte:false });
+    verif('photos de leçon (v10.66) : lecture normale → modèle habituel', r.st === 200 && claude.dernier.corps.model !== 'claude-opus-5-5', claude.dernier.corps.model);
     // v10.62 bis : état du serveur (oui/non seulement) ; erreur imprévue → JSON sans message.
     r = await appel('GET', '/etat.php'); verif('état du serveur : prêt, aucune clé ni mot de passe', r.st === 200 && r.j.pret === true && r.j.cle_ia === true && r.j.base === true && Array.isArray(r.j.tables_manquantes) && !r.j.tables_manquantes.length && !/cle-test|sk_test|secret-admin|"ami"/.test(r.t), r.t.slice(0, 300));
     { const f = require('path').join(require('os').tmpdir(), 'ami-erreur-' + process.pid + '.php');

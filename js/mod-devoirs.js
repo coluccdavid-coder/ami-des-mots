@@ -191,7 +191,8 @@
   // v10.60 bis : plus robuste sur téléphone. Firefox Android donne parfois un type vide aux photos de l'appareil ;
   // les photos de 12 à 50 Mpx dépassent souvent 15 Mo ; le décodage passe d'abord par createImageBitmap (moins gourmand),
   // puis par une image classique. Erreurs nommées : « lourd », « heic » (format que le navigateur ne sait pas lire), « image ».
-  async function convertir(f){
+  // v10.65 : « max » = plus grand côté gardé (1600 par défaut ; 2400 pour les pages manuscrites d'une leçon ou d'une copie).
+  async function convertir(f, o){
     if(!f) throw new Error('image');
     const nom = String(f.name || '').toLowerCase(), type = String(f.type || '').toLowerCase();
     const pdf = type === 'application/pdf' || (!type && /\.pdf$/.test(nom));
@@ -205,10 +206,10 @@
       try{ url = URL.createObjectURL(f); src = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; }); }
       catch(e){ if(url) URL.revokeObjectURL(url); throw new Error(heic ? 'heic' : 'image'); }
     }
-    const L = src.naturalWidth || src.width || 1, H = src.naturalHeight || src.height || 1, k = Math.min(1, 1600 / Math.max(L, H)), c = document.createElement('canvas');
+    const L = src.naturalWidth || src.width || 1, H = src.naturalHeight || src.height || 1, k = Math.min(1, Math.max(800, Math.min(3000, +(o && o.max) || 1600)) / Math.max(L, H)), c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(L * k)); c.height = Math.max(1, Math.round(H * k)); c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
     if(url) URL.revokeObjectURL(url); if(src.close) try{ src.close(); }catch(e){}
-    const data = c.toDataURL('image/jpeg', .82).split(',')[1] || '';
+    const data = c.toDataURL('image/jpeg', o && o.max > 1600 ? .86 : .82).split(',')[1] || '';
     if(data.length < 200) throw new Error(heic ? 'heic' : 'image');
     if(data.length > 5600000) throw new Error('lourd');
     return { type:'image/jpeg', data };
