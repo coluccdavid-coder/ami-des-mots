@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.49 — Section internationale étoffée (1/3) : 6e et 5e
+
+- 5 nouveaux chapitres par classe en 6e et en 5e (20 questions chacun, tout en anglais, avec vannes et règles) :
+  - grammar workshop (temps, questions, pronoms, comparatifs ; en 5e : passé continu, present perfect, modaux, passif, conditionnels, discours indirect) ;
+  - vocabulary and spelling (familles de mots, homophones, faux amis, préfixes et suffixes ; en 5e : idioms et phrasal verbs) ;
+  - reading (6e : mythes grecs, légendes arthuriennes, Robin Hood, fables, contes ; 5e : romans d’aventure — Treasure Island, Robinson Crusoe, Oliver Twist, The Jungle Book — et poésie : strophes, rimes, figures de style) ;
+  - writing and speaking (phrase, ponctuation, paragraphe, lettre, description, dialogue ; en 5e : récit, « show, don’t tell », critique de livre, exposé oral) ;
+  - DNL géographie en anglais (6e : habiter les villes, les littoraux, les déserts ; 5e : population, ressources, développement durable).
+- Nouveau domaine « Expression écrite et orale » ; noms des chapitres dans les 6 langues de l’interface.
+- La section internationale passe de 340 à 540 questions. Prochaines étapes : 4e et 3e, puis le lycée jusqu’au BFI.
+- Test v10.49 ajouté.
+
 ## Version 10.48 — Cartes rangées par classe, coin maths et camp d’entraînement
 
 - Les cartes d’examen n’apparaissent plus dans les classes qui ne sont pas concernées :
