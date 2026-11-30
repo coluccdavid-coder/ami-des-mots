@@ -25,6 +25,8 @@ infos.push('→ Captures d’écran, fiche de boutique et textes de présentatio
 const dev = lire('js/mod-devoirs.js'), php = lire('serveur-php/devoirs.php');
 if(!/devoirsAccord/.test(dev) || !/ami_exiger_accord_parent\(\$d\)/.test(php) || !/statut'\) === 'actif'|=== 'actif'/.test(lire('serveur-php/lib.php'))) bloquants.push('Aide aux devoirs : l’accord parental n’est pas exigé à la fois dans l’appli et sur le serveur.');
 else infos.push('Aide aux devoirs par IA : seulement avec l’accord d’un parent (Espace parents), confirmé par e-mail et vérifié par le serveur (v10.52).');
+// v10.60 : toutes les fonctions qui envoient le travail ou les photos de l'enfant à l'IA exigent l'accord vérifié par le serveur.
+for(const f of ['copie', 'controle', 'verif-controle', 'lecon-photo']) if(!/ami_exiger_accord_parent\(\$d\)/.test(lire('serveur-php/' + f + '.php'))) bloquants.push('serveur-php/' + f + '.php : l’accord parental n’est pas vérifié par le serveur.');
 if(/Durée de conservation chez Anthropic : à vérifier/.test(legal)) bloquants.push('Durée de conservation des devoirs chez le fournisseur d’IA : à vérifier dans le contrat et à écrire dans legal.html avant d’allumer l’aide par IA.');
 
 // 4. Ce que ce script ne peut pas vérifier : à faire à la main.

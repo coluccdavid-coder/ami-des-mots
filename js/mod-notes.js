@@ -10,6 +10,7 @@
   const M = window.AMI_MODULES; if(!M) return;
   const api = () => M.api, tx = (...a) => M.tx(...a);
   M.textes({
+    '👪 Espace parents':['👪 Parents’ area', '👪 Espacio de padres', '👪 Elternbereich', '👪 Spazio genitori', '👪 Espaço dos pais'],
     '📒 Mon carnet de notes':['📒 My grade book', '📒 Mi cuaderno de notas', '📒 Mein Notenheft', '📒 Il mio libretto dei voti', '📒 A minha caderneta de notas'],
     'Note tes contrôles, suis tes moyennes, fais vérifier une note par l’IA':['Record your tests, follow your averages, have a grade checked by AI', 'Apunta tus exámenes, sigue tus medias, haz revisar una nota por la IA', 'Trag deine Arbeiten ein, verfolge deine Durchschnitte, lass eine Note von der KI prüfen', 'Annota le tue verifiche, segui le medie, fai controllare un voto dall’IA', 'Regista os teus testes, acompanha as médias, pede à IA para verificar uma nota'],
     'Moyenne générale : {0}/20':['Overall average: {0}/20', 'Media general: {0}/20', 'Gesamtdurchschnitt: {0}/20', 'Media generale: {0}/20', 'Média geral: {0}/20'],
@@ -94,25 +95,29 @@
         '<button class="moyen plein" data-a="notes-ajouter">' + esc(tx('Ajouter')) + '</button></p><p class="petit" id="note-msg" role="status"></p></section>' +
       formulaireVerif() + '</main>');
     const f = document.getElementById('verif-fichiers'); if(f) f.addEventListener('change', () => preparer(f.files));
+    const cam = document.getElementById('verif-photo-cam'); if(cam) cam.addEventListener('change', () => { preparer(cam.files, true); cam.value = ''; });   // v10.60 : une page après l'autre
   }
   function formulaireVerif(){
     const A = api(), esc = A.esc, n = verif && verif.id ? carnet().liste.find(x => x.id === verif.id) : null;
     const tete = '<section class="domaine verif-controle"><h3>' + esc(tx('🔍 Faire vérifier une note par l’IA')) + '</h3>';
     if(!M.serveur('verif-controle.php')) return tete + '<p class="petit">' + esc(tx('La vérification par l’IA sera disponible quand le jeu sera relié à son serveur.')) + '</p></section>';
-    if(!(window.AMI_ACCORD && AMI_ACCORD.ok())) return tete + '<p class="petit">' + esc(tx('La vérification par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).')) + '</p></section>';
+    // v10.60 : sans accord, le formulaire et l'ajout des photos restent visibles ; seul l'envoi attend l'accord d'un parent.
+    const accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok());
     const opts = matieres().map(([id, nm]) => '<option value="' + esc(id) + '"' + (n && n.mat === id ? ' selected' : '') + '>' + esc(nm) + '</option>').join('');
     const cout = A.plumesActives() ? ' (' + (4) + '+ 🪶)' : '';
     return tete + '<p class="petit">' + esc(tx('Prends en photo le sujet et ta copie corrigée (4 photos ou PDF au plus), bien à plat et nettes. L’IA revérifie chaque réponse, estime la note et t’explique tes erreurs. Le professeur reste celui qui note.')) + '</p>' +
       '<p class="formulaire-note"><label>' + esc(tx('Matière')) + ' <select id="verif-mat">' + opts + '</select></label> <label>' + esc(tx('Note donnée par le professeur')) + ' <input id="verif-note" inputmode="decimal" class="champ-court" value="' + (n ? esc(virg(n.note)) : '') + '"></label> ' +
       '<label>' + esc(tx('sur')) + ' <input id="verif-sur" inputmode="decimal" class="champ-court" value="' + (n ? esc(virg(n.sur)) : '20') + '"></label></p>' +
+      '<div class="actions serrees"><label class="moyen plein bouton-fichier">' + esc(tx('📷 Prendre une photo')) + '<input id="verif-photo-cam" type="file" accept="image/*" capture="environment"></label></div>' +
       '<p><label>' + esc(tx('Photos ou PDF du contrôle corrigé')) + ' <input id="verif-fichiers" type="file" multiple accept="image/jpeg,image/png,image/webp,image/heic,application/pdf"></label> <span class="petit" id="verif-fichiers-etat"></span></p>' +
       '<p><label>' + esc(tx('Précisions (facultatif) : barème, question qui te pose problème…')) + '<textarea id="verif-precisions" rows="2" maxlength="600"></textarea></label></p>' +
-      '<div class="actions serrees"><button class="moyen plein" data-a="notes-verif-go">' + esc(tx('Vérifier la note')) + cout + '</button></div><div id="verif-resultat" role="status" aria-live="polite"></div></section>';
+      (accord ? '<div class="actions serrees"><button class="moyen plein" data-a="notes-verif-go">' + esc(tx('Vérifier la note')) + cout + '</button></div>'
+        : '<p class="petit">🔒 ' + esc(tx('La vérification par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).')) + '</p><div class="actions serrees"><button class="moyen" data-a="parents">' + esc(tx('👪 Espace parents')) + '</button></div>') + '<div id="verif-resultat" role="status" aria-live="polite"></div></section>';
   }
-  async function preparer(liste){
-    const z = document.getElementById('verif-fichiers-etat'); fichiers = [];
-    const l = Array.from(liste || []).slice(0, 4);
-    try{ for(const f of l) fichiers.push(await M.devoirs.convertir(f)); if(z) z.textContent = fichiers.length + ' ✓'; }
+  async function preparer(liste, ajout){
+    const z = document.getElementById('verif-fichiers-etat'); if(!ajout) fichiers = [];
+    const l = Array.from(liste || []).slice(0, Math.max(0, 4 - fichiers.length));
+    try{ for(const f of l) fichiers.push(await M.devoirs.convertir(f)); if(z) z.textContent = tx('{0} page(s)', fichiers.length) + ' ✓'; }
     catch(e){ fichiers = []; if(z) z.textContent = tx('Ajoute au moins une photo ou un PDF (4 au plus, 4 Mo chacun).'); }
   }
   function ajouter(){

@@ -239,6 +239,22 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });   // limite par minute du test
     claude.texte = 'pas du json';
     r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'maths', fichiers:[PHOTO] }); verif('vérif contrôle : réponse illisible de l’IA → 502', r.st === 502, r.j);
+    // v10.60 : photos d'une leçon recopiées par l'IA ; contrôle fabriqué à partir des photos.
+    require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:AUTRE, matiere:'svt', fichiers:[PHOTO] }); verif('photos de leçon : sans accord confirmé → 403', r.st === 403 && r.j.erreur === 'accord_parent', r.j);
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[] }); verif('photos de leçon : sans photo → 400', r.st === 400 && r.j.erreur === 'fichier', r.j);
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:Array(9).fill(PHOTO) }); verif('photos de leçon : 8 pages au plus', r.st === 400 && r.j.erreur === 'trop_de_fichiers', r.j);
+    claude.texte = JSON.stringify({ lisible:true, titre:'La <b>cellule</b>', texte:'La cellule est l’unité du vivant.\n\n\n\nElle contient un noyau <script>x</script> avec l’ADN.', fiches:[{ q:'Unité du vivant ?', r:'la cellule' }, { q:'Où est l’ADN = ?', r:'dans le noyau' }, { q:'', r:'vide' }], illisible:'' });
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', nom_matiere:'SVT', niveau:'1re', fichiers:[PHOTO, PHOTO, { type:'application/pdf', data:Buffer.from('%PDF').toString('base64') }] });
+    const lp = claude.dernier.corps, lpc = lp.messages[0].content;
+    verif('photos de leçon : texte recopié nettoyé (sans balises, retours à la ligne gardés), fiches propres', r.st === 200 && r.j.lisible === true && r.j.titre === 'La cellule' && !/<|script/.test(r.j.texte) && /vivant\.\n\nElle/.test(r.j.texte) && r.j.fiches.length === 2 && r.j.fiches[1][0] === 'Où est l’ADN - ?', r.j);
+    verif('photos de leçon : pages transmises dans l’ordre, consignes fixées par le serveur', lpc.length === 4 && lpc[0].type === 'image' && lpc[2].type === 'document' && /N'invente rien/.test(lp.system) && /\[illisible\]/.test(lp.system) && /Nombre de pages : 3/.test(lpc[3].text), lpc[3] && lpc[3].text);
+    claude.texte = '{"lisible":false,"illisible":"Photo floue, reprends-la."}';
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO] }); verif('photos de leçon : rien de lisible → conseil, rien n’est payé', r.st === 200 && r.j.lisible === false && /floue/.test(r.j.illisible), r.j);
+    claude.texte = JSON.stringify([{ q:'Quelle est l’unité du vivant ?', bon:'la cellule', faux:['l’atome', 'l’organe', 'le tissu'], regle:'La cellule est l’unité du vivant.' }, { q:'Où se trouve l’ADN ?', bon:'dans le noyau', faux:['dans la membrane', 'dans le sang', 'dans l’os'], regle:'' }, { q:'Que contient le noyau ?', bon:'l’ADN', faux:['de l’eau seulement', 'des os', 'de l’air'], regle:'' }]);
+    r = await appel('POST', '/controle.php', { accord_parent:true, appareil:APP, matiere:'SVT', niveau:'1re', titre:'Cellule', texte:'', n:3, fichiers:[PHOTO, PHOTO] });
+    verif('contrôle sur photos (v10.60) : accepté sans texte, photos transmises à l’IA', r.st === 200 && r.j.questions.length === 3 && claude.dernier.corps.messages[0].content[0].type === 'image' && /pages de la leçon/.test(claude.dernier.corps.messages[0].content[2].text), r.j);
+    r = await appel('POST', '/controle.php', { accord_parent:true, appareil:APP, matiere:'SVT', titre:'Cellule', texte:'trop court', n:3 }); verif('contrôle : sans photo, une leçon trop courte reste refusée', r.st === 400 && r.j.erreur === 'lecon_courte', r.j);
     r = await appel('GET', '/lib.php'); verif('lib.php ne renvoie rien d’utile en direct', !/function|<\?php/.test(r.t), r.t.slice(0, 80));
   }catch(e){ ko++; console.log('PLANTAGE', e); }
   php.kill(); faux.close();

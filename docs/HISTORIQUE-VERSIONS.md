@@ -5,6 +5,23 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.60 — photos de la leçon
+
+- Cahier de leçons : « 📷 Prendre une photo » (appareil photo, une page à la fois) et « 🖼️ Choisir des photos » (plusieurs d'un coup, PDF accepté), 8 pages au plus par leçon ; miniatures, page en grand, retrait d'une page.
+- Les photos restent sur l'appareil, avec la leçon (IndexedDB, à part de la sauvegarde du jeu) ; une leçon peut n'avoir qu'un titre et des photos.
+- « ✨ Recopier le texte des photos (IA) » (`serveur-php/lecon-photo.php`, accord parental vérifié) : texte recopié fidèlement, [illisible] si besoin, fiches « question = réponse » proposées ; l'élève relit avant d'enregistrer. Rien n'est gardé côté serveur.
+- Construire mon contrôle : « Questions variées par l'IA » part aussi des photos des leçons choisies (`controle.php` accepte 8 photos) ; sans IA, un message explique quoi faire pour une leçon qui n'a que des photos.
+- Carnet de notes : « 📷 Prendre une photo » aussi dans « Faire vérifier une note par l'IA » (les pages du contrôle corrigé s'ajoutent une à une, 4 au plus).
+- Carnet de notes : le formulaire de vérification et l'ajout des photos sont visibles même avant l'accord parental ; seul l'envoi attend l'accord (bouton « 👪 Espace parents »).
+- Listes déroulantes et champs de saisie lisibles partout (texte clair sur fond sombre).
+- `legal.html`, `docs/IA.md`, `config.exemple.php` (`lecon_photo_plumes`, `lecon_photo_par_jour`) et la vérification avant publication mis à jour ; 101 tests serveur, test v10.60.
+
+## Version 10.59 — HGGSP en allemand
+
+- Les 14 chapitres de HGGSP (280 questions) traduits en allemand : spécialité de 1re et de terminale, les 11 thèmes du programme (conquête, guerre et paix, mémoires, patrimoine, environnement, connaissance, démocratie, puissances, frontières, information, religions) et le cours de l'année.
+- Mêmes pièges et mêmes vannes, explications traduites ; titres d'œuvres donnés sous leur nom allemand (« Vom Geist der Gesetze », « Über die Demokratie in Amerika »…).
+- Noms des chapitres et des domaines en allemand ; test v10.59.
+
 ## Version 10.58 — l'appli reliée à son serveur OVH
 
 - `node outils/configurer.js --serveur https://ami-des-mots.fr/serveur/` : l'aide aux devoirs, l'accord parental, la vérification des notes par l'IA et les autres fonctions du serveur s'ouvrent quand le site tourne chez OVH.

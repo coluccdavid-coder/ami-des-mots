@@ -3855,6 +3855,61 @@ await test('v6.84 : physique-chimie du collège en italien et en portugais — 1
   assert.ok(M.serie('francais', 'homophones', '6e', 5, 2, 'taquin').every(q => q.lang === 'fr'), 'chapitre non traduit (français : homophones) : reste en français (l’EMC est traduite depuis la v7.5)'); A.base.ui = 'fr';
 });
 
+await test('v10.60 : photos de la leçon — plusieurs pages (appareil photo ou galerie), gardées avec la leçon, recopiées par l’IA, contrôle fabriqué à partir des photos ; listes lisibles', async () => {
+  // Sans serveur : on photographie les pages, elles restent avec la leçon.
+  let w = page('fr-FR'), d = w.document, A = w.AmiDesMots, C = w.AMI_CAHIER;
+  w.AMI_MODULES.devoirs.convertir = async f => ({ type:'image/jpeg', data:'QUJD' + f.name.length });
+  const deposer = async (id, n) => { const inp = d.getElementById(id); Object.defineProperty(inp, 'files', { configurable:true, value:Array.from({ length:n }, (_, i) => ({ name:'p' + i + '.jpg', type:'image/jpeg', size:1000 })) }); inp.dispatchEvent(new w.Event('change')); await attendre(10); };
+  bouton(w, 'cahier'); bouton(w, 'cahier-edit', '');
+  const cam = d.getElementById('cahier-photo-cam'), gal = d.getElementById('cahier-photo-choix');
+  assert.ok(cam && cam.getAttribute('capture') === 'environment' && /image/.test(cam.accept), 'appareil photo'); assert.ok(gal && gal.multiple, 'plusieurs photos d’un coup');
+  await deposer('cahier-photo-cam', 1); await deposer('cahier-photo-choix', 2);
+  assert.strictEqual(d.querySelectorAll('.cahier-photo').length, 3); assert.match(d.getElementById('cahier-photos-liste').textContent, /Page 1[\s\S]*Page 3/);
+  assert.match(d.getElementById('cahier-photos-ia').textContent, /quand le jeu sera relié/);
+  await deposer('cahier-photo-choix', 7); assert.strictEqual(C.photos().length, 8); assert.match(d.getElementById('cahier-photos-etat').textContent, /8 photos au plus/);
+  clic(w, '[data-a="cahier-photo-suppr"][data-v="7"]'); clic(w, '[data-a="cahier-photo-suppr"][data-v="6"]'); assert.strictEqual(d.querySelectorAll('.cahier-photo').length, 6);
+  clic(w, '[data-a="cahier-photo-voir"][data-v="0"]'); assert.ok(d.getElementById('cahier-photo-grande'), 'page en grand'); clic(w, '[data-a="cahier-photo-fermer"]'); assert.ok(!d.getElementById('cahier-photo-grande'));
+  // Une leçon avec un titre et des photos seulement peut être enregistrée.
+  d.getElementById('cahier-matiere').value = 'svt'; d.getElementById('cahier-titre').value = 'La cellule'; clic(w, '[data-a="cahier-enregistrer"]'); await attendre(10);
+  const l = C.cahier().lecons.find(x => x.titre === 'La cellule'); assert.ok(l && l.photos === 6 && l.texte === ''); assert.match(d.querySelector('main').textContent, /La cellule[\s\S]*📷 6 page\(s\)/);
+  assert.strictEqual((await C.PHOTOS.lire(l.id)).length, 6, 'photos gardées avec la leçon');
+  bouton(w, 'cahier-edit', l.id); await attendre(10); assert.strictEqual(d.querySelectorAll('.cahier-photo').length, 6, 'photos retrouvées en rouvrant la leçon');
+  // Construire un contrôle sans IA avec une leçon qui n'a que des photos : on explique quoi faire.
+  bouton(w, 'cahier-construire'); d.getElementById('ctl-matiere').value = 'svt'; const coche = d.querySelector('input[name="ctl-lecon"][value="' + l.id + '"]');
+  assert.ok(coche, 'leçon proposée'); { coche.checked = true; clic(w, '[data-a="cahier-lancer"][data-v="local"]'); await attendre(5); assert.match(d.getElementById('ctl-erreur').textContent, /n’a que des photos/); }
+  // Avec serveur et accord vérifié : l'IA recopie le texte ; le contrôle par l'IA part des photos.
+  const envois = { lecon:[], controle:[] };
+  w = page('fr', { MODE_PAYANT:false, SERVEUR:'https://srv.example/' }, serveurFaux({
+    'lecon-photo.php':c => { envois.lecon.push(c); return { statut:200, d:{ lisible:true, titre:'La cellule', texte:'La cellule est l’unité du vivant. Elle contient un noyau.', fiches:[['Unité du vivant ?', 'la cellule'], ['Où est l’ADN ?', 'dans le noyau']], illisible:'' } }; },
+    'controle.php':c => { envois.controle.push(c); return { statut:200, d:{ questions:[1, 2, 3, 4, 5].map(i => ({ q:'Question ' + i + ' ?', bon:'bon ' + i, faux:['a' + i, 'b' + i, 'c' + i], regle:'' })) } }; } }));
+  d = w.document; A = w.AmiDesMots; C = w.AMI_CAHIER; w.AMI_MODULES.devoirs.convertir = async f => ({ type:'image/jpeg', data:'QUJD' });
+  bouton(w, 'cahier-edit', ''); await deposer('cahier-photo-choix', 2); assert.match(d.getElementById('cahier-photos-ia').textContent, /autorisée par un parent/); assert.ok(!d.querySelector('[data-a="cahier-photos-lire"]'));
+  A.base.devoirsAccord = true; A.base.accordStatut = 'actif'; bouton(w, 'cahier-edit', ''); await deposer('cahier-photo-choix', 2);
+  d.getElementById('cahier-matiere').value = 'svt'; clic(w, '[data-a="cahier-photos-lire"]'); await attendre(20);
+  const e0 = envois.lecon[0]; assert.ok(e0 && e0.fichiers.length === 2 && e0.accord_parent === true && e0.appareil === A.base.jetonAppareil && e0.matiere === 'svt', JSON.stringify(e0 && Object.assign({}, e0, { fichiers:e0.fichiers.length })));
+  assert.strictEqual(d.getElementById('cahier-titre').value, 'La cellule'); assert.match(d.getElementById('cahier-texte').value, /unité du vivant/); assert.match(d.getElementById('cahier-fiches').value, /Unité du vivant \? = la cellule\nOù est l’ADN \? = dans le noyau/);
+  assert.match(d.getElementById('cahier-photos-etat').textContent, /2 fiche\(s\) ajoutée\(s\)[\s\S]*relis/);
+  clic(w, '[data-a="cahier-enregistrer"]'); await attendre(10); const l2 = C.cahier().lecons[0]; assert.ok(l2.photos === 2 && /unité du vivant/.test(l2.texte));
+  bouton(w, 'cahier-construire'); d.getElementById('ctl-matiere').value = 'svt'; const c2 = d.querySelector('input[name="ctl-lecon"][value="' + l2.id + '"]');
+  assert.ok(c2, 'leçon proposée'); { c2.checked = true; clic(w, '[data-a="cahier-lancer"][data-v="ia"]'); await attendre(30); assert.ok(envois.controle[0] && envois.controle[0].fichiers.length === 2, 'les photos partent avec la leçon'); }
+  // Carnet de notes : la vérification d'un contrôle corrigé prend aussi les photos une par une (4 au plus).
+  bouton(w, 'notes'); const vc = d.getElementById('verif-photo-cam'); assert.ok(vc && vc.getAttribute('capture') === 'environment', 'appareil photo dans la vérification');
+  for(let k = 0; k < 5; k++) await deposer('verif-photo-cam', 1); assert.match(d.getElementById('verif-fichiers-etat').textContent, /4 page\(s\)/);
+  // Listes et champs lisibles (texte clair sur fond sombre).
+  assert.match(lire('css/jeu.css'), /:where\(select\)\{ background-color:#1f1b46; color:#fff;/); assert.match(lire('css/jeu.css'), /\.cahier-ecran select, \.cahier-ecran textarea/);
+  for(const k of ['📷 Photos de la leçon', '📷 Prendre une photo', '🖼️ Choisir des photos', '✨ Recopier le texte des photos (IA)']) assert.strictEqual(w.TRAD_ECRANS[k].length, 5, k);
+});
+await test('v10.59 : HGGSP traduite en allemand — les 14 chapitres (280 questions), mêmes pièges, noms des chapitres et des domaines, séries en allemand', async () => {
+  const w = page('de'), M = w.MATIERES, m = M.trouver('hggsp'), T = w.MATIERES_LANGUES.de; let n = 0;
+  const avec = m.chapitres.filter(c => (c.banque || []).length); assert.strictEqual(avec.length, 14);
+  for(const c of avec){ const t = T.q['hggsp/' + c.id]; assert.ok(t && t.length === c.banque.length, c.id);
+    t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, c.id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]);
+      assert.strictEqual(new Set([x[1]].concat(x[2].map(f => f[0]))).size, 1 + x[2].length, 'réponses distinctes ' + c.id + ' #' + i); n++; });
+    assert.ok(T.noms.hggsp.ch[c.id], 'nom ' + c.id); assert.ok(T.noms.hggsp.dom[c.dom], 'domaine ' + c.dom); }
+  assert.strictEqual(n, 280);
+  for(const [id, niv] of [['hggsp-1re', '1re'], ['hg-t-guerre', 'Tle'], ['hg-p-religions', '1re'], ['cours-hggsp', 'Tle']]){ const s = M.serie('hggsp', id, niv, 8, 7, 'taquin'); assert.ok(s.length && s.every(q => q.lang === 'de'), 'série ' + id); }
+  assert.match(T.q['hggsp/hggsp-1re'][0][0], /Joseph Nye/); assert.match(T.q['hggsp/hg-t-conquete'][0][1], /Sputnik 1/);
+});
 await test('v10.58 : appli reliée au serveur OVH, clé privée jamais affichée, serveur prêt pour PHP 8.5', async () => {
   const w = { CONFIG_JEU:undefined }; new Function('window', lire('js/config-site.js'))(w);
   assert.strictEqual(w.CONFIG_JEU.SERVEUR, 'https://ami-des-mots.fr/serveur/'); assert.strictEqual(w.CONFIG_JEU.CLE_PUBLIQUE, null);
@@ -3918,7 +3973,8 @@ await test('v10.54 : mon carnet de notes — notes des contrôles, moyennes pond
   w = page('fr', { MODE_PAYANT:false, SERVEUR:'https://srv.example/' }, serveurFaux({ 'verif-controle.php':c => { envois.push(c); return { statut:200, d:{ lisible:true, note_estimee:13, sur:20, note_prof:11, ecart:2, illisibles:0,
     questions:[{ numero:'1', verdict:'juste', points:6, sur:6, explication:'Bonne méthode.' }, { numero:'2', verdict:'partiel', points:3, sur:7, explication:'Il manque l’unité <b>cm²</b>.' }], commentaire:'Bon contrôle.', conseils:['Revois les aires.'] } }; } }));
   d = w.document; const B = w.AmiDesMots.base;
-  bouton(w, 'notes'); assert.match(d.querySelector('.verif-controle').textContent, /autorisée par un parent/); assert.ok(!d.getElementById('verif-fichiers'));
+  bouton(w, 'notes'); assert.match(d.querySelector('.verif-controle').textContent, /autorisée par un parent/);
+  assert.ok(d.getElementById('verif-fichiers') && d.getElementById('verif-photo-cam'), 'v10.60 : photos ajoutables avant l’accord'); assert.ok(d.querySelector('.verif-controle [data-a="parents"]') && !d.querySelector('[data-a="notes-verif-go"]'), 'envoi seulement après l’accord');
   B.devoirsAccord = true; B.accordStatut = 'actif'; bouton(w, 'notes');
   assert.ok(d.getElementById('verif-fichiers') && d.getElementById('verif-fichiers').multiple, 'plusieurs photos');
   clic(w, '[data-a="notes-verif-go"]'); await attendre(5); assert.match(d.getElementById('verif-resultat').textContent, /Ajoute au moins une photo/); assert.strictEqual(envois.length, 0);

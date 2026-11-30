@@ -1,7 +1,8 @@
 <?php
 // Ami des mots — v7.3 : « Construire mon contrôle » — l'IA fabrique des questions à choix multiples
 // à partir de la leçon que l'élève a tapée ou collée dans son cahier (en option : l'appli sait aussi le faire sans IA).
-// POST { accord_parent:true, matiere, niveau, titre, texte, n, langue, code? } → { questions:[{ q, bon, faux:[3], regle }] }.
+// POST { accord_parent:true, matiere, niveau, titre, texte, n, langue, code?, fichiers? } → { questions:[{ q, bon, faux:[3], regle }] }.
+// v10.60 : « fichiers » = les photos de la leçon (8 au plus, images ou PDF) : le contrôle peut se faire à partir des pages photographiées.
 // Règles fixées ici, côté serveur : questions tirées UNIQUEMENT de la leçon, faits exacts, rien d'inventé.
 // Il faut l'accord d'un parent (Espace parents, le même que pour l'aide aux devoirs). Rien n'est gardé : ni la leçon, ni les questions.
 // Coût : 2 plumes si les plumes sont allumées (rendues si l'IA échoue). Au plus « controle_par_jour » demandes par jour et par IP (20).
@@ -14,7 +15,7 @@ if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure']
 ami_limiter('controle', 6);
 
 const SYSTEME_CONTROLE = "Tu es le professeur de l'application « Ami des mots », pour des élèves de la 6e au bac.\n"
-  . "Un élève te donne SA leçon, entre les balises <lecon>. Tu prépares un petit contrôle d'entraînement, comme un professeur.\n"
+  . "Un élève te donne SA leçon, entre les balises <lecon> et/ou en photos de ses pages (cahier, polycopié, manuel). Tu prépares un petit contrôle d'entraînement, comme un professeur.\n"
   . "Règles absolues :\n"
   . "- Chaque question porte UNIQUEMENT sur ce qui est écrit dans la leçon. N'ajoute aucun fait extérieur, n'invente rien.\n"
   . "- Une seule bonne réponse par question, exacte d'après la leçon. Trois mauvaises réponses plausibles, clairement fausses d'après la leçon.\n"
@@ -26,7 +27,7 @@ const SYSTEME_CONTROLE = "Tu es le professeur de l'application « Ami des mots �
   . "- Si la leçon est trop courte ou n'est pas une leçon scolaire, réponds par une liste vide.\n"
   . "Réponds UNIQUEMENT par un tableau JSON : [{\"q\":\"…\",\"bon\":\"…\",\"faux\":[\"…\",\"…\",\"…\"],\"regle\":\"…\"}], sans texte autour.";
 
-$d = ami_corps_json(40000);
+$d = ami_corps_json(40000000);
 // v10.52 : l'accord doit avoir été confirmé par un parent (e-mail) et être gardé par le serveur pour cet appareil.
 ami_exiger_accord_parent($d);
 $txt = fn($v, int $max) => mb_substr(trim(preg_replace('/[ \t]+/u', ' ', str_replace(['<', '>'], '', (string) $v))), 0, $max);
@@ -34,18 +35,25 @@ $matiere = $txt($d['matiere'] ?? '', 60); $niveau = $txt($d['niveau'] ?? '', 12)
 $texte = $txt($d['texte'] ?? '', 6000);
 $n = max(3, min(15, (int) ($d['n'] ?? 10)));
 $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], true) ? ($d['langue'] ?? 'fr') : 'fr';
-if (mb_strlen($texte) < 80) ami_json(['erreur' => 'lecon_courte'], 400);
+$pieces = [];
+foreach (is_array($d['fichiers'] ?? null) ? $d['fichiers'] : [] as $f) {
+  $type = (string) ($f['type'] ?? ''); $data = (string) ($f['data'] ?? '');
+  if (!in_array($type, ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'], true) || !preg_match('/^[A-Za-z0-9+\/=]+$/', $data) || strlen($data) > 5600000) ami_json(['erreur' => 'fichier'], 400);
+  $pieces[] = ['type' => $type === 'application/pdf' ? 'document' : 'image', 'source' => ['type' => 'base64', 'media_type' => $type, 'data' => $data]];
+  if (count($pieces) > 8) ami_json(['erreur' => 'trop_de_fichiers'], 400);
+}
+if (mb_strlen($texte) < 80 && !$pieces) ami_json(['erreur' => 'lecon_courte'], 400);
 try {
   $db = ami_db(); $jour = gmdate('Y-m-d');
   $cle = 'C-' . substr(hash('sha256', 'controle|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 18);
   ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
   if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['controle_par_jour'] ?? 20)) ami_json(['erreur' => 'quota'], 429);
 } catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
-$garde = ami_credits_garde($d['code'] ?? '', 2);
+$garde = ami_credits_garde($d['code'] ?? '', 2 + count($pieces));   // + 1 plume par photo
 $noms = ['fr' => 'français', 'en' => 'anglais', 'es' => 'espagnol', 'de' => 'allemand', 'it' => 'italien', 'pt' => 'portugais'];
 $demande = "Matière : " . ($matiere ?: '?') . "\nClasse : " . ($niveau ?: '?') . "\nTitre de la leçon : " . ($titre ?: '?')
-  . "\nNombre de questions : $n\nÉcris les questions en " . $noms[$langue] . ".\n<lecon>\n$texte\n</lecon>";
-$t = ami_claude(SYSTEME_CONTROLE, [['type' => 'text', 'text' => $demande]], $cfg['anthropic_modele'] ?? 'claude-haiku-5-5', 2500, 45);
+  . "\nNombre de questions : $n\nÉcris les questions en " . $noms[$langue] . "." . ($pieces ? "\nLes photos jointes sont les pages de la leçon, dans l'ordre." : '') . "\n<lecon>\n$texte\n</lecon>";
+$t = ami_claude(SYSTEME_CONTROLE, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $pieces ? ($cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5')) : ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'), 2500, $pieces ? 120 : 45);
 $a = $t === null ? false : strpos($t, '['); $b = $t === null ? false : strrpos($t, ']');
 $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
 $net = fn($v, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $v))), 0, $max);
