@@ -326,7 +326,7 @@
     if(!(M.serveur('copie.php') && A.base().devoirsAccord === true)) return ecrire(x, tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs).'));
     if((String(x.texte).match(/\S+/g) || []).length < (COURTS.includes(x.sorte) ? 80 : 150)) return ecrire(x, tx('L’IA corrige des copies d’au moins {0} mots : continue d’écrire !', COURTS.includes(x.sorte) ? 80 : 150));
     const e = document.getElementById('copie-etat') || document.querySelector('main p.petit'); if(e) e.textContent = tx('Plumo lit ta copie…');
-    const r = await M.envoyer('copie.php', Object.assign({ accord_parent:true, sorte:x.sorte, sujet:x.sujet, texte_sujet:x.texteSujet, oeuvre:x.oeuvre, copie:x.texte, niveau:NIVEAU[x.sorte] || '1re', langue:A.base().ui || 'fr' }, A.codePlumes()));
+    const r = await M.envoyer('copie.php', Object.assign({ accord_parent:true, appareil:M.jeton(), sorte:x.sorte, sujet:x.sujet, texte_sujet:x.texteSujet, oeuvre:x.oeuvre, copie:x.texte, niveau:NIVEAU[x.sorte] || '1re', langue:A.base().ui || 'fr' }, A.codePlumes()));
     if(!(r.ok && r.d && Array.isArray(r.d.criteres))) return ecrire(x, tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : 'L’IA ne répond pas pour l’instant. Tes plumes ont été rendues ; réessaie plus tard.'));
     const c = r.d; x.corrections = (x.corrections || []).concat([{ date:Date.now(), ia:c }]).slice(-10); A.garder(); afficherIA(x, c);
   }

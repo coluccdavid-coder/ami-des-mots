@@ -2199,3 +2199,21 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .jeux-matieres .carte-saison{ margin:4px auto 10px; }
 /* v10.26 : code commenté dans les fiches de cours (NSI) */
 .code-fiche{ white-space:pre; overflow-x:auto; text-align:left; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:.85em; line-height:1.45; background:rgba(0,0,0,.28); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:.7rem .9rem; margin:.3rem 0 .8rem; color:#e9e6ff; }
+
+/* v10.53 — coach du jour (moteur adaptatif) en haut de la table des matières */
+.coach-du-jour{width:100%;max-width:900px;margin:0 auto 18px;padding:14px 18px;border:1px solid rgba(255,255,255,.22);border-radius:20px;text-align:left;
+  background:linear-gradient(135deg,rgba(79,216,255,.14),rgba(139,108,255,.18));box-shadow:0 8px 24px rgba(8,4,35,.16)}
+.coach-du-jour h3{margin:0 0 6px}
+.coach-chiffres{font-weight:800;margin:4px 0}
+.coach-plan{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
+.coach-plan .chap{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left}
+.coach-plan .chap em{font-style:normal;font-size:.9rem;opacity:.9;white-space:nowrap}
+@media(max-width:520px){.coach-du-jour{border-radius:14px;padding:12px}.coach-plan .chap{flex-direction:column;gap:2px}.coach-plan .chap em{white-space:normal}}
+
+/* v10.54 — carnet de notes */
+.carnet-notes .onglets-periode{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.carnet-notes .onglets-periode .actif{background:var(--accent,#ffd84d);color:#1d1b3a}
+.carnet-notes .note-puce{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:2px 6px;border-radius:10px;background:rgba(255,255,255,.1)}
+.carnet-notes .formulaire-note{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
+.carnet-notes .formulaire-note label{display:flex;flex-direction:column;gap:2px}
+.carnet-notes textarea{width:100%}

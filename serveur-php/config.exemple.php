@@ -9,6 +9,11 @@ return [
   'db_user' => 'xxxxx',
   'db_pass' => 'xxxxx',
 
+  // v10.52 — Accord parental vérifié : adresse d'expédition des e-mails (une adresse de TON domaine, créée chez OVH,
+  // ex. ne-pas-repondre@ami-des-mots.fr) et adresse publique du serveur (pour les liens de confirmation et de retrait).
+  'mail_expediteur' => 'ne-pas-repondre@ami-des-mots.fr',
+  'adresse_serveur' => 'https://ami-des-mots.fr/serveur',
+
   // Adresses autorisées à appeler le serveur (le site, et l'appli Android : https://localhost).
   'origines' => ['https://ami-des-mots.fr', 'https://localhost'],
 
@@ -51,6 +56,8 @@ return [
   'vannes_direct_par_jour' => 300,
   'controle_par_jour' => 20,                        // v7.3 : contrôles fabriqués par l'IA, par jour et par IP
   'copie_par_jour' => 10,                           // v7.7 : copies entières corrigées par l'IA, par jour et par IP
+  'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par IP
+  'verif_plumes' => 4,                              // v10.54 : coût d'une vérification (+1 plume par photo au-delà de la première)
 
   // Coin admin du serveur (veille) : mot de passe en empreinte. Pour la fabriquer :
   //   php -r "echo password_hash('mon-mot-de-passe', PASSWORD_DEFAULT), PHP_EOL;"

@@ -15,6 +15,8 @@
 
   M.textes({
     '🎓 Examens de la section internationale':['🎓 International section exams', '🎓 Exámenes de la sección internacional', '🎓 Prüfungen der internationalen Sektion', '🎓 Esami della sezione internazionale', '🎓 Exames da secção internacional'],
+    'Brevet option internationale : écrit et oral blancs, contrôles':['Brevet international option: mock written and oral exams, tests', 'Brevet opción internacional: escrito y oral de prueba, controles', 'Brevet internationale Option: schriftliche und mündliche Probeprüfung, Tests', 'Brevet opzione internazionale: scritto e orale di prova, verifiche', 'Brevet opção internacional: escrito e oral simulados, testes'],
+    'BFI 2026 de A à Z, BFI blanc, contrôles':['BFI 2026 from A to Z, mock BFI, tests', 'BFI 2026 de la A a la Z, BFI de prueba, controles', 'BFI 2026 von A bis Z, Probe-BFI, Tests', 'BFI 2026 dalla A alla Z, BFI di prova, verifiche', 'BFI 2026 de A a Z, BFI simulado, testes'],
     'Brevet option internationale, BFI 2026 de A à Z, BFI blanc, contrôles':['Brevet international option, BFI 2026 from A to Z, mock BFI, tests', 'Brevet opción internacional, BFI 2026 de la A a la Z, BFI de prueba, controles', 'Brevet internationale Option, BFI 2026 von A bis Z, Probe-BFI, Tests', 'Brevet opzione internazionale, BFI 2026 dalla A alla Z, BFI di prova, verifiche', 'Brevet opção internacional, BFI 2026 de A a Z, BFI simulado, testes'],
     'Le BFI en bref':['The BFI in brief', 'El BFI en resumen', 'Das BFI in Kürze', 'Il BFI in breve', 'O BFI em resumo'],
     'Mon plan de préparation, de A à Z':['My preparation plan, from A to Z', 'Mi plan de preparación, de la A a la Z', 'Mein Vorbereitungsplan, von A bis Z', 'Il mio piano di preparazione, dalla A alla Z', 'O meu plano de preparação, de A a Z'],
@@ -148,18 +150,20 @@
   const virg = n => String(n).replace('.', ',');
 
   // v10.48 : brevet option internationale en 3e, BFI au lycée : la carte des examens n’apparaît qu’à partir de la 3e.
-  M.cartes['matiere-ecran'].push(() => api().etatMatieres().derniere === ID && ['3e', '2nde', '1re', 'Tle'].includes(api().etatMatieres().niveau) ? '<div class="cartes-anglais">' + M.carte('si-examens', '', '🎓', api().esc(tx('🎓 Examens de la section internationale')).replace(/^🎓 /, ''), api().esc(tx('Brevet option internationale, BFI 2026 de A à Z, BFI blanc, contrôles'))) + '</div>' : '');
+  M.cartes['matiere-ecran'].push(() => api().etatMatieres().derniere === ID && ['3e', '2nde', '1re', 'Tle'].includes(api().etatMatieres().niveau) ? '<div class="cartes-anglais">' + M.carte('si-examens', '', '🎓', api().esc(tx('🎓 Examens de la section internationale')).replace(/^🎓 /, ''), api().esc(tx(api().etatMatieres().niveau === '3e' ? 'Brevet option internationale : écrit et oral blancs, contrôles' : 'BFI 2026 de A à Z, BFI blanc, contrôles'))) + '</div>' : '');
 
   function hub(){
     const A = api(), esc = A.esc, e = etat(), MT = window.MATIERES, m = MT && MT.trouver(ID); if(!m) return A.matieresAccueil();
     const note = k => e.notes[k] != null ? ' · ' + esc(tx('Dernière note : {0}/20', virg(e.notes[k]))) : '';
     const ecrit = (k, a) => { const x = ECRITS[k]; return '<button class="carte-anglais" data-a="' + a + '" data-v="' + k + '"><span class="ic">📝</span><strong>' + esc(tx(x.titre)) + '</strong><small>' + esc(tx('{0} questions · {1} min · sans vanne, corrigé à la fin', x.n, x.minutes)) + note(k) + '</small></button>'; };
     const oral = (k, titre) => '<button class="carte-anglais" data-a="si-oral" data-v="' + k + '"><span class="ic">🎤</span><strong>' + esc(tx(titre)) + '</strong><small>' + esc(tx('Sujet tiré au sort, préparation puis exposé chronométrés, grille d’auto-évaluation')) + note(k === 'cdm' ? 'cdm' : 'dnbOral') + '</small></button>';
+    // v10.51 : en 3e, seulement le brevet option internationale ; au lycée, seulement le BFI.
+    const brevet = A.etatMatieres().niveau === '3e';
     const bfiFait = ['acl', 'dnl', 'cdm'].filter(k => e.notes[k] != null);
     const fait = new Set(e.plan);
     const chaps = l => '<div class="liste-chap">' + m.chapitres.filter(c => c.niv.some(n => l.includes(n))).map(c => '<button class="chap" data-a="matiere-chap" data-v="' + esc(ID + '|' + c.id) + '"><span lang="en">' + esc(MT.nomChap(m, c)) + '</span><em>▶</em></button>').join('') + '</div>';
     A.poser(A.barre('matieres') + '<main class="coin-anglais coin-maths si-examens"><h2>' + esc(tx('🎓 Examens de la section internationale')) + '</h2>' +
-      '<section class="domaine"><h3>' + esc(tx('Le BFI en bref')) + '</h3><ul>' + BREF.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="petit">' + esc(tx('Sources officielles')) + ' : ' +
+      (brevet ? '' : '<section class="domaine"><h3>' + esc(tx('Le BFI en bref')) + '</h3><ul>' + BREF.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul><p class="petit">' + esc(tx('Sources officielles')) + ' : ' +
         SOURCES.map(([t, u]) => '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(t) + '</a>').join(' · ') + '</p></section>' +
       '<section class="domaine si-lycee"><h3>' + esc(tx('🏫 Mon lycée')) + '</h3><p><select id="si-lycee"><option value="">' + esc(tx('— choisir —')) + '</option>' +
         Object.entries(LYCEES).map(([k, l]) => '<option value="' + k + '"' + (e.lycee === k ? ' selected' : '') + '>' + esc(l.nom) + '</option>').join('') + '</select></p>' +
@@ -169,9 +173,9 @@
       '<section class="domaine"><h3>' + esc(tx('📝 BFI blanc')) + '</h3><div class="cartes-anglais">' + ecrit('acl', 'si-ecrit') + ecrit('dnl', 'si-ecrit') + oral('cdm', 'Oral de connaissance du monde') + '</div>' +
         (bfiFait.length === 3 ? '<p class="gros-score">' + esc(tx('Bilan de mon BFI blanc : {0}/20', virg(Math.round(bfiFait.reduce((t, k) => t + e.notes[k], 0) / 3 * 10) / 10))) + '</p><p class="petit">' + esc(tx('Moyenne des trois épreuves, à titre indicatif (les coefficients officiels s’appliquent au vrai bac).')) + '</p>' : '') + '</section>' +
       '<section class="domaine"><h3>' + esc(tx('Mon plan de préparation, de A à Z')) + ' <small>· ' + esc(tx('{0} étapes sur {1}', fait.size, PLAN.length)) + '</small></h3>' +
-        '<progress max="' + PLAN.length + '" value="' + fait.size + '"></progress><ol class="si-plan">' + PLAN.map(([q, t], i) => '<li><label><input type="checkbox" data-si-plan="' + i + '"' + (fait.has(i) ? ' checked' : '') + '> <strong lang="en">' + esc(q) + '</strong> — <span lang="en">' + esc(t) + '</span></label></li>').join('') + '</ol></section>' +
-      '<section class="domaine"><h3>' + esc(tx('🏫 Brevet option internationale blanc')) + '</h3><div class="cartes-anglais">' + ecrit('dnb', 'si-ecrit') + oral('dnb', 'Oral en anglais') + '</div></section>' +
-      '<section class="domaine"><h3>' + esc(tx('S’entraîner chapitre par chapitre')) + '</h3>' + chaps(['1re', 'Tle']) + chaps(['3e', '2nde']) + chaps(['6e', '5e', '4e']) +
+        '<progress max="' + PLAN.length + '" value="' + fait.size + '"></progress><ol class="si-plan">' + PLAN.map(([q, t], i) => '<li><label><input type="checkbox" data-si-plan="' + i + '"' + (fait.has(i) ? ' checked' : '') + '> <strong lang="en">' + esc(q) + '</strong> — <span lang="en">' + esc(t) + '</span></label></li>').join('') + '</ol></section>') +
+      (brevet ? '<section class="domaine"><h3>' + esc(tx('🏫 Brevet option internationale blanc')) + '</h3><div class="cartes-anglais">' + ecrit('dnb', 'si-ecrit') + oral('dnb', 'Oral en anglais') + '</div></section>' : '') +
+      '<section class="domaine"><h3>' + esc(tx('S’entraîner chapitre par chapitre')) + '</h3>' + (brevet ? chaps(['3e']) : chaps(['2nde', '1re', 'Tle'])) +
         '<div class="actions serrees"><button class="moyen" data-a="mat-tri" data-v="' + ID + '">' + esc(tx('📅 Contrôles par trimestre')) + '</button></div></section></main>');
   }
   document.addEventListener('change', ev => { const t = ev.target; if(!t) return;

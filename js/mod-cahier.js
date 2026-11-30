@@ -179,7 +179,7 @@
     let ia = [], note = '';
     if(mode === 'ia' && ch.lecons.length && A.base().devoirsAccord === true && M.serveur('controle.php')){
       erreur(tx('Plumo prépare les questions…'));
-      const r = await M.envoyer('controle.php', Object.assign({ accord_parent:true, matiere:nomMatiere(ch.mid), niveau:A.etatMatieres().niveau, titre:ch.lecons.map(l => l.titre).join(' ; ').slice(0, 120),
+      const r = await M.envoyer('controle.php', Object.assign({ accord_parent:true, appareil:M.jeton(), matiere:nomMatiere(ch.mid), niveau:A.etatMatieres().niveau, titre:ch.lecons.map(l => l.titre).join(' ; ').slice(0, 120),
         texte:ch.lecons.map(l => l.titre + '\n' + l.texte + '\n' + (l.fiches || []).map(f => f[0] + ' : ' + f[1]).join('\n')).join('\n\n').slice(0, 6000), n:Math.min(15, ch.n), langue:A.base().ui || 'fr' }, A.codePlumes()));
       if(r.ok && r.d && Array.isArray(r.d.questions)) ia = r.d.questions.filter(x => x && x.q && x.bon && Array.isArray(x.faux) && x.faux.length >= 3)
         .map((x, i) => q(ch.mid, 'cahier:ia:' + Date.now().toString(36) + i, '🤖 ' + ch.lecons[0].titre, String(x.q), String(x.bon), x.faux.slice(0, 3).map(String), String(x.regle || '')));

@@ -17,7 +17,10 @@
   M.envoyer = async function(fichier, corps){
     const u = M.serveur(fichier); if(!u || typeof fetch !== 'function') return { ok:false, statut:0, d:null };
     try{ const r = await fetch(u, { method:'POST', cache:'no-store', credentials:'omit', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(corps) });
-      const d = await r.json().catch(() => null); return { ok:r.ok, statut:r.status, d }; }catch(e){ return { ok:false, statut:0, d:null }; }
+      const d = await r.json().catch(() => null);
+      // v10.52 : le serveur dit qu'il n'y a pas (ou plus) d'accord parental vérifié → l'appli arrête d'envoyer.
+      if(r.status === 403 && d && d.erreur === 'accord_parent' && window.AMI_ACCORD) window.AMI_ACCORD.poserStatut('aucun');
+      return { ok:r.ok, statut:r.status, d }; }catch(e){ return { ok:false, statut:0, d:null }; }
   };
   // Jeton d'appareil au hasard (jamais un nom) ; le serveur n'en garde que l'empreinte.
   M.jeton = function(){ const b = api().base(); if(!b.jetonAppareil || !/^[A-Za-z0-9_-]{24,64}$/.test(b.jetonAppareil)){

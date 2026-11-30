@@ -171,3 +171,17 @@ CREATE TABLE IF NOT EXISTS ami_parrainages (
   recompense DATETIME NULL,
   KEY (parrain)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v10.52 : accord parental vérifié (aide aux devoirs, correction de copie, contrôle par l'IA).
+-- Seulement des empreintes : jeton d'appareil, adresse du parent (pour limiter les envois), liens de confirmation et de retrait.
+CREATE TABLE IF NOT EXISTS ami_accords_parent (
+  appareil CHAR(64) NOT NULL PRIMARY KEY,
+  statut VARCHAR(8) NOT NULL,
+  email_h CHAR(64) NOT NULL,
+  conf_h CHAR(64) NOT NULL,
+  retrait_h CHAR(64) NOT NULL,
+  demande DATETIME NOT NULL,
+  confirme DATETIME NULL,
+  maj DATETIME NOT NULL,
+  KEY (conf_h), KEY (retrait_h), KEY (email_h, demande)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,5 +1,5 @@
 // Ami des mots — branche le site sur son serveur PHP, sans toucher au code du jeu.
-// node outils/configurer.js --serveur https://ami-des-mots.fr/serveur/ [--cle-publique '{"kty":"EC",…}'] [--contact contact@amidesmots.fr]
+// node outils/configurer.js --serveur https://ami-des-mots.fr/serveur/ [--cle-publique '{"kty":"EC",…}'] [--contact contact@ami-des-mots.fr]
 //                           [--paiement https://buy.stripe.com/…] [--gestion https://billing.stripe.com/…]
 // Écrit js/config-site.js et ajoute l'adresse du serveur à la sécurité du contenu (CSP) de index.html.
 // Puis : npm run verifier

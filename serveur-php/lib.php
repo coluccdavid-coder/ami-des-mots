@@ -26,6 +26,31 @@ function ami_db(): PDO {
   return $db;
 }
 
+// v10.52 : e-mail simple (texte), par la fonction mail() de l'hébergeur. Expéditeur réglé dans la config (« mail_expediteur »).
+// En test, « mail_fichier » écrit le message dans un fichier au lieu de l'envoyer.
+function ami_mail(string $a, string $sujet, string $texte): bool {
+  if (!filter_var($a, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $a)) return false;
+  $c = ami_config();
+  if (!empty($c['mail_fichier'])) return file_put_contents((string) $c['mail_fichier'], json_encode(['a' => $a, 'sujet' => $sujet, 'texte' => $texte], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX) !== false;
+  $de = (string) ($c['mail_expediteur'] ?? '');
+  if (!filter_var($de, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $de)) return false;
+  $h = "From: Ami des mots <$de>\r\nMIME-Version: 1.0\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: 8bit";
+  return mail($a, '=?UTF-8?B?' . base64_encode($sujet) . '?=', $texte, $h, '-f' . $de);
+}
+function ami_mail_pret(): bool { $c = ami_config(); return !empty($c['mail_fichier']) || filter_var((string) ($c['mail_expediteur'] ?? ''), FILTER_VALIDATE_EMAIL) !== false; }
+
+// v10.52 : ACCORD PARENTAL VÉRIFIÉ. Un parent confirme par e-mail ; le serveur garde l'accord pour ce jeton d'appareil
+// (seulement son empreinte). Les fonctions qui envoient le travail de l'enfant à l'IA (devoirs, copie, contrôle) le vérifient :
+// l'appli ne peut plus se contenter de dire « accord_parent: true ».
+const AMI_FORMAT_APPAREIL = '/^[A-Za-z0-9_-]{24,64}$/';
+function ami_accord_parent_ok($appareil): bool {
+  $appareil = (string) $appareil; if (!preg_match(AMI_FORMAT_APPAREIL, $appareil)) return false;
+  return ami_val(ami_db(), 'SELECT statut FROM ami_accords_parent WHERE appareil = ?', [hash('sha256', $appareil)]) === 'actif';
+}
+function ami_exiger_accord_parent(array $d): void {
+  if (($d['accord_parent'] ?? null) !== true || !ami_accord_parent_ok($d['appareil'] ?? '')) ami_json(['erreur' => 'accord_parent'], 403);
+}
+
 function ami_maintenant(): string { return gmdate('Y-m-d H:i:s'); }
 function ami_ms(): int { return (int) floor(microtime(true) * 1000); }
 

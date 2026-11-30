@@ -23,8 +23,8 @@ infos.push('→ Captures d’écran, fiche de boutique et textes de présentatio
 
 // 3. Mineurs et IA : l'aide aux devoirs n'envoie rien sans l'accord d'un parent (appli + serveur).
 const dev = lire('js/mod-devoirs.js'), php = lire('serveur-php/devoirs.php');
-if(!/devoirsAccord/.test(dev) || !/accord_parent/.test(php)) bloquants.push('Aide aux devoirs : l’accord parental n’est pas exigé à la fois dans l’appli et sur le serveur.');
-else infos.push('Aide aux devoirs par IA : seulement avec l’accord d’un parent (Espace parents), vérifié aussi par le serveur.');
+if(!/devoirsAccord/.test(dev) || !/ami_exiger_accord_parent\(\$d\)/.test(php) || !/statut'\) === 'actif'|=== 'actif'/.test(lire('serveur-php/lib.php'))) bloquants.push('Aide aux devoirs : l’accord parental n’est pas exigé à la fois dans l’appli et sur le serveur.');
+else infos.push('Aide aux devoirs par IA : seulement avec l’accord d’un parent (Espace parents), confirmé par e-mail et vérifié par le serveur (v10.52).');
 if(/Durée de conservation chez Anthropic : à vérifier/.test(legal)) bloquants.push('Durée de conservation des devoirs chez le fournisseur d’IA : à vérifier dans le contrat et à écrire dans legal.html avant d’allumer l’aide par IA.');
 
 // 4. Ce que ce script ne peut pas vérifier : à faire à la main.
