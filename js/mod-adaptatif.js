@@ -1,7 +1,8 @@
 // Ami des mots — v10.53 : 🎯 COACH DU JOUR et ENTRAÎNEMENT SUR MESURE (moteur adaptatif : js/moteur-adaptatif.js).
 // - Chaque réponse dans les matières et en maths est retenue par chapitre (12 dernières réponses + date) ;
 //   les questions ratées sont notées pour revenir plus souvent.
-// - En haut de la table des matières : un bilan qui dit où l'élève en est (maîtrise estimée, point fort, point à consolider)
+// - v10.57 : le coach est rangé dans « 🧰 Outils pour réviser » (petite carte) ; un clic ouvre son écran.
+//   Dans cet écran : un bilan qui dit où l'élève en est (maîtrise estimée, point fort, point à consolider)
 //   et un plan du jour de 3 chapitres (à consolider, à revoir avant d'oublier, à découvrir dans sa classe).
 // - « Entraînement sur mesure » : 20 questions réparties entre ces chapitres, les questions ratées reviennent ;
 //   un chapitre presque parfait monte d'un cran (questions de la classe suivante quand elles existent).
@@ -26,6 +27,9 @@
     'Les questions ratées reviennent, et un chapitre presque parfait monte d’un cran.':['Missed questions come back, and a nearly perfect chapter goes up a level.', 'Las preguntas falladas vuelven, y un capítulo casi perfecto sube de nivel.', 'Verpasste Fragen kommen wieder, und ein fast perfektes Kapitel steigt eine Stufe auf.', 'Le domande sbagliate ritornano e un capitolo quasi perfetto sale di livello.', 'As perguntas erradas voltam e um capítulo quase perfeito sobe de nível.'],
     '{0} bonnes réponses sur {1}':['{0} correct answers out of {1}', '{0} respuestas correctas de {1}', '{0} richtige Antworten von {1}', '{0} risposte giuste su {1}', '{0} respostas certas em {1}'],
     'Ton plan est mis à jour :':['Your plan has been updated:', 'Tu plan se ha actualizado:', 'Dein Plan wurde aktualisiert:', 'Il tuo piano è aggiornato:', 'O teu plano foi atualizado:'],
+    'Mon coach du jour':['My coach for today', 'Mi entrenador del día', 'Mein Coach für heute', 'Il mio coach di oggi', 'O meu treinador do dia'],
+    'Ton programme sur mesure : {0} chapitre(s) à travailler aujourd’hui':['Your tailor-made plan: {0} chapter(s) to work on today', 'Tu programa a medida: {0} capítulo(s) para trabajar hoy', 'Dein Programm nach Maß: {0} Kapitel für heute', 'Il tuo programma su misura: {0} capitolo/i da lavorare oggi', 'O teu programa à medida: {0} capítulo(s) para trabalhar hoje'],
+    'Ton programme sur mesure, mis à jour chaque jour':['Your tailor-made plan, updated every day', 'Tu programa a medida, actualizado cada día', 'Dein Programm nach Maß, jeden Tag neu', 'Il tuo programma su misura, aggiornato ogni giorno', 'O teu programa à medida, atualizado todos os dias'],
     'Retour aux matières':['Back to subjects', 'Volver a las asignaturas', 'Zurück zu den Fächern', 'Torna alle materie', 'Voltar às disciplinas']
   });
 
@@ -77,7 +81,7 @@
   function calcul(max){ const suivis = chapitresSuivis(), j = aujourdhui();
     return { suivis, bilan:AD().bilan(suivis, j), plan:AD().plan(suivis, nouveaux(suivis), j, max || 3) }; }
 
-  // 3. Le bilan et le plan, en haut de la table des matières.
+  // 3. Le bilan et le plan (écran du coach).
   function carte(){
     if(!AD() || !window.MATIERES) return '';
     const esc = api().esc, { bilan, plan } = calcul(3);
@@ -91,7 +95,18 @@
         '<div class="actions serrees"><button class="moyen plein" data-a="adapt-serie">' + esc(tx('🎯 Entraînement sur mesure (20 questions)')) + '</button></div>' +
         '<p class="petit">' + esc(tx('Les questions ratées reviennent, et un chapitre presque parfait monte d’un cran.')) + '</p>' : '') + '</section>';
   }
-  (M.cartes['matieres-haut'] = M.cartes['matieres-haut'] || []).push(carte);
+  // v10.57 : une petite carte dans les outils de révision (plus de grand encadré en haut des matières).
+  function petiteCarte(){
+    if(!AD() || !window.MATIERES) return '';
+    const esc = api().esc, n = calcul(3).plan.length;
+    return M.carte('coach', '', '🎯', esc(tx('Mon coach du jour')), esc(n ? tx('Ton programme sur mesure : {0} chapitre(s) à travailler aujourd’hui', n) : tx('Ton programme sur mesure, mis à jour chaque jour')));
+  }
+  (M.cartes.matiere = M.cartes.matiere || []).unshift(petiteCarte);
+  function ecran(){
+    const A = api(), esc = A.esc;
+    A.poser(A.barre('matieres') + '<main class="centre coach-ecran">' + carte() +
+      '<div class="actions serrees"><button class="moyen" data-a="matieres">' + esc(tx('Retour aux matières')) + '</button></div></main>');
+  }
 
   // 4. Entraînement sur mesure.
   function serie(){
@@ -125,6 +140,6 @@
       '<p>' + esc(tx('Ton plan est mis à jour :')) + '</p>' + carte() +
       '<div class="actions serrees"><button class="moyen" data-a="matieres">' + esc(tx('Retour aux matières')) + '</button></div></main>');
   }
-  Object.assign(M.actions, { 'adapt-serie':() => serie() });
+  Object.assign(M.actions, { 'adapt-serie':() => serie(), coach:() => ecran() });
   window.AMI_COACH = { calcul, carte, memoire };
 })();

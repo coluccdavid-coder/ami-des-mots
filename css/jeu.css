@@ -2204,6 +2204,7 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .coach-du-jour{width:100%;max-width:900px;margin:0 auto 18px;padding:14px 18px;border:1px solid rgba(255,255,255,.22);border-radius:20px;text-align:left;
   background:linear-gradient(135deg,rgba(79,216,255,.14),rgba(139,108,255,.18));box-shadow:0 8px 24px rgba(8,4,35,.16)}
 .coach-du-jour h3{margin:0 0 6px}
+.coach-ecran{padding-top:12px}
 .coach-chiffres{font-weight:800;margin:4px 0}
 .coach-plan{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .coach-plan .chap{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left}
@@ -2216,4 +2217,7 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .carnet-notes .note-puce{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:2px 6px;border-radius:10px;background:rgba(255,255,255,.1)}
 .carnet-notes .formulaire-note{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
 .carnet-notes .formulaire-note label{display:flex;flex-direction:column;gap:2px}
+/* v10.57 : champs lisibles (avant : fond blanc et texte clair) */
+.carnet-notes select,.carnet-notes input:not([type=file]):not(.champ-court){font:inherit;font-size:1.1rem;padding:8px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;color-scheme:dark}
+.carnet-notes select option{background:#1d1640;color:#fff}
 .carnet-notes textarea{width:100%}

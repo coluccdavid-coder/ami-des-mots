@@ -5,6 +5,35 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.57 — le coach rangé dans les outils pour réviser
+
+- Le grand encadré « 🎯 Ton coach du jour » ne s'affiche plus en haut de la table des matières.
+- Il devient une petite carte « 🎯 Mon coach du jour » dans « 🧰 Outils pour réviser » (nombre de chapitres du jour en sous-titre).
+- Un clic ouvre l'écran du coach : bilan, plan du jour, entraînement sur mesure de 20 questions, retour aux matières.
+- Carnet de notes : les champs Matière, Titre et Date sont lisibles (fond sombre, texte clair).
+- Les « Sujets rédigés STMG et STI2D » n'apparaissent plus dans le supérieur (droit de licence…) : seulement en 1re et en terminale.
+- Textes traduits dans les 5 langues ; test v10.57.
+
+## Version 10.56 — SES traduites en allemand
+
+- Les 16 chapitres de SES (320 questions) en allemand : repères de 1re et de terminale, les 9 chapitres de terminale
+  (croissance, commerce international, chômage, politiques européennes, structure sociale, mobilité, travail, engagement, environnement),
+  les 4 chapitres de première (marchés, financement et monnaie, socialisation et déviance, opinion, vote et risques) et le cours de l'année.
+- Mêmes pièges et mêmes vannes, règles traduites ; termes et sigles français expliqués (SMIC, RSA, PCS, INSEE, France Travail…).
+- Noms des chapitres et des domaines en allemand ; fichier `js/mat-trad-de-specialites.js`.
+- Spécialités allemandes restantes : HGGSP, HLP, NSI.
+- Test v10.56 ajouté.
+
+## Version 10.55 — Philosophie traduite en allemand
+
+- Les 21 chapitres de philosophie (420 questions) en allemand : les deux chapitres de repères (auteurs, notions, distinctions),
+  les 17 notions du programme, la méthode du bac (dissertation, explication de texte) et le Grand oral.
+- Mêmes pièges et mêmes vannes, règles traduites ; citations rendues par leurs traductions allemandes usuelles
+  (« Ich denke, also bin ich », « Habe Mut, dich deines eigenen Verstandes zu bedienen », « Gott ist tot »…).
+- Noms des chapitres et des domaines en allemand ; fichier `js/mat-trad-de-specialites.js` (chargé au démarrage).
+- Spécialités allemandes restantes : SES, HGGSP, HLP, NSI.
+- Test v10.55 ajouté.
+
 ## Version 10.54 — Mon carnet de notes, avec vérification d'une note par l'IA
 
 - 📒 Mon carnet de notes (carte dans les outils de la table des matières) :
