@@ -58,6 +58,8 @@ return [
   'copie_par_jour' => 10,                           // v7.7 : copies entières corrigées par l'IA, par jour et par IP
   'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par IP
   'verif_plumes' => 4,                              // v10.54 : coût d'une vérification (+1 plume par photo au-delà de la première)
+  'lecon_photo_par_jour' => 15,                     // v10.60 : leçons photographiées recopiées par l'IA, par jour et par IP
+  'lecon_photo_plumes' => 2,                        // v10.60 : coût d'une lecture (+1 plume par page au-delà de la première)
 
   // Coin admin du serveur (veille) : mot de passe en empreinte. Pour la fabriquer :
   //   php -r "echo password_hash('mon-mot-de-passe', PASSWORD_DEFAULT), PHP_EOL;"

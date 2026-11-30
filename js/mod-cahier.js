@@ -60,8 +60,43 @@
     'Contrôle enregistré.':['Test saved.', 'Control guardado.', 'Test gespeichert.', 'Verifica salvata.', 'Teste guardado.'],
     'Contrôle du {0}':['Test of {0}', 'Control del {0}', 'Test vom {0}', 'Verifica del {0}', 'Teste de {0}'],
     '{0} questions':['{0} questions', '{0} preguntas', '{0} Fragen', '{0} domande', '{0} perguntas'],
-    'Autre matière':['Other subject', 'Otra asignatura', 'Anderes Fach', 'Altra materia', 'Outra disciplina']
+    'Autre matière':['Other subject', 'Otra asignatura', 'Anderes Fach', 'Altra materia', 'Outra disciplina'],
+    '📷 Photos de la leçon':['📷 Lesson photos', '📷 Fotos de la lección', '📷 Fotos der Lektion', '📷 Foto della lezione', '📷 Fotos da lição'],
+    'Prends chaque page en photo, une par une, ou choisis plusieurs photos d’un coup (8 au plus). Elles restent dans cet appareil, avec ta leçon.':['Take a photo of each page, one by one, or choose several photos at once (8 at most). They stay on this device, with your lesson.', 'Fotografía cada página, una por una, o elige varias fotos a la vez (8 como máximo). Se quedan en este dispositivo, con tu lección.', 'Fotografiere jede Seite einzeln oder wähle mehrere Fotos auf einmal (höchstens 8). Sie bleiben auf diesem Gerät, bei deiner Lektion.', 'Fotografa ogni pagina, una alla volta, oppure scegli più foto insieme (al massimo 8). Restano su questo dispositivo, con la tua lezione.', 'Fotografa cada página, uma a uma, ou escolhe várias fotos de uma vez (8 no máximo). Ficam neste dispositivo, com a tua lição.'],
+    '📷 Prendre une photo':['📷 Take a photo', '📷 Hacer una foto', '📷 Foto aufnehmen', '📷 Scatta una foto', '📷 Tirar uma foto'],
+    '🖼️ Choisir des photos':['🖼️ Choose photos', '🖼️ Elegir fotos', '🖼️ Fotos auswählen', '🖼️ Scegli foto', '🖼️ Escolher fotos'],
+    'Page {0}':['Page {0}', 'Página {0}', 'Seite {0}', 'Pagina {0}', 'Página {0}'],
+    'Retirer la page {0}':['Remove page {0}', 'Quitar la página {0}', 'Seite {0} entfernen', 'Togli la pagina {0}', 'Retirar a página {0}'],
+    '{0} page(s)':['{0} page(s)', '{0} página(s)', '{0} Seite(n)', '{0} pagina/e', '{0} página(s)'],
+    '8 photos au plus par leçon.':['8 photos at most per lesson.', '8 fotos como máximo por lección.', 'Höchstens 8 Fotos pro Lektion.', 'Al massimo 8 foto per lezione.', '8 fotos no máximo por lição.'],
+    'Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).':['This photo could not be added (photo or PDF, 4 MB at most).', 'No se pudo añadir esta foto (foto o PDF de 4 MB como máximo).', 'Dieses Foto konnte nicht hinzugefügt werden (Foto oder PDF, höchstens 4 MB).', 'Impossibile aggiungere questa foto (foto o PDF di 4 MB al massimo).', 'Não foi possível adicionar esta foto (foto ou PDF de 4 MB no máximo).'],
+    '✨ Recopier le texte des photos (IA)':['✨ Copy the text from the photos (AI)', '✨ Copiar el texto de las fotos (IA)', '✨ Text aus den Fotos abschreiben (KI)', '✨ Copia il testo dalle foto (IA)', '✨ Copiar o texto das fotos (IA)'],
+    'Les photos partent au serveur du jeu puis à l’IA (Anthropic), qui recopie le texte et propose des fiches. Rien n’est gardé. L’IA peut se tromper : relis avant d’enregistrer.':['The photos go to the game’s server, then to the AI (Anthropic), which copies the text and suggests cards. Nothing is kept. The AI can make mistakes: read it again before saving.', 'Las fotos van al servidor del juego y luego a la IA (Anthropic), que copia el texto y propone fichas. No se guarda nada. La IA puede equivocarse: revísalo antes de guardar.', 'Die Fotos gehen an den Server des Spiels und dann an die KI (Anthropic), die den Text abschreibt und Karten vorschlägt. Nichts wird gespeichert. Die KI kann sich irren: Lies vor dem Speichern nach.', 'Le foto vanno al server del gioco e poi all’IA (Anthropic), che copia il testo e propone delle schede. Non viene conservato nulla. L’IA può sbagliare: rileggi prima di salvare.', 'As fotos vão para o servidor do jogo e depois para a IA (Anthropic), que copia o texto e propõe fichas. Nada é guardado. A IA pode enganar-se: revê antes de guardar.'],
+    'La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.':['Reading photos with the AI must first be allowed by a parent (Parents’ area, homework help). Your photos are still kept with your lesson.', 'La lectura de las fotos por la IA debe autorizarla antes un padre o una madre (Espacio de padres, ayuda con los deberes). Tus fotos se guardan igualmente con tu lección.', 'Das Lesen der Fotos durch die KI muss zuerst ein Elternteil erlauben (Elternbereich, Hausaufgabenhilfe). Deine Fotos bleiben trotzdem bei deiner Lektion.', 'La lettura delle foto con l’IA deve prima essere autorizzata da un genitore (Spazio genitori, aiuto compiti). Le tue foto restano comunque salvate con la lezione.', 'A leitura das fotos pela IA tem de ser autorizada primeiro por um pai ou mãe (Espaço dos pais, ajuda nos trabalhos). As tuas fotos ficam guardadas na mesma com a tua lição.'],
+    'La lecture des photos par l’IA sera disponible quand le jeu sera relié à son serveur. Tes photos restent gardées avec ta leçon.':['Reading photos with the AI will be available when the game is connected to its server. Your photos stay saved with your lesson.', 'La lectura de las fotos por la IA estará disponible cuando el juego esté conectado a su servidor. Tus fotos se quedan guardadas con tu lección.', 'Das Lesen der Fotos durch die KI ist verfügbar, sobald das Spiel mit seinem Server verbunden ist. Deine Fotos bleiben bei deiner Lektion.', 'La lettura delle foto con l’IA sarà disponibile quando il gioco sarà collegato al suo server. Le tue foto restano salvate con la lezione.', 'A leitura das fotos pela IA estará disponível quando o jogo estiver ligado ao seu servidor. As tuas fotos ficam guardadas com a tua lição.'],
+    'Lecture des photos en cours… (jusqu’à une minute)':['Reading the photos… (up to a minute)', 'Leyendo las fotos… (hasta un minuto)', 'Fotos werden gelesen… (bis zu einer Minute)', 'Lettura delle foto in corso… (fino a un minuto)', 'A ler as fotos… (até um minuto)'],
+    'Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.':['Text copied and {0} card(s) added: read it again, correct it if needed, then save.', 'Texto copiado y {0} ficha(s) añadida(s): revísalo, corrige si hace falta y guarda.', 'Text abgeschrieben und {0} Karte(n) hinzugefügt: lies nach, korrigiere bei Bedarf und speichere dann.', 'Testo copiato e {0} scheda/e aggiunta/e: rileggi, correggi se serve, poi salva.', 'Texto copiado e {0} ficha(s) adicionada(s): revê, corrige se for preciso e depois guarda.'],
+    'Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.':['The photos are not readable. Take each page again, straight, sharp and well lit.', 'Las fotos no se pueden leer. Vuelve a fotografiar cada página bien recta, nítida e iluminada.', 'Die Fotos sind nicht lesbar. Fotografiere jede Seite noch einmal gerade, scharf und gut beleuchtet.', 'Le foto non sono leggibili. Rifotografa ogni pagina ben dritta, nitida e illuminata.', 'As fotos não estão legíveis. Volta a fotografar cada página bem direita, nítida e iluminada.'],
+    'La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.':['Reading the photos is not available right now. Try again later.', 'La lectura de las fotos no está disponible por ahora. Inténtalo más tarde.', 'Das Lesen der Fotos ist gerade nicht verfügbar. Versuche es später noch einmal.', 'La lettura delle foto non è disponibile per ora. Riprova più tardi.', 'A leitura das fotos não está disponível de momento. Tenta mais tarde.'],
+    'Trop de demandes d’un coup : attends une minute.':['Too many requests at once: wait a minute.', 'Demasiadas solicitudes a la vez: espera un minuto.', 'Zu viele Anfragen auf einmal: Warte eine Minute.', 'Troppe richieste insieme: aspetta un minuto.', 'Demasiados pedidos de uma vez: espera um minuto.'],
+    'Il faut un titre et au moins quelques phrases, deux fiches ou une photo.':['A title and at least a few sentences, two cards or one photo are needed.', 'Hace falta un título y al menos unas frases, dos fichas o una foto.', 'Es braucht einen Titel und mindestens ein paar Sätze, zwei Karten oder ein Foto.', 'Servono un titolo e almeno qualche frase, due schede o una foto.', 'É preciso um título e pelo menos algumas frases, duas fichas ou uma foto.'],
+    'Fermer':['Close', 'Cerrar', 'Schließen', 'Chiudi', 'Fechar'],
+    'Ta leçon n’a que des photos : utilise « ✨ Questions variées par l’IA », ou recopie d’abord le texte des photos dans la leçon.':['Your lesson only has photos: use “✨ Varied questions by the AI”, or first copy the text from the photos into the lesson.', 'Tu lección solo tiene fotos: usa «✨ Preguntas variadas por la IA» o copia primero el texto de las fotos en la lección.', 'Deine Lektion hat nur Fotos: Nutze „✨ Abwechslungsreiche Fragen von der KI“ oder schreibe zuerst den Text der Fotos in die Lektion ab.', 'La tua lezione ha solo foto: usa «✨ Domande varie dall’IA», oppure copia prima il testo delle foto nella lezione.', 'A tua lição só tem fotos: usa «✨ Perguntas variadas pela IA» ou copia primeiro o texto das fotos para a lição.']
   });
+
+  // v10.60 : PHOTOS DE LA LEÇON. Gardées dans l'appareil (IndexedDB, à part de la sauvegarde du jeu, trop lourde pour elle),
+  // réduites à 1 600 px en JPEG (ou PDF de 4 Mo). Sans IndexedDB (navigateur ancien, tests) : gardées en mémoire le temps de la visite.
+  const MAX_PHOTOS = 8;
+  const PHOTOS = (() => { const mem = {}; let base = null;
+    const ouvrir = () => base || (base = new Promise(ok => { try{ if(!window.indexedDB) return ok(null); const r = indexedDB.open('ami-cahier-photos', 1);
+      r.onupgradeneeded = () => r.result.createObjectStore('photos'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }catch(e){ ok(null); } }));
+    async function lire(id){ const d = await ouvrir(); if(!d) return (mem[id] || []).slice();
+      return new Promise(ok => { try{ const q = d.transaction('photos').objectStore('photos').get(id); q.onsuccess = () => ok(Array.isArray(q.result) ? q.result : []); q.onerror = () => ok([]); }catch(e){ ok([]); } }); }
+    async function ecrire(id, l){ const d = await ouvrir(); if(!d){ if(l.length) mem[id] = l.slice(); else delete mem[id]; return true; }
+      return new Promise(ok => { try{ const t = d.transaction('photos', 'readwrite'), st = t.objectStore('photos'); if(l.length) st.put(l, id); else st.delete(id);
+        t.oncomplete = () => ok(true); t.onerror = () => ok(false); }catch(e){ ok(false); } }); }
+    return { lire, ecrire }; })();
+  let photos = [], photosPour = null;   // pages de la leçon en cours d'écriture
 
   // ───── Données (dans la sauvegarde du jeu) ─────
   const MAX_LECONS = 200, MAX_TEXTE = 12000, MAX_CONTROLES = 30;
@@ -114,7 +149,7 @@
   // ───── Écrans ─────
   function ecran(msg){
     const A = api(), esc = A.esc, c = cahier();
-    const lig = c.lecons.slice().reverse().map(l => '<li class="cahier-ligne"><button class="chap" data-a="cahier-edit" data-v="' + esc(l.id) + '"><span>' + esc(l.titre) + '</span><em>' + esc(nomMatiere(l.matiere)) + '</em></button></li>').join('');
+    const lig = c.lecons.slice().reverse().map(l => '<li class="cahier-ligne"><button class="chap" data-a="cahier-edit" data-v="' + esc(l.id) + '"><span>' + esc(l.titre) + '</span><em>' + esc(nomMatiere(l.matiere)) + (l.photos ? ' · 📷 ' + esc(tx('{0} page(s)', l.photos)) : '') + '</em></button></li>').join('');
     const ctl = c.controles.slice().reverse().map(x => '<li class="cahier-ligne"><button class="chap" data-a="cahier-refaire" data-v="' + esc(x.id) + '"><span>▶ ' + esc(x.titre) + '</span><em>' + esc(tx('{0} questions', x.liste.length)) + (x.note != null ? ' · ' + esc(String(x.note).replace('.', ',')) + '/20' : '') + '</em></button>' +
       '<button class="moyen" data-a="cahier-suppr-controle" data-v="' + esc(x.id) + '" aria-label="' + esc(tx('🗑️ Supprimer')) + '">🗑️</button></li>').join('');
     A.poser(A.barre('matieres') + '<main class="coin-anglais cahier-ecran"><h2>' + esc(tx('📒 Mon cahier de leçons')) + '</h2>' +
@@ -129,23 +164,67 @@
     A.poser(A.barre('cahier') + '<main class="coin-anglais cahier-ecran"><h2>' + esc(l.id ? l.titre : tx('➕ Ajouter une leçon')) + '</h2>' +
       '<p><label>' + esc(tx('Matière')) + ' <select id="cahier-matiere">' + opts + '</select></label></p>' +
       '<p><label>' + esc(tx('Titre de la leçon')) + '<input id="cahier-titre" maxlength="120" value="' + esc(l.titre) + '"></label></p>' +
+      '<section class="domaine cahier-photos"><h3>' + esc(tx('📷 Photos de la leçon')) + '</h3><p class="petit">' + esc(tx('Prends chaque page en photo, une par une, ou choisis plusieurs photos d’un coup (8 au plus). Elles restent dans cet appareil, avec ta leçon.')) + '</p>' +
+        '<div class="actions serrees"><label class="moyen plein bouton-fichier">' + esc(tx('📷 Prendre une photo')) + '<input id="cahier-photo-cam" type="file" accept="image/*" capture="environment"></label>' +
+        '<label class="moyen bouton-fichier">' + esc(tx('🖼️ Choisir des photos')) + '<input id="cahier-photo-choix" type="file" accept="image/*,application/pdf" multiple></label></div>' +
+        '<div id="cahier-photos-liste" class="cahier-photos-liste"></div><p id="cahier-photos-etat" class="petit" role="status" aria-live="polite"></p><div id="cahier-photos-ia"></div></section>' +
       '<p><label>' + esc(tx('Texte de la leçon (tapé ou collé)')) + '<textarea id="cahier-texte" rows="12" maxlength="' + MAX_TEXTE + '">' + esc(l.texte) + '</textarea></label></p>' +
       '<p><label>' + esc(tx('Mes fiches : une par ligne, sous la forme « question = réponse »')) + '<textarea id="cahier-fiches" rows="5" maxlength="6000">' + esc((l.fiches || []).map(f => f[0] + ' = ' + f[1]).join('\n')) + '</textarea></label></p>' +
       '<p id="cahier-erreur" class="petit" role="alert"></p>' +
       '<div class="actions serrees"><button class="moyen plein" data-a="cahier-enregistrer" data-v="' + esc(l.id) + '">' + esc(tx('💾 Enregistrer')) + '</button>' +
       (l.id ? '<button class="moyen" data-a="cahier-suppr" data-v="' + esc(l.id) + '">' + esc(tx('🗑️ Supprimer')) + '</button>' : '') + '</div></main>');
+    if(photosPour !== (l.id || '')){ photos = []; photosPour = l.id || ''; if(l.id) PHOTOS.lire(l.id).then(p => { if(photosPour === l.id){ photos = p; montrerPhotos(); } }); }
+    for(const i of ['cahier-photo-cam', 'cahier-photo-choix']){ const e = document.getElementById(i); if(e) e.addEventListener('change', () => { ajouterPhotos(e.files); e.value = ''; }); }
+    montrerPhotos();
+  }
+  function montrerPhotos(){
+    const A = api(), esc = A.esc, z = document.getElementById('cahier-photos-liste'), ia = document.getElementById('cahier-photos-ia'); if(!z) return;
+    z.innerHTML = photos.map((p, i) => '<figure class="cahier-photo">' + (p.type === 'application/pdf' ? '<span class="cahier-pdf" aria-hidden="true">📄</span>'
+      : '<button class="cahier-photo-voir" data-a="cahier-photo-voir" data-v="' + i + '"><img src="data:' + esc(p.type) + ';base64,' + p.data + '" alt="' + esc(tx('Page {0}', i + 1)) + '"></button>') +
+      '<figcaption>' + esc(tx('Page {0}', i + 1)) + ' <button class="petit-bouton" data-a="cahier-photo-suppr" data-v="' + i + '" aria-label="' + esc(tx('Retirer la page {0}', i + 1)) + '">✕</button></figcaption></figure>').join('');
+    if(!ia) return; if(!photos.length){ ia.innerHTML = ''; return; }
+    const serveur = !!M.serveur('lecon-photo.php'), accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok()), cout = A.plumesActives && A.plumesActives() ? ' (' + (1 + photos.length) + ' 🪶)' : '';
+    ia.innerHTML = !serveur ? '<p class="petit">' + esc(tx('La lecture des photos par l’IA sera disponible quand le jeu sera relié à son serveur. Tes photos restent gardées avec ta leçon.')) + '</p>'
+      : !accord ? '<p class="petit">' + esc(tx('La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.')) + '</p>'
+      : '<div class="actions serrees"><button class="moyen" data-a="cahier-photos-lire">' + esc(tx('✨ Recopier le texte des photos (IA)')) + esc(cout) + '</button></div><p class="petit">🤖 ' + esc(tx('Les photos partent au serveur du jeu puis à l’IA (Anthropic), qui recopie le texte et propose des fiches. Rien n’est gardé. L’IA peut se tromper : relis avant d’enregistrer.')) + '</p>';
+  }
+  async function ajouterPhotos(liste){
+    const etat = document.getElementById('cahier-photos-etat'), l = Array.from(liste || []); if(etat) etat.textContent = '';
+    for(const f of l){ if(photos.length >= MAX_PHOTOS){ if(etat) etat.textContent = tx('8 photos au plus par leçon.'); break; }
+      try{ photos.push(await M.devoirs.convertir(f)); }catch(e){ if(etat) etat.textContent = tx('Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).'); } }
+    montrerPhotos();
+  }
+  function voirPhoto(i){ const p = photos[+i]; if(!p || p.type === 'application/pdf') return; const esc = api().esc, old = document.getElementById('cahier-photo-grande'); if(old) old.remove();
+    document.body.insertAdjacentHTML('beforeend', '<div id="cahier-photo-grande" class="cahier-photo-grande" role="dialog" aria-modal="true" aria-label="' + esc(tx('Page {0}', +i + 1)) + '"><img src="data:' + esc(p.type) + ';base64,' + p.data + '" alt="' + esc(tx('Page {0}', +i + 1)) + '"><button class="moyen plein" data-a="cahier-photo-fermer">' + esc(tx('Fermer')) + '</button></div>');
+    const b = document.querySelector('[data-a="cahier-photo-fermer"]'); if(b) b.focus(); }
+  async function lirePhotos(){
+    const A = api(), etat = document.getElementById('cahier-photos-etat'), val = i => (document.getElementById(i) || {}).value || '';
+    if(!photos.length || !(window.AMI_ACCORD && AMI_ACCORD.ok())) return montrerPhotos();
+    if(etat) etat.textContent = tx('Lecture des photos en cours… (jusqu’à une minute)');
+    const mat = val('cahier-matiere') || 'autre', e = A.etatMatieres();
+    const r = await M.envoyer('lecon-photo.php', Object.assign({ matiere:mat, nom_matiere:nomMatiere(mat), niveau:e.classe || e.niveau, fichiers:photos, langue:A.base().ui || 'fr' }, window.AMI_ACCORD.corps(), A.codePlumes()));
+    const z = document.getElementById('cahier-photos-etat'); if(!z) return;
+    if(!r.ok || !r.d){ z.textContent = tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : r.statut === 429 ? 'Trop de demandes d’un coup : attends une minute.' : r.statut === 403 ? 'La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.' : 'La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.'); return; }
+    const d = r.d; if(!d.lisible){ z.textContent = d.illisible || tx('Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.'); return; }
+    const t = document.getElementById('cahier-titre'), x = document.getElementById('cahier-texte'), f = document.getElementById('cahier-fiches');
+    if(t && !t.value.trim() && d.titre) t.value = String(d.titre).slice(0, 120);
+    if(x) x.value = ((x.value.trim() ? x.value.trim() + '\n\n' : '') + String(d.texte || '')).slice(0, MAX_TEXTE);
+    const nf = (d.fiches || []).filter(p => Array.isArray(p) && p[0] && p[1]).map(p => String(p[0]).replace(/=/g, '-') + ' = ' + String(p[1]).replace(/=/g, '-'));
+    if(f && nf.length) f.value = ((f.value.trim() ? f.value.trim() + '\n' : '') + nf.join('\n')).slice(0, 6000);
+    z.textContent = tx('Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.', nf.length) + (d.illisible ? ' ' + d.illisible : '');
   }
   function enregistrer(id){
     const val = i => (document.getElementById(i) || {}).value || '';
     const titre = val('cahier-titre').trim().slice(0, 120), texte = val('cahier-texte').slice(0, MAX_TEXTE), f = lireFiches(val('cahier-fiches')), mat = val('cahier-matiere') || 'autre';
-    if(!titre || (phrases(texte).length < 1 && f.length < 2)){ const e = document.getElementById('cahier-erreur'); if(e) e.textContent = tx('Il faut un titre et au moins quelques phrases ou deux fiches.'); return; }
+    if(!titre || (phrases(texte).length < 1 && f.length < 2 && !photos.length)){ const e = document.getElementById('cahier-erreur'); if(e) e.textContent = tx('Il faut un titre et au moins quelques phrases, deux fiches ou une photo.'); return; }
     const c = cahier(); let l = c.lecons.find(x => x.id === id);
     if(!l){ if(c.lecons.length >= MAX_LECONS) c.lecons.shift(); l = { id:nouvelId('L') }; c.lecons.push(l); }
-    Object.assign(l, { matiere:mat, titre, texte, fiches:f, date:new Date().toISOString().slice(0, 10) }); api().garder(); ecran();
+    Object.assign(l, { matiere:mat, titre, texte, fiches:f, photos:photos.length, date:new Date().toISOString().slice(0, 10) }); api().garder();
+    const p = photos.slice(), lid = l.id; photos = []; photosPour = null; PHOTOS.ecrire(lid, p); ecran();
   }
   function supprimer(liste, id){ const c = cahier(), x = c[liste].find(e => e.id === id); if(!x) return ecran();
     if(typeof confirm === 'function' && !confirm(tx('Supprimer définitivement « {0} » ?', x.titre))) return liste === 'lecons' ? edition(id) : ecran();
-    c[liste] = c[liste].filter(e => e.id !== id); api().garder(); ecran(); }
+    c[liste] = c[liste].filter(e => e.id !== id); if(liste === 'lecons'){ PHOTOS.ecrire(id, []); photos = []; photosPour = null; } api().garder(); ecran(); }
 
   let brouillon = null;   // dernier contrôle fabriqué (pour « Enregistrer » et « Refaire »)
   function construire(){
@@ -179,7 +258,9 @@
     let ia = [], note = '';
     if(mode === 'ia' && ch.lecons.length && A.base().devoirsAccord === true && M.serveur('controle.php')){
       erreur(tx('Plumo prépare les questions…'));
-      const r = await M.envoyer('controle.php', Object.assign({ accord_parent:true, appareil:M.jeton(), matiere:nomMatiere(ch.mid), niveau:A.etatMatieres().niveau, titre:ch.lecons.map(l => l.titre).join(' ; ').slice(0, 120),
+      // v10.60 : les photos des leçons choisies partent aussi (8 au plus) : le contrôle peut se faire sur les pages photographiées.
+      const fichiers = []; for(const l of ch.lecons) if(l.photos) for(const p of await PHOTOS.lire(l.id)) if(fichiers.length < MAX_PHOTOS) fichiers.push(p);
+      const r = await M.envoyer('controle.php', Object.assign({ fichiers, accord_parent:true, appareil:M.jeton(), matiere:nomMatiere(ch.mid), niveau:A.etatMatieres().niveau, titre:ch.lecons.map(l => l.titre).join(' ; ').slice(0, 120),
         texte:ch.lecons.map(l => l.titre + '\n' + l.texte + '\n' + (l.fiches || []).map(f => f[0] + ' : ' + f[1]).join('\n')).join('\n\n').slice(0, 6000), n:Math.min(15, ch.n), langue:A.base().ui || 'fr' }, A.codePlumes()));
       if(r.ok && r.d && Array.isArray(r.d.questions)) ia = r.d.questions.filter(x => x && x.q && x.bon && Array.isArray(x.faux) && x.faux.length >= 3)
         .map((x, i) => q(ch.mid, 'cahier:ia:' + Date.now().toString(36) + i, '🤖 ' + ch.lecons[0].titre, String(x.q), String(x.bon), x.faux.slice(0, 3).map(String), String(x.regle || '')));
@@ -187,7 +268,7 @@
     }
     const sources = [ia, ...ch.lecons.map(l => questionsLocales([l], ch.mid)), questionsAppli(ch.mid, ch.chaps, ch.n)];
     const liste = assembler(sources, ch.n);
-    if(liste.length < 3) return erreur(tx('Pas assez de matière pour des questions : ajoute des phrases à ta leçon (avec des dates, des nombres, des mots importants) ou des fiches.'));
+    if(liste.length < 3) return erreur(tx(ch.lecons.some(l => l.photos) ? 'Ta leçon n’a que des photos : utilise « ✨ Questions variées par l’IA », ou recopie d’abord le texte des photos dans la leçon.' : 'Pas assez de matière pour des questions : ajoute des phrases à ta leçon (avec des dates, des nombres, des mots importants) ou des fiches.'));
     brouillon = { mid:ch.mid, liste, duree:ch.duree, titre:ch.lecons.length ? ch.lecons.map(l => l.titre).join(', ').slice(0, 80) : tx('Contrôle du {0}', new Date().toLocaleDateString()), note:null, id:null };
     passer(brouillon, note);
   }
@@ -218,10 +299,12 @@
   if(!M.cartes.matiere) M.cartes.matiere = []; if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
   M.cartes.matiere.push(carte); M.cartes['matiere-ecran'].push(() => '<div class="cartes-anglais">' + carte() + '</div>');
   Object.assign(M.actions, {
-    'cahier':() => ecran(), 'cahier-edit':v => edition(v || ''), 'cahier-enregistrer':v => enregistrer(v || ''),
+    'cahier':() => { photos = []; photosPour = null; return ecran(); }, 'cahier-edit':v => { photosPour = null; return edition(v || ''); }, 'cahier-enregistrer':v => enregistrer(v || ''),
     'cahier-suppr':v => supprimer('lecons', v), 'cahier-suppr-controle':v => supprimer('controles', v),
     'cahier-construire':() => { brouillon = null; construire(); }, 'cahier-lancer':v => lancer(v === 'ia' ? 'ia' : 'local'),
-    'cahier-garder':() => garderControle(), 'cahier-refaire':v => refaire(v)
+    'cahier-garder':() => garderControle(), 'cahier-refaire':v => refaire(v),
+    'cahier-photo-suppr':v => { photos.splice(+v, 1); montrerPhotos(); }, 'cahier-photo-voir':v => voirPhoto(v),
+    'cahier-photo-fermer':() => { const g = document.getElementById('cahier-photo-grande'); if(g) g.remove(); }, 'cahier-photos-lire':() => lirePhotos()
   });
-  window.AMI_CAHIER = { trous, fiches, questionsLocales, lireFiches, phrases, candidats, assembler, cahier };
+  window.AMI_CAHIER = { trous, fiches, questionsLocales, lireFiches, phrases, candidats, assembler, cahier, PHOTOS, photos:() => photos };
 })();

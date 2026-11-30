@@ -2221,3 +2221,18 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .carnet-notes select,.carnet-notes input:not([type=file]):not(.champ-court){font:inherit;font-size:1.1rem;padding:8px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;color-scheme:dark}
 .carnet-notes select option{background:#1d1640;color:#fff}
 .carnet-notes textarea{width:100%}
+/* v10.60 — photos de la leçon (cahier) ; listes et champs lisibles partout (texte clair sur fond sombre) */
+:where(select){ background-color:#1f1b46; color:#fff; border:1px solid var(--bord); border-radius:10px; padding:.45em .6em; }
+:where(input:not([type]), input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="search"], input[type="tel"]){ background-color:#1f1b46; color:#fff; border:1px solid var(--bord); border-radius:10px; padding:.45em .6em; color-scheme:dark; }
+.cahier-ecran select, .cahier-ecran textarea, .cahier-ecran input:not([type="file"]){ width:100%; box-sizing:border-box; font:inherit; background:rgba(0,0,0,.25); color:#fff; border:2px solid rgba(255,255,255,.25); border-radius:12px; padding:10px; color-scheme:dark; }
+.cahier-ecran select option{ background:#1d1640; color:#fff; }
+.bouton-fichier{ position:relative; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
+.bouton-fichier input[type="file"]{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }
+.cahier-photos-liste{ display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; margin:10px 0; }
+.cahier-photo{ margin:0; text-align:center; }
+.cahier-photo-voir{ padding:0; border:2px solid rgba(255,255,255,.25); border-radius:10px; overflow:hidden; background:none; width:100%; aspect-ratio:3/4; }
+.cahier-photo-voir img{ width:100%; height:100%; object-fit:cover; display:block; }
+.cahier-pdf{ display:flex; align-items:center; justify-content:center; font-size:2.5rem; aspect-ratio:3/4; border:2px dashed rgba(255,255,255,.3); border-radius:10px; }
+.cahier-photo figcaption{ font-size:.85rem; margin-top:4px; }
+.cahier-photo-grande{ position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px; }
+.cahier-photo-grande img{ max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; }
