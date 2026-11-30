@@ -1,10 +1,15 @@
-# Publie le jeu sur GitHub Pages à chaque mise à jour de main (sans les outils, tests ni serveur PHP).
+# Publie le jeu sur GitHub Pages (sans les outils, tests ni serveur PHP) : à chaque mise à jour de main par « Publication »
+# (publier.yml) une fois les tests verts, ou à la main (il refait alors les tests).
 # Une fois : GitHub → Settings → Pages → Source : « GitHub Actions ».
 name: Site GitHub Pages
+# v10.62 : appelé par « Publication » (publier.yml) après les tests ; lancé à la main, il refait les tests lui-même.
 on:
-  push:
-    branches: [main]
+  workflow_call:
+    inputs:
+      tester: { type: boolean, default: true }
   workflow_dispatch:
+    inputs:
+      tester: { type: boolean, default: true, description: 'Refaire les tests avant de publier' }
 permissions:
   contents: read
   pages: write
@@ -22,7 +27,11 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: 22 }
-      - run: npm ci && npm run verifier
+      - run: npm ci
+      - name: Tests (seulement si lancé à la main)
+        if: inputs.tester
+        run: npm run verifier
+      - run: node outils/construire-sw.js && node outils/construire-catalogue.js
       - run: node outils/preparer-www.js _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

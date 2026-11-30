@@ -1,0 +1,29 @@
+# Ami des mots — v10.62 : TOUS les tests, découpés en 6 paquets lancés en même temps (une machine par paquet).
+# Appelé par « Publication » (publier.yml) avant la mise en ligne, et lançable seul : Actions → « Tests » → Run workflow.
+# Chaque paquet fabrique sw.js et le catalogue comme « npm run verifier », puis lance un test sur 6 (PARTIE=i/6).
+# Le paquet 0 lance aussi les autres fichiers de tests (adaptatif, tuteur, professeur IA, paquet).
+name: Tests
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paquet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        partie: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: node outils/construire-sw.js && node outils/construire-catalogue.js
+      - name: Tests du jeu (paquet ${{ matrix.partie }} sur 6)
+        run: PARTIE=${{ matrix.partie }}/6 node --expose-gc --max-old-space-size=6000 tests/jeu.test.js
+      - name: Autres tests
+        if: matrix.partie == 0
+        run: node tests/apprentissage-adaptatif.test.js && node tests/moteur-adaptatif.test.js && node tests/tuteur-pedagogique.test.js && node tests/professeur-ia.test.js && node tests/paquet.test.js

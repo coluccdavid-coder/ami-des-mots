@@ -1,0 +1,24 @@
+# Ami des mots — v10.62 : à chaque mise à jour de main, les tests tournent UNE seule fois (en 6 paquets parallèles),
+# puis GitHub Pages et OVH sont publiés côte à côte, seulement si tous les tests sont verts.
+# (Avant la v10.62, Pages et OVH relançaient chacun la vérification complète, l'une après l'autre : ~2 × 15 min.)
+name: Publication
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  tests:
+    uses: ./.github/workflows/tests.yml
+  pages:
+    needs: tests
+    uses: ./.github/workflows/pages.yml
+    with: { tester: false }
+  ovh:
+    needs: tests
+    uses: ./.github/workflows/ovh.yml
+    with: { tester: false }
+    secrets: inherit

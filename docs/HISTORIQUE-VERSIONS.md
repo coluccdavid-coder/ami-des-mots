@@ -5,6 +5,14 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.62 — photos de leçon lues page par page, publication plus rapide
+
+- **Photos d'une leçon** (« Recopier le texte des photos ») : les pages partent par lots de 2, l'une après l'autre, avec l'avancement affiché (« pages 3 à 4 sur 8 »). Une leçon de 8 pages manuscrites donnait une réponse trop longue pour l'IA, qui échouait (« pas disponible pour l'instant »). Le texte et les fiches s'ajoutent au fur et à mesure ; si un lot échoue, ce qui est déjà recopié reste, et le message dit quelles pages restent.
+- Message d'erreur précis : serveur injoignable (connexion, ou jeu ouvert ailleurs que sur ami-des-mots.fr), photo trop lourde, ou code de l'erreur du serveur.
+- Serveur (`lecon-photo.php`) : réponse de l'IA jusqu'à 8 000 jetons, lot suivant compté 1 plume par page (sans le coût de départ), l'IA sait quelles pages de la leçon elle lit.
+- **Publication plus rapide** : à chaque mise à jour de main, les tests ne tournent plus qu'une fois (au lieu de deux), découpés en 6 paquets lancés en même temps (`.github/workflows/tests.yml`, `PARTIE=i/6`) ; puis GitHub Pages et OVH sont publiés côte à côte (`publier.yml`). Tous les tests tournent toujours. Lancés à la main, « Site GitHub Pages » et « Mise en ligne OVH » refont les tests eux-mêmes.
+- Tests v10.62.
+
 ## Version 10.61 — la vraie spécialité SVT de terminale
 
 - `js/mat-svt-programme.js` : 13 chapitres qui suivent le programme de spécialité de terminale (BO spécial n° 8 du 25 juillet 2019, en vigueur pour la session 2027), 20 questions chacun (260 questions), avec pièges, vannes et explication :

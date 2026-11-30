@@ -77,6 +77,13 @@
     'Lecture des photos en cours… (jusqu’à une minute)':['Reading the photos… (up to a minute)', 'Leyendo las fotos… (hasta un minuto)', 'Fotos werden gelesen… (bis zu einer Minute)', 'Lettura delle foto in corso… (fino a un minuto)', 'A ler as fotos… (até um minuto)'],
     'Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.':['Text copied and {0} card(s) added: read it again, correct it if needed, then save.', 'Texto copiado y {0} ficha(s) añadida(s): revísalo, corrige si hace falta y guarda.', 'Text abgeschrieben und {0} Karte(n) hinzugefügt: lies nach, korrigiere bei Bedarf und speichere dann.', 'Testo copiato e {0} scheda/e aggiunta/e: rileggi, correggi se serve, poi salva.', 'Texto copiado e {0} ficha(s) adicionada(s): revê, corrige se for preciso e depois guarda.'],
     'Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.':['The photos are not readable. Take each page again, straight, sharp and well lit.', 'Las fotos no se pueden leer. Vuelve a fotografiar cada página bien recta, nítida e iluminada.', 'Die Fotos sind nicht lesbar. Fotografiere jede Seite noch einmal gerade, scharf und gut beleuchtet.', 'Le foto non sono leggibili. Rifotografa ogni pagina ben dritta, nitida e illuminata.', 'As fotos não estão legíveis. Volta a fotografar cada página bem direita, nítida e iluminada.'],
+    // v10.62 : lecture par lots de 2 pages, raison précise en cas d'échec.
+    'Lecture des pages {0} à {1} sur {2}… (jusqu’à une minute par lot)':['Reading pages {0} to {1} of {2}… (up to a minute per batch)', 'Leyendo las páginas {0} a {1} de {2}… (hasta un minuto por tanda)', 'Seiten {0} bis {1} von {2} werden gelesen … (bis zu einer Minute pro Durchgang)', 'Lettura delle pagine da {0} a {1} su {2}… (fino a un minuto per gruppo)', 'A ler as páginas {0} a {1} de {2}… (até um minuto por lote)'],
+    'Le serveur du jeu ne répond pas : vérifie ta connexion, et ouvre le jeu depuis ami-des-mots.fr.':['The game’s server isn’t answering: check your connection, and open the game from ami-des-mots.fr.', 'El servidor del juego no responde: comprueba tu conexión y abre el juego desde ami-des-mots.fr.', 'Der Server des Spiels antwortet nicht: Prüfe deine Verbindung und öffne das Spiel über ami-des-mots.fr.', 'Il server del gioco non risponde: controlla la connessione e apri il gioco da ami-des-mots.fr.', 'O servidor do jogo não responde: verifica a ligação e abre o jogo a partir de ami-des-mots.fr.'],
+    'Une photo est trop lourde pour le serveur : retire-la et reprends-la.':['A photo is too heavy for the server: remove it and take it again.', 'Una foto pesa demasiado para el servidor: quítala y vuelve a hacerla.', 'Ein Foto ist zu groß für den Server: Entferne es und nimm es neu auf.', 'Una foto è troppo pesante per il server: toglila e rifalla.', 'Uma foto é demasiado pesada para o servidor: retira-a e tira-a de novo.'],
+    'code {0}':['code {0}', 'código {0}', 'Code {0}', 'codice {0}', 'código {0}'],
+    'Les pages {0} à {1} n’ont pas pu être lues : retire les pages déjà recopiées et relance pour la suite.':['Pages {0} to {1} could not be read: remove the pages already copied and start again for the rest.', 'Las páginas {0} a {1} no se han podido leer: quita las páginas ya copiadas y vuelve a lanzar la lectura del resto.', 'Die Seiten {0} bis {1} konnten nicht gelesen werden: Entferne die schon abgeschriebenen Seiten und starte für den Rest neu.', 'Le pagine da {0} a {1} non si sono potute leggere: togli le pagine già ricopiate e rilancia per il resto.', 'As páginas {0} a {1} não puderam ser lidas: retira as páginas já copiadas e volta a lançar para o resto.'],
+    'Pages illisibles : {0}. Reprends-les bien droites, nettes et éclairées.':['Unreadable pages: {0}. Take them again straight, sharp and well lit.', 'Páginas ilegibles: {0}. Vuelve a hacerlas rectas, nítidas y bien iluminadas.', 'Unlesbare Seiten: {0}. Nimm sie gerade, scharf und gut beleuchtet neu auf.', 'Pagine illeggibili: {0}. Rifalle dritte, nitide e ben illuminate.', 'Páginas ilegíveis: {0}. Tira-as de novo direitas, nítidas e bem iluminadas.'],
     'La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.':['Reading the photos is not available right now. Try again later.', 'La lectura de las fotos no está disponible por ahora. Inténtalo más tarde.', 'Das Lesen der Fotos ist gerade nicht verfügbar. Versuche es später noch einmal.', 'La lettura delle foto non è disponibile per ora. Riprova più tardi.', 'A leitura das fotos não está disponível de momento. Tenta mais tarde.'],
     'Trop de demandes d’un coup : attends une minute.':['Too many requests at once: wait a minute.', 'Demasiadas solicitudes a la vez: espera un minuto.', 'Zu viele Anfragen auf einmal: Warte eine Minute.', 'Troppe richieste insieme: aspetta un minuto.', 'Demasiados pedidos de uma vez: espera um minuto.'],
     'Il faut un titre et au moins quelques phrases, deux fiches ou une photo.':['A title and at least a few sentences, two cards or one photo are needed.', 'Hace falta un título y al menos unas frases, dos fichas o una foto.', 'Es braucht einen Titel und mindestens ein paar Sätze, zwei Karten oder ein Foto.', 'Servono un titolo e almeno qualche frase, due schede o una foto.', 'É preciso um título e pelo menos algumas frases, duas fichas ou uma foto.'],
@@ -197,22 +204,49 @@
   function voirPhoto(i){ const p = photos[+i]; if(!p || p.type === 'application/pdf') return; const esc = api().esc, old = document.getElementById('cahier-photo-grande'); if(old) old.remove();
     document.body.insertAdjacentHTML('beforeend', '<div id="cahier-photo-grande" class="cahier-photo-grande" role="dialog" aria-modal="true" aria-label="' + esc(tx('Page {0}', +i + 1)) + '"><img src="data:' + esc(p.type) + ';base64,' + p.data + '" alt="' + esc(tx('Page {0}', +i + 1)) + '"><button class="moyen plein" data-a="cahier-photo-fermer">' + esc(tx('Fermer')) + '</button></div>');
     const b = document.querySelector('[data-a="cahier-photo-fermer"]'); if(b) b.focus(); }
+  // v10.62 : les pages partent par lots de 2 (une leçon de 8 pages = 4 envois l'un après l'autre) : chaque réponse de l'IA reste
+  // courte et rapide (8 pages d'un coup dépassaient la longueur de réponse permise). Le texte s'ajoute au fur et à mesure ;
+  // si un lot échoue, ce qui a déjà été recopié est gardé et le message dit quelles pages restent, avec la raison.
+  const LOT_PHOTOS = 2;
+  function raisonEchec(r){
+    return r.statut === 402 ? tx('Plus de plumes magiques : demande à un adulte (écran ✨ Plus).') : r.statut === 429 ? tx('Trop de demandes d’un coup : attends une minute.')
+      : r.statut === 403 && r.d && r.d.erreur === 'accord_parent' ? tx('La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.')
+      : r.statut === 0 ? tx('Le serveur du jeu ne répond pas : vérifie ta connexion, et ouvre le jeu depuis ami-des-mots.fr.')
+      : r.statut === 413 || (r.d && r.d.erreur === 'fichier') ? tx('Une photo est trop lourde pour le serveur : retire-la et reprends-la.')
+      : tx('La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.') + ' (' + tx('code {0}', r.statut) + (r.d && r.d.erreur ? ' · ' + r.d.erreur : '') + ')';
+  }
   async function lirePhotos(){
     const A = api(), etat = document.getElementById('cahier-photos-etat'), val = i => (document.getElementById(i) || {}).value || '';
     if(!photos.length || !(window.AMI_ACCORD && AMI_ACCORD.ok())) return montrerPhotos();
-    if(etat) etat.textContent = tx('Lecture des photos en cours… (jusqu’à une minute)');
-    const mat = val('cahier-matiere') || 'autre', e = A.etatMatieres();
-    const r = await M.envoyer('lecon-photo.php', Object.assign({ matiere:mat, nom_matiere:nomMatiere(mat), niveau:e.classe || e.niveau, fichiers:photos, langue:A.base().ui || 'fr' }, window.AMI_ACCORD.corps(), A.codePlumes()));
+    const mat = val('cahier-matiere') || 'autre', e = A.etatMatieres(), n = photos.length, liste = photos.slice();
+    const textes = [], nf = [], illisibles = []; let titre = '', echec = null, lues = 0;
+    for(let i = 0; i < n; i += LOT_PHOTOS){
+      const fin = Math.min(i + LOT_PHOTOS, n), z0 = document.getElementById('cahier-photos-etat') || etat;
+      if(z0) z0.textContent = n > LOT_PHOTOS ? tx('Lecture des pages {0} à {1} sur {2}… (jusqu’à une minute par lot)', i + 1, fin, n) : tx('Lecture des photos en cours… (jusqu’à une minute)');
+      const r = await M.envoyer('lecon-photo.php', Object.assign({ matiere:mat, nom_matiere:nomMatiere(mat), niveau:e.classe || e.niveau, fichiers:liste.slice(i, fin),
+        debut:i + 1, total:n, suite:i > 0, langue:A.base().ui || 'fr' }, window.AMI_ACCORD.corps(), A.codePlumes()));
+      if(!r.ok || !r.d){ echec = { r, debut:i + 1 }; break; }
+      const d = r.d;
+      if(!d.lisible){ illisibles.push(i + 1 === fin ? String(fin) : (i + 1) + '-' + fin); continue; }
+      lues = fin; if(!titre && d.titre) titre = String(d.titre);
+      if(d.texte) textes.push(String(d.texte));
+      for(const p of d.fiches || []) if(Array.isArray(p) && p[0] && p[1]) nf.push(String(p[0]).replace(/=/g, '-') + ' = ' + String(p[1]).replace(/=/g, '-'));
+      if(d.illisible) illisibles.push(String(d.illisible));
+    }
     const z = document.getElementById('cahier-photos-etat'); if(!z) return;
-    if(!r.ok || !r.d){ z.textContent = tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : r.statut === 429 ? 'Trop de demandes d’un coup : attends une minute.' : r.statut === 403 ? 'La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.' : 'La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.'); return; }
-    const d = r.d; if(!d.lisible){ z.textContent = d.illisible || tx('Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.'); return; }
+    if(!textes.length){ z.textContent = echec ? raisonEchec(echec.r) : (illisibles.find(x => /\D/.test(x)) || tx('Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.')); return; }
     const t = document.getElementById('cahier-titre'), x = document.getElementById('cahier-texte'), f = document.getElementById('cahier-fiches');
-    if(t && !t.value.trim() && d.titre) t.value = String(d.titre).slice(0, 120);
-    if(x) x.value = ((x.value.trim() ? x.value.trim() + '\n\n' : '') + String(d.texte || '')).slice(0, MAX_TEXTE);
-    const nf = (d.fiches || []).filter(p => Array.isArray(p) && p[0] && p[1]).map(p => String(p[0]).replace(/=/g, '-') + ' = ' + String(p[1]).replace(/=/g, '-'));
+    if(t && !t.value.trim() && titre) t.value = titre.slice(0, 120);
+    if(x) x.value = ((x.value.trim() ? x.value.trim() + '\n\n' : '') + textes.join('\n\n')).slice(0, MAX_TEXTE);
     if(f && nf.length) f.value = ((f.value.trim() ? f.value.trim() + '\n' : '') + nf.join('\n')).slice(0, 6000);
-    z.textContent = tx('Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.', nf.length) + (d.illisible ? ' ' + d.illisible : '');
+    let m = tx('Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.', nf.length);
+    if(echec) m += ' ' + tx('Les pages {0} à {1} n’ont pas pu être lues : retire les pages déjà recopiées et relance pour la suite.', echec.debut, n) + ' ' + raisonEchec(echec.r);
+    const pagesIllisibles = illisibles.filter(x => /^[\d-]+$/.test(x)), notes = illisibles.filter(x => !/^[\d-]+$/.test(x));
+    if(pagesIllisibles.length) m += ' ' + tx('Pages illisibles : {0}. Reprends-les bien droites, nettes et éclairées.', pagesIllisibles.join(', '));
+    if(notes.length) m += ' ' + notes.join(' ');
+    z.textContent = m;
   }
+
   function enregistrer(id){
     const val = i => (document.getElementById(i) || {}).value || '';
     const titre = val('cahier-titre').trim().slice(0, 120), texte = val('cahier-texte').slice(0, MAX_TEXTE), f = lireFiches(val('cahier-fiches')), mat = val('cahier-matiere') || 'autre';

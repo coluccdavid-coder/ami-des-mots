@@ -1,6 +1,7 @@
 <?php
 // Ami des mots — v10.60 : LIRE LES PHOTOS D'UNE LEÇON (« Mon cahier de leçons »).
-// POST { accord_parent:true, appareil, matiere?, nom_matiere?, niveau?, fichiers:[{ type, data(base64) }] (1 à 8 photos ou PDF), langue?, code? }
+// POST { accord_parent:true, appareil, matiere?, nom_matiere?, niveau?, fichiers:[{ type, data(base64) }] (1 à 8 photos ou PDF), langue?, code?,
+//        debut?, total?, suite? } (v10.62 : l'appli envoie les pages par lots de 2)
 //   → { lisible, titre, texte, fiches:[[question, réponse]…], illisible }
 // L'IA recopie fidèlement le texte de la leçon (cahier, polycopié, manuel) sans rien inventer, puis propose des fiches
 // « question = réponse » tirées UNIQUEMENT du texte. L'élève relit et corrige avant d'enregistrer.
@@ -52,12 +53,17 @@ try {
   ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
   if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['lecon_photo_par_jour'] ?? 15)) ami_json(['erreur' => 'quota'], 429);
 } catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
-$cout = max(0, (int) ($cfg['lecon_photo_plumes'] ?? 2)) + max(0, count($pieces) - 1);
+// v10.62 : l'appli envoie les pages par lots de 2 (une leçon de 8 pages = 4 envois) : chaque réponse reste courte et rapide.
+// « suite » = lot suivant d'une même leçon : 1 plume par page, sans le coût de départ.
+$debut = max(1, min(99, (int) ($d['debut'] ?? 1))); $total = max(count($pieces), min(99, (int) ($d['total'] ?? count($pieces))));
+$suite = ($d['suite'] ?? false) === true;
+$cout = $suite ? count($pieces) : max(0, (int) ($cfg['lecon_photo_plumes'] ?? 2)) + max(0, count($pieces) - 1);
 $garde = ami_credits_garde($d['code'] ?? '', $cout);
 
 $demande = 'Matière : ' . ($nomMatiere !== '' ? $nomMatiere : $matiere) . ($niveau !== '' ? " — classe : $niveau" : '') . ".\n"
-  . 'Nombre de pages : ' . count($pieces) . '. Recopie-les dans l\'ordre.';
-$t = ami_claude(SYSTEME_LECON, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'), 6000, 150);
+  . ($total > count($pieces) ? 'Pages ' . $debut . ' à ' . ($debut + count($pieces) - 1) . ' d\'une leçon de ' . $total . ' pages' . ($debut > 1 ? ' (c\'est la suite : titre vide si ces pages n\'en ont pas)' : '') : 'Nombre de pages : ' . count($pieces))
+  . '. Recopie-les dans l\'ordre.';
+$t = ami_claude(SYSTEME_LECON, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'), 8000, 150);
 $a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
 $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
 if (!is_array($o)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }

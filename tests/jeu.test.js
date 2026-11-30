@@ -10,7 +10,11 @@ let ok = 0, ko = 0;
 // v6.79 : chaque page ouverte pendant un test est fermée à la fin du test (sinon ~250 fenêtres jsdom restent en mémoire
 // et Node dépasse 2 Go sur un petit Codespace : « JavaScript heap out of memory »).
 const FENETRES = [];
-const test = async (n, f) => { if(process.env.SEUL && !n.startsWith(process.env.SEUL)) return; const debut = FENETRES.length;
+// v10.62 : PARTIE=i/n (ex. 2/6) ne lance que le i-ème paquet sur n (un test sur n) : la publication lance les n paquets en même
+// temps sur GitHub, chacun sur sa machine. Tous les tests tournent toujours, seulement en parallèle.
+let numeroTest = 0;
+const PARTIE = (/^(\d+)\/(\d+)$/.exec(process.env.PARTIE || '') || []).slice(1).map(Number);
+const test = async (n, f) => { const k = numeroTest++; if(PARTIE.length === 2 && k % PARTIE[1] !== PARTIE[0]) return; if(process.env.SEUL && !n.startsWith(process.env.SEUL)) return; const debut = FENETRES.length;
   try{ await f(); console.log('  ✔', n); ok++; }catch(e){ console.log('  ✘', n, '—', e.message, process.env.PILE ? e.stack : ''); ko++; }
   finally{ for(const w of FENETRES.splice(debut)) try{ w.close(); }catch(e){} if(global.gc) global.gc(); if(process.env.MEMOIRE){ console.log('    mem', Math.round(process.memoryUsage().heapUsed / 1048576), 'Mo', FENETRES.length); } } };
 
@@ -3853,6 +3857,50 @@ await test('v6.84 : physique-chimie du collège en italien et en portugais — 1
   A.base.ui = 'it'; assert.ok(M.serie('physique', 'elec', '4e', 10, 2, 'taquin').every(q => q.lang === 'it'));
   A.base.ui = 'pt'; assert.ok(M.serie('physique', 'cours-p3', '3e', 10, 2, 'taquin').every(q => q.lang === 'pt'));
   assert.ok(M.serie('francais', 'homophones', '6e', 5, 2, 'taquin').every(q => q.lang === 'fr'), 'chapitre non traduit (français : homophones) : reste en français (l’EMC est traduite depuis la v7.5)'); A.base.ui = 'fr';
+});
+
+await test('v10.62 : photos de leçon lues par lots de 2 pages, texte gardé si un lot échoue, raison précise ; serveur : coût de suite et réponse plus longue', async () => {
+  const envois = []; let echouer = 0;
+  const w = page('fr', { MODE_PAYANT:false, SERVEUR:'https://srv.example/' }, serveurFaux({ 'lecon-photo.php':c => { envois.push(c);
+    if(echouer && c.debut === echouer) return { statut:502, d:{ erreur:'ia_indisponible' } };
+    return { statut:200, d:{ lisible:true, titre:c.debut === 1 ? 'Les anti-inflammatoires' : '', texte:'Texte des pages ' + c.debut + ' et ' + (c.debut + 1) + '.', fiches:[['Question ' + c.debut + ' ?', 'réponse ' + c.debut]], illisible:'' } }; } }));
+  const d = w.document, C = w.AMI_CAHIER; await w.AmiDesMotsPret; w.AMI_MODULES.devoirs.convertir = async f => ({ type:'image/jpeg', data:'QUJD' });
+  const deposer = async n => { const inp = d.getElementById('cahier-photo-choix'); Object.defineProperty(inp, 'files', { configurable:true, value:Array.from({ length:n }, (_, i) => ({ name:'p' + i + '.jpg', type:'image/jpeg', size:1000 })) }); inp.dispatchEvent(new w.Event('change')); await attendre(10); };
+  bouton(w, 'cahier'); bouton(w, 'cahier-edit', ''); await deposer(8); assert.strictEqual(C.photos().length, 8);
+  d.getElementById('cahier-matiere').value = 'svt'; clic(w, '[data-a="cahier-photos-lire"]'); await attendre(60);
+  assert.deepStrictEqual(envois.map(e => [e.fichiers.length, e.debut, e.total, e.suite]), [[2, 1, 8, false], [2, 3, 8, true], [2, 5, 8, true], [2, 7, 8, true]], '4 envois de 2 pages');
+  assert.strictEqual(d.getElementById('cahier-titre').value, 'Les anti-inflammatoires');
+  assert.match(d.getElementById('cahier-texte').value, /pages 1 et 2\.\n\nTexte des pages 3[\s\S]*pages 7 et 8\./); assert.strictEqual(d.getElementById('cahier-fiches').value.split('\n').length, 4);
+  assert.match(d.getElementById('cahier-photos-etat').textContent, /4 fiche\(s\) ajoutée\(s\)/);
+  // Un lot échoue : ce qui est lu reste, le message dit quelles pages restent et pourquoi (code).
+  envois.length = 0; echouer = 5; bouton(w, 'cahier-edit', ''); await deposer(8); clic(w, '[data-a="cahier-photos-lire"]'); await attendre(60);
+  assert.strictEqual(envois.length, 3, 'arrêt au lot qui échoue'); assert.match(d.getElementById('cahier-texte').value, /pages 3 et 4\./); assert.doesNotMatch(d.getElementById('cahier-texte').value, /pages 5/);
+  assert.match(d.getElementById('cahier-photos-etat').textContent, /pages 5 à 8 n’ont pas pu être lues[\s\S]*code 502 · ia_indisponible/);
+  // Le premier lot échoue : seulement la raison. Serveur injoignable : on le dit.
+  envois.length = 0; echouer = 1; bouton(w, 'cahier-edit', ''); await deposer(3); clic(w, '[data-a="cahier-photos-lire"]'); await attendre(30);
+  assert.strictEqual(envois.length, 1); assert.match(d.getElementById('cahier-photos-etat').textContent, /pas disponible pour l’instant[\s\S]*code 502/);
+  const w2 = page('fr', { MODE_PAYANT:false, SERVEUR:'https://srv.example/' }, x => { x.fetch = async () => { throw new TypeError('NetworkError'); }; });
+  await w2.AmiDesMotsPret; w2.AMI_MODULES.devoirs.convertir = async f => ({ type:'image/jpeg', data:'QUJD' });
+  bouton(w2, 'cahier'); bouton(w2, 'cahier-edit', ''); { const inp = w2.document.getElementById('cahier-photo-choix'); Object.defineProperty(inp, 'files', { value:[{ name:'a.jpg', type:'image/jpeg', size:1 }] }); inp.dispatchEvent(new w2.Event('change')); await attendre(10); }
+  clic(w2, '[data-a="cahier-photos-lire"]'); await attendre(20); assert.match(w2.document.getElementById('cahier-photos-etat').textContent, /serveur du jeu ne répond pas[\s\S]*ami-des-mots\.fr/);
+  // Serveur : réponse plus longue permise, lot suivant sans coût de départ.
+  const php = lire('serveur-php/lecon-photo.php');
+  assert.match(php, /\$suite = \(\$d\['suite'\] \?\? false\) === true;/); assert.match(php, /\$cout = \$suite \? count\(\$pieces\) :/); assert.match(php, /, 8000, 150\);/);
+});
+
+await test('v10.62 : publication plus rapide — tous les tests une seule fois, en 6 paquets parallèles, puis Pages et OVH', () => {
+  const y = f => lire('.github/workflows/' + f);
+  const pub = y('publier.yml'), tst = y('tests.yml'), pages = y('pages.yml'), ovh = y('ovh.yml');
+  assert.match(pub, /branches: \[main\]/); assert.match(pub, /uses: \.\/\.github\/workflows\/tests\.yml/);
+  assert.match(pub, /pages:\n\s+needs: tests\n\s+uses: \.\/\.github\/workflows\/pages\.yml/); assert.match(pub, /ovh:\n\s+needs: tests\n\s+uses: \.\/\.github\/workflows\/ovh\.yml[\s\S]*secrets: inherit/);
+  assert.match(tst, /partie: \[0, 1, 2, 3, 4, 5\]/); assert.match(tst, /PARTIE=\$\{\{ matrix\.partie \}\}\/6 node/);
+  for(const f of ['apprentissage-adaptatif', 'moteur-adaptatif', 'tuteur-pedagogique', 'professeur-ia', 'paquet']) assert.match(tst, new RegExp('tests/' + f + '\\.test\\.js'), f);
+  // Pages et OVH ne se déclenchent plus seuls à chaque mise à jour (sinon les tests tourneraient 3 fois) ; lancés à la main, ils refont les tests.
+  for(const x of [pages, ovh]){ assert.ok(!/\n  push:/.test(x)); assert.match(x, /workflow_call:/); assert.match(x, /if: (steps\.pret\.outputs\.ok == '1' && )?inputs\.tester\n\s+run: npm run verifier/); }
+  // Le découpage en paquets ne saute aucun test : chaque test tombe dans exactement un paquet.
+  const J = lire('tests/jeu.test.js'); assert.match(J, /if\(PARTIE\.length === 2 && k % PARTIE\[1\] !== PARTIE\[0\]\) return;/);
+  const n = (J.match(/^await test\(/gm) || []).length, paquets = [0, 1, 2, 3, 4, 5].map(p => Array.from({ length:n }, (_, k) => k).filter(k => k % 6 === p).length);
+  assert.strictEqual(paquets.reduce((a, b) => a + b, 0), n);
 });
 
 await test('v10.61 : réponse directe de l’IA sans accord parental (interrupteur ACCORD_PARENT, éteint par défaut)', async () => {
