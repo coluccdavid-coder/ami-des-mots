@@ -213,7 +213,7 @@
       : r.statut === 403 && r.d && r.d.erreur === 'accord_parent' ? tx('La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.')
       : r.statut === 0 ? tx('Le serveur du jeu ne répond pas : vérifie ta connexion, et ouvre le jeu depuis ami-des-mots.fr.')
       : r.statut === 413 || (r.d && r.d.erreur === 'fichier') ? tx('Une photo est trop lourde pour le serveur : retire-la et reprends-la.')
-      : tx('La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.') + ' (' + tx('code {0}', r.statut) + (r.d && r.d.erreur ? ' · ' + r.d.erreur : '') + ')';
+      : tx('La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.') + ' (' + tx('code {0}', r.statut) + (r.d && r.d.erreur ? ' · ' + r.d.erreur : '') + (r.d && r.d.detail ? ' · ' + String(r.d.detail).slice(0, 80) : '') + ')';
   }
   async function lirePhotos(){
     const A = api(), etat = document.getElementById('cahier-photos-etat'), val = i => (document.getElementById(i) || {}).value || '';
@@ -271,8 +271,8 @@
     A.poser(A.barre('cahier') + '<main class="coin-anglais cahier-ecran"><h2>' + esc(tx('📝 Construire mon contrôle')) + '</h2>' +
       '<p><label>' + esc(tx('Matière')) + ' <select id="ctl-matiere">' + opts + '</select></label></p>' +
       '<fieldset class="cahier-choix"><legend>' + esc(tx('Ce qui est évalué')) + '</legend>' +
-        (lecons.length ? '<p><strong>' + esc(tx('Mes leçons')) + '</strong></p>' + lecons.map(l => '<label class="case"><input type="checkbox" name="ctl-lecon" value="' + esc(l.id) + '" checked> ' + esc(l.titre) + '</label>').join('') : '<p class="petit">' + esc(tx('Aucune leçon pour l’instant.')) + '</p>') +
-        (chaps.length ? '<p><strong>' + esc(tx('Chapitres de l’appli')) + '</strong></p>' + chaps.map(ch => '<label class="case"><input type="checkbox" name="ctl-chap" value="' + esc(ch.id) + '"> ' + esc(MT.nomChap(m, ch)) + '</label>').join('') : '') +
+        (lecons.length ? '<p><strong>' + esc(tx('Mes leçons')) + '</strong></p>' + lecons.map(l => '<label class="cahier-coche"><input type="checkbox" name="ctl-lecon" value="' + esc(l.id) + '" checked> ' + esc(l.titre) + '</label>').join('') : '<p class="petit">' + esc(tx('Aucune leçon pour l’instant.')) + '</p>') +
+        (chaps.length ? '<p><strong>' + esc(tx('Chapitres de l’appli')) + '</strong></p>' + chaps.map(ch => '<label class="cahier-coche"><input type="checkbox" name="ctl-chap" value="' + esc(ch.id) + '"> ' + esc(MT.nomChap(m, ch)) + '</label>').join('') : '') +
       '</fieldset>' +
       '<p><label>' + esc(tx('Nombre de questions')) + ' <select id="ctl-n">' + [5, 10, 15, 20].map(n => '<option' + (n === 10 ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label> ' +
       '<label>' + esc(tx('Durée')) + ' <select id="ctl-duree"><option value="0">' + esc(tx('sans limite')) + '</option>' + [10, 20, 30, 45, 60].map(n => '<option value="' + n + '">' + esc(tx('{0} min', n)) + '</option>').join('') + '</select></label></p>' +

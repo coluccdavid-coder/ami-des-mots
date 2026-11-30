@@ -3888,6 +3888,20 @@ await test('v10.62 : photos de leçon lues par lots de 2 pages, texte gardé si 
   assert.match(php, /\$suite = \(\$d\['suite'\] \?\? false\) === true;/); assert.match(php, /\$cout = \$suite \? count\(\$pieces\) :/); assert.match(php, /, 8000, 150\);/);
 });
 
+await test('v10.62 bis : erreur 500 du serveur expliquée (type et ligne), cases à cocher lisibles dans « Construire mon contrôle », état du serveur', async () => {
+  const w = page('fr', { MODE_PAYANT:false, SERVEUR:'https://srv.example/' }, serveurFaux({ 'lecon-photo.php':() => ({ statut:500, d:{ erreur:'serveur', detail:'PDOException 1045 @lib.php:42' } }) }));
+  const d = w.document; await w.AmiDesMotsPret; w.AMI_MODULES.devoirs.convertir = async f => ({ type:'image/jpeg', data:'QUJD' });
+  bouton(w, 'cahier'); bouton(w, 'cahier-edit', ''); { const inp = d.getElementById('cahier-photo-choix'); Object.defineProperty(inp, 'files', { value:[{ name:'a.jpg', type:'image/jpeg', size:1 }] }); inp.dispatchEvent(new w.Event('change')); await attendre(10); }
+  clic(w, '[data-a="cahier-photos-lire"]'); await attendre(20); assert.match(d.getElementById('cahier-photos-etat').textContent, /code 500 · serveur · PDOException 1045 @lib\.php:42/);
+  // « Construire mon contrôle » : les chapitres sont des cases à cocher normales (la classe « case » du jeu de lettres les rendait géantes).
+  bouton(w, 'cahier-construire'); const labels = d.querySelectorAll('.cahier-choix label');
+  assert.ok(labels.length > 2 && Array.from(labels).every(l => l.classList.contains('cahier-coche') && !l.classList.contains('case')), 'cases à cocher');
+  const css = lire('css/jeu.css'); assert.match(css, /\.cahier-choix label\.cahier-coche\{[^}]*font-size:1rem/); assert.match(css, /\.cahier-ecran input:not\(\[type="file"\]\):not\(\[type="checkbox"\]\):not\(\[type="radio"\]\)\{/);
+  // Serveur : état consultable (oui/non), erreurs imprévues en JSON sans message.
+  const etat = lire('serveur-php/etat.php'); assert.match(etat, /'pret'\] = \$r\['cle_ia'\] && \$r\['curl'\] && \$r\['base'\]/); assert.ok(!/anthropic_cle'\]\s*\?\?\s*''\)\s*[,;]/.test(etat.replace("($cfg['anthropic_cle'] ?? '') !== ''", '')), 'la clé n’est jamais renvoyée');
+  assert.match(lire('serveur-php/lib.php'), /set_exception_handler\(function \(Throwable \$e\): void \{/);
+});
+
 await test('v10.62 : publication plus rapide — tous les tests une seule fois, en 6 paquets parallèles, puis Pages et OVH', () => {
   const y = f => lire('.github/workflows/' + f);
   const pub = y('publier.yml'), tst = y('tests.yml'), pages = y('pages.yml'), ovh = y('ovh.yml');

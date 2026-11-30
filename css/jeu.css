@@ -2045,7 +2045,9 @@ html[data-texte="tres-grand"]{ font-size:125%; } html[data-texte="tres-grand"] b
 /* v7.3 : cahier de leçons et contrôle construit par l'élève */
 .cahier-ecran textarea, .cahier-ecran input[type="text"], .cahier-ecran input:not([type]){ width:100%; box-sizing:border-box; }
 .cahier-choix{ border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:10px 14px; }
-.cahier-choix label.case{ display:block; margin:6px 0; }
+.cahier-choix label.cahier-coche{ display:flex; align-items:flex-start; gap:10px; margin:8px 0; font-size:1rem; font-weight:600; line-height:1.35; text-align:left; }
+/* v10.62 bis : la classe « case » (cases du jeu de lettres, 1.9rem) donnait des libellés géants qui se chevauchaient. */
+.cahier-choix label.cahier-coche input{ width:22px!important; height:22px; flex:0 0 22px; margin:2px 0 0; padding:0; accent-color:var(--menthe, #3ee0b0); }
 .cahier-ligne{ display:flex; gap:8px; align-items:stretch; list-style:none; }
 .cahier-ligne .chap{ flex:1; min-width:0; }
 
@@ -2224,7 +2226,7 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 /* v10.60 — photos de la leçon (cahier) ; listes et champs lisibles partout (texte clair sur fond sombre) */
 :where(select){ background-color:#1f1b46; color:#fff; border:1px solid var(--bord); border-radius:10px; padding:.45em .6em; }
 :where(input:not([type]), input[type="text"], input[type="email"], input[type="date"], input[type="number"], input[type="search"], input[type="tel"]){ background-color:#1f1b46; color:#fff; border:1px solid var(--bord); border-radius:10px; padding:.45em .6em; color-scheme:dark; }
-.cahier-ecran select, .cahier-ecran textarea, .cahier-ecran input:not([type="file"]){ width:100%; box-sizing:border-box; font:inherit; background:rgba(0,0,0,.25); color:#fff; border:2px solid rgba(255,255,255,.25); border-radius:12px; padding:10px; color-scheme:dark; }
+.cahier-ecran select, .cahier-ecran textarea, .cahier-ecran input:not([type="file"]):not([type="checkbox"]):not([type="radio"]){ width:100%; box-sizing:border-box; font:inherit; background:rgba(0,0,0,.25); color:#fff; border:2px solid rgba(255,255,255,.25); border-radius:12px; padding:10px; color-scheme:dark; }
 .cahier-ecran select option{ background:#1d1640; color:#fff; }
 .bouton-fichier{ position:relative; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; }
 .bouton-fichier input[type="file"]{ position:absolute; inset:0; opacity:0; width:100%; height:100%; cursor:pointer; }

@@ -255,6 +255,17 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     r = await appel('POST', '/controle.php', { accord_parent:true, appareil:APP, matiere:'SVT', niveau:'1re', titre:'Cellule', texte:'', n:3, fichiers:[PHOTO, PHOTO] });
     verif('contrôle sur photos (v10.60) : accepté sans texte, photos transmises à l’IA', r.st === 200 && r.j.questions.length === 3 && claude.dernier.corps.messages[0].content[0].type === 'image' && /pages de la leçon/.test(claude.dernier.corps.messages[0].content[2].text), r.j);
     r = await appel('POST', '/controle.php', { accord_parent:true, appareil:APP, matiere:'SVT', titre:'Cellule', texte:'trop court', n:3 }); verif('contrôle : sans photo, une leçon trop courte reste refusée', r.st === 400 && r.j.erreur === 'lecon_courte', r.j);
+    // v10.62 : lots de 2 pages ; l'IA sait quelles pages elle lit ; réponse plus longue permise.
+    claude.texte = JSON.stringify({ lisible:true, titre:'', texte:'Suite de la leçon : les anticorps.', fiches:[], illisible:'' });
+    r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:APP, matiere:'svt', fichiers:[PHOTO, PHOTO], debut:3, total:8, suite:true });
+    verif('photos de leçon (v10.62) : lot suivant, pages annoncées à l’IA, 8000 jetons', r.st === 200 && /Pages 3 à 4 d'une leçon de 8 pages \(c'est la suite/.test(claude.dernier.corps.messages[0].content[2].text) && claude.dernier.corps.max_tokens === 8000, claude.dernier.corps.messages[0].content[2]);
+    // v10.62 bis : état du serveur (oui/non seulement) ; erreur imprévue → JSON sans message.
+    r = await appel('GET', '/etat.php'); verif('état du serveur : prêt, aucune clé ni mot de passe', r.st === 200 && r.j.pret === true && r.j.cle_ia === true && r.j.base === true && Array.isArray(r.j.tables_manquantes) && !r.j.tables_manquantes.length && !/cle-test|sk_test|secret-admin|"ami"/.test(r.t), r.t.slice(0, 300));
+    { const f = require('path').join(require('os').tmpdir(), 'ami-erreur-' + process.pid + '.php');
+      require('fs').writeFileSync(f, '<?php\nrequire getenv("R") . "/lib.php";\nthrow new RuntimeException("mot-de-passe-123", 42);\n');
+      const x = require('child_process').spawnSync('php', [f], { env:Object.assign({}, process.env, { R:RACINE }), encoding:'utf8' }); require('fs').unlinkSync(f);
+      let j = null; try{ j = JSON.parse(x.stdout); }catch(e){}
+      verif('erreur imprévue → JSON { erreur:serveur, detail } sans le message', j && j.erreur === 'serveur' && /^RuntimeException 42 @/.test(j.detail) && !/mot-de-passe/.test(x.stdout), x.stdout); }
     r = await appel('GET', '/lib.php'); verif('lib.php ne renvoie rien d’utile en direct', !/function|<\?php/.test(r.t), r.t.slice(0, 80));
   }catch(e){ ko++; console.log('PLANTAGE', e); }
   php.kill(); faux.close();
