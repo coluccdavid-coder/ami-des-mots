@@ -5,6 +5,170 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.45 — Droit en allemand, en italien et en portugais (2/3)
+
+- 8 chapitres de droit de plus traduits en allemand, en italien et en portugais : libertés fondamentales, finances publiques et fiscalité, droit de l’Union européenne et CEDH, droit international public, droit des personnes et de la famille, contrats et responsabilité, droit des biens, droit pénal et procédure pénale (160 questions par langue, mêmes pièges et mêmes vannes).
+- Les articles, lois et juridictions restent présentés comme français ; les citations de la DDHC et du Code civil sont traduites.
+- 16 chapitres sur 23 sont maintenant traduits. Restent : droit des affaires, droit du travail, organisation de la justice et les 4 chapitres « Avocat ».
+- Test v10.45 ajouté.
+
+## Version 10.44 — Droit en allemand, en italien et en portugais (1/3)
+
+- Le droit (de la licence au CRFPA) était seulement en anglais et en espagnol. Les 8 premiers chapitres sont traduits en allemand, en italien et en portugais : institutions, bases du droit et métiers, droit au quotidien, introduction au droit, histoire du droit, méthodologie juridique, droit constitutionnel, droit administratif (160 questions par langue, mêmes pièges et mêmes vannes).
+- Les institutions et les textes restent présentés comme français (Conseil d’État, Cour de cassation, QPC, Code civil…), avec leur nom traduit et le nom français entre parenthèses quand c’est utile.
+- Les noms des 23 chapitres et des domaines du droit sont aussi traduits en allemand.
+- Fichiers : js/mat-trad-de-droit.js (chargé au démarrage), js/mat-trad-it-droit.js et js/mat-trad-pt-droit.js (chargés à la demande).
+- Test v10.44 ajouté.
+
+## Version 10.43
+
+- Médecine entièrement traduite en allemand, en italien et en portugais : les 8 derniers chapitres (Infirmier 3 à 10 : pharmacologie et administration, soins et surveillance, hygiène, urgences et AFGSU, pathologies, droit et déontologie, relation et éducation, cas cliniques), soit 160 questions de plus par langue. Les 24 chapitres (480 questions) sont désormais disponibles dans les 6 langues de l'interface.
+- Les règles de sécurité gardent leur équivalent local (5 B → 5-R-Regel, regola delle 5 G, regra dos 5 certos) ; les lois, numéros et organismes français restent présentés comme français.
+- Les traductions s'ajoutent aux fichiers `js/mat-trad-{de,it,pt}-medecine.js`.
+- Test v10.43 ajouté : il vérifie aussi que les 24 chapitres sont complets.
+
+## Version 10.42
+
+- Médecine en allemand, en italien et en portugais : 8 chapitres de plus (biophysique et imagerie ; pharmacologie ; santé publique et biostatistiques ; sémiologie et spécialités ; gestes de premiers secours ; éthique et droit de la santé ; Infirmier 1, le parcours IFSI ; Infirmier 2, calculs de doses et débits), soit 160 questions de plus par langue. 16 chapitres sur 24 sont désormais traduits.
+- Les numéros d'urgence, lois et organismes français (15, 18, 114, ANSM, loi Kouchner, référentiel IFSI 2026…) sont présentés comme français dans les trois langues ; le 112 européen est rappelé.
+- Les traductions s'ajoutent aux fichiers `js/mat-trad-{de,it,pt}-medecine.js` créés en v10.41.
+- Restent à traduire : les chapitres Infirmier 3 à 10.
+- Test v10.42 ajouté.
+
+## Version 10.41
+
+- Médecine traduite en allemand, en italien et en portugais : 8 chapitres sur 24 (anatomie ; physiologie, microbes et essais cliniques ; études de santé ; sang, hormones et immunité ; biochimie ; biologie cellulaire ; histologie et embryologie ; génétique), soit 160 questions par langue, avec les mêmes pièges, explications et vannes qu'en français.
+- Les questions propres au système français (PASS, L.AS, MMOPK, EDN, ECOS…) gardent leurs sigles et précisent « en France ».
+- Nouveaux fichiers : `js/mat-trad-de-medecine.js` (chargé au démarrage, avec les noms allemands des 24 chapitres et des domaines), `js/mat-trad-it-medecine.js` et `js/mat-trad-pt-medecine.js` (chargés à la demande).
+- Restent à traduire : les 6 autres chapitres de médecine et les 10 chapitres IFSI.
+- Test v10.41 ajouté ; le contrôle des fichiers à la demande compte désormais 28 fichiers.
+
+## Version 10.40
+
+- Niveaux généticien et géophysicien traduits en espagnol, en allemand, en italien et en portugais : les 8 chapitres (génétique moléculaire, hérédité, évolution et génomique, génétique médicale ; intérieur de la Terre, géodynamique, volcans et planètes, climat), soit 160 questions par langue. Les pièges, les explications et les vannes sont les mêmes qu'en français.
+- Les trois niveaux experts (mathématicien, généticien, géophysicien) existent désormais dans les 6 langues de l'interface.
+- Les traductions s'ajoutent aux fichiers `js/mat-trad-{es,de,it,pt}-experts.js` créés en v10.39 ; aucun nouveau fichier.
+- Test v10.40 ajouté.
+
+## Version 10.39
+
+- Niveau mathématicien traduit en espagnol, en allemand, en italien et en portugais : les 5 chapitres (raisonnement, arithmétique, nombres complexes, analyse, probabilités), soit 100 questions par langue, avec les mêmes pièges, explications et vannes que la version française.
+- Nouveaux fichiers : `js/mat-trad-es-experts.js` et `js/mat-trad-de-experts.js` (chargés au démarrage), `js/mat-trad-it-experts.js` et `js/mat-trad-pt-experts.js` (chargés à la demande par `js/charge-langues.js`). Ils sont aussi listés dans le service worker.
+- Avant cette version, le niveau mathématicien n'existait qu'en français et en anglais.
+- Généticien et géophysicien : prévus pour la version suivante.
+- Test v10.39 ajouté ; le contrôle des fichiers à la demande compte désormais 26 fichiers.
+
+## Version 10.38.0 — « Objectif NASA » en allemand, en italien et en portugais
+
+- Les 7 chapitres rédigés d’« Objectif NASA » (parcours, métiers, missions, anglais de mission, code, géopolitique de l’espace, GEOPS) traduits en allemand, italien et portugais : 140 questions par langue, mêmes pièges et explications.
+- Nouveaux fichiers js/mat-trad-de-nasa.js (au démarrage), js/mat-trad-it-nasa.js et js/mat-trad-pt-nasa.js (à la demande) ; noms allemands des chapitres.
+- Tests v8.7 et du paquet mis à jour : ils comptent désormais les 24 fichiers italiens et portugais chargés à la demande, y compris ceux dont le nom contient un tiret (arts-eps-lca), qui échappaient au contrôle du paquet. Nouveau test v10.38.
+
+## Version 10.37.0 — Arts en allemand, en italien et en portugais
+
+- Les 9 chapitres d’arts (arts plastiques, musique, histoire des arts au collège ; arts plastiques, musique, histoire des arts, cinéma, théâtre, danse au lycée) traduits en allemand, italien et portugais : 180 questions par langue, titres des œuvres sous leur nom usuel dans chaque langue.
+- EPS, latin-grec et arts sont désormais disponibles dans les six langues de l’application.
+- Nouveau test v10.37.
+
+## Version 10.36.0 — Latin et grec en allemand, en italien et en portugais
+
+- Les 9 chapitres de latin et de grec (collège et lycée) traduits en allemand, italien et portugais : 180 questions par langue, mêmes pièges et explications, titres d’œuvres dans leur traduction usuelle.
+- Ajoutés aux fichiers js/mat-trad-de-arts-eps-lca.js, js/mat-trad-it-arts-eps-lca.js et js/mat-trad-pt-arts-eps-lca.js.
+- Nouveau test v10.36.
+
+## Version 10.35.0 — EPS en allemand, en italien et en portugais
+
+- Début de la traduction en allemand, italien et portugais des matières qui n’existaient qu’en anglais et en espagnol : les 6 chapitres d’EPS (120 questions par langue, mêmes pièges et explications).
+- Nouveaux fichiers js/mat-trad-de-arts-eps-lca.js (chargé au démarrage), js/mat-trad-it-arts-eps-lca.js et js/mat-trad-pt-arts-eps-lca.js (chargés à la demande) ; ils recevront ensuite le latin-grec et les arts.
+- Noms allemands des anciens chapitres d’EPS, d’arts et de latin-grec du collège.
+- Au carton de l’écran Matières, « Latin et grec (5e → Tle) » (depuis la v10.34).
+- Nouveau test v10.35.
+
+## Version 10.34.0 — Latin et grec (LCA) du collège au lycée
+
+- Six nouveaux chapitres de 20 questions expliquées chacun : grammaire latine du collège (4e-3e), Rome, la Grèce, la mythologie et l’étymologie (5e-3e), la langue latine au lycée, la langue grecque au lycée, les objets d’étude de l’option LCA et de la spécialité LLCA avec le programme limitatif de terminale 2026-2027 et 2027-2028 (Lucien, « Histoires vraies », et Calvino, « Le Baron perché », en grec ; Ovide, « Tristes », livre III, en latin), les auteurs et œuvres grecs et latins.
+- Une fiche de cours pour chacun des 9 chapitres de latin et de grec, y compris les trois anciens chapitres du collège.
+- Versions anglaise et espagnole des 120 questions ; noms des chapitres dans les cinq langues.
+- Nouveau test v10.34.
+
+## Version 10.33.0 — EPS au lycée
+
+- Quatre nouveaux chapitres d’EPS de 20 questions expliquées chacun : le bac d’EPS (CCF, trois épreuves de trois champs d’apprentissage, AFL1 sur 12 points, AFL2 et AFL3 sur 8 points répartis en 4-4, 6-2 ou 2-6, coefficient 6, d’après le BO n° 9 du 26 février 2026), la physiologie de l’effort et l’entraînement, les règles et la sécurité des activités, les premiers secours (de la 3e à la terminale).
+- Une fiche de cours pour chaque chapitre d’EPS, collège compris (6 fiches).
+- Versions anglaise et espagnole des 80 questions ; noms des chapitres dans les cinq langues.
+- Nouveau test v10.33.
+
+## Version 10.32.0
+
+Arts au lycée :
+- 6 nouveaux chapitres de 20 questions expliquées, pour la seconde, la première et la terminale (`js/mat-arts-lycee.js`) : arts plastiques (mouvements, artistes, notions de la pratique), musique (périodes, formes, écriture, jazz et musiques actuelles), histoire des arts (de Lascaux à l’architecture contemporaine), cinéma-audiovisuel (plans, montage, histoire), théâtre (vocabulaire de la scène, genres, metteurs en scène), danse (composantes du mouvement, histoire, chorégraphes).
+- Une fiche de cours pour chacun des 9 chapitres d’arts, collège compris (`js/cours-fiches-arts.js`).
+- Versions anglaise et espagnole des 120 nouvelles questions (`js/mat-arts-lycee-trad.js`) ; noms des chapitres dans les 5 langues.
+- Test v10.32.
+
+## Version 10.31.0
+
+Allemand LV2 au lycée (programme du BO spécial n° 1 du 22 janvier 2019) :
+- 8 nouveaux chapitres de 20 questions expliquées (`js/mat-allemand-lycee.js`) : les huit axes de seconde en trois chapitres, les huit axes du cycle terminal en deux chapitres, la grammaire de seconde (parfait, prétérit, subordonnées, prépositions mixtes, comparatif, um… zu), la grammaire du cycle terminal (subjonctif II, passif, relatives, discours indirect, je… desto, déclinaisons) et la méthode (compréhension, expression, médiation, niveaux A2 → B1).
+- Une fiche de cours pour chacun des 19 chapitres d’allemand, collège compris (`js/cours-fiches-allemand.js`).
+- Versions anglaise et espagnole des 160 nouvelles questions (comme les autres chapitres d’allemand) ; noms des chapitres dans les 5 langues.
+- Dans les vannes, l’article « die » est remplacé par « nom féminin » : le juge des vannes le confondait avec le verbe anglais « die ».
+- Les anciens chapitres sont conservés. Test v10.31.
+
+## Version 10.30.0
+
+Espagnol LV2 au lycée (programme du BO spécial n° 1 du 22 janvier 2019) :
+- 8 nouveaux chapitres de 20 questions expliquées (`js/mat-espagnol-lycee.js`) : les huit axes de seconde (« L’art de vivre ensemble ») en trois chapitres, les huit axes du cycle terminal (« Gestes fondateurs et mondes en mouvement ») en deux chapitres, la grammaire de seconde, la grammaire du cycle terminal (subjonctif, hypothèse, concordance, style indirect) et la méthode (compréhension, expression, médiation, niveaux A2 → B1).
+- Une fiche de cours pour chacun des 20 chapitres d’espagnol, collège compris (`js/cours-fiches-espagnol.js`) ; les fiches du lycée sont longues, avec un exemple corrigé en quatre étapes.
+- Version anglaise des 160 nouvelles questions (comme les autres chapitres d’espagnol) et noms des chapitres dans les 5 langues de l’interface. Les anciens chapitres sont conservés.
+- Test v10.30.
+
+## Version 10.29.0
+
+SES en italien et en portugais :
+- Les 13 chapitres du programme de SES (9 questionnements de terminale, 4 de première) sont traduits en italien et en portugais : 260 questions par langue, avec les mêmes pièges, les explications et les vannes.
+- Traductions ajoutées dans les fichiers existants chargés à la demande (`js/mat-trad-it-humanites.js`, `js/mat-trad-pt-humanites.js`) ; la SES est désormais disponible dans les 5 langues de l’interface (anglais et espagnol depuis la v10.23).
+- Test v10.29.
+
+## Version 10.28.0
+
+Physique-chimie de seconde complète (programme du BO spécial n° 1 du 22 janvier 2019) :
+- 7 nouveaux chapitres de 20 questions expliquées (`js/mat-physique-seconde.js`) : corps purs, mélanges et solutions (concentration en masse, dilution, étalonnage) ; atome, tableau périodique, ions, molécules et mole ; transformations physiques, chimiques et nucléaires ; mouvement et interactions (référentiel, vecteur vitesse, gravitation, principe d’inertie) ; ondes sonores ; lumière, spectres, réfraction et lentilles ; signaux électriques et capteurs.
+- Une fiche de cours par chapitre, avec exemple corrigé pas à pas, méthode et pièges (`js/cours-fiches-physique-seconde.js`).
+- Noms et questions traduits en anglais, espagnol, allemand, italien et portugais, dans les fichiers de physique existants.
+- Les anciens chapitres de seconde sont conservés.
+- Test v10.28.
+
+## Version 10.27.0
+
+NSI de première et partie pratique :
+- 6 nouveaux chapitres de 20 questions expliquées (`js/mat-nsi-premiere.js`) : représentation des données ; types construits et données en tables (CSV) ; web (HTML, CSS, JavaScript, HTTP, formulaires) ; architecture, réseaux et Linux ; programmer en Python (spécification, tests) ; algorithmique (dichotomie, tris, invariants, gloutons, k plus proches voisins).
+- Six fiches de cours longues avec code Python commenté (`js/cours-fiches-nsi.js`).
+- Entraînement à la partie pratique (1 h sur ordinateur, 25 % de la note) : quatre sujets en deux parties sur 20 (écrire une fonction et ses tests, compléter un programme fourni), corrigé et barème, vérification dans « Mes copies » (fonctions complètes, tests assert). Le sujet pratique est proposé avec l’épreuve de NSI et dans « Sujets rédigés de spécialité ».
+- Traductions complètes (anglais, espagnol, italien, portugais), dans les fichiers NSI existants.
+- Test v10.27.
+
+## Version 10.26.0
+
+NSI (terminale) au niveau de la ST2S, avec la cybersécurité :
+- 11 nouveaux chapitres de 20 questions expliquées (`js/mat-nsi-programme.js`) : programmation objet et types abstraits ; listes, piles, files, dictionnaires ; arbres et ABR ; graphes ; bases de données et SQL ; processus, ordonnancement, SoC ; routage RIP/OSPF et chiffrement ; récursivité, calculabilité, paradigmes, tests ; diviser pour régner, programmation dynamique, recherche textuelle ; cybersécurité : menaces et bons réflexes ; cybersécurité : protéger réseaux, serveurs et applications web (point de vue défensif). Anciens chapitres conservés.
+- Fiches de cours longues (`js/cours-fiches-nsi.js`) : 7 à 10 points essentiels, du code Python ou SQL commenté (nouveau champ « code » des fiches, affiché en bloc à chasse fixe), exemple corrigé, méthode, pièges ; plus une fiche méthode de l’épreuve.
+- Trois sujets rédigés type bac 2027 (SQL/piles/routage et HTTPS ; ABR/graphes/programmation dynamique ; chiffrement/sécurité web/processus), trois exercices sur 20, corrigé et barème question par question, vérification adaptée dans « Mes copies ».
+- Épreuve 2027 précisée : partie écrite 3 h 30 (coefficient 0,75), partie pratique 1 h sur ordinateur (coefficient 0,25), tout le programme de terminale.
+- Traductions complètes : anglais et espagnol au démarrage, italien et portugais à la demande.
+- Test v10.26.
+
+## Version 10.25.0
+
+HLP (humanités, littérature et philosophie) au niveau de la ST2S :
+- 8 nouveaux chapitres de 20 questions expliquées (`js/mat-hlp-programme.js`) : les 6 thèmes de terminale (« La recherche de soi » : éducation, transmission et émancipation ; expressions de la sensibilité ; métamorphoses du moi ; « L’humanité en question » : création, continuités et ruptures ; histoire et violence ; l’humain et ses limites) et les 2 objets d’étude de première (pouvoirs de la parole, représentations du monde). Anciens chapitres conservés.
+- Une fiche de cours par chapitre, plus une fiche méthode de l’épreuve (`js/cours-fiches-hlp.js`).
+- Traductions complètes : anglais et espagnol au démarrage, italien et portugais à la demande (`js/mat-trad-it-humanites.js`, `js/mat-trad-pt-humanites.js`).
+- Épreuve 2027 précisée : 4 h, un texte, interprétation littéraire ou philosophique (10 pts) et essai dans l’autre discipline (10 pts), tout le programme de terminale évaluable.
+- 8 essais à rédiger dans « Mes copies », avec vérification (références littéraires et philosophiques, nuance), grille sur 10 et proposition de corrigé.
+- Accueil : la carte « Saison » et l’alerte « Ta série est en danger » ne se chevauchent plus dans le bloc Jeux et entraînement.
+- Test v10.25.
+
 ## Version 10.24.0
 
 - HGGSP au niveau ST2S : `js/mat-hggsp-programme.js` ajoute 11 chapitres de 20 questions expliquées, soit 220 questions. La matière passe de 60 à 280 questions.

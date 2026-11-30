@@ -65,7 +65,7 @@
     return d ? { key:'eaf:d' + d.idx, sorte:'dissertation', titre:'Dissertation — « ' + d.oeuvre + ' »', sujet:d.sujet, texteSujet:'', oeuvre:d.auteur + ', « ' + d.oeuvre + ' » — parcours « ' + d.parcours + ' »', cles, titreOeuvre:d.oeuvre }
       : { key:'eaf:c' + S.com.idx, sorte:'commentaire', titre:'Commentaire — « ' + S.com.titre + ' »', sujet:'Vous commenterez ce texte (objet d’étude : ' + S.com.objet + ').', texteSujet:'« ' + S.com.titre + ' »\n' + S.com.texte, oeuvre:'', cles:'', titreOeuvre:'' };
   }
-  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle', msgn:'Tle', droiteco:'Tle', i2d:'Tle', pcm:'Tle', spemaths:'Tle', spepc:'Tle', spesvt:'Tle' }, COURTS = ['redaction', 'developpement'];
+  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', hlp:'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle', msgn:'Tle', droiteco:'Tle', i2d:'Tle', pcm:'Tle', spemaths:'Tle', spepc:'Tle', spesvt:'Tle', spensi:'Tle', nsiprat:'Tle' }, COURTS = ['redaction', 'developpement'];
   // v7.8 : les autres écrits d'examen (rédaction du brevet, développement construit d'histoire-géo, dissertation de philosophie).
   function depuisEcrit(ep, i){ const e = ep && ep.ecrits && ep.ecrits[+i]; if(!e) return null;
     return Object.assign({ key:'ecrit:' + e.key, sorte:e.sorte, genre:e.genre || '', titre:e.titre, sujet:e.sujet, texteSujet:e.texteSujet || '', oeuvre:'', cles:'', titreOeuvre:'', duree:e.duree || 240 }, e.corrige ? { corrige:e.corrige } : {}); }
@@ -88,6 +88,7 @@
     // v8.6 : SES, HGGSP (dissertation et étude critique) et note de synthèse du CRFPA.
     ses:{ mots:900, court:400, paras:5, connect:8, pages:'souvent 4 à 6 pages, soit environ 1 000 à 1 800 mots' },
     hggsp:{ mots:600, court:300, paras:4, connect:6, pages:'environ 2 heures de travail, soit 600 à 1 000 mots' },
+    hlp:{ mots:700, court:350, paras:4, connect:7, pages:'environ 2 heures de travail, soit 700 à 1 200 mots' },
     'hggsp-etude':{ mots:450, court:220, paras:3, connect:5, pages:'environ 2 heures de travail, soit 450 à 800 mots' },
     synthese:{ mots:600, court:300, paras:4, connect:6, pages:'pour ce dossier court, environ 600 à 1 000 mots (au CRFPA : quatre pages au plus)' },
     // v10.10 : ST2S — épreuve de STSS (réponses rédigées aux questions d’un dossier) et partie biologie de CBPH (cas clinique).
@@ -99,13 +100,15 @@
     i2d:{ mots:450, court:220, paras:6, connect:4, pages:'environ 450 à 800 mots : une réponse justifiée par question, calculs posés avec les unités' },
     pcm:{ mots:300, court:150, paras:6, connect:3, pages:'des réponses courtes mais rédigées : formule, application numérique, résultat avec unité, phrase de conclusion' },
     spemaths:{ mots:500, court:250, paras:10, connect:6, pages:'en 4 heures, une réponse justifiée par question : définitions et théorèmes cités, calculs détaillés, conclusion' },
+    nsiprat:{ mots:150, court:80, paras:6, connect:2, pages:'ton programme final, recopié depuis l’éditeur Python, avec ses tests' },
+    spensi:{ mots:450, court:220, paras:12, connect:4, pages:'une réponse par question : requêtes SQL, code Python indenté, traces et justifications courtes' },
     spepc:{ mots:450, court:220, paras:9, connect:5, pages:'une réponse rédigée par question : formule littérale, application numérique, résultat avec unité, phrase de conclusion' },
     spesvt:{ mots:600, court:300, paras:7, connect:6, pages:'exercice 1 : une synthèse construite (introduction, paragraphes, conclusion, schéma) ; exercice 2 : une réponse par question appuyée sur les documents' }
   };
   const AUTEURS = /\b(Platon|Socrate|Aristote|Épicure|Épictète|Sénèque|Marc Aurèle|Augustin|Thomas d[’']Aquin|Montaigne|Machiavel|Descartes|Pascal|Spinoza|Hobbes|Locke|Leibniz|Hume|Rousseau|Voltaire|Diderot|Kant|Hegel|Marx|Nietzsche|Schopenhauer|Kierkegaard|Freud|Bergson|Alain|Husserl|Heidegger|Sartre|Beauvoir|Camus|Arendt|Merleau-Ponty|Levinas|Weil|Lévi-Strauss|Foucault|Bachelard|Popper|Rawls|Jonas|Tocqueville|Mill|Durkheim|Weber)\b/gu;
   function analyser(x){
     const t = String(x.texte || ''), mots = (t.match(/[\p{L}\p{N}’'-]+/gu) || []).length, so = PROFILS[x.sorte] ? x.sorte : 'commentaire', P = PROFILS[so];
-    const com = so === 'commentaire', bac = ['commentaire', 'dissertation', 'philo', 'ses', 'hggsp'].includes(so), synth = so === 'synthese';
+    const com = so === 'commentaire', bac = ['commentaire', 'dissertation', 'philo', 'ses', 'hggsp', 'hlp'].includes(so), synth = so === 'synthese';
     const paras = t.split(/\n\s*\n/).map(p => p.trim()).filter(p => p.length > 30);
     const blocs = paras.length >= 2 ? paras : t.split(/\n+/).map(p => p.trim()).filter(p => p.length > 30);
     const intro = blocs[0] || '', concl = blocs.length > 1 ? blocs[blocs.length - 1] : '';
@@ -152,6 +155,12 @@
       v(compte(t, /\b(\d+[,.]?\d*\s?(%|€|euros?|millions?|milliards?|points?)|en (19|20)\d{2})\b/giu) >= 2, 'Exemples chiffrés', 'Tu appuies ton raisonnement sur des données chiffrées et datées.', 'En SES, un argument se prouve : donne des données chiffrées et datées (taux, montants, évolutions), comme celles d’un dossier documentaire.');
       v(compte(t, /\b(mécanisme|effet|entraîne|provoque|conduit à|se traduit par|par conséquent|donc|ce qui|en effet)\b/giu) >= 5, 'Mécanismes expliqués', 'Tu expliques des enchaînements de causes et d’effets.', 'Explique les mécanismes pas à pas : « A entraîne B, ce qui provoque C ». C’est le cœur d’une dissertation de SES.');
       v(compte(t, /\b(Smith|Ricardo|Schumpeter|Keynes|Solow|Romer|Durkheim|Weber|Marx|Bourdieu|Boudon|Lipset|Akerlof|Krugman|Friedman|Phillips|Okun|Piketty|Goldthorpe)\b/gu) >= 1, 'Auteurs et théories', 'Tu mobilises des auteurs ou des théories du programme.', 'Cite au moins un auteur ou une théorie du programme (Schumpeter, Keynes, Ricardo, Bourdieu…) et explique ce qu’il apporte.'); }
+    // v10.25 : HLP. L'essai mobilise les deux disciplines : des auteurs de littérature et de philosophie, avec des œuvres précises.
+    if(so === 'hlp'){
+      const lit = compte(t, /\b(Montaigne|Rabelais|Molière|Racine|La Fontaine|La Bruyère|Voltaire|Diderot|Montesquieu|Rousseau|Chateaubriand|Lamartine|Musset|Hugo|Balzac|Stendhal|Flaubert|Baudelaire|Verlaine|Rimbaud|Nerval|Maupassant|Zola|Proust|Apollinaire|Breton|Kafka|Camus|Beauvoir|Duras|Sarraute|Perec|Ernaux|Levi|Antelme|Delbo|Barbusse|Céline|Shelley|Huxley|Orwell|Wilde|Stevenson|Goethe|Pessoa)\b/gu),
+        phi = compte(t, /\b(Platon|Aristote|Socrate|Pascal|Descartes|Spinoza|Locke|Hume|Kant|Hegel|Nietzsche|Freud|Sartre|Arendt|Benjamin|Jonas|Anders|Bergson|Canguilhem|Heidegger|Condorcet|Bourdieu|Gorgias|Cicéron|Quintilien)\b/gu);
+      v(lit >= 2 && phi >= 2, 'Références littéraires et philosophiques (' + lit + ' + ' + phi + ')', 'Tu croises auteurs littéraires et philosophes.', 'En HLP, l’essai attend des références des deux disciplines : au moins deux écrivains et deux philosophes, avec des œuvres précises et expliquées.');
+      v(compte(t, /\b(cependant|pourtant|toutefois|néanmoins|mais|en revanche|objection|on pourrait objecter|à l[’']inverse)\b/giu) >= 3, 'Réflexion nuancée', 'Ta réflexion envisage des objections.', 'Un essai n’est pas un catalogue : confronte des positions (« on pourrait objecter que… », « pourtant… ») avant de conclure.'); }
     if(so === 'hggsp' || so === 'hggsp-etude'){ const dates = compte(t, /\b(1[0-9]{3}|20[0-9]{2})\b/g);
       v(dates >= (so === 'hggsp' ? 4 : 2), 'Dates et repères (' + dates + ')', 'Tu situes précisément les faits dans le temps.', 'Ancre ta copie dans des repères précis : dates, événements, acteurs. En HGGSP, une idée sans repère reste une opinion.'); }
     if(so === 'hggsp-etude'){
@@ -166,11 +175,11 @@
     // des chiffres avec leurs unités, le vocabulaire du programme, un raisonnement en étapes.
     // v10.18 : STMG et STI2D. Mêmes exigences de base que la ST2S (toutes les questions, des calculs avec leurs unités),
     // plus ce que chaque correcteur attend : notions de gestion, démarche juridique en étapes, chaînes d'énergie et d'information, formules.
-    if(['msgn', 'droiteco', 'i2d', 'pcm', 'spemaths', 'spepc'].includes(so)){
+    if(['msgn', 'droiteco', 'i2d', 'pcm', 'spemaths', 'spepc', 'spensi', 'nsiprat'].includes(so)){
       const nq = (String(x.texteSujet || '').match(/^\d+\.\s/gm) || []).length, rep = new Set((t.match(/^\s*(\d+)\s*[.)\-–]/gm) || []).map(s => s.replace(/\D/g, ''))).size;
       if(nq) v(rep >= nq, 'Toutes les questions traitées (' + rep + '/' + nq + ')', 'Chaque question a sa réponse, numérotée comme dans le sujet.', 'Numérote tes réponses comme le sujet (1., 2., 3.…) et ne laisse aucune question sans réponse : chaque question rapporte des points.');
       const chiffres = compte(t, /\d+(?:[,.]\d+)?\s?(%|€|euros?|points?|k?Wh|kWc|Wc|W|V|Ah|A|Ω|J|MJ|kg|g|mol|m\/s|km\/h|km|h|dm³|ans|salariés|réparations|millions?)(?![\p{L}])/giu);
-      if(so !== 'droiteco' && so !== 'spemaths') v(chiffres >= 4, 'Calculs avec leurs unités (' + chiffres + ')', 'Tes calculs sont posés et tes résultats ont une unité.', 'Pose chaque calcul (formule, application numérique, résultat) et écris toujours l’unité : €, %, Wh, kg, J, Ω… Un résultat sans unité perd des points.');
+      if(so !== 'droiteco' && so !== 'spemaths' && so !== 'spensi' && so !== 'nsiprat') v(chiffres >= 4, 'Calculs avec leurs unités (' + chiffres + ')', 'Tes calculs sont posés et tes résultats ont une unité.', 'Pose chaque calcul (formule, application numérique, résultat) et écris toujours l’unité : €, %, Wh, kg, J, Ω… Un résultat sans unité perd des points.');
       if(so === 'msgn'){ const n = compte(t, /\b(finalités?|gouvernance|diagnostic|forces?|faiblesses?|opportunités?|menaces?|stratégie|marge|seuil de rentabilité|charges? fixes?|amortissement|taux|indicateurs?|RGPD|données personnelles|minimisation|motivation|style de direction|part de marché|PGI|système d[’']information|sauvegarde|cybersécurité)\b/giu);
         v(n >= 8, 'Notions de gestion (' + n + ')', 'Tu emploies le vocabulaire précis du management et de la gestion.', 'Utilise les notions du programme : finalité, gouvernance, diagnostic, stratégie, marge, seuil de rentabilité, RGPD, PGI… et relie-les à la situation.');
         v(compte(t, /\b(doc(?:ument)?\.?\s*n?°?\s*\d)/giu) >= 3, 'Références aux documents', 'Tu appuies tes réponses sur les documents.', 'Justifie avec les documents : « (doc. 2) », « d’après le document 4 ». Une réponse sans preuve tirée du dossier reste fragile.'); }
@@ -185,6 +194,13 @@
       // v10.22 : spécialités maths et physique-chimie : formules posées, justifications nommées (théorème, propriété, loi).
       if(so === 'spemaths'){ v(compte(t, /=/g) >= 10, 'Calculs détaillés', 'Tes calculs sont posés étape par étape.', 'Détaille chaque calcul : l’égalité de départ, les étapes, puis le résultat encadré.');
         v(compte(t, /\b(d[’']après|car|donc|or|on en déduit|théorème|propriété|par récurrence|par croissances comparées|formule)\b/giu) >= 8, 'Justifications', 'Tu justifies chaque étape.', 'Justifie : « d’après le théorème… », « or… donc… ». Un résultat juste sans justification ne rapporte pas tous les points.'); }
+      // v10.26 : NSI : du vrai code (def, return, requêtes SQL) et des justifications de complexité ou de choix.
+      // v10.27 : partie pratique de NSI : des fonctions complètes et des tests assert.
+      if(so === 'nsiprat'){ v(compte(t, /\bdef\s+\w+\s*\(/g) >= 2 && compte(t, /\breturn\b/g) >= 2, 'Fonctions Python écrites', 'Tu recopies des fonctions complètes, avec def et return.', 'Recopie ton programme final : chaque fonction avec def, un corps indenté et un return.');
+        v(compte(t, /\bassert\b/g) >= 4, 'Tests (' + compte(t, /\bassert\b/g) + ' assert)', 'Tu vérifies ton code avec des tests.', 'Ajoute des tests assert, dont des cas limites (liste vide, un seul élément, valeur absente) : le jour J, l’examinateur regarde aussi comment tu testes.'); }
+      if(so === 'spensi'){ v(compte(t, /\bdef\s+\w+\s*\(/g) >= 2 && compte(t, /\breturn\b/g) >= 2, 'Fonctions Python écrites', 'Tu écris de vraies fonctions, avec def et return.', 'Les questions de code attendent une fonction complète : def nom(paramètres):, un corps indenté et un return (pas un print).');
+        v(compte(t, /\b(SELECT|INSERT|UPDATE|DELETE|FROM|WHERE|JOIN|ORDER BY|COUNT)\b/g) >= 3 || !/\bSQL|SELECT|requête\b/i.test(String(x.texteSujet || '')), 'Requêtes SQL', 'Tes requêtes utilisent les bons mots-clés.', 'Écris les requêtes complètes : SELECT … FROM … WHERE … (JOIN … ON … si plusieurs tables).');
+        v(compte(t, /\b(O\(|complexité|linéaire|logarithmique|quadratique|car|donc|parce que)\b/giu) >= 4, 'Justifications', 'Tu justifies tes réponses (complexité, choix de structure).', 'Justifie : « car chaque élément est visité une fois, donc O(n) ». Une réponse sans justification rapporte peu.'); }
       if(so === 'spepc') v(compte(t, /=/g) >= 8, 'Formules et applications numériques', 'Tu écris les formules avant de calculer.', 'Écris la formule littérale, puis l’application numérique, puis le résultat avec son unité et le bon nombre de chiffres significatifs.');
       if(so === 'pcm') v(compte(t, /=/g) >= 6, 'Formules et applications numériques', 'Tu écris les formules avant de calculer.', 'Écris la formule littérale (Ec = ½ m v², n = m ÷ M…), puis l’application numérique, puis le résultat avec son unité.');
     }
@@ -294,6 +310,7 @@
     developpement:{ sur:20, l:[['Je réponds exactement à la question posée', 5], ['Je cite des connaissances précises : dates, acteurs, lieux', 6], ['Mon texte est organisé : introduction, paragraphes, conclusion', 5]].concat(LANGUE) },
     commentaire:{ sur:20, l:[['Mon introduction présente le texte, pose une problématique et annonce le plan', 3], ['Mon plan répond à la problématique et progresse', 4], ['J’analyse des citations précises (procédé → effet → interprétation)', 6], ['Ma conclusion répond à la problématique et ouvre', 3]].concat(LANGUE) },
     dissertation:{ sur:20, l:[['J’analyse les termes du sujet et pose une problématique', 3], ['Mon plan est logique et progressif', 4], ['Chaque argument s’appuie sur un exemple précis de l’œuvre', 6], ['J’utilise le parcours et ma culture littéraire', 3]].concat(LANGUE) },
+    hlp:{ sur:10, l:[['Je reformule la question et pose un problème', 2], ['Ma réflexion est organisée et progresse', 2], ['Je mobilise des références littéraires et philosophiques précises', 3], ['Ma conclusion prend position', 1], ['Langue correcte et vocabulaire précis', 2]] },
     philo:{ sur:20, l:[['Je définis les notions et formule le problème', 4], ['Ma réflexion progresse en étapes (thèse, objection, dépassement)', 5], ['J’appuie mes idées sur des auteurs et des exemples analysés', 5], ['Ma conclusion répond clairement à la question', 2]].concat(LANGUE) }
   };
   function grilleHtml(x){

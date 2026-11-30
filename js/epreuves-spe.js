@@ -184,7 +184,7 @@
     ['Dans l’épreuve, l’essai demande :', 'Une réponse argumentée et personnelle, appuyée sur des références', [['Le résumé du texte', 'Résumer ne suffit pas : il faut réfléchir à la question posée.'], ['Une liste de citations', 'Les citations doivent servir un raisonnement.']], 'Interprétation du texte, puis essai.']
   ];
 
-  // ═══════════════ NSI (3 h 30 : 3 exercices, 6 + 6 + 8) ═══════════════
+  // ═══════════════ NSI (partie écrite 3 h 30 : 3 exercices indépendants ; partie pratique 1 h à part) ═══════════════
   function nsiSQL(r){
     const noms = ['Margherita', 'Reine', 'Quatre fromages', 'Calzone', 'Végétarienne'], prix = noms.map(() => ent(r, 8, 15)), seuil = ent(r, 10, 13);
     const sel = noms.filter((n, i) => prix[i] < seuil), moy = prix.reduce((t, x) => t + x, 0) / prix.length;
@@ -298,6 +298,17 @@
     'L’environnement, un enjeu des relations internationales depuis 1972.',
     'Le cyberespace, entre conflictualité et coopération.'
   ];
+  // v10.25 : essais de HLP (l'une des deux questions du jour J, dans l'autre discipline que l'interprétation), un par thème de terminale.
+  const HLP_ESSAIS = [
+    ['philosophique', 'L’éducation peut-elle rendre libre ?'],
+    ['littéraire', 'La littérature permet-elle d’exprimer ce que l’on ressent ?'],
+    ['philosophique', 'Peut-on se connaître soi-même ?'],
+    ['littéraire', 'Créer, est-ce nécessairement rompre avec le passé ?'],
+    ['philosophique', 'La violence peut-elle faire avancer l’histoire ?'],
+    ['littéraire', 'La littérature peut-elle dire l’expérience de la violence extrême ?'],
+    ['philosophique', 'Faut-il fixer des limites au progrès technique ?'],
+    ['littéraire', 'Écrire sur soi, est-ce se transformer ?']
+  ];
   // Études critiques : textes officiels historiques, extraits exacts et courts.
   const HGGSP_ETUDES = [
     { titre:'La déclaration Schuman (9 mai 1950)',
@@ -334,11 +345,15 @@
         return [{ key:'hggsp:d' + HGGSP_DISS.indexOf(d), sorte:'hggsp', titre:'Dissertation de HGGSP', sujet:d, duree:120 },
           { key:'hggsp:e' + HGGSP_ETUDES.indexOf(e), sorte:'hggsp-etude', titre:'Étude critique de document — ' + e.titre, sujet:e.consigne, texteSujet:e.doc, duree:120 }]; },
       nonNote:'Au choix aussi, sur papier : « Construire les mémoires des génocides » ou « Le rapport des États-Unis à l’environnement ». La dissertation et l’étude critique se rédigent aussi dans l’appli.' },
-    'spe-hlp':{ titre:'Spécialité HLP', duree:'4 h', officiel:'Interprétation (10 pts) + essai (10 pts)',
+    'spe-hlp':{ titre:'Spécialité HLP', duree:'4 h', officiel:'Un texte sur un thème du programme de terminale (tout le programme est évaluable) : interprétation littéraire ou philosophique (10 pts) + essai dans l’autre discipline (10 pts)',
       faire:r => [exoQS('Repères et méthode', 20, 'Thèmes de terminale : « La recherche de soi » et « L’humanité en question ».', HLP, r, 7)], matiere:'francais',
-      nonNote:'Essai sur papier, par exemple : « La littérature et les arts peuvent-ils se passer de la sensibilité ? »' },
-    'spe-nsi':{ titre:'Spécialité NSI', duree:'3 h 30', officiel:'3 exercices (6 + 6 + 8 points), calculatrice interdite',
-      faire:r => [nsiSQL(r), nsiPython(r), nsiReseaux(r)], matiere:'maths' },
+      // v10.25 : l'essai se rédige aussi dans l'appli, avec vérification, grille et corrigé.
+      ecrits:r => { const e = un(r, HLP_ESSAIS);
+        return [{ key:'hlp:e' + HLP_ESSAIS.indexOf(e), sorte:'hlp', titre:'Essai ' + e[0] + ' de HLP', sujet:e[1], duree:120 }]; },
+      nonNote:'L’interprétation porte sur le texte du jour : entraîne-toi sur les annales officielles. L’essai se rédige aussi dans l’appli.' },
+    'spe-nsi':{ titre:'Spécialité NSI', duree:'3 h 30', officiel:'Partie écrite : 3 h 30, trois exercices indépendants, sur 20 (coefficient 0,75) · partie pratique : 1 h sur ordinateur, sur 20 (coefficient 0,25) ; tout le programme de terminale',
+      faire:r => [nsiSQL(r), nsiPython(r), nsiReseaux(r)], ecrits:r => sujetsSpe('spensi', r).concat(sujetsSpe('nsiprat', r)), matiere:'maths',
+      nonNote:'La partie pratique (1 h sur ordinateur, 25 % de la note) se passe à part : un sujet d’entraînement est proposé ci-dessous, à programmer dans un éditeur Python puis à recopier.' },
     'spe-si':{ titre:'Spécialité sciences de l’ingénieur', duree:'3 h 30 (2 h 30 de SI + 1 h de sciences physiques)', officiel:'SI 20 pts (coef. 8) + sciences physiques 20 pts (coef. 4)',
       faire:r => [siCatamaran(r), siPhysique(r)], matiere:'physique' },
     'spe-llcer':{ titre:'Spécialité LLCER anglais', duree:'3 h 30', officiel:'Synthèse en anglais (16 pts) + traduction (4 pts)',

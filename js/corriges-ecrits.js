@@ -332,7 +332,52 @@
       ['III. Des tentatives de coopération et de régulation.', 'A. Convention de Budapest (2001).', 'B. Règles européennes : RGPD (2018).', 'C. Agences nationales : ANSSI (2009), Viginum (2021).'],
       'Stuxnet (2010), Budapest (2001), RGPD (2018), ANSSI (2009).')]
   ];
-  const TABLES = { hggsp:HGGSP, ses:SES, redaction:REDACTION, developpement:DEVELOPPEMENT, commentaire:COMMENTAIRE, dissertation:DISSERTATION, philo:PHILO };
+  // ═════════ HLP — ESSAIS (v10.25) ═════════
+  // Pistes de corrigé : l'essai de HLP vaut 10 points ; on attend une réflexion personnelle nourrie de références des deux disciplines.
+  const hl = (pb, I, II, III, refs) => [['Analyse du sujet et problématique', [pb]], ['I.', I], ['II.', II], ['III.', III], ['Ce qui rapporte des points', ['Une question reformulée et un problème posé dès l’introduction.', 'Des références précises et expliquées, en littérature ET en philosophie : ' + refs, 'Une conclusion qui prend position ; la langue compte dans la note.']]];
+  const HLP = [
+    ['l education peut-elle rendre libre', hl('Définir éducation (transmission de savoirs, de valeurs, formation du jugement) et liberté (autonomie, pouvoir de penser par soi-même). Problème : ce qui vient des autres peut-il rendre autonome ?',
+      ['Oui : l’éducation donne les moyens de la liberté. Kant : les Lumières, c’est oser penser par soi-même. Condorcet : un peuple instruit peut être libre.'],
+      ['Mais elle peut conformer et reproduire : Bourdieu (Les Héritiers), l’éducation brutale de Vallès (L’Enfant), la condition féminine transmise selon Beauvoir.'],
+      ['Elle libère si elle transmet un monde que l’élève pourra renouveler (Arendt) et si l’élève s’en saisit : Julien Sorel, Rastignac, les transfuges (Ernaux).'],
+      'Kant, Condorcet, Arendt, Bourdieu ; Rousseau (Émile), Stendhal, Balzac, Vallès, Beauvoir, Ernaux.')],
+    ['la litterature permet-elle d exprimer ce que l on ressent', hl('Définir exprimer (rendre extérieur, donner forme) et ressentir (émotions, sensations). Problème : les mots trahissent-ils l’intime ou lui donnent-ils forme ?',
+      ['Oui : le lyrisme romantique dit les émotions (Lamartine, « Le Lac » ; Musset ; Hugo, Les Contemplations).'],
+      ['Mais le langage reste général et l’intime résiste aux mots ; Pascal : « le cœur a ses raisons… » ; Baudelaire doit inventer des images pour le spleen.'],
+      ['La littérature ne se contente pas d’exprimer : elle crée et partage l’émotion (correspondances, mémoire involontaire chez Proust), elle éduque la sensibilité du lecteur (Hume, Kant).'],
+      'Lamartine, Musset, Hugo, Baudelaire, Verlaine, Proust ; Pascal, Hume, Kant, Spinoza.')],
+    ['peut-on se connaitre soi-meme', hl('Définir se connaître (savoir ce qu’on est, ses désirs, son identité). Problème : le sujet qui connaît peut-il être son propre objet ?',
+      ['Oui par l’introspection et l’écriture : « Connais-toi toi-même », Montaigne (« Je suis moi-même la matière de mon livre »), Rousseau (Les Confessions).'],
+      ['Mais le moi échappe : Hume (faisceau de perceptions), Freud (l’inconscient), les doubles (Rimbaud, Stevenson, Maupassant).'],
+      ['Se connaître est une tâche jamais finie, qui passe par les actes (Sartre) et par l’écriture qui transforme (Proust, autofiction).'],
+      'Socrate, Locke, Hume, Freud, Sartre ; Montaigne, Rousseau, Rimbaud, Proust, Sarraute, Perec.')],
+    ['creer, est-ce necessairement rompre avec le passe', hl('Définir créer (faire exister du nouveau) et rompre (refuser les modèles). Problème : la nouveauté exige-t-elle de tout rejeter ?',
+      ['Les avant-gardes rompent : Rimbaud (« Il faut être absolument moderne »), futurisme, Dada, ready-made de Duchamp, Ionesco et Beckett.'],
+      ['Mais toute création s’appuie sur une tradition : réécritures, Picasso reprenant Velázquez, contraintes de l’Oulipo héritées des formes anciennes.'],
+      ['Créer, c’est transformer l’héritage : Klee (l’art « rend visible »), Benjamin et Malraux sur la reproduction, débat actuel sur l’IA.'],
+      'Rimbaud, Apollinaire, Breton, Ionesco, Beckett, Perec ; Kant (le génie), Benjamin, Malraux, Klee.')],
+    ['la violence peut-elle faire avancer l histoire', hl('Définir violence (usage de la force contre autrui) et « faire avancer » (progrès). Problème : peut-on donner un sens au mal dans l’histoire ?',
+      ['Pour certains, le conflit est moteur : Kant (insociable sociabilité), Hegel (« rien de grand… sans passion »).'],
+      ['Mais la violence extrême du XXe siècle ne prouve aucun progrès : guerres mondiales (Valéry, Barbusse), génocides (Levi, Antelme), « banalité du mal » (Arendt), critique du progrès (Benjamin).'],
+      ['Ce qui fait avancer, c’est la limitation de la violence : droit (crime contre l’humanité), mémoire et témoignage, institutions (Freud).'],
+      'Kant, Hegel, Freud, Arendt, Benjamin ; Valéry, Barbusse, Remarque, Levi, Antelme, Camus.')],
+    ['la litterature peut-elle dire l experience de la violence extreme', hl('Définir violence extrême (guerres, camps, génocides) et « dire » (transmettre, représenter). Problème : peut-on dire l’indicible sans le trahir ?',
+      ['Le témoignage transmet : Levi (Si c’est un homme), Delbo, Antelme, Wiesel ; devoir de mémoire contre le négationnisme.'],
+      ['Mais les mots semblent impuissants : Adorno doute de la poésie après Auschwitz ; Duras et Resnais (« Tu n’as rien vu à Hiroshima »).'],
+      ['La littérature invente des formes : allégorie (Camus, La Peste), langue nouvelle (Céline), poésie (Celan), fiction et mémoire (Perec).'],
+      'Levi, Delbo, Antelme, Camus, Céline, Perec, Duras ; Adorno, Arendt, Benjamin.')],
+    ['faut-il fixer des limites au progres technique', hl('Définir progrès technique et limite (naturelle, morale, juridique). Problème : tout ce qui est possible est-il souhaitable ?',
+      ['La technique libère et fait la dignité de l’homme : Prométhée, Pic de la Mirandole, Descartes (« maîtres et possesseurs de la nature »).'],
+      ['Mais elle comporte des dangers : hybris, Frankenstein, dystopies (Huxley, Orwell), « honte prométhéenne » (Anders), transhumanisme.'],
+      ['Il faut des limites fondées sur la responsabilité : Jonas (générations futures), bioéthique, débats sur l’IA.'],
+      'Descartes, Jonas, Anders, Canguilhem ; Mary Shelley, Huxley, Orwell, Wells.')],
+    ['ecrire sur soi, est-ce se transformer', hl('Définir écrire sur soi (autobiographie, essai, journal, autofiction) et se transformer. Problème : l’écriture reflète-t-elle le moi ou le change-t-elle ?',
+      ['L’écriture vise d’abord à se montrer tel qu’on est : Rousseau (sincérité des Confessions), Montaigne (se peindre), pacte autobiographique (Lejeune).'],
+      ['Mais écrire, c’est choisir, oublier, inventer : mémoire trouée (Perec), voix critique (Sarraute), autofiction (Doubrovsky).'],
+      ['Le moi se découvre et se construit en s’écrivant : Proust (le temps retrouvé), Ernaux (écrire pour comprendre sa trajectoire) ; Sartre : on se fait par ses actes.'],
+      'Montaigne, Rousseau, Proust, Sarraute, Perec, Ernaux ; Locke, Hume, Sartre, Freud.')]
+  ];
+  const TABLES = { hggsp:HGGSP, hlp:HLP, ses:SES, redaction:REDACTION, developpement:DEVELOPPEMENT, commentaire:COMMENTAIRE, dissertation:DISSERTATION, philo:PHILO };
   // Retrouver le corrigé d'un écrit : on cherche la clé dans le sujet, le titre ou le titre de l'œuvre.
   function trouver(info){
     const l = info && TABLES[info.sorte]; if(!l) return null;
