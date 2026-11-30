@@ -147,7 +147,8 @@
     j.si = r; return r; };
   const virg = n => String(n).replace('.', ',');
 
-  M.cartes['matiere-ecran'].push(() => api().etatMatieres().derniere === ID ? '<div class="cartes-anglais">' + M.carte('si-examens', '', '🎓', api().esc(tx('🎓 Examens de la section internationale')).replace(/^🎓 /, ''), api().esc(tx('Brevet option internationale, BFI 2026 de A à Z, BFI blanc, contrôles'))) + '</div>' : '');
+  // v10.48 : brevet option internationale en 3e, BFI au lycée : la carte des examens n’apparaît qu’à partir de la 3e.
+  M.cartes['matiere-ecran'].push(() => api().etatMatieres().derniere === ID && ['3e', '2nde', '1re', 'Tle'].includes(api().etatMatieres().niveau) ? '<div class="cartes-anglais">' + M.carte('si-examens', '', '🎓', api().esc(tx('🎓 Examens de la section internationale')).replace(/^🎓 /, ''), api().esc(tx('Brevet option internationale, BFI 2026 de A à Z, BFI blanc, contrôles'))) + '</div>' : '');
 
   function hub(){
     const A = api(), esc = A.esc, e = etat(), MT = window.MATIERES, m = MT && MT.trouver(ID); if(!m) return A.matieresAccueil();

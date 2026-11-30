@@ -517,6 +517,6 @@
   // La carte apparaît dans les matières concernées, au lycée.
   const PROCHES = ['maths', 'mathematicien', 'physique', 'svt', 'nsi'];
   if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
-  M.cartes['matiere-ecran'].push(() => { const A = api(); if(!PROCHES.includes(A.etatMatieres().derniere)) return '';
+  M.cartes['matiere-ecran'].push(() => { const A = api(); const e = A.etatMatieres(); if(!PROCHES.includes(e.derniere) || (e.derniere !== 'mathematicien' && !['1re', 'Tle', 'Sup'].includes(e.niveau))) return '';   // v10.48 : spécialités, en 1re et en terminale seulement
     return '<div class="cartes-anglais">' + M.carte('spe-sujets', '', '🖊️', A.esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')).replace(/^🖊️ /, ''), A.esc(tx('Maths, physique-chimie, SVT et NSI : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.'))) + '</div>'; });
 })();

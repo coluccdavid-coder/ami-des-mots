@@ -7,6 +7,7 @@
   M.textes({
     '⏱️ Veille de contrôle': ['⏱️ Night-before-the-test', '⏱️ Víspera de examen', '⏱️ Vorabend der Arbeit', '⏱️ Vigilia della verifica', '⏱️ Véspera do teste'],
     '15 minutes chrono sur un chapitre, avec tes erreurs à revoir': ['15 minutes against the clock on one chapter, with your mistakes to review', '15 minutos cronometrados en un tema, con tus errores para repasar', '15 Minuten auf Zeit zu einem Kapitel, mit deinen Fehlern zum Wiederholen', '15 minuti a cronometro su un capitolo, con i tuoi errori da ripassare', '15 minutos cronometrados num capítulo, com os teus erros para rever'],
+    'Un contrôle demain ? Choisis la matière, puis le chapitre : 15 minutes chrono pour réviser, en commençant par tes erreurs.':['A test tomorrow? Pick the subject, then the chapter: 15 minutes against the clock to revise, starting with your mistakes.', '¿Un control mañana? Elige la asignatura y luego el tema: 15 minutos contrarreloj para repasar, empezando por tus errores.', 'Morgen eine Klassenarbeit? Wähle das Fach, dann das Kapitel: 15 Minuten gegen die Uhr zum Wiederholen, zuerst deine Fehler.', 'Una verifica domani? Scegli la materia, poi il capitolo: 15 minuti a cronometro per ripassare, partendo dai tuoi errori.', 'Um teste amanhã? Escolhe a disciplina e depois o capítulo: 15 minutos contra o relógio para rever, começando pelos teus erros.'],
     'Quelle matière demain ?': ['Which subject tomorrow?', '¿Qué asignatura mañana?', 'Welches Fach morgen?', 'Quale materia domani?', 'Que disciplina amanhã?'],
     'Quel chapitre ?': ['Which chapter?', '¿Qué tema?', 'Welches Kapitel?', 'Quale capitolo?', 'Que capítulo?'],
     'Tout le programme du niveau': ['The whole level', 'Todo el programa del nivel', 'Der ganze Stoff der Stufe', 'Tutto il programma del livello', 'Todo o programa do nível'],
@@ -26,8 +27,8 @@
     if(gb()){ const A = api(), esc = A.esc, niv = M.gb.etat().niveau, l = ENGLAND.LISTE.filter(m => ENGLAND.chapitres(m.id, niv).length);
       return A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran" lang="en"><h2>⏱️ Night before the test</h2><p class="pieges-intro">Which subject tomorrow? (' + esc(niv) + ')</p><div class="cartes-anglais">' +
         l.map(m => M.carte('veille-matiere', m.id, m.ic, esc(m.nom), '')).join('') + '</div></main>'); }
-    const A = api(), esc = A.esc, niv = A.etatMatieres().niveau, l = (window.MATIERES ? MATIERES.LISTE : []).filter(m => MATIERES.chapitres(m.id, niv).length);
-    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran"><h2>' + tx('⏱️ Veille de contrôle') + '</h2><p class="pieges-intro">' + tx('Quelle matière demain ?') + ' (' + esc(niv) + ')</p><div class="cartes-anglais">' +
+    const A = api(), esc = A.esc, niv = A.etatMatieres().niveau, l = (window.MATIERES ? MATIERES.LISTE : []).filter(m => !/^(it|es|de|us|pt|gb)-/.test(m.id) && !m.expert && MATIERES.chapitres(m.id, niv).length);   // v10.48 : seulement le programme français de la classe (les programmes étrangers ont leur propre écran)
+    A.poser(A.barre('matieres') + '<main class="coin-anglais matieres-ecran"><h2>' + tx('⏱️ Veille de contrôle') + '</h2><p class="pieges-intro">' + tx('Un contrôle demain ? Choisis la matière, puis le chapitre : 15 minutes chrono pour réviser, en commençant par tes erreurs.') + '</p><p class="petit">' + tx('Quelle matière demain ?') + ' (' + esc(niv) + ')</p><div class="cartes-anglais">' +
       (window.MATHS ? M.carte('veille-matiere', 'maths', '🔢', 'Maths', '') : '') +
       l.map(m => M.carte('veille-matiere', m.id, m.ic, esc(m.nom), '')).join('') + '</div></main>');
   }
