@@ -2238,3 +2238,5 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .cahier-photo figcaption{ font-size:.85rem; margin-top:4px; }
 .cahier-photo-grande{ position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.9); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:12px; }
 .cahier-photo-grande img{ max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; }
+/* v10.66 : vanne de Plumo quand on choisit la lecture renforcée. */
+.cahier-vanne:not(:empty){ margin:10px 0; padding:10px 14px; border-radius:14px; background:rgba(255,214,102,.12); border:1px solid rgba(255,214,102,.35); color:#ffe8a8; font-weight:700; }

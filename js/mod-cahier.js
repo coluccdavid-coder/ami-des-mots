@@ -78,6 +78,19 @@
     'Texte recopié et {0} fiche(s) ajoutée(s) : relis, corrige si besoin, puis enregistre.':['Text copied and {0} card(s) added: read it again, correct it if needed, then save.', 'Texto copiado y {0} ficha(s) añadida(s): revísalo, corrige si hace falta y guarda.', 'Text abgeschrieben und {0} Karte(n) hinzugefügt: lies nach, korrigiere bei Bedarf und speichere dann.', 'Testo copiato e {0} scheda/e aggiunta/e: rileggi, correggi se serve, poi salva.', 'Texto copiado e {0} ficha(s) adicionada(s): revê, corrige se for preciso e depois guarda.'],
     'Les photos ne sont pas lisibles. Reprends chaque page bien droite, nette et éclairée.':['The photos are not readable. Take each page again, straight, sharp and well lit.', 'Las fotos no se pueden leer. Vuelve a fotografiar cada página bien recta, nítida e iluminada.', 'Die Fotos sind nicht lesbar. Fotografiere jede Seite noch einmal gerade, scharf und gut beleuchtet.', 'Le foto non sono leggibili. Rifotografa ogni pagina ben dritta, nitida e illuminata.', 'As fotos não estão legíveis. Volta a fotografar cada página bem direita, nítida e iluminada.'],
     // v10.62 : lecture par lots de 2 pages, raison précise en cas d'échec.
+    // v10.66 : lecture renforcée et vannes de Plumo sur l'écriture.
+    'Lecture renforcée : limite du jour atteinte. Utilise la lecture normale, ou réessaie demain.':['Enhanced reading: daily limit reached. Use normal reading, or try again tomorrow.', 'Lectura reforzada: límite del día alcanzado. Usa la lectura normal o vuelve a intentarlo mañana.', 'Verstärktes Lesen: Tageslimit erreicht. Nutze das normale Lesen oder versuche es morgen wieder.', 'Lettura potenziata: limite del giorno raggiunto. Usa la lettura normale o riprova domani.', 'Leitura reforçada: limite do dia atingido. Usa a leitura normal ou tenta amanhã.'],
+    'Limite du jour atteinte pour la lecture des photos : réessaie demain.':['Daily limit reached for reading photos: try again tomorrow.', 'Límite del día alcanzado para leer fotos: vuelve a intentarlo mañana.', 'Tageslimit für das Lesen von Fotos erreicht: Versuche es morgen wieder.', 'Limite del giorno raggiunto per la lettura delle foto: riprova domani.', 'Limite do dia atingido para a leitura das fotos: tenta amanhã.'],
+    '🔍 Écriture difficile : lecture renforcée':['🔍 Hard-to-read writing: enhanced reading', '🔍 Letra difícil: lectura reforzada', '🔍 Schwer lesbare Schrift: verstärktes Lesen', '🔍 Scrittura difficile: lettura potenziata', '🔍 Letra difícil: leitura reforçada'],
+    'La lecture renforcée utilise une IA plus forte pour les écritures difficiles (pattes de mouche, abréviations, pages chargées) ; elle est plus lente et coûte une plume de plus par page.':['Enhanced reading uses a stronger AI for hard-to-read writing (scrawl, abbreviations, crowded pages); it is slower and costs one more feather per page.', 'La lectura reforzada usa una IA más potente para las letras difíciles (garabatos, abreviaturas, páginas cargadas); es más lenta y cuesta una pluma más por página.', 'Das verstärkte Lesen nutzt eine stärkere KI für schwer lesbare Schrift (Gekritzel, Abkürzungen, volle Seiten); es dauert länger und kostet eine Feder mehr pro Seite.', 'La lettura potenziata usa un’IA più forte per le scritture difficili (zampe di gallina, abbreviazioni, pagine piene); è più lenta e costa una piuma in più per pagina.', 'A leitura reforçada usa uma IA mais forte para letras difíceis (gatafunhos, abreviaturas, páginas cheias); é mais lenta e custa mais uma pena por página.'],
+    'La lecture renforcée utilise une IA plus forte pour les écritures difficiles (pattes de mouche, abréviations, pages chargées) ; elle est plus lente.':['Enhanced reading uses a stronger AI for hard-to-read writing (scrawl, abbreviations, crowded pages); it is slower.', 'La lectura reforzada usa una IA más potente para las letras difíciles (garabatos, abreviaturas, páginas cargadas); es más lenta.', 'Das verstärkte Lesen nutzt eine stärkere KI für schwer lesbare Schrift (Gekritzel, Abkürzungen, volle Seiten); es dauert länger.', 'La lettura potenziata usa un’IA più forte per le scritture difficili (zampe di gallina, abbreviazioni, pagine piene); è più lenta.', 'A leitura reforçada usa uma IA mais forte para letras difíceis (gatafunhos, abreviaturas, páginas cheias); é mais lenta.'],
+    'Tu écris tellement en pattes de mouche que je dois appeler l’expert… et l’expert, il coûte plus cher 🪰😄':['Your handwriting is such a scrawl that I have to call in the expert… and the expert costs more 🪰😄', 'Escribes con tantos garabatos que tengo que llamar al experto… y el experto cuesta más 🪰😄', 'Deine Schrift ist so ein Gekritzel, dass ich den Experten rufen muss … und der Experte kostet mehr 🪰😄', 'Scrivi così a zampe di gallina che devo chiamare l’esperto… e l’esperto costa di più 🪰😄', 'Escreves com tantos gatafunhos que tenho de chamar o especialista… e o especialista custa mais 🪰😄'],
+    'Pattes de mouche détectées 🪰 : j’envoie le spécialiste des hiéroglyphes, il facture un peu plus.':['Scrawl detected 🪰: I’m sending the hieroglyphics specialist, who charges a bit more.', 'Garabatos detectados 🪰: envío al especialista en jeroglíficos, que cobra un poco más.', 'Gekritzel entdeckt 🪰: Ich schicke den Hieroglyphen-Spezialisten, er verlangt etwas mehr.', 'Zampe di gallina rilevate 🪰: mando lo specialista dei geroglifici, costa un po’ di più.', 'Gatafunhos detetados 🪰: envio o especialista em hieróglifos, que cobra um pouco mais.'],
+    'Ton stylo a fait du roller sur la feuille 🛼 : lecture renforcée, tarif spécial gribouillis.':['Your pen went rollerskating across the page 🛼: enhanced reading, special scribble rate.', 'Tu bolígrafo se ha ido de patines por la hoja 🛼: lectura reforzada, tarifa especial garabatos.', 'Dein Stift ist über das Blatt Rollschuh gefahren 🛼: verstärktes Lesen, Sondertarif für Gekritzel.', 'La tua penna ha fatto i pattini sul foglio 🛼: lettura potenziata, tariffa speciale scarabocchi.', 'A tua caneta andou de patins pela folha 🛼: leitura reforçada, tarifa especial rabiscos.'],
+    'Pattes de mouche détectées 🪰 : j’envoie le spécialiste des hiéroglyphes.':['Scrawl detected 🪰: I’m sending the hieroglyphics specialist.', 'Garabatos detectados 🪰: envío al especialista en jeroglíficos.', 'Gekritzel entdeckt 🪰: Ich schicke den Hieroglyphen-Spezialisten.', 'Zampe di gallina rilevate 🪰: mando lo specialista dei geroglifici.', 'Gatafunhos detetados 🪰: envio o especialista em hieróglifos.'],
+    'Ton stylo a fait du roller sur la feuille 🛼 : je sors ma plus grosse loupe 🔍.':['Your pen went rollerskating across the page 🛼: I’m getting out my biggest magnifying glass 🔍.', 'Tu bolígrafo se ha ido de patines por la hoja 🛼: saco mi lupa más grande 🔍.', 'Dein Stift ist über das Blatt Rollschuh gefahren 🛼: Ich hole meine größte Lupe 🔍.', 'La tua penna ha fatto i pattini sul foglio 🛼: tiro fuori la mia lente più grande 🔍.', 'A tua caneta andou de patins pela folha 🛼: vou buscar a minha maior lupa 🔍.'],
+    'Cette écriture mérite un expert : il arrive avec ses lunettes de déchiffreur 🧐.':['This handwriting deserves an expert: here he comes with his decoding glasses 🧐.', 'Esta letra merece un experto: ya llega con sus gafas de descifrador 🧐.', 'Diese Schrift verdient einen Experten: Er kommt mit seiner Entzifferer-Brille 🧐.', 'Questa scrittura merita un esperto: arriva con i suoi occhiali da decifratore 🧐.', 'Esta letra merece um especialista: aí vem ele com os seus óculos de decifrador 🧐.'],
+    'Lecture de la page {0} sur {1}… (jusqu’à une minute par page)':['Reading page {0} of {1}… (up to a minute per page)', 'Leyendo la página {0} de {1}… (hasta un minuto por página)', 'Seite {0} von {1} wird gelesen … (bis zu einer Minute pro Seite)', 'Lettura della pagina {0} su {1}… (fino a un minuto per pagina)', 'A ler a página {0} de {1}… (até um minuto por página)'],
     'Lecture des pages {0} à {1} sur {2}… (jusqu’à une minute par lot)':['Reading pages {0} to {1} of {2}… (up to a minute per batch)', 'Leyendo las páginas {0} a {1} de {2}… (hasta un minuto por tanda)', 'Seiten {0} bis {1} von {2} werden gelesen … (bis zu einer Minute pro Durchgang)', 'Lettura delle pagine da {0} a {1} su {2}… (fino a un minuto per gruppo)', 'A ler as páginas {0} a {1} de {2}… (até um minuto por lote)'],
     'Le serveur du jeu ne répond pas : vérifie ta connexion, et ouvre le jeu depuis ami-des-mots.fr.':['The game’s server isn’t answering: check your connection, and open the game from ami-des-mots.fr.', 'El servidor del juego no responde: comprueba tu conexión y abre el juego desde ami-des-mots.fr.', 'Der Server des Spiels antwortet nicht: Prüfe deine Verbindung und öffne das Spiel über ami-des-mots.fr.', 'Il server del gioco non risponde: controlla la connessione e apri il gioco da ami-des-mots.fr.', 'O servidor do jogo não responde: verifica a ligação e abre o jogo a partir de ami-des-mots.fr.'],
     'Une photo est trop lourde pour le serveur : retire-la et reprends-la.':['A photo is too heavy for the server: remove it and take it again.', 'Una foto pesa demasiado para el servidor: quítala y vuelve a hacerla.', 'Ein Foto ist zu groß für den Server: Entferne es und nimm es neu auf.', 'Una foto è troppo pesante per il server: toglila e rifalla.', 'Uma foto é demasiado pesada para o servidor: retira-a e tira-a de novo.'],
@@ -118,8 +131,11 @@
   // ───── Questions sans IA ─────
   const melanger = l => { for(let i = l.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
   const NB = /(?<![\p{L}\p{N}])\d{1,4}(?:[.,]\d+)?(?![\p{L}\p{N}])/gu, PROPRE = /(?<=[\s’'(«-])[A-ZÀ-ÖØ-Þ][\p{L}’'-]{2,}/gu, LONG = /(?<![\p{L}’'])[\p{Ll}][\p{L}’'-]{7,}/gu;
-  const MOTS_VIDES = /^(cependant|pourtant|beaucoup|toujours|plusieurs|également|ensemble|notamment|lorsqu’il|lorsqu’elle|nouvelle|nouveaux|quelques)$/i;
-  function phrases(t){ return String(t || '').replace(/\r/g, '').split(/\n+|(?<=[.!?;])\s+/).map(s => s.trim()).filter(s => s.length >= 25 && s.length <= 320); }
+  const MOTS_VIDES = /^(cependant|pourtant|beaucoup|toujours|plusieurs|également|ensemble|notamment|lorsqu’il|lorsqu’elle|nouvelle|nouveaux|quelques|recopier|compléter|légender|souligner|expliquer|présenter|permettent|permettre|correspondant|correspondent)$/i;
+  // v10.64 : les consignes du professeur recopiées avec la leçon (« À FAIRE : recopier en dessous… », « à coller », « je vous remets… »)
+  // ne sont pas des connaissances : elles ne donnent jamais de question. Une phrase qui annonce une liste (finit par « : ») non plus.
+  const CONSIGNE = /(?<![\p{L}])(à faire|a faire|à coller|a coller|à recopier|recopie[rz]?|légende[rz]?|colorie[rz]?|collez|coller|je vous|vous remets|remets ici|bien le lire|ci-dessous|ci dessous|en dessous|exercice|consigne|devoirs? pour|à rendre|page \d+)(?![\p{L}])/iu;
+  function phrases(t){ return String(t || '').replace(/\r/g, '').split(/\n+|(?<=[.!?;])\s+/).map(s => s.trim()).filter(s => s.length >= 25 && s.length <= 320 && !CONSIGNE.test(s) && !/:\s*$/.test(s)); }
   function candidats(texte){ const c = { nb:new Set(), propre:new Set(), long:new Set() };
     for(const m of texte.matchAll(NB)) c.nb.add(m[0]); for(const m of texte.matchAll(PROPRE)) c.propre.add(m[0]); for(const m of texte.matchAll(LONG)) if(!MOTS_VIDES.test(m[0])) c.long.add(m[0]);
     return c; }
@@ -190,15 +206,17 @@
       : '<button class="cahier-photo-voir" data-a="cahier-photo-voir" data-v="' + i + '"><img src="data:' + esc(p.type) + ';base64,' + p.data + '" alt="' + esc(tx('Page {0}', i + 1)) + '"></button>') +
       '<figcaption>' + esc(tx('Page {0}', i + 1)) + ' <button class="petit-bouton" data-a="cahier-photo-suppr" data-v="' + i + '" aria-label="' + esc(tx('Retirer la page {0}', i + 1)) + '">✕</button></figcaption></figure>').join('');
     if(!ia) return; if(!photos.length){ ia.innerHTML = ''; return; }
-    const serveur = !!M.serveur('lecon-photo.php'), accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok()), cout = A.plumesActives && A.plumesActives() ? ' (' + (1 + photos.length) + ' 🪶)' : '';
+    const serveur = !!M.serveur('lecon-photo.php'), accord = !!(window.AMI_ACCORD && AMI_ACCORD.ok()), plumes = !!(A.plumesActives && A.plumesActives()), cout = plumes ? ' (' + (1 + photos.length) + ' 🪶)' : '', coutFort = plumes ? ' (' + (1 + 2 * photos.length) + ' 🪶)' : '';
     ia.innerHTML = !serveur ? '<p class="petit">' + esc(tx('La lecture des photos par l’IA sera disponible quand le jeu sera relié à son serveur. Tes photos restent gardées avec ta leçon.')) + '</p>'
       : !accord ? '<p class="petit">' + esc(tx('La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.')) + '</p>'
-      : '<div class="actions serrees"><button class="moyen" data-a="cahier-photos-lire">' + esc(tx('✨ Recopier le texte des photos (IA)')) + esc(cout) + '</button></div><p class="petit">🤖 ' + esc(tx('Les photos partent au serveur du jeu puis à l’IA (Anthropic), qui recopie le texte et propose des fiches. Rien n’est gardé. L’IA peut se tromper : relis avant d’enregistrer.')) + '</p>';
+      : '<div class="actions serrees"><button class="moyen" data-a="cahier-photos-lire">' + esc(tx('✨ Recopier le texte des photos (IA)')) + esc(cout) + '</button>' +
+        '<button class="moyen" data-a="cahier-photos-lire" data-v="fort">' + esc(tx('🔍 Écriture difficile : lecture renforcée')) + esc(coutFort) + '</button></div>' +
+        '<p class="petit">' + esc(tx('La lecture renforcée utilise une IA plus forte pour les écritures difficiles (pattes de mouche, abréviations, pages chargées) ; elle est plus lente' + (plumes ? ' et coûte une plume de plus par page.' : '.'))) + '</p><p id="cahier-photos-vanne" class="petit cahier-vanne" role="status"></p><p class="petit">🤖 ' + esc(tx('Les photos partent au serveur du jeu puis à l’IA (Anthropic), qui recopie le texte et propose des fiches. Rien n’est gardé. L’IA peut se tromper : relis avant d’enregistrer.')) + '</p>';
   }
   async function ajouterPhotos(liste){
     const etat = document.getElementById('cahier-photos-etat'), l = Array.from(liste || []); if(etat) etat.textContent = '';
     for(const f of l){ if(photos.length >= MAX_PHOTOS){ if(etat) etat.textContent = tx('8 photos au plus par leçon.'); break; }
-      try{ photos.push(await M.devoirs.convertir(f)); if(etat) etat.textContent = ''; }catch(e){ if(etat) etat.textContent = M.devoirs.convertir.message ? M.devoirs.convertir.message(e) : tx('Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).'); } }
+      try{ photos.push(await M.devoirs.convertir(f, { max:2400 })); if(etat) etat.textContent = ''; }catch(e){ if(etat) etat.textContent = M.devoirs.convertir.message ? M.devoirs.convertir.message(e) : tx('Cette photo n’a pas pu être ajoutée (photo ou PDF de 4 Mo au plus).'); } }
     montrerPhotos();
   }
   function voirPhoto(i){ const p = photos[+i]; if(!p || p.type === 'application/pdf') return; const esc = api().esc, old = document.getElementById('cahier-photo-grande'); if(old) old.remove();
@@ -208,26 +226,53 @@
   // courte et rapide (8 pages d'un coup dépassaient la longueur de réponse permise). Le texte s'ajoute au fur et à mesure ;
   // si un lot échoue, ce qui a déjà été recopié est gardé et le message dit quelles pages restent, avec la raison.
   const LOT_PHOTOS = 2;
+  // v10.65 : une page de cahier manuscrite est envoyée en 3 bandes horizontales qui se chevauchent (haut, milieu, bas) :
+  // l'IA voit chaque morceau de l'écriture deux fois plus grand qu'avec la page entière, et lit beaucoup mieux.
+  // Une page à la fois dans ce cas. Si le découpage est impossible (PDF, page en largeur, navigateur sans canvas), la page part entière.
+  const BANDES = [[0, .38], [.31, .69], [.62, 1]];
+  async function bandes(p){
+    if(!p || p.type === 'application/pdf' || typeof document === 'undefined') return null;
+    // (jsdom, l'environnement des tests, n'a pas de canvas : on ne tente même pas.)
+    if(bandes.ok === undefined){ try{ const c = /jsdom/i.test((window.navigator || {}).userAgent || '') ? null : document.createElement('canvas'); if(!c) throw new Error('pas de canvas'); bandes.ok = !!(c.getContext && c.getContext('2d') && c.toDataURL); }catch(e){ bandes.ok = false; } }
+    if(!bandes.ok) return null;
+    try{
+      const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = 'data:' + p.type + ';base64,' + p.data; setTimeout(() => ko(new Error('delai')), 8000); });
+      const L = img.naturalWidth || img.width, H = img.naturalHeight || img.height; if(!L || !H || H < L * 1.15) return null;
+      const out = [];
+      for(const [a, b] of BANDES){ const y = Math.round(H * a), h = Math.round(H * (b - a)), k = Math.min(1, 1568 / Math.max(L, h)), c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(L * k)); c.height = Math.max(1, Math.round(h * k)); const g = c.getContext && c.getContext('2d'); if(!g) return null;
+        g.drawImage(img, 0, y, L, h, 0, 0, c.width, c.height); const d = (c.toDataURL('image/jpeg', .9).split(',')[1] || ''); if(d.length < 200) return null; out.push({ type:'image/jpeg', data:d }); }
+      return out;
+    }catch(e){ return null; }
+  }
   function raisonEchec(r){
-    return r.statut === 402 ? tx('Plus de plumes magiques : demande à un adulte (écran ✨ Plus).') : r.statut === 429 ? tx('Trop de demandes d’un coup : attends une minute.')
+    return r.statut === 402 ? tx('Plus de plumes magiques : demande à un adulte (écran ✨ Plus).')
+      : r.statut === 429 && r.d && r.d.erreur === 'quota_fort' ? tx('Lecture renforcée : limite du jour atteinte. Utilise la lecture normale, ou réessaie demain.')
+      : r.statut === 429 && r.d && r.d.erreur === 'quota' ? tx('Limite du jour atteinte pour la lecture des photos : réessaie demain.')
+      : r.statut === 429 ? tx('Trop de demandes d’un coup : attends une minute.')
       : r.statut === 403 && r.d && r.d.erreur === 'accord_parent' ? tx('La lecture des photos par l’IA doit d’abord être autorisée par un parent (Espace parents, aide aux devoirs). Tes photos restent quand même gardées avec ta leçon.')
       : r.statut === 0 ? tx('Le serveur du jeu ne répond pas : vérifie ta connexion, et ouvre le jeu depuis ami-des-mots.fr.')
       : r.statut === 413 || (r.d && r.d.erreur === 'fichier') ? tx('Une photo est trop lourde pour le serveur : retire-la et reprends-la.')
       : tx('La lecture des photos n’est pas disponible pour l’instant. Réessaie plus tard.') + ' (' + tx('code {0}', r.statut) + (r.d && r.d.erreur ? ' · ' + r.d.erreur : '') + (r.d && r.d.detail ? ' · ' + String(r.d.detail).slice(0, 80) : '') + ')';
   }
-  async function lirePhotos(){
+  // v10.66 : lecture renforcée, au choix de l'élève (IA plus forte, plus chère) ; Plumo taquine l'ÉCRITURE, jamais l'élève.
+  const VANNES_FORT = { plumes:['Tu écris tellement en pattes de mouche que je dois appeler l’expert… et l’expert, il coûte plus cher 🪰😄', 'Pattes de mouche détectées 🪰 : j’envoie le spécialiste des hiéroglyphes, il facture un peu plus.', 'Ton stylo a fait du roller sur la feuille 🛼 : lecture renforcée, tarif spécial gribouillis.'],
+    sans:['Pattes de mouche détectées 🪰 : j’envoie le spécialiste des hiéroglyphes.', 'Ton stylo a fait du roller sur la feuille 🛼 : je sors ma plus grosse loupe 🔍.', 'Cette écriture mérite un expert : il arrive avec ses lunettes de déchiffreur 🧐.'] };
+  async function lirePhotos(forte){
     const A = api(), etat = document.getElementById('cahier-photos-etat'), val = i => (document.getElementById(i) || {}).value || '';
     if(!photos.length || !(window.AMI_ACCORD && AMI_ACCORD.ok())) return montrerPhotos();
     const mat = val('cahier-matiere') || 'autre', e = A.etatMatieres(), n = photos.length, liste = photos.slice();
     const textes = [], nf = [], illisibles = []; let titre = '', echec = null, lues = 0;
-    for(let i = 0; i < n; i += LOT_PHOTOS){
-      const fin = Math.min(i + LOT_PHOTOS, n), z0 = document.getElementById('cahier-photos-etat') || etat;
-      if(z0) z0.textContent = n > LOT_PHOTOS ? tx('Lecture des pages {0} à {1} sur {2}… (jusqu’à une minute par lot)', i + 1, fin, n) : tx('Lecture des photos en cours… (jusqu’à une minute)');
-      const r = await M.envoyer('lecon-photo.php', Object.assign({ matiere:mat, nom_matiere:nomMatiere(mat), niveau:e.classe || e.niveau, fichiers:liste.slice(i, fin),
-        debut:i + 1, total:n, suite:i > 0, langue:A.base().ui || 'fr' }, window.AMI_ACCORD.corps(), A.codePlumes()));
-      if(!r.ok || !r.d){ echec = { r, debut:i + 1 }; break; }
+    if(forte){ const v = document.getElementById('cahier-photos-vanne'), pool = VANNES_FORT[A.plumesActives && A.plumesActives() ? 'plumes' : 'sans']; if(v) v.textContent = '🦉 ' + tx(pool[Math.floor(Math.random() * pool.length)]); }
+    for(let i = 0; i < n;){
+      const decoupe = await ((window.AMI_CAHIER && AMI_CAHIER.decouper) || bandes)(liste[i]), fin = decoupe ? i + 1 : Math.min(i + LOT_PHOTOS, n), z0 = document.getElementById('cahier-photos-etat') || etat;
+      if(z0) z0.textContent = n === 1 ? tx('Lecture des photos en cours… (jusqu’à une minute)') : fin === i + 1 ? tx('Lecture de la page {0} sur {1}… (jusqu’à une minute par page)', i + 1, n) : tx('Lecture des pages {0} à {1} sur {2}… (jusqu’à une minute par lot)', i + 1, fin, n);
+      const r = await M.envoyer('lecon-photo.php', Object.assign({ matiere:mat, nom_matiere:nomMatiere(mat), niveau:e.classe || e.niveau, fichiers:decoupe || liste.slice(i, fin),
+        bandes:decoupe ? decoupe.length : 1, debut:i + 1, total:n, suite:i > 0, forte:!!forte, langue:A.base().ui || 'fr' }, window.AMI_ACCORD.corps(), A.codePlumes()));
+      const debutLot = i; i = fin;
+      if(!r.ok || !r.d){ echec = { r, debut:debutLot + 1 }; break; }
       const d = r.d;
-      if(!d.lisible){ illisibles.push(i + 1 === fin ? String(fin) : (i + 1) + '-' + fin); continue; }
+      if(!d.lisible){ illisibles.push(debutLot + 1 === fin ? String(fin) : (debutLot + 1) + '-' + fin); continue; }
       lues = fin; if(!titre && d.titre) titre = String(d.titre);
       if(d.texte) textes.push(String(d.texte));
       for(const p of d.fiches || []) if(Array.isArray(p) && p[0] && p[1]) nf.push(String(p[0]).replace(/=/g, '-') + ' = ' + String(p[1]).replace(/=/g, '-'));
@@ -338,7 +383,7 @@
     'cahier-construire':() => { brouillon = null; construire(); }, 'cahier-lancer':v => lancer(v === 'ia' ? 'ia' : 'local'),
     'cahier-garder':() => garderControle(), 'cahier-refaire':v => refaire(v),
     'cahier-photo-suppr':v => { photos.splice(+v, 1); montrerPhotos(); }, 'cahier-photo-voir':v => voirPhoto(v),
-    'cahier-photo-fermer':() => { const g = document.getElementById('cahier-photo-grande'); if(g) g.remove(); }, 'cahier-photos-lire':() => lirePhotos()
+    'cahier-photo-fermer':() => { const g = document.getElementById('cahier-photo-grande'); if(g) g.remove(); }, 'cahier-photos-lire':v => lirePhotos(v === 'fort')
   });
-  window.AMI_CAHIER = { trous, fiches, questionsLocales, lireFiches, phrases, candidats, assembler, cahier, PHOTOS, photos:() => photos };
+  window.AMI_CAHIER = { decouper:bandes, trous, fiches, questionsLocales, lireFiches, phrases, candidats, assembler, cahier, PHOTOS, photos:() => photos };
 })();

@@ -5,6 +5,29 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.66 — lecture renforcée au choix, et Plumo taquine les pattes de mouche
+
+- **Photos de leçon** : deux boutons. « ✨ Recopier le texte des photos » (lecture normale) et « 🔍 Écriture difficile : lecture renforcée », qui utilise une IA plus forte (`anthropic_modele_lecon_fort`, `claude-opus-5-5` par défaut), plus lente, et coûte une plume de plus par page quand les plumes sont allumées (`lecon_photo_plumes_fort`).
+- Quand l'élève choisit la lecture renforcée, Plumo sort une vanne sur l'écriture (jamais sur l'élève) : « Tu écris tellement en pattes de mouche que je dois appeler l'expert… et l'expert, il coûte plus cher 🪰😄 ». Trois vannes avec plumes, trois sans, dans les 5 langues, toutes acceptées par le juge.
+- Serveur : la limite du jour compte maintenant des pages (`lecon_photo_pages_par_jour`, 60, remplace `lecon_photo_par_jour`) ; la lecture renforcée a sa propre limite (`lecon_photo_fort_par_jour`, 16 pages) parce que l'IA forte coûte plus cher à l'éditeur, même sans plumes. Messages clairs quand une limite du jour est atteinte. `etat.php` affiche `modele_lecon_fort`.
+- Tests v10.66 ; tests serveur : 107.
+
+## Version 10.65 — l'IA déchiffre mieux les cours manuscrits
+
+- **Photos de leçon** : les pages sont gardées en meilleure définition (2 400 px au lieu de 1 600) ; au moment de la lecture, chaque page en hauteur est découpée en 3 bandes horizontales qui se chevauchent (haut, milieu, bas) et envoyée seule : l'IA voit chaque morceau d'écriture environ deux fois plus grand. Repli sur la page entière (par lots de 2) pour un PDF, une page en largeur ou un navigateur sans canvas. Avancement « page 3 sur 8 ».
+- Consignes de lecture revues (`lecon-photo.php`) : écriture manuscrite lue mot par mot avec le vocabulaire du chapitre, abréviations de prise de notes développées (cell → cellule, ds → dans, réact° → réaction…), fautes évidentes des mots scientifiques corrigées, « [illisible] » seulement en dernier recours, schémas en légendes, tableaux ligne par ligne, feuilles collées et bilans compris, consignes du professeur et adresses web laissées de côté, rien d'inventé.
+- Le serveur compte les plumes par page (et non par bande). Nouveau réglage facultatif `anthropic_modele_lecon` (par exemple un modèle plus fort pour l'écriture manuscrite), affiché par `etat.php`.
+- Vérification d'une note : les photos de la copie sont aussi gardées en 2 400 px.
+- Tests v10.65 ; tests serveur : 105.
+
+## Version 10.64 — la vraie spécialité SVT de première, contrôles sans questions sur les consignes
+
+- `js/mat-svt-premiere.js` : 9 chapitres qui suivent le programme de spécialité de première (BO spécial n° 1 du 22 janvier 2019), 20 questions chacun (180 questions), avec pièges, vannes et explication : divisions cellulaires et réplication (mitose) ; mutations et variabilité génétique ; expression du patrimoine génétique (transcription, traduction) ; enzymes ; structure du globe ; dynamique de la lithosphère ; écosystèmes et services environnementaux ; variation génétique et santé ; système immunitaire.
+- `js/cours-fiches-svt-premiere.js` : une fiche de cours par chapitre (l'essentiel, un exemple corrigé pas à pas, la méthode, les pièges).
+- Questions traduites en anglais, espagnol et allemand (`js/mat-trad-en-svt-premiere.js`, `js/mat-trad-es-svt-premiere.js`, `js/mat-trad-de-svt-premiere.js`) ; noms des chapitres et des domaines dans les 5 langues.
+- Les chapitres entrent dans l'entraînement, les révisions, le coach et les contrôles par trimestre de première ; les anciens chapitres de 1re sont conservés. Test v10.64.
+- **Contrôle tiré d'une leçon photographiée** : les consignes du professeur recopiées avec la leçon (« À FAIRE : recopier en dessous… », « à coller », « je vous remets… », « légender ») ne donnent plus de questions ; une phrase qui annonce une liste (« … : ») non plus. L'IA ne recopie plus ces consignes en lisant les photos et ne pose plus de question dessus dans le contrôle par l'IA. Test v10.64 bis.
+
 ## Version 10.63 — erreurs du serveur expliquées, état du serveur, cases à cocher lisibles
 
 - **Serveur** : une erreur imprévue (base de données, fonction manquante, mémoire, délai) répond maintenant en JSON `{ erreur:'serveur', detail }` au lieu d'une page 500 vide. Le détail donne seulement le type d'erreur, son code (ex. SQLSTATE) et la ligne, jamais le message ni un réglage ; le message complet va dans le journal de l'hébergeur. L'appli l'affiche à la suite du code (« code 500 · serveur · PDOException 1045 @lib.php:42 »).

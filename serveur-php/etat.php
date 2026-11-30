@@ -11,6 +11,8 @@ $r = [
   'config' => true,
   'cle_ia' => ($cfg['anthropic_cle'] ?? '') !== '',
   'modele_devoirs' => (string) ($cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? '')),
+  'modele_lecon' => (string) ($cfg['anthropic_modele_lecon'] ?? ($cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? ''))),
+  'modele_lecon_fort' => (string) ($cfg['anthropic_modele_lecon_fort'] ?? 'claude-opus-5-5'),
   'curl' => function_exists('curl_init'),
   'mbstring' => function_exists('mb_substr'),
   'openssl' => function_exists('openssl_sign'),
