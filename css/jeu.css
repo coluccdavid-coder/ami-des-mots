@@ -2219,6 +2219,16 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .carnet-notes .note-puce{display:inline-flex;align-items:center;gap:4px;margin:2px 4px 2px 0;padding:2px 6px;border-radius:10px;background:rgba(255,255,255,.1)}
 .carnet-notes .formulaire-note{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:flex-end}
 .carnet-notes .formulaire-note label{display:flex;flex-direction:column;gap:2px}
+/* v10.74 : sur téléphone, le carnet ne déborde plus à droite (liste des matières aux noms longs, champ de fichiers, tableau) */
+.carnet-notes{max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.carnet-notes .domaine{min-width:0;max-width:100%;box-sizing:border-box}
+.carnet-notes .formulaire-note label{min-width:0;max-width:100%}
+.carnet-notes .formulaire-note label:has(select),.carnet-notes .formulaire-note label:has(#note-titre){flex:1 1 100%}
+.carnet-notes select{width:100%;max-width:100%;box-sizing:border-box;text-overflow:ellipsis}
+.carnet-notes input[type=file]{max-width:100%;font-size:.9rem}
+.carnet-notes .tableau-progression{table-layout:fixed}
+.carnet-notes .tableau-progression th,.carnet-notes .tableau-progression td{overflow-wrap:anywhere}
+:where(select){max-width:100%}
 /* v10.57 : champs lisibles (avant : fond blanc et texte clair) */
 .carnet-notes select,.carnet-notes input:not([type=file]):not(.champ-court){font:inherit;font-size:1.1rem;padding:8px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;color-scheme:dark}
 .carnet-notes select option{background:#1d1640;color:#fff}
@@ -2240,3 +2250,52 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .cahier-photo-grande img{ max-width:100%; max-height:85vh; object-fit:contain; border-radius:8px; }
 /* v10.66 : vanne de Plumo quand on choisit la lecture renforcée. */
 .cahier-vanne:not(:empty){ margin:10px 0; padding:10px 14px; border-radius:14px; background:rgba(255,214,102,.12); border:1px solid rgba(255,214,102,.35); color:#ffe8a8; font-weight:700; }
+/* v10.76 : en spécialité, les outils de la matière viennent après les chapitres */
+.matiere-ecran .outils-matiere{ margin:22px 0 6px; text-align:center; }
+/* v10.84 : réglage du chrono avant la 1re question (durée habituelle, temps national, tiers-temps ou sans chrono) */
+#app .piege-ecran:has(.chrono-reglage), .piege-ecran:has(.chrono-reglage){ grid-template-areas:"cat chrono" "regl regl" "head opts" "conf opts" "aide opts" "retour retour"; }
+#app .piege-ecran:has(.chrono-reglage):has(.contexte-exo), .piege-ecran:has(.chrono-reglage):has(.contexte-exo){ grid-template-areas:"cat chrono" "regl regl" "ctx ctx" "head opts" "conf opts" "aide opts" "retour retour"; }
+.piege-ecran .chrono-reglage{ grid-area:regl; display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0; }
+.piege-ecran .chrono-reglage .petit-bouton[aria-pressed="true"]{ outline:3px solid currentColor; font-weight:700; }
+.piege-ecran .chrono-reglage p{ flex-basis:100%; margin:2px 0 0; }
+@media (max-width: 760px){
+  #app .piege-ecran:has(.chrono-reglage), .piege-ecran:has(.chrono-reglage){ grid-template-areas:"cat" "chrono" "regl" "head" "conf" "aide" "opts" "retour"; }
+  #app .piege-ecran:has(.chrono-reglage):has(.contexte-exo), .piege-ecran:has(.chrono-reglage):has(.contexte-exo){ grid-template-areas:"cat" "chrono" "regl" "ctx" "head" "conf" "aide" "opts" "retour"; }
+}
+/* v10.85 : calculatrice et brouillon à côté de la question */
+.aide-exo .calculette,.aide-exo .brouillon-exo{ margin-top:10px; padding:12px 14px; border-radius:18px; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); text-align:left; }
+.calculette label{ display:flex; gap:8px; align-items:center; font-weight:700; }
+.calculette input{ flex:1; min-width:0; font-size:1.15rem; padding:8px 10px; border-radius:12px; }
+.calc-touches{ display:grid; grid-template-columns:repeat(4, minmax(44px, 1fr)); gap:6px; margin-top:8px; }
+.calc-touches .petit-bouton{ min-height:44px; font-size:1.1rem; }
+.calc-touches .plein{ grid-column:span 4; }
+.calc-res{ margin:8px 0 0; font-size:1.2rem; font-weight:800; min-height:1.4em; }
+.brouillon-exo textarea{ width:100%; box-sizing:border-box; font-size:1rem; line-height:1.5; padding:10px; border-radius:12px; resize:vertical; }
+.brouillon-exo .petit{ margin:6px 0 0; }
+/* v10.86 : petites figures des exercices (js/figures.js) — sur fond « papier », lisibles en thème clair comme sombre. */
+.fig-exo{ margin:10px 0 0; padding:8px; max-width:300px; border-radius:14px; background:#fffdf7; color:#1d2433; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.fig-svg{ display:block; width:100%; height:auto; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:11px; }
+.fig-svg line,.fig-svg path,.fig-svg polyline,.fig-svg circle,.fig-svg ellipse,.fig-svg polygon,.fig-svg rect{ stroke:currentColor; stroke-width:1.5; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.fig-svg text{ fill:currentColor; stroke:none; }
+.fig-svg .fig-forme{ fill:rgba(31,111,235,.08); }
+.fig-svg .fig-point,.fig-svg .fig-fleche{ fill:currentColor; stroke:none; }
+.fig-svg .fig-nom{ font-weight:700; font-size:12px; font-style:italic; }
+.fig-svg .fig-mesure{ fill:#1f5fbf; font-size:11px; }
+.fig-svg .fig-inconnue{ fill:#c0392b; font-weight:700; font-size:12px; }
+.fig-svg .fig-grad{ font-size:9px; opacity:.8; }
+.fig-svg .fig-symbole{ font-size:11px; font-weight:700; }
+.fig-svg .fig-marque{ stroke-width:1.2; }
+.fig-svg .fig-grille{ stroke:rgba(29,36,51,.12); stroke-width:.8; }
+.fig-svg .fig-fond{ stroke:none; }
+.fig-svg .fig-axe{ stroke-width:1.2; }
+.fig-svg .fig-courbe{ stroke:#1f6feb; stroke-width:2.2; }
+.fig-svg .fig-tangente{ stroke:#c0392b; stroke-width:1.6; }
+.fig-svg .fig-pointille,.fig-svg .fig-cache{ stroke-dasharray:4 3; stroke-width:1.1; }
+.fig-svg .fig-droite{ stroke-width:1.2; }
+.fig-svg .fig-aire{ fill:rgba(31,111,235,.22); stroke:none; }
+.fig-svg .fig-barre{ fill:rgba(31,111,235,.55); stroke:#1f5fbf; }
+.fig-svg .fig-vide{ fill:#fffdf7; }
+.fig-svg .fig-vecteur{ stroke:#c0392b; stroke-width:2; }
+.fig-svg .fig-vecteur + .fig-fleche{ fill:#c0392b; }
+@media (prefers-reduced-motion:no-preference){ .fig-exo{ animation:fig-entree .25s ease-out; } }
+@keyframes fig-entree{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }

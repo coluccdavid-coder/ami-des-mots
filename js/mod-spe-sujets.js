@@ -515,7 +515,7 @@
   M.actions['spe-sujet'] = v => { const x = tous().find(s => s.id === v); if(!x || !M.copieOuvrir) return ecran();
     return M.copieOuvrir({ key:'spe:' + x.id, sorte:x.sorte, titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }); };
   // La carte apparaît dans les matières concernées, au lycée.
-  const PROCHES = ['maths', 'mathematicien', 'physique', 'svt', 'svt-spe', 'nsi'];
+  const PROCHES = ['maths', 'mathematicien', 'physique', 'svt', 'svt-spe', 'physique-spe', 'nsi'];
   if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
   M.cartes['matiere-ecran'].push(() => { const A = api(); const e = A.etatMatieres(); if(!PROCHES.includes(e.derniere) || (e.derniere !== 'mathematicien' && !['1re', 'Tle', 'Sup'].includes(e.niveau))) return '';   // v10.48 : spécialités, en 1re et en terminale seulement
     return '<div class="cartes-anglais">' + M.carte('spe-sujets', '', '🖊️', A.esc(tx('🖊️ Sujets rédigés de spécialité (bac 2027)')).replace(/^🖊️ /, ''), A.esc(tx('Maths, physique-chimie, SVT et NSI : rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.'))) + '</div>'; });

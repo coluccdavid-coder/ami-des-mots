@@ -5,6 +5,146 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.88 — SVT de spécialité en italien et en portugais
+
+- **700 questions de SVT de spécialité traduites** :
+  - terminale en italien : 13 chapitres, 260 questions ;
+  - terminale en portugais : 13 chapitres, 260 questions ;
+  - première en portugais : 9 chapitres, 180 questions.
+- La SVT de spécialité est maintenant disponible dans les six langues, en première comme en terminale.
+- Les questions se chargent à la demande et restent disponibles hors connexion.
+
+## Version 10.87 — Portugais
+
+- **1 220 questions traduites en portugais** (portugais d'Europe), dans les 61 chapitres ajoutés en 2026 :
+  - juriste, astrophysicien, géologue ;
+  - physique-chimie et SVT de spécialité ;
+  - médecine clinique, infirmier, banque.
+- Les questions se chargent à la demande, comme les autres traductions portugaises, et restent disponibles hors connexion.
+- Les vannes sont validées et les noms des chapitres sont en portugais.
+- Tests v10.87.
+
+## Version 10.86 — Petites figures des exercices
+
+- **📐 Une figure à côté de l'énoncé** quand l'exercice en a besoin. Elle montre la situation, jamais la réponse : l'inconnue est notée « ? ».
+- **Maths (6e → Terminale)** :
+  - rectangles, triangles avec leurs angles, hauteur d'un triangle ;
+  - Pythagore et sa réciproque, cosinus, trigonométrie, Thalès (droites parallèles marquées) ;
+  - parallélogrammes, triangle isocèle, médiatrice, bissectrice, droites parallèles et sécante, angles adjacents ;
+  - cercles et disques (rayon ou diamètre), axes de symétrie ;
+  - pavé, cylindre, cône, pyramide et boule en perspective ;
+  - droites graduées, points dans un repère orthonormé, cercle dans un repère ;
+  - courbe et tangente, aire sous la courbe pour les intégrales ;
+  - diagramme en barres, boîte à moustaches.
+- **Maths du Royaume-Uni** : aires, volumes, angles et Pythagore.
+- **Physique-chimie** :
+  - circuits en série et en dérivation (lampes, ampèremètre) ;
+  - loi d'Ohm avec voltmètre « U = ? » ;
+  - puissance électrique.
+- Les figures se dessinent sur l'appareil (SVG, sans image à télécharger), marchent hors connexion et gardent la même figure dans toutes les langues.
+- Corrigé : le comptage des traductions italiennes chargées à la demande oubliait les fichiers dont le nom contient un chiffre (tests v8.7 et paquet).
+- Tests v10.86.
+
+## Version 10.85 — Italien, calculatrice et brouillon
+
+- **1 220 questions traduites en italien** (61 chapitres des ajouts 2026 : juriste, astrophysicien, géologue, physique-chimie et SVT de spécialité, médecine clinique, infirmier, banque), chargées à la demande comme les autres traductions italiennes.
+- **🧮 Calculatrice** : un bouton qui n’apparaît que sur les questions avec des calculs (maths, physique-chimie, calculs de doses, banque…). Pavé tactile, virgule, parenthèses, puissance, racine et pourcentage, sans `eval`.
+- **✍️ Brouillon** : un petit espace pour rédiger à côté de chaque question, gardé jusqu’à la fin de la série, ni noté ni envoyé.
+- Textes traduits dans les 5 langues. Tests v10.85.
+
+## Version 10.84 — Chrono réglable par l’élève
+
+- **Contrôles** (trimestres, veille de contrôle, mon contrôle, stages) : avant la 1re question, l’élève choisit la durée de ses contrôles habituels (15, 20, 30, 40, 45, 55 min, 1 h, 1 h 30, 2 h, plus la durée proposée) ou **sans chrono**.
+- **Examens blancs** (bac blanc, concours infirmier, avocat, épreuves étrangères et section internationale) : le **temps national** est proposé par défaut ; l’élève peut prendre un **tiers-temps** s’il y a droit, ou couper le chrono pour s’entraîner. La partie rédigée suit ce choix.
+- Le dernier choix est retenu sur l’appareil (un pour les contrôles, un pour les examens). La note reste sur 20 dans tous les cas.
+- Réglages traduits dans les 5 langues de l’appli. Nouveau test v10.84.
+
+## Version 10.83 — Les ajouts de 2026 traduits en allemand
+
+- **1 220 questions traduites en allemand** (61 chapitres), dans le même ordre que les banques françaises, avec leurs vannes et leurs explications : juriste, astrophysicien, géologue-climatologue, physique-chimie de spécialité, SVT de spécialité, médecine clinique, infirmier et banque-finance.
+- En allemand, ces chapitres ne portent plus le drapeau 🇫🇷. Un test le vérifie (v10.83).
+- Prochaine étape : italien et portugais, chargés à la demande.
+
+## Version 10.82 — Les ajouts de 2026 traduits en espagnol
+
+- **1 220 questions traduites en espagnol** (61 chapitres), dans le même ordre que les banques françaises, avec leurs vannes et leurs explications : juriste, astrophysicien, géologue-climatologue, physique-chimie de spécialité, SVT de spécialité, médecine clinique, infirmier et banque-finance.
+- En espagnol, ces chapitres ne portent plus le drapeau 🇫🇷. Un test le vérifie.
+- Le contrôle de traduction reprend désormais exactement la règle du test « aucun mot français » : un nom propre comme « Morsang-sur-Orge » est reformulé avant d'arriver dans l'appli.
+- Prochaines étapes : allemand, puis italien et portugais.
+
+## Version 10.81 — Les ajouts de 2026 traduits en anglais
+
+- **1 220 questions traduites en anglais** (61 chapitres), dans le même ordre que les banques françaises, avec leurs vannes et leurs explications :
+  - niveaux juriste, astrophysicien et géologue-climatologue ;
+  - physique-chimie de spécialité (16 chapitres) et les 4 chapitres de SVT de spécialité qui restaient en français ;
+  - médecine clinique, infirmier et banque-finance.
+- En anglais, ces chapitres ne portent plus le drapeau 🇫🇷 : questions, réponses et vannes s'affichent en anglais. Un test le vérifie.
+- Les noms propres et institutions françaises (Banque de France, Livret A, Piton de la Fournaise…) restent en français, avec une explication en anglais quand c'est utile.
+- Prochaines étapes : espagnol, allemand, puis italien et portugais.
+
+## Version 10.80 — Plus aucun chapitre sans fiche de cours
+
+- **86 nouvelles fiches** : il n'existe plus aucun chapitre sans fiche de cours dans l'application (un test le vérifie désormais).
+  - Section internationale d'anglais et BFI (49 fiches, rédigées en anglais) : ateliers de grammaire, vocabulaire, lecture et écriture de la 6e à la terminale, DNL histoire-géographie, méthode du brevet international et du BFI.
+  - Programmes étrangers (37 fiches, chacune dans la langue du pays) : Allemagne, Espagne, Italie, Portugal, États-Unis (langue, histoire, sciences, géographie, philosophie).
+- À faire relire par des professeurs de section internationale et de chaque pays.
+
+## Version 10.79 — Fiches de cours : droit, philosophie, astrophysique, Objectif NASA
+
+- **65 nouvelles fiches de cours**, une pour chaque chapitre qui n'en avait pas :
+  - Droit (23) : institutions, introduction et histoire du droit, méthodologie, constitutionnel, administratif, libertés, finances publiques, droit européen et international, personnes, obligations, biens, pénal, affaires, travail, justice, et les quatre chapitres « Devenir avocat ».
+  - Philosophie (19) : les 17 notions du programme de terminale, chacune avec un sujet traité (définitions, problématique, thèse et antithèse), et deux fiches de révision des auteurs.
+  - Astrophysique (11) et Objectif NASA (12), avec un calcul ou un raisonnement pas à pas.
+- Chaque fiche contient l'essentiel, un exemple corrigé pas à pas, la méthode, les pièges et une vanne de Plumo validée par le juge.
+
+## Version 10.78 — Banque, finance et assurance
+
+- **Nouveau niveau « Banque, finance et assurance »** (Tle et après le bac) : 6 chapitres, 120 questions et 6 fiches de cours.
+  - Métiers : banque de détail et d'investissement, conformité, risques, données, alternance.
+  - Comptes et paiements : IBAN, découvert, virement instantané, authentification forte, hameçonnage, droit au compte.
+  - Crédit : TAEG, taux d'usure, norme du HCSF (35 % d'endettement, 25 ans), rétractation de 14 jours, loi Lemoine.
+  - Épargne et marchés : Livret A (plafond de 22 950 €, 1,7 % au 1er août 2026), actions, obligations, diversification, garantie des dépôts de 100 000 €, AMF.
+  - Réglementation : ACPR, BCE, LCB-FT, Tracfin, Bâle III, MiFID II, MiCA.
+  - Monnaie : création monétaire, BCE et cible de 2 %, inflation, zone euro à 21 pays depuis le 1er janvier 2026.
+- Pour comprendre, jamais un conseil d'investissement personnel. Chiffres datés quand ils évoluent (taux des livrets).
+
+## Version 10.77 — Fiches de médecine et d'infirmier, niveau infirmier
+
+- **24 fiches de cours** pour tous les chapitres de « Médecine » qui n'en avaient pas : les 14 chapitres d'études de santé (anatomie, physiologie, études de santé, sang et immunité, biochimie, cellule, histologie, génétique, biophysique, pharmacologie, santé publique, sémiologie, premiers secours, éthique) et les 10 chapitres IFSI.
+- **Nouveau niveau « Infirmier : diplôme d'État et pratique »** (après le bac) : 6 chapitres, 120 questions et 6 fiches.
+  - Calculs avancés : pourcentages, dilutions, pousse-seringue, unités.
+  - Périopératoire et douleur.
+  - Personne âgée : escarres, chutes, dénutrition, bientraitance.
+  - Enfant : doses au poids, douleur, signes d'alerte, protection.
+  - Soins palliatifs : loi Claeys-Leonetti, personne de confiance, directives anticipées.
+  - Le métier en 2026 : décret n° 2026-130 et arrêté du 20 février 2026, formation en 3 ans, rôle propre, spécialisations.
+- Noms traduits en 5 langues ; questions en français, à faire relire par des formateurs IFSI.
+
+## Version 10.76 — Spécialités mieux rangées, médecine clinique et internat
+
+- **Spécialités (SVT, physique-chimie, et toute matière de 1re-Tle)** : seuls les vrais niveaux s'affichent (1re et Tle, plus de 6e, 5e… vides), et les chapitres viennent tout de suite après l'entraînement mélangé et le bac blanc. Les cartes « Mes trimestres », « Mon cahier » et « Sujets rédigés » passent en dessous, sous « 🧰 Pour aller plus loin ». Les matières du collège ne changent pas.
+- **Nouveau niveau « Médecine clinique et internat »** (après le bac), dans la continuité de « Médecine » : 10 chapitres, 200 questions et 10 fiches de cours.
+  - Grandes spécialités : cardiologie, pneumologie, neurologie, hépato-gastro-entérologie, endocrinologie et diabète, néphrologie-urologie.
+  - Infectiologie, pédiatrie et gynécologie-obstétrique, psychiatrie.
+  - Accès à l'internat : EDN en octobre de 6e année (4 épreuves de 3 h, seuil de 14/20 au rang A), ECOS (10 stations, session 2027 les 19 et 20 mai), note 60 % EDN, 30 % ECOS, 10 % parcours.
+- Vaccinations du nourrisson à jour : méningocoques ACWY et B obligatoires depuis le 1er janvier 2025.
+- Connaissances générales d'études de santé, jamais un avis médical personnel ; à faire relire.
+
+## Version 10.75 — Physique-chimie de spécialité au niveau de la SVT
+
+- **Nouvelle matière « Physique-chimie (spécialité) »**, au même niveau que la SVT de spécialité : 16 chapitres et 320 questions, dans l'ordre du programme officiel.
+  - 1re : suivi d'une transformation, structure des entités et propriétés, chimie organique, interactions et champs, énergie, ondes, lentilles et photon.
+  - Tle : acides et bases, dosages, cinétique et radioactivité, équilibres, piles et électrolyse, stratégies de synthèse, mécanique (Newton, Kepler, fluides), thermodynamique, ondes et circuit RC.
+  - Méthode (incertitudes, ECE, Python) et épreuve du bac 2027 : écrit de 3 h 30 et partie pratique d'1 h, notées chacune sur 20, note finale = 0,8 × écrit + 0,2 × pratique (note de service du 11 septembre 2026).
+- **Une fiche de cours par chapitre** (16 fiches), chacune avec un exemple corrigé pas à pas.
+- **Spécialités** : la carte « Physique-chimie » mène maintenant à cette matière. Les chapitres de révision déjà présents dans « Physique-chimie » y restent.
+- Noms de la matière, des domaines et des chapitres traduits en 5 langues ; questions en français, à faire relire.
+
+## Version 10.74 — Carnet de notes : plus de débordement sur téléphone
+
+- **Carnet de notes sur téléphone** : la liste des matières (dont les noms longs des nouveaux niveaux) élargissait la page au-delà de l'écran (559 px pour 412 px de large), le formulaire était coupé à gauche et à droite. Les listes, champs de fichiers et le tableau des moyennes restent maintenant dans la largeur de l'écran.
+- Vérifié dans Chrome à 360 et 412 px de large : carnet, matières, parents, cahier, devoirs, annales, leçons, bac blanc, examens.
+
 ## Version 10.73 — Niveaux experts : juriste, astrophysicien, géologue-climatologue
 
 - **Niveau juriste** : 7 chapitres au-delà de la licence (grands arrêts, théorie du droit, procédure, droit du numérique, propriété intellectuelle, consommation, environnement), 140 questions et une fiche de cours par chapitre.

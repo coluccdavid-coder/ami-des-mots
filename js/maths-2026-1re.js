@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter) return;
-  const { Q, E, C, S, fr, nb, poly, MOINS } = M.outils;
+  const { Q, E, C, S, fr, nb, poly, MOINS, fg } = M.outils; // v10.86 : fg = figure de l’exercice
   const t = M.tx({
     calc:['Calcule ', 'Work out ', 'Calcula ', 'Berechne ', 'Calcola ', 'Calcula '],
     nbSolQ:['Combien de solutions réelles a l’équation {e} = 0 ?', 'How many real solutions does the equation {e} = 0 have?', '¿Cuántas soluciones reales tiene la ecuación {e} = 0?', 'Wie viele reelle Lösungen hat die Gleichung {e} = 0?', 'Quante soluzioni reali ha l’equazione {e} = 0?', 'Quantas soluções reais tem a equação {e} = 0?'],
@@ -50,7 +50,7 @@
   G['1-recurrence'] = r => { const a = E(r, -3, 6), k = C(r, [-2, -1, 2, 3]), b = S(r, -5, 5), u = [a]; for(let i = 0; i < 4; i++) u.push(k * u[i] + b);
     return Q('u₀ = ' + nb(a) + ' ; uₙ₊₁ = ' + (k === -1 ? MOINS : nb(k)) + 'uₙ ' + (b < 0 ? MOINS + ' ' + nb(-b) : '+ ' + nb(b)) + '. u₃ = ?', nb(u[3]), [[nb(u[2]), 'suite-decalage'], [nb(u[4]), 'suite-decalage'], [nb(a + 3 * b), 'suite-decalage']], 'u₁ = ' + nb(u[1]) + ' ; u₂ = ' + nb(u[2]) + ' ; u₃ = ' + nb(u[3]) + '.'); };
   G['1-tangente'] = r => { const k = C(r, [1, 1, 2, -1, 3]), c = E(r, -6, 6), a = S(r, -4, 4), f = x => k * x * x + c, m = 2 * k * a, p = f(a) - m * a;
-    return Q(t('tanQ', { f:poly([k, 0, c]), a:nb(a) }), 'y = ' + poly([m, p]), [['y = ' + poly([m, 0]), 'tangente-formule'], ['y = ' + poly([m, f(a) + m * a]), 'tangente-formule'], ['y = ' + poly([f(a), m]), 'tangente-formule']], 'y = f′(' + nb(a) + ')(x − ' + pn(a) + ') + f(' + nb(a) + ') = ' + nb(m) + '(x − ' + pn(a) + ') + ' + pn(f(a)) + '.'); };
+    return Q(t('tanQ', { f:poly([k, 0, c]), a:nb(a) }), 'y = ' + poly([m, p]), [['y = ' + poly([m, 0]), 'tangente-formule'], ['y = ' + poly([m, f(a) + m * a]), 'tangente-formule'], ['y = ' + poly([f(a), m]), 'tangente-formule']], 'y = f′(' + nb(a) + ')(x − ' + pn(a) + ') + f(' + nb(a) + ') = ' + nb(m) + '(x − ' + pn(a) + ') + ' + pn(f(a)) + '.', fg(F => { const s = F.graphe(f, Math.min(a - 3, -1), Math.max(a + 3, 1), { nom:'Cf' }); s.points = [[a, f(a), 'A']]; s.reperes = [[a, f(a)]]; return s; })); };
   G['1-variations'] = r => { const k = C(r, [-2, -1, 1, 2]), al = S(r, -6, 6), c = E(r, -9, 9), b = -2 * k * al, I = k > 0 ? '[' + nb(al) + ' ; +∞[' : ']−∞ ; ' + nb(al) + ']';
     return Q(t('croisQ', { f:poly([k, b, c]) }), I, [[k > 0 ? ']−∞ ; ' + nb(al) + ']' : '[' + nb(al) + ' ; +∞[', 'variations-derivee'], [k > 0 ? '[' + nb(-al) + ' ; +∞[' : ']−∞ ; ' + nb(-al) + ']', 'variations-derivee']], t('croisE', { d:poly([2 * k, b]), al:nb(al), I })); };
   G['1-derivee-produit'] = r => { const a = S(r, -4, 4), b = S(r, -6, 6), c = S(r, -4, 4), d = S(r, -6, 6), u = poly([a, b]), v = poly([c, d]);
@@ -63,7 +63,7 @@
   G['1-scalaire-angle'] = r => { const a = E(r, 2, 8), b = E(r, 2, 8), [th, cs, cv] = C(r, [['π/3', 0.5, '1/2'], ['60°', 0.5, '1/2'], ['π/2', 0, '0'], ['2π/3', -0.5, MOINS + '1/2'], ['120°', -0.5, MOINS + '1/2'], ['0', 1, '1'], ['π', -1, MOINS + '1']]), res = a * b * cs;
     return Q(t('scalQ', { a, b, t:th }), nb(res), [[nb(a * b), 'scalaire-cos'], [nb(-res === res ? a + b : -res), 'scalaire-cos'], [nb(a + b), 'scalaire-cos']], a + ' × ' + b + ' × cos(' + th + ') = ' + a + ' × ' + b + ' × ' + (cv.startsWith(MOINS) ? '(' + cv + ')' : cv) + ' = ' + nb(res) + '.'); };
   G['1-cercle'] = r => { const a = S(r, -6, 6), b = S(r, -6, 6), rr = E(r, 1, 7), eq = (p, q, d) => '(' + lin(p) + ')² + (' + lin(q).replace(/^x/, 'y') + ')² = ' + d;
-    return Q(t('cercleQ', { p:par(a, b), r:rr }), eq(a, b, rr * rr), [[eq(a, b, rr), 'cercle-equation'], [eq(-a, -b, rr * rr), 'cercle-equation'], [eq(b, a, rr * rr), 'cercle-equation']], '(x − xΩ)² + (y − yΩ)² = r² = ' + (rr * rr) + '.'); };
+    return Q(t('cercleQ', { p:par(a, b), r:rr }), eq(a, b, rr * rr), [[eq(a, b, rr), 'cercle-equation'], [eq(-a, -b, rr * rr), 'cercle-equation'], [eq(b, a, rr * rr), 'cercle-equation']], '(x − xΩ)² + (y − yΩ)² = r² = ' + (rr * rr) + '.', fg(F => { const s = F.repere([[a, b, 'Ω']], { xs:[a - rr, a + rr], ys:[b - rr, b + rr] }); s.courbes = [{ p:Array.from({ length:73 }, (_, i) => [a + rr * Math.cos(i * Math.PI / 36), b + rr * Math.sin(i * Math.PI / 36)]) }]; return s; })); };
   G['1-esperance'] = r => { const v = [S(r, -5, 3), E(r, 1, 6), E(r, 7, 15)], P = C(r, [[0.2, 0.5, 0.3], [0.1, 0.6, 0.3], [0.5, 0.25, 0.25], [0.4, 0.4, 0.2], [0.3, 0.3, 0.4]]), e = v.reduce((s, x, i) => s + x * P[i], 0), moy = (v[0] + v[1] + v[2]) / 3;
     return Q(t('espQ', { v:v.map(nb).join(' ; '), p:P.map(x => nb(x)).join(' ; ') }), nb(e, 3), [[nb(moy, 3), 'esperance-moyenne'], [nb(P.reduce((s, x) => s + x, 0)), 'esperance-moyenne'], [nb(v[0] * P[0] + v[1] * P[1], 3), 'esperance-moyenne']], v.map((x, i) => pn(x) + ' × ' + nb(P[i])).join(' + ') + ' = ' + nb(e, 3) + '.'); };
 

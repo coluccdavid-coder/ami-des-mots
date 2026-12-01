@@ -59,9 +59,9 @@
       faux:erreurs.map((e, i) => [e, t[i + 1]]).filter(([e]) => isFinite(e) && Math.abs(e - bon) > 1e-9).map(([e, vanne]) => ({ en:nbL(e, l) + ' ' + unite, vanne })) }; };
   const GEN = {
     ohm:(r, l) => { const R = [10, 20, 50, 100, 220, 470][ent(r, 0, 5)], I = [0.1, 0.2, 0.5, 0.02, 0.05][ent(r, 0, 4)];
-      return calc('ohm', { R, I }, R * I, 'V', [R / I, I / R, R + I], l); },
+      return Object.assign(calc('ohm', { R, I }, R * I, 'V', [R / I, I / R, R + I], l), { figure:{ t:'circuit', serie:['pile', 'R', 'A'], labels:{ R:R + ' Ω', A:nbL(I, l) + ' A' }, mesureU:'R' } }); },
     puissance:(r, l) => { const U = [6, 12, 230][ent(r, 0, 2)], I = [0.5, 2, 5, 10][ent(r, 0, 3)];
-      return calc('puissance', { U, I }, U * I, 'W', [U / I, U + I, U * I * 1000], l); },
+      return Object.assign(calc('puissance', { U, I }, U * I, 'W', [U / I, U + I, U * I * 1000], l), { figure:{ t:'circuit', serie:['pile', 'M', 'A'], pile:U + ' V', labels:{ A:nbL(I, l) + ' A' } } }); },
     vitesse:(r, l) => { const d = [100, 150, 240, 360, 600][ent(r, 0, 4)], t = [2, 3, 4, 5][ent(r, 0, 3)];
       return calc('vitesse', { d, t }, d / t, 'km/h', [d * t, t / d, d - t], l); },
     masseVol:(r, l) => { const m = [200, 270, 540, 790, 1000][ent(r, 0, 4)], V = [100, 200, 250][ent(r, 0, 2)];

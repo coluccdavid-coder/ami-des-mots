@@ -121,7 +121,7 @@
       : b.england ? (window.ENGLAND ? ENGLAND.serie(b.england, 'examen', b.niveau, b.n, graine, 'taquin') : [])
       : serieDans(S()[id].langue, b.niveau, b.n);
     if(!l.length) return ecran();
-    A.questionsGo(l, { titre:'📝 ' + b.titre, retour:'matieres', prof:true, lang:S()[id].langue, finA:Date.now() + b.minutes * 60000, sansVanne:true, fin:z => fin(b, z) });
+    A.questionsGo(l, { titre:'📝 ' + b.titre, retour:'matieres', prof:true, lang:S()[id].langue, finA:Date.now() + b.minutes * 60000, sansVanne:true, examen:true, fin:z => fin(b, z) });
   }
   function fin(b, z){
     const A = api(), esc = A.esc, n = z.liste.length, part = z.bonnes / Math.max(1, n), nt = notes(), k = b.id;

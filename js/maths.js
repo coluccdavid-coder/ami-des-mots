@@ -253,7 +253,7 @@
   G['6-conversions'] = r => { const [u1, u2, f] = C(r, [['m', 'cm', 100], ['km', 'm', 1000], ['kg', 'g', 1000], ['L', 'cL', 100], ['cm', 'mm', 10]]), x = C(r, [1.5, 2.3, 0.7, 3, 4.25, 12, 0.05]);
     return Q(nb(x) + ' ' + u1 + T(' = combien de ') + u2 + ' ?', nb(x * f) + ' ' + u2, [[nb(x * (f === 10 ? 100 : 10)) + ' ' + u2, 'conversion-facteur'], [nb(x / f) + ' ' + u2, 'conversion-sens']], '1 ' + u1 + ' = ' + f + ' ' + u2 + T(', donc on multiplie par ') + f + '.'); };
   G['6-aire'] = r => { const L = E(r, 4, 15), l = E(r, 2, L - 1);
-    return Q(T('Aire d’un rectangle de ') + L + T(' cm sur ') + l + ' cm ?', (L * l) + ' cm²', [[(2 * (L + l)) + ' cm', 'aire-perimetre'], [(L + l) + ' cm²', 'aire-addition'], [(L * l) + ' cm', 'aire-unite']], T('Aire = ') + L + ' × ' + l + ' = ' + (L * l) + ' cm².'); };
+    return Q(T('Aire d’un rectangle de ') + L + T(' cm sur ') + l + ' cm ?', (L * l) + ' cm²', [[(2 * (L + l)) + ' cm', 'aire-perimetre'], [(L + l) + ' cm²', 'aire-addition'], [(L * l) + ' cm', 'aire-unite']], T('Aire = ') + L + ' × ' + l + ' = ' + (L * l) + ' cm².', fg(F => F.polygone({ A:[0, 0], B:[L, 0], C:[L, l], D:[0, l] }, { cotes:{ AB:L + ' cm', BC:l + ' cm' }, droit:['A', 'B', 'C', 'D'], cache:true }))); };
   G['6-aire-conversion'] = r => { const [u1, u2] = C(r, [['m²', 'dm²'], ['dm²', 'cm²']]), x = C(r, [3, 1.5, 0.4, 12, 2.05]);
     return Q(nb(x) + ' ' + u1 + T(' = combien de ') + u2 + ' ?', nb(x * 100) + ' ' + u2, [[nb(x * 10) + ' ' + u2, 'aire-conversion'], [nb(x / 100) + ' ' + u2, 'conversion-sens']], '1 ' + u1 + ' = 100 ' + u2 + '.'); };
   G['6-durees'] = r => { const h = E(r, 8, 20), m = E(r, 20, 55), d = E(r, 15, 50), t = h * 60 + m, faux = h + (LANGUE() === 'fr' ? ' h ' : ':') + (m + d) ;
@@ -261,7 +261,7 @@
   G['6-angles'] = r => { const a = E(r, 15, 75), b = E(r, 20, 70);
     return C(r, [() => Q(T('Quel est le complémentaire d’un angle de ') + a + '° ?', (90 - a) + '°', [[(180 - a) + '°', 'angle-comp-supp'], [(360 - a) + '°', 'angle-comp-supp']], T('Complémentaires : somme = 90°.')),
       () => Q(T('Quel est le supplémentaire d’un angle de ') + a + '° ?', (180 - a) + '°', [[(90 - a) + '°', 'angle-comp-supp'], [(360 - a) + '°', 'angle-comp-supp']], T('Supplémentaires : somme = 180°.')),
-      () => Q(T('Un triangle a deux angles de ') + a + T('° et ') + b + T('°. Le troisième ?'), (180 - a - b) + '°', [[(360 - a - b) + '°', 'angle-triangle'], [(90 - Math.min(a, b) + 0) + '°', 'angle-triangle']], '180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '°.')])(); };
+      () => Q(T('Un triangle a deux angles de ') + a + T('° et ') + b + T('°. Le troisième ?'), (180 - a - b) + '°', [[(360 - a - b) + '°', 'angle-triangle'], [(90 - Math.min(a, b) + 0) + '°', 'angle-triangle']], '180 − ' + a + ' − ' + b + ' = ' + (180 - a - b) + '°.', fg(F => { const ta = Math.tan(a * Math.PI / 180), tb = Math.tan(b * Math.PI / 180), x = tb / (ta + tb); return F.polygone({ A:[0, 0], B:[1, 0], C:[x, x * ta] }, { angles:{ A:a + '°', B:b + '°', C:'?' }, cache:true }); }))])(); };
   G['6-probabilites'] = r => { const R = E(r, 1, 7), B = E(r, 1, 7);
     return Q(T('Un sac contient ') + R + T(' boules rouges et ') + B + T(' bleues. Probabilité de tirer une rouge ?'), fr(R, R + B), [[fr(R, B), 'proba-autres'], [fr(B, R + B), 'proba-couleur']], R + T(' rouges sur ') + (R + B) + T(' boules en tout.')); };
   G['6-volume-cubes'] = r => { const a = E(r, 2, 5), b = E(r, 2, 4), c = E(r, 2, 4);
@@ -283,7 +283,7 @@
   G['5-moyenne'] = r => { const n = C(r, [4, 5]), l = Array.from({ length:n }, () => E(r, 6, 19)); const s = l.reduce((a, b) => a + b, 0); const t = [...l].sort((a, b) => a - b);
     return Q(T('Notes : ') + l.join(' ; ') + T('. Moyenne ?'), nb(s / n, 2), [[nb(s / (n - 1), 2), 'moyenne-effectif'], [nb(n % 2 ? t[(n - 1) / 2] : (t[n / 2 - 1] + t[n / 2]) / 2, 2), 'moyenne-mediane']], T('Somme ') + s + ' ÷ ' + n + T(' valeurs.')); };
   G['5-aire-triangle'] = r => { const b = E(r, 3, 14), h = 2 * E(r, 2, 8);
-    return Q(T('Aire d’un triangle de base ') + b + T(' cm et de hauteur ') + h + ' cm ?', nb(b * h / 2) + ' cm²', [[nb(b * h) + ' cm²', 'triangle-oubli-2'], [nb(b + h) + ' cm²', 'aire-addition']], b + ' × ' + h + ' ÷ 2.'); };
+    return Q(T('Aire d’un triangle de base ') + b + T(' cm et de hauteur ') + h + ' cm ?', nb(b * h / 2) + ' cm²', [[nb(b * h) + ' cm²', 'triangle-oubli-2'], [nb(b + h) + ' cm²', 'aire-addition']], b + ' × ' + h + ' ÷ 2.', fg(() => ({ t:'geo', pts:{ A:[0, 0], B:[b, 0], C:[b * .35, h], H:[b * .35, 0] }, poly:[['A', 'B', 'C']], seg:[['A', 'B', b + ' cm'], ['C', 'H', h + ' cm', 'fig-pointille']], droit:[['H', 'B', 'C']], cache:['A', 'B', 'C', 'H'] }))); };
   G['5-echelle'] = r => { const e = C(r, [100, 200, 500, 1000]), l = E(r, 2, 12);
     return Q(T('Sur un plan à l’échelle 1/') + nb(e) + T(', une longueur mesure ') + l + T(' cm. En vrai, en mètres ?'), nb(l * e / 100) + ' m', [[nb(l * e) + ' m', 'echelle-unite'], [nb(l * e / 1000) + ' m', 'echelle-unite']], l + ' × ' + e + ' = ' + (l * e) + ' cm = ' + nb(l * e / 100) + ' m.'); };
   G['5-remise'] = r => { const P = C(r, [20, 40, 60, 80, 120, 150]), p = C(r, [10, 20, 25, 30, 50]);
@@ -302,8 +302,8 @@
       () => Q(T('Calcule : ') + a + exp(n > 5 ? 3 : n), nb(a ** (n > 5 ? 3 : n)), [[nb(a * (n > 5 ? 3 : n)), 'puissance-mult'], [nb(a + (n > 5 ? 3 : n)), 'puissance-mult']], a + T(' multiplié ') + (n > 5 ? 3 : n) + T(' fois par lui-même.')),
       () => Q(T('Écris en écriture décimale : 10') + exp(-Math.min(m, 4)), nb(10 ** -Math.min(m, 4)), [[nb(-(10 ** Math.min(m, 4))), 'puissance-negative'], [nb(-10 * Math.min(m, 4)), 'puissance-negative']], '10' + exp(-Math.min(m, 4)) + ' = 1/10' + exp(Math.min(m, 4)) + '.')])(); };
   G['4-pythagore'] = r => { const [a, b, c] = C(r, TRIPLETS);
-    return C(r, [() => Q(T('Triangle rectangle : côtés de l’angle droit ') + a + T(' cm et ') + b + T(' cm. Hypoténuse ?'), c + ' cm', [[(a + b) + ' cm', 'pythagore-somme'], [(a * a + b * b) + ' cm', 'pythagore-racine']], a + '² + ' + b + '² = ' + (a * a + b * b) + T(', et √') + (a * a + b * b) + ' = ' + c + '.'),
-      () => Q(T('Triangle rectangle : hypoténuse ') + c + T(' cm, un côté ') + a + T(' cm. L’autre côté ?'), b + ' cm', [[nb(Math.round(Math.sqrt(c * c + a * a) * 10) / 10) + ' cm', 'pythagore-cote'], [(c - a) + ' cm', 'pythagore-somme']], c + '² − ' + a + '² = ' + (b * b) + T(', et √') + (b * b) + ' = ' + b + '.')])(); };
+    return C(r, [() => Q(T('Triangle rectangle : côtés de l’angle droit ') + a + T(' cm et ') + b + T(' cm. Hypoténuse ?'), c + ' cm', [[(a + b) + ' cm', 'pythagore-somme'], [(a * a + b * b) + ' cm', 'pythagore-racine']], a + '² + ' + b + '² = ' + (a * a + b * b) + T(', et √') + (a * a + b * b) + ' = ' + c + '.', fg(F => F.triRect(a, b, null, { AB:a + ' cm', BC:b + ' cm', AC:'?' }, { cache:true }))),
+      () => Q(T('Triangle rectangle : hypoténuse ') + c + T(' cm, un côté ') + a + T(' cm. L’autre côté ?'), b + ' cm', [[nb(Math.round(Math.sqrt(c * c + a * a) * 10) / 10) + ' cm', 'pythagore-cote'], [(c - a) + ' cm', 'pythagore-somme']], c + '² − ' + a + '² = ' + (b * b) + T(', et √') + (b * b) + ' = ' + b + '.', fg(F => F.triRect(a, b, null, { AB:a + ' cm', BC:'?', AC:c + ' cm' }, { cache:true })))])(); };
   G['4-equations'] = r => { const a = S(r, 2, 9), x = S(r, -9, 9), b = S(r, -12, 12), c = a * x + b;
     return Q(T('Résous : ') + a + 'x' + signe(b) + ' = ' + nb(c), 'x = ' + nb(x), [['x = ' + fr(c + b, a), 'equation-signe'], ['x = ' + nb(c - b - a), 'equation-division']], a + 'x = ' + nb(c) + signe(-b) + ' = ' + nb(c - b) + T(', donc x = ') + nb(c - b) + ' ÷ ' + a + '.'); };
   G['4-developper'] = r => { const k = S(r, 2, 9), a = S(r, -9, 9);
@@ -324,11 +324,11 @@
   G['3-produit-nul'] = r => { const a = E(r, 1, 9), b = E(r, 1, 9);
     return Q(T('Résous : (x − ') + a + ')(x + ' + b + ') = 0', 'x = ' + a + T(' ou x = ') + nb(-b), [['x = ' + nb(-a) + T(' ou x = ') + b, 'produit-nul-signes'], ['x = ' + a + T(' seulement'), 'produit-nul-une']], T('Un produit est nul si l’un des facteurs est nul.')); };
   G['3-thales'] = r => { const k = C(r, [2, 3, 4]), AM = E(r, 2, 6), AN = E(r, 2, 6), AB = AM * k, AC = AN * k;
-    return Q('(MN) // (BC), M ∈ [AB], N ∈ [AC]. AM = ' + AM + ', AB = ' + AB + ', AC = ' + AC + T('. Calcule AN.'), 'AN = ' + AN, [['AN = ' + nb(AB * AC / AM), 'thales-inverse'], ['AN = ' + nb(AC - (AB - AM)), 'thales-difference']], T('AM/AB = AN/AC, donc AN = ') + AC + ' × ' + AM + '/' + AB + ' = ' + AN + '.'); };
+    return Q('(MN) // (BC), M ∈ [AB], N ∈ [AC]. AM = ' + AM + ', AB = ' + AB + ', AC = ' + AC + T('. Calcule AN.'), 'AN = ' + AN, [['AN = ' + nb(AB * AC / AM), 'thales-inverse'], ['AN = ' + nb(AC - (AB - AM)), 'thales-difference']], T('AM/AB = AN/AC, donc AN = ') + AC + ' × ' + AM + '/' + AB + ' = ' + AN + '.', fg(() => ({ t:'geo', alt:'', pts:{ A:[0, 4], B:[-2.2, 0], C:[2.6, 0], M:[-1.1, 2], N:[1.3, 2] }, poly:[['A', 'B', 'C']], seg:[['M', 'N', ''], ['A', 'N', '?']], par:[['M', 'N'], ['B', 'C']] }))); };
   G['3-trigonometrie'] = r => { const [a, b, c] = C(r, TRIPLETS), f = C(r, ['cos', 'sin', 'tan']);
     const bon = { cos:fr(a, c), sin:fr(b, c), tan:fr(b, a) }[f];
     const faux = { cos:[[fr(b, c), 'trigo-confusion'], [fr(c, a), 'trigo-inverse']], sin:[[fr(a, c), 'trigo-confusion'], [fr(c, b), 'trigo-inverse']], tan:[[fr(a, b), 'trigo-confusion'], [fr(b, c), 'trigo-confusion']] }[f];
-    return Q(T('Triangle ABC rectangle en B : AB = ') + a + T(' (côté adjacent à Â), BC = ') + b + ', AC = ' + c + '. ' + f + '(Â) = ?', bon, faux, T('CAH-SOH-TOA.')); };
+    return Q(T('Triangle ABC rectangle en B : AB = ') + a + T(' (côté adjacent à Â), BC = ') + b + ', AC = ' + c + '. ' + f + '(Â) = ?', bon, faux, T('CAH-SOH-TOA.'), fg(F => F.triRect(a, b, ['A', 'B', 'C'], { AB:String(a), BC:String(b), AC:String(c) }, { angles:{ A:'' } }))); };
   G['3-fonctions'] = r => { const a = S(r, -6, 6), b = S(r, -9, 9), x = S(r, -5, 5), y = a * x + b;
     return C(r, [() => Q('f(x) = ' + poly([a, b]) + T('. Calcule f(') + nb(x) + ').', nb(y), [[nb(a * (x + b)), 'image-priorite'], [nb(-y), 'relatifs-signe']], nb(a) + ' × ' + par(x) + signe(b) + '.'),
       () => Q('f(x) = ' + poly([a, b]) + T('. Antécédent de ') + nb(y) + ' ?', nb(x), [[nb(a * y + b), 'antecedent-image'], [fr(y + b, a), 'equation-signe']], T('On résout ') + poly([a, b]) + ' = ' + nb(y) + '.')])(); };
@@ -342,15 +342,15 @@
   G['3-probabilites'] = r => { const [n, nom] = C(r, [[2, T('pile')], [6, T('6 avec un dé')]]);
     return Q(T('On lance deux fois (pièce ou dé). Probabilité d’obtenir deux fois ') + nom + ' ?', fr(1, n * n), [[fr(2, n), 'proba-deux'], [fr(1, n), 'proba-deux']], '1/' + n + ' × 1/' + n + '.'); };
   G['3-volumes'] = r => { const R = E(r, 2, 6), h = E(r, 3, 12);
-    return Q(T('Volume d’un cylindre de rayon ') + R + T(' cm et de hauteur ') + h + T(' cm, arrondi à l’unité ?'), nb(Math.round(Math.PI * R * R * h)) + ' cm³', [[nb(Math.round(2 * Math.PI * R * h)) + ' cm³', 'volume-aire'], [nb(Math.round(Math.PI * R * h)) + ' cm³', 'volume-carre']], 'π × ' + R + '² × ' + h + '.'); };
+    return Q(T('Volume d’un cylindre de rayon ') + R + T(' cm et de hauteur ') + h + T(' cm, arrondi à l’unité ?'), nb(Math.round(Math.PI * R * R * h)) + ' cm³', [[nb(Math.round(2 * Math.PI * R * h)) + ' cm³', 'volume-aire'], [nb(Math.round(Math.PI * R * h)) + ' cm³', 'volume-carre']], 'π × ' + R + '² × ' + h + '.', fg(() => ({ t:'solide', forme:'cylindre', cotes:[R + ' cm', h + ' cm'] }))); };
   // 2nde
   G['2-intervalles'] = r => { const a = S(r, -8, 4), b = a + E(r, 2, 9);
     return Q(T('Les x tels que ') + nb(a) + ' ≤ x < ' + nb(b) + T(' s’écrivent :'), '[' + nb(a) + ' ; ' + nb(b) + '[', [[']' + nb(a) + ' ; ' + nb(b) + ']', 'intervalle-crochets'], ['[' + nb(a) + ' ; ' + nb(b) + ']', 'intervalle-crochets']], T('≤ : crochet fermé, < : crochet ouvert.')); };
-  G['2-vecteurs'] = r => { const xa = S(r, -6, 6), ya = S(r, -6, 6), xb = S(r, -6, 6), yb = S(r, -6, 6);
-    return C(r, [() => Q('A(' + nb(xa) + ' ; ' + nb(ya) + '), B(' + nb(xb) + ' ; ' + nb(yb) + T('). Coordonnées de AB→ ?'), '(' + nb(xb - xa) + ' ; ' + nb(yb - ya) + ')', [['(' + nb(xa - xb) + ' ; ' + nb(ya - yb) + ')', 'vecteur-sens'], ['(' + nb((xa + xb) / 2) + ' ; ' + nb((ya + yb) / 2) + ')', 'vecteur-milieu']], T('Arrivée moins départ.')),
-      () => Q('A(' + nb(xa) + ' ; ' + nb(ya) + '), B(' + nb(xb) + ' ; ' + nb(yb) + T('). Milieu de [AB] ?'), '(' + nb((xa + xb) / 2) + ' ; ' + nb((ya + yb) / 2) + ')', [['(' + nb((xb - xa) / 2) + ' ; ' + nb((yb - ya) / 2) + ')', 'milieu-difference'], ['(' + nb(xa + xb) + ' ; ' + nb(ya + yb) + ')', 'milieu-difference']], T('Moyenne des abscisses et des ordonnées.'))])(); };
+  G['2-vecteurs'] = r => { const xa = S(r, -6, 6), ya = S(r, -6, 6), xb = S(r, -6, 6), yb = S(r, -6, 6), fAB = fg(F => F.repere([[xa, ya, 'A'], [xb, yb, 'B']]));
+    return C(r, [() => Q('A(' + nb(xa) + ' ; ' + nb(ya) + '), B(' + nb(xb) + ' ; ' + nb(yb) + T('). Coordonnées de AB→ ?'), '(' + nb(xb - xa) + ' ; ' + nb(yb - ya) + ')', [['(' + nb(xa - xb) + ' ; ' + nb(ya - yb) + ')', 'vecteur-sens'], ['(' + nb((xa + xb) / 2) + ' ; ' + nb((ya + yb) / 2) + ')', 'vecteur-milieu']], T('Arrivée moins départ.'), fAB),
+      () => Q('A(' + nb(xa) + ' ; ' + nb(ya) + '), B(' + nb(xb) + ' ; ' + nb(yb) + T('). Milieu de [AB] ?'), '(' + nb((xa + xb) / 2) + ' ; ' + nb((ya + yb) / 2) + ')', [['(' + nb((xb - xa) / 2) + ' ; ' + nb((yb - ya) / 2) + ')', 'milieu-difference'], ['(' + nb(xa + xb) + ' ; ' + nb(ya + yb) + ')', 'milieu-difference']], T('Moyenne des abscisses et des ordonnées.'), fAB)])(); };
   G['2-droites'] = r => { const xa = S(r, -5, 5); let xb = S(r, -5, 5); while(xb === xa) xb = S(r, -5, 5); const ya = S(r, -6, 6), yb = S(r, -6, 6);
-    return Q(T('Coefficient directeur de (AB) avec A(') + nb(xa) + ' ; ' + nb(ya) + T(') et B(') + nb(xb) + ' ; ' + nb(yb) + ') ?', fr(yb - ya, xb - xa), [[yb === ya ? T('la droite est verticale') : fr(xb - xa, yb - ya), 'pente-inverse'], [fr(ya - yb, xb - xa), 'vecteur-sens']], '(yB − yA)/(xB − xA).'); };
+    return Q(T('Coefficient directeur de (AB) avec A(') + nb(xa) + ' ; ' + nb(ya) + T(') et B(') + nb(xb) + ' ; ' + nb(yb) + ') ?', fr(yb - ya, xb - xa), [[yb === ya ? T('la droite est verticale') : fr(xb - xa, yb - ya), 'pente-inverse'], [fr(ya - yb, xb - xa), 'vecteur-sens']], '(yB − yA)/(xB − xA).', fg(F => F.repere([[xa, ya, 'A'], [xb, yb, 'B']]))); };
   G['2-taux-reciproque'] = r => { const [p, q] = C(r, [[25, 20], [100, 50], [60, 37.5], [300, 75]]);
     return Q(T('Un prix augmente de ') + p + T(' %. Quelle baisse le ramène au prix de départ ?'), nb(q) + ' %', [[nb(p) + ' %', 'taux-reciproque'], [nb(p / 2) + ' %', 'taux-reciproque']], '1 ÷ ' + nb(1 + p / 100) + ' = ' + nb(1 - q / 100) + '.'); };
   G['2-carres'] = r => { const a = E(r, 2, 12);
@@ -390,7 +390,7 @@
   G['T-primitives'] = r => { const n = E(r, 1, 4), a = (n + 1) * E(r, 1, 4);
     return Q(T('Une primitive de f(x) = ') + poly([a].concat(Array(n).fill(0))) + ' ?', 'F(x) = ' + poly([a / (n + 1)].concat(Array(n + 1).fill(0))), [['F(x) = ' + poly([a * n].concat(Array(n - 1).fill(0))), 'primitive-derivee'], ['F(x) = ' + poly([a].concat(Array(n + 1).fill(0))), 'primitive-derivee']], T('Primitive de xⁿ : xⁿ⁺¹/(n + 1).')); };
   G['T-integrales'] = r => { const a = 2 * E(r, 1, 4), b = E(r, 0, 6), k = E(r, 1, 4);
-    return Q(T('Calcule ∫ de 0 à ') + k + T(' de (') + poly([a, b]) + ') dx.', nb(a * k * k / 2 + b * k), [[nb(a * k + b), 'integrale-valeur'], [nb(a * k * k + b * k), 'primitive-derivee']], 'F(x) = ' + poly([a / 2, b, 0]) + T(', puis F(') + k + ') − F(0).'); };
+    return Q(T('Calcule ∫ de 0 à ') + k + T(' de (') + poly([a, b]) + ') dx.', nb(a * k * k / 2 + b * k), [[nb(a * k + b), 'integrale-valeur'], [nb(a * k * k + b * k), 'primitive-derivee']], 'F(x) = ' + poly([a / 2, b, 0]) + T(', puis F(') + k + ') − F(0).', fg(F => { const f = x => a * x + b, s = F.graphe(f, -1, k + 1, { nom:'Cf' }); s.aires = [{ p:[[0, 0]].concat(window.FIGURES.courbe(f, 0, k, 20), [[k, 0]]) }]; s.graduer = true; return s; })); };
   G['T-binomiale'] = r => { const n = E(r, 3, 6), p = C(r, [0.2, 0.5, 0.4]), k = E(r, 1, n - 1);
     return C(r, [() => Q(T('X suit la loi binomiale B(') + n + ' ; ' + nb(p) + '). P(X = ' + k + T(') arrondie au millième ?'), nb(comb(n, k) * p ** k * (1 - p) ** (n - k), 3), [[nb(p ** k * (1 - p) ** (n - k), 3), 'binomiale-coef'], [nb(comb(n, k) * p ** k, 3), 'binomiale-coef']], '(' + n + T(' parmi ') + k + ') × ' + nb(p) + exp(k) + ' × ' + nb(1 - p) + exp(n - k) + '.'),
       () => Q(T('X suit B(') + (10 * n) + ' ; ' + nb(p) + T('). Espérance E(X) ?'), nb(10 * n * p), [[nb(10 * n + p), 'esperance'], [nb(p / (10 * n), 4), 'esperance']], 'E(X) = n × p.')])(); };
@@ -458,7 +458,7 @@
   function question(id, r, ton){
     const g = G[id]; if(!g) return null;
     const q = g(r), v = Object.assign({ j:fin(q.bon) }, q.valeurs || {});
-    return { id, chap:id, enonce:fin(q.enonce), bon:fin(q.bon), regle:fin(q.expl), lang:LANGUE(),
+    return { id, chap:id, enonce:fin(q.enonce), bon:fin(q.bon), regle:fin(q.expl), lang:LANGUE(), ...(q.fig ? { figure:q.fig } : {}),
       faux:q.faux.map(f => { const vals = Object.assign({ f:fin(f.v) }, v); f = Object.assign({}, f, { v:fin(f.v) });
         // fraiche(memoire) : la vanne est choisie au moment où elle s'affiche, parmi celles pas encore dites.
         return { en:f.v, cle:f.cle, explication:expl(f.cle, ton), vanne:vanne(f.cle, ton, vals, r) + expl(f.cle, ton), fraiche:memoire => vanne(f.cle, ton, vals, null, memoire) + expl(f.cle, ton) }; }) };
@@ -502,7 +502,9 @@
   // Texte multilingue : table { cle:[fr, en, es, de, it, pt] }, {a} remplacé par la valeur.
   const tx = table => (cle, v) => { const t = table[cle]; if(!t) return cle; const i = LANGS.indexOf(LANGUE()); let s = (t[i] != null ? t[i] : t[0]);
     return v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m) : s; };
-  const outils = { Q, E, C, S, pgcd, ppcm, fr, frb, nb, poly, LANGUE, MOINS };
+  // v10.86 : figure de l'exercice (js/figures.js) — fg(F => spec) renvoie { fig } à passer en 5e argument de Q.
+  function fg(f){ const F = window.FIGURES && window.FIGURES.fab; if(!F) return undefined; try{ return { fig:f(F) }; }catch(e){ return undefined; } }
+  const outils = { Q, E, C, S, pgcd, ppcm, fr, frb, nb, poly, LANGUE, MOINS, fg };
 
   window.MATHS = { ajouter, tx, outils, tr, NIVEAUX, PROGRAMME, EXAMENS, ERREURS, G, hasard, nb, fr, poly, question, serie, questionsSalon, vanne, disponible, chapitresDe, adopterCarte, get carte(){ return carte; } };
 })();

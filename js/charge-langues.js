@@ -5,8 +5,8 @@
 (function(){
   'use strict';
   const A_LA_DEMANDE = {
-    it:['js/mat-trad-it-svt.js', 'js/mat-trad-it-svt-premiere.js', 'js/mat-trad-it-physique.js', 'js/mat-trad-it-techno.js', 'js/mat-trad-it-histoire.js', 'js/mat-trad-it-lycee.js', 'js/mat-trad-it-sup.js', 'js/mat-trad-it-sante.js', 'js/mat-trad-it-geopol.js', 'js/mat-trad-it-humanites.js', 'js/mat-trad-it-informatique.js', 'js/mat-trad-it-arts-eps-lca.js', 'js/mat-trad-it-nasa.js', 'js/mat-trad-it-experts.js', 'js/mat-trad-it-medecine.js', 'js/mat-trad-it-droit.js'],
-    pt:['js/mat-trad-pt-svt.js', 'js/mat-trad-pt-physique.js', 'js/mat-trad-pt-techno.js', 'js/mat-trad-pt-histoire.js', 'js/mat-trad-pt-lycee.js', 'js/mat-trad-pt-sup.js', 'js/mat-trad-pt-sante.js', 'js/mat-trad-pt-geopol.js', 'js/mat-trad-pt-humanites.js', 'js/mat-trad-pt-informatique.js', 'js/mat-trad-pt-arts-eps-lca.js', 'js/mat-trad-pt-nasa.js', 'js/mat-trad-pt-experts.js', 'js/mat-trad-pt-medecine.js', 'js/mat-trad-pt-droit.js']
+    it:['js/mat-trad-it-svt.js', 'js/mat-trad-it-svt-premiere.js', 'js/mat-trad-it-svt-spe.js', 'js/mat-trad-it-physique.js', 'js/mat-trad-it-techno.js', 'js/mat-trad-it-histoire.js', 'js/mat-trad-it-lycee.js', 'js/mat-trad-it-sup.js', 'js/mat-trad-it-sante.js', 'js/mat-trad-it-geopol.js', 'js/mat-trad-it-humanites.js', 'js/mat-trad-it-informatique.js', 'js/mat-trad-it-arts-eps-lca.js', 'js/mat-trad-it-nasa.js', 'js/mat-trad-it-experts.js', 'js/mat-trad-it-medecine.js', 'js/mat-trad-it-droit.js', 'js/mat-trad-it-niveaux2026.js'],
+    pt:['js/mat-trad-pt-svt.js', 'js/mat-trad-pt-svt-premiere.js', 'js/mat-trad-pt-svt-spe.js', 'js/mat-trad-pt-physique.js', 'js/mat-trad-pt-techno.js', 'js/mat-trad-pt-histoire.js', 'js/mat-trad-pt-lycee.js', 'js/mat-trad-pt-sup.js', 'js/mat-trad-pt-sante.js', 'js/mat-trad-pt-geopol.js', 'js/mat-trad-pt-humanites.js', 'js/mat-trad-pt-informatique.js', 'js/mat-trad-pt-arts-eps-lca.js', 'js/mat-trad-pt-nasa.js', 'js/mat-trad-pt-experts.js', 'js/mat-trad-pt-medecine.js', 'js/mat-trad-pt-droit.js', 'js/mat-trad-pt-niveaux2026.js']
   };
   const promesses = {};
   let pret = document.readyState !== 'loading';

@@ -34,6 +34,8 @@
   const nomChap = (m, c) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return x[c.id]; return c.nom; };
   const nomDom = (m, dom) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return x[dom]; return dom; };
   function enQuestion(m, ch, x, ton, r, idx){
+    // v10.86 : figure de l'exercice — portée par la question (x.figure) ou par le registre js/figures-questions.js (énoncé français d'origine).
+    const x0 = x, figure = (x0 && !Array.isArray(x0) && x0.figure) || (window.FIGURES_QUESTIONS && window.FIGURES_QUESTIONS[Array.isArray(x0) ? x0[0] : x0 && x0.enonce]) || null;
     const t = trad(m, ch, idx); if(t) x = t;
     const lx = t ? LANGUE() : (x && x.lang) || 'fr';
     const base = Array.isArray(x) ? { enonce:x[0], bon:x[1], faux:x[2].map(f => ({ en:f[0], vanne:f[1] })), regle:x[3], consigne:x[4] } : x;
@@ -45,7 +47,7 @@
       return { en:f.en, vanne:v };
     });
     return { id:m.id + ':' + ch.id + ':' + (idx != null ? '#' + idx : base.enonce.slice(0, 40)), chap:ch.id, matiere:m.id, lang:lx,
-      consigne:(m.ic + ' ' + (base.consigne || (lx !== 'fr' ? nomChap(m, ch) : ch.nom))), enonce:base.enonce, bon:base.bon, faux, regle:base.regle };
+      consigne:(m.ic + ' ' + (base.consigne || (lx !== 'fr' ? nomChap(m, ch) : ch.nom))), enonce:base.enonce, bon:base.bon, faux, regle:base.regle, ...(figure ? { figure } : {}) };
   }
   function trouver(id){ return LISTE.find(m => m.id === id) || null; }
   // v10.70 : retrouve un chapitre par sa clé de traduction ou de fiche « matière/chapitre », même s'il a changé de matière

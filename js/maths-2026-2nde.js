@@ -4,7 +4,7 @@
 (function(){
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter) return;
-  const { Q, E, C, S, fr, frb, nb, MOINS } = M.outils;
+  const { Q, E, C, S, fr, frb, nb, MOINS, fg } = M.outils; // v10.86 : fg = figure de l’exercice
   const t = M.tx({
     calc:['Calcule : ', 'Work out: ', 'Calcula: ', 'Berechne: ', 'Calcola: ', 'Calcula: '],
     resous:['Résous : ', 'Solve: ', 'Resuelve: ', 'Löse: ', 'Risolvi: ', 'Resolve: '],
@@ -86,7 +86,7 @@
         return Q(t('colQ', { p:par(a, b), q:par(x2, y2) }), oui ? t('oui') : t('non'), [[oui ? t('non') : t('oui'), 'det-formule']], 'det = ' + nb(a) + ' × ' + (y2 < 0 ? '(' + nb(y2) + ')' : nb(y2)) + ' − ' + (b < 0 ? '(' + nb(b) + ')' : nb(b)) + ' × ' + (x2 < 0 ? '(' + nb(x2) + ')' : nb(x2)) + ' = ' + nb(det) + '. ' + t('colE')); }])(); };
   G['2-norme'] = r => { const [p, q, h] = C(r, [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [7, 24, 25]]), sx = C(r, [-1, 1]), sy = C(r, [-1, 1]), [a, b] = r() < .5 ? [p * sx, q * sy] : [q * sx, p * sy];
     return C(r, [() => Q('u→' + par(a, b) + ' : ‖u→‖ = ?', nb(h), [[nb(Math.abs(a) + Math.abs(b)), 'norme-formule'], [nb(h * h), 'norme-formule']], '√(' + sq(a) + ' + ' + sq(b) + ') = √' + (h * h) + ' = ' + h + '.'),
-      () => { const x = S(r, -5, 5), y = S(r, -5, 5); return Q('A' + par(x, y) + ', B' + par(x + a, y + b) + ' : AB = ?', nb(h), [[nb(Math.abs(a) + Math.abs(b)), 'norme-formule'], [nb(h * h), 'norme-formule']], '√(' + sq(a) + ' + ' + sq(b) + ') = ' + h + '.'); }])(); };
+      () => { const x = S(r, -5, 5), y = S(r, -5, 5); return Q('A' + par(x, y) + ', B' + par(x + a, y + b) + ' : AB = ?', nb(h), [[nb(Math.abs(a) + Math.abs(b)), 'norme-formule'], [nb(h * h), 'norme-formule']], '√(' + sq(a) + ' + ' + sq(b) + ') = ' + h + '.', fg(F => F.repere([[x, y, 'A'], [x + a, y + b, 'B']]))); }])(); };
   G['2-equation-cartesienne'] = r => { let a = S(r, -6, 6), b = S(r, -6, 6); const c = S(r, -9, 9);
     const e = M.poly([a, 0]).replace(/^(.*)x$/, '$1x') + (b < 0 ? ' − ' + (b === -1 ? '' : Math.abs(b)) + 'y' : ' + ' + (b === 1 ? '' : b) + 'y') + (c < 0 ? ' − ' + Math.abs(c) : ' + ' + c) + ' = 0';
     return C(r, [() => Q(t('vdQ', { e }), par(-b, a), [[par(a, b), 'vecteur-directeur'], [par(b, a), 'vecteur-directeur'], [par(-a, b), 'vecteur-directeur']], '(−b ; a) = ' + par(-b, a) + '.'),

@@ -188,7 +188,7 @@
   function ecrit(k){
     const A = api(), x = ECRITS[k], MT = window.MATIERES; if(!x || !MT) return hub();
     const l = MT.serieParts(ID, x.chaps.map(ch => ({ ch })), x.niv, x.n, Math.floor(Math.random() * 1e9), 'taquin'); if(!l.length) return hub();
-    A.questionsGo(l, { titre:'📝 ' + tx(x.titre), retour:'matieres', lang:'en', sujet:ID, finA:Date.now() + x.minutes * 60000, sansVanne:true, fin:z => finEcrit(k, z) });
+    A.questionsGo(l, { titre:'📝 ' + tx(x.titre), retour:'matieres', lang:'en', sujet:ID, finA:Date.now() + x.minutes * 60000, sansVanne:true, examen:true, fin:z => finEcrit(k, z) });
   }
   function finEcrit(k, z){
     const A = api(), esc = A.esc, x = ECRITS[k], n = z.liste.length, note = Math.round(20 * z.bonnes / Math.max(1, n) * 10) / 10, e = etat();

@@ -247,6 +247,7 @@
   function chrono(){
     const e = document.getElementById('copie-chrono'); if(!e || !cour){ clearInterval(minuteur); minuteur = null; return; }
     const fA = api().examenFinA && api().examenFinA();
+    if(fA === Infinity){ e.textContent = tx('⏱️ Sans chrono : prends ton temps.'); return; }   // v10.84 : l'élève a coupé le chrono
     if(fA){ const r = fA - Date.now(); e.textContent = r > 0 ? tx('⏱️ Chrono officiel : il reste {0} h {1} min pour rendre ta copie.', Math.floor(r / 3600000), Math.floor(r % 3600000 / 60000)) : tx('⏱️ Temps écoulé : rends ta copie.'); return; }
     const d = cour.duree || 240, reste = d * 60000 - (Date.now() - (cour.debut || Date.now())), lib = Math.floor(d / 60) + ' h' + (d % 60 ? ' ' + (d % 60) + (d < 60 ? ' min' : '') : '');
     e.textContent = reste > 0 ? tx('⏱️ Il reste {0} h {1} min sur les {2} de l’épreuve.', Math.floor(reste / 3600000), Math.floor(reste % 3600000 / 60000), d < 60 ? d + ' min' : lib) : tx('⏱️ Le temps de l’épreuve ({0}) est dépassé : à l’examen, la copie serait ramassée.', d < 60 ? d + ' min' : lib);

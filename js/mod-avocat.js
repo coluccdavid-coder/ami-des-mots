@@ -126,7 +126,7 @@
   }
   function lancer(type){
     const A = api(), e = EPREUVES[type], l = liste(type); if(!e || !l.length) return ecran();
-    A.questionsGo(l, Object.assign({ titre:tx(e.titre), retour:'avocat', fin:z => fin(type, z) }, e.vannes ? {} : { finA:Date.now() + e.minutes * 60000, sansVanne:true }));
+    A.questionsGo(l, Object.assign({ titre:tx(e.titre), retour:'avocat', fin:z => fin(type, z) }, e.vannes ? {} : { finA:Date.now() + e.minutes * 60000, sansVanne:true, examen:true }));
   }
   function fin(type, z){
     const A = api(), esc = A.esc, n = z.liste.length, err = (z.reponses || []).filter(r => !r.juste), sans = z.liste.slice(z.i);

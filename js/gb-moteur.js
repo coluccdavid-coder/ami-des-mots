@@ -22,7 +22,8 @@
       return { en:f.en, vanne:v };
     });
     return { id:m.id + ':' + ch.id + ':' + base.enonce.slice(0, 40), chap:ch.id, matiere:m.id, lang:'en',
-      consigne:(m.ic + ' ' + (base.consigne || ch.nom)), enonce:base.enonce, bon:base.bon, faux, regle:base.regle };
+      consigne:(m.ic + ' ' + (base.consigne || ch.nom)), enonce:base.enonce, bon:base.bon, faux, regle:base.regle,
+      ...(base.figure || (window.FIGURES_QUESTIONS && window.FIGURES_QUESTIONS[base.enonce]) ? { figure:base.figure || window.FIGURES_QUESTIONS[base.enonce] } : {}) };   // v10.86 : figure de l'exercice
   }
   const trouver = id => LISTE.find(m => m.id === id) || null;
   function chapitres(id, niveau){ const m = trouver(id); return m ? m.chapitres.filter(c => c.niv.includes(niveau)) : []; }

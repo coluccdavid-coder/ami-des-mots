@@ -4558,6 +4558,287 @@
      "Sup"
     ]
    ]
+  ],
+  "physique-spe": [
+   [
+    "pc1-avancement",
+    "1re · suivi d’une transformation : quantité de matière, avancement, oxydoréduction, titrage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-structure",
+    "1re · de la structure des entités aux propriétés : Lewis, géométrie, polarité, solubilité, extraction",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-organique",
+    "1re · chimie organique : groupes caractéristiques, synthèse, combustions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-champs",
+    "1re · interactions et champs : Coulomb, gravitation, fluides au repos",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-energie",
+    "1re · énergie : cinétique, potentielle, travail, puissance électrique et rendement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-ondes",
+    "1re · ondes mécaniques, lentilles, couleurs et photon",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pct-acide-base",
+    "Tle · acides et bases : pH, Ka, pKa, prédominance, tampons",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-dosages",
+    "Tle · déterminer une composition : spectrophotométrie, conductimétrie, titrages",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-cinetique",
+    "Tle · évolution temporelle : cinétique, catalyse, décroissance radioactive",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-equilibres",
+    "Tle · état final d’un système : quotient de réaction, équilibre, piles, électrolyse",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-synthese",
+    "Tle · stratégies de synthèse organique : rendement, sélectivité, polymères",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-mecanique",
+    "Tle · mouvements : lois de Newton, champs uniformes, Kepler, satellites, fluides en écoulement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-thermo",
+    "Tle · thermodynamique : gaz parfait, premier principe, transferts thermiques, bilan radiatif",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-ondes",
+    "Tle · ondes et signaux : décibels, diffraction, interférences, Doppler, lunette, photoélectrique, circuit RC",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pc-methode",
+    "Méthode : incertitudes, chiffres significatifs, ECE, Python",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-bac",
+    "Tle · le bac de physique-chimie 2027 : écrit, partie pratique, oral de contrôle",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "medecine-clinique": [
+   [
+    "cardiologie",
+    "Cardiologie : hypertension, infarctus, troubles du rythme, insuffisance cardiaque",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pneumologie",
+    "Pneumologie : asthme, BPCO, embolie pulmonaire, pneumonie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "neurologie",
+    "Neurologie : AVC, épilepsie, Parkinson, méningite",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gastro",
+    "Hépato-gastro-entérologie : appendicite, foie, MICI, dépistage",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "endocrino",
+    "Endocrinologie : diabète, thyroïde, hormones",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "nephro-uro",
+    "Néphrologie et urologie : rein, infections urinaires, calculs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "infectiologie",
+    "Infectiologie : antibiotiques, sepsis, VIH, paludisme, vaccination",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "mere-enfant",
+    "Pédiatrie et gynécologie-obstétrique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "psychiatrie",
+    "Psychiatrie : dépression, anxiété, troubles psychotiques, addictions",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "internat",
+    "Accès à l’internat : EDN, ECOS, rangs A et B, choix de spécialité",
+    [
+     "Sup"
+    ]
+   ]
+  ],
+  "infirmier": [
+   [
+    "calculs-avances",
+    "Calculs avancés : pourcentages, dilutions, pousse-seringue, unités",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "perioperatoire",
+    "Périopératoire et douleur : avant, pendant et après le bloc",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "personne-agee",
+    "Soins à la personne âgée : escarres, chutes, dénutrition, bientraitance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "enfant",
+    "Soins à l’enfant : douleur, doses, signes d’alerte, protection",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "soins-palliatifs",
+    "Soins palliatifs et fin de vie : confort, droits, accompagnement",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "metier-2026",
+    "Le métier en 2026 : nouveau référentiel, rôle propre, spécialisations",
+    [
+     "Sup"
+    ]
+   ]
+  ],
+  "banque": [
+   [
+    "metiers",
+    "Les métiers de la banque et de la finance",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "comptes-paiements",
+    "Comptes, moyens de paiement et sécurité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "credit",
+    "Le crédit : TAEG, usure, endettement, assurance emprunteur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "epargne-marches",
+    "Épargne et marchés : livrets, actions, obligations, risque",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "regulation",
+    "Réglementation et conformité : ACPR, AMF, blanchiment, Bâle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "monnaie",
+    "Monnaie, inflation et banques centrales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
   ]
  }
 }
