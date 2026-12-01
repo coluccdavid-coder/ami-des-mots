@@ -241,6 +241,22 @@
         Q('Un système asservi en boucle fermée :', 'Compare la sortie mesurée à la consigne pour corriger', [['N’a aucun capteur', 'Sans capteur, pas de retour : ce serait une boucle ouverte.'], ['Ignore la consigne', 'La consigne est justement la référence.']], 'Retour d’information par un capteur.')
       ] };
   }
+  // v10.90 : deuxième sujet de SI, tiré au hasard avec le catamaran — un monte-charge (puissance, dynamique, RDM, asservissement).
+  function siMonteCharge(r){
+    const m = un(r, [200, 300, 400]), v = un(r, [0.5, 1]), a = un(r, [0.5, 1]), S = un(r, [20, 25, 40]), h = un(r, [6, 9, 12]), g = 9.8, Re = 235;
+    const P = m * g * v, T = m * (g + a), sig = T / S, s = Re / sig, E = m * g * h;
+    return { titre:'Sciences de l’ingénieur — Un monte-charge d’entrepôt', pts:20, contexte:'La charge de ' + m + ' kg monte à v = ' + v + ' m/s après une phase d’accélération a = ' + a + ' m/s². Câble en acier de section ' + S + ' mm² (Re = 235 MPa). Hauteur entre deux niveaux : ' + h + ' m. g = 9,8 N/kg.',
+      questions:[
+        Q('Puissance mécanique pour monter la charge à vitesse constante ?', nb(P, 0) + ' W', [[nb(m * v, 0) + ' W', 'Il faut la force (le poids m × g), pas la masse : P = m × g × v.'], [nb(m * g / v, 0) + ' W', 'P = F × v : on multiplie par la vitesse, on ne divise pas.']], 'À vitesse constante, la force motrice compense le poids : P = m g v.'),
+        Q('Tension du câble pendant la phase d’accélération vers le haut ?', nb(T, 0) + ' N', [[nb(m * g, 0) + ' N', 'Ça, c’est la tension à vitesse constante : en accélération, il faut plus.'], [nb(m * (g - a), 0) + ' N', 'En montée accélérée, on ajoute m × a au poids, on ne le retire pas.']], 'PFD : T − m g = m a, donc T = m (g + a).'),
+        Q('Contrainte dans le câble pendant cette phase ?', nb(sig, 1) + ' MPa', [[nb(T * S / 1000, 1) + ' MPa', 'σ = F ÷ S : on divise par la section.'], [nb(S / T * 1000, 1) + ' MPa', 'Tu as inversé le quotient : σ = F ÷ S.']], 'σ = T ÷ S, en N/mm² = MPa.'),
+        Q('Coefficient de sécurité du câble ?', nb(s, 1), [[nb(sig / Re, 2), 'Tu as inversé : s = Re ÷ σ, et on veut s > 1.'], [nb(Re - sig, 0), 'Le coefficient de sécurité est un rapport, pas une différence.']], 's = Re ÷ σ max.'),
+        Q('Énergie potentielle gagnée par la charge entre deux niveaux ?', nb(E / 1000, 1) + ' kJ', [[nb(m * h / 1000, 1) + ' kJ', 'Il manque g = 9,8 N/kg.'], [nb(E, 0) + ' kJ', 'm g h donne des joules : divise par 1 000 pour des kJ.']], 'Ep = m × g × h.'),
+        Q('Le monte-charge s’arrête 2 cm sous le niveau demandé, à chaque fois. Quelle performance est en défaut ?', 'La précision (erreur statique)', [['La rapidité', 'La rapidité concerne le temps de réponse, pas l’écart final.'], ['La stabilité', 'Il s’arrête sans osciller : il est stable.']], 'Un correcteur intégral peut annuler cette erreur statique.'),
+        Q('Quel capteur mesure la position de la cabine à partir de la rotation du tambour ?', 'Un codeur incrémental', [['Une thermistance', 'Elle mesure une température.'], ['Un capteur de lumière', 'Il mesure un éclairement.']], 'Il compte des impulsions par tour.'),
+        Q('Dans quel diagramme SysML vérifie-t-on l’exigence « charge maximale 500 kg » ?', 'Le diagramme des exigences', [['Le diagramme d’états', 'Il décrit les états et transitions.'], ['Le diagramme de séquence', 'Il décrit les échanges dans le temps.']], 'Critère : charge ; niveau : 500 kg.')
+      ] };
+  }
   function siPhysique(r){
     const m = un(r, [800, 1000, 1200]), v = un(r, [10, 15, 20]), h = un(r, [2, 5]);
     return { titre:'Sciences physiques', pts:20, contexte:'Une charge de ' + m + ' kg est soulevée de ' + h + ' m, puis un véhicule de même masse roule à ' + v + ' m/s. g = 9,8 N/kg.',
@@ -279,6 +295,8 @@
 
   // ═══════════════ Assemblage ═══════════════
   const exoQS = (titre, pts, contexte, l, r, n) => ({ titre, pts, contexte, questions:QS(tirer(r, l, n)) });
+  // v10.90 : questions de la matière « LLCER anglais » (js/mat-llcer-*.js) pour le bac blanc ; repli sur la liste de méthode.
+  const llcerBanque = () => { const B = window.LLCER_SPE || {}, l = [].concat(B.oeuvres || [], B.arts || [], B.debat || [], B.soi || [], B.voyages || [], B.analyse || []); return l.length >= 4 ? l : LLCER; };
   // v7.8 : sujets de dissertation de philosophie (questions classiques du programme ; les deux premiers sont tombés en 2026).
   // v8.6 : sujets à rédiger dans « 🖊️ Mes copies » — SES et HGGSP (questions du programme de terminale).
   const SES_DISS = [
@@ -354,10 +372,11 @@
     'spe-nsi':{ titre:'Spécialité NSI', duree:'3 h 30', officiel:'Partie écrite : 3 h 30, trois exercices indépendants, sur 20 (coefficient 0,75) · partie pratique : 1 h sur ordinateur, sur 20 (coefficient 0,25) ; tout le programme de terminale',
       faire:r => [nsiSQL(r), nsiPython(r), nsiReseaux(r)], ecrits:r => sujetsSpe('spensi', r).concat(sujetsSpe('nsiprat', r)), matiere:'maths',
       nonNote:'La partie pratique (1 h sur ordinateur, 25 % de la note) se passe à part : un sujet d’entraînement est proposé ci-dessous, à programmer dans un éditeur Python puis à recopier.' },
-    'spe-si':{ titre:'Spécialité sciences de l’ingénieur', duree:'3 h 30 (2 h 30 de SI + 1 h de sciences physiques)', officiel:'SI 20 pts (coef. 8) + sciences physiques 20 pts (coef. 4)',
-      faire:r => [siCatamaran(r), siPhysique(r)], matiere:'physique' },
+    'spe-si':{ titre:'Spécialité sciences de l’ingénieur', duree:'3 h 30 (2 h 30 de SI + 1 h de sciences physiques)', officiel:'Écrit : SI sur 20 (× 0,5) + sciences physiques sur 20 (× 0,25) ; partie pratique sur 20 (× 0,25)',
+      faire:r => [(r() < 0.5 ? siCatamaran : siMonteCharge)(r), siPhysique(r)], matiere:'physique',
+      nonNote:'La partie pratique (1 h, 25 % de la note) se passe à part : valider les performances d’un système par des expérimentations et des simulations.' },
     'spe-llcer':{ titre:'Spécialité LLCER anglais', duree:'3 h 30', officiel:'Synthèse en anglais (16 pts) + traduction (4 pts)',
-      faire:r => [exoQS('Traduction et méthode de synthèse', 20, 'La synthèse (environ 500 mots) se rédige en anglais ; la traduction, en français.', LLCER, r, 8)], matiere:'anglais',
+      faire:r => [exoQS('Traduction et méthode de synthèse', 12, 'La synthèse (environ 500 mots) se rédige en anglais ; la traduction, en français.', LLCER, r, 6), exoQS('Œuvres, thématiques et analyse', 8, 'Thématiques de terminale et œuvres du programme limitatif 2026-2028.', llcerBanque(), r, 4)], matiere:'anglais',
       nonNote:'Synthèse sur papier, par exemple : « Taking into account the specificities of the documents, show how art explores the power of lies. »' },
     'philo':{ titre:'Philosophie', duree:'4 h, coefficient 8', officiel:'Dissertation (au choix entre 2 sujets) ou explication de texte',
       faire:r => [exoQS('Notions, auteurs et méthode', 20, '', PHILO, r, 7)], matiere:'francais',
@@ -384,5 +403,5 @@
     ['bac26-philo', 'Bac 2026 · Philosophie', '26-PHGEAN1', 'baccalaureat-general-2026-philosophie-517046.pdf', 'philo']
   ];
   for(const [id, titre, ref, pdf, ep] of ANN) E.ANNALES.push({ id, titre, ref, url:OFF + pdf, faire:P[ep].faire, matiere:P[ep].matiere, tle:true });
-  E._test.spe = { speProba, speVF, speEspace, speAnalyse, pcHarpe, pcNickel, pcAspirine, svtDatation, sesDocument, nsiSQL, nsiPython, nsiReseaux, siCatamaran, siPhysique, C };
+  E._test.spe = { speProba, speVF, speEspace, speAnalyse, pcHarpe, pcNickel, pcAspirine, svtDatation, sesDocument, nsiSQL, nsiPython, nsiReseaux, siCatamaran, siMonteCharge, siPhysique, C };
 })();

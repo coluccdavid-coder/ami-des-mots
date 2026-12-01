@@ -18,6 +18,8 @@ return [
     'de' => ['nom' => 'Allemagne', 'langue' => 'de', 'domaines' => ['www.kmk.org', 'kmk.org']],
     'us' => ['nom' => 'États-Unis', 'langue' => 'en', 'domaines' => ['www.thecorestandards.org', 'corestandards.org', 'www.nextgenscience.org', 'satsuite.collegeboard.org']],
     'uk' => ['nom' => 'Royaume-Uni', 'langue' => 'en', 'domaines' => ['www.gov.uk']],
+    // v10.94 : enseignement supérieur français (grandes écoles, universités, accès aux études de santé). Jamais publié sans validation.
+    'sp' => ['nom' => 'Enseignement supérieur (France)', 'langue' => 'fr', 'domaines' => ['www.polytechnique.edu', 'polytechnique.edu', 'www.universite-paris-saclay.fr', 'universite-paris-saclay.fr', 'u-paris.fr', 'www.u-paris.fr', 'www.enseignementsup-recherche.gouv.fr', 'www.parcoursup.fr', 'www.parcoursup.gouv.fr', 'www.ip-paris.fr']],
     'pt' => ['nom' => 'Portugal', 'langue' => 'pt', 'domaines' => ['eduqa.pt', 'www.eduqa.pt', 'www.dge.mec.pt', 'dge.mec.pt', 'iave.pt', 'www.iave.pt']],
   ],
   'sources' => [
@@ -55,6 +57,11 @@ return [
     // ── Portugal : Aprendizagens Essenciais (programmes) et EduQA (provas finais, exames nacionais) ──
     ['systeme' => 'pt', 'sorte' => 'programme', 'matiere' => 'toutes', 'classe' => '3e', 'url' => 'https://www.dge.mec.pt/aprendizagens-essenciais-0'],
     ['systeme' => 'pt', 'sorte' => 'epreuve', 'matiere' => 'toutes', 'classe' => 'Tle', 'url' => 'https://eduqa.pt/', 'id' => 'exames-nacionais'],
+    // ── v10.94 : enseignement supérieur (espace Grandes écoles) — toujours validé par un adulte avant publication ──
+    ['systeme' => 'sp', 'sorte' => 'epreuve', 'matiere' => 'toutes', 'classe' => 'Sup', 'url' => 'https://www.polytechnique.edu/admission-cycle-ingenieur/documentation/notices', 'id' => 'concours-polytechnique'],
+    ['systeme' => 'sp', 'sorte' => 'epreuve', 'matiere' => 'toutes', 'classe' => 'Tle', 'url' => 'https://www.universite-paris-saclay.fr/admission/lyceens-entrer-luniversite/admission-premier-cycle', 'id' => 'paris-saclay-premier-cycle'],
+    ['systeme' => 'sp', 'sorte' => 'diplome', 'matiere' => 'toutes', 'classe' => 'Tle', 'url' => 'https://u-paris.fr/sante/offre-de-formation/', 'id' => 'paris-cite-sante'],
+    ['systeme' => 'sp', 'sorte' => 'epreuve', 'matiere' => 'toutes', 'classe' => 'Tle', 'url' => 'https://www.enseignementsup-recherche.gouv.fr/fr/acces-aux-etudes-de-sante-la-licence-portail-sante-remplacera-le-passlas-des-la-rentree-2027-104436', 'id' => 'licence-portail-sante'],
     // ── États-Unis : Common Core (maths et anglais) ──
     ['systeme' => 'us', 'sorte' => 'programme', 'matiere' => 'maths', 'classe' => '4e', 'url' => 'https://www.thecorestandards.org/about-the-standards/'],
   ],

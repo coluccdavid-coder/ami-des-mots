@@ -5,6 +5,67 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.94 — Espace grandes écoles
+
+- **Nouvelle matière 🏛️ Grandes écoles** (terminale et supérieur) : 8 chapitres de 20 questions, chacun avec sa fiche de cours.
+  - Les établissements : l’École polytechnique (concours, Bachelor, cycle ingénieur), l’Université Paris-Saclay, l’Université Paris Cité (avec la licence portail santé de la rentrée 2027).
+  - Le niveau concours (supérieur) : maths (algèbre, analyse, probabilités), physique (ondes, Maxwell, thermodynamique, quantique), informatique (algorithmes, graphes, SQL).
+  - La méthode : khôlles, écrits de 4 h, oraux, ADS de l’X, TIPE ; l’orientation après le bac.
+- **Espace grandes écoles** sur l’écran de la matière : concours blanc de 40 questions en 60 minutes (sans vanne, corrigé à la fin), révision avec les vannes de Plumo, liens vers les sites officiels.
+- **Conseiller d’orientation** : on coche sa classe, sa voie, ses spécialités, ses goûts et ce qu’on vise ; des pistes s’affichent tout de suite, calculées sur l’appareil. Avec le serveur, « 🤖 Demander à Plumo » les commente (`serveur-php/orientation.php`). Seuls ces choix et une question courte partent.
+- **Veille du supérieur** : nouveau système `sp` (polytechnique.edu, universite-paris-saclay.fr, u-paris.fr, enseignementsup-recherche.gouv.fr, Parcoursup). Ce qu’elle lit n’est **jamais publié sans la validation d’un adulte**, même si la configuration autorise la publication automatique ailleurs. Les fiches validées s’affichent dans « 📰 Ce qui change ».
+- Les noms de la matière, des chapitres et des domaines sont traduits dans les 5 langues de l’interface ; les questions sont pour l’instant en français (le drapeau 🇫🇷 le signale).
+- Serveur : `orientation.php` et la veille du supérieur ont leurs tests (`npm run test:serveur`, 116 vérifications).
+- Faits vérifiés en décembre 2026 sur les sites officiels : notice du concours 2026 de l’X, statistiques du concours 2025, classement de Shanghai 2026, décrets de l’Université Paris Cité, annonce de la licence portail santé.
+
+## Version 10.93 — SI et LLCER anglais en italien et en portugais
+
+- **1 200 questions traduites** : les 30 chapitres de sciences de l'ingénieur et de LLCER anglais (600 questions) en italien, puis en portugais (du Portugal).
+- Même ordre que les banques françaises ; les vannes sont relues par le juge.
+- Dans le chapitre de traduction, les réponses attendues restent en français, puisqu'on traduit vers le français.
+- Comme les autres traductions italiennes et portugaises, elles se chargent seulement quand l'interface passe dans l'une de ces langues, et restent disponibles hors connexion.
+- Ces deux matières sont désormais traduites dans les 5 langues de l'interface.
+
+## Version 10.92 — SI et LLCER anglais en espagnol et en allemand
+
+- **1 200 questions traduites** : les 30 chapitres de sciences de l'ingénieur et de LLCER anglais (600 questions) en espagnol, puis en allemand.
+- Même ordre que les banques françaises ; les vannes sont relues par le juge.
+- Dans le chapitre de traduction, les réponses attendues restent en français, puisqu'on traduit vers le français.
+- Les deux langues se chargent au démarrage, comme l'anglais.
+
+## Version 10.91 — SI et LLCER anglais en anglais
+
+- **600 questions traduites en anglais** :
+  - sciences de l'ingénieur : 16 chapitres, 320 questions ;
+  - LLCER anglais : 14 chapitres, 280 questions.
+- Même ordre que les banques françaises ; les vannes sont relues par le juge.
+- Dans le chapitre de traduction, les réponses attendues restent en français, puisqu'on traduit vers le français.
+- Les questions se chargent au démarrage, comme les autres traductions anglaises.
+
+## Version 10.90 — LLCER anglais, ST2S avec les spécialités, bacs blancs enrichis
+
+- **LLCER anglais devient une matière de spécialité complète** : 14 chapitres de 20 questions (280 questions), chacun avec sa fiche de cours.
+  - Première : « Imaginaires » (imagination visionnaire, imaginaires effrayants, utopies et dystopies) et « Rencontres » (amour et amitié, relation à l'autre).
+  - Terminale : « Arts et débats d'idées », « Expression et construction de soi », « Voyages, territoires, frontières ».
+  - Les 12 œuvres du programme limitatif 2026-2028 (BO n° 21 du 21 mai 2026).
+  - Méthode : traduction, synthèse, analyse d'un texte ou d'un film, épreuve du bac (écrit de 3 h 30, oral de 20 minutes).
+- **ST2S apparaît aussi dans « Spécialités du lycée »**, à côté de SI et de LLCER anglais.
+- **Bacs blancs enrichis** :
+  - SI : un deuxième sujet calculé (monte-charge : puissance, dynamique, résistance des matériaux, asservissement), tiré au hasard avec le catamaran ;
+  - LLCER : un exercice « Œuvres, thématiques et analyse » qui puise dans les nouvelles banques.
+- Noms des chapitres en anglais, espagnol, allemand, italien et portugais ; les questions sont pour l'instant en français. À faire relire par un professeur d'anglais.
+
+## Version 10.89 — Sciences de l'ingénieur
+
+- **Les sciences de l'ingénieur (SI) deviennent une matière de spécialité complète**, avec une carte dans « Spécialités du lycée ».
+- **16 chapitres de 20 questions (320 questions)**, chacun avec sa fiche de cours :
+  - première : analyse d'un produit et SysML, chaînes de puissance et d'information, statique, cinématique, énergie, électricité, information numérique, réseaux ;
+  - terminale : dynamique, résistance des matériaux, asservissements, stockage de l'énergie, expérimenter et simuler, sciences physiques ;
+  - projet en équipe et Grand oral ; épreuve du bac 2027.
+- Les trimestres de 1re et de Tle se construisent automatiquement.
+- Le bac blanc de SI affiche la règle 2027 : écrit de SI × 0,5, sciences physiques × 0,25, partie pratique × 0,25.
+- Noms des chapitres en anglais, espagnol, allemand, italien et portugais ; les questions sont pour l'instant en français. À faire relire par un professeur de SI.
+
 ## Version 10.88 — SVT de spécialité en italien et en portugais
 
 - **700 questions de SVT de spécialité traduites** :

@@ -4674,6 +4674,286 @@
     ]
    ]
   ],
+  "si": [
+   [
+    "si1-analyse",
+    "1re · analyser un produit : besoin, cahier des charges, SysML, écoconception",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-chaines",
+    "1re · chaînes de puissance et d’information : capteurs, traitement, actionneurs",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-statique",
+    "1re · statique : forces, moments, liaisons, principe fondamental de la statique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-cinematique",
+    "1re · cinématique : vitesses, accélérations, transmissions de mouvement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-energie",
+    "1re · énergie et puissance : P = F·v, P = C·ω, P = U·I, rendement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-electricite",
+    "1re · électricité : lois des circuits, moteur à courant continu, hacheur",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-numerique",
+    "1re · information numérique : binaire, logique, conversion, programmation",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-reseaux",
+    "1re · réseaux et communication : protocoles, adresses IP, objets connectés",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sit-dynamique",
+    "Tle · dynamique : principe fondamental, inertie, couples",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-rdm",
+    "Tle · résistance des matériaux : contraintes, déformations, coefficient de sécurité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-asservissement",
+    "Tle · systèmes asservis : boucle fermée, stabilité, précision, rapidité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-stockage",
+    "Tle · énergie : stockage, conversion, énergies renouvelables",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-simulation",
+    "Tle · expérimenter et simuler : écarts, modèles, validation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-physique",
+    "Tle · sciences physiques : ondes, condensateur, transferts thermiques, mécanique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "si-projet",
+    "Projet en équipe, démarche et Grand oral",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-bac",
+    "Tle · le bac de SI 2027 : écrit de 3 h 30, partie pratique, note finale",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "llcer-anglais": [
+   [
+    "ll1-visionnaire",
+    "1re · imagination créatrice et visionnaire : romantiques, fantasy, science-fiction",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-effrayants",
+    "1re · imaginaires effrayants : roman gothique, fantastique, suspense",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-utopies",
+    "1re · utopies et dystopies : More, Orwell, Huxley, Atwood",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-rencontres",
+    "1re · l’amour et l’amitié : Shakespeare, Austen, Brontë, Steinbeck",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-autre",
+    "1re · la relation à l’autre et la confrontation à la différence",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llt-arts",
+    "Tle · art et contestation : chansons engagées, Harlem Renaissance, satire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-debat",
+    "Tle · l’art qui fait débat et l’art du débat : rhétorique, censure, grands discours",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-soi",
+    "Tle · expression des émotions, mise en scène de soi, initiation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-voyages",
+    "Tle · exploration, ancrages et héritages, migration et exil",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-oeuvres",
+    "Tle · les œuvres du programme limitatif 2026-2028",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ll-traduction",
+    "Méthode : traduire de l’anglais vers le français (faux amis, temps, chassé-croisé)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-synthese",
+    "Méthode : la synthèse de documents en anglais",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-analyse",
+    "Méthode : analyser un texte ou un film (vocabulaire de l’analyse)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-bac",
+    "Tle · l’épreuve de LLCER anglais : écrit de 3 h 30, oral de 20 minutes",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "grandes-ecoles": [
+   [
+    "ge-x",
+    "L’École polytechnique (l’X) : concours, Bachelor, cycle ingénieur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge-saclay",
+    "L’Université Paris-Saclay : écoles, facultés, recherche",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge-paris-cite",
+    "L’Université Paris Cité : facultés, santé, réforme 2027",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge-maths",
+    "Maths niveau concours : algèbre, analyse, probabilités",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-physique",
+    "Physique niveau concours : ondes, électromagnétisme, thermo, quantique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-info",
+    "Informatique niveau concours : algorithmes, graphes, SQL",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-oraux",
+    "Réussir les écrits et les oraux (khôlles, ADS, TIPE)",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-orientation",
+    "S’orienter vers une grande école après le bac",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
   "medecine-clinique": [
    [
     "cardiologie",

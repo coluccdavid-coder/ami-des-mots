@@ -20,7 +20,7 @@
     'Dans d’autres pays':['In other countries', 'En otros países', 'In anderen Ländern', 'In altri paesi', 'Noutros países'],
     'mis à jour le {0}':['updated on {0}', 'actualizado el {0}', 'aktualisiert am {0}', 'aggiornato il {0}', 'atualizado em {0}']
   });
-  const PAYS = { fr:'🇫🇷', it:'🇮🇹', es:'🇪🇸', de:'🇩🇪', us:'🇺🇸', uk:'🇬🇧' };
+  const PAYS = { sp:'🎓', fr:'🇫🇷', it:'🇮🇹', es:'🇪🇸', de:'🇩🇪', us:'🇺🇸', uk:'🇬🇧' };
   const s = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
   const lienOk = u => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}\//i.test(String(u || ''));
 
@@ -64,11 +64,13 @@
     return r; };
   M.cartes.officiel.push(() => {
     charger(); const A = api(), esc = A.esc, ex = tous(), fr = ex.fr || {};
-    const autres = Object.keys(ex).filter(k => k !== 'fr');
+    const autres = Object.keys(ex).filter(k => k !== 'fr' && k !== 'sp');   // v10.94 : 'sp' (enseignement supérieur) s'affiche dans l'espace Grandes écoles
     if(!Object.keys(fr).length && !autres.length) return '';
     return '<section class="domaine veille"><h3>' + esc(tx('🌍 Les examens, pays par pays')) + '</h3><p class="petit">' + esc(tx('Ce qu’il faut savoir sur chaque examen en vigueur, d’après les sites officiels. Mis à jour par la veille quand un texte change.')) + '</p>' +
       Object.keys(fr).map(k => carteExamen('fr', fr[k])).join('') +
       (autres.length ? '<h4>' + esc(tx('Dans d’autres pays')) + '</h4>' + autres.flatMap(sys => Object.keys(ex[sys]).map(k => carteExamen(sys, ex[sys][k]))).join('') : '') + '</section>';
   });
-  window.AMI_VEILLE = { ajouterContenus, adopterExamens, questionOk, charger };
+  // v10.94 : fiches « enseignement supérieur » (système 'sp'), pour l'espace Grandes écoles.
+  const sup = () => { charger(); const ex = tous().sp || {}; return Object.keys(ex).map(k => carteExamen('sp', ex[k])).join(''); };
+  window.AMI_VEILLE = { ajouterContenus, adopterExamens, questionOk, charger, sup };
 })();

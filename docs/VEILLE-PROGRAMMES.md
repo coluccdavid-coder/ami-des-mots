@@ -21,6 +21,14 @@ Un adulte n'a plus qu'à relire et cliquer sur « Publier ». Pour certaines inf
 
    Le jeu revérifie tout : format, identifiants, vannes passées au juge de Plumo. Une question douteuse n'est jamais montrée.
 
+## Enseignement supérieur (v10.94)
+
+Le système `sp` suit les sites officiels du supérieur : notices du concours de l’École polytechnique, admission en premier cycle à l’Université Paris-Saclay, formations de santé de l’Université Paris Cité, et la licence portail santé (ministère de l’Enseignement supérieur).
+
+- Classe `Sup` (ou `Tle` pour ce qui concerne l’entrée après le bac).
+- **Jamais de publication automatique** pour ce système, même si `veille_publication_auto` le demande (`VEILLE_JAMAIS_AUTO` dans `serveur-php/veille-publier.php`) : un adulte relit toujours.
+- Une fois publiées, ces fiches s’affichent dans l’espace 🏛️ Grandes écoles (« 📰 Ce qui change »), pas dans l’onglet Officiel des pays.
+
 ## Publication automatique
 
 Dans `config.php` :
