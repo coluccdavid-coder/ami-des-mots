@@ -14,7 +14,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('lecon-photo', 6);
+ami_limiter('lecon-photo', 6, true);
 
 const SYSTEME_LECON = "Tu es l'assistant de l'application « Ami des mots », pour des élèves du collège et du lycée.\n"
   . "On te donne les photos (ou un PDF) d'une LEÇON : page de cahier, polycopié ou manuel, parfois sur plusieurs pages, dans l'ordre.\n"
@@ -53,13 +53,8 @@ if (!$pieces) ami_json(['erreur' => 'fichier'], 400);
 
 // v10.65 : « bandes » = nombre de morceaux par page (une page manuscrite part en 3 bandes qui se chevauchent).
 $bandes = max(1, min(3, (int) ($d['bandes'] ?? 1))); $nPages = max(1, (int) ceil(count($pieces) / $bandes));
-try {
-  $db = ami_db(); $jour = gmdate('Y-m-d');
-  // v10.66 : la limite du jour compte des PAGES (une page manuscrite = un envoi en 3 bandes) : « lecon_photo_pages_par_jour » (60).
-  $cle = 'L-' . substr(hash('sha256', 'lecon|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 18);
-  for ($k = 0; $k < $nPages; $k++) ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
-  if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['lecon_photo_pages_par_jour'] ?? 60)) ami_json(['erreur' => 'quota'], 429);
-} catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
+// v10.72 : limite du jour par appareil (plafond large par IP), voir ami_quota_jour() dans lib.php.
+ami_quota_jour('P', (int) ($cfg['lecon_photo_pages_par_jour'] ?? 60), $nPages, 'quota', $d['appareil'] ?? null);
 // v10.62 : l'appli envoie les pages par lots de 2 (une leçon de 8 pages = 4 envois) : chaque réponse reste courte et rapide.
 // « suite » = lot suivant d'une même leçon : 1 plume par page, sans le coût de départ.
 $debut = max(1, min(99, (int) ($d['debut'] ?? 1))); $total = max($nPages, min(99, (int) ($d['total'] ?? $nPages)));
@@ -70,11 +65,7 @@ $cout = $suite ? $nPages : max(0, (int) ($cfg['lecon_photo_plumes'] ?? 2)) + max
 $forte = ($d['forte'] ?? false) === true;
 if ($forte) {
   $cout += max(0, (int) ($cfg['lecon_photo_plumes_fort'] ?? 1)) * $nPages;
-  try {
-    $cleF = 'LF-' . substr(hash('sha256', 'lecon-fort|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 17);
-    for ($k = 0; $k < $nPages; $k++) ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cleF, 'jour' => $jour]);
-    if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cleF, $jour]) > (int) ($cfg['lecon_photo_fort_par_jour'] ?? 16)) ami_json(['erreur' => 'quota_fort'], 429);
-  } catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
+  ami_quota_jour('F', (int) ($cfg['lecon_photo_fort_par_jour'] ?? 16), $nPages, 'quota_fort', $d['appareil'] ?? null);
 }
 $garde = ami_credits_garde($d['code'] ?? '', $cout);
 

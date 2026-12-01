@@ -18,7 +18,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('devoirs', 8);
+ami_limiter('devoirs', 8, true);
 
 const SYSTEME_DEVOIRS = "Tu es le tuteur de l'application « Ami des mots », pour des élèves du collège et du lycée (11 à 18 ans).\n"
   . "Ta mission : aider l'élève à faire SON devoir lui-même. Tu ne fais JAMAIS le devoir à sa place.\n"

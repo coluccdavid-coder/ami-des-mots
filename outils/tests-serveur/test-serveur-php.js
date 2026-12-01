@@ -239,6 +239,17 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });   // limite par minute du test
     claude.texte = 'pas du json';
     r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'maths', fichiers:[PHOTO] }); verif('vérif contrôle : réponse illisible de l’IA → 502', r.st === 502, r.j);
+    // v10.72 : quotas d'IA par appareil (une classe sur le même Wi-Fi ne se bloque plus), plafond large par IP.
+    { const q = (code, srv) => require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; foreach (json_decode(getenv('S'), true) as $k => $v) $_SERVER[$k] = $v; " + code], { env:Object.assign({}, process.env, { R:RACINE, S:JSON.stringify(srv) }) }).stdout.toString();
+      const ip = { REMOTE_ADDR:'10.9.8.7' }, app = n => Object.assign({ HTTP_X_AMI_APPAREIL:'appareil-de-test-quota-' + String(n).padStart(4, '0') }, ip);
+      const a1 = q("for ($i = 1; $i <= 3; $i++) { echo 'ok' . $i . ' '; ami_quota_jour('Z', 2); }", app(1));
+      verif('quota par appareil : 2 appels passent, le 3e est refusé', /ok1 ok2 ok3 \{"erreur":"quota"\}/.test(a1), a1);
+      const a2 = q("ami_quota_jour('Z', 2); echo 'passe';", app(2)); verif('quota par appareil : un autre appareil sur la même IP passe', a2.trim() === 'passe', a2);
+      const a3 = q("for ($i = 3; $i <= 30; $i++) { $_SERVER['HTTP_X_AMI_APPAREIL'] = 'appareil-de-test-quota-' . str_pad((string) $i, 4, '0', STR_PAD_LEFT); echo $i . ' '; ami_quota_jour('Z', 2); }", app(3));
+      verif('quota par IP : plafond large (10 × la limite) contre le changement de jeton', /^3 4 [\d ]*20 \{"erreur":"quota"\}$/.test(a3.trim()) || /20 \{"erreur":"quota"\}/.test(a3), a3);
+      const a4 = q("ami_quota_jour('Y', 1); ami_quota_jour('Y', 1); echo 'non';", ip); verif('sans jeton valable : on compte par IP comme avant', /"erreur":"quota"/.test(a4) && !/non/.test(a4), a4);
+      const a5 = q("echo ami_appareil('court') === null && ami_appareil('appareil-valable-de-24-caracteres') !== null ? 'oui' : 'non';", {}); verif('jeton d’appareil : format vérifié', a5.trim() === 'oui', a5);
+      require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites'); ami_db()->exec(\"DELETE FROM ami_vannes_appels WHERE code LIKE 'Z%' OR code LIKE 'Y%'\");"], { env:Object.assign({}, process.env, { R:RACINE }) }); }
     // v10.60 : photos d'une leçon recopiées par l'IA ; contrôle fabriqué à partir des photos.
     require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });
     r = await appel('POST', '/lecon-photo.php', { accord_parent:true, appareil:AUTRE, matiere:'svt', fichiers:[PHOTO] }); verif('photos de leçon : sans accord confirmé → 403', r.st === 403 && r.j.erreur === 'accord_parent', r.j);

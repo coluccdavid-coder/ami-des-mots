@@ -1,0 +1,112 @@
+// Ami des mots — v10.73 : fiches de cours du NIVEAU JURISTE (js/mat-juriste.js), une par chapitre.
+// Même forme que les autres fiches : l'essentiel, un exemple corrigé pas à pas, la méthode, les pièges, une vanne de Plumo.
+(function(){
+  'use strict';
+  const C = window.AMI_COURS; if(!C || !C.ajouter) return;
+  const f = (k, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter('juriste/' + k, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
+
+  f('grands-arrets', 'Les grands arrêts et grandes décisions',
+    ['Droit administratif : Blanco (1873, responsabilité de l’État), Cadot (1889, fin du ministre-juge), Granits porphyroïdes (1912, contrat administratif), Benjamin (1933, proportionnalité), Morsang-sur-Orge (1995, dignité).',
+     'Droit constitutionnel : Liberté d’association (1971, bloc de constitutionnalité), IVG (1975, refus du contrôle de conventionnalité).',
+     'Europe et traités : Van Gend en Loos (1963, effet direct), Costa contre ENEL (1964, primauté), Jacques Vabre (1975) puis Nicolo (1989).',
+     'Responsabilité civile : Teffaine (1896), Jand’heur (1930), Desmares (1982) puis loi Badinter (1985), Blieck (1991).',
+     'Contrats et santé : Mercier (1936, obligation de moyens du médecin), Chronopost (1996, obligation essentielle), Perruche (2000) puis loi du 4 mars 2002.'],
+    'Faites la fiche de l’arrêt Benjamin (Conseil d’État, 19 mai 1933).',
+    ['Faits : un maire interdit une conférence de René Benjamin, craignant des troubles.',
+     'Procédure : l’organisateur demande au Conseil d’État l’annulation de l’interdiction.',
+     'Problème de droit : un maire peut-il interdire une réunion par crainte de troubles à l’ordre public ?',
+     'Solution et portée : l’interdiction est annulée car d’autres mesures suffisaient ; naissance du contrôle de proportionnalité des mesures de police.'],
+    ['Pour chaque arrêt : juridiction, date, apport en une phrase.', 'Classe les arrêts par matière et par ordre chronologique.', 'Rattache chaque arrêt à l’article de loi ou de la Constitution qu’il interprète.'],
+    ['Confondre Jacques Vabre (juge judiciaire, 1975) et Nicolo (juge administratif, 1989).', 'Croire que la jurisprudence ne peut pas être contredite par une loi (anti-Perruche, Badinter).', 'Réciter le nom sans l’apport.'],
+    'Plumo a voulu faire la fiche de l’arrêt Blanco. Il a écrit : « un arrêt de couleur blanche ». Le Tribunal des conflits n’a pas ri. 🏛️');
+
+  f('theorie-droit', 'Théorie et philosophie du droit',
+    ['Jusnaturalisme : un droit naturel supérieur au droit écrit (Antigone, Locke, la Déclaration de 1789).',
+     'Positivisme juridique : le droit est ce que posent les autorités (Kelsen et la hiérarchie des normes, Hart et la règle de reconnaissance).',
+     'Grandes œuvres : Hobbes, Léviathan (1651) ; Montesquieu, De l’esprit des lois (1748) ; Rousseau, Du contrat social (1762) ; Beccaria, Des délits et des peines (1764).',
+     'Codification : Code civil du 21 mars 1804, Discours préliminaire de Portalis.',
+     'Justice : Aristote (commutative et distributive), Rawls (voile d’ignorance, 1971).'],
+    'Expliquez la hiérarchie des normes en droit français.',
+    ['Au sommet, le bloc de constitutionnalité (Constitution, Déclaration de 1789, Préambule de 1946, Charte de l’environnement).',
+     'Puis les traités et le droit de l’Union (article 55 de la Constitution).',
+     'Puis les lois, puis les règlements (décrets, arrêtés).',
+     'Chaque norme doit respecter la norme supérieure : c’est l’idée de Kelsen.'],
+    ['Associe chaque auteur à une idée et à une date.', 'Oppose toujours deux conceptions pour construire une problématique.', 'Illustre par un exemple concret (abolition de la peine de mort, contrôle de constitutionnalité).'],
+    ['Confondre Montesquieu (séparation des pouvoirs) et Rousseau (volonté générale).', 'Croire que le positivisme approuve toute loi injuste : il décrit le droit, il ne le juge pas.', 'Oublier la place des traités dans la hiérarchie.'],
+    'Plumo a construit une pyramide des normes en Lego. Le règlement s’est retrouvé tout en haut : Kelsen a démissionné. 🔺');
+
+  f('procedure', 'Procédure civile et pénale',
+    ['Délais : appel civil d’un mois en principe, pourvoi civil de deux mois, appel correctionnel de 10 jours.',
+     'Prescription de l’action publique : 1 an (contraventions), 6 ans (délits), 20 ans (crimes) ; action civile de droit commun : 5 ans.',
+     'Garde à vue : 24 heures renouvelable une fois en droit commun, avocat dès le début.',
+     'Juridictions : tribunal judiciaire (depuis 2020), cour d’assises (3 magistrats et 6 jurés en premier ressort), cour criminelle départementale, conseil de prud’hommes paritaire.',
+     'QPC (depuis 2010) : filtrée par le Conseil d’État ou la Cour de cassation, tranchée par le Conseil constitutionnel.'],
+    'Un jugement civil est notifié le 3 mars. Jusqu’à quand peut-on faire appel ?',
+    ['Je rappelle le délai de principe : un mois à compter de la notification.',
+     'Le délai expire le 3 avril à minuit.',
+     'S’il tombe un samedi, un dimanche ou un jour férié, il est prorogé au premier jour ouvrable suivant.',
+     'Je conclus en donnant la date limite exacte.'],
+    ['Fais un tableau délais / point de départ / juridiction.', 'Distingue toujours le civil et le pénal.', 'Pour la QPC, retiens les trois conditions : applicable au litige, pas déjà déclarée conforme, sérieuse ou nouvelle.'],
+    ['Confondre délai de recours et délai de prescription.', 'Croire que la Cour de cassation rejuge les faits.', 'Oublier que la cour criminelle départementale juge sans jurés.'],
+    'Plumo a fait appel… 13 mois après le jugement. Le greffe lui a répondu par une carte d’anniversaire. 🎂');
+
+  f('numerique', 'Droit du numérique',
+    ['RGPD : applicable depuis le 25 mai 2018 ; six bases légales ; droits d’accès, d’effacement, de portabilité ; notification d’une violation en 72 heures.',
+     'Sanctions : jusqu’à 20 millions d’euros ou 4 % du chiffre d’affaires mondial ; contrôle par la CNIL (créée en 1978).',
+     'Plateformes : LCEN (2004) pour les hébergeurs ; DSA (modération) et DMA (contrôleurs d’accès) au niveau européen.',
+     'Intelligence artificielle : règlement européen de 2024, approche par niveaux de risque.',
+     'Cybercriminalité : accès frauduleux (loi Godfrain, 1988), usurpation d’identité numérique, harcèlement en ligne aggravé.'],
+    'Une application de jeux collecte la géolocalisation d’élèves de 13 ans sans rien leur dire. Analysez.',
+    ['Il s’agit d’un traitement de données personnelles : le RGPD s’applique.',
+     'Aucune information ni base légale valable : le principe de transparence est violé.',
+     'Avant 15 ans en France, le consentement d’un titulaire de l’autorité parentale est aussi nécessaire.',
+     'Une plainte auprès de la CNIL peut conduire à une mise en demeure et à une amende.'],
+    ['Identifie toujours : responsable du traitement, données, finalité, base légale.', 'Cite le texte (RGPD, DSA, Code pénal) avant de conclure.', 'Pense au cas des mineurs.'],
+    ['Croire que le consentement est la seule base légale.', 'Confondre CNIL (données) et Arcom (contenus audiovisuels et numériques).', 'Oublier que le RGPD s’applique hors d’Europe si l’on vise des Européens.'],
+    'Plumo a demandé le droit à l’oubli pour sa note de maths. La CNIL a répondu que le carnet de notes n’est pas un moteur de recherche. 🔍');
+
+  f('propriete-intellectuelle', 'Propriété intellectuelle',
+    ['Droit d’auteur : naît de la création d’une œuvre originale, sans dépôt ; droits patrimoniaux pendant la vie de l’auteur et 70 ans après.',
+     'Droit moral : perpétuel, inaliénable, imprescriptible (paternité, respect de l’œuvre).',
+     'Propriété industrielle (INPI) : brevet 20 ans (nouveauté, activité inventive, application industrielle) ; marque 10 ans renouvelable ; dessins et modèles 25 ans au plus.',
+     'Exceptions : courte citation, parodie, copie privée ; les idées ne sont pas protégées.',
+     'Contrefaçon : délit puni jusqu’à 3 ans et 300 000 € ; Convention de Berne (1886) au niveau international.'],
+    'Un élève publie en ligne, sans autorisation, l’intégralité d’un roman récent. Que risque-t-il ?',
+    ['Le roman est une œuvre originale protégée par le droit d’auteur.',
+     'L’auteur est vivant : les droits patrimoniaux courent toujours.',
+     'Une reproduction intégrale n’entre dans aucune exception (ce n’est pas une courte citation).',
+     'C’est une contrefaçon : retrait du contenu, dommages-intérêts et sanctions pénales possibles.'],
+    ['Demande-toi d’abord : quelle protection (auteur, brevet, marque) ?', 'Vérifie la durée et le point de départ.', 'Teste ensuite les exceptions une par une.'],
+    ['Croire qu’il faut déposer une œuvre pour la protéger.', 'Confondre durée du brevet (20 ans) et du droit d’auteur (70 ans après la mort).', 'Penser qu’une idée se protège.'],
+    'Plumo a voulu déposer un brevet sur la sieste. L’INPI a refusé : défaut de nouveauté, les chats l’avaient inventée avant lui. 🐈');
+
+  f('consommation', 'Droit de la consommation',
+    ['Rétractation : 14 jours pour un achat à distance ou hors établissement, et pour un crédit à la consommation.',
+     'Garantie légale de conformité : 2 ans pour un bien neuf ; vice caché : action dans les 2 ans de la découverte.',
+     'Clauses abusives : réputées non écrites ; pratiques commerciales trompeuses : délit.',
+     'Acteurs : DGCCRF, médiateurs de la consommation, associations ; action de groupe depuis la loi Hamon (2014).',
+     'Information : obligation précontractuelle ; prix de référence des promotions = prix le plus bas des 30 derniers jours.'],
+    'Un téléphone neuf acheté il y a 18 mois tombe en panne sans choc. Que peut faire l’acheteur ?',
+    ['Le bien est neuf et a moins de 2 ans : la garantie légale de conformité s’applique.',
+     'Pendant 24 mois, le défaut est présumé exister à la délivrance : pas besoin de le prouver.',
+     'L’acheteur demande d’abord la réparation ou le remplacement au vendeur.',
+     'Si c’est impossible, il obtient une réduction de prix ou le remboursement.'],
+    ['Repère qui est consommateur et qui est professionnel.', 'Vérifie les délais : rétractation, garantie, prescription.', 'Rappelle toujours le recours amiable (médiateur) avant le juge.'],
+    ['Confondre garantie commerciale (facultative) et garantie légale (obligatoire).', 'Croire que la rétractation s’applique aux achats en magasin.', 'Oublier qu’un professionnel n’est pas un consommateur.'],
+    'Plumo a voulu se rétracter de son abonnement à la salle de sport après 14 mois. Il a juste découvert la date du premier cours. 🏋️');
+
+  f('environnement', 'Droit de l’environnement et du climat',
+    ['Charte de l’environnement (2004), dans le bloc de constitutionnalité depuis 2005 : précaution, prévention, pollueur-payeur, participation du public.',
+     'Préjudice écologique : affaire de l’Erika (2012), Code civil depuis la loi du 8 août 2016.',
+     'Climat : protocole de Kyoto (1997), Accord de Paris (2015), loi Climat et résilience (2021).',
+     'Contentieux climatique : Grande-Synthe (Conseil d’État, 2021), Affaire du siècle (tribunal administratif de Paris, 2021), KlimaSeniorinnen (CEDH, 2024).',
+     'Outils : étude d’impact, ICPE, Natura 2000, loi Littoral, Convention d’Aarhus.'],
+    'Une association veut contester un projet d’usine près d’une zone Natura 2000. Sur quoi peut-elle s’appuyer ?',
+    ['Le projet doit faire l’objet d’une étude d’impact et d’une évaluation des incidences sur le site.',
+     'Le public a droit à l’information et à la participation (Charte, article 7 ; Convention d’Aarhus).',
+     'L’association peut saisir le juge administratif contre l’autorisation.',
+     'Elle invoquera les principes de prévention et de précaution si les risques sont mal évalués.'],
+    ['Classe tes arguments : Constitution, Europe, loi, jurisprudence.', 'Cite une décision récente pour montrer l’évolution du droit.', 'Distingue réparer (préjudice) et prévenir (autorisation).'],
+    ['Croire que la Charte n’a qu’une valeur symbolique.', 'Confondre l’Accord de Paris et le protocole de Kyoto.', 'Penser que seul l’État peut agir en justice.'],
+    'Plumo a attaqué le Soleil pour réchauffement climatique. Le tribunal s’est déclaré incompétent : défendeur hors du ressort. ☀️');
+})();

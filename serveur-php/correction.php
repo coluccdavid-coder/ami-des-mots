@@ -8,7 +8,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('correction', 6);
+ami_limiter('correction', 6, true);
 const SYSTEME_CORRECTION = "Tu es Plumo, le hibou prof d'« Ami des mots », un jeu pour collégiens et lycéens. Tu corriges un court texte d'élève.\n"
   . "Sois bienveillant, précis et honnête : une note sur 20 réaliste pour le niveau indiqué, 2 points forts, 3 conseils concrets, et une version corrigée\n"
   . "(mêmes idées, fautes corrigées, à peine améliorée). Tu ne te moques jamais de l'élève. Si le texte contient des informations personnelles\n"

@@ -135,32 +135,53 @@
   // v10.64 : les consignes du professeur recopiées avec la leçon (« À FAIRE : recopier en dessous… », « à coller », « je vous remets… »)
   // ne sont pas des connaissances : elles ne donnent jamais de question. Une phrase qui annonce une liste (finit par « : ») non plus.
   const CONSIGNE = /(?<![\p{L}])(à faire|a faire|à coller|a coller|à recopier|recopie[rz]?|légende[rz]?|colorie[rz]?|collez|coller|je vous|vous remets|remets ici|bien le lire|ci-dessous|ci dessous|en dessous|exercice|consigne|devoirs? pour|à rendre|page \d+)(?![\p{L}])/iu;
-  function phrases(t){ return String(t || '').replace(/\r/g, '').split(/\n+|(?<=[.!?;])\s+/).map(s => s.trim()).filter(s => s.length >= 25 && s.length <= 320 && !CONSIGNE.test(s) && !/:\s*$/.test(s)); }
-  function candidats(texte){ const c = { nb:new Set(), propre:new Set(), long:new Set() };
-    for(const m of texte.matchAll(NB)) c.nb.add(m[0]); for(const m of texte.matchAll(PROPRE)) c.propre.add(m[0]); for(const m of texte.matchAll(LONG)) if(!MOTS_VIDES.test(m[0])) c.long.add(m[0]);
+  // v10.68 : une ligne ÉCRITE TOUT EN MAJUSCULES est remise en minuscules (les sigles déjà vus ailleurs dans la leçon, comme CPA, restent en capitales) ;
+  // sinon chaque mot passait pour un nom propre et le contrôle devenait un exercice de capitales.
+  function adoucir(t){ const lignes = String(t || '').replace(/\r/g, '').split('\n'), crie = l => { const m = l.match(/\p{L}/gu) || []; return m.length >= 12 && m.filter(c => c === c.toUpperCase() && c !== c.toLowerCase()).length / m.length > 0.85; };
+    const sigles = new Set(lignes.filter(l => !crie(l)).flatMap(l => l.match(/(?<![\p{L}])[A-ZÀ-ÖØ-Þ]{2,6}(?![\p{L}])/gu) || []));
+    return lignes.map(l => { if(!crie(l)) return l; const b = l.toLowerCase().replace(/[\p{L}][\p{L}’'-]*/gu, w => sigles.has(w.toUpperCase()) ? w.toUpperCase() : w); return b.replace(/\p{L}/u, c => c.toUpperCase()); }).join('\n'); }
+  // Début de phrase : rien avant sur la ligne (hors puces, tirets, ②, « 1. »…) ou juste après un point.
+  const debut = (s, i) => { const av = s.slice(0, i).split('\n').pop().replace(/[\s\-–—•·*«“"'(\[\d\u2460-\u24FF\u2776-\u2793.)\]]+$/u, ''); return !av || /[.!?:;]$/.test(av); };
+  // Un nombre qui renvoie à une étape, une page, une figure… (« à l’étape 3 ») n’est pas une connaissance : pas de trou dessus.
+  const REPERE = /(?:étapes?|etapes?|partie|chapitre|page|p\.|figure|fig\.|doc(?:ument)?|exercice|question|n°|paragraphe|schéma|schema|point|case|ligne|tableau|annexe|activité|séance|numéro)\s*$/i;
+  const nombres = s => [...s.matchAll(NB)].filter(m => !REPERE.test(s.slice(0, m.index)) && !/^\s*[(]?$/.test(s.slice(0, m.index).split('\n').pop())).map(m => m[0]);
+  const propres = s => [...s.matchAll(PROPRE)].filter(m => !debut(s, m.index)).map(m => m[0]);
+  function phrases(t){ return adoucir(t).split(/\n+|(?<=[.!?;])\s+/).map(s => s.trim()).filter(s => s.length >= 25 && s.length <= 320 && !CONSIGNE.test(s) && !/:\s*$/.test(s)); }
+  function candidats(texte){ const c = { nb:new Set(), propre:new Set(), long:new Set() }; texte = adoucir(texte);
+    for(const x of nombres(texte)) c.nb.add(x); for(const x of propres(texte)) c.propre.add(x); for(const m of texte.matchAll(LONG)) if(!MOTS_VIDES.test(m[0])) c.long.add(m[0]);
     return c; }
   function variantesNombre(x){ const n = parseFloat(String(x).replace(',', '.')), entier = /^\d+$/.test(x), r = [];
     if(!isFinite(n)) return r; const pas = entier && x.length === 4 ? [1, 10, -10, 100, -1, 5] : entier ? [1, -1, 2, 10, -2] : [0.5, -0.5, 1, -1];
     for(const p of pas){ const v = n + p; if(v >= 0) r.push(entier ? String(v) : String(Math.round(v * 100) / 100).replace('.', String(x).includes(',') ? ',' : '.')); } return r; }
   function trous(lecon, mid){ const t = String(lecon.texte || ''), c = candidats(t), out = [];
     phrases(t).forEach((ph, i) => {
-      const essais = [['nb', [...ph.matchAll(NB)].map(m => m[0])], ['propre', [...ph.matchAll(PROPRE)].map(m => m[0])], ['long', [...ph.matchAll(LONG)].map(m => m[0]).filter(w => !MOTS_VIDES.test(w))]];
+      const essais = [['nb', nombres(ph)], ['propre', propres(ph)], ['long', [...ph.matchAll(LONG)].map(m => m[0]).filter(w => !MOTS_VIDES.test(w))]];
       for(const [k, l] of essais){ if(!l.length) continue;
         const bon = k === 'long' ? l.sort((a, b) => b.length - a.length)[0] : l[0];
-        let faux = melanger([...c[k]].filter(x => x !== bon && x.toLowerCase() !== bon.toLowerCase()));
+        let faux = melanger([...c[k]].filter(x => x !== bon && x.toLowerCase() !== bon.toLowerCase() && forme(x) === forme(bon)));
         if(k === 'nb') faux = faux.concat(melanger(variantesNombre(bon)));
         faux = [...new Set(faux)].filter(x => x !== bon).slice(0, 3); if(faux.length < 3) continue;
         const trou = ph.replace(bon, '_____');
         out.push(q(mid, 'cahier:' + lecon.id + ':t' + i, '📒 ' + lecon.titre, tx('Complète : « {0} »', trou), bon, faux, tx('Ta leçon : « {0} »', ph)));
         break; }
     }); return out; }
-  function fiches(lecon, mid, autres){ const f = Array.isArray(lecon.fiches) ? lecon.fiches : [], out = [];
-    f.forEach(([qq, r], i) => { const pool = melanger(autres.filter(x => x !== r)); const faux = [...new Set(pool)].slice(0, 3); if(faux.length < 3) return;
+  // v10.68 : les mauvaises réponses d’une fiche ressemblent à la bonne. Une réponse longue (une définition) n’est confrontée qu’à d’autres
+  // réponses de fiches, les plus proches en longueur ; jamais à un mot isolé pris dans la leçon (« produisent » face à une définition).
+  const nbMots = x => String(x).trim().split(/\s+/).length;
+  // Même nature : un sigle face à des sigles (CPA, PRR), un nom face à des noms (Pasteur), une année face à des années, un mot face à des mots.
+  const forme = x => { x = String(x).trim(); if(/^\d{4}$/.test(x) && +x >= 1000 && +x <= 2100) return 'annee'; if(/^\d/.test(x)) return 'nombre';
+    if(/^[A-ZÀ-ÖØ-Þ0-9]{2,6}$/.test(x)) return 'sigle'; if(/^[A-ZÀ-ÖØ-Þ]/.test(x) && nbMots(x) === 1) return 'nom'; return nbMots(x) > 3 ? 'phrase' : 'mot'; };
+  const famille = x => /^(annee|nombre)$/.test(forme(x)) ? 'num' : forme(x);
+  function fiches(lecon, mid, autres, reponses){ const f = Array.isArray(lecon.fiches) ? lecon.fiches : [], out = [];
+    f.forEach(([qq, r], i) => { const long = nbMots(r) > 3 || String(r).length > 30, rep = (reponses || []).filter(x => x !== r);
+      const pool = long ? rep.filter(x => nbMots(x) > 2).sort((a, b) => Math.abs(a.length - r.length) - Math.abs(b.length - r.length)).slice(0, 6)
+        : (l => { const meme = l.filter(x => forme(x) === forme(r)); return meme.length >= 3 ? meme : l.filter(x => famille(x) === famille(r)); })([...new Set(rep.filter(x => nbMots(x) <= 3).concat(autres))].filter(x => x !== r));
+      const faux = [...new Set(melanger(pool))].filter(x => x.toLowerCase() !== String(r).toLowerCase()).slice(0, 3); if(faux.length < 3) return;
       out.push(q(mid, 'cahier:' + lecon.id + ':f' + i, '📒 ' + lecon.titre, qq, r, faux, tx('Ta fiche : {0} = {1}', qq, r))); }); return out; }
   function q(mid, id, consigne, enonce, bon, faux, regle){
     return { id, chap:'cahier', matiere:mid === 'autre' ? 'cahier' : mid, lang:api().base().ui || 'fr', consigne, enonce, bon, faux:faux.map(f => ({ en:String(f), vanne:'' })), regle }; }
-  function questionsLocales(lecons, mid){ const toutes = lecons.flatMap(l => (l.fiches || []).map(x => x[1])).concat(lecons.flatMap(l => { const c = candidats(l.texte || ''); return [...c.long, ...c.propre]; }));
-    return lecons.flatMap(l => fiches(l, mid, toutes).concat(trous(l, mid))); }
+  function questionsLocales(lecons, mid){ const reponses = lecons.flatMap(l => (l.fiches || []).map(x => x[1])), mots = lecons.flatMap(l => { const c = candidats(l.texte || ''); return [...c.long, ...c.propre]; });
+    return lecons.flatMap(l => fiches(l, mid, mots, reponses).concat(trous(l, mid))); }
   function questionsAppli(mid, chaps, n){ const MT = window.MATIERES, niv = api().etatMatieres().niveau, l = [];
     if(!MT || !MT.trouver(mid) || !chaps.length) return l; const par = Math.ceil(n / chaps.length);
     chaps.forEach((cid, k) => l.push(...MT.serie(mid, cid, niv, par, Math.floor(Math.random() * 1e9) + k, 'taquin'))); return l; }
@@ -385,5 +406,5 @@
     'cahier-photo-suppr':v => { photos.splice(+v, 1); montrerPhotos(); }, 'cahier-photo-voir':v => voirPhoto(v),
     'cahier-photo-fermer':() => { const g = document.getElementById('cahier-photo-grande'); if(g) g.remove(); }, 'cahier-photos-lire':v => lirePhotos(v === 'fort')
   });
-  window.AMI_CAHIER = { decouper:bandes, trous, fiches, questionsLocales, lireFiches, phrases, candidats, assembler, cahier, PHOTOS, photos:() => photos };
+  window.AMI_CAHIER = { decouper:bandes, trous, fiches, questionsLocales, adoucir, lireFiches, phrases, candidats, assembler, cahier, PHOTOS, photos:() => photos };
 })();

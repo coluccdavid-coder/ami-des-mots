@@ -16,7 +16,7 @@
   // Envoi JSON au serveur : { ok, statut, d } ; jamais d'exception.
   M.envoyer = async function(fichier, corps){
     const u = M.serveur(fichier); if(!u || typeof fetch !== 'function') return { ok:false, statut:0, d:null };
-    try{ const r = await fetch(u, { method:'POST', cache:'no-store', credentials:'omit', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(corps) });
+    try{ const r = await fetch(u, { method:'POST', cache:'no-store', credentials:'omit', headers:Object.assign({ 'Content-Type':'application/json' }, (() => { try{ const j = M.jeton(); return j ? { 'X-Ami-Appareil':j } : {}; }catch(e){ return {}; } })()), body:JSON.stringify(corps) });   // v10.72 : quotas d'IA par appareil
       const d = await r.json().catch(() => null);
       // v10.52 : le serveur dit qu'il n'y a pas (ou plus) d'accord parental vérifié → l'appli arrête d'envoyer.
       if(r.status === 403 && d && d.erreur === 'accord_parent' && window.AMI_ACCORD) window.AMI_ACCORD.poserStatut('aucun');
