@@ -10,7 +10,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('lecon', 10);
+ami_limiter('lecon', 10, true);
 const SYSTEME_LECON = "Tu es Plumo, le hibou prof d'« Ami des mots », une appli où des élèves français (de la 6e au bac) révisent leurs matières.\n"
   . "Un élève n'a pas compris une leçon en classe. Tu la lui réexpliques simplement, au niveau de sa classe et selon le programme scolaire français.\n"
   . "Si on te demande la leçon : 1) l'idée principale en mots simples, avec une image de la vie de tous les jours ; 2) deux ou trois exemples très concrets ;\n"
@@ -28,12 +28,8 @@ $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], t
 if ($chapitre === '' || !$points) ami_json(['erreur' => 'lecon'], 400);
 // Une question qui ressemble à un numéro de téléphone, une adresse mail ou un lien n'est pas envoyée à l'IA.
 if ($question !== '' && preg_match('~https?:|www\.|@|\d{6,}~i', $question)) ami_json(['erreur' => 'question'], 400);
-try {
-  $db = ami_db(); $jour = gmdate('Y-m-d');
-  $cle = 'L-' . substr(hash('sha256', 'lecon|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 18);
-  ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
-  if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['lecon_par_jour'] ?? 30)) ami_json(['erreur' => 'quota'], 429);
-} catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
+// v10.72 : limite du jour par appareil (plafond large par IP), voir ami_quota_jour() dans lib.php.
+ami_quota_jour('L', (int) ($cfg['lecon_par_jour'] ?? 30), 1, 'quota', $d['appareil'] ?? null);
 $garde = ami_credits_garde($d['code'] ?? '', 1);
 $noms = ['fr' => 'français', 'en' => 'anglais', 'es' => 'espagnol', 'de' => 'allemand', 'it' => 'italien', 'pt' => 'portugais'];
 $demande = "Matière : $matiere\nClasse : " . ($niveau ?: '?') . "\nLeçon : $chapitre\nPoints de la leçon :\n- " . implode("\n- ", $points)

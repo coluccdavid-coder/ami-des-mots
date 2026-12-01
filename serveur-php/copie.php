@@ -12,7 +12,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('copie', 8);
+ami_limiter('copie', 8, true);
 
 // Barème de chaque écrit (sur 20, en critères) : il est fixé ici, jamais par l'élève.
 const BAREMES = [
@@ -49,12 +49,8 @@ $copie = $txt($d['copie'] ?? '', 24000); $niveau = $txt($d['niveau'] ?? '1re', 1
 $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], true) ? ($d['langue'] ?? 'fr') : 'fr';
 if ($sujet === '') ami_json(['erreur' => 'sujet'], 400);
 if (count(preg_split('/\s+/u', $copie, -1, PREG_SPLIT_NO_EMPTY)) < (in_array($sorte, ['redaction', 'developpement'], true) ? 80 : 150)) ami_json(['erreur' => 'copie_courte'], 400);
-try {
-  $db = ami_db(); $jour = gmdate('Y-m-d');
-  $cle = 'K-' . substr(hash('sha256', 'copie|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 18);
-  ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
-  if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['copie_par_jour'] ?? 10)) ami_json(['erreur' => 'quota'], 429);
-} catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
+// v10.72 : limite du jour par appareil (plafond large par IP), voir ami_quota_jour() dans lib.php.
+ami_quota_jour('K', (int) ($cfg['copie_par_jour'] ?? 10), 1, 'quota', $d['appareil'] ?? null);
 $garde = ami_credits_garde($d['code'] ?? '', 5);
 $noms = ['fr' => 'français', 'en' => 'anglais', 'es' => 'espagnol', 'de' => 'allemand', 'it' => 'italien', 'pt' => 'portugais'];
 $demande = "Épreuve : " . BAREMES[$sorte][0] . " — classe : $niveau.\nBarème sur 20 :\n" . BAREMES[$sorte][1] . "\n"

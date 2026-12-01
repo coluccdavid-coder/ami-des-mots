@@ -983,160 +983,6 @@
     ]
    ],
    [
-    "svt-t-meiose",
-    "Tle · génétique : l’origine du génotype des individus (méiose, brassages, fécondation)",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-genomes",
-    "Tle · génétique : la complexification des génomes (transferts, endosymbiose, duplications)",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-populations",
-    "Tle · évolution : l’inéluctable évolution des génomes au sein des populations",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-diversite",
-    "Tle · évolution : d’autres mécanismes de la diversité du vivant (symbioses, comportements)",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-temps",
-    "Tle · géologie : le temps et les roches (chronologie relative et absolue)",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-passe",
-    "Tle · géologie : les traces du passé mouvementé de la Terre (chaînes de montagnes)",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-plantes",
-    "Tle · plantes : organisation fonctionnelle et production de matière organique",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-repro-plantes",
-    "Tle · plantes : reproduction et domestication",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-climats",
-    "Tle · climats : reconstituer et comprendre les climats passés",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-rechauffement",
-    "Tle · climats : conséquences du réchauffement et possibilités d’action",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-nerveux",
-    "Tle · comportements, mouvement et système nerveux",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-muscle",
-    "Tle · produire le mouvement : contraction musculaire et énergie",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-t-stress",
-    "Tle · comportements et stress : une vision intégrée de l’organisme",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "svt-p-mitose",
-    "1re · génome : divisions cellulaires et réplication de l’ADN (mitose)",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-mutations",
-    "1re · génome : mutations de l’ADN et variabilité génétique",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-expression",
-    "1re · génome : expression du patrimoine génétique (transcription, traduction)",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-enzymes",
-    "1re · les enzymes, des biomolécules aux propriétés catalytiques",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-globe",
-    "1re · géologie : la structure du globe terrestre",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-lithosphere",
-    "1re · géologie : la dynamique de la lithosphère (dorsales, subduction, points chauds)",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-ecosystemes",
-    "1re · écosystèmes et services environnementaux",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-sante-genetique",
-    "1re · variation génétique et santé (maladies génétiques, cancers, résistances)",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt-p-immunite",
-    "1re · le fonctionnement du système immunitaire humain",
-    [
-     "1re"
-    ]
-   ],
-   [
     "cours-s6",
     "Sciences 6e : le vivant, sa diversité, ses besoins, son développement",
     [
@@ -3253,6 +3099,191 @@
     ]
    ]
   ],
+  "svt-spe": [
+   [
+    "svt-t-meiose",
+    "Tle · génétique : l’origine du génotype des individus (méiose, brassages, fécondation)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-genomes",
+    "Tle · génétique : la complexification des génomes (transferts, endosymbiose, duplications)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-populations",
+    "Tle · évolution : l’inéluctable évolution des génomes au sein des populations",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-diversite",
+    "Tle · évolution : d’autres mécanismes de la diversité du vivant (symbioses, comportements)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-temps",
+    "Tle · géologie : le temps et les roches (chronologie relative et absolue)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-passe",
+    "Tle · géologie : les traces du passé mouvementé de la Terre (chaînes de montagnes)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-plantes",
+    "Tle · plantes : organisation fonctionnelle et production de matière organique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-repro-plantes",
+    "Tle · plantes : reproduction et domestication",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-climats",
+    "Tle · climats : reconstituer et comprendre les climats passés",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-rechauffement",
+    "Tle · climats : conséquences du réchauffement et possibilités d’action",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-nerveux",
+    "Tle · comportements, mouvement et système nerveux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-muscle",
+    "Tle · produire le mouvement : contraction musculaire et énergie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-t-stress",
+    "Tle · comportements et stress : une vision intégrée de l’organisme",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-p-mitose",
+    "1re · génome : divisions cellulaires et réplication de l’ADN (mitose)",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-mutations",
+    "1re · génome : mutations de l’ADN et variabilité génétique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-expression",
+    "1re · génome : expression du patrimoine génétique (transcription, traduction)",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-enzymes",
+    "1re · les enzymes, des biomolécules aux propriétés catalytiques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-globe",
+    "1re · géologie : la structure du globe terrestre",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-lithosphere",
+    "1re · géologie : la dynamique de la lithosphère (dorsales, subduction, points chauds)",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-ecosystemes",
+    "1re · écosystèmes et services environnementaux",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-sante-genetique",
+    "1re · variation génétique et santé (maladies génétiques, cancers, résistances)",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt-p-immunite",
+    "1re · le fonctionnement du système immunitaire humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "cours-svts1",
+    "1re · cours de l’année : l’essentiel de la spécialité SVT",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "cours-svtst",
+    "Tle · cours de l’année : l’essentiel de la spécialité SVT",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-raisonner",
+    "Raisonner en SVT : documents, expériences, témoin, graphiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-bac",
+    "Tle · le bac de SVT 2027 : l’écrit, l’ECE et la méthode",
+    [
+     "Tle"
+    ]
+   ]
+  ],
   "it-italiano": [
    [
     "it-italiano-college",
@@ -4364,6 +4395,164 @@
    [
     "climat",
     "Climat, océans et atmosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "juriste": [
+   [
+    "grands-arrets",
+    "Les grands arrêts et grandes décisions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "theorie-droit",
+    "Théorie et philosophie du droit",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "procedure",
+    "Procédure civile et pénale : délais, juridictions, QPC",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "numerique",
+    "Droit du numérique : RGPD, plateformes, IA, cybercriminalité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "propriete-intellectuelle",
+    "Propriété intellectuelle : droit d’auteur, brevets, marques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "consommation",
+    "Droit de la consommation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "environnement",
+    "Droit de l’environnement et du climat",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "astrophysicien": [
+   [
+    "relativite",
+    "Relativité restreinte et générale",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "trous-noirs",
+    "Trous noirs, étoiles à neutrons et fin des étoiles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ondes-gravitationnelles",
+    "Ondes gravitationnelles et astronomie multimessager",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "cosmologie-avancee",
+    "Cosmologie : Big Bang, matière noire, énergie noire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "exoplanetes-avancees",
+    "Exoplanètes : méthodes de détection et habitabilité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "missions-spatiales",
+    "Grandes missions spatiales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "geologue": [
+   [
+    "roches",
+    "Minéraux, roches et datation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geologie-france",
+    "Géologie de la France",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "risques-naturels",
+    "Risques naturels : séismes, volcans, inondations, cyclones",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ressources",
+    "Ressources, énergie et matières premières",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "paleoclimats",
+    "Paléoclimats et changement climatique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "oceans",
+    "Océans : courants, chaleur, carbone",
     [
      "Tle",
      "Sup"

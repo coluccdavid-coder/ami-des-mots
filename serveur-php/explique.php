@@ -8,7 +8,7 @@ ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
 if (($cfg['anthropic_cle'] ?? '') === '') ami_json(['erreur' => 'non_configure'], 503);
-ami_limiter('explique', 10);
+ami_limiter('explique', 10, true);
 const SYSTEME_EXPLIQUE = "Tu es Plumo, le hibou prof d'« Ami des mots », un jeu où des enfants et des ados apprennent (anglais, maths, matières du programme français).\n"
   . "Un élève s'est trompé TROIS fois sur la même notion. Réexplique-la AUTREMENT que la règle donnée : une image concrète de la vie de tous les jours,\n"
   . "puis un exemple très simple, puis une astuce pour s'en souvenir. Ton chaleureux et un peu drôle, jamais moqueur envers l'élève.\n"
@@ -18,12 +18,8 @@ $txt = fn($v, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', str_replac
 $question = $txt($d['question'] ?? '', 300); $bonne = $txt($d['bonne'] ?? '', 120); $regle = $txt($d['regle'] ?? '', 300); $sujet = $txt($d['sujet'] ?? '', 40);
 $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], true) ? ($d['langue'] ?? 'fr') : 'fr';
 if ($question === '' || $bonne === '') ami_json(['erreur' => 'question'], 400);
-try {
-  $db = ami_db(); $jour = gmdate('Y-m-d');
-  $cle = 'E-' . substr(hash('sha256', 'explique|' . ($_SERVER['REMOTE_ADDR'] ?? '?')), 0, 18);
-  ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $cle, 'jour' => $jour]);
-  if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$cle, $jour]) > (int) ($cfg['explique_par_jour'] ?? 40)) ami_json(['erreur' => 'quota'], 429);
-} catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
+// v10.72 : limite du jour par appareil (plafond large par IP), voir ami_quota_jour() dans lib.php.
+ami_quota_jour('E', (int) ($cfg['explique_par_jour'] ?? 40), 1, 'quota', $d['appareil'] ?? null);
 $garde = ami_credits_garde($d['code'] ?? '', 2);
 $noms = ['fr' => 'français', 'en' => 'anglais', 'es' => 'espagnol', 'de' => 'allemand', 'it' => 'italien', 'pt' => 'portugais'];
 $demande = "Matière : $sujet\nQuestion : $question\nBonne réponse : $bonne\nRègle déjà donnée (à ne pas répéter telle quelle) : " . ($regle ?: '(aucune)') . "\nÉcris en " . $noms[$langue] . '.';

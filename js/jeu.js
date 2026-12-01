@@ -3743,7 +3743,10 @@
   function etatMatieres(){
     const j = J(), o = j.matieres && typeof j.matieres === 'object' ? j.matieres : {}, N = window.MATIERES ? MATIERES.NIVEAUX : [];
     const niveau = N.includes(o.niveau) ? o.niveau : (window.MATHS ? etatMaths().niveau : '6e');
-    const chap = {}; if(o.chap && typeof o.chap === 'object') for(const [k, v] of Object.entries(o.chap)) if(/^[0-9a-z-]{1,20}:[0-9a-z-]{1,30}$/.test(k) && v && typeof v === 'object') chap[k] = { ok:Math.min(1e5, Math.max(0, Math.floor(+v.ok || 0))), n:Math.min(1e5, Math.max(0, Math.floor(+v.n || 0))) };
+    // v10.70 : les chapitres de SVT de spécialité ont rejoint la matière « svt-spe » : la progression déjà faite les suit.
+    const spe = window.MATIERES && MATIERES.trouver('svt-spe') ? k => k.replace(/^svt:(svt-[pt]-)/, 'svt-spe:$1') : k => k;
+    const chap = {}; if(o.chap && typeof o.chap === 'object') for(const [k0, v] of Object.entries(o.chap)){ const k = spe(k0); if(/^[0-9a-z-]{1,20}:[0-9a-z-]{1,30}$/.test(k) && v && typeof v === 'object') chap[k] = { ok:Math.min(1e5, Math.max(0, Math.floor(+v.ok || 0)) + ((chap[k] || {}).ok || 0)), n:Math.min(1e5, Math.max(0, Math.floor(+v.n || 0)) + ((chap[k] || {}).n || 0)) }; }
+    if(j.erreurs && typeof j.erreurs === 'object') for(const k of Object.keys(j.erreurs)) if(/^mat:svt:svt-[pt]-/.test(k) && window.MATIERES && MATIERES.trouver('svt-spe')){ const n = k.replace(/^mat:svt:/, 'mat:svt-spe:'); j.erreurs[n] = (j.erreurs[n] || 0) + j.erreurs[k]; delete j.erreurs[k]; }
     const notes = {}; if(o.notes && typeof o.notes === 'object') for(const [k, v] of Object.entries(o.notes)) if(/^[0-9a-z-]{1,40}$/.test(k) && Number.isFinite(+v)) notes[k] = Math.min(20, Math.max(0, +v));
     const derniere = window.MATIERES && MATIERES.trouver(o.derniere) ? o.derniere : '';
     // v6.33 : la classe de l'élève (une par profil) et « voir toutes les matières ».
@@ -3789,14 +3792,7 @@
         (M.trouver('lespagnol') ? c('matiere', 'lespagnol', '🇪🇸', TXT('Espagnol (LVB, 5e → bac)'), TXT('Ser ou estar, passé, subjonctif, faux amis')) : '') +
         (M.trouver('lallemand') ? c('matiere', 'lallemand', '🇩🇪', TXT('Allemand (LVB, 5e → bac)'), TXT('Cas, place du verbe, parfait, Konjunktiv II')) : '') +
         (M.trouver('philo') ? c('matiere', 'philo', '🤔', TXT('Philosophie (Tle)'), TXT('Auteurs, notions, méthode de la dissertation')) : '') +
-        (M.trouver('ses') ? c('matiere', 'ses', '📈', TXT('SES (spécialité 1re, Tle)'), TXT('Marchés, monnaie, inégalités, mobilité sociale')) : '') +
         (M.trouver('st2s') ? c('matiere', 'st2s', '🩺', TXT('ST2S (1re, Tle) : santé-social, vers infirmier·ère'), TXT('Biologie et physiopathologie, chimie, STSS : le bac techno de la santé')) : '') +   // v10.8
-        (M.trouver('hggsp') ? c('matiere', 'hggsp', '🌐', TXT('HGGSP (spécialité 1re, Tle)'), TXT('Puissance, ONU, espace, mémoire, environnement')) : '') +
-        (M.trouver('hlp') ? c('matiere', 'hlp', '📜', TXT('HLP (spécialité 1re, Tle)'), TXT('Parole, représentations du monde, recherche de soi')) : '') +
-        (M.trouver('nsi') ? c('matiere', 'nsi', '💻', TXT('NSI (spécialité 1re, Tle)'), TXT('Binaire, Python, réseaux, SQL, algorithmes')) : '') +
-        (M.trouver('mathematicien') ? c('matiere', 'mathematicien', '🧠', TXT('Niveau mathématicien'), TXT('Raisonnement, arithmétique, nombres complexes : au-delà du programme.')) : '') +   // v9.0
-        (M.trouver('geneticien') ? c('matiere', 'geneticien', '🧬', TXT('Niveau généticien'), TXT('ADN, mutations, CRISPR, hérédité, génétique des populations : au-delà du programme.')) : '') +
-        (M.trouver('geophysicien') ? c('matiere', 'geophysicien', '🌋', TXT('Niveau géophysicien'), TXT('Sismologie, intérieur de la Terre, plaques, magnétisme, gravité : au-delà du programme.')) : '') +
         (M.trouver('langlais') ? (fc === 'Sup'   // v8.9 : après le bac, la carte annonce les leçons du supérieur (TOEIC, IELTS, anglais pro…), pas « 6e → bac »
           ? c('matiere', 'langlais', '🇬🇧', TXT('Anglais du supérieur'), TXT('TOEIC, IELTS, anglais universitaire, scientifique et professionnel, niveau C1'))
           : c('matiere', 'langlais', '🇬🇧', TXT('Anglais (6e → bac)'), TXT('Grammaire, verbes irréguliers, faux amis, axes du bac, compréhension'))) : '') +
@@ -3809,10 +3805,40 @@
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
-      '</div>' + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
+      '</div>' + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
         cs('matiere', 'medecine', '🩺', TXT('Médecine'), TXT('Anatomie, physiologie, études de santé')) + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) +
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '') +
       (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
+  }
+  // v10.70 : toutes les spécialités du lycée au même endroit, au même niveau (la SVT de spécialité comprise),
+  // avec le bac blanc de terminale à deux spécialités. Visible en 2nde (pour choisir), en 1re, en Tle, ou sans classe choisie.
+  function blocSpecialites(fc){
+    const M = window.MATIERES; if(!M || (fc && !['2nde', '1re', 'Tle'].includes(fc))) return '';
+    const k = (a, v, ic, t1, t2) => '<button class="carte-anglais carte-spe" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + (a === 'matiere' || a === 'maths' ? ' data-o="classe"' : '') + '><span class="ic">' + ic + '</span><strong>' + t1 + '</strong><small>' + t2 + '</small></button>';
+    const l = [['maths-niveau', fc === 'Tle' ? 'Tle' : '1re', '🔢', 'Maths (spécialité 1re, Tle)', 'Suites, dérivées, probabilités, géométrie, avec Prof Pi', !!window.MATHS],
+      ['matiere', 'physique', '⚗️', 'Physique-chimie (spécialité 1re, Tle)', 'Mouvement, énergie, ondes, transformations chimiques', !!M.trouver('physique')],
+      ['matiere', 'svt-spe', '🧬', 'SVT (spécialité 1re, Tle)', 'Génome, enzymes, géologie, immunité, évolution, climats', !!M.trouver('svt-spe')],
+      ['matiere', 'ses', '📈', 'SES (spécialité 1re, Tle)', 'Marchés, monnaie, inégalités, mobilité sociale', !!M.trouver('ses')],
+      ['matiere', 'hggsp', '🌐', 'HGGSP (spécialité 1re, Tle)', 'Puissance, ONU, espace, mémoire, environnement', !!M.trouver('hggsp')],
+      ['matiere', 'hlp', '📜', 'HLP (spécialité 1re, Tle)', 'Parole, représentations du monde, recherche de soi', !!M.trouver('hlp')],
+      ['matiere', 'nsi', '💻', 'NSI (spécialité 1re, Tle)', 'Binaire, Python, réseaux, SQL, algorithmes', !!M.trouver('nsi')]].filter(x => x[5]);
+    if(!l.length) return '';
+    const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
+    return '<section class="domaine specialites" id="specialites"><h3>' + TXT('🎓 Spécialités du lycée (1re, Tle)') + '</h3><p class="petit">' + TXT('Toutes tes spécialités au même endroit : choisis-en une, ou passe un bac blanc avec tes deux spécialités.') + '</p>' +
+      '<div class="cartes-anglais">' + l.map(x => k(x[0], x[1], x[2], TXT(x[3]), TXT(x[4]))).join('') + bac + '</div></section>';
+  }
+  // v10.73 : les niveaux experts, au-delà du programme, réunis au même endroit (1re, Tle, après le bac, ou sans classe choisie).
+  function blocExperts(fc){
+    const M = window.MATIERES; if(!M || (fc && !['1re', 'Tle', 'Sup'].includes(fc))) return '';
+    const l = [['mathematicien', '🧠', 'Niveau mathématicien', 'Raisonnement, arithmétique, nombres complexes : au-delà du programme.'],
+      ['geneticien', '🧬', 'Niveau généticien', 'ADN, mutations, CRISPR, hérédité, génétique des populations : au-delà du programme.'],
+      ['geophysicien', '🌋', 'Niveau géophysicien', 'Sismologie, intérieur de la Terre, plaques, magnétisme, gravité : au-delà du programme.'],
+      ['juriste', '⚖️', 'Niveau juriste', 'Grands arrêts, procédure, numérique, propriété intellectuelle, consommation, environnement, théorie du droit'],
+      ['astrophysicien', '🔭', 'Niveau astrophysicien', 'Relativité, trous noirs, ondes gravitationnelles, cosmologie, exoplanètes, missions spatiales'],
+      ['geologue', '🪨', 'Niveau géologue et climatologue', 'Minéraux et roches, paléoclimats, océans, risques naturels, ressources, géologie de la France']].filter(x => M.trouver(x[0]));
+    if(!l.length) return '';
+    return '<section class="domaine experts" id="experts"><h3>' + TXT('🚀 Au-delà du programme : niveaux experts') + '</h3><p class="petit">' + TXT('Pour ceux qui veulent aller plus loin que le bac : des questions de niveau licence et plus, avec une fiche de cours par chapitre.') + '</p>' +
+      '<div class="cartes-anglais">' + l.map(x => '<button class="carte-anglais carte-expert" data-a="matiere" data-v="' + x[0] + '" data-o="classe"><span class="ic">' + x[1] + '</span><strong>' + TXT(x[2]) + '</strong><small>' + TXT(x[3]) + '</small></button>').join('') + '</div></section>';
   }
   // v6.87 : le bouton « 🎮 Jeux et entraînement » disparaît ; ce qui n'était que sur cet écran vient ici, sans doublon
   // (Maths, Sciences, Mes erreurs et le professeur de correction sont déjà dans les matières et les outils).

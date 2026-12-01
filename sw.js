@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-b3d65bad38';
+const CACHE = 'amidesmots-68ae50e571';
 const FICHIERS = [
  "./",
  "index.html",
@@ -63,6 +63,9 @@ const FICHIERS = [
  "js/cours-fiches-svt.js",
  "js/cours-fiches-svt-spe.js",
  "js/cours-fiches-svt-premiere.js",
+ "js/cours-fiches-svt-spe-plus.js",
+ "js/cours-fiches-juriste.js",
+ "js/cours-fiches-espace-terre.js",
  "js/cours-fiches-physique.js",
  "js/cours-fiches-physique-seconde.js",
  "js/cours-fiches-espagnol.js",
@@ -193,6 +196,9 @@ const FICHIERS = [
  "js/mat-experts-sciences.js",
  "js/mat-experts-plus.js",
  "js/mat-experts-plus2.js",
+ "js/mat-juriste.js",
+ "js/mat-astrophysicien.js",
+ "js/mat-geologue.js",
  "js/mat-trad-en-experts.js",
  "js/mat-noms.js",
  "js/mat-noms-it-pt.js",
@@ -296,6 +302,7 @@ const FICHIERS = [
  "js/mat-trad-de-histoire.js",
  "js/mat-trad-de-sciences.js",
  "js/mat-trad-it-svt.js",
+ "js/mat-trad-it-svt-premiere.js",
  "js/mat-trad-pt-svt.js",
  "js/mat-trad-it-physique.js",
  "js/mat-trad-pt-physique.js",
@@ -324,6 +331,8 @@ const FICHIERS = [
  "js/mat-nsi-premiere.js",
  "js/mat-svt-programme.js",
  "js/mat-svt-premiere.js",
+ "js/mat-svt-spe.js",
+ "js/mat-svt-spe-plus.js",
  "js/mat-trad-en-sante.js",
  "js/mat-trad-es-sante.js",
  "js/mat-trad-de-sante.js",

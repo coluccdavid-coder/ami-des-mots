@@ -5,6 +5,64 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 10.73 — Niveaux experts : juriste, astrophysicien, géologue-climatologue
+
+- **Niveau juriste** : 7 chapitres au-delà de la licence (grands arrêts, théorie du droit, procédure, droit du numérique, propriété intellectuelle, consommation, environnement), 140 questions et une fiche de cours par chapitre.
+- **Niveau astrophysicien** : 6 chapitres (relativité, trous noirs et étoiles à neutrons, ondes gravitationnelles, cosmologie, exoplanètes, grandes missions spatiales), 120 questions et 6 fiches.
+- **Niveau géologue et climatologue** : 6 chapitres (minéraux et roches, géologie de la France, risques naturels, ressources et énergie, paléoclimats, océans), 120 questions et 6 fiches.
+- **Écran Matières** : une section « Niveaux experts » réunit mathématicien, généticien, géophysicien, juriste, astrophysicien et géologue.
+- Noms des matières, domaines et chapitres traduits en anglais, espagnol, allemand, italien et portugais ; questions en français (drapeau 🇫🇷), à faire relire.
+
+## Version 10.72 — limites de l’IA par appareil (fini le blocage de toute une classe)
+
+- Les limites des fonctions d’IA (lecture des photos, lecture renforcée, contrôles, copies, vérification des notes, leçons expliquées) comptaient par adresse IP : toute une classe sur le Wi-Fi du lycée partageait la même limite. Elles comptent maintenant **par appareil** (le jeton d’appareil, envoyé dans l’en-tête « X-Ami-Appareil »).
+- Contre celui qui changerait de jeton à chaque appel, une même adresse IP garde un plafond large : `quota_ip_facteur` × la limite (10 par défaut, réglable dans config-ami.php).
+- Même chose pour la limite à la minute des fonctions d’IA (aide aux devoirs, correction comprises). Les autres limites (codes cadeaux, accord parental, classes) restent par IP.
+- La lecture de leçons tapées et la lecture des photos n’utilisent plus le même compteur.
+- Serveur : `ami_appareil()`, `ami_quota_jour()`, `ami_limiter(…, true)` dans lib.php. Tests serveur : 112. Nouveau test v10.72.
+
+## Version 10.71 — la SVT de spécialité étoffée
+
+- Quatre chapitres de plus dans « SVT (spécialité) », comme les autres spécialités (80 questions, une fiche de cours chacun) :
+  - **1re · cours de l’année** : l’essentiel de la première en 20 questions qui croisent les chapitres (génome, enzymes, géologie, écosystèmes, santé, immunité) ;
+  - **Tle · cours de l’année** : l’essentiel de la terminale (méiose, génomes, populations, datation, collision, plantes, climats, système nerveux, muscle, glycémie, stress) ;
+  - **Raisonner en SVT** (1re et Tle) : témoin, variable, répétition, graphiques, corrélation et cause, hypothèse, ordres de grandeur, consignes (décrire, comparer, expliquer) ;
+  - **Tle · le bac de SVT 2027** : la nouvelle épreuve (note de service du 11 septembre 2026, BO spécial n° 4) — écrit de 3 h 30 sur 15 (exercice 1 sur 6, exercice 2 sur 7, 2 points de maîtrise de la langue), ECE d’une heure sur 5, coefficient 16 — et la méthode de chaque exercice.
+- Les cours de l’année entrent dans les contrôles par trimestre. Noms des chapitres et des domaines traduits dans les 5 langues ; les questions elles-mêmes restent en français pour l’instant (drapeau 🇫🇷).
+- Fichiers : `js/mat-svt-spe-plus.js`, `js/cours-fiches-svt-spe-plus.js`. Nouveau test v10.71.
+
+## Version 10.70 — la SVT de spécialité au même niveau que les autres, et toutes les spécialités réunies
+
+- **SVT (spécialité)** devient une matière à part entière, comme SES, HGGSP, HLP et NSI : ses 22 chapitres (9 de première, 13 de terminale) quittent la matière « SVT » (qui garde ses chapitres de la 6e à la terminale). Évaluation de 1re et bac blanc de terminale, contrôles par trimestre, fiches de cours, traductions : tout suit. Les chapitres gardent leur identifiant ; leurs traductions et leurs fiches restent rangées sous « svt/… » (nouveau `ch.src`, et `MATIERES.parCle()` pour les retrouver).
+- La progression déjà faite suit aussi : les étoiles « svt:svt-p-… » deviennent « svt-spe:svt-p-… » au prochain chargement.
+- **Écran Matières** : nouvelle section « 🎓 Spécialités du lycée (1re, Tle) » qui réunit Maths, Physique-chimie, SVT, SES, HGGSP, HLP et NSI, avec le bac blanc de spécialités. Elle s’affiche en 2nde (pour choisir), en 1re, en terminale ou sans classe choisie. SES, HGGSP, HLP et NSI n’apparaissent plus en double dans la grille.
+- Noms traduits de la nouvelle matière dans les 5 langues (`m.noms`), noms des chapitres repris de la SVT (`m.alias`).
+- Nouveau test v10.70 ; tests v10.61, v10.64, v10.69, v6.7, v6.40, v9.0 et v10.20 adaptés.
+
+## Version 10.69 — « Vérifier la note » plus solide, et SVT de première en italien
+
+- **Vérifier la note** : le serveur laisse plus de temps à l’IA pour relire plusieurs pages de copie (réponse jusqu’à 8000 jetons, 180 s ; `set_time_limit(220)`), et lui demande des explications courtes (deux phrases au plus). Une copie longue d’histoire-géo ne coupait plus la réponse en plein milieu.
+- En cas d’échec, le message affiche maintenant son code (par exemple « code 502 · ia_indisponible ») et distingue : serveur injoignable, photo trop lourde, limite du jour, trop de demandes.
+- **SVT de première en italien** : les 9 chapitres de la spécialité (180 questions) — mitose, mutations, expression du génome, enzymes, structure du globe, lithosphère, écosystèmes, santé et génétique, immunité. Chargés à la demande (`js/mat-trad-it-svt-premiere.js`).
+- Nouveaux tests v10.69 et v10.69 bis.
+
+## Version 10.68 — contrôles du cahier : de vraies questions
+
+- **Plus de trou sur un repère** : un nombre qui renvoie à une étape, une page, une figure ou un document (« libérées à l’étape ___ ») ne donne plus de question.
+- **Leçon recopiée EN CAPITALES** : la ligne est remise en minuscules avant de fabriquer les questions ; les sigles déjà vus dans la leçon (CPA, PRR, PAMP) restent en capitales.
+- **Faux noms propres** : un mot qui prend une majuscule seulement parce qu’il commence la ligne (« Autre », « Reconnaissance », « LES ») n’est plus pris pour un nom propre.
+- **Réponses de même nature** : une définition n’est proposée qu’avec d’autres définitions de même longueur (fini « produisent » face à une phrase entière) ; un sigle face à des sigles, une année face à des années, un nombre face à des nombres. S’il n’y a pas assez de réponses du même genre, la question n’est pas posée.
+- Contrôle fabriqué par l’IA : mêmes règles ajoutées à ses consignes.
+- Nouveau test v10.68.
+
+## Version 10.67 — HLP et NSI traduites en allemand
+
+- **HLP** : les 11 chapitres (220 questions) sont traduits en allemand — pouvoirs de la parole, représentations du monde, recherche de soi, l’humanité en question, chapitres de révision et cours de l’année. Les titres d’œuvres sont donnés sous leur titre allemand connu.
+- **NSI** : les 20 chapitres (400 questions) sont traduits en allemand — données, Python, web, architecture, structures de données, graphes, SQL, réseaux, langages, algorithmique, cybersécurité. Dans le code des exemples, les noms de variables sont en allemand (Hund, Stapel, Buch…).
+- Mêmes pièges et mêmes vannes qu’en français ; chaque vanne passe le juge de Plumo.
+- Noms allemands des chapitres « 1re », « Terminale » et « cours de l’année » de HLP et NSI, et de leurs domaines.
+- Nouveau test v10.67.
+
 ## Version 10.66 — lecture renforcée au choix, et Plumo taquine les pattes de mouche
 
 - **Photos de leçon** : deux boutons. « ✨ Recopier le texte des photos » (lecture normale) et « 🔍 Écriture difficile : lecture renforcée », qui utilise une IA plus forte (`anthropic_modele_lecon_fort`, `claude-opus-5-5` par défaut), plus lente, et coûte une plume de plus par page quand les plumes sont allumées (`lecon_photo_plumes_fort`).

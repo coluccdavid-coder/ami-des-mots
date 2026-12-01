@@ -18,15 +18,21 @@
   // q:{ 'matière/chapitre':[ [énoncé, bonne, [[mauvaise, vanne], …], explication], … ] } } — même ordre que la banque française.
   const LANGUE = () => { let l = 'fr'; try{ l = window.AmiDesMots.base.ui; }catch(e){ try{ l = document.documentElement.lang; }catch(e2){} } return l !== 'fr' && window.MATIERES_LANGUES && window.MATIERES_LANGUES[l] ? l : 'fr'; };
   const D = () => { const l = LANGUE(); return l === 'fr' ? null : window.MATIERES_LANGUES[l]; };
-  const trad = (m, ch, i) => { const d = D(); const t = d && d.q && d.q[m.id + '/' + ch.id]; return t && i != null && t[i] ? t[i] : null; };
-  const banqueTraduite = (m, ch) => { const d = D(); const t = d && d.q && d.q[m.id + '/' + ch.id]; return !!(t && ch.banque && t.length === ch.banque.length); };
+  // v10.70 : un chapitre déplacé dans une autre matière (SVT de spécialité, par exemple) garde ses traductions sous la clé
+  // de sa matière d'origine (ch.src) : 'svt/svt-p-mitose' reste valable dans la matière « svt-spe ».
+  const cleQ = (m, ch) => (ch.src || m.id) + '/' + ch.id;
+  const trad = (m, ch, i) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return t && i != null && t[i] ? t[i] : null; };
+  const banqueTraduite = (m, ch) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return !!(t && ch.banque && t.length === ch.banque.length); };
   // v6.12 : un générateur peut savoir parler d'autres langues (ch.genLangues = ['en', 'es', …]).
   const genTraduit = ch => !!(ch.gen && ch.genLangues && ch.genLangues.includes(LANGUE()));
   const traduit = (m, ch) => LANGUE() !== 'fr' && (banqueTraduite(m, ch) || genTraduit(ch)) && (!ch.banque || !ch.banque.length || banqueTraduite(m, ch));
   const langueDe = (m, ch) => (ch ? traduit(m, ch) : m && m.chapitres.some(c => traduit(m, c))) ? LANGUE() : 'fr';
-  const nom = m => { const d = D(), x = d && d.noms && d.noms[m.id]; return (x && x.nom) || m.nom; };
-  const nomChap = (m, c) => { const d = D(), x = d && d.noms && d.noms[m.id]; return (x && x.ch && x.ch[c.id]) || c.nom; };
-  const nomDom = (m, dom) => { const d = D(), x = d && d.noms && d.noms[m.id]; return (x && x.dom && x.dom[dom]) || dom; };
+  // v10.70 : m.noms = { en, es, de, it, pt } donne le nom traduit d'une matière sans fichier de traduction propre ;
+  // m.alias = matière d'origine dont on reprend les noms traduits de chapitres et de domaines.
+  const nom = m => { const d = D(), x = d && d.noms && d.noms[m.id]; return (x && x.nom) || (m.noms && m.noms[LANGUE()]) || m.nom; };
+  const nomsDe = (d, m, k) => [m.id, m.alias].map(id => id && d && d.noms && d.noms[id] && d.noms[id][k]).filter(Boolean);
+  const nomChap = (m, c) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return x[c.id]; return c.nom; };
+  const nomDom = (m, dom) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return x[dom]; return dom; };
   function enQuestion(m, ch, x, ton, r, idx){
     const t = trad(m, ch, idx); if(t) x = t;
     const lx = t ? LANGUE() : (x && x.lang) || 'fr';
@@ -42,6 +48,10 @@
       consigne:(m.ic + ' ' + (base.consigne || (lx !== 'fr' ? nomChap(m, ch) : ch.nom))), enonce:base.enonce, bon:base.bon, faux, regle:base.regle };
   }
   function trouver(id){ return LISTE.find(m => m.id === id) || null; }
+  // v10.70 : retrouve un chapitre par sa clé de traduction ou de fiche « matière/chapitre », même s'il a changé de matière
+  // (ch.src garde la matière d'origine). Renvoie { m, ch } ou null.
+  function parCle(mid, cid){ const m = trouver(mid), ch = m && m.chapitres.find(c => c.id === cid); if(ch) return { m, ch };
+    for(const x of LISTE){ const c = x.chapitres.find(y => y.id === cid && y.src === mid); if(c) return { m:x, ch:c }; } return null; }
   // Chapitres d'un niveau (on garde ceux des niveaux d'avant quand le chapitre continue).
   // v6.34 : un chapitre « Par thème » n'apparaît dans une classe que s'il y a au moins 4 questions de cette classe
   // (sinon « Cellule, ADN et génétique » s'affichait en 6e pour 2 questions). Les questions restent dans leurs chapitres d'origine.
@@ -153,5 +163,5 @@
   }
   const AUTRE = { fr:'Ça, c’est la réponse à une autre question du même chapitre : relis bien ce qu’on te demande. 🔍', en:'That is the answer to another question in the same chapter: read carefully what you are asked. 🔍', es:'Esa es la respuesta a otra pregunta del mismo capítulo: lee bien lo que se pregunta. 🔍', de:'Das ist die Antwort auf eine andere Frage aus demselben Kapitel: Lies genau, was gefragt wird. 🔍' };
   function ajouter(m){ if(!trouver(m.id)) LISTE.push(m); }
-  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom };
+  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom };
 })();

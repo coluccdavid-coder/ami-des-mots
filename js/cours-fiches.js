@@ -309,14 +309,16 @@
     pieges:['Oublier de convertir les km en cm.', 'Confondre demi-vitesse et vitesse totale d’expansion.', 'Penser que le pôle magnétique est fixe.'],
     vanne:'Plumo voulait voir l’Atlantique s’élargir en direct. Après une heure : 0,00001 mm. Il est allé faire une sieste. 😴' });
 
+  const vraie = cle => F[cle] ? cle : String(cle).replace(/^svt-spe\//, 'svt/');
   const api = {
     F,
     ajouter:fiche,
     // v9.8 : une fiche peut être traduite (TR[langue][clé]) ; sans traduction, la version française est servie.
     traduire:(lang, cle, o) => { (TR[lang] = TR[lang] || {})[cle] = o; },
-    get:(cle, lang) => { const f = F[cle]; if(!f) return null; const t = lang && lang !== 'fr' && TR[lang] && TR[lang][cle]; return t ? Object.assign({}, f, t, { exemple:Object.assign({}, f.exemple, t.exemple || {}), lang }) : f; },
-    traduite:(cle, lang) => !!(TR[lang] && TR[lang][cle]),
-    a:cle => !!F[cle],
+    // v10.70 : les fiches de la SVT de spécialité restent rangées sous « svt/… » ; « svt-spe/… » y renvoie.
+    get:(cle, lang) => { cle = vraie(cle); const f = F[cle]; if(!f) return null; const t = lang && lang !== 'fr' && TR[lang] && TR[lang][cle]; return t ? Object.assign({}, f, t, { exemple:Object.assign({}, f.exemple, t.exemple || {}), lang }) : f; },
+    traduite:(cle, lang) => !!(TR[lang] && TR[lang][vraie(cle)]),
+    a:cle => !!F[vraie(cle)],
     cles:() => Object.keys(F),
     // Les fiches d'une matière (pour la base de connaissances).
     de:mid => Object.values(F).filter(f => f.cle.split('/')[0] === mid)

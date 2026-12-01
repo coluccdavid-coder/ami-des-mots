@@ -83,7 +83,7 @@ function ami_cors(string $methodes): void {
   elseif ($o !== '' && in_array($o, $origines, true)) header('Access-Control-Allow-Origin: ' . $o);
   elseif ($o !== '') ami_json(['erreur' => 'origine_interdite'], 403);
   header('Access-Control-Allow-Methods: ' . $methodes . ', OPTIONS');
-  header('Access-Control-Allow-Headers: content-type');
+  header('Access-Control-Allow-Headers: content-type, x-ami-appareil');
   header('Access-Control-Max-Age: 600');
   if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') { http_response_code(204); exit; }
 }
@@ -104,15 +104,42 @@ function ami_corps_json(int $max = 8192): array {
 }
 
 // Limite par adresse et par minute (l'adresse n'est jamais gardée en clair).
-function ami_limiter(string $quoi, int $max): void {
-  $ip = $_SERVER['REMOTE_ADDR'] ?? '?';
-  $e = substr(hash('sha256', $quoi . '|' . $ip . '|' . (ami_config()['db_user'] ?? '')), 0, 16);
+// v10.72 : QUOTAS PAR APPAREIL. Toute une classe sur le Wi-Fi du lycée partage la même adresse IP : compter par IP bloquait
+// tout le monde à la fois. Les fonctions d'IA comptent désormais par jeton d'appareil (en-tête « X-Ami-Appareil », ou le champ
+// « appareil » du corps), et l'adresse IP garde un plafond large (« quota_ip_facteur » × la limite, 10 par défaut) contre
+// celui qui changerait de jeton à chaque appel. Sans jeton valable, on compte par IP comme avant.
+function ami_appareil(?string $corps = null): ?string {
+  foreach ([$_SERVER['HTTP_X_AMI_APPAREIL'] ?? null, $corps] as $a) if (is_string($a) && preg_match(AMI_FORMAT_APPAREIL, $a)) return $a;
+  return null;
+}
+function ami_facteur_ip(): int { return max(1, (int) (ami_config()['quota_ip_facteur'] ?? 10)); }
+function ami_limiter(string $quoi, int $max, bool $parAppareil = false): void {
+  $ip = $_SERVER['REMOTE_ADDR'] ?? '?'; $sel = ami_config()['db_user'] ?? '';
+  $app = $parAppareil ? ami_appareil() : null;
   $m = intdiv(time(), 60);
   $db = ami_db();
-  ami_upsert_compteur($db, 'ami_limites', ['empreinte' => $e, 'minute' => $m]);
-  $n = (int) ami_val($db, 'SELECT n FROM ami_limites WHERE empreinte = ? AND minute = ?', [$e, $m]);
+  $comptes = $app !== null
+    ? [[substr(hash('sha256', $quoi . '|a|' . $app . '|' . $sel), 0, 16), $max], [substr(hash('sha256', $quoi . '|' . $ip . '|' . $sel), 0, 16), $max * ami_facteur_ip()]]
+    : [[substr(hash('sha256', $quoi . '|' . $ip . '|' . $sel), 0, 16), $max]];
+  foreach ($comptes as [$e, $plafond]) {
+    ami_upsert_compteur($db, 'ami_limites', ['empreinte' => $e, 'minute' => $m]);
+    if ((int) ami_val($db, 'SELECT n FROM ami_limites WHERE empreinte = ? AND minute = ?', [$e, $m]) > $plafond) ami_json(['erreur' => 'trop_de_requetes'], 429);
+  }
   if (random_int(1, 200) === 1) $db->prepare('DELETE FROM ami_limites WHERE minute < ?')->execute([$m - 5]);
-  if ($n > $max) ami_json(['erreur' => 'trop_de_requetes'], 429);
+}
+// Limite du jour d'une fonction d'IA : $n unités (pages, appels) par appareil, et le plafond large par IP.
+// $lettre : une lettre propre à la fonction (le code fait 20 caractères au plus).
+function ami_quota_jour(string $lettre, int $max, int $n = 1, string $erreur = 'quota', ?string $appareilCorps = null): void {
+  try {
+    $db = ami_db(); $jour = gmdate('Y-m-d'); $ip = $_SERVER['REMOTE_ADDR'] ?? '?'; $app = ami_appareil($appareilCorps);
+    $comptes = $app !== null
+      ? [[$lettre . 'A' . substr(hash('sha256', $lettre . '|a|' . $app), 0, 18), $max], [$lettre . 'I' . substr(hash('sha256', $lettre . '|i|' . $ip), 0, 18), $max * ami_facteur_ip()]]
+      : [[$lettre . 'I' . substr(hash('sha256', $lettre . '|i|' . $ip), 0, 18), $max]];
+    foreach ($comptes as [$code, $plafond]) {
+      for ($k = 0; $k < max(1, $n); $k++) ami_upsert_compteur($db, 'ami_vannes_appels', ['code' => $code, 'jour' => $jour]);
+      if ((int) ami_val($db, 'SELECT n FROM ami_vannes_appels WHERE code = ? AND jour = ?', [$code, $jour]) > $plafond) ami_json(['erreur' => $erreur], 429);
+    }
+  } catch (Throwable $e) { ami_json(['erreur' => 'indisponible'], 503); }
 }
 
 // INSERT … +1 compatible MySQL et SQLite (tests).

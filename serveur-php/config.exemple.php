@@ -52,18 +52,19 @@ return [
   // 'anthropic_modele_lecon' => 'claude-sonnet-5-5',  // v10.65 (facultatif) : lecture normale des leçons photographiées ; sinon le modèle des devoirs
   'anthropic_modele_lecon_fort' => 'claude-opus-5-5', // v10.66 : « lecture renforcée » choisie par l'élève (écriture difficile)
   'lecon_photo_plumes_fort' => 1,                     // v10.66 : plumes en plus par page en lecture renforcée
-  'lecon_photo_fort_par_jour' => 16,                  // v10.66 : pages lues en lecture renforcée, par jour et par IP
+  'lecon_photo_fort_par_jour' => 16,                  // v10.66 : pages lues en lecture renforcée, par jour et par appareil
   // Coût en plumes de l'aide aux devoirs (seulement si les plumes sont allumées dans l'admin).
   'devoirs_plumes' => ['aide' => 3, 'fichier' => 2, 'suite' => 1, 'relire' => 3],
   // Vannes écrites en direct par l'IA à chaque question (vannes-direct.php) : true/false, et plafond par appareil et par jour.
   'vannes_direct' => true,
   'vannes_direct_par_jour' => 300,
-  'controle_par_jour' => 20,                        // v7.3 : contrôles fabriqués par l'IA, par jour et par IP
-  'copie_par_jour' => 10,                           // v7.7 : copies entières corrigées par l'IA, par jour et par IP
-  'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par IP
+  'controle_par_jour' => 20,                        // v7.3 : contrôles fabriqués par l'IA, par jour et par appareil
+  'copie_par_jour' => 10,                           // v7.7 : copies entières corrigées par l'IA, par jour et par appareil
+  'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par appareil (v10.72)
+  'quota_ip_facteur' => 10,                         // v10.72 : les limites « par jour » comptent par appareil ; une même IP (le Wi-Fi d'un lycée) a droit à 10 fois la limite
   'verif_plumes' => 4,                              // v10.54 : coût d'une vérification (+1 plume par photo au-delà de la première)
   'accord_parent_obligatoire' => false,             // v10.61 : true = l'IA attend l'accord d'un parent confirmé par e-mail (devoirs, copies, contrôles, photos)
-  'lecon_photo_pages_par_jour' => 60,               // v10.66 : pages de leçons photographiées recopiées par l'IA, par jour et par IP (remplace lecon_photo_par_jour)
+  'lecon_photo_pages_par_jour' => 60,               // v10.66 : pages de leçons photographiées recopiées par l'IA, par jour et par appareil (remplace lecon_photo_par_jour)
   'lecon_photo_plumes' => 2,                        // v10.60 : coût d'une lecture (+1 plume par page au-delà de la première)
 
   // Coin admin du serveur (veille) : mot de passe en empreinte. Pour la fabriquer :
