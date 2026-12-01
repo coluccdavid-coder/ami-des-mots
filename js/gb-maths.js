@@ -3,6 +3,8 @@
   'use strict';
   const E = window.ENGLAND; if(!E) return;
   const { ent, un, nb, frac, Q } = E.outils;
+  // v10.86 : figure de l'exercice (js/figures.js) ; rien si les figures ne sont pas chargées.
+  const fig = (q, f) => { const F = window.FIGURES && window.FIGURES.fab; if(F) try{ q.figure = f(F); }catch(e){} return q; };
   const sq = n => n * n;
   const C = (id, nom, dom, niv, gen) => ({ id, nom, dom, niv, gen });
   const chapitres = [
@@ -35,16 +37,16 @@
         'Total parts = ' + (a + b) + '. One part = £' + tot + ' ÷ ' + (a + b) + ' = £' + k + '. Then multiply by the parts.'); }),
     C('angles', 'Angles', 'Geometry', ['Y6', 'Y7', 'Y8', 'Y9'], r => {
       const t = ent(r, 0, 2);
-      if(t === 0){ const a = ent(r, 25, 80), b = ent(r, 30, 70); return Q('Two angles in a triangle are ' + a + '° and ' + b + '°. What is the third angle?', (180 - a - b) + '°', [[(360 - a - b) + '°', '360° is for a full turn or a quadrilateral. Triangles only get 180°.'], [(90 - a + b) + '°', 'Triangles are not always right-angled.']], 'Angles in a triangle add up to 180°.'); }
-      if(t === 1){ const a = ent(r, 20, 160); return Q('Angles on a straight line: one is ' + a + '°. What is the other?', (180 - a) + '°', [[(360 - a) + '°', 'A straight line is half a turn: 180°, not 360°.'], [(90 - a > 0 ? 90 - a : a - 90) + '°', 'That would be a right angle. The line is straight, Plumo checked.']], 'Angles on a straight line add up to 180°.'); }
+      if(t === 0){ const a = ent(r, 25, 80), b = ent(r, 30, 70); return fig(Q('Two angles in a triangle are ' + a + '° and ' + b + '°. What is the third angle?', (180 - a - b) + '°', [[(360 - a - b) + '°', '360° is for a full turn or a quadrilateral. Triangles only get 180°.'], [(90 - a + b) + '°', 'Triangles are not always right-angled.']], 'Angles in a triangle add up to 180°.'), F => { const ta = Math.tan(a * Math.PI / 180), tb = Math.tan(b * Math.PI / 180), x = tb / (ta + tb); return F.polygone({ A:[0, 0], B:[1, 0], C:[x, x * ta] }, { angles:{ A:a + '°', B:b + '°', C:'?' }, cache:true }); }); }
+      if(t === 1){ const a = ent(r, 20, 160); return fig(Q('Angles on a straight line: one is ' + a + '°. What is the other?', (180 - a) + '°', [[(360 - a) + '°', 'A straight line is half a turn: 180°, not 360°.'], [(90 - a > 0 ? 90 - a : a - 90) + '°', 'That would be a right angle. The line is straight, Plumo checked.']], 'Angles on a straight line add up to 180°.'), () => ({ t:'geo', pts:{ O:[0, 0], A:[-3, 0], B:[3, 0], C:[2.4 * Math.cos(a * Math.PI / 180), 2.4 * Math.sin(a * Math.PI / 180)] }, seg:[['A', 'B', ''], ['O', 'C', '']], angle:[['B', 'O', 'C', a + '°'], ['C', 'O', 'A', '?']], cache:['O', 'A', 'B', 'C'] })); }
       const n = un(r, [5, 6, 8, 10]); return Q('What is the sum of the interior angles of a polygon with ' + n + ' sides?', ((n - 2) * 180) + '°', [[(n * 180) + '°', 'Almost: it is (n − 2) × 180°. Two triangles went missing.'], ['360°', '360° is the sum of the EXTERIOR angles.']], 'Sum of interior angles = (n − 2) × 180°.');
     }),
     C('area', 'Perimeter, area & volume', 'Geometry', ['Y6', 'Y7', 'Y8', 'Y9', 'Y10'], r => {
       const t = ent(r, 0, 3), a = ent(r, 3, 15), b = ent(r, 2, 12), h = 2 * ent(r, 2, 7);
-      if(t === 0) return Q('Area of a rectangle ' + a + ' cm by ' + b + ' cm?', (a * b) + ' cm²', [[(2 * (a + b)) + ' cm²', 'That is the perimeter. Fencing, not carpet.'], [(a + b) + ' cm²', 'Add? Area multiplies.']], 'Area of a rectangle = length × width.');
-      if(t === 1) return Q('Area of a triangle with base ' + a + ' cm and perpendicular height ' + h + ' cm?', (a * h / 2) + ' cm²', [[(a * h) + ' cm²', 'That is the rectangle. The triangle is only half of it, and it is offended.'], [(a + h) + ' cm²', 'Base + height is not an area.']], 'Area of a triangle = ½ × base × height.');
-      if(t === 2) return Q('Volume of a cuboid ' + a + ' cm × ' + b + ' cm × ' + h + ' cm?', (a * b * h) + ' cm³', [[(2 * (a * b + b * h + a * h)) + ' cm³', 'That is the surface area. You wrapped the box instead of filling it. 🎁'], [(a + b + h) + ' cm³', 'Adding the edges gives a length, not a volume.']], 'Volume of a cuboid = length × width × height.');
-      return Q('Area of a trapezium with parallel sides ' + a + ' cm and ' + b + ' cm, height ' + h + ' cm?', ((a + b) * h / 2) + ' cm²', [[((a + b) * h) + ' cm²', 'You forgot the ½. The trapezium is twice as proud as it should be.'], [(a * b * h / 2) + ' cm²', 'The parallel sides are ADDED, not multiplied.']], 'Area of a trapezium = ½(a + b)h.');
+      if(t === 0) return fig(Q('Area of a rectangle ' + a + ' cm by ' + b + ' cm?', (a * b) + ' cm²', [[(2 * (a + b)) + ' cm²', 'That is the perimeter. Fencing, not carpet.'], [(a + b) + ' cm²', 'Add? Area multiplies.']], 'Area of a rectangle = length × width.'), F => F.polygone({ A:[0, 0], B:[a, 0], C:[a, b], D:[0, b] }, { cotes:{ AB:a + ' cm', BC:b + ' cm' }, droit:['A', 'B', 'C', 'D'], cache:true }));
+      if(t === 1) return fig(Q('Area of a triangle with base ' + a + ' cm and perpendicular height ' + h + ' cm?', (a * h / 2) + ' cm²', [[(a * h) + ' cm²', 'That is the rectangle. The triangle is only half of it, and it is offended.'], [(a + h) + ' cm²', 'Base + height is not an area.']], 'Area of a triangle = ½ × base × height.'), () => ({ t:'geo', pts:{ A:[0, 0], B:[a, 0], C:[a * .35, h], H:[a * .35, 0] }, poly:[['A', 'B', 'C']], seg:[['A', 'B', a + ' cm'], ['C', 'H', h + ' cm', 'fig-pointille']], droit:[['H', 'B', 'C']], cache:['A', 'B', 'C', 'H'] }));
+      if(t === 2) return fig(Q('Volume of a cuboid ' + a + ' cm × ' + b + ' cm × ' + h + ' cm?', (a * b * h) + ' cm³', [[(2 * (a * b + b * h + a * h)) + ' cm³', 'That is the surface area. You wrapped the box instead of filling it. 🎁'], [(a + b + h) + ' cm³', 'Adding the edges gives a length, not a volume.']], 'Volume of a cuboid = length × width × height.'), () => ({ t:'solide', forme:'pave', cotes:[a + ' cm', b + ' cm', h + ' cm'] }));
+      return fig(Q('Area of a trapezium with parallel sides ' + a + ' cm and ' + b + ' cm, height ' + h + ' cm?', ((a + b) * h / 2) + ' cm²', [[((a + b) * h) + ' cm²', 'You forgot the ½. The trapezium is twice as proud as it should be.'], [(a * b * h / 2) + ' cm²', 'The parallel sides are ADDED, not multiplied.']], 'Area of a trapezium = ½(a + b)h.'), F => { const d = Math.max(0, (a - b) / 2); return F.polygone({ A:[0, 0], B:[a, 0], C:[d + b, h], D:[d, h] }, { cotes:{ AB:a + ' cm', CD:b + ' cm' }, cache:true, diag:[] }); });
     }),
     C('statistics-basic', 'Averages & charts', 'Statistics', ['Y6', 'Y7', 'Y8', 'Y9', 'Y10', 'Y11'], r => {
       const l = Array.from({ length:7 }, () => ent(r, 2, 30)), s = l.slice().sort((a, b) => a - b), moy = l.reduce((a, b) => a + b, 0) / 7;
@@ -98,8 +100,8 @@
     C('pythagoras', 'Pythagoras & trigonometry', 'Geometry', ['Y9', 'Y10', 'Y11'], r => {
       const [a, b, c] = un(r, [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25]]);
       return un(r, [
-        () => Q('A right-angled triangle has shorter sides ' + a + ' cm and ' + b + ' cm. How long is the hypotenuse?', c + ' cm', [[(a + b) + ' cm', 'Just adding the sides? Pythagoras is turning in his toga.'], [nb(Math.sqrt(b * b - a * a), 1) + ' cm', 'You subtracted: that is for finding a SHORTER side.']], 'c² = a² + b², so c = √(' + a + '² + ' + b + '²).'),
-        () => Q('In a right-angled triangle, opposite = ' + a + ', hypotenuse = ' + c + '. What is sin θ?', frac(a, c), [[frac(b, c), 'That is cos θ (adjacent/hypotenuse). SOH CAH TOA!'], [frac(a, b), 'That is tan θ. Plumo sings: S-O-H…']], 'SOH: sin θ = opposite ÷ hypotenuse.')
+        () => fig(Q('A right-angled triangle has shorter sides ' + a + ' cm and ' + b + ' cm. How long is the hypotenuse?', c + ' cm', [[(a + b) + ' cm', 'Just adding the sides? Pythagoras is turning in his toga.'], [nb(Math.sqrt(b * b - a * a), 1) + ' cm', 'You subtracted: that is for finding a SHORTER side.']], 'c² = a² + b², so c = √(' + a + '² + ' + b + '²).'), F => F.triRect(a, b, null, { AB:a + ' cm', BC:b + ' cm', AC:'?' }, { cache:true })),
+        () => fig(Q('In a right-angled triangle, opposite = ' + a + ', hypotenuse = ' + c + '. What is sin θ?', frac(a, c), [[frac(b, c), 'That is cos θ (adjacent/hypotenuse). SOH CAH TOA!'], [frac(a, b), 'That is tan θ. Plumo sings: S-O-H…']], 'SOH: sin θ = opposite ÷ hypotenuse.'), F => F.triRect(b, a, null, { BC:String(a), AC:String(c) }, { angles:{ A:'θ' }, cache:true }))
       ])();
     }),
     C('probability', 'Probability', 'Probability', ['Y7', 'Y8', 'Y9', 'Y10', 'Y11'], r => {

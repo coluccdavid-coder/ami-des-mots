@@ -3,7 +3,7 @@
 (function(){
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter) return;
-  const { Q, E, C, S, pgcd, fr, frb, nb, poly, MOINS } = M.outils;
+  const { Q, E, C, S, pgcd, fr, frb, nb, poly, MOINS, fg } = M.outils; // v10.86 : fg = figure de l’exercice
   const t = M.tx({
     calc:['Calcule : ', 'Work out: ', 'Calcula: ', 'Berechne: ', 'Calcola: ', 'Calcula: '],
     resous:['Résous : ', 'Solve: ', 'Resuelve: ', 'Löse: ', 'Risolvi: ', 'Resolve: '],
@@ -66,7 +66,7 @@
   G['6-chiffres'] = r => { const ds = [1, 2, 3, 4, 5, 6, 7, 8, 9].sort(() => r() - .5).slice(0, 7), n = Number(ds.join('')), k = E(r, 1, 4), dg = i => ds[6 - i];
     return Q(t('chiffreQ', { n:nb(n), r:t('r' + k) }), String(dg(k)), [[String(dg(k - 1)), 'rang-chiffre'], [String(dg(k + 1)), 'rang-chiffre'], [nb(Math.floor(n / 10 ** k)), 'rang-chiffre']], t('chiffreE')); };
   G['6-droite-graduee'] = r => { const k = C(r, [2, 3, 4, 5, 10]); let n = E(r, 1, 3 * k); if(n % k === 0) n++;
-    return Q(t('gradQ', { k, n }), k === 10 || k === 2 || k === 5 || k === 4 ? nb(n / k) : fr(n, k), [[nb(n / 10 === n / k ? n / 100 : n / 10), 'graduation'], [nb(n), 'graduation'], [fr(k, n), 'graduation']], '1/' + k + ' × ' + n + ' = ' + fr(n, k) + (k === 3 ? '' : ' = ' + nb(n / k)) + '.'); };
+    return Q(t('gradQ', { k, n }), k === 10 || k === 2 || k === 5 || k === 4 ? nb(n / k) : fr(n, k), [[nb(n / 10 === n / k ? n / 100 : n / 10), 'graduation'], [nb(n), 'graduation'], [fr(k, n), 'graduation']], '1/' + k + ' × ' + n + ' = ' + fr(n, k) + (k === 3 ? '' : ' = ' + nb(n / k)) + '.', fg(() => { const m = Math.ceil(n / k) + (n % k ? 0 : 1); return { t:'graduee', min:0, max:m, pas:1, sous:k, points:[[n / k, '?']], etiquettes:Array.from({ length:m + 1 }, (_, i) => i) }; })); };
   G['6-decimaux-calcul'] = r => C(r, [() => { const a = E(r, 2, 9) / 10, b = E(r, 3, 9); return Q(t('calc') + nb(a) + ' × ' + b, nb(a * b), [[nb(a * b * 10), 'virgule-decalage'], [nb(a * b / 10), 'virgule-decalage']], nb(a * 10) + ' × ' + b + ' = ' + nb(a * 10 * b) + ' ; ÷ 10 → ' + nb(a * b) + '.'); },
     () => { const a = 10 * E(r, 2, 9), b = E(r, 2, 9) / 100; return Q(t('calc') + a + ' × ' + nb(b), nb(a * b), [[nb(a * b * 10), 'virgule-decalage'], [nb(a * b / 10), 'virgule-decalage']], (a / 10) + ' × ' + (b * 100) + ' = ' + nb(a * b * 10) + ' ; ÷ 10 → ' + nb(a * b) + '.'); },
     () => { const a = E(r, 11, 99) / 10, k = C(r, [10, 100, 1000]), mult = r() < .5;
@@ -76,9 +76,11 @@
   G['6-division-euclidienne'] = r => { const b = E(r, 3, 12), q = E(r, 3, 25), rr = E(r, 1, b - 1), a = b * q + rr, f = (x, y) => 'q = ' + x + ' ; r = ' + y;
     return Q(t('divQ', { a, b }), f(q, rr), [[f(q - 1, rr + b), 'division-euclidienne'], [f(rr, q), 'division-euclidienne'], [f(q + 1, rr), 'division-euclidienne']], a + ' = ' + b + ' × ' + q + ' + ' + rr + ' (' + rr + ' < ' + b + ').'); };
   G['6-axes-symetrie'] = r => { const [f, n] = C(r, [['fCarre', 4], ['fRect', 2], ['fLos', 2], ['fEqui', 3], ['fIso', 1], ['fHexa', 6]]), opts = [0, 1, 2, 3, 4, 6, 8].filter(x => x !== n).sort(() => r() - .5).slice(0, 3);
-    return Q(t('axesQ', { f:t(f) }), String(n), opts.map(x => [String(x), 'axes-symetrie']), String(n) + '.'); };
-  G['6-perimetre-cercle'] = r => { const pi = 3.14; return C(r, [() => { const rr = E(r, 1, 12); return Q(t('cercleR', { r:rr, pi:nb(pi) }), nb(2 * pi * rr, 2) + ' cm', [[nb(pi * rr, 2) + ' cm', 'perimetre-cercle'], [nb(pi * rr * rr, 2) + ' cm', 'perimetre-cercle']], '2 × ' + nb(pi) + ' × ' + rr + ' = ' + nb(2 * pi * rr, 2) + ' cm.'); },
-    () => { const d = E(r, 2, 20); return Q(t('cercleD', { d, pi:nb(pi) }), nb(pi * d, 2) + ' cm', [[nb(2 * pi * d, 2) + ' cm', 'perimetre-cercle'], [nb(pi * d / 2, 2) + ' cm', 'perimetre-cercle']], nb(pi) + ' × ' + d + ' = ' + nb(pi * d, 2) + ' cm.'); }])(); };
+    return Q(t('axesQ', { f:t(f) }), String(n), opts.map(x => [String(x), 'axes-symetrie']), String(n) + '.', fg(F => { const h6 = Array.from({ length:6 }, (_, i) => [Math.cos(i * Math.PI / 3), Math.sin(i * Math.PI / 3)]);
+      const P = { fCarre:[[0, 0], [2, 0], [2, 2], [0, 2]], fRect:[[0, 0], [3.2, 0], [3.2, 1.8], [0, 1.8]], fLos:[[0, 0], [1.4, 2.2], [0, 4.4], [-1.4, 2.2]], fEqui:[[0, 0], [2, 0], [1, 1.732]], fIso:[[0, 0], [2, 0], [1, 2.8]], fHexa:h6 }[f];
+      const pts = {}; P.forEach((p, i) => pts['ABCDEF'[i]] = p); return F.polygone(pts, { cache:true }); })); };
+  G['6-perimetre-cercle'] = r => { const pi = 3.14; return C(r, [() => { const rr = E(r, 1, 12); return Q(t('cercleR', { r:rr, pi:nb(pi) }), nb(2 * pi * rr, 2) + ' cm', [[nb(pi * rr, 2) + ' cm', 'perimetre-cercle'], [nb(pi * rr * rr, 2) + ' cm', 'perimetre-cercle']], '2 × ' + nb(pi) + ' × ' + rr + ' = ' + nb(2 * pi * rr, 2) + ' cm.', fg(F => F.cercle(rr + ' cm'))); },
+    () => { const d = E(r, 2, 20); return Q(t('cercleD', { d, pi:nb(pi) }), nb(pi * d, 2) + ' cm', [[nb(2 * pi * d, 2) + ' cm', 'perimetre-cercle'], [nb(pi * d / 2, 2) + ' cm', 'perimetre-cercle']], nb(pi) + ' × ' + d + ' = ' + nb(pi * d, 2) + ' cm.', fg(F => F.cercle(d + ' cm', true))); }])(); };
   G['6-solides'] = r => { const [s, F, A, Sm] = C(r, [['sCube', 6, 12, 8], ['sPave', 6, 12, 8], ['sPrisme', 5, 9, 6], ['sPyr', 5, 8, 5]]), [x, v] = C(r, [['xF', F], ['xA', A], ['xS', Sm]]);
     return Q(t(s) + ' : ' + t(x), String(v), [...new Set([F, A, Sm, v + 2].filter(y => y !== v))].slice(0, 3).map(y => [String(y), 'solide-compte']), F + ' + ' + Sm + ' − ' + A + ' = 2 (Euler).'); };
 
@@ -90,16 +92,16 @@
       () => Q(t('calc') + p10(m) + ' ÷ ' + p10(n), p10(m - n), [[p10(m + n), 'puissance-produit'], [p10(n - m), 'puissance-produit']].filter(x => x[0] !== p10(m - n)), '10^(' + nb(m) + ' − ' + pn(n) + ') = ' + p10(m - n) + '.'),
       () => { const k = E(r, 1, 5); return Q(t('calc') + p10(-k), nb(10 ** -k), [[MOINS + nb(10 ** k), 'puissance-negative'], [nb(-10 * k), 'puissance-negative']], '1/' + nb(10 ** k) + ' = ' + nb(10 ** -k) + '.'); }])(); };
   G['4-pythagore-reciproque'] = r => { const [a, b, c] = C(r, [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [7, 24, 25], [9, 12, 15]]), oui = r() < .5, cc = oui ? c : c + C(r, [-1, 1]);
-    return Q(t('recQ', { a, b, c:cc }), oui ? t('oui') : t('non'), [[oui ? t('non') : t('oui'), 'pythagore-reciproque']], a + '² + ' + b + '² = ' + (a * a + b * b) + ' ; ' + cc + '² = ' + (cc * cc) + (oui ? ' : =' : ' : ≠') + '.'); };
+    return Q(t('recQ', { a, b, c:cc }), oui ? t('oui') : t('non'), [[oui ? t('non') : t('oui'), 'pythagore-reciproque']], a + '² + ' + b + '² = ' + (a * a + b * b) + ' ; ' + cc + '² = ' + (cc * cc) + (oui ? ' : =' : ' : ≠') + '.', fg(F => F.triCotes(a, b, cc, { AB:a + ' cm', BC:b + ' cm', AC:cc + ' cm' }))); };
   G['4-cosinus'] = r => { const [c, cv] = C(r, [['1/2', 0.5], ['3/5', 0.6], ['4/5', 0.8], ['0,6', 0.6], ['0,8', 0.8], ['0,25', 0.25]]), h = C(r, [10, 20, 30, 40, 5, 15, 25]), cs = c.includes(',') ? nb(cv) : c;
-    return Q(t('cosQ', { h, c:cs }), nb(h * cv) + ' cm', [[nb(h / cv, 2) + ' cm', 'cosinus-formule'], [nb(Math.sqrt(h * h - (h * cv) ** 2), 2) + ' cm', 'cosinus-formule']], 'AB = AC × cos(A) = ' + h + ' × ' + cs + ' = ' + nb(h * cv) + ' cm.'); };
+    return Q(t('cosQ', { h, c:cs }), nb(h * cv) + ' cm', [[nb(h / cv, 2) + ' cm', 'cosinus-formule'], [nb(Math.sqrt(h * h - (h * cv) ** 2), 2) + ' cm', 'cosinus-formule']], 'AB = AC × cos(A) = ' + h + ' × ' + cs + ' = ' + nb(h * cv) + ' cm.', fg(F => F.triRect(h * cv, h * Math.sqrt(1 - cv * cv), ['A', 'B', 'C'], { AC:h + ' cm', AB:'?' }, { angles:{ A:'' } }))); };
   G['4-quatrieme-proportionnelle'] = r => { const u = C(r, [1.5, 2, 2.5, 3, 4, 0.5, 1.2]), a = E(r, 2, 12); let c = E(r, 2, 20); if(c === a) c++; const b = a * u;
     return Q(t('propQ', { a, b:nb(b), c }), nb(c * u), [[nb(c + b - a), 'proportion-additive'], [nb(c * a / b, 2), 'produit-croix']], c + ' × ' + nb(b) + ' ÷ ' + a + ' = ' + nb(c * u) + '.'); };
   G['4-moyenne-ponderee'] = r => { const n = [E(r, 6, 20), E(r, 4, 20), E(r, 8, 20)], c = [E(r, 1, 4), E(r, 1, 4), E(r, 1, 4)]; if(c[0] === c[1] && c[1] === c[2]) c[2]++;
     const sc = c.reduce((s, x) => s + x, 0), m = n.reduce((s, x, i) => s + x * c[i], 0) / sc, l = n.map((x, i) => x + ' (' + t('coef') + ' ' + c[i] + ')').join(', ');
     return Q(t('notesQ', { l }), nb(m, 2), [[nb((n[0] + n[1] + n[2]) / 3, 2), 'moyenne-ponderee'], [nb(n.reduce((s, x, i) => s + x * c[i], 0) / 3, 2), 'moyenne-ponderee']], '(' + n.map((x, i) => x + ' × ' + c[i]).join(' + ') + ') ÷ ' + sc + ' = ' + nb(m, 2) + '.'); };
-  G['4-pyramide-cone'] = r => C(r, [() => { const a = E(r, 2, 9), h = 3 * E(r, 1, 5); return Q(t('pyrQ', { a, h }), nb(a * a * h / 3) + ' cm³', [[nb(a * a * h) + ' cm³', 'volume-tiers'], [nb(a * h / 3) + ' cm³', 'volume-tiers']], a + '² × ' + h + ' ÷ 3 = ' + nb(a * a * h / 3) + ' cm³.'); },
-    () => { const rr = E(r, 1, 6), h = 3 * E(r, 1, 4), pi = 3.14; return Q(t('coneQ', { r:rr, h, pi:nb(pi) }), nb(pi * rr * rr * h / 3, 2) + ' cm³', [[nb(pi * rr * rr * h, 2) + ' cm³', 'volume-tiers'], [nb(pi * rr * h / 3, 2) + ' cm³', 'volume-tiers']], nb(pi) + ' × ' + rr + '² × ' + h + ' ÷ 3 = ' + nb(pi * rr * rr * h / 3, 2) + ' cm³.'); }])();
+  G['4-pyramide-cone'] = r => C(r, [() => { const a = E(r, 2, 9), h = 3 * E(r, 1, 5); return Q(t('pyrQ', { a, h }), nb(a * a * h / 3) + ' cm³', [[nb(a * a * h) + ' cm³', 'volume-tiers'], [nb(a * h / 3) + ' cm³', 'volume-tiers']], a + '² × ' + h + ' ÷ 3 = ' + nb(a * a * h / 3) + ' cm³.', fg(() => ({ t:'solide', forme:'pyramide', cotes:[a + ' cm', h + ' cm'] }))); },
+    () => { const rr = E(r, 1, 6), h = 3 * E(r, 1, 4), pi = 3.14; return Q(t('coneQ', { r:rr, h, pi:nb(pi) }), nb(pi * rr * rr * h / 3, 2) + ' cm³', [[nb(pi * rr * rr * h, 2) + ' cm³', 'volume-tiers'], [nb(pi * rr * h / 3, 2) + ' cm³', 'volume-tiers']], nb(pi) + ' × ' + rr + '² × ' + h + ' ÷ 3 = ' + nb(pi * rr * rr * h / 3, 2) + ' cm³.', fg(() => ({ t:'solide', forme:'cone', cotes:[rr + ' cm', h + ' cm'] }))); }])();
   G['4-deux-des'] = r => { const s = E(r, 2, 12), k = 6 - Math.abs(7 - s);
     return Q(t('desQ', { s }), fr(k, 36), [['1/11', 'proba-sommes'], [fr(k, 12), 'proba-sommes'], ['1/6', 'proba-sommes']].filter(x => x[0] !== fr(k, 36)), t('desE', { k, p:fr(k, 36) })); };
 
@@ -110,8 +112,8 @@
   G['3-agrandissement'] = r => { const k = C(r, [2, 3, 4, 0.5, 1.5, 10]), vol = r() < .5, p = vol ? 3 : 2;
     return Q(t(vol ? 'volK' : 'aireK', { k:nb(k) }), nb(k ** p), [[nb(k), 'agrandissement-carre'], [nb(k ** (vol ? 2 : 3)), 'agrandissement-carre'], [nb(k * p), 'agrandissement-carre']].filter(x => x[0] !== nb(k ** p)), 'k' + (vol ? '³' : '²') + ' = ' + nb(k ** p) + '.'); };
   G['3-sphere'] = r => { const rr = 3 * E(r, 1, 3), v = r() < .5;
-    return v ? Q(t('bouleV', { r:rr }), nb(4 * rr ** 3 / 3) + 'π cm³', [[nb(4 * rr * rr) + 'π cm³', 'sphere-formule'], [nb(rr ** 3) + 'π cm³', 'sphere-formule']], '4/3 × π × ' + rr + '³ = ' + nb(4 * rr ** 3 / 3) + 'π cm³.')
-      : Q(t('bouleA', { r:rr }), nb(4 * rr * rr) + 'π cm²', [[nb(rr * rr) + 'π cm²', 'sphere-formule'], [nb(4 * rr ** 3 / 3) + 'π cm²', 'sphere-formule']], '4 × π × ' + rr + '² = ' + nb(4 * rr * rr) + 'π cm².'); };
+    return v ? Q(t('bouleV', { r:rr }), nb(4 * rr ** 3 / 3) + 'π cm³', [[nb(4 * rr * rr) + 'π cm³', 'sphere-formule'], [nb(rr ** 3) + 'π cm³', 'sphere-formule']], '4/3 × π × ' + rr + '³ = ' + nb(4 * rr ** 3 / 3) + 'π cm³.', fg(() => ({ t:'solide', forme:'sphere', cotes:[rr + ' cm'] })))
+      : Q(t('bouleA', { r:rr }), nb(4 * rr * rr) + 'π cm²', [[nb(rr * rr) + 'π cm²', 'sphere-formule'], [nb(4 * rr ** 3 / 3) + 'π cm²', 'sphere-formule']], '4 × π × ' + rr + '² = ' + nb(4 * rr * rr) + 'π cm².', fg(() => ({ t:'solide', forme:'sphere', cotes:[rr + ' cm'] }))); };
   G['3-antecedent'] = r => C(r, [() => { const a = S(r, -5, 5), b = S(r, -9, 9), x = S(r, -8, 8), y = a * x + b;
       return Q(t('antQ', { f:poly([a, b]), y:nb(y) }), nb(x), [[nb(a * y + b), 'antecedent-image'], [nb(-x), 'antecedent-image']].filter(z => z[0] !== nb(x)), poly([a, b]) + ' = ' + nb(y) + ' ⇔ x = (' + nb(y) + ' − ' + pn(b) + ') ÷ ' + pn(a) + ' = ' + nb(x) + '.'); },
     () => { const m = S(r, -5, 5), p = S(r, -6, 6), x1 = S(r, -5, 3), x2 = x1 + E(r, 1, 4), y1 = m * x1 + p, y2 = m * x2 + p;

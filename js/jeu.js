@@ -2909,10 +2909,104 @@
     const p = window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web';
     fetch(CONFIG.API_VISITE, { method:'POST', cache:'no-store', credentials:'omit', keepalive:true, headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ e, p:['android', 'ios'].includes(p) ? p : 'web' }) }).catch(() => {});
   }
-  function questionsGo(liste, opts){ compterVisite('partie'); qz = Object.assign({ liste, i:0, bonnes:0, repondu:false }, opts); afficherQuestion(); }
+  function questionsGo(liste, opts){ compterVisite('partie'); qz = Object.assign({ liste, i:0, bonnes:0, repondu:false }, opts); chronoPrepare(qz); afficherQuestion(); }
+  // v10.85 : 🧮 calculatrice (seulement quand la question contient des calculs) et ✍️ brouillon (gardé pendant la série).
+  Object.assign(window.TRAD_ECRANS || {}, {
+    '🧮 Calculatrice':['🧮 Calculator', '🧮 Calculadora', '🧮 Taschenrechner', '🧮 Calcolatrice', '🧮 Calculadora'],
+    'Figure de l’exercice':['Figure for the exercise', 'Figura del ejercicio', 'Abbildung zur Aufgabe', 'Figura dell’esercizio', 'Figura do exercício'],
+    '✍️ Brouillon':['✍️ Scratch pad', '✍️ Borrador', '✍️ Notizzettel', '✍️ Brutta copia', '✍️ Rascunho'],
+    'Calcul':['Calculation', 'Cálculo', 'Rechnung', 'Calcolo', 'Cálculo'],
+    'Calcul impossible : vérifie l’écriture.':['Cannot calculate: check what you typed.', 'Cálculo imposible: revisa lo que escribiste.', 'Rechnung nicht möglich: Prüfe deine Eingabe.', 'Calcolo impossibile: controlla ciò che hai scritto.', 'Cálculo impossível: verifica o que escreveste.'],
+    'Ton brouillon reste là jusqu’à la fin de la série. Il n’est pas noté et n’est envoyé nulle part.':['Your scratch pad stays until the end of the set. It is not marked and is not sent anywhere.', 'Tu borrador se queda hasta el final de la serie. No se califica ni se envía a ningún sitio.', 'Dein Notizzettel bleibt bis zum Ende der Serie. Er wird nicht bewertet und nirgendwohin geschickt.', 'La tua brutta copia resta fino alla fine della serie. Non ha voto e non viene inviata da nessuna parte.', 'O teu rascunho fica até ao fim da série. Não tem nota e não é enviado para lado nenhum.']
+  });
+  const MAT_CALCUL = /maths|physique|chimie|sciences|banque|infirmier|ses|eco|techno|nsi|astro|geologue|experts|mathematicien|medecine/;
+  function besoinCalcul(z, q){
+    const t = [q.consigne, q.enonce, q.contexte, q.bon].concat((q.faux || []).map(f => f.en)).filter(Boolean).join(' ');
+    if(!/\d/.test(t)) return false;
+    if(z.prof || q.calcul) return true;
+    if(/\d\s*(?:mg|µg|kg|g|mL|L|%|€|km|cm|mm|m\/s|m|mol|°C|K|kWh|kW|W|J|V|A|Hz|Pa|N|h|min|s)(?![\p{L}])|[×÷^√]|\d\s*[+\-*/=]\s*\d/u.test(t)) return MAT_CALCUL.test(String(q.matiere || z.sujet || '')) || /\d\s*[×÷^√*/=]\s*\d/.test(t);
+    return false;
+  }
+  function outilsExo(z, q){
+    const pret = z.prof || q.matiere || z.sujet || z.sansVanne; if(!pret) return '';
+    return (besoinCalcul(z, q) ? '<button class="petit-bouton" data-a="qz-calc" aria-expanded="' + !!z.calcOuverte + '" aria-controls="qz-calc">' + esc(TXT('🧮 Calculatrice')) + '</button> ' : '') +
+      '<button class="petit-bouton" data-a="qz-brouillon" aria-expanded="' + !!z.brouillonOuvert + '" aria-controls="qz-brouillon">' + esc(TXT('✍️ Brouillon')) + '</button>';
+  }
+  function outilsPanneaux(z){
+    const q = z.liste[z.i] || {}, calc = besoinCalcul(z, q), touches = ['7', '8', '9', '÷', '4', '5', '6', '×', '1', '2', '3', '−', '0', ',', '(', ')', '+', '^', '√', 'C'];
+    return (calc ? '<div id="qz-calc" class="calculette"' + (z.calcOuverte ? '' : ' hidden') + '><label>' + esc(TXT('Calcul')) + ' <input id="qz-calc-expr" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" maxlength="80" value="' + esc(z.calcExpr || '') + '"></label>' +
+      '<div class="calc-touches">' + touches.map(k => '<button class="petit-bouton" data-a="qz-calc-touche" data-v="' + k + '">' + k + '</button>').join('') + '<button class="petit-bouton plein" data-a="qz-calc-egal">=</button></div>' +
+      '<p id="qz-calc-res" class="calc-res" role="status" aria-live="polite">' + esc(z.calcRes || '') + '</p></div>' : '') +
+      '<div id="qz-brouillon" class="brouillon-exo"' + (z.brouillonOuvert ? '' : ' hidden') + '><textarea id="qz-brouillon-texte" rows="5" maxlength="4000" aria-label="' + esc(TXT('✍️ Brouillon')) + '">' + esc(z.brouillon || '') + '</textarea><p class="petit">' + esc(TXT('Ton brouillon reste là jusqu’à la fin de la série. Il n’est pas noté et n’est envoyé nulle part.')) + '</p></div>';
+  }
+  // Calcul sûr (sans eval) : nombres à virgule ou point, + − × ÷ * / ^, parenthèses, √ et %.
+  function calculer(s){
+    const src = String(s).replace(/\s+/g, '').replace(/,/g, '.').replace(/[×x]/g, '*').replace(/÷|:/g, '/').replace(/[−–]/g, '-');
+    let i = 0;
+    const voir = () => src[i], prendre = c => { if(src[i] === c){ i++; return true; } return false; };
+    function nombre(){ const m = /^\d*\.?\d+(?:e[+-]?\d+)?/i.exec(src.slice(i)); if(!m) throw new Error('nombre'); i += m[0].length; return parseFloat(m[0]); }
+    function facteur(){
+      if(prendre('-')) return -facteur(); if(prendre('+')) return facteur();
+      if(prendre('√')){ const v = facteur(); if(v < 0) throw new Error('racine'); return Math.sqrt(v); }
+      let v; if(prendre('(')){ v = somme(); if(!prendre(')')) throw new Error(')'); } else v = nombre();
+      if(prendre('%')) v /= 100;
+      if(prendre('^')) v = Math.pow(v, facteur());
+      return v;
+    }
+    function produit(){ let v = facteur(); for(;;){ if(prendre('*')) v *= facteur(); else if(prendre('/')){ const d = facteur(); if(d === 0) throw new Error('zéro'); v /= d; } else if(voir() === '(' || voir() === '√') v *= facteur(); else return v; } }
+    function somme(){ let v = produit(); for(;;){ if(prendre('+')) v += produit(); else if(prendre('-')) v -= produit(); else return v; } }
+    if(!src) throw new Error('vide'); const r = somme(); if(i !== src.length || !isFinite(r)) throw new Error('écriture');
+    return r;
+  }
+  function calcAfficher(r){ const n = Math.round(r * 1e10) / 1e10; return String(n).replace('.', ','); }
+  // v10.84 : l'élève règle le chrono avant de répondre à la 1re question.
+  //  · examen (opts.examen) : temps national par défaut, tiers-temps (aménagement) ou sans chrono ;
+  //  · contrôle : durée au choix selon ses contrôles habituels, ou sans chrono.
+  // Le dernier choix est retenu (sur l'appareil) ; la note reste sur 20 quel que soit le réglage.
+  const CHRONO_DUREES = [15, 20, 30, 40, 45, 55, 60, 90, 120];
+  Object.assign(window.TRAD_ECRANS || {}, {
+    '⏱️ Temps :':['⏱️ Time:', '⏱️ Tiempo:', '⏱️ Zeit:', '⏱️ Tempo:', '⏱️ Tempo:'],
+    'Temps national ({0})':['National time ({0})', 'Tiempo oficial ({0})', 'Offizielle Zeit ({0})', 'Tempo nazionale ({0})', 'Tempo oficial ({0})'],
+    'Tiers-temps ({0})':['Extra third ({0})', 'Tercio de tiempo extra ({0})', 'Zeitzuschlag von einem Drittel ({0})', 'Tempo aggiuntivo di un terzo ({0})', 'Um terço de tempo extra ({0})'],
+    'Sans chrono':['No timer', 'Sin cronómetro', 'Ohne Zeitlimit', 'Senza tempo', 'Sem cronómetro'],
+    '⏱️ Sans chrono : prends ton temps.':['⏱️ No timer: take your time.', '⏱️ Sin cronómetro: tómate tu tiempo.', '⏱️ Ohne Zeitlimit: Lass dir Zeit.', '⏱️ Senza tempo: prenditi il tuo tempo.', '⏱️ Sem cronómetro: leva o teu tempo.'],
+    'Choisis la durée de tes contrôles habituels, ou joue sans chrono. Tu peux changer avant de répondre à la 1re question.':['Choose the length of your usual tests, or play without a timer. You can change it before answering the first question.', 'Elige la duración de tus controles habituales o juega sin cronómetro. Puedes cambiarlo antes de responder a la 1.ª pregunta.', 'Wähle die Dauer deiner üblichen Tests oder spiele ohne Zeitlimit. Du kannst das vor der 1. Frage ändern.', 'Scegli la durata delle tue verifiche abituali o gioca senza tempo. Puoi cambiare prima di rispondere alla 1ª domanda.', 'Escolhe a duração dos teus testes habituais ou joga sem cronómetro. Podes mudar antes de responder à 1.ª pergunta.'],
+    'Le temps national est proposé. Tu peux prendre un tiers-temps si tu y as droit, ou couper le chrono pour t’entraîner.':['The national time is suggested. You can take an extra third if you are entitled to it, or turn the timer off to practise.', 'Se propone el tiempo oficial. Puedes tomar un tercio de tiempo extra si tienes derecho, o quitar el cronómetro para practicar.', 'Die offizielle Zeit ist vorgeschlagen. Du kannst einen Zeitzuschlag nehmen, wenn du ihn hast, oder das Zeitlimit zum Üben ausschalten.', 'È proposto il tempo nazionale. Puoi prendere un terzo di tempo in più se ne hai diritto, o togliere il tempo per allenarti.', 'É proposto o tempo oficial. Podes usar um terço de tempo extra se tiveres direito, ou desligar o cronómetro para treinar.']
+  });
+  function chronoPref(){ try{ return JSON.parse(localStorage.getItem('ami-chrono') || '{}') || {}; }catch(e){ return {}; } }
+  function chronoGarder(type, v){ try{ const p = chronoPref(); p[type] = v; localStorage.setItem('ami-chrono', JSON.stringify(p)); }catch(e){} }
+  function dureeTxt(m){ return m >= 60 ? Math.floor(m / 60) + ' h' + (m % 60 ? ' ' + String(m % 60).padStart(2, '0') : '') : m + ' min'; }
+  function chronoPrepare(z){
+    if(!z || !z.finA || z.chronoPropose) return;
+    z.chronoPropose = Math.max(1, Math.round((z.finA - Date.now()) / 60000)); z.chronoType = z.examen ? 'examen' : 'controle';
+    const p = chronoPref()[z.chronoType]; if(p != null) chronoAppliquer(z, p, false);
+    else z.chronoChoix = z.examen ? 'national' : String(z.chronoPropose);
+  }
+  function chronoAppliquer(z, v, garder){
+    const m = v === 'sans' ? 0 : v === 'national' ? z.chronoPropose : v === 'tiers' ? Math.round(z.chronoPropose * 4 / 3) : (parseInt(v, 10) || z.chronoPropose);
+    if(z.chronoType === 'examen' && !['sans', 'national', 'tiers'].includes(String(v))) return chronoAppliquer(z, 'national', garder);
+    z.chronoChoix = String(v); z.finA = m ? Date.now() + m * 60000 : 0;
+    if(garder) chronoGarder(z.chronoType, String(v));
+    if(typeof z.surChrono === 'function') z.surChrono(z.finA);
+  }
+  function chronoReglage(z){
+    if(!z || !z.chronoPropose || z.i !== 0 || z.repondu) return '';
+    const P = z.chronoPropose, opts = z.chronoType === 'examen'
+      ? [['national', TXT('Temps national ({0})').replace('{0}', dureeTxt(P))], ['tiers', TXT('Tiers-temps ({0})').replace('{0}', dureeTxt(Math.round(P * 4 / 3)))], ['sans', TXT('Sans chrono')]]
+      : [...new Set(CHRONO_DUREES.concat(P))].sort((a, b) => a - b).map(m => [String(m), dureeTxt(m)]).concat([['sans', TXT('Sans chrono')]]);
+    return '<div class="chrono-reglage" role="group" aria-label="' + esc(TXT('⏱️ Temps :')) + '"><span>' + esc(TXT('⏱️ Temps :')) + '</span> ' +
+      opts.map(([v, l]) => '<button class="petit-bouton" data-a="qz-chrono" data-v="' + v + '" aria-pressed="' + (z.chronoChoix === v) + '">' + esc(l) + '</button>').join(' ') +
+      '<p class="petit">' + esc(TXT(z.chronoType === 'examen' ? 'Le temps national est proposé. Tu peux prendre un tiers-temps si tu y as droit, ou couper le chrono pour t’entraîner.' : 'Choisis la durée de tes contrôles habituels, ou joue sans chrono. Tu peux changer avant de répondre à la 1re question.')) + '</p></div>';
+  }
   // v6.0 : chrono de la veille de contrôle (mm:ss restantes), mis à jour chaque seconde.
   function chrono(fin){ const r = Math.max(0, Math.ceil((fin - Date.now()) / 1000)); return Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); }
   setInterval(() => { if(!qz || !qz.finA) return; const e = document.getElementById('chrono-veille'); if(e) e.textContent = '⏱️ ' + chrono(qz.finA); if(Date.now() >= qz.finA && !qz.repondu && e) afficherQuestion(); }, 1000);
+  // v10.86 : petite figure de l'exercice (géométrie, courbe, diagramme, circuit…), dessinée par js/figures.js. Sans la réponse.
+  function figureExo(q){
+    const spec = q.figure; if(!spec || !window.FIGURES) return '';
+    const s = window.FIGURES.dessiner(spec); if(!s) return '';
+    return '<figure class="fig-exo" aria-label="' + esc(TXT('Figure de l’exercice')) + '">' + s + '</figure>';
+  }
   function afficherQuestion(){
     if(qz && !qz.repondu) qz.debutQ = Date.now();   // v6.9 : chrono de la question (réponse éclair ou lente)
     const z = qz; if(!z) return coinAnglais();
@@ -2920,15 +3014,15 @@
     const q = z.liste[z.i]; z.repondu = false; z.options = A_EN().melanger([q.bon].concat(q.faux.map(f => f.en)));
     z.libre = libreActif(z, q); z.libreRate = false; z.libreOk = false;
     z.confiance = '';
-    poser(barre(z.retour || 'anglais') + '<main class="piege-ecran">' + (z.finA ? '<p class="chrono-veille" id="chrono-veille" role="timer">⏱️ ' + chrono(z.finA) + '</p>' : '') + '<p class="piege-cat">' + esc(z.titre) + ' · ' + (z.i + 1) + '/' + z.liste.length + '</p>' +
+    poser(barre(z.retour || 'anglais') + '<main class="piege-ecran">' + (z.finA ? '<p class="chrono-veille" id="chrono-veille" role="timer">⏱️ ' + chrono(z.finA) + '</p>' : z.chronoPropose ? '<p class="chrono-veille" id="chrono-veille">' + esc(TXT('⏱️ Sans chrono : prends ton temps.')) + '</p>' : '') + chronoReglage(z) + '<p class="piege-cat">' + esc(z.titre) + ' · ' + (z.i + 1) + '/' + z.liste.length + '</p>' +
       (q.contexte ? TXT('<details class="contexte-exo" open><summary>📄 Énoncé de l’exercice</summary><p>') + esc(q.contexte).replace(/\n/g, '<br>') + '</p></details>' : '') +
       '<div class="piege-haut"><div class="ami-moyen" id="ami-qz">' + (q.image ? image(q.image, 'pic-moyenne') : z.prof ? profPi('content') : ami('content')) + '</div>' +
-      '<div><p class="piege-consigne">' + esc(q.consigne) + '</p><p class="piege-fr' + (/\n/.test(q.enonce || '') ? ' piege-code' : '') + '">' + esc(q.enonce || '') + (q.ecoute ? ' <button class="bouton-rond" data-a="qz-ecouter" aria-label="Écouter">🔊</button>' + (q.lent ? ' <button class="bouton-rond" data-a="qz-lent" aria-label="Écouter lentement">🐢</button>' : '') : '') + '</p>' + (q.trad ? traduire(q.trad) : '') + '</div></div>' +
+      '<div><p class="piege-consigne">' + esc(q.consigne) + '</p><p class="piege-fr' + (/\n/.test(q.enonce || '') ? ' piege-code' : '') + '">' + esc(q.enonce || '') + (q.ecoute ? ' <button class="bouton-rond" data-a="qz-ecouter" aria-label="Écouter">🔊</button>' + (q.lent ? ' <button class="bouton-rond" data-a="qz-lent" aria-label="Écouter lentement">🐢</button>' : '') : '') + '</p>' + (q.trad ? traduire(q.trad) : '') + figureExo(q) + '</div></div>' +
       // v6.74 : avant de répondre, l'élève peut dire s'il est sûr de lui (facultatif).
       ((z.prof || q.matiere) && !q.vanneDe && !z.sansVanne ? '<p class="confiance" role="group" aria-label="' + esc(TXT('Avant de répondre :')) + '"><span>' + esc(TXT('Avant de répondre :')) + '</span> ' +
         '<button class="petit-bouton" data-a="qz-conf" data-v="sur" aria-pressed="false">🎯 ' + esc(TXT('Sûr(e)')) + '</button> <button class="petit-bouton" data-a="qz-conf" data-v="doute" aria-pressed="false">🤔 ' + esc(TXT('Pas sûr(e)')) + '</button></p>' : '') +
       // v10.6.1 : « 💡 Comment répondre ? » — chaque exercice s'explique sans quitter la question (cours du chapitre, sans donner la réponse).
-      (aideExercice(z, q) ? '<div class="aide-exo"><button class="petit-bouton" data-a="qz-aide" aria-expanded="false" aria-controls="qz-aide-texte">💡 ' + esc(TXT('Comment répondre ?')) + '</button><div id="qz-aide-texte" class="aide-exo-texte" hidden></div></div>' : '') +
+      (aideExercice(z, q) || outilsExo(z, q) ? '<div class="aide-exo">' + (aideExercice(z, q) ? '<button class="petit-bouton" data-a="qz-aide" aria-expanded="false" aria-controls="qz-aide-texte">💡 ' + esc(TXT('Comment répondre ?')) + '</button> ' : '') + outilsExo(z, q) + (aideExercice(z, q) ? '<div id="qz-aide-texte" class="aide-exo-texte" hidden></div>' : '') + outilsPanneaux(z) + '</div>' : '') +
       // v6.71 : réponse écrite — l'élève tape d'abord sa réponse ; les choix n'apparaissent que s'il se trompe ou les demande.
       (z.libre ? '<div class="reponse-libre"><label for="qz-libre">' + esc(TXT('✍️ Écris ta réponse')) + '</label><p class="libre-aide" id="qz-libre-aide">' + esc(aideLibre(q)) + '</p> <input aria-describedby="qz-libre-aide" id="qz-libre" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="80" lang="' + (z.lang || q.lang || 'fr') + '"> ' +
         '<button class="moyen plein" data-a="qz-libre-ok">' + esc(TXT('Valider')) + '</button> <button class="petit-bouton" data-a="qz-libre-choix">' + esc(TXT('Je ne sais pas : montre les choix')) + '</button></div>' : '') +
@@ -3806,7 +3900,7 @@
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
       '</div>' + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
-        cs('matiere', 'medecine', '🩺', TXT('Médecine'), TXT('Anatomie, physiologie, études de santé')) + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) +
+        cs('matiere', 'medecine', '🩺', TXT('Médecine'), TXT('Anatomie, physiologie, études de santé')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('Cardiologie, neurologie, infectiologie, pédiatrie, psychiatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Infirmier : diplôme d’État et pratique'), TXT('Calculs de doses, bloc opératoire, personne âgée, enfant, soins palliatifs, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '') +
       (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
   }
@@ -3816,7 +3910,7 @@
     const M = window.MATIERES; if(!M || (fc && !['2nde', '1re', 'Tle'].includes(fc))) return '';
     const k = (a, v, ic, t1, t2) => '<button class="carte-anglais carte-spe" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + (a === 'matiere' || a === 'maths' ? ' data-o="classe"' : '') + '><span class="ic">' + ic + '</span><strong>' + t1 + '</strong><small>' + t2 + '</small></button>';
     const l = [['maths-niveau', fc === 'Tle' ? 'Tle' : '1re', '🔢', 'Maths (spécialité 1re, Tle)', 'Suites, dérivées, probabilités, géométrie, avec Prof Pi', !!window.MATHS],
-      ['matiere', 'physique', '⚗️', 'Physique-chimie (spécialité 1re, Tle)', 'Mouvement, énergie, ondes, transformations chimiques', !!M.trouver('physique')],
+      ['matiere', M.trouver('physique-spe') ? 'physique-spe' : 'physique', '⚗️', 'Physique-chimie (spécialité 1re, Tle)', 'Mouvement, énergie, ondes, transformations chimiques', !!M.trouver('physique')],
       ['matiere', 'svt-spe', '🧬', 'SVT (spécialité 1re, Tle)', 'Génome, enzymes, géologie, immunité, évolution, climats', !!M.trouver('svt-spe')],
       ['matiere', 'ses', '📈', 'SES (spécialité 1re, Tle)', 'Marchés, monnaie, inégalités, mobilité sociale', !!M.trouver('ses')],
       ['matiere', 'hggsp', '🌐', 'HGGSP (spécialité 1re, Tle)', 'Puissance, ONU, espace, mémoire, environnement', !!M.trouver('hggsp')],
@@ -3872,7 +3966,11 @@
     const e = etatMatieres(); e.derniere = id;
     // v5.82 : une matière sans chapitre à ce niveau (médecine, droit… niveau « Sup ») s'ouvre directement à son niveau.
     if(!M.chapitres(id, e.niveau).length && M.niveauxDe(id).length) e.niveau = M.niveauxDe(id).slice(-1)[0];
-    const niveaux = M.NIVEAUX, chs = M.chapitres(id, e.niveau), ton = etatMaths().ton, doms = [];
+    // v10.76 : une matière du lycée et du supérieur (spécialités, niveaux experts…) n'affiche que ses vrais niveaux (plus de 6e ou de 3e
+    // vides pour la SVT de spécialité) ; les autres gardent tous les onglets.
+    const vrais = M.niveauxDe(id), lycee = vrais.length && vrais.every(n => ['1re', 'Tle', 'Sup'].includes(n));
+    if(lycee && !vrais.includes(e.niveau)) e.niveau = vrais.includes('Tle') ? 'Tle' : vrais[0];
+    const niveaux = lycee ? vrais : M.NIVEAUX, chs = M.chapitres(id, e.niveau), ton = etatMaths().ton, doms = [];
     for(const c of chs){ let d = doms.find(x => x.d === c.dom); if(!d) doms.push(d = { d:c.dom, l:[] }); d.l.push(c); }
     const etoiles = cid => { const s = e.chap[id + ':' + cid]; if(!s || !s.n) return ''; const p = s.ok / s.n; return s.n >= 10 && p >= .9 ? '⭐⭐⭐' : p >= .7 ? '⭐⭐' : '⭐'; };
     const ex = m.examens && m.examens[e.niveau];
@@ -3884,12 +3982,12 @@
         return '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + (vide ? ' vide' : '') + '" data-a="matiere-niveau" data-v="' + id + '|' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
-        (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
-     
+        (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + (lycee ? '' : cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '')) +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
         '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
           d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + '</em></button>';
             // v6.54 : 📖 « Je n'ai pas compris la leçon » à côté de chaque chapitre qui a des questions écrites.
-            return MODULES.actions['lecon-chap'] && Array.isArray(c.banque) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button></div>' : btn; }).join('') + '</div></section>').join('') + '</div>'
+            return MODULES.actions['lecon-chap'] && Array.isArray(c.banque) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button></div>' : btn; }).join('') + '</div></section>').join('') + '</div>' +
+          (lycee ? '<h3 class="outils-matiere">' + TXT('🧰 Pour aller plus loin') + '</h3>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') : '')   // v10.76 : en spécialité, les chapitres d'abord
         : TXT('<p class="pieges-intro">🛠️ Cette matière arrive bientôt pour la ') + esc(e.niveau) + TXT('. Choisis un autre niveau.</p>')) +
       '</main>', 'matieres');
   }
@@ -3959,11 +4057,11 @@
   }
   // Une épreuve (ou une annale) se joue avec le moteur de questions ; chaque question rapporte ses points.
   // v7.9 : en conditions réelles (finA), ni vanne ni correction pendant l'épreuve, et le chrono officiel ferme la copie.
-  function jouerEpreuve(ep, retour, fin, finA){
+  function jouerEpreuve(ep, retour, fin, finA, surChrono){
     ep.gagnes = 0;
     questionsGo(ep.liste, Object.assign({ titre:'📝 ' + TXT(ep.titre), retour, lang:'fr', prof:ep.matiere === 'maths', sujet:ep.matiere,
       onReponse:(juste, q) => { if(juste) ep.gagnes += q.pts; else noterErreur('epr:' + (ep.ref || ep.id)); },
-      fin:z => fin(window.EPREUVES.note20(ep.gagnes, ep.total), z) }, finA ? { finA, sansVanne:true } : {}));
+      fin:z => fin(window.EPREUVES.note20(ep.gagnes, ep.total), z) }, finA ? { finA, sansVanne:true, examen:true, surChrono } : {}));
   }
   // Durée officielle d'une épreuve, en minutes, lue dans son libellé (« 3 h (1 h 10 + …) », « écrit 4 h + oral », « 1 h 30 », « 20 min »).
   const minutesEpreuve = d => { d = String(d || ''); if(/compris/.test(d)) return 30; const h = /(\d+)\s*h(?:\s*(\d+))?/.exec(d); if(h) return +h[1] * 60 + (+h[2] || 0); const m = /(\d+)\s*min/.exec(d); return m ? +m[1] : 60; };
@@ -3976,7 +4074,7 @@
     const ex = blanc, ep = ex && ex.ep; if(!ep) return examensAccueil(); ex.attenteEcrit = true;
     const s = ep.sujetChoisi, copie = ep.sujets && s && MODULES.boutonCopie ? '<section class="domaine sujet-bloc"><p><strong>' + esc(s.sujet || ('« ' + s.titre + ' »')) + '</strong></p>' + MODULES.boutonCopie(ep.choixV || 'com') + '</section>'
       : (MODULES.boutonsEcrits ? MODULES.boutonsEcrits(ep) : '');
-    poser(barre('examens') + '<main class="coin-anglais sujet-eaf"><p class="chrono-veille" role="timer">⏱️ ' + chrono(ex.finA) + '</p><h2>' + TXT('✍️ Partie rédigée') + '</h2><p class="pieges-intro">' +
+    poser(barre('examens') + '<main class="coin-anglais sujet-eaf"><p class="chrono-veille" role="timer">' + (isFinite(ex.finA) ? '⏱️ ' + chrono(ex.finA) : esc(TXT('⏱️ Sans chrono : prends ton temps.'))) + '</p><h2>' + TXT('✍️ Partie rédigée') + '</h2><p class="pieges-intro">' +
       TXT('Rédige maintenant ta copie, avec le temps qui reste au chrono. Quand tu as fini, rends-la.') + '</p>' + copie + '<p><button class="gros" data-a="examen-rendre">' + TXT('📤 Rendre ma copie et continuer') + '</button></p></main>');
   }
   function rendreCopie(){
@@ -4031,7 +4129,7 @@
     if(ex.examen){ ex.finA = Date.now() + minutesEpreuve(ex.ep.duree) * 60000; ex.debutEp = Date.now(); }
     jouerEpreuve(ex.ep, 'examens', (note, z) => { ex.notes.push(note); (ex.details = ex.details || []).push({ titre:ex.ep.titre, note, z });
       if(ex.examen && (ex.ep.ecrits && ex.ep.ecrits.length || ex.ep.sujetChoisi) && (MODULES.boutonCopie || MODULES.boutonsEcrits) && Date.now() < ex.finA) return partieRedigee();
-      ex.i++; ex.ep = null; blancEpreuve(); }, ex.examen ? ex.finA : null);
+      ex.i++; ex.ep = null; blancEpreuve(); }, ex.examen ? ex.finA : null, f => { ex.finA = f || Infinity; });
   }
   let annaleEnCours = null;
   function annaleGo(id){
@@ -4382,6 +4480,12 @@
       case 'revision': return revisionGo();
       case 'qz-rep': return repondreQuestion(Number(v));
       case 'qz-suivant': if(qz){ qz.i++; } return afficherQuestion();
+      case 'qz-calc': if(qz){ qz.calcOuverte = !qz.calcOuverte; const p = document.getElementById('qz-calc'); if(p) p.hidden = !qz.calcOuverte; b.setAttribute('aria-expanded', String(qz.calcOuverte)); if(qz.calcOuverte){ const e = document.getElementById('qz-calc-expr'); if(e) e.focus(); } } return;
+      case 'qz-calc-touche': if(qz){ const e = document.getElementById('qz-calc-expr'); if(!e) return; if(v === 'C'){ e.value = ''; qz.calcRes = ''; const r = document.getElementById('qz-calc-res'); if(r) r.textContent = ''; } else e.value += v; qz.calcExpr = e.value; e.focus(); } return;
+      case 'qz-calc-egal': if(qz){ const e = document.getElementById('qz-calc-expr'), r = document.getElementById('qz-calc-res'); if(!e || !r) return; qz.calcExpr = e.value;
+        try{ qz.calcRes = e.value + ' = ' + calcAfficher(calculer(e.value)); }catch(x){ qz.calcRes = TXT('Calcul impossible : vérifie l’écriture.'); } r.textContent = qz.calcRes; } return;
+      case 'qz-brouillon': if(qz){ qz.brouillonOuvert = !qz.brouillonOuvert; const p = document.getElementById('qz-brouillon'); if(p) p.hidden = !qz.brouillonOuvert; b.setAttribute('aria-expanded', String(qz.brouillonOuvert)); if(qz.brouillonOuvert){ const e = document.getElementById('qz-brouillon-texte'); if(e) e.focus(); } } return;
+      case 'qz-chrono': if(qz && qz.chronoPropose && qz.i === 0 && !qz.repondu){ chronoAppliquer(qz, v, true); afficherQuestion(); } return;
       case 'qz-conf': if(qz && !qz.repondu){ qz.confiance = qz.confiance === v ? '' : v; document.querySelectorAll('[data-a="qz-conf"]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === qz.confiance))); } return;
       case 'qz-libre-ok': return libreValider();
       case 'qz-libre-choix': return libreChoix('');
@@ -4513,6 +4617,9 @@
   });
   document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && $('#fenetre')) fermerFenetre(); });
   document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'qz-libre'){ ev.preventDefault(); libreValider(); } });
+  // v10.85 : la calculatrice calcule sur Entrée ; brouillon et calcul en cours suivent la série.
+  document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'qz-calc-expr'){ ev.preventDefault(); const b = document.querySelector('[data-a="qz-calc-egal"]'); if(b) b.click(); } });
+  document.addEventListener('input', ev => { const t = ev.target; if(!qz || !t) return; if(t.id === 'qz-brouillon-texte') qz.brouillon = t.value; else if(t.id === 'qz-calc-expr') qz.calcExpr = t.value; });
   // v10.15 : clavier — sur une question, les touches 1 à 4 (ou A à D) choisissent une proposition ; après la réponse, Entrée ou
   // → passe à la suite. Jamais quand on écrit dans un champ. Les propositions affichent leur numéro (aria-keyshortcuts).
   document.addEventListener('keydown', ev => {
@@ -4616,11 +4723,12 @@
     serieMatiere:(id, cible, n, niveau) => window.MATIERES ? MATIERES.serie(id, cible, niveau || etatMatieres().niveau, n, Math.floor(Math.random() * 1e9), etatMaths().ton) : [],
     serieMaths:(n, niveau, graine) => window.MATHS ? MATHS.serie(niveau || etatMaths().niveau, n, graine != null ? graine : Math.floor(Math.random() * 1e9), etatMaths().ton) : [], etatMaths, questionsBattle:typeof questionsBattle === 'function' ? questionsBattle : null, cartesModules,
     epreuveCourante:() => (blanc && blanc.ep) || annaleEnCours || null,
+    calculer, besoinCalcul,
     examenFinA:() => blanc && blanc.examen && blanc.attenteEcrit ? blanc.finA : null, rendreCopie };   // v7.9 : chrono officiel de la partie rédigée   // v7.7 : le sujet du bac de français en cours (pour rédiger sa copie)
   // v6.0 : liens d'invitation (?ligue=, ?classe=, ?parrain=) et autres démarrages de modules.
   { const go = () => setTimeout(() => { for(const f of (window.AMI_MODULES.auDemarrage || [])) try{ f(); }catch(e){} }, 0);
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
-  window.AmiDesMots = { restaurerEcran, retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
+  window.AmiDesMots = { calculer, besoinCalcul, restaurerEcran, retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
     get etat(){ return J(); } };
   garder();
   if(lienDefi || lienSalon){

@@ -6,7 +6,7 @@
 (function(){
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter) return;
-  const { Q, E, C, nb } = M.outils;
+  const { Q, E, C, nb, fg } = M.outils; // v10.86 : fg = figure de l’exercice
   const t = M.tx({
     jours:['lundi|mardi|mercredi|jeudi|vendredi', 'Monday|Tuesday|Wednesday|Thursday|Friday', 'lunes|martes|miércoles|jueves|viernes', 'Montag|Dienstag|Mittwoch|Donnerstag|Freitag', 'lunedì|martedì|mercoledì|giovedì|venerdì', 'segunda|terça|quarta|quinta|sexta'],
     tabMax:['Livres empruntés au CDI — {l}. Quel jour en a-t-on emprunté le plus ?', 'Library books borrowed — {l}. On which day were the most borrowed?', 'Libros prestados en la biblioteca — {l}. ¿Qué día se prestaron más?', 'Ausgeliehene Bücher in der Bibliothek — {l}. An welchem Tag wurden die meisten ausgeliehen?', 'Libri presi in prestito in biblioteca — {l}. In quale giorno se ne sono presi di più?', 'Livros requisitados na biblioteca — {l}. Em que dia se requisitaram mais?'],
@@ -85,17 +85,17 @@
 
   // ── 6e ──
   G['6-tableaux'] = r => { const J = t('jours').split('|'), v = J.map(() => E(r, 3, 25)); while(new Set(v).size < 5) v[E(r, 0, 4)] = E(r, 3, 25);
-    const l = J.map((j, i) => j + ' : ' + v[i]).join(' ; '), s = v.reduce((a, b) => a + b, 0), iM = v.indexOf(Math.max(...v)), im = v.indexOf(Math.min(...v));
-    return C(r, [() => Q(t('tabMax', { l }), J[iM], [[J[im], 'lecture-tableau'], [J[(iM + 1) % 5], 'lecture-tableau'], [String(v[iM]), 'lecture-tableau']], t('tabE')),
-      () => Q(t('tabTot', { l }), nb(s), [[nb(s - v[4]), 'lecture-tableau'], [nb(Math.max(...v)), 'lecture-tableau'], [nb(s + 10), 'lecture-tableau']], t('tabE')),
-      () => Q(t('tabDiff', { l, a:J[iM], b:J[im] }), nb(v[iM] - v[im]), [[nb(v[iM] + v[im]), 'lecture-tableau'], [nb(v[iM]), 'lecture-tableau'], [nb(v[iM] - v[im] + 1), 'lecture-tableau']], t('tabE'))])(); };
+    const l = J.map((j, i) => j + ' : ' + v[i]).join(' ; '), s = v.reduce((a, b) => a + b, 0), iM = v.indexOf(Math.max(...v)), im = v.indexOf(Math.min(...v)), fb = fg(() => ({ t:'barres', noms:J.map(j => j.slice(0, 3)), val:v }));
+    return C(r, [() => Q(t('tabMax', { l }), J[iM], [[J[im], 'lecture-tableau'], [J[(iM + 1) % 5], 'lecture-tableau'], [String(v[iM]), 'lecture-tableau']], t('tabE'), fb),
+      () => Q(t('tabTot', { l }), nb(s), [[nb(s - v[4]), 'lecture-tableau'], [nb(Math.max(...v)), 'lecture-tableau'], [nb(s + 10), 'lecture-tableau']], t('tabE'), fb),
+      () => Q(t('tabDiff', { l, a:J[iM], b:J[im] }), nb(v[iM] - v[im]), [[nb(v[iM] + v[im]), 'lecture-tableau'], [nb(v[iM]), 'lecture-tableau'], [nb(v[iM] - v[im] + 1), 'lecture-tableau']], t('tabE'), fb)])(); };
   G['6-droites'] = r => { const [a, b, c] = ['d₁', 'd₂', 'd₃'].sort(() => r() - .5);
     return C(r, [() => Q(t('drQ', { a, b, c, r1:t('perp') }), t('par'), [[t('perp'), 'droites-proprietes'], [t('sec'), 'droites-proprietes'], [t('confond'), 'droites-proprietes']], t('drE')),
       () => Q(t('drQ', { a, b, c, r1:t('par') }), t('par'), [[t('perp'), 'droites-proprietes'], [t('sec'), 'droites-proprietes'], [t('confond'), 'droites-proprietes']], t('drE')),
       () => Q(t('drQ2', { a, b, c }), t('perp'), [[t('par'), 'droites-proprietes'], [t('sec'), 'droites-proprietes'], [t('confond'), 'droites-proprietes']], t('drE'))])(); };
   G['6-quadrilateres'] = r => C(r, [() => { const L = [['pCarre', 'qCarre'], ['pRect', 'qRect'], ['pLos', 'qLos'], ['pPar', 'qPar'], ['pTrap', 'qTrap']], [p, q] = C(r, L);
       return Q(t('quadQ', { p:t(p) }), t(q), L.filter(x => x[1] !== q).sort(() => r() - .5).slice(0, 3).map(x => [t(x[1]), 'quadrilateres']), t('quadE')); },
-    () => { const d = 2 * E(r, 2, 15) + (r() < .3 ? 1 : 0); return Q(t('rayQ', { d }), nb(d / 2) + ' cm', [[nb(d * 2) + ' cm', 'rayon-diametre'], [nb(d) + ' cm', 'rayon-diametre'], [nb(d / 2 + 1) + ' cm', 'rayon-diametre']], t('rayE')); }])();
+    () => { const d = 2 * E(r, 2, 15) + (r() < .3 ? 1 : 0); return Q(t('rayQ', { d }), nb(d / 2) + ' cm', [[nb(d * 2) + ' cm', 'rayon-diametre'], [nb(d) + ' cm', 'rayon-diametre'], [nb(d / 2 + 1) + ' cm', 'rayon-diametre']], t('rayE'), fg(F => F.cercle(d + ' cm', true))); }])();
   G['6-angles-types'] = r => { const k = E(r, 0, 3), a = [E(r, 5, 85), 90, E(r, 95, 175), 180][k], N = ['aigu', 'droit', 'obtus', 'plat'];
     return Q(t('angQ', { a }), t(N[k]), N.filter((_, i) => i !== k).map(n => [t(n), 'types-angles']), t('angE')); };
   G['6-patrons'] = r => C(r, [() => { const a = E(r, 2, 9), b = E(r, 2, 9), c = E(r, 2, 9), s = 2 * (a * b + b * c + a * c);

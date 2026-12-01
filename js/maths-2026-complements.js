@@ -8,7 +8,7 @@
 (function(){
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter) return;
-  const { Q, E, C, S, fr, nb, poly, MOINS } = M.outils;
+  const { Q, E, C, S, fr, nb, poly, MOINS, fg } = M.outils; // v10.86 : fg = figure de l’exercice
   const T6 = (f, e, s, d, i, p) => [f, e, s, d, i, p];
   const t = M.tx({
     calc:T6('Calcule : ', 'Work out: ', 'Calcula: ', 'Berechne: ', 'Calcola: ', 'Calcula: '),
@@ -111,8 +111,9 @@
   G['6-encadrer'] = r => { let c = E(r, 1001, 9999); if(c % 10 === 0) c++; const x = c / 100, lo = Math.floor(c / 10) / 10, hi = (Math.floor(c / 10) + 1) / 10, u = Math.floor(x);
     const f = (a, b) => nb(a) + ' < ' + nb(x) + ' < ' + nb(b);
     return Q(t('encQ', { x:nb(x) }), f(lo, hi), [[f(u, u + 1), 'encadrer'], [f(lo - 0.1, lo), 'encadrer'], [f(hi, hi + 0.1), 'encadrer']], t('encE', { x:nb(x), a:nb(lo), b:nb(hi), u:f(u, u + 1) })); };
-  G['6-mediatrice'] = r => C(r, [() => { const k = E(r, 3, 15); return Q(t('medQ', { k }), k + ' cm', [[2 * k + ' cm', 'mediatrice'], [nb(k / 2) + ' cm', 'mediatrice'], [k + 1 + ' cm', 'mediatrice']], t('medE', { k })); },
-    () => { const a = 2 * E(r, 10, 80); return Q(t('bisQ', { a }), a / 2 + '°', [[a + '°', 'mediatrice'], [(180 - a) + '°', 'mediatrice'], [2 * a > 360 ? a / 4 + '°' : 2 * a + '°', 'mediatrice']], t('bisE', { a, m:a / 2 })); },
+  G['6-mediatrice'] = r => C(r, [() => { const k = E(r, 3, 15); return Q(t('medQ', { k }), k + ' cm', [[2 * k + ' cm', 'mediatrice'], [nb(k / 2) + ' cm', 'mediatrice'], [k + 1 + ' cm', 'mediatrice']], t('medE', { k }), fg(() => ({ t:'geo', pts:{ A:[-2, 0], B:[2, 0], M:[0, 2.6], H:[0, 0] }, seg:[['A', 'B', ''], ['M', 'A', k + ' cm'], ['M', 'B', '?']], demi:[['H', 'M']], droit:[['H', 'B', 'M']], egal:[['A', 'H'], ['H', 'B']], cache:['H'] }))); },
+    () => { const a = 2 * E(r, 10, 80); return Q(t('bisQ', { a }), a / 2 + '°', [[a + '°', 'mediatrice'], [(180 - a) + '°', 'mediatrice'], [2 * a > 360 ? a / 4 + '°' : 2 * a + '°', 'mediatrice']], t('bisE', { a, m:a / 2 }), fg(() => { const p = d => [3 * Math.cos(d * Math.PI / 180), 3 * Math.sin(d * Math.PI / 180)];
+      return { t:'geo', pts:{ O:[0, 0], x:p(0), y:p(a), z:p(a / 2) }, seg:[['O', 'x', ''], ['O', 'y', ''], ['O', 'z', '', 'fig-pointille']], angle:[['x', 'O', 'y', a + '°', 44], ['x', 'O', 'z', '?', 22]] }; })); },
     () => Q(t('cercQ'), t('cercB'), [[t('cercF1'), 'mediatrice'], [t('cercF2'), 'mediatrice']], t('cercE'))])();
   // ── 5e ──
   G['5-droites-triangle'] = r => C(r, [() => Q(t('hautQ'), t('hauteur'), [[t('mediane'), 'droites-triangle'], [t('mediatrice'), 'droites-triangle']], t('droitesE')),
@@ -137,7 +138,7 @@
     const l = [m - a, m - b, m + b, m + a].sort((x, y) => x - y).map(nb).join(' ; ');
     return Q(t('etQ', { l, m:nb(m) }), nb(s), [[nb(v), 'ecart-type'], [nb((a + b) / 2), 'ecart-type'], [nb(Math.max(a, b) * 2), 'ecart-type']], t('etE', { a, b, v, s })); };
   G['2-boite'] = r => { const mi = E(r, 0, 10), q1 = mi + E(r, 2, 8), me = q1 + E(r, 1, 6), q3 = me + E(r, 1, 7), ma = q3 + E(r, 2, 9), rr = q3 - q1;
-    return Q(t('boiteQ', { mi, q1, me, q3, ma }), nb(rr), [[nb(ma - mi), 'boite'], [nb(me - q1), 'boite'], [nb(q3 + q1), 'boite']], t('boiteE', { q1, q3, r:rr, e:ma - mi })); };
+    return Q(t('boiteQ', { mi, q1, me, q3, ma }), nb(rr), [[nb(ma - mi), 'boite'], [nb(me - q1), 'boite'], [nb(q3 + q1), 'boite']], t('boiteE', { q1, q3, r:rr, e:ma - mi }), fg(() => ({ t:'boite', v:[mi, q1, me, q3, ma] }))); };
   G['2-simulation'] = r => C(r, [() => Q(t('simQ', { x:t('piece'), i:t('pile') }), nb(0.5), [[nb(1), 'stabilisation'], [nb(0.25), 'stabilisation']], t('simE', { p:nb(0.5) })),
     () => Q(t('simQ', { x:t('de6'), i:t('six') }), '1/6', [['1/2', 'stabilisation'], ['6', 'stabilisation'], ['1/5', 'stabilisation']], t('simE', { p:'1/6 ≈ ' + nb(0.167) })),
     () => { const a = E(r, 1, 6), b = E(r, 1, 6) + (a === 3 ? 1 : 0), p = fr(a, a + b);
