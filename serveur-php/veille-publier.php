@@ -6,7 +6,10 @@ declare(strict_types=1);
 
 const VEILLE_SORTES = ['programme', 'annales', 'epreuve', 'diplome', 'questions'];
 const VEILLE_AUTO_POSSIBLE = ['programme', 'annales', 'epreuve', 'diplome'];   // « questions » volontairement absent
-const VEILLE_CLASSES = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'];
+const VEILLE_CLASSES = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup'];   // v10.94 : + 'Sup' (enseignement supérieur)
+// v10.94 : systèmes dont rien ne se publie jamais seul, même si la configuration le demande (grandes écoles, concours, santé :
+// des informations qui engagent l'avenir d'un élève passent toujours sous les yeux d'un adulte).
+const VEILLE_JAMAIS_AUTO = ['sp'];
 
 function sources_veille(): array { return ami_config()['veille_sources'] ?? (require __DIR__ . '/veille-sources.php'); }
 
@@ -102,7 +105,8 @@ function veille_nettoyer_questions(array $src, array $p, string $nom): ?array {
 }
 
 // ── Publication (validation d'un adulte, ou automatique si la configuration l'autorise) ──
-function veille_publication_auto(string $sorte): bool {
+function veille_publication_auto(string $sorte, string $sys = 'fr'): bool {
+  if (in_array($sys, VEILLE_JAMAIS_AUTO, true)) return false;
   $a = ami_config()['veille_publication_auto'] ?? [];
   return is_array($a) && in_array($sorte, $a, true) && in_array($sorte, VEILLE_AUTO_POSSIBLE, true);
 }

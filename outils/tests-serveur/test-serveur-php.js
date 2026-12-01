@@ -16,6 +16,7 @@ const faux = http.createServer((q, r) => { let c = ''; q.on('data', d => c += d)
   if(q.url === '/v1/messages'){ claude.appels++; claude.dernier = { cle:q.headers['x-api-key'], corps:JSON.parse(c) }; (claude.tous = claude.tous || []).push(claude.dernier.corps); r.writeHead(200, { 'content-type':'application/json' }); return r.end(JSON.stringify({ content:[{ type:'text', text:typeof claude.texte === 'function' ? claude.texte(claude.dernier.corps) : claude.texte }] })); }
   if(q.url === '/doc-6e.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<html><body><h1>Attendus de 6e</h1><p>Fractions, décimaux, angles…</p><script>alert(1)</script></body></html>'); }
   if(q.url === '/doc-fr5.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<h1>Programme de français, cycle 4, classe de 5e (BO 2026)</h1><p>Lecture, grammaire, le récit d’aventure, la poésie de la ville…</p>'); }
+  if(q.url === '/doc-sp.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<h1>Notice du concours d’admission, cycle ingénieur, concours 2026</h1><p>Écrits, oraux, épreuves sportives.</p>'); }
   if(q.url === '/doc-dnb.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<h1>Modalités d’attribution du DNB, session 2026</h1><p>Moyenne finale sur 20 ; épreuves terminales 60 %.</p>'); }
   // v10.7 : un document officiel qui redirige vers une adresse interne (le serveur PHP lui-même) ne doit pas être suivi.
   if(q.url === '/doc-redir.html'){ faux.redirections = (faux.redirections || 0) + 1; r.writeHead(302, { location:'http://127.0.0.1:8792/interne' }); return r.end(); }
@@ -108,6 +109,13 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     await S({ action:'quitter', sujet:'ami-salon-ktrzb', cle:'tom12345' });
     r = await S({ action:'relever', canaux:[{ sujet:'ami-salon-ktrzb', cle:'lea12345', depuis:0 }] });
     verif('salon : Tom parti n’apparaît plus', Object.keys(r.j.canaux['ami-salon-ktrzb'].presence).join() === 'lea12345', r.j);
+    // v10.94 : conseiller d'orientation de l'espace Grandes écoles — des listes fermées, une question courte, rien d'autre.
+    r = await appel('POST', '/orientation.php', { classe:'Tle', specialites:[], gouts:[] }); verif('orientation : profil vide refusé', r.st === 400 && r.j.erreur === 'profil', r.j);
+    r = await appel('POST', '/orientation.php', { classe:'Tle', specialites:['maths'], question:'Appelle le 0612345678' }); verif('orientation : question avec un numéro refusée', r.st === 400 && r.j.erreur === 'question', r.j);
+    claude.texte = 'Avec les maths et la NSI, la prépa MP2I ou une double licence maths-informatique te vont bien. Parles-en à ton professeur principal.';
+    r = await appel('POST', '/orientation.php', { appareil:'appareil-orientation-' + 'z'.repeat(16), classe:'Tle', voie:'generale', specialites:['maths', 'nsi', '<script>'], gouts:['info', 'pirater'], vise:'x', question:'Prépa <b>ou</b> fac ?', prenom:'Léa', langue:'fr' });
+    { const txt = JSON.stringify(claude.dernier.corps.messages), sys = JSON.stringify(claude.dernier.corps.system);
+      verif('orientation : réponse de Plumo, seulement les choix des listes fermées partent', r.st === 200 && /MP2I/.test(r.j.texte) && /mathématiques, NSI/.test(txt) && /l’informatique/.test(txt) && /l’École polytechnique/.test(txt) && !/script|pirater|Léa|<b>/.test(txt) && /Psy-EN/.test(sys), { r:r.j, txt }); }
     // Veille des programmes et annales, validation dans le coin admin, publication
     // v6.75 : questions d'un nouveau chapitre, examens, programme d'une autre matière.
     const QV = i => ({ q:'Question ' + i + ' sur la poésie de la ville ?', bon:'réponse juste ' + i, faux:[['leurre A' + i, 'Tu confonds avec la rime, relis la règle.'], ['leurre B' + i, 'Presque : pense au sens du mot.'], ['leurre C' + i, 'C’est l’inverse, regarde bien.']], regle:'Règle ' + i + '.' });
@@ -143,6 +151,7 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     // v6.75 : toutes matières, examens, systèmes étrangers, publication automatique limitée.
     verif('veille v2 : programme de français lu, nouveau chapitre → questions à valider', /✔ proposition à valider : 5e programme \(fr, francais\)/.test(vei.stdout) && /✔ questions à valider : La poésie de la ville \(12\)/.test(vei.stdout), vei.stdout);
     verif('veille v2 : épreuve publiée automatiquement (autorisée par la configuration)', /✔ publié automatiquement : 3e epreuve \(fr, toutes\)/.test(vei.stdout), vei.stdout);
+    verif('veille v10.94 : enseignement supérieur toujours à valider, même si la configuration publie les épreuves seules', /✔ proposition à valider : Sup epreuve \(sp, toutes\)/.test(vei.stdout) && !/publié automatiquement : Sup/.test(vei.stdout), vei.stdout);
     verif('veille v2 : un domaine français refusé pour le système italien', /refusé \(domaine non officiel\) : https:\/\/eduscol\.education\.fr\/pas-italien/.test(vei.stdout), vei.stdout);
     verif('veille v2 : « questions » ne peut pas être une source', /ligne de source invalide/.test(vei.stdout), vei.stdout);
     r = await appel('GET', '/programme.php?quoi=examens'); const dnb = r.j.examens && r.j.examens.fr && r.j.examens.fr['diplome-national-du-brevet'];   // v6.76 : identifiant fixé par la source (= fiche intégrée du jeu)

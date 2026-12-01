@@ -54,7 +54,7 @@ foreach ($S['sources'] as $ligne) {
   $prop = $rep === null ? null : extraire_json($rep);
   $prop = $prop ? veille_nettoyer($src, $prop) : null;
   if (!$prop) { $journal[] = "✘ réponse IA inutilisable : $nom"; continue; }
-  $auto = veille_publication_auto($sorte);
+  $auto = veille_publication_auto($sorte, $sys);   // v10.94 : jamais seul pour l'enseignement supérieur ('sp')
   $db->prepare('INSERT INTO ami_veille (sorte, classe, source, empreinte_source, proposition, statut, cree, decide) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
     ->execute([$sorte, $classe, $url, $emp, json_encode($prop, JSON_UNESCAPED_UNICODE), $auto ? 'publie_auto' : 'a_valider', ami_maintenant(), $auto ? ami_maintenant() : null]);
   if ($auto) publier($db, $prop);

@@ -59,6 +59,7 @@ return [
   'vannes_direct' => true,
   'vannes_direct_par_jour' => 300,
   'controle_par_jour' => 20,                        // v7.3 : contrôles fabriqués par l'IA, par jour et par appareil
+  'orientation_par_jour' => 20,                    // v10.94 : conseils d'orientation de l'espace Grandes écoles, par jour et par appareil
   'copie_par_jour' => 10,                           // v7.7 : copies entières corrigées par l'IA, par jour et par appareil
   'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par appareil (v10.72)
   'quota_ip_facteur' => 10,                         // v10.72 : les limites « par jour » comptent par appareil ; une même IP (le Wi-Fi d'un lycée) a droit à 10 fois la limite
@@ -74,6 +75,7 @@ return [
   'veille_jeton' => '',
   // v6.75 : publication sans validation pour certaines sortes de la veille (vide = tout passe par le coin admin).
   // Possibles : 'programme', 'annales', 'epreuve', 'diplome'. Les nouvelles QUESTIONS demandent toujours la validation d'un adulte.
+  // v10.94 : l'enseignement supérieur (système 'sp' : grandes écoles, accès aux études de santé) passe TOUJOURS par le coin admin.
   'veille_publication_auto' => [],
   // v6.75 : nombre de nouveaux chapitres pour lesquels l'IA rédige 20 questions à chaque passage (0 à 6).
   'veille_chapitres_max' => 2,

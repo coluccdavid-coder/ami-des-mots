@@ -3915,7 +3915,10 @@
       ['matiere', 'ses', '📈', 'SES (spécialité 1re, Tle)', 'Marchés, monnaie, inégalités, mobilité sociale', !!M.trouver('ses')],
       ['matiere', 'hggsp', '🌐', 'HGGSP (spécialité 1re, Tle)', 'Puissance, ONU, espace, mémoire, environnement', !!M.trouver('hggsp')],
       ['matiere', 'hlp', '📜', 'HLP (spécialité 1re, Tle)', 'Parole, représentations du monde, recherche de soi', !!M.trouver('hlp')],
-      ['matiere', 'nsi', '💻', 'NSI (spécialité 1re, Tle)', 'Binaire, Python, réseaux, SQL, algorithmes', !!M.trouver('nsi')]].filter(x => x[5]);
+      ['matiere', 'nsi', '💻', 'NSI (spécialité 1re, Tle)', 'Binaire, Python, réseaux, SQL, algorithmes', !!M.trouver('nsi')],
+      ['matiere', 'si', '⚙️', 'Sciences de l’ingénieur (spécialité 1re, Tle)', 'SysML, mécanique, énergie, asservissements, simulation', !!M.trouver('si')],
+      ['matiere', 'llcer-anglais', '📖', 'LLCER anglais (spécialité 1re, Tle)', 'Littérature, films, traduction, synthèse, œuvres du programme', !!M.trouver('llcer-anglais')],
+      ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')]].filter(x => x[5]);
     if(!l.length) return '';
     const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
     return '<section class="domaine specialites" id="specialites"><h3>' + TXT('🎓 Spécialités du lycée (1re, Tle)') + '</h3><p class="petit">' + TXT('Toutes tes spécialités au même endroit : choisis-en une, ou passe un bac blanc avec tes deux spécialités.') + '</p>' +

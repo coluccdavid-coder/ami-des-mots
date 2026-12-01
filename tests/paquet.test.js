@@ -36,7 +36,7 @@ const pageDev = fs.readFileSync(path.join(ICI, 'index.html'), 'utf8'), pageProd 
 test('les traductions italiennes et portugaises restent des fichiers à part, copiés et gardés hors connexion', () => {
   const C = fs.readFileSync(path.join(ICI, 'js/charge-langues.js'), 'utf8'), lazy = [...C.matchAll(/'(js\/mat-trad-(?:it|pt)-[a-z0-9-]+\.js)'/g)].map(m => m[1]);
   const paquet = srcs(pageProd)[0], corps = fs.readFileSync(path.join(DEST, paquet), 'utf8'), sw = fs.readFileSync(path.join(DEST, 'sw.js'), 'utf8');
-  assert.strictEqual(lazy.length, 36); // v10.88 : + SVT de spécialité en italien et en portugais (terminale), SVT de première en portugais ; v10.87 : + niveaux 2026 en portugais ; v10.85 : + niveaux 2026 en italien ; v10.69 : + SVT de première en italien ; v10.35 : + arts-eps-lca ; v10.38 : + nasa ; v10.39 : + experts ; v10.41 : + medecine (italien et portugais) ; v10.44 : + droit
+  assert.strictEqual(lazy.length, 38); // v10.93 : + SI et LLCER anglais en italien et en portugais ; v10.88 : + SVT de spécialité en italien et en portugais (terminale), SVT de première en portugais ; v10.87 : + niveaux 2026 en portugais ; v10.85 : + niveaux 2026 en italien ; v10.69 : + SVT de première en italien ; v10.35 : + arts-eps-lca ; v10.38 : + nasa ; v10.39 : + experts ; v10.41 : + medecine (italien et portugais) ; v10.44 : + droit
   for(const f of lazy){ assert.ok(fs.existsSync(path.join(DEST, f)), f); assert.ok(!corps.includes('// ── ' + f), f + ' hors du paquet'); assert.ok(sw.includes('"' + f + '"'), f + ' hors connexion'); }
   assert.ok(corps.includes('// ── js/charge-langues.js'), 'le chargeur est dans le paquet');
 });
