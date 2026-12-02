@@ -7,7 +7,7 @@ Captures prêtes : `docs/stores/captures/` (format téléphone 1080 × 1920).
 
 L'appli des stores n'affiche **pas** les liens Stripe : elle propose l'achat par **Google Play Billing** ou **l'achat
 intégré d'Apple**, comme ils l'exigent. Chaque achat est vérifié par ton serveur auprès de Google ou d'Apple.
-Mise en place complète : `docs/PAIEMENT.md`.
+Mise en place complète : procédure privée de l'administrateur (hors du dépôt).
 
 Produits à créer dans la Play Console et App Store Connect (mêmes identifiants partout) :
 

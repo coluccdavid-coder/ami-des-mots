@@ -2306,3 +2306,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .si-coefs input{ width:5.5em; font:inherit; }
 .si-calendrier li.passe{ opacity:.6; }
 .si-dossier{ list-style:none; padding-left:0; }
+/* v12.0 : tableau « Gratuit / Plus » (calculé depuis l'offre réglée par l'administrateur) */
+.plus .tableau-offre{ display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:14px; max-width:760px; margin:16px auto; text-align:start; }
+.plus .offre-col{ border-radius:18px; padding:14px 16px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); }
+.plus .offre-plus{ border-color:rgba(255,206,84,.55); box-shadow:0 0 18px rgba(255,206,84,.18); }
+.plus .offre-col h3{ margin:0 0 8px; }
+.plus .offre-col ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
+.plus .offre-col li{ font-weight:700; line-height:1.35; }

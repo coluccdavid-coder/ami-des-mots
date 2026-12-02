@@ -22,7 +22,7 @@ par l'IA, veille des programmes de maths. Il tourne sur un hébergement mutualis
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated`,
    `customer.subscription.deleted`. Copie le secret `whsec_…` dans `config-ami.php`.
 9. **Veille des programmes** (facultatif, clé Claude nécessaire) : OVH → Hébergement → « Tâches planifiées - Cron » →
-   `serveur/veille.php`, une fois par semaine. Puis `https://ton-domaine.fr/serveur/admin/` pour valider.
+   `serveur/veille.php`, une fois par semaine. Puis validation par l'administrateur (procédure privée, hors du dépôt).
 
 ## Points d'entrée
 | Fichier | Rôle |
@@ -37,7 +37,7 @@ par l'IA, veille des programmes de maths. Il tourne sur un hébergement mutualis
 | `offre.php` | Donne au jeu l'offre réglée dans l'admin, signée (rien de secret) |
 | `cadeau.php` / `magasin.php` | Codes cadeaux ; achats Google Play / App Store vérifiés auprès des stores |
 | `visite.php` | Fréquentation anonyme (v5.95) : totaux par jour, sans cookie ni identifiant ni IP gardée ; visible dans l'admin (📈) |
-| `plumes.php` | Solde de plumes magiques d'un code (v5.99) ; les plumes se règlent dans l'admin (docs/ADMIN.md) |
+| `plumes.php` | Solde de plumes magiques d'un code (v5.99) ; les plumes se règlent par l'administrateur |
 | `ligue.php` | Ligue de la semaine (v6.0) : créer, rejoindre, points (60 par envoi, 5 000 par semaine), classement, quitter ; pseudo filtré, 40 membres |
 | `classe.php` | Défi de classe (v6.0) : le prof crée un défi (code + clé montrée une fois), les élèves envoient leur meilleur score, effacé après 60 jours |
 | `parrainage.php` | Parrainage (v6.0) : lien entre deux codes ; un mois offert au parrain quand le filleul prend Plus |

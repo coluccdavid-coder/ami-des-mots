@@ -247,6 +247,21 @@
    ]
   ],
   [
+   "Examens et niveaux experts",
+   [
+    [
+     "examens",
+     "📝",
+     "Examens blancs, annales et concours blancs"
+    ],
+    [
+     "experts",
+     "🚀",
+     "Niveaux experts (au-delà du bac)"
+    ]
+   ]
+  ],
+  [
    "Mondes 3D",
    [
     [
@@ -1280,13 +1295,6 @@
     ]
    ],
    [
-    "etudes",
-    "Les études de santé",
-    [
-     "Sup"
-    ]
-   ],
-   [
     "sang-immunite",
     "Sang, hormones et immunité",
     [
@@ -1364,71 +1372,8 @@
     ]
    ],
    [
-    "ifsi-parcours",
-    "Infirmier 1 : le parcours IFSI, du bac au diplôme d’État",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-calculs",
-    "Infirmier 2 : calculs de doses et débits",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-pharmaco",
-    "Infirmier 3 : pharmacologie et administration des médicaments",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-soins",
-    "Infirmier 4 : soins, gestes techniques et surveillance",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-hygiene",
-    "Infirmier 5 : hygiène, infections associées aux soins et gestion des risques",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-urgences",
-    "Infirmier 6 : urgences et gestes de l’AFGSU",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-pathologies",
-    "Infirmier 7 : pathologies courantes et surveillance",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-droit",
-    "Infirmier 8 : droit, éthique et déontologie",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-relation",
-    "Infirmier 9 : relation de soin, éducation et santé publique",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "ifsi-cas",
-    "Infirmier 10 : cas cliniques de révision du diplôme d’État",
+    "etudes",
+    "Les études de santé",
     [
      "Sup"
     ]
@@ -4046,6 +3991,67 @@
      "4e",
      "3e"
     ]
+   ],
+   [
+    "t-ost-usages",
+    "Technologie : besoins, fonctions et évolution des objets techniques",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-ost-ia",
+    "Technologie : intelligence artificielle, numérique et usages responsables",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-ost-dd",
+    "Technologie : utilisateurs, ergonomie, cycle de vie et développement durable",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-sfc-energie",
+    "Technologie : chaîne d’énergie, transmissions et matériaux",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-sfc-info",
+    "Technologie : chaîne d’information, données et réseaux",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-sfc-panne",
+    "Technologie : pannes, réparation, fabrication et sécurité à l’atelier",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t-ccri-prog",
+    "Technologie : programmer, mener un projet, tester et valider",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
    ]
   ],
   "arts": [
@@ -4101,6 +4107,57 @@
     [
      "5e",
      "4e"
+    ]
+   ],
+   [
+    "ap-cycle4",
+    "Arts plastiques 4e-3e : représentation, matérialité, l’œuvre, l’espace et le spectateur",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "mu-pratique",
+    "Éducation musicale : chanter, jouer, lire le rythme et créer (voix, notation, MAO)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "mu-reperes",
+    "Éducation musicale : repères d’histoire de la musique et musiques du monde",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "hda-xxe",
+    "Histoire des arts 3e : XXe et XXIe siècles (art moderne, architecture, cinéma, design)",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "hda-oral",
+    "Histoire des arts : analyser une œuvre et réussir l’oral du brevet",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "arts-image",
+    "Image, cinéma et photographie : cadrage, plans, montage, retouche",
+    [
+     "5e",
+     "4e",
+     "3e"
     ]
    ],
    [
@@ -4202,6 +4259,65 @@
    [
     "eps-raquette-combat",
     "EPS : sports de raquette et de combat (badminton, tennis de table, judo)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-collectifs",
+    "EPS : sports collectifs — handball, basket, football, volley, rugby (règles et tactique)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-athle",
+    "EPS : athlétisme — courses, relais, haies, sauts et lancers",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-endurance",
+    "EPS : endurance et entraînement — cœur, VMA, échauffement, récupération",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-roles",
+    "EPS : rôles et arbitrage — arbitre, juge, coach, observateur, sécurité, fair-play",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-olympisme",
+    "EPS : olympisme et culture sportive — Jeux olympiques et paralympiques, valeurs, dopage",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-sante-vie",
+    "EPS : santé et bien-être — bouger chaque jour, sommeil, alimentation, posture, sécurité",
     [
      "6e",
      "5e",
@@ -4737,6 +4853,61 @@
    [
     "dnl-tle-civ",
     "DNL BFI Tle : the contemporary UK and USA (civil rights, devolution, Brexit, institutions)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "cdm-societe",
+    "Connaissance du monde 1 : penser la société (societies, the State, opinion)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cdm-habiter",
+    "Connaissance du monde 2 : habiter le monde (spaces, mobility, diversity)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cdm-avenir",
+    "Connaissance du monde 3 : construire un avenir commun (protect, sustain, innovate)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cdm-projet",
+    "Connaissance du monde : the partner project and the 20-minute oral",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "acl-shakespeare",
+    "ACL : Shakespeare in depth (tragedies, comedies, histories, sonnets)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "acl-novel",
+    "ACL : the British novel from Austen to Ishiguro",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "acl-exam",
+    "ACL : the 4-hour written exam and the oral (summary, commentary, essay)",
     [
      "Tle"
     ]
@@ -5634,6 +5805,125 @@
     ]
    ]
   ],
+  "llcer-espagnol": [
+   [
+    "lles1-voyages",
+    "1re · voyages, découvertes et exils : de Colomb à la Retirada, migrations d’hier et d’aujourd’hui",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-memoire",
+    "1re · mémoire(s) : guerre civile, franquisme, dictatures du Cône Sud, lois de mémoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-diversite",
+    "1re · diversité du monde hispanophone : al-Andalus, langues, métissages, variétés de l’espagnol",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llest-imaginaires",
+    "Tle · imaginaires et réalités : Quichotte, picaresque, Don Juan, réalisme magique, mythes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llest-dominations",
+    "Tle · dominations et insoumissions : conquête, indépendances, révolutions, émancipations",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llest-monde",
+    "Tle · l’Espagne et l’Amérique latine dans le monde : prix Nobel, cinéma, Europe, enjeux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lles-langue",
+    "Méthode : la langue pour traduire (ser et estar, subjonctif, tournures, faux amis)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lles-bac",
+    "Tle · l’épreuve de LLCER espagnol : synthèse, traduction, dossier et oral",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "llcer-allemand": [
+   [
+    "llal1-imaginaires",
+    "1re · les imaginaires : contes, romantisme, fantastique, expressionnisme",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llal1-memoire",
+    "1re · mémoire : nazisme, RDA, mur de Berlin, lieux et œuvres de mémoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llalt-liens",
+    "Tle · liens sociaux : État social, cogestion, migrations, théâtre de la société",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llalt-voyages",
+    "Tle · voyages : Goethe, Humboldt, Luther, exils, Europe",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llalt-mythologies",
+    "Tle · mythologies : Nibelungen, Lorelei, Faust, forêt, héros et légendes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llal-espace",
+    "L’espace germanophone : Autriche, Suisse, dialectes, arts et culture",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "llal-langue",
+    "Méthode : la langue pour traduire (cas, place du verbe, subjonctif II, faux amis)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "llal-bac",
+    "Tle · l’épreuve de LLCER allemand : synthèse, traduction, dossier et oral",
+    [
+     "Tle"
+    ]
+   ]
+  ],
   "medecine-clinique": [
    [
     "cardiologie",
@@ -5645,13 +5935,6 @@
    [
     "pneumologie",
     "Pneumologie : asthme, BPCO, embolie pulmonaire, pneumonie",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "neurologie",
-    "Neurologie : AVC, épilepsie, Parkinson, méningite",
     [
      "Sup"
     ]
@@ -5678,6 +5961,55 @@
     ]
    ],
    [
+    "hemato-onco",
+    "Hématologie et cancérologie : anémies, leucémies, coagulation, dépistages",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "neurologie",
+    "Neurologie : AVC, épilepsie, Parkinson, méningite",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "orl-ophtalmo",
+    "ORL et ophtalmologie : angine, otite, surdité, œil rouge, glaucome",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "psychiatrie",
+    "Psychiatrie : dépression, anxiété, troubles psychotiques, addictions",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "dermato",
+    "Dermatologie : mélanome, psoriasis, eczéma, brûlures, purpura",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "rhumato-ortho",
+    "Rhumatologie et orthopédie : arthrose, polyarthrite, ostéoporose, fractures",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "urgences-rea",
+    "Urgences et réanimation : arrêt cardiaque, choc, anaphylaxie, intoxications",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "infectiologie",
     "Infectiologie : antibiotiques, sepsis, VIH, paludisme, vaccination",
     [
@@ -5692,8 +6024,8 @@
     ]
    ],
    [
-    "psychiatrie",
-    "Psychiatrie : dépression, anxiété, troubles psychotiques, addictions",
+    "geriatrie",
+    "Gériatrie, douleur et soins palliatifs : fragilité, chutes, fin de vie",
     [
      "Sup"
     ]
@@ -5707,6 +6039,76 @@
    ]
   ],
   "infirmier": [
+   [
+    "ifsi-parcours",
+    "Infirmier 1 : le parcours IFSI, du bac au diplôme d’État",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-calculs",
+    "Infirmier 2 : calculs de doses et débits",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-pharmaco",
+    "Infirmier 3 : pharmacologie et administration des médicaments",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-soins",
+    "Infirmier 4 : soins, gestes techniques et surveillance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-hygiene",
+    "Infirmier 5 : hygiène, infections associées aux soins et gestion des risques",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-urgences",
+    "Infirmier 6 : urgences et gestes de l’AFGSU",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-pathologies",
+    "Infirmier 7 : pathologies courantes et surveillance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-droit",
+    "Infirmier 8 : droit, éthique et déontologie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-relation",
+    "Infirmier 9 : relation de soin, éducation et santé publique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ifsi-cas",
+    "Infirmier 10 : cas cliniques de révision du diplôme d’État",
+    [
+     "Sup"
+    ]
+   ],
    [
     "calculs-avances",
     "Calculs avancés : pourcentages, dilutions, pousse-seringue, unités",

@@ -1,6 +1,6 @@
 // Ami des mots — coin admin : choisir ce qui est gratuit et ce qui est dans Plus.
 // Cette page ne change rien en direct chez les joueurs : elle fabrique le fichier js/offre.js,
-// qu'on remplace dans le dépôt GitHub (voir COIN-ADMIN.md). Le brouillon reste sur cet appareil.
+// qu'on remplace dans le dépôt GitHub . Le brouillon reste sur cet appareil.
 (function(){
   'use strict';
   // Mêmes sortes de jeux que js/jeu.js (MECAS) ; un test vérifie qu'elles correspondent.
@@ -16,6 +16,7 @@
     ['Battles', [['battle', '🎤', 'Battle de vannes'], ['rap', '🎧', 'Rap battle (scène 8 temps)'], ['tournoi', '🏆', 'Tournoi en famille'], ['defi-pote', '🔗', 'Défi entre potes (lien)'], ['salon', '🚀', 'Salon en ligne (battles à distance)']]],
     ['Pour rire', [['trompe', '🦉', 'Plumo se trompe exprès'], ['oreilles', '👂', 'Les oreilles de Plumo'], ['vraifaux', '✅', 'Vrai ou faux rigolo'], ['avent', '🎄', 'Calendrier de l’Avent'], ['betisier', '📺', 'Bêtisier'], ['maison', '🏠', 'Maison de Plumo']]],
     ['Maths et sciences', [['maths', '🔢', 'Coin maths (6e → Terminale)'], ['sciences', '🚀', 'Labo des sciences']]],
+    ['Examens et niveaux experts', [['examens', '📝', 'Examens blancs, annales et concours blancs'], ['experts', '🚀', 'Niveaux experts (au-delà du bac)']]],
     ['Mondes 3D', [['village3d', '🌍', 'Village 3D'], ['motscity', '🛵', 'Mots City']]]
   ];
   const TOUS_COINS = COINS.flatMap(([, l]) => l.map(c => c[0]));
@@ -60,7 +61,7 @@
     const l = a => '[' + a.map(x => "'" + x + "'").join(', ') + ']';
     return '// Ami des mots — ce qui est gratuit et ce qui est dans Plus.\n' +
       '// Fichier fabriqué par le coin admin (admin.html) le ' + new Date().toISOString().slice(0, 10) + '.\n' +
-      '// Remplacer js/offre.js dans le dépôt par ce fichier (voir COIN-ADMIN.md).\n' +
+      '// Remplacer js/offre.js dans le dépôt par ce fichier .\n' +
       '// Il ne donne jamais Plus à personne : il dit seulement ce qui est réservé à Plus.\n' +
       '// Plus lui-même ne s\'ouvre qu\'avec un certificat signé par le serveur.\n' +
       'window.OFFRE_AMI = {\n' +
@@ -86,7 +87,7 @@
   function afficher(){
     const o = offre, b = bilan(o), change = !pareil(o, publiee());
     $('#app').innerHTML =
-      '<header><h1>🛠️ Coin admin — Gratuit ou Plus</h1><p>Coche ce qui est <strong>gratuit</strong>. Ce qui n’est pas coché est réservé à <strong>Plus ✨</strong>.</p><p>💡 Avec le serveur en ligne, règle tout <strong>en direct</strong> (payant, prix, liens Stripe) dans le compte admin protégé : <code>https://ton-domaine.fr/serveur/admin/</code> (voir COIN-ADMIN.md).</p></header>' +
+      '<header><h1>🛠️ Coin admin — Gratuit ou Plus</h1><p>Coche ce qui est <strong>gratuit</strong>. Ce qui n’est pas coché est réservé à <strong>Plus ✨</strong>.</p><p>💡 Avec le serveur en ligne, règle tout <strong>en direct</strong> (payant, prix, liens Stripe) dans le compte admin protégé : <code>https://ton-domaine.fr/serveur/admin/</code> .</p></header>' +
       '<section class="resume" aria-live="polite"><div><b>' + b.themes + '/' + b.totalThemes + '</b> thèmes gratuits</div><div><b>' + b.jeux + '/' + b.totalJeux + '</b> jeux gratuits</div><div><b>' + b.coins + '/' + b.totalCoins + '</b> coins gratuits</div><div><b>' + o.JOUEURS_GRATUITS + '</b> joueur' + (o.JOUEURS_GRATUITS > 1 ? 's' : '') + ' gratuit' + (o.JOUEURS_GRATUITS > 1 ? 's' : '') + '</div></section>' +
       (b.alertes.length ? '<div class="alerte" role="alert">⚠️ ' + b.alertes.map(esc).join('<br>⚠️ ') + '</div>' : '') +
       '<section><h2>💶 L’offre</h2>' +
@@ -101,7 +102,7 @@
       '<section class="publier"><h2>📦 Publier</h2>' +
         '<p>' + (change ? '✏️ Tu as des changements par rapport à l’offre en ligne.' : '✅ C’est exactement l’offre en ligne.') + '</p>' +
         '<p class="boutons"><button id="telecharger"' + (change ? '' : ' disabled') + '>⬇️ Télécharger offre.js</button> <button id="copier">📋 Copier le fichier</button> <button id="annuler"' + (change ? '' : ' disabled') + '>↩️ Revenir à l’offre en ligne</button></p>' +
-        '<p class="petit">Ensuite : remplace <code>js/offre.js</code> dans le dépôt, lance <code>npm run verifier</code>, puis publie (voir COIN-ADMIN.md). Les joueurs voient la nouvelle offre à leur prochaine visite.</p>' +
+        '<p class="petit">Ensuite : remplace <code>js/offre.js</code> dans le dépôt, lance <code>npm run verifier</code>, puis publie . Les joueurs voient la nouvelle offre à leur prochaine visite.</p>' +
         '<details><summary>Voir le fichier</summary><pre id="apercu">' + esc(fichier(o)) + '</pre></details></section>';
   }
 

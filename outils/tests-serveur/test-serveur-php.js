@@ -21,7 +21,15 @@ const faux = http.createServer((q, r) => { let c = ''; q.on('data', d => c += d)
   // v10.7 : un document officiel qui redirige vers une adresse interne (le serveur PHP lui-même) ne doit pas être suivi.
   if(q.url === '/doc-redir.html'){ faux.redirections = (faux.redirections || 0) + 1; r.writeHead(302, { location:'http://127.0.0.1:8792/interne' }); return r.end(); }
   if(q.url === '/doc-3e.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<p>Annales du brevet <a href="https://eduscol.education.fr/sujet-2026.pdf">Sujet 2026</a></p>'); }
+  // v12.0 : faux Mollie et faux PayPal.
+  const J = (st, o) => { r.writeHead(st, { 'content-type':'application/json' }); return r.end(JSON.stringify(o)); };
+  if(q.url === '/v2/payments' && q.method === 'POST'){ const d = JSON.parse(c), id = 'tr_test' + (++faux.n) + 'abcd'; faux.mollie[id] = { id, status:'open', amount:d.amount, metadata:d.metadata, amountRefunded:{ value:'0.00', currency:'EUR' } }; return J(201, Object.assign({}, faux.mollie[id], { _links:{ checkout:{ href:'http://127.0.0.1:8791/checkout/' + id } } })); }
+  const mp = q.url.match(/^\/v2\/payments\/(tr_[A-Za-z0-9]+)$/); if(mp && q.method === 'GET'){ const x = faux.mollie[mp[1]]; return x ? J(200, x) : J(404, {}); }
+  if(q.url === '/v1/oauth2/token' && q.method === 'POST') return J(200, { access_token:'jeton-paypal' });
+  if(q.url === '/v2/checkout/orders' && q.method === 'POST'){ const d = JSON.parse(c), id = 'ORDER' + (++faux.n) + 'ABCDEF'; faux.paypal[id] = d.purchase_units[0].amount; return J(201, { id, status:'CREATED', links:[{ rel:'approve', href:'http://127.0.0.1:8791/approve/' + id }] }); }
+  const pc = q.url.match(/^\/v2\/checkout\/orders\/([A-Z0-9]+)\/capture$/); if(pc && q.method === 'POST'){ const a = faux.paypal[pc[1]]; if(!a) return J(404, {}); if(a.capture) return J(422, { name:'UNPROCESSABLE_ENTITY' }); a.capture = true; return J(201, { id:pc[1], status:'COMPLETED', purchase_units:[{ payments:{ captures:[{ status:'COMPLETED', amount:{ value:a.value, currency_code:a.currency_code } }] } }] }); }
   r.writeHead(404); r.end(); }); }).listen(8791);
+faux.n = 0; faux.mollie = {}; faux.paypal = {};
 const interne = { appels:0 }; http.createServer((q, r) => { interne.appels++; r.writeHead(200); r.end('secret interne'); }).listen(8792);
 const appel = async (methode, chemin, corps, entetes = {}) => { const r = await fetch(B + chemin, { method:methode, headers:Object.assign({ 'content-type':'application/json' }, entetes), body:corps === undefined ? undefined : (typeof corps === 'string' ? corps : JSON.stringify(corps)) }); const t = await r.text(); let j = null; try{ j = JSON.parse(t); }catch(e){} return { st:r.status, j, t, h:r.headers }; };
 function signer(corps, secret = 'whsec_test', t = Math.floor(Date.now() / 1000)){ return 't=' + t + ',v1=' + crypto.createHmac('sha256', secret).update(t + '.' + corps).digest('hex'); }
@@ -144,6 +152,38 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     const ids = [...r.t.matchAll(/name="id" value="(\d+)"/g)].map(m => m[1]), jeton = (r.t.match(/name="jeton" value="([0-9a-f]+)"/) || [])[1];
     let x = await adm({ action:'publier', id:ids[0], jeton:'faux' }); verif('admin : jeton anti-falsification exigé', x.st === 403, x.st);
     for(const id of ids) await adm({ action:'publier', id, jeton });
+    // v12.0 : PayPal et Mollie — éteints tant qu'ils ne sont pas cochés ; prix du serveur ; chaque paiement compté une seule fois.
+    { const CP = 'AMI-PAYE-MOLL-IE22', CQ = 'AMI-PAYE-PAYP-AL22', CF = 'AMI-PAYE-FAUX-MT22';
+      let p = await appel('POST', '/paiement-externe.php', { code:CP, moyen:'mollie', formule:'mensuel' }); verif('PayPal / Mollie : non cochés dans l’admin → refusés', p.st === 403 && p.j.erreur === 'non_propose', p);
+      await adm([['action', 'offre'], ['jeton', jeton], ['MOYENS[]', 'stripe'], ['MOYENS[]', 'mollie'], ['MOYENS[]', 'paypal'], ['JOUEURS_GRATUITS', '2']]);
+      r = await appel('GET', '/offre.php'); verif('offre publiée avec les moyens cochés', r.j.offre && JSON.parse(r.j.offre).MOYENS.join() === 'stripe,paypal,mollie', r.j);
+      p = await appel('POST', '/paiement-externe.php', { code:CP, moyen:'mollie', formule:'mensuel', prix:1 });
+      verif('Mollie : page de paiement, prix fixé par le serveur (5,99 €, pas 0,01 €)', p.st === 200 && /\/checkout\/tr_test/.test(p.j.url) && Object.values(faux.mollie).pop().amount.value === '5.99', p);
+      const idM = p.j.url.split('/').pop();
+      await fetch(B + '/paiement-externe.php?webhook=mollie', { method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' }, body:'id=' + idM });
+      r = await appel('GET', '/abonnement.php?code=' + CP); verif('Mollie : paiement encore ouvert → pas de Plus', r.j.actif === false, r.j);
+      faux.mollie[idM].status = 'paid';
+      await fetch(B + '/paiement-externe.php?webhook=mollie', { method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' }, body:'id=' + idM });
+      r = await appel('GET', '/abonnement.php?code=' + CP); const fin1 = r.j.fin;
+      verif('Mollie : payé (relu chez Mollie) → Plus 1 mois, certificat signé', r.j.actif === true && Date.parse(fin1) > Date.now() + 27 * 864e5 && Date.parse(fin1) < Date.now() + 32 * 864e5 && await certificatValide(r.j.jeton, CP), r.j);
+      await fetch(B + '/paiement-externe.php?webhook=mollie', { method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' }, body:'id=' + idM });
+      r = await appel('GET', '/abonnement.php?code=' + CP); verif('Mollie : webhook rejoué → compté une seule fois', r.j.fin === fin1, [r.j.fin, fin1]);
+      p = await appel('POST', '/paiement-externe.php', { code:CF, moyen:'mollie', formule:'annuel' }); const idF = p.j.url.split('/').pop();
+      faux.mollie[idF].status = 'paid'; faux.mollie[idF].amount = { value:'0.50', currency:'EUR' };
+      await fetch(B + '/paiement-externe.php?webhook=mollie', { method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' }, body:'id=' + idF });
+      r = await appel('GET', '/abonnement.php?code=' + CF); verif('Mollie : montant différent → rien n’est ouvert', r.j.actif === false, r.j);
+      r = await adm(); verif('admin : le paiement au montant faux est signalé', /Paiements à regarder/.test(r.t) && /montant_faux/.test(r.t), r.t.slice(0, 100));
+      await fetch(B + '/paiement-externe.php?webhook=mollie', { method:'POST', headers:{ 'content-type':'application/x-www-form-urlencoded' }, body:'id=tr_inventeXYZ' });
+      p = await appel('POST', '/paiement-externe.php', { code:CQ, moyen:'paypal', formule:'a_vie' }); const idP = (p.j.url || '').split('/').pop();
+      verif('PayPal : page d’approbation, prix du serveur (99,90 €)', p.st === 200 && /\/approve\/ORDER/.test(p.j.url) && faux.paypal[idP].value === '99.90', p);
+      let rr = await fetch(B + '/paiement-externe.php?retour=paypal&token=' + idP, { redirect:'manual' });
+      r = await appel('GET', '/abonnement.php?code=' + CQ);
+      verif('PayPal : retour → capture par le serveur → Plus à vie, retour au jeu', rr.status === 303 && /\/\?abonne=1&paiement=ok$/.test(rr.headers.get('location')) && r.j.actif === true && /^2099/.test(r.j.fin), [rr.status, rr.headers.get('location'), r.j]);
+      rr = await fetch(B + '/paiement-externe.php?retour=paypal&token=' + idP, { redirect:'manual' }); verif('PayPal : retour rejoué → toujours ok, rien de doublé', /paiement=ok$/.test(rr.headers.get('location')), rr.headers.get('location'));
+      p = await appel('POST', '/paiement-externe.php', { code:CQ, moyen:'mollie', formule:'mensuel' }); verif('déjà Plus à vie → pas de nouveau paiement', p.st === 409 && p.j.erreur === 'deja_abonne', p);
+      p = await appel('POST', '/paiement-externe.php', { code:CP, moyen:'virement', formule:'mensuel' }); verif('moyen inconnu refusé', p.st === 400, p);
+      rr = await fetch(B + '/paiement-externe.php?retour=paypal&token=ORDERINVENTE1', { redirect:'manual' }); verif('PayPal : commande inconnue → annulé, rien d’ouvert', /paiement=annule$/.test(rr.headers.get('location')), rr.headers.get('location'));
+    }
     r = await appel('GET', '/programme.php?quoi=maths');
     const ch = r.j.carte && r.j.carte.niveaux['6e'].chapitres;
     verif('après validation : la carte de 6e est publiée (exercice relié, « bientôt » sinon)', ch && ch.length === 2 && ch[0][0] === '6-fractions-somme' && /^x-6e-/.test(ch[1][0]) && r.j.carte.annee === '2026-2027', r.j);

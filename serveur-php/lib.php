@@ -21,7 +21,7 @@ register_shutdown_function(function (): void {
 
 const AMI_FORMAT_CODE = '/^AMI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/';
 // v5.94 : a_vie (paiement unique), cadeau (code cadeau), magasin (Google Play / App Store vérifié).
-const AMI_ACTIFS = ['active', 'trialing', 'past_due', 'a_vie', 'cadeau', 'magasin'];
+const AMI_ACTIFS = ['active', 'trialing', 'past_due', 'a_vie', 'cadeau', 'magasin', 'prepaye'];   // v12.0 : 'prepaye' = pass PayPal / Mollie
 
 function ami_config(): array {
   static $c = null;

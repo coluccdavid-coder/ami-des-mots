@@ -139,8 +139,8 @@
   const BREF = [
     'Depuis la rentrée 2022, l’option internationale du baccalauréat (OIB) est devenue le baccalauréat français international (BFI).',
     'Enseignements spécifiques : approfondissement culturel et linguistique (littérature et culture, en langue de section), connaissance du monde (questions vives du monde, en langue de section) et une discipline non linguistique obligatoire (histoire-géographie ou enseignement scientifique).',
-    'Approfondissement culturel et linguistique : six œuvres étudiées en 1re et terminale — trois pour l’écrit, trois pour l’oral. Évaluation écrite et orale, coefficient 20.',
-    'Connaissance du monde : évaluation orale en langue de section, coefficient 20 ; l’exposé s’appuie sur un support préparé par le candidat.',
+    'Approfondissement culturel et linguistique : six œuvres étudiées en 1re et terminale — trois pour l’écrit, trois pour l’oral. Écrit de 4 heures (résumé ou compte rendu, commentaire ou analyse, essai ou dissertation ; dictionnaires électroniques interdits) et oral ; coefficient 20.',
+    'Connaissance du monde : trois portails (penser la société, habiter le monde, construire un avenir commun) et un projet mené avec un partenaire international. Oral de 20 minutes sans préparation, en langue de section (exposé de 10 minutes au plus, puis échange de 10 minutes au plus), avec un support papier ou numérique ; jury de deux professeurs qui n’évaluent pas leurs propres élèves ; coefficient 20.',
     'La DNL obligatoire donne lieu à une épreuve écrite et orale.',
     'Le reste du bac est celui de tous les élèves : français (épreuve anticipée), mathématiques (épreuve anticipée, nouvelle en 2026), philosophie, deux spécialités, Grand oral.'
   ];

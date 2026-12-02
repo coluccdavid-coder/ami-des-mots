@@ -43,6 +43,8 @@ return [
   'origines' => ['https://ami-des-mots.fr', 'https://localhost'],
   'cle_privee_pem' => '$TMP/ami-cle-privee.pem',
   'stripe_secret' => 'sk_test_x', 'stripe_webhook_secret' => 'whsec_test', 'stripe_api' => 'http://127.0.0.1:8791',
+  'paypal_client_id' => 'id-test', 'paypal_secret' => 'secret-paypal', 'paypal_api' => 'http://127.0.0.1:8791', 'mollie_cle' => 'test_abcdefghijklmnopqrstuvwxyz', 'mollie_api' => 'http://127.0.0.1:8791',
+  'paiement_prix_centimes' => ['mensuel' => 599, 'annuel' => 5990, 'a_vie' => 9990], 'adresse_site' => 'https://ami-des-mots.fr',
   'anthropic_api' => 'http://127.0.0.1:8791', 'anthropic_cle' => 'cle-test', 'anthropic_modele' => 'claude-haiku-5-5', 'anthropic_modele_veille' => 'claude-sonnet-5-5',
   'cadeau_sel' => 'sel-de-test', 'admin_mdp_hash' => '$HASH', 'veille_jeton' => 'bon-jeton',
   'veille_domaines_test' => ['127.0.0.1:8791'],

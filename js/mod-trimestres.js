@@ -202,7 +202,7 @@
   const carte = (a, v, titre) => '<div class="cartes-anglais">' + M.carte(a, v, '📅', api().esc(titre).replace(/^📅 /, ''), api().esc(tx('Entraînements et contrôles du 1er, 2e et 3e trimestre'))) + '</div>';
   M.cartes.maths.push(() => { const S = sourceMaths(); return S ? carte('maths-tri', '', S.titre) : ''; });
   M.cartes['matiere-ecran'] = M.cartes['matiere-ecran'] || [];
-  M.cartes['matiere-ecran'].push(() => { const id = api().etatMatieres().derniere; return id && sourceMatiere(id) ? carte('mat-tri', api().esc(id), tx('📅 Mes trimestres')) : ''; });
+  M.cartes['matiere-ecran'].push(() => { const id = api().etatMatieres().derniere; return id && api().etatMatieres().niveau !== 'Sup' && sourceMatiere(id) ? carte('mat-tri', api().esc(id), tx('📅 Mes trimestres')) : ''; });
   const deux = v => { const s = String(v || ''), i = s.lastIndexOf('|'); return [s.slice(0, i), s.slice(i + 1)]; };
   Object.assign(M.actions, {
     'maths-tri':() => accueil(sourceMaths()), 'maths-tri-entr':v => lancer(sourceMaths(), v, false), 'maths-tri-ctrl':v => lancer(sourceMaths(), v, true),

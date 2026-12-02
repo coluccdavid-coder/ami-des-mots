@@ -23,6 +23,13 @@ return [
   // Stripe (abonnement Plus) : clé secrète et secret du webhook (Stripe → Développeurs → Webhooks).
   'stripe_secret' => 'sk_live_...',
   'stripe_webhook_secret' => 'whsec_...',
+  // v12.0 : PayPal et Mollie (pass prépayés), préparés et éteints. Ils ne s'affichent que s'ils sont cochés dans l'admin ET que leurs clés sont là.
+  'paypal_client_id' => '',          // PayPal Developer → Apps & Credentials (application « Live »)
+  'paypal_secret' => '',
+  // 'paypal_api' => 'https://api-m.sandbox.paypal.com',   // décommenter pour tester en bac à sable
+  'mollie_cle' => '',                // Mollie → Développeurs → Clés API (test_… pour essayer, live_… en vrai)
+  'paiement_prix_centimes' => ['mensuel' => 599, 'annuel' => 5990, 'a_vie' => 9990],   // prix des pass en centimes d'euro
+  'adresse_site' => 'https://ami-des-mots.fr',   // retour au jeu après le paiement
 
   // v5.94 — Codes cadeaux : un mot secret pour l'empreinte des codes (une longue phrase au hasard, à ne jamais changer).
   'cadeau_sel' => 'change-moi-par-une-longue-phrase-secrete',
@@ -71,6 +78,8 @@ return [
   // Coin admin du serveur (veille) : mot de passe en empreinte. Pour la fabriquer :
   //   php -r "echo password_hash('mon-mot-de-passe', PASSWORD_DEFAULT), PHP_EOL;"
   'admin_mdp_hash' => '',
+  // v12.0 : facultatif — seules ces adresses IP voient le coin admin (vide = toutes, le mot de passe reste obligatoire).
+  'admin_ips' => [],
   // Lancement de la veille par une tâche planifiée web (OVH : « Tâches planifiées - Cron ») : jeton secret.
   'veille_jeton' => '',
   // v6.75 : publication sans validation pour certaines sortes de la veille (vide = tout passe par le coin admin).

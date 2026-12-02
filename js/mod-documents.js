@@ -239,6 +239,7 @@
 
   M.textes({
     '📄 Études de documents ({0})':['📄 Document studies ({0})', '📄 Estudios de documentos ({0})', '📄 Dokumentanalysen ({0})', '📄 Analisi di documenti ({0})', '📄 Estudos de documentos ({0})'],
+    'Un texte, des données ou un cas, puis des questions : comme aux partiels et aux concours.':['A text, data or a case, then questions: just like in university exams and entrance tests.', 'Un texto, datos o un caso y luego preguntas: como en los parciales y las oposiciones.', 'Ein Text, Daten oder ein Fall, dann Fragen: wie in Klausuren und Auswahlprüfungen.', 'Un testo, dei dati o un caso, poi domande: come agli esami universitari e ai concorsi.', 'Um texto, dados ou um caso, depois perguntas: como nos exames da faculdade e nos concursos.'],
     'Un texte ou des mesures, puis des questions : apprends à lire un document.':['A text or measurements, then questions: learn to read a document.', 'Un texto o unas medidas y luego preguntas: aprende a leer un documento.', 'Ein Text oder Messwerte, dann Fragen: Lerne, ein Dokument zu lesen.', 'Un testo o delle misure, poi domande: impara a leggere un documento.', 'Um texto ou medições, depois perguntas: aprende a ler um documento.'],
     'Un texte ou des mesures, puis des questions : comme au brevet et au bac.':['A text or measurements, then questions: just like in exams.', 'Un texto o unas medidas y luego preguntas: como en los exámenes.', 'Ein Text oder Messwerte, dann Fragen: wie in der Prüfung.', 'Un testo o delle misure, poi domande: come all’esame.', 'Um texto ou medições, depois perguntas: como nos exames.'],
     '📄 Études de documents':['📄 Document studies', '📄 Estudios de documentos', '📄 Dokumentanalysen', '📄 Analisi di documenti', '📄 Estudos de documentos'],
@@ -272,7 +273,7 @@
         '<div class="actions serrees"><button class="moyen plein" data-a="docs" data-v="' + A.esc(id) + '">' + A.esc(tx('Autres documents')) + '</button></div></main>'); } });
   }
   M.cartes['matiere-ecran'].push(() => { const id = api().etatMatieres().derniere, n = id ? pour(id).length : 0;
-    return n ? '<div class="cartes-anglais">' + M.carte('docs', api().esc(id), '📄', api().esc(tx('📄 Études de documents ({0})', n)).replace(/^📄 /, ''), api().esc(tx(['6e', '5e', '4e'].includes(api().etatMatieres().niveau) ? 'Un texte ou des mesures, puis des questions : apprends à lire un document.' : 'Un texte ou des mesures, puis des questions : comme au brevet et au bac.'))) + '</div>' : ''; });
+    return n ? '<div class="cartes-anglais">' + M.carte('docs', api().esc(id), '📄', api().esc(tx('📄 Études de documents ({0})', n)).replace(/^📄 /, ''), api().esc(tx(api().etatMatieres().niveau === 'Sup' ? 'Un texte, des données ou un cas, puis des questions : comme aux partiels et aux concours.' : ['6e', '5e', '4e'].includes(api().etatMatieres().niveau) ? 'Un texte ou des mesures, puis des questions : apprends à lire un document.' : 'Un texte ou des mesures, puis des questions : comme au brevet et au bac.'))) + '</div>' : ''; });
   Object.assign(M.actions, {
     'docs':v => ecran(v),
     'doc-go':v => { const d = DOCS.find(x => x.id === v); return d ? lancer([d], d.matiere) : api().matieresAccueil(); },
