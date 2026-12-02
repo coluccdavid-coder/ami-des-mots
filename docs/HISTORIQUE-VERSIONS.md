@@ -5,6 +5,41 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.14 — juriste et astrophysicien étoffés
+
+- Niveau juriste : 4 chapitres de plus (11 au total) — droit de la santé (droits des malades, fin de vie, dons d’organes), droit du sport (fédérations, dopage, TAS, arrêt Bosman), droit des animaux (loi de 2021, maltraitance, CITES), fiscalité (impôt sur le revenu, TVA, successions, fraude et optimisation).
+- Niveau astrophysicien : 4 chapitres de plus (10 au total) — le Soleil et la météo de l’espace, astroparticules (rayons cosmiques, neutrinos), astrobiologie (zone habitable, lunes océans, biosignatures), galaxies et quasars.
+- 160 questions, 8 fiches de cours (français et anglais), noms et questions traduits en anglais, espagnol, allemand, italien et portugais (italien et portugais chargés à la demande).
+- Tests : nouveau test v12.14 ; comptes des tests v10.73 mis à jour (juriste 11 chapitres, astrophysicien 10).
+
+## Version 12.13 — Niveaux généticien et géophysicien étoffés
+
+- Niveau généticien : 4 chapitres de plus (épigénétique et régulation des gènes ; biotechnologies : PCR, séquençage, CRISPR, OGM ; génétique des bactéries et des virus ; bioéthique : tests génétiques, données, édition du génome). Nouveau domaine « Outils et biotechnologies ».
+- Niveau géophysicien : 4 chapitres de plus (géodésie, GPS et satellites ; l’eau sur Terre : cycle, nappes, crues, sécheresses ; chaleur interne et géothermie ; météorologie). Nouveau domaine « Eau et océans ».
+- Chaque niveau passe de 4 à 8 chapitres (Tle et Sup) ; 160 questions, 8 fiches en français et en anglais, traduites en anglais, espagnol, allemand, italien et portugais (italien et portugais chargés à la demande).
+- Tests : nouveau test v12.13 ; v10.40 (320 questions par langue) et v9.8 (32 fiches d’experts) mis à jour.
+
+## Version 12.12 — Niveau mathématicien étoffé en première
+
+- 5 nouveaux chapitres accessibles dès la 1re (et jusqu’au supérieur) : suites et récurrence (arithmético-géométriques, sommes), dérivation et étude de fonctions, fonction exponentielle, trigonométrie (cercle, formules, équations), probabilités conditionnelles et variables aléatoires.
+- La 1re passe de 4 à 9 chapitres ; 100 questions, 5 fiches de cours en français et en anglais, traduites en anglais, espagnol, allemand, italien et portugais (italien et portugais chargés à la demande).
+- Tests : nouveau test v12.12 ; v10.95 (16 chapitres) et v9.8 (24 fiches d’experts) mis à jour.
+
+## Version 12.11 — Parcoursup 2027 et orientation après le bac
+
+- 4 nouveaux chapitres dans l’espace « Grandes écoles » (1re et Tle), domaine « Parcoursup et orientation après le bac » : calendrier et vœux, dossier / fiche Avenir / projet de formation motivé, réponses / listes d’attente / phase complémentaire (Tle), filières après le bac.
+- Dates du calendrier officiel 2026-2027 (parcoursup.gouv.fr) : carte des formations le 17 décembre 2026, vœux du 18 janvier au 11 mars 2027, confirmation au 1er avril, réponses dès le 1er juin, classement des vœux en attente du 4 au 7 juin, phase complémentaire du 10 juin au 9 septembre, fin de la phase principale le 10 juillet. À revérifier chaque année.
+- 80 questions, 4 fiches de cours (aussi en anglais), traduites en anglais, espagnol, allemand, italien et portugais (italien et portugais chargés à la demande).
+- Tests : nouveau test v12.11 ; v10.94 et v10.96 mis à jour (12 chapitres, 240 questions par langue) ; v10.20 mis à jour pour les 6 chapitres de SVT de la v12.10.
+
+## Version 12.10 — SVT du collège étoffée
+
+- 6 nouveaux chapitres de 20 questions (cycle 4), chacun avec sa fiche de cours :
+  alimentation, digestion et microbiote ; respiration, circulation et effort ;
+  puberté, reproduction et contraception (4e-3e) ; système nerveux, sens et hygiène de vie (4e-3e) ;
+  séismes, volcans, plaques et risques ; écosystèmes, biodiversité, climat et action humaine.
+- 120 questions avec vannes et explications, traduites en anglais, espagnol, allemand, italien et portugais.
+
 ## Version 12.9 — Anglais niveau C2 (bilingue)
 
 - 6 nouveaux chapitres de 20 questions dans la matière Anglais, en terminale et après le bac (domaine « Niveau C2 (bilingue) »), chacun avec sa fiche :

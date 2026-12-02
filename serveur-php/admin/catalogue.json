@@ -1054,6 +1054,58 @@
     ]
    ],
    [
+    "svt-c4-nutrition",
+    "SVT cycle 4 · Alimentation, digestion et microbiote",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "svt-c4-respiration",
+    "SVT cycle 4 · Respiration, circulation et effort",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "svt-c4-reproduction",
+    "SVT cycle 4 · Puberté, reproduction et contraception",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "svt-c4-nerveux",
+    "SVT cycle 4 · Système nerveux, sens et hygiène de vie",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "svt-c4-geologie",
+    "SVT cycle 4 · Séismes, volcans, plaques et risques",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "svt-c4-environnement",
+    "SVT cycle 4 · Écosystèmes, biodiversité, climat et action humaine",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "svt2-cellules-metabolisme",
     "2nde · Organisme pluricellulaire, cellules spécialisées et métabolisme",
     [
@@ -5091,6 +5143,51 @@
     ]
    ],
    [
+    "suites-recurrence",
+    "Suites : récurrence, sommes, arithmético-géométriques",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "derivation",
+    "Dérivation et étude de fonctions",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "exponentielle",
+    "Fonction exponentielle",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "trigonometrie",
+    "Trigonométrie : cercle, formules, équations",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "probas-conditionnelles",
+    "Probabilités conditionnelles et variables aléatoires",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "analyse",
     "Suites, limites et analyse",
     [
@@ -5139,6 +5236,38 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "epigenetique",
+    "Épigénétique et régulation des gènes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "biotechnologies",
+    "Biotechnologies : PCR, séquençage, CRISPR, OGM",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "microbes-virus",
+    "Génétique des bactéries et des virus",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bioethique",
+    "Bioéthique : tests génétiques, données, édition du génome",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "geophysicien": [
@@ -5169,6 +5298,38 @@
    [
     "climat",
     "Climat, océans et atmosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geodesie",
+    "Géodésie, GPS et satellites : mesurer la Terre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "eau-terre",
+    "L’eau sur Terre : cycle, nappes, crues, sécheresses",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geothermie",
+    "Chaleur interne et géothermie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "meteorologie",
+    "Météorologie : pression, vents, nuages, prévision",
     [
      "Tle",
      "Sup"
@@ -5231,6 +5392,38 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "droit-sante",
+    "Droit de la santé : patients, consentement, responsabilité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "droit-sport",
+    "Droit du sport : fédérations, dopage, paris",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "droit-animal",
+    "Droit des animaux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "fiscalite",
+    "Fiscalité : impôts, TVA, contrôle",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "astrophysicien": [
@@ -5277,6 +5470,38 @@
    [
     "missions-spatiales",
     "Grandes missions spatiales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "soleil-heliophysique",
+    "Le Soleil et la météo de l’espace",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "astroparticules",
+    "Astroparticules : rayons cosmiques, neutrinos, antimatière",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "astrobiologie",
+    "Astrobiologie : origine et recherche de la vie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "galaxies-quasars",
+    "Galaxies, quasars et trous noirs supermassifs",
     [
      "Tle",
      "Sup"
@@ -5795,6 +6020,37 @@
     [
      "Tle",
      "Sup"
+    ]
+   ],
+   [
+    "ps-calendrier",
+    "Parcoursup 2027 : calendrier et vœux",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ps-dossier",
+    "Parcoursup : dossier, fiche Avenir et projet de formation motivé",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ps-reponses",
+    "Parcoursup : réponses, listes d’attente, phase complémentaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ps-filieres",
+    "Après le bac : licence, BUT, BTS, CPGE, apprentissage, écoles",
+    [
+     "1re",
+     "Tle"
     ]
    ]
   ],
