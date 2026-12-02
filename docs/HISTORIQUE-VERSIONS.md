@@ -5,6 +5,31 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.9 — Anglais niveau C2 (bilingue)
+
+- 6 nouveaux chapitres de 20 questions dans la matière Anglais, en terminale et après le bac (domaine « Niveau C2 (bilingue) »), chacun avec sa fiche :
+  idioms et proverbes ; phrasal verbs et collocations ; grammaire avancée (inversion, subjonctif, phrases clivées, participiales) ;
+  nuances, faux amis et registre ; formation des mots et transformations (format Cambridge C2 Proficiency) ;
+  rhétorique, figures de style et analyse littéraire.
+- Questions traduites en espagnol, allemand, italien et portugais (les réponses anglaises restent en anglais).
+
+## Version 12.8 — Spécialité maths de terminale complétée
+
+- 6 notions de plus dans le coin maths (questions fabriquées, corrections calculées, une vanne par erreur classique, 6 langues), chacune avec sa fiche :
+  suites (théorème des gendarmes, comparaison, convergence monotone) ; dériver avec ln (ln(u), x ln(x)) ;
+  dénombrement (k-uplets, permutations, arrangements) ; orthogonalité et normes dans l’espace ;
+  équation cartésienne d’un plan (et appartenance d’un point) ; valeur moyenne d’une fonction.
+- Les nouvelles notions sont rangées dans les trimestres de spé maths de terminale (entraînements et contrôles).
+
+## Version 12.7 — LV2 du collège étoffée (espagnol et allemand)
+
+- 6 nouveaux chapitres de 20 questions (cycle 4), chacun avec sa fiche de cours :
+  espagnol et allemand : la maison, les repas, les vêtements et les achats ;
+  la ville, les voyages, les transports et la météo ;
+  questionner, raconter, donner son avis, l’accent tonique (espagnol) ou la prononciation (allemand), en 4e-3e.
+- Les questions sont traduites pour les élèves qui jouent dans une autre langue (anglais, italien, portugais, et allemand pour l’espagnol, espagnol pour l’allemand) ;
+  les réponses restent dans la langue apprise.
+
 ## Version 12.6 — EPS du collège étoffée
 
 - 6 nouveaux chapitres de 20 questions, chacun avec sa fiche de cours :
