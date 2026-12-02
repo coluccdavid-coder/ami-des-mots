@@ -49,5 +49,5 @@ $demande = "Classe : $classe" . ($voie !== '' ? ' (' . ORI_VOIES[$voie] . ')' : 
   . "\nÉcris en " . $noms[$langue] . '.';
 $t = ami_claude(SYSTEME_ORIENTATION, [['type' => 'text', 'text' => $demande]], $cfg['anthropic_modele'] ?? 'claude-haiku-5-5', 800, 25);
 $t = $t === null ? '' : trim(preg_replace('/[*#`]+/', '', $t));
-if (mb_strlen($t) < 20 || preg_match('~https?:|www\.~i', $t)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if (mb_strlen($t) < 20 || preg_match('~https?:|www\.~i', $t)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 ami_json(['texte' => mb_substr($t, 0, 1800)]);

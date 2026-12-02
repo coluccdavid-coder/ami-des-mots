@@ -57,7 +57,7 @@
   // Chapitres d'un niveau (on garde ceux des niveaux d'avant quand le chapitre continue).
   // v6.34 : un chapitre « Par thème » n'apparaît dans une classe que s'il y a au moins 4 questions de cette classe
   // (sinon « Cellule, ADN et génétique » s'affichait en 6e pour 2 questions). Les questions restent dans leurs chapitres d'origine.
-  const MIN_THEME = 4;
+  const MIN_THEME = 10;   // v10.95 : 10 (au lieu de 4) — un chapitre « Par thème » de 4 ou 5 questions faisait doublon pour rien
   function chapitres(id, niveau){ const m = trouver(id); return m ? m.chapitres.filter(c => c.niv.includes(niveau) && !(c.theme && c.nivQ && indicesNiveau(c, niveau).length < MIN_THEME)) : []; }
   function niveauxDe(id){ const m = trouver(id); return m ? NIVEAUX.filter(n => m.chapitres.some(c => c.niv.includes(n))) : []; }
   // Une série : un chapitre précis, ou un mélange de tout le niveau (« melange »), ou l'examen blanc (« examen »).

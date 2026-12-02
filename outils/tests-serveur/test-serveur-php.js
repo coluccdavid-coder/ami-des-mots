@@ -13,7 +13,7 @@ const faux = http.createServer((q, r) => { let c = ''; q.on('data', d => c += d)
   const m = q.url.match(/^\/v1\/subscriptions\/(.+)$/);
   if(m && q.method === 'GET'){ const s = abos[m[1]]; r.writeHead(s ? 200 : 404, { 'content-type':'application/json' }); return r.end(JSON.stringify(s || { error:{} })); }
   if(m && q.method === 'DELETE'){ annules.push(m[1]); if(abos[m[1]]) abos[m[1]].status = 'canceled'; r.writeHead(200); return r.end('{}'); }
-  if(q.url === '/v1/messages'){ claude.appels++; claude.dernier = { cle:q.headers['x-api-key'], corps:JSON.parse(c) }; (claude.tous = claude.tous || []).push(claude.dernier.corps); r.writeHead(200, { 'content-type':'application/json' }); return r.end(JSON.stringify({ content:[{ type:'text', text:typeof claude.texte === 'function' ? claude.texte(claude.dernier.corps) : claude.texte }] })); }
+  if(q.url === '/v1/messages'){ claude.appels++; claude.dernier = { cle:q.headers['x-api-key'], corps:JSON.parse(c) }; (claude.tous = claude.tous || []).push(claude.dernier.corps); if(claude.panne){ const p = claude.panne(claude.appels); if(p){ r.writeHead(p.st, { 'content-type':'application/json' }); return r.end(JSON.stringify(p.corps || {})); } } r.writeHead(200, { 'content-type':'application/json' }); return r.end(JSON.stringify({ stop_reason:claude.stop ? claude.stop(claude.dernier.corps) : 'end_turn', content:[{ type:'text', text:typeof claude.texte === 'function' ? claude.texte(claude.dernier.corps) : claude.texte }] })); }
   if(q.url === '/doc-6e.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<html><body><h1>Attendus de 6e</h1><p>Fractions, décimaux, angles…</p><script>alert(1)</script></body></html>'); }
   if(q.url === '/doc-fr5.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<h1>Programme de français, cycle 4, classe de 5e (BO 2026)</h1><p>Lecture, grammaire, le récit d’aventure, la poésie de la ville…</p>'); }
   if(q.url === '/doc-sp.html'){ r.writeHead(200, { 'content-type':'text/html' }); return r.end('<h1>Notice du concours d’admission, cycle ingénieur, concours 2026</h1><p>Écrits, oraux, épreuves sportives.</p>'); }
@@ -248,6 +248,22 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites');"], { env:Object.assign({}, process.env, { R:RACINE }) });   // limite par minute du test
     claude.texte = 'pas du json';
     r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'maths', fichiers:[PHOTO] }); verif('vérif contrôle : réponse illisible de l’IA → 502', r.st === 502, r.j);
+    verif('vérif contrôle : la raison de l’échec est donnée (v10.97)', r.j.detail === 'reponse_illisible', r.j);
+    // v10.97 : copie longue → JSON coupé par max_tokens → on redemande une version courte, au lieu d’échouer.
+    { const vide = () => require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; ami_db()->exec('DELETE FROM ami_limites'); ami_db()->exec('DELETE FROM ami_vannes_appels');"], { env:Object.assign({}, process.env, { R:RACINE }) });
+      vide(); const bon = JSON.stringify({ lisible:true, questions:[{ numero:'1', verdict:'juste', points:2, sur:2, explication:'Bien.' }], sur:20, commentaire:'Bien.', conseils:[] });
+      claude.texte = c => /Sois bref/.test(c.messages[0].content.slice(-1)[0].text) ? bon : '{"lisible":true,"questions":[{"numero":"1","verdict":"juste","explication":"très long…';
+      claude.stop = c => /Sois bref/.test(c.messages[0].content.slice(-1)[0].text) ? 'end_turn' : 'max_tokens';
+      let n0 = claude.appels; r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'histoire', fichiers:[PHOTO, PHOTO] });
+      verif('vérif contrôle : réponse coupée (max_tokens) → nouvelle demande courte, résultat rendu', r.st === 200 && r.j.note_estimee === 20 && claude.appels - n0 === 2 && claude.dernier.corps.max_tokens >= 16000, [r.st, r.j, claude.appels - n0]);
+      claude.stop = null;
+      vide(); let deja = false; claude.panne = () => !deja && (deja = true) ? { st:529, corps:{ type:'error', error:{ type:'overloaded_error', message:'Overloaded' } } } : null; claude.texte = bon;
+      n0 = claude.appels; r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'histoire', fichiers:[PHOTO] });
+      verif('vérif contrôle : IA surchargée une fois (529) → nouvelle tentative qui réussit', r.st === 200 && r.j.lisible === true && claude.appels - n0 === 2, [r.st, r.j]);
+      vide(); claude.panne = () => ({ st:400, corps:{ type:'error', error:{ type:'invalid_request_error', message:'model: claude-inconnu <script>' } } });
+      n0 = claude.appels; r = await appel('POST', '/verif-controle.php', { accord_parent:true, appareil:APP, matiere:'histoire', fichiers:[PHOTO] });
+      verif('vérif contrôle : refus de l’IA (400) → pas de 2e essai, raison lisible et nettoyée dans « detail »', r.st === 502 && claude.appels - n0 === 1 && /^http 400 invalid_request_error model: claude-inconnu script$/.test(r.j.detail), r.j);
+      claude.panne = null; vide(); }
     // v10.72 : quotas d'IA par appareil (une classe sur le même Wi-Fi ne se bloque plus), plafond large par IP.
     { const q = (code, srv) => require('child_process').spawnSync('php', ['-r', "require getenv('R') . '/lib.php'; foreach (json_decode(getenv('S'), true) as $k => $v) $_SERVER[$k] = $v; " + code], { env:Object.assign({}, process.env, { R:RACINE, S:JSON.stringify(srv) }) }).stdout.toString();
       const ip = { REMOTE_ADDR:'10.9.8.7' }, app = n => Object.assign({ HTTP_X_AMI_APPAREIL:'appareil-de-test-quota-' + String(n).padStart(4, '0') }, ip);

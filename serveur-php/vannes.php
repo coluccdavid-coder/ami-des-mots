@@ -40,7 +40,7 @@ try {
 } catch (Throwable $e) { error_log('ami vannes base ' . $e->getMessage()); ami_json(['erreur' => 'indisponible'], 503); }
 
 $texte = ami_claude(SYSTEME, [['type' => 'text', 'text' => "Thème : $theme. Vannes " . TONS[$ton] . '. Donne 6 vannes variées.']], ami_config()['anthropic_modele'] ?? 'claude-haiku-5-5', 700);
-if ($texte === null) ami_json(['erreur' => 'ia_indisponible'], 502);
+if ($texte === null) ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502);
 ami_json(['vannes' => propositions($texte)]);
 
 // Nettoyage : chaînes courtes, sans balises ni liens, avec {j}. (Le juge de Plumo revérifie dans le jeu.)

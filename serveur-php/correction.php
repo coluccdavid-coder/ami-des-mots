@@ -27,6 +27,6 @@ $demande = ($sorte === 'anglais' ? "Texte en ANGLAIS d'un élève francophone" :
 $t = ami_claude(SYSTEME_CORRECTION, [['type' => 'text', 'text' => $demande]], $cfg['anthropic_modele_veille'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'), 1500, 40);
 $a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
 $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
-if (!is_array($o) || !is_numeric($o['note'] ?? null) || !is_string($o['corrige'] ?? null)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if (!is_array($o) || !is_numeric($o['note'] ?? null) || !is_string($o['corrige'] ?? null)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 $liste = fn($l, $n) => array_values(array_slice(array_filter(array_map(fn($x) => is_string($x) ? $txt($x, 240) : '', (array) $l), 'strlen'), 0, $n));
 ami_json(['note' => max(0, min(20, round((float) $o['note'] * 2) / 2)), 'forts' => $liste($o['forts'] ?? [], 3), 'conseils' => $liste($o['conseils'] ?? [], 4), 'corrige' => $txt($o['corrige'], 1500)]);

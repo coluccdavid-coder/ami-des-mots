@@ -207,16 +207,32 @@ function ami_http(string $methode, string $url, array $entetes, ?string $corps =
 }
 function ami_base(string $cle, string $defaut): string { return rtrim(ami_config()[$cle] ?? $defaut, '/'); }
 
+// v10.97 : la raison d’un échec de l’IA est gardée (sans aucun secret) et renvoyée au client dans « detail » ;
+// une seule nouvelle tentative pour les pannes passagères (délai, 429, 500, 529) ; « max_tokens » est signalé.
+function ami_claude_detail(): string { return (string) ($GLOBALS['ami_claude_erreur'] ?? 'reponse_illisible'); }
 function ami_claude(string $systeme, array $contenu, string $modele, int $max = 800, int $delai = 60): ?string {
+  $GLOBALS['ami_claude_erreur'] = null;
   $cle = ami_config()['anthropic_cle'] ?? '';
-  if ($cle === '') return null;
-  [$st, $r] = ami_http('POST', ami_base('anthropic_api', 'https://api.anthropic.com') . '/v1/messages',
-    ['x-api-key: ' . $cle, 'anthropic-version: 2023-06-01', 'content-type: application/json'],
-    json_encode(['model' => $modele, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $contenu]]]), $delai);
-  if ($st !== 200) { error_log('ami claude ' . $st); return null; }
+  if ($cle === '') { $GLOBALS['ami_claude_erreur'] = 'cle_absente'; error_log('ami claude cle_absente'); return null; }
+  $corps = json_encode(['model' => $modele, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $contenu]]]);
+  if ($corps === false) { $GLOBALS['ami_claude_erreur'] = 'json_requete'; return null; }
+  for ($essai = 0; $essai < 2; $essai++) {
+    [$st, $r] = ami_http('POST', ami_base('anthropic_api', 'https://api.anthropic.com') . '/v1/messages',
+      ['x-api-key: ' . $cle, 'anthropic-version: 2023-06-01', 'content-type: application/json'], $corps, $delai);
+    if ($st === 200) break;
+    $e = json_decode($r, true); $type = (string) ($e['error']['type'] ?? '');
+    $msg = preg_replace('/[^\p{L}\p{N} .,:;()\/_\'-]/u', '', mb_substr((string) ($e['error']['message'] ?? ''), 0, 90));
+    $GLOBALS['ami_claude_erreur'] = $st === 0 ? 'delai_ou_reseau' : trim("http $st $type $msg");
+    error_log('ami claude ' . $GLOBALS['ami_claude_erreur'] . ' modele=' . $modele);
+    if (!in_array($st, [0, 429, 500, 502, 503, 529], true) || $essai === 1) return null;
+    sleep(2);
+  }
   $d = json_decode($r, true);
   $t = '';
   foreach (($d['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $t .= $b['text'];
+  if (($d['stop_reason'] ?? '') === 'max_tokens') { $GLOBALS['ami_claude_erreur'] = 'reponse_trop_longue'; error_log('ami claude max_tokens modele=' . $modele); }
+  elseif ($t === '') $GLOBALS['ami_claude_erreur'] = 'reponse_vide';
+  else $GLOBALS['ami_claude_erreur'] = 'reponse_illisible'; // utilisé seulement si l’appelant n’arrive pas à lire la réponse
   return $t;
 }
 

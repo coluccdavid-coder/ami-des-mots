@@ -76,7 +76,7 @@ $demande = 'Matière : ' . ($nomMatiere !== '' ? $nomMatiere : $matiere) . ($niv
 $t = ami_claude(SYSTEME_LECON, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $forte ? (string) ($cfg['anthropic_modele_lecon_fort'] ?? 'claude-opus-5-5') : ($cfg['anthropic_modele_lecon'] ?? ($cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'))), 8000, 150);
 $a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
 $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
-if (!is_array($o)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if (!is_array($o)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 $ligne = fn($v, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $v))), 0, $max);
 // Le texte garde ses retours à la ligne (au plus deux de suite), sans balises.
 $texte = mb_substr(trim(preg_replace(["/[ \t]+/u", "/\n{3,}/"], [' ', "\n\n"], str_replace("\r", '', strip_tags((string) ($o['texte'] ?? ''))))), 0, 12000);

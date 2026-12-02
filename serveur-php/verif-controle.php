@@ -12,7 +12,8 @@
 declare(strict_types=1);
 require __DIR__ . '/lib.php';
 // v10.69 : plusieurs pages de copie à relire = réponse longue ; on laisse le temps à l’IA (et au serveur).
-@set_time_limit(220);
+// v10.97 : jusqu’à deux appels (nouvelle tentative si panne passagère ou réponse trop longue).
+@set_time_limit(420);
 ami_cors('POST');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') ami_json(['erreur' => 'methode'], 405);
 $cfg = ami_config();
@@ -65,10 +66,18 @@ $demande = 'Matière : ' . ($nomMatiere !== '' ? $nomMatiere : $matiere) . ($niv
   . ($noteProf !== null ? 'Note donnée par le professeur (selon l\'élève) : ' . $noteProf . ' / ' . $sur . ".\n" : 'Note totale sur ' . $sur . ".\n")
   . ($precisions !== '' ? "<precisions>$precisions</precisions>\n" : '')
   . "Écris tes explications en " . $noms[$langue] . '.';
-$t = ami_claude(SYSTEME_VERIF, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5'), 8000, 180);
-$a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
-$o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
-if (!is_array($o)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+$modele = $cfg['anthropic_modele_devoirs'] ?? ($cfg['anthropic_modele'] ?? 'claude-haiku-5-5');
+$lire = function (?string $t): ?array {
+  $a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
+  $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
+  return is_array($o) ? $o : null;
+};
+$o = $lire(ami_claude(SYSTEME_VERIF, array_merge($pieces, [['type' => 'text', 'text' => $demande]]), $modele, 16000, 180));
+// v10.97 : une copie longue (histoire-géo, plusieurs pages) pouvait dépasser la longueur de réponse : JSON coupé, donc illisible.
+// On redemande alors une version courte, au lieu d’afficher « ia_indisponible ».
+if ($o === null && ami_claude_detail() === 'reponse_trop_longue')
+  $o = $lire(ami_claude(SYSTEME_VERIF, array_merge($pieces, [['type' => 'text', 'text' => $demande . "\nSois bref : 25 questions au plus, explications de 200 caractères au plus, 3 conseils au plus."]]), $modele, 16000, 180));
+if (!is_array($o)) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 $net = fn($v, int $max) => mb_substr(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $v))), 0, $max);
 $questions = [];
 foreach (is_array($o['questions'] ?? null) ? $o['questions'] : [] as $q) {
