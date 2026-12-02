@@ -50,10 +50,10 @@ Et dans l'onglet **Variables** : `OVH_ADRESSE` = `https://ami-des-mots.fr` (pour
   puis `npm run verifier`, commit, PR, fusion → le robot met en ligne.
 
 ## 6. Paiement, IA, tâches planifiées (quand tu veux)
-- [ ] Stripe : webhook `https://ami-des-mots.fr/serveur/abonnement.php` (voir docs/PAIEMENT.md), secret `whsec_…` dans `config-ami.php`.
+- [ ] Stripe : webhook `https://ami-des-mots.fr/serveur/abonnement.php` (procédure privée de l'administrateur), secret `whsec_…` dans `config-ami.php`.
 - [ ] Clé Claude (console Anthropic) dans `config-ami.php` → toutes les fonctions IA s'allument (liste dans docs/IA.md).
 - [ ] OVH → Tâches planifiées - Cron : `serveur/veille.php` une fois par semaine.
-- [ ] Coin admin : `https://ami-des-mots.fr/serveur/admin/` (offre, codes cadeaux, fréquentation, veille).
+- [ ] Administration : voir la procédure privée de l'administrateur (hors du dépôt).
 
 ## 7. Après
 - GitHub Pages peut rester en secours, ou être coupé : Settings → Pages → désactiver.

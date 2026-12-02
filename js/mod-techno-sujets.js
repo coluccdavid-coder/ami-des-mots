@@ -126,7 +126,7 @@
   M.actions['techno-sujet'] = v => { const x = tous().find(s => s.id === v); if(!x || !M.copieOuvrir) return ecran();
     return M.copieOuvrir({ key:'techno:' + x.id, sorte:x.sorte, titre:x.titre, sujet:x.sujet, texteSujet:x.texteSujet, duree:x.duree, corrige:x.corrige }); };
   // La carte apparaît dans les matières proches des deux séries (économie-gestion, droit, physique-chimie, technologie, maths).
-  const PROCHES = ['ses', 'droit', 'physique', 'techno', 'mathematicien', 'nsi'];
+  const PROCHES = ['ses', 'droit', 'physique', 'techno', 'nsi'];   // v11.7 : plus sur le niveau mathématicien (hors séries technologiques)
   if(!M.cartes['matiere-ecran']) M.cartes['matiere-ecran'] = [];
   M.cartes['matiere-ecran'].push(() => { const A = api(); const e = A.etatMatieres(); if(!PROCHES.includes(e.derniere) || !['1re', 'Tle'].includes(e.niveau)) return '';   // v10.57 : séries STMG et STI2D, en 1re et en terminale seulement (jamais dans le supérieur : droit de licence…)
     return '<div class="cartes-anglais">' + M.carte('techno-sujets', '', '🖊️', A.esc(tx('🖊️ Sujets rédigés STMG et STI2D (type bac)')).replace(/^🖊️ /, ''), A.esc(tx('Rédige, vérifie ta méthode, puis compare avec le corrigé et son barème.'))) + '</div>'; });

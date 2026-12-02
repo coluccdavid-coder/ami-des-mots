@@ -35,7 +35,7 @@ function page(langue, config, avant){
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder;
   w.__fetch = []; w.fetch = async (u) => { w.__fetch.push(String(u)); return { ok:true, json:async () => (w.__reponse || { actif:false }) }; };
   if(avant) avant(w);
-  for(const f of ['js/donnees.js', 'js/voix.js', 'js/phrases-enregistrees.js', 'js/textes.js', 'js/textes-plus.js', 'js/textes-ecrans.js', 'js/textes-examens.js', 'js/articulation.js', 'js/genres.js', 'js/confusions.js', 'js/vannes.js', 'js/pieges.js', 'js/anglais.js', 'js/clash.js', 'js/histoires.js', 'js/blagues-en.js', 'js/parcours.js', 'js/rigolade.js', 'js/clash-plus.js', 'js/salon.js', 'js/juge.js', 'js/vannes-libres.js', 'js/figures.js', 'js/figures-questions.js', 'js/maths-en.js', 'js/maths-es.js', 'js/maths-de.js', 'js/maths-it.js', 'js/maths-pt.js', 'js/maths.js', 'js/maths-2026-5e.js', 'js/maths-2026-2nde.js', 'js/maths-2026-1re.js', 'js/maths-2026-autres.js', 'js/maths-2026-college.js', 'js/maths-2026-complements.js', 'js/sciences-en.js', 'js/sciences-es.js', 'js/sciences-de.js', 'js/sciences-it.js', 'js/sciences-pt.js', 'js/sciences.js', 'js/sciences-plus.js', 'js/trash-talk.js', 'js/plumo-vivant.js', 'js/vannes-arrogantes.js', 'js/vannes-fraiches.js', 'js/bande-images.js', 'js/bande-plumo.js', 'js/achats.js', 'js/rappels.js', 'js/epreuves.js', 'js/epreuves-spe.js', 'js/epreuves-plus.js', 'js/epreuves-oraux.js', 'js/epreuves-pro.js', 'js/matieres.js', 'js/mat-trad-es.js', 'js/mat-trad-en.js', 'js/mat-trad-en-sciences.js', 'js/mat-trad-en-sup.js', 'js/mat-trad-en-langues.js', 'js/mat-trad-en-francais.js', 'js/mat-trad-communs.js', 'js/mat-trad-es-sciences.js', 'js/mat-trad-es-sup.js', 'js/mat-trad-es-specialites.js', 'js/mat-trad-es-allemand.js', 'js/mat-trad-es-francais.js', 'js/mat-trad-de-histoire.js', 'js/mat-trad-de-sciences.js', 'js/mat-trad-it-svt.js', 'js/mat-trad-it-svt-premiere.js', 'js/mat-trad-it-svt-spe.js', 'js/mat-trad-pt-svt.js', 'js/mat-trad-pt-svt-premiere.js', 'js/mat-trad-pt-svt-spe.js', 'js/mat-trad-it-physique.js', 'js/mat-trad-pt-physique.js', 'js/mat-trad-it-techno.js', 'js/mat-trad-pt-techno.js', 'js/mat-trad-it-histoire.js', 'js/mat-trad-it-lycee.js', 'js/mat-trad-pt-histoire.js', 'js/mat-trad-pt-lycee.js', 'js/mat-trad-it-sup.js', 'js/mat-trad-pt-sup.js', 'js/mat-francais.js', 'js/mat-histoire.js', 'js/mat-histoire-sgm.js', 'js/mat-svt-pc.js', 'js/mat-sup.js', 'js/mat-anglais.js', 'js/mat-renfort.js', 'js/mat-langues.js', 'js/mat-specialites.js', 'js/mat-st2s.js', 'js/mat-st2s-tle.js', 'js/mat-st2s-expert.js', 'js/mat-st2s-pcs-plus.js', 'js/mat-ses-programme.js', 'js/mat-hggsp-programme.js', 'js/mat-hlp-programme.js', 'js/mat-nsi-programme.js', 'js/mat-nsi-premiere.js', 'js/mat-svt-programme.js', 'js/mat-svt-premiere.js', 'js/mat-svt-spe.js', 'js/mat-svt-spe-plus.js', 'js/mat-trad-en-sante.js', 'js/mat-trad-es-sante.js', 'js/mat-trad-de-sante.js', 'js/mat-trad-en-ses.js', 'js/mat-trad-en-svt-spe.js', 'js/mat-trad-es-svt-spe.js', 'js/mat-trad-de-svt-spe.js', 'js/mat-trad-en-svt-premiere.js', 'js/mat-trad-es-svt-premiere.js', 'js/mat-trad-de-svt-premiere.js', 'js/mat-trad-es-ses.js', 'js/mat-trad-en-hggsp.js', 'js/mat-trad-es-hggsp.js', 'js/mat-trad-en-hlp.js', 'js/mat-trad-es-hlp.js', 'js/mat-trad-en-nsi.js', 'js/mat-trad-es-nsi.js', 'js/mat-trad-it-sante.js', 'js/mat-trad-pt-sante.js', 'js/mat-trad-it-geopol.js', 'js/mat-trad-it-humanites.js', 'js/mat-trad-it-informatique.js', 'js/mat-trad-pt-geopol.js', 'js/mat-trad-pt-humanites.js', 'js/mat-trad-pt-informatique.js', 'js/mat-anglais-sup.js', 'js/mat-sup-droit.js', 'js/mat-sup-medecine.js', 'js/mat-sup-astro.js', 'js/mat-philo-notions.js', 'js/vannes-cash.js', 'js/vannes-ironie.js', 'js/vannes-mots.js', 'js/offre.js', 'js/jeu.js', 'js/mod-base.js', 'js/mod-ligue.js', 'js/mod-saisons.js', 'js/mod-veille.js', 'js/mod-oral.js', 'js/mod-classe.js', 'js/mod-parrainage.js', 'js/mod-ia.js', 'js/mod-lecon.js', 'js/mod-devoirs.js', 'js/moteur-adaptatif.js', 'js/mod-adaptatif.js', 'js/mod-notes.js', 'js/mod-retro.js', 'js/mod-retro-plus.js', 'js/mod-trimestres.js', 'js/mod-revision.js', 'js/mod-documents.js', 'js/mod-ifsi.js', 'js/mod-avocat.js', 'js/mod-grandes-ecoles.js', 'js/mod-liens-specialites.js', 'js/mod-cahier.js', 'js/cours-fiches.js', 'js/cours-fiches-college.js', 'js/cours-fiches-lycee.js', 'js/cours-fiches-plus.js', 'js/cours-fiches-maths-college.js', 'js/cours-fiches-maths-lycee.js', 'js/cours-fiches-anglais.js', 'js/cours-fiches-en.js', 'js/cours-fiches-complements.js', 'js/cours-fiches-francais-programmes.js', 'js/cours-fiches-st2s.js', 'js/cours-fiches-histoire.js', 'js/cours-fiches-geo-emc.js', 'js/cours-fiches-svt.js', 'js/cours-fiches-svt-spe.js', 'js/cours-fiches-svt-premiere.js', 'js/cours-fiches-svt-spe-plus.js', 'js/cours-fiches-juriste.js', 'js/cours-fiches-espace-terre.js', 'js/cours-fiches-physique-spe.js', 'js/cours-fiches-si.js', 'js/cours-fiches-llcer.js', 'js/cours-fiches-medecine-clinique.js', 'js/cours-fiches-medecine.js', 'js/cours-fiches-infirmier.js', 'js/cours-fiches-banque.js', 'js/cours-fiches-droit.js', 'js/cours-fiches-philo.js', 'js/cours-fiches-astro-nasa.js', 'js/cours-fiches-anglais-inter.js', 'js/cours-fiches-pays.js', 'js/cours-fiches-pays-plus.js', 'js/cours-fiches-physique.js', 'js/cours-fiches-physique-seconde.js', 'js/cours-fiches-espagnol.js', 'js/cours-fiches-allemand.js', 'js/cours-fiches-arts.js', 'js/cours-fiches-eps.js', 'js/cours-fiches-arts-eps-college.js', 'js/cours-fiches-lca.js', 'js/cours-fiches-ses.js', 'js/cours-fiches-hggsp.js', 'js/cours-fiches-hlp.js', 'js/cours-fiches-nsi.js', 'js/cours-fiches-grandes-ecoles.js', 'js/cours-fiches-mathematicien-plus.js', 'js/cours-fiches-ens-sci.js', 'js/cours-fiches-svt-2nde-hlp.js', 'js/cours-fiches-ses-1re.js', 'js/cours-fiches-hggsp-plus.js', 'js/cours-fiches-lca-plus.js', 'js/cours-fiches-si-llcer-plus.js', 'js/mod-intensif.js', 'js/mod-grand-oral.js', 'js/corriges-ecrits.js', 'js/mod-copie.js', 'js/mod-st2s-sujets.js', 'js/mod-techno-sujets.js', 'js/mod-spe-sujets.js', 'js/mod-reecriture.js', 'js/mod-parcours-infirmier.js', 'js/mod-progression.js', 'js/examens-monde.js', 'js/mod-veille-programmes.js', 'js/systemes-scolaires.js', 'js/pays-commun.js', 'js/pays-italie.js', 'js/pays-espagne.js', 'js/pays-allemagne.js', 'js/pays-usa.js', 'js/pays-italie2.js', 'js/pays-espagne2.js', 'js/pays-allemagne2.js', 'js/pays-usa2.js', 'js/pays-portugal.js', 'js/pays-italie3.js', 'js/pays-espagne3.js', 'js/mod-parcours-pays.js', 'js/mod-section-internationale.js', 'js/gb-moteur.js', 'js/gb-maths.js', 'js/gb-english.js', 'js/gb-sciences.js', 'js/gb-humanites.js', 'js/gb-options.js', 'js/gb-plus.js', 'js/gb-programme.js', 'js/gb-programme-plus.js', 'js/gb-examens.js', 'js/gb-sats-reels.js', 'js/gb-options2.js', 'js/nasa.js', 'js/mat-trad-en-nasa.js', 'js/mat-trad-es-nasa.js', 'js/mat-histoire-pgm.js', 'js/mat-cours.js', 'js/mat-cours-francais.js', 'js/mat-cours-histoire.js', 'js/mat-cours-geo-emc.js', 'js/mat-cours-sciences.js', 'js/mat-cours-physique.js', 'js/mat-cours-lycee-lettres.js', 'js/mat-cours-lycee-sciences.js', 'js/mat-cours-specialites.js', 'js/mat-cours-college-fin.js', 'js/mat-techno.js', 'js/mat-cours-emc.js', 'js/mat-cpl-sciences.js', 'js/mat-cpl-lettres.js', 'js/mat-cpl-partiels.js', 'js/mat-langues-cpl.js', 'js/epreuves-dnb-techno.js', 'js/mat-arts-eps-lca.js', 'js/mat-arts-eps-college.js', 'js/mat-anglais-college-plus.js', 'js/mat-anglais-college-plus2.js', 'js/mat-anglais-college-fin.js', 'js/mat-langues-college-plus.js', 'js/mat-sciences-college-plus.js', 'js/mat-niveaux.js', 'js/mat-histoire-college-plus.js', 'js/mat-college-plus-final.js', 'js/mat-geo-emc-plus.js', 'js/mat-histoire-6-4-plus.js', 'js/mat-histoire-6-4-suite.js', 'js/mat-histoire-3e-plus.js', 'js/mat-svt-college-plus.js', 'js/mat-astro-plus.js', 'js/mat-physique-college-plus.js', 'js/mat-techno-college-plus.js', 'js/mat-francais-college-fin.js', 'js/mat-francais-programmes.js', 'js/mat-langues-lv2-fin.js', 'js/mat-geo-emc-fin.js', 'js/mat-sup-medecine-plus.js', 'js/mat-sup-medecine-plus2.js', 'js/mat-sup-infirmier.js', 'js/mat-sup-infirmier-2.js', 'js/mat-sup-avocat.js', 'js/mat-sup-droit-plus.js', 'js/mat-sup-droit-plus2.js', 'js/mat-sup-droit-plus3.js', 'js/mat-sup-anglais-nasa-fin.js', 'js/mat-philo-plus.js', 'js/mat-philo-plus2.js', 'js/mat-philo-plus3.js', 'js/mat-anglais-lycee-fin.js', 'js/mat-anglais-axes-2025.js', 'js/mat-anglais-6e5e-complements.js', 'js/mat-svt-lycee-fin.js', 'js/mat-physique-lycee-fin.js', 'js/mat-histoire-lycee-fin.js', 'js/mat-specialites-fin.js', 'js/mat-specialites-fin2.js', 'js/mat-langues-lycee-fin.js', 'js/mat-anglais-international.js', 'js/mat-anglais-international2.js', 'js/mat-anglais-international3.js', 'js/mat-anglais-international4.js', 'js/mat-anglais-international5.js', 'js/mat-francais-bac.js', 'js/mat-francais-bac-trad.js', 'js/mat-francais-bac-oeuvres.js', 'js/mat-philo-epreuves.js', 'js/mat-anglais-ecrire.js', 'js/mat-mathematicien.js', 'js/mat-mathematicien-plus.js', 'js/mat-experts-sciences.js', 'js/mat-experts-plus.js', 'js/mat-experts-plus2.js', 'js/mat-juriste.js', 'js/mat-astrophysicien.js', 'js/mat-geologue.js', 'js/mat-physique-spe-1re.js', 'js/mat-physique-spe-tle.js', 'js/mat-physique-spe.js', 'js/mat-si-1re.js', 'js/mat-si-tle.js', 'js/mat-si.js', 'js/mat-llcer-1re.js', 'js/mat-llcer-tle.js', 'js/mat-llcer.js', 'js/mat-grandes-ecoles.js', 'js/mat-ens-sci.js', 'js/mat-ens-sci-tle.js', 'js/mat-svt-2nde-plus.js', 'js/mat-hlp-1re-plus.js', 'js/mat-ses-1re-plus.js', 'js/mat-hggsp-plus.js', 'js/mat-lca-plus.js', 'js/mat-si-llcer-plus.js', 'js/mat-medecine-clinique-1.js', 'js/mat-medecine-clinique-2.js', 'js/mat-medecine-clinique.js', 'js/mat-infirmier-pratique-banques.js', 'js/mat-infirmier-pratique.js', 'js/mat-banque-banques.js', 'js/mat-banque.js', 'js/mat-trad-en-experts.js', 'js/mat-trad-en-niveaux2026.js', 'js/mat-trad-es-niveaux2026.js', 'js/mat-trad-de-niveaux2026.js', 'js/mat-trad-en-si-llcer.js', 'js/mat-trad-es-si-llcer.js', 'js/mat-trad-de-si-llcer.js', 'js/mat-noms.js', 'js/mat-noms-it-pt.js', 'js/mat-noms-grandes-ecoles.js', 'js/mat-noms-ens-sci.js', 'js/mat-trad-en-v1095.js', 'js/mat-trad-es-v1095.js', 'js/mat-trad-de-v1095.js', 'js/mat-trad-en-grandes-ecoles.js', 'js/mat-trad-es-grandes-ecoles.js', 'js/mat-trad-de-grandes-ecoles.js', 'js/mat-trad-en-arts-eps-college.js', 'js/mat-trad-es-arts-eps-college.js', 'js/mat-trad-de-arts-eps-college.js', 'js/mat-trad-en-svt2-hlp1.js', 'js/mat-trad-es-svt2-hlp1.js', 'js/mat-trad-de-svt2-hlp1.js', 'js/mat-trad-en-ses1.js', 'js/mat-trad-es-ses1.js', 'js/mat-trad-de-ses1.js', 'js/mat-trad-en-hggsp-plus.js', 'js/mat-trad-es-hggsp-plus.js', 'js/mat-trad-de-hggsp-plus.js', 'js/mat-trad-en-lca-plus.js', 'js/mat-trad-es-lca-plus.js', 'js/mat-trad-de-lca-plus.js', 'js/mat-trad-en-si-llcer-plus.js', 'js/mat-trad-es-si-llcer-plus.js', 'js/mat-trad-de-si-llcer-plus.js', 'js/mat-physique-seconde.js', 'js/mat-espagnol-lycee.js', 'js/mat-allemand-lycee.js', 'js/mat-arts-lycee.js', 'js/mat-arts-lycee-trad.js', 'js/mat-eps-lycee.js', 'js/mat-eps-lycee-trad.js', 'js/mat-lca-lycee.js', 'js/mat-lca-lycee-trad.js', 'js/mat-trad-de-arts-eps-lca.js', 'js/mat-trad-it-arts-eps-lca.js', 'js/mat-trad-pt-arts-eps-lca.js', 'js/mat-trad-de-nasa.js', 'js/mat-trad-it-nasa.js', 'js/mat-trad-pt-nasa.js', 'js/mat-trad-es-experts.js', 'js/mat-trad-de-experts.js', 'js/mat-trad-it-experts.js', 'js/mat-trad-pt-experts.js', 'js/mat-trad-de-medecine.js', 'js/mat-trad-it-medecine.js', 'js/mat-trad-pt-medecine.js', 'js/mat-trad-de-droit.js', 'js/mat-trad-de-specialites.js', 'js/mat-trad-it-droit.js', 'js/mat-trad-pt-droit.js', 'js/mat-trad-it-niveaux2026.js', 'js/mat-trad-it-si-llcer.js', 'js/mat-trad-pt-niveaux2026.js', 'js/mat-trad-pt-si-llcer.js', 'js/mat-trad-it-v1095.js', 'js/mat-trad-pt-v1095.js', 'js/mat-trad-it-grandes-ecoles.js', 'js/mat-trad-pt-grandes-ecoles.js', 'js/mat-trad-it-arts-eps-college.js', 'js/mat-trad-it-svt2-hlp1.js', 'js/mat-trad-it-ses1.js', 'js/mat-trad-pt-arts-eps-college.js', 'js/mat-trad-pt-svt2-hlp1.js', 'js/mat-trad-pt-ses1.js', 'js/mat-trad-it-hggsp-plus.js', 'js/mat-trad-pt-hggsp-plus.js', 'js/mat-trad-it-lca-plus.js', 'js/mat-trad-pt-lca-plus.js', 'js/mat-trad-it-si-llcer-plus.js', 'js/mat-trad-pt-si-llcer-plus.js', 'js/mat-histoire-3e-programme.js', 'js/mat-histoire-5e4e-programme.js', 'js/mat-geo-programme.js', 'js/mat-emc-lycee.js', 'js/mat-histoire-niveaux.js', 'js/mat-niveaux-revus-2026.js', 'js/themes.js', 'js/mod-angleterre.js', 'js/mod-programmes.js']) w.eval(lire(f));
+  for(const f of ['js/donnees.js', 'js/voix.js', 'js/phrases-enregistrees.js', 'js/textes.js', 'js/textes-plus.js', 'js/textes-ecrans.js', 'js/verrous.js', 'js/textes-offre.js', 'js/textes-sante.js', 'js/copies-locales.js', 'js/textes-examens.js', 'js/articulation.js', 'js/genres.js', 'js/confusions.js', 'js/vannes.js', 'js/pieges.js', 'js/anglais.js', 'js/clash.js', 'js/histoires.js', 'js/blagues-en.js', 'js/parcours.js', 'js/rigolade.js', 'js/clash-plus.js', 'js/salon.js', 'js/juge.js', 'js/vannes-libres.js', 'js/figures.js', 'js/figures-questions.js', 'js/maths-en.js', 'js/maths-es.js', 'js/maths-de.js', 'js/maths-it.js', 'js/maths-pt.js', 'js/maths.js', 'js/maths-2026-5e.js', 'js/maths-2026-2nde.js', 'js/maths-2026-1re.js', 'js/maths-2026-autres.js', 'js/maths-2026-college.js', 'js/maths-2026-complements.js', 'js/sciences-en.js', 'js/sciences-es.js', 'js/sciences-de.js', 'js/sciences-it.js', 'js/sciences-pt.js', 'js/sciences.js', 'js/sciences-plus.js', 'js/trash-talk.js', 'js/plumo-vivant.js', 'js/vannes-arrogantes.js', 'js/vannes-fraiches.js', 'js/bande-images.js', 'js/bande-plumo.js', 'js/achats.js', 'js/rappels.js', 'js/epreuves.js', 'js/epreuves-spe.js', 'js/epreuves-plus.js', 'js/epreuves-oraux.js', 'js/epreuves-pro.js', 'js/matieres.js', 'js/mat-trad-es.js', 'js/mat-trad-en.js', 'js/mat-trad-en-sciences.js', 'js/mat-trad-en-sup.js', 'js/mat-trad-en-langues.js', 'js/mat-trad-en-francais.js', 'js/mat-trad-communs.js', 'js/mat-trad-es-sciences.js', 'js/mat-trad-es-sup.js', 'js/mat-trad-es-specialites.js', 'js/mat-trad-es-allemand.js', 'js/mat-trad-es-francais.js', 'js/mat-trad-de-histoire.js', 'js/mat-trad-de-sciences.js', 'js/mat-trad-it-svt.js', 'js/mat-trad-it-svt-premiere.js', 'js/mat-trad-it-svt-spe.js', 'js/mat-trad-pt-svt.js', 'js/mat-trad-pt-svt-premiere.js', 'js/mat-trad-pt-svt-spe.js', 'js/mat-trad-it-physique.js', 'js/mat-trad-pt-physique.js', 'js/mat-trad-it-techno.js', 'js/mat-trad-pt-techno.js', 'js/mat-trad-it-histoire.js', 'js/mat-trad-it-lycee.js', 'js/mat-trad-pt-histoire.js', 'js/mat-trad-pt-lycee.js', 'js/mat-trad-it-sup.js', 'js/mat-trad-pt-sup.js', 'js/mat-francais.js', 'js/mat-histoire.js', 'js/mat-histoire-sgm.js', 'js/mat-svt-pc.js', 'js/mat-sup.js', 'js/mat-anglais.js', 'js/mat-renfort.js', 'js/mat-langues.js', 'js/mat-specialites.js', 'js/mat-st2s.js', 'js/mat-st2s-tle.js', 'js/mat-st2s-expert.js', 'js/mat-st2s-pcs-plus.js', 'js/mat-ses-programme.js', 'js/mat-hggsp-programme.js', 'js/mat-hlp-programme.js', 'js/mat-nsi-programme.js', 'js/mat-nsi-premiere.js', 'js/mat-svt-programme.js', 'js/mat-svt-premiere.js', 'js/mat-svt-spe.js', 'js/mat-svt-spe-plus.js', 'js/mat-trad-en-sante.js', 'js/mat-trad-es-sante.js', 'js/mat-trad-de-sante.js', 'js/mat-trad-en-ses.js', 'js/mat-trad-en-svt-spe.js', 'js/mat-trad-es-svt-spe.js', 'js/mat-trad-de-svt-spe.js', 'js/mat-trad-en-svt-premiere.js', 'js/mat-trad-es-svt-premiere.js', 'js/mat-trad-de-svt-premiere.js', 'js/mat-trad-es-ses.js', 'js/mat-trad-en-hggsp.js', 'js/mat-trad-es-hggsp.js', 'js/mat-trad-en-hlp.js', 'js/mat-trad-es-hlp.js', 'js/mat-trad-en-nsi.js', 'js/mat-trad-es-nsi.js', 'js/mat-trad-it-sante.js', 'js/mat-trad-pt-sante.js', 'js/mat-trad-it-geopol.js', 'js/mat-trad-it-humanites.js', 'js/mat-trad-it-informatique.js', 'js/mat-trad-pt-geopol.js', 'js/mat-trad-pt-humanites.js', 'js/mat-trad-pt-informatique.js', 'js/mat-anglais-sup.js', 'js/mat-sup-droit.js', 'js/mat-sup-medecine.js', 'js/mat-sup-astro.js', 'js/mat-philo-notions.js', 'js/vannes-cash.js', 'js/vannes-ironie.js', 'js/vannes-mots.js', 'js/offre.js', 'js/jeu.js', 'js/mod-base.js', 'js/mod-ligue.js', 'js/mod-saisons.js', 'js/mod-veille.js', 'js/mod-oral.js', 'js/mod-classe.js', 'js/mod-parrainage.js', 'js/mod-ia.js', 'js/mod-lecon.js', 'js/mod-devoirs.js', 'js/moteur-adaptatif.js', 'js/mod-adaptatif.js', 'js/mod-notes.js', 'js/mod-retro.js', 'js/mod-retro-plus.js', 'js/mod-trimestres.js', 'js/mod-revision.js', 'js/mod-documents.js', 'js/mod-ifsi.js', 'js/mod-avocat.js', 'js/mod-grandes-ecoles.js', 'js/mod-liens-specialites.js', 'js/mod-cahier.js', 'js/cours-fiches.js', 'js/cours-fiches-college.js', 'js/cours-fiches-lycee.js', 'js/cours-fiches-plus.js', 'js/cours-fiches-maths-college.js', 'js/cours-fiches-maths-lycee.js', 'js/cours-fiches-anglais.js', 'js/cours-fiches-en.js', 'js/cours-fiches-complements.js', 'js/cours-fiches-francais-programmes.js', 'js/cours-fiches-st2s.js', 'js/cours-fiches-histoire.js', 'js/cours-fiches-geo-emc.js', 'js/cours-fiches-svt.js', 'js/cours-fiches-svt-spe.js', 'js/cours-fiches-svt-premiere.js', 'js/cours-fiches-svt-spe-plus.js', 'js/cours-fiches-juriste.js', 'js/cours-fiches-espace-terre.js', 'js/cours-fiches-physique-spe.js', 'js/cours-fiches-si.js', 'js/cours-fiches-llcer.js', 'js/cours-fiches-medecine-clinique.js', 'js/cours-fiches-medecine-clinique-plus.js', 'js/cours-fiches-techno-2024.js', 'js/cours-fiches-arts-college-2.js', 'js/cours-fiches-eps-college-2.js', 'js/cours-fiches-medecine.js', 'js/cours-fiches-infirmier.js', 'js/cours-fiches-banque.js', 'js/cours-fiches-droit.js', 'js/cours-fiches-philo.js', 'js/cours-fiches-astro-nasa.js', 'js/cours-fiches-anglais-inter.js', 'js/cours-fiches-anglais-inter-plus.js', 'js/cours-fiches-pays.js', 'js/cours-fiches-pays-plus.js', 'js/cours-fiches-physique.js', 'js/cours-fiches-physique-seconde.js', 'js/cours-fiches-espagnol.js', 'js/cours-fiches-allemand.js', 'js/cours-fiches-arts.js', 'js/cours-fiches-eps.js', 'js/cours-fiches-arts-eps-college.js', 'js/cours-fiches-lca.js', 'js/cours-fiches-ses.js', 'js/cours-fiches-hggsp.js', 'js/cours-fiches-hlp.js', 'js/cours-fiches-nsi.js', 'js/cours-fiches-grandes-ecoles.js', 'js/cours-fiches-mathematicien-plus.js', 'js/cours-fiches-ens-sci.js', 'js/cours-fiches-svt-2nde-hlp.js', 'js/cours-fiches-ses-1re.js', 'js/cours-fiches-hggsp-plus.js', 'js/cours-fiches-lca-plus.js', 'js/cours-fiches-si-llcer-plus.js', 'js/cours-fiches-llcer-espagnol.js', 'js/cours-fiches-llcer-allemand.js', 'js/mod-intensif.js', 'js/mod-grand-oral.js', 'js/corriges-ecrits.js', 'js/mod-copie.js', 'js/mod-st2s-sujets.js', 'js/mod-techno-sujets.js', 'js/mod-spe-sujets.js', 'js/mod-reecriture.js', 'js/mod-parcours-infirmier.js', 'js/mod-progression.js', 'js/examens-monde.js', 'js/mod-veille-programmes.js', 'js/systemes-scolaires.js', 'js/pays-commun.js', 'js/pays-italie.js', 'js/pays-espagne.js', 'js/pays-allemagne.js', 'js/pays-usa.js', 'js/pays-italie2.js', 'js/pays-espagne2.js', 'js/pays-allemagne2.js', 'js/pays-usa2.js', 'js/pays-portugal.js', 'js/pays-italie3.js', 'js/pays-espagne3.js', 'js/mod-parcours-pays.js', 'js/mod-section-internationale.js', 'js/gb-moteur.js', 'js/gb-maths.js', 'js/gb-english.js', 'js/gb-sciences.js', 'js/gb-humanites.js', 'js/gb-options.js', 'js/gb-plus.js', 'js/gb-programme.js', 'js/gb-programme-plus.js', 'js/gb-examens.js', 'js/gb-sats-reels.js', 'js/gb-options2.js', 'js/nasa.js', 'js/mat-trad-en-nasa.js', 'js/mat-trad-es-nasa.js', 'js/mat-histoire-pgm.js', 'js/mat-cours.js', 'js/mat-cours-francais.js', 'js/mat-cours-histoire.js', 'js/mat-cours-geo-emc.js', 'js/mat-cours-sciences.js', 'js/mat-cours-physique.js', 'js/mat-cours-lycee-lettres.js', 'js/mat-cours-lycee-sciences.js', 'js/mat-cours-specialites.js', 'js/mat-cours-college-fin.js', 'js/mat-techno.js', 'js/mat-cours-emc.js', 'js/mat-cpl-sciences.js', 'js/mat-cpl-lettres.js', 'js/mat-cpl-partiels.js', 'js/mat-langues-cpl.js', 'js/epreuves-dnb-techno.js', 'js/mat-arts-eps-lca.js', 'js/mat-arts-eps-college.js', 'js/mat-arts-college-2.js', 'js/mat-eps-college-2.js', 'js/mat-anglais-college-plus.js', 'js/mat-anglais-college-plus2.js', 'js/mat-anglais-college-fin.js', 'js/mat-langues-college-plus.js', 'js/mat-sciences-college-plus.js', 'js/mat-niveaux.js', 'js/mat-histoire-college-plus.js', 'js/mat-college-plus-final.js', 'js/mat-geo-emc-plus.js', 'js/mat-histoire-6-4-plus.js', 'js/mat-histoire-6-4-suite.js', 'js/mat-histoire-3e-plus.js', 'js/mat-svt-college-plus.js', 'js/mat-astro-plus.js', 'js/mat-physique-college-plus.js', 'js/mat-techno-college-plus.js', 'js/mat-francais-college-fin.js', 'js/mat-francais-programmes.js', 'js/mat-langues-lv2-fin.js', 'js/mat-geo-emc-fin.js', 'js/mat-sup-medecine-plus.js', 'js/mat-sup-medecine-plus2.js', 'js/mat-sup-infirmier.js', 'js/mat-sup-infirmier-2.js', 'js/mat-sup-avocat.js', 'js/mat-sup-droit-plus.js', 'js/mat-sup-droit-plus2.js', 'js/mat-sup-droit-plus3.js', 'js/mat-sup-anglais-nasa-fin.js', 'js/mat-philo-plus.js', 'js/mat-philo-plus2.js', 'js/mat-philo-plus3.js', 'js/mat-anglais-lycee-fin.js', 'js/mat-anglais-axes-2025.js', 'js/mat-anglais-6e5e-complements.js', 'js/mat-svt-lycee-fin.js', 'js/mat-physique-lycee-fin.js', 'js/mat-histoire-lycee-fin.js', 'js/mat-specialites-fin.js', 'js/mat-specialites-fin2.js', 'js/mat-langues-lycee-fin.js', 'js/mat-anglais-international.js', 'js/mat-anglais-international2.js', 'js/mat-anglais-international3.js', 'js/mat-anglais-international4.js', 'js/mat-anglais-international5.js', 'js/mat-anglais-international6.js', 'js/mat-francais-bac.js', 'js/mat-francais-bac-trad.js', 'js/mat-francais-bac-oeuvres.js', 'js/mat-philo-epreuves.js', 'js/mat-anglais-ecrire.js', 'js/mat-mathematicien.js', 'js/mat-mathematicien-plus.js', 'js/mat-experts-sciences.js', 'js/mat-experts-plus.js', 'js/mat-experts-plus2.js', 'js/mat-juriste.js', 'js/mat-astrophysicien.js', 'js/mat-geologue.js', 'js/mat-physique-spe-1re.js', 'js/mat-physique-spe-tle.js', 'js/mat-physique-spe.js', 'js/mat-si-1re.js', 'js/mat-si-tle.js', 'js/mat-si.js', 'js/mat-llcer-1re.js', 'js/mat-llcer-tle.js', 'js/mat-llcer.js', 'js/mat-grandes-ecoles.js', 'js/mat-ens-sci.js', 'js/mat-ens-sci-tle.js', 'js/mat-svt-2nde-plus.js', 'js/mat-hlp-1re-plus.js', 'js/mat-ses-1re-plus.js', 'js/mat-hggsp-plus.js', 'js/mat-lca-plus.js', 'js/mat-si-llcer-plus.js', 'js/mat-llcer-espagnol.js', 'js/mat-llcer-allemand.js', 'js/mat-medecine-clinique-1.js', 'js/mat-medecine-clinique-2.js', 'js/mat-medecine-clinique-3.js', 'js/mat-techno-programme-2024.js', 'js/mat-medecine-clinique.js', 'js/mat-infirmier-pratique-banques.js', 'js/mat-infirmier-pratique.js', 'js/mat-banque-banques.js', 'js/mat-banque.js', 'js/mat-trad-en-experts.js', 'js/mat-trad-en-niveaux2026.js', 'js/mat-trad-es-niveaux2026.js', 'js/mat-trad-de-niveaux2026.js', 'js/mat-trad-en-si-llcer.js', 'js/mat-trad-es-si-llcer.js', 'js/mat-trad-de-si-llcer.js', 'js/mat-noms.js', 'js/mat-noms-it-pt.js', 'js/mat-noms-grandes-ecoles.js', 'js/mat-noms-ens-sci.js', 'js/mat-trad-en-v1095.js', 'js/mat-trad-es-v1095.js', 'js/mat-trad-de-v1095.js', 'js/mat-trad-en-grandes-ecoles.js', 'js/mat-trad-es-grandes-ecoles.js', 'js/mat-trad-de-grandes-ecoles.js', 'js/mat-trad-en-arts-eps-college.js', 'js/mat-trad-es-arts-eps-college.js', 'js/mat-trad-de-arts-eps-college.js', 'js/mat-trad-en-svt2-hlp1.js', 'js/mat-trad-es-svt2-hlp1.js', 'js/mat-trad-de-svt2-hlp1.js', 'js/mat-trad-en-ses1.js', 'js/mat-trad-es-ses1.js', 'js/mat-trad-de-ses1.js', 'js/mat-trad-en-hggsp-plus.js', 'js/mat-trad-es-hggsp-plus.js', 'js/mat-trad-de-hggsp-plus.js', 'js/mat-trad-en-lca-plus.js', 'js/mat-trad-es-lca-plus.js', 'js/mat-trad-de-lca-plus.js', 'js/mat-trad-en-si-llcer-plus.js', 'js/mat-trad-es-si-llcer-plus.js', 'js/mat-trad-de-si-llcer-plus.js', 'js/mat-trad-en-llcer-es.js', 'js/mat-trad-es-llcer-es.js', 'js/mat-trad-de-llcer-es.js', 'js/mat-trad-en-llcer-de.js', 'js/mat-trad-es-llcer-de.js', 'js/mat-trad-de-llcer-de.js', 'js/mat-trad-en-clinique-plus.js', 'js/mat-trad-es-clinique-plus.js', 'js/mat-trad-de-clinique-plus.js', 'js/mat-trad-en-techno-2024.js', 'js/mat-trad-es-techno-2024.js', 'js/mat-trad-de-techno-2024.js', 'js/mat-trad-en-arts-college-2.js', 'js/mat-trad-es-arts-college-2.js', 'js/mat-trad-de-arts-college-2.js', 'js/mat-trad-en-eps-college-2.js', 'js/mat-trad-es-eps-college-2.js', 'js/mat-trad-de-eps-college-2.js', 'js/mat-physique-seconde.js', 'js/mat-espagnol-lycee.js', 'js/mat-allemand-lycee.js', 'js/mat-arts-lycee.js', 'js/mat-arts-lycee-trad.js', 'js/mat-eps-lycee.js', 'js/mat-eps-lycee-trad.js', 'js/mat-lca-lycee.js', 'js/mat-lca-lycee-trad.js', 'js/mat-trad-de-arts-eps-lca.js', 'js/mat-trad-it-arts-eps-lca.js', 'js/mat-trad-pt-arts-eps-lca.js', 'js/mat-trad-de-nasa.js', 'js/mat-trad-it-nasa.js', 'js/mat-trad-pt-nasa.js', 'js/mat-trad-es-experts.js', 'js/mat-trad-de-experts.js', 'js/mat-trad-it-experts.js', 'js/mat-trad-pt-experts.js', 'js/mat-trad-de-medecine.js', 'js/mat-trad-it-medecine.js', 'js/mat-trad-pt-medecine.js', 'js/mat-trad-de-droit.js', 'js/mat-trad-de-specialites.js', 'js/mat-trad-it-droit.js', 'js/mat-trad-pt-droit.js', 'js/mat-trad-it-niveaux2026.js', 'js/mat-trad-it-si-llcer.js', 'js/mat-trad-pt-niveaux2026.js', 'js/mat-trad-pt-si-llcer.js', 'js/mat-trad-it-v1095.js', 'js/mat-trad-pt-v1095.js', 'js/mat-trad-it-grandes-ecoles.js', 'js/mat-trad-pt-grandes-ecoles.js', 'js/mat-trad-it-arts-eps-college.js', 'js/mat-trad-it-svt2-hlp1.js', 'js/mat-trad-it-ses1.js', 'js/mat-trad-pt-arts-eps-college.js', 'js/mat-trad-pt-svt2-hlp1.js', 'js/mat-trad-pt-ses1.js', 'js/mat-trad-it-hggsp-plus.js', 'js/mat-trad-pt-hggsp-plus.js', 'js/mat-trad-it-lca-plus.js', 'js/mat-trad-pt-lca-plus.js', 'js/mat-trad-it-si-llcer-plus.js', 'js/mat-trad-pt-si-llcer-plus.js', 'js/mat-trad-it-llcer-es.js', 'js/mat-trad-pt-llcer-es.js', 'js/mat-trad-it-llcer-de.js', 'js/mat-trad-pt-llcer-de.js', 'js/mat-trad-it-clinique-plus.js', 'js/mat-trad-it-techno-2024.js', 'js/mat-trad-it-arts-college-2.js', 'js/mat-trad-it-eps-college-2.js', 'js/mat-trad-pt-clinique-plus.js', 'js/mat-trad-pt-techno-2024.js', 'js/mat-trad-pt-arts-college-2.js', 'js/mat-trad-pt-eps-college-2.js', 'js/mat-histoire-3e-programme.js', 'js/mat-histoire-5e4e-programme.js', 'js/mat-geo-programme.js', 'js/mat-emc-lycee.js', 'js/mat-histoire-niveaux.js', 'js/mat-niveaux-revus-2026.js', 'js/themes.js', 'js/mod-angleterre.js', 'js/mod-programmes.js']) w.eval(lire(f));
   FENETRES.push(w);
   return w;
 }
@@ -94,6 +94,19 @@ await test('affichage : majuscules de la banque adoucies, allemand et turc respe
 console.log('Le jeu');
 const etat = w => JSON.parse(w.localStorage.getItem('amidesmots:v2'));
 const attendre = ms => new Promise(r => setTimeout(r, ms));
+// v11.9 : l'Espace parents s'ouvre avec un mot de passe (PBKDF2, asynchrone).
+const MDP_PARENT = 'Parent-test-2026';
+// v12.1 : chapitres de médecine clinique ajoutés après le lot 2026 (comptés à part) ; les leçons IFSI déplacées portent c.src.
+const V121 = ['hemato-onco', 'dermato', 'orl-ophtalmo', 'rhumato-ortho', 'urgences-rea', 'geriatrie'];
+async function attendreQue(f, ms = 8000){ const t0 = Date.now(); while(!f()){ if(Date.now() - t0 > ms) throw new Error('délai dépassé'); await attendre(15); } }
+async function entrerParents(w){
+  const d = w.document, b = d.createElement('button'); b.dataset.a = 'parents'; d.body.appendChild(b); b.click(); b.remove();
+  if(d.getElementById('mdp-parent2')){ d.getElementById('mdp-parent').value = MDP_PARENT; d.getElementById('mdp-parent2').value = MDP_PARENT; clic(w, '[data-a="parents-creer"]');
+    await attendreQue(() => d.querySelector('[data-a="parents-code-note"]')); clic(w, '[data-a="parents-code-note"]'); }
+  else if(d.getElementById('porte-parents')){ const [a, b] = d.querySelector('main').textContent.match(/(\d+) × (\d+)/).slice(1).map(Number); d.getElementById('porte-parents').value = String(a * b); clic(w, '[data-a="parents-ouvrir"]'); }
+  else if(d.getElementById('mdp-parent-entree')){ d.getElementById('mdp-parent-entree').value = MDP_PARENT; clic(w, '[data-a="parents-ouvrir"]'); }
+  await attendreQue(() => d.querySelector('.parents'));
+}
 await test('accueil → thèmes → jeu « écoute et trouve » : 4 images, la bonne parmi elles', () => {
   const w = page(); const d = w.document;
   assert.match(d.querySelector('h1').textContent, /Ami des mots/);
@@ -213,7 +226,7 @@ await test('plusieurs joueurs : chacun sa progression ; « Qui joue ? » au lanc
   const E = etat(w);
   assert.deepStrictEqual(E.joueurs.map(j => j.nom), ['Léa', 'Papi']);
   assert.strictEqual(E.joueurs[0].plumes, 12); assert.strictEqual(E.joueurs[1].plumes, 0);
-  const w2 = page(undefined, undefined, x => x.localStorage.setItem('amidesmots:v2', JSON.stringify(E)));
+  const w2 = page(undefined, { MODE_PAYANT:true, CLE_PUBLIQUE:null, JOUEURS_GRATUITS:6 }, x => x.localStorage.setItem('amidesmots:v2', JSON.stringify(E)));
   assert.match(w2.document.querySelector('h2').textContent, /Qui joue/);
   assert.strictEqual(w2.document.querySelectorAll('[data-a="choisir-joueur"]').length, 2);
 });
@@ -618,7 +631,7 @@ await test('vannes : souvenirs, personnages du village, « pas drôle » respect
   A.J().pasDrole = V.fr.cameos.slice(1); const restes = new Set(); for(let k = 0; k < 400; k++){ const b = A.blague('🐶', '🐱'); if(/Paco|Mina|Professor/.test(b)) restes.add(b); }
   for(const b of restes) assert.ok(b.startsWith('Paco renifle'), b);
 });
-await test('coin anglais 2 : parcours, révision du jour, histoire, répéter, invente ta vanne, espace parents', () => {
+await test('coin anglais 2 : parcours, révision du jour, histoire, répéter, invente ta vanne, espace parents', async () => {
   const w = page(); const d = w.document, A = w.AmiDesMots; A.base.ui = 'fr'; A.base.cible = 'en'; A.accueil();
   clic(w, '[data-a="anglais"]');
   assert.ok(d.querySelector('.carte-parcours') && d.querySelector('.carte-revision') && d.querySelector('.blague-jour'));
@@ -676,7 +689,7 @@ await test('défi entre potes : lien codé (graine, score, pseudo), mêmes quest
   assert.notDeepStrictEqual(q1.map(q => q.id), q3.map(q => q.id)); assert.strictEqual(new Set(q1.map(q => q.id)).size, 8);
   for(const q of q1) assert.ok(q.bon && q.faux.length >= 1 && q.consigne);
   // Le lien ouvre l'écran du défi reçu
-  const w2 = page(undefined, undefined, x => x.history.replaceState(null, '', '/?defi=' + c)); assert.match(w2.document.querySelector('main').textContent, /Léo img srcx te défie/);
+  const w2 = page(undefined, { MODE_PAYANT:true, CLE_PUBLIQUE:null, JOUEURS_GRATUITS:6 }, x => x.history.replaceState(null, '', '/?defi=' + c)); assert.match(w2.document.querySelector('main').textContent, /Léo img srcx te défie/);
   assert.ok(!w2.document.querySelector('main img[src="x"]'));
 });
 await test('salon en direct : filtre des messages, codes, points ; publics = réactions seulement', () => {
@@ -748,10 +761,9 @@ await test('juge de vannes : refuse ce qui vise la personne, laisse passer les v
   let sc = {}; sc = J.noter(sc, 'A', 2); sc = J.noter(sc, 'A', 2); assert.strictEqual(J.poids(sc, 'A'), 4);
   sc = J.noter(sc, 'B', -3); assert.ok(J.retiree(sc, 'B') && J.poids(sc, 'B') === 0);
 });
-await test('juge de vannes en jeu : vanne de famille refusée, « pas drôle » retire, « je la garde » favorise', () => {
+await test('juge de vannes en jeu : vanne de famille refusée, « pas drôle » retire, « je la garde » favorise', async () => {
   const w = page(); const d = w.document, A = w.AmiDesMots; A.base.ui = 'fr'; A.base.cible = 'en'; A.accueil();
-  clic(w, '[data-a="anglais"]'); clic(w, '[data-a="parents"]'); const [a, b] = d.querySelector('main').textContent.match(/(\d) × (\d)/).slice(1).map(Number);
-  d.querySelector('#porte-parents').value = String(a * b); clic(w, '[data-a="parents-ouvrir"]');
+  clic(w, '[data-a="anglais"]'); await entrerParents(w);
   d.querySelector('#vanne-famille').value = 'Tu es vraiment nul !'; clic(w, '[data-a="vanne-famille-ajout"]');
   assert.match(d.querySelector('main').textContent, /Plumo refuse cette vanne \(vise la personne\)/); assert.strictEqual((A.J().vannesFamille || []).length, 0);
   d.querySelector('#vanne-famille').value = '« {f} » ? Même Paco aurait trouvé « {j} » !'; clic(w, '[data-a="vanne-famille-ajout"]');
@@ -1201,7 +1213,7 @@ await test('aucune promesse de santé, aucun traceur ; un seul envoi : le code d
   assert.ok(!/rééduc|thérap|aphasi|AVC|guérir|soigne(?!\s+rien)|Alzheimer/i.test(tout.replace(/il ne soigne rien/g, '')), 'promesse de santé');
   const J = lire('js/jeu.js');
   assert.ok(!/google-analytics|gtag|fbq|matomo|sendBeacon|XMLHttpRequest/.test(J));
-  assert.strictEqual((J.match(/fetch\(/g) || []).length, 9, 'neuf fetch : solde de plumes (code AMI seulement), fréquentation anonyme (type d’événement et plateforme seulement), vérification du code, vannes IA (Plus), vannes en direct (serveur configuré), carte des programmes de maths, offre signée (rien n’est envoyé), tri des vannes ajoutées (texte de la vanne seulement), code cadeau (code AMI + code cadeau)');
+  assert.strictEqual((J.match(/fetch\(/g) || []).length, 10, 'dix fetch (v12.0 : + paiement PayPal ou Mollie, code AMI + moyen + formule seulement) : solde de plumes (code AMI seulement), fréquentation anonyme (type d’événement et plateforme seulement), vérification du code, vannes IA (Plus), vannes en direct (serveur configuré), carte des programmes de maths, offre signée (rien n’est envoyé), tri des vannes ajoutées (texte de la vanne seulement), code cadeau (code AMI + code cadeau)');
   assert.match(J, /body:JSON\.stringify\(\{ code:base\.abo\.code, cadeau \}\)/);
   assert.match(J, /fetch\(CONFIG\.API_VANNE_JUGE, \{ method:'POST', cache:'no-store', headers:\{ 'Content-Type':'application\/json' \}, body:JSON\.stringify\(\{ fr, en, \.\.\.codePlumes\(\) \}\) \}\)/);
   // v5.99 : le code n'accompagne la vanne que si les plumes sont allumées dans l'admin.
@@ -1227,11 +1239,11 @@ await test('vannes proposées par l’IA : Plus seulement, le juge trie, un adul
   const cfg = { MODE_PAYANT:true, API_ABONNEMENT:'https://x.supabase.co/functions/v1/ami-abonnement', API_VANNES:'https://x.supabase.co/functions/v1/ami-vannes', CLE_PUBLIQUE:publique };
   const w = page(undefined, cfg), d = w.document, A = w.AmiDesMots; A.base.ui = 'fr'; A.base.cible = 'en';
   await w.AmiDesMotsPret;
-  const parents = () => { A.accueil(); clic(w, '[data-a="anglais"]'); clic(w, '[data-a="parents"]'); const [a, b] = d.querySelector('main').textContent.match(/(\d) × (\d)/).slice(1).map(Number); d.querySelector('#porte-parents').value = String(a * b); clic(w, '[data-a="parents-ouvrir"]'); };
-  parents(); assert.ok(!d.querySelector('[data-a="vannes-ia"]'), 'sans Plus : pas de bouton'); assert.match(d.querySelector('main').textContent, /Avec Plus, Plumo peut vous proposer/);
+  const parents = async () => { A.accueil(); clic(w, '[data-a="anglais"]'); await entrerParents(w); };
+  await parents(); assert.ok(!d.querySelector('[data-a="vannes-ia"]'), 'sans Plus : pas de bouton'); assert.match(d.querySelector('main').textContent, /Avec Plus, Plumo peut vous proposer/);
   w.__reponse = { actif:true, fin, jeton:await jeton('AMI-ABCD-EFGH-JKMN', fin) };
   A.ecranPlus(); d.getElementById('code').value = 'AMI-ABCD-EFGH-JKMN'; d.getElementById('form-code').dispatchEvent(new w.Event('submit', { cancelable:true })); await attendre(80);
-  assert.ok(A.plus()); parents();
+  assert.ok(A.plus()); await parents();
   const avant = (A.etat.vannesFamille || []).length;
   // Le « serveur » renvoie 3 bonnes vannes et 2 mauvaises : le juge retire les mauvaises avant qu'un adulte les voie.
   w.__fetch.length = 0; let corps = null; const f0 = w.fetch; w.fetch = async (u, o) => { corps = o && o.body; return f0(u, o); };
@@ -1341,7 +1353,7 @@ await test('coin maths : niveaux, Prof Pi vanne à l’erreur, progrès gardés,
   for(let i = 0; i < 8; i++){ clic(w, '.piege-opt'); clic(w, '[data-a="qz-suivant"]'); }
   const lien = d.querySelector('#lien-defi').value, code = new URL(lien).searchParams.get('defi');
   assert.strictEqual(w.RIGOLADE.lireDefi(code).m, '3e');
-  const w2 = page(undefined, undefined, x => x.history.replaceState(null, '', '/?defi=' + code));
+  const w2 = page(undefined, { MODE_PAYANT:true, CLE_PUBLIQUE:null, JOUEURS_GRATUITS:6 }, x => x.history.replaceState(null, '', '/?defi=' + code));
   clic(w2, '[data-a="defi-relever"]'); assert.match(w2.document.querySelector('.piege-cat').textContent, /maths 3e/);
 });
 await test('labo des sciences : 4 thèmes, clash à l’erreur, explication, faits uniques', () => {
@@ -1428,12 +1440,12 @@ await test('battle : Plumo contre-attaque quand on rate, le public s’enflamme 
   assert.match(d.querySelector('#battle-retour').textContent, /Série de 2/); assert.ok(d.querySelector('main.finale'), 'la dernière manche est la finale');
 });
 console.log('Coin admin : gratuit ou Plus');
-await test('offre.js ouvre tout l’univers : thèmes, jeux, six joueurs et coins', () => {
+await test('offre.js : payant éteint (tout l’univers ouvert pendant les tests) ; répartition par défaut prête (v12.0 : 2 profils, examens, experts et salon dans Plus)', () => {
   const w = page(undefined, null); const C = w.AmiDesMots.CONFIG;
   assert.strictEqual(C.MODE_PAYANT, false);
   assert.strictEqual(C.THEMES_GRATUITS.length, 8);
-  assert.strictEqual(C.JOUEURS_GRATUITS, 6);
-  assert.deepStrictEqual([...C.COINS_PLUS], []);
+  assert.strictEqual(C.JOUEURS_GRATUITS, 2);
+  assert.deepStrictEqual([...C.COINS_PLUS], ['examens', 'experts', 'salon']);
   assert.strictEqual(w.AmiDesMots.plus(), true);
 });
 await test('offre.js ne peut que fermer des coins : réglages inconnus ignorés, jamais Plus', () => {
@@ -1457,14 +1469,14 @@ await test('admin : cocher, décocher, télécharger un offre.js que le jeu reli
   for(const f of ['js/donnees.js', 'js/textes.js', 'js/offre.js', 'js/admin.js']) d.eval(lire(f));
   const doc = d.document, M = d.AdminAmi, coche = (sel, v) => { const e = doc.querySelector(sel); assert.ok(e, sel); e.checked = v; e.dispatchEvent(new d.Event('change', { bubbles:true })); };
   assert.ok(doc.querySelector('#telecharger').disabled, 'rien à publier au départ');
-  assert.match(doc.querySelector('.resume').textContent, /8\/8 thèmes gratuits.*50\/50 jeux gratuits.*21\/21 coins gratuits/);
+  assert.match(doc.querySelector('.resume').textContent, /8\/8 thèmes gratuits.*50\/50 jeux gratuits.*20\/23 coins gratuits/);
   coche('[data-theme="nature"]', false); coche('[data-jeu="memoire"]', false); coche('[data-coin="rap"]', false); coche('[data-coin="motscity"]', false);
-  assert.match(doc.querySelector('.resume').textContent, /7\/8 thèmes gratuits.*47\/50 jeux gratuits.*19\/21 coins gratuits/);
+  assert.match(doc.querySelector('.resume').textContent, /7\/8 thèmes gratuits.*47\/50 jeux gratuits.*18\/23 coins gratuits/);
   assert.ok(!doc.querySelector('#telecharger').disabled);
   assert.match(doc.querySelector('[data-coin="rap"]').closest('label').textContent, /✨ Plus/);
   const texte = M.fichier(M.offre), z = new JSDOM('', { runScripts:'outside-only' }).window; z.eval(texte);
   assert.deepStrictEqual(JSON.parse(JSON.stringify(z.OFFRE_AMI)), JSON.parse(JSON.stringify(M.offre)));
-  assert.deepStrictEqual([...z.OFFRE_AMI.COINS_PLUS], ['rap', 'motscity']);
+  assert.deepStrictEqual([...z.OFFRE_AMI.COINS_PLUS], ['rap', 'salon', 'examens', 'experts', 'motscity']);
   assert.ok(!z.OFFRE_AMI.THEMES_GRATUITS.includes('nature') && !z.OFFRE_AMI.JEUX_GRATUITS.includes('memoire'), 'nature et memoire passent dans Plus');
   // Offre payante activée puis tout décoché : l'admin prévient.
   coche('#mode', true);
@@ -1684,7 +1696,7 @@ await test('v5.93 : bilan des parents — évolution, notes, conseil, partage ; 
   jr[aj(1)] = { 'maths+':4, 'maths-':8, 'francais+':9, 'francais-':1, min:20 }; jr[aj(9)] = { 'maths+':2, 'maths-':2 };
   J.matieres = Object.assign(J.matieres || {}, { notes:{ 'langlais-3e':14.5, 'blanc-brevet':12 } });
   const va = (a, v) => { const x = d.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d.body.appendChild(x); x.click(); x.remove(); };
-  va('parents'); const [, x, y] = d.querySelector('main').textContent.match(/(\d+) × (\d+)/); d.getElementById('porte-parents').value = String(x * y); va('parents-ouvrir');
+  await entrerParents(w);
   const t = d.querySelector('main').textContent;
   assert.match(t, /Cette semaine/); assert.match(t, /semaine dernière/); assert.match(t, /Conseil de Plumo : un petit quart d’heure sur les maths \(33 %/); assert.match(t, /14,5\/20/);
   assert.ok(d.querySelector('[data-a="bilan-partager"]'));
@@ -1942,7 +1954,7 @@ await test('v5.75 : accueil en 4 portes, résumé de la semaine, avis sur les va
   // Résumé parents
   const j = A.J(), d = new Date(), jr = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   j.journal = { [jr]:{ 'maths+':7, 'maths-':3, 'mots+':12, min:14 } }; j.avisVannes = [{ t:'Ton hypoténuse fait la taille d’un immeuble.', v:1, d:jr }];
-  clic('parents'); const m = $('main').textContent.match(/(\d+) × (\d+)/); $('#porte-parents').value = String(m[1] * m[2]); clic('parents-ouvrir');
+  await entrerParents(w);
   const txt = $('main').textContent; assert.match(txt, /Cette semaine/); assert.match(txt, /7\/10 \(70 %\)/); assert.match(txt, /14 min/); assert.match(txt, /hypoténuse/, 'les vannes qui font rire');
   assert.match(lire('js/jeu.js'), /data-a="qz-avis" data-v="1"/, 'avis 😂 / 🙄 après une vanne de maths ou sciences');
   const sw = lire('sw.js'), F = JSON.parse(sw.match(/const FICHIERS = (\[[\s\S]*?\]);/)[1]), L = JSON.parse(sw.match(/const LOURDS = (\[[\s\S]*?\]);/)[1]);
@@ -2718,7 +2730,7 @@ await test('v6.7 : matières du programme français traduites — même nombre d
           [x[3]].concat(x[2].map(p => p[1])).forEach(t => { const mm = horsCitations(t).match(FR); assert.ok(!mm, L + ' ' + cle + ' #' + i + ' : « ' + (mm && mm[0]) + ' » dans ' + t); });
         } else { const tout = [x[0], x[1], x[3]].concat(x[2].flat()).join(' | ')
             // v10.96 : en grandes écoles, les noms officiels d'établissements et de diplômes restent en français (École nationale des ponts et chaussées…).
-            .replace(mid === 'grandes-ecoles' ? /École nationale des ponts et chaussées|École des Ponts|Institut d’Optique Graduate School|licence portail santé|Mines Paris - PSL|Sorbonne Université|Normale sup|Saint-Germain-des-Prés|Grands Moulins|Commission des titres d’ingénieur|Institut de France|Institut du monde arabe|Institut de physique du globe de Paris/g : /(?!)/g, ' '), mm = tout.match(mid === 'lespagnol' ? FR_ES : mid === 'lallemand' ? FR_DE : FR); assert.ok(!mm, L + ' ' + cle + ' #' + i + ' : « ' + (mm && mm[0]) + ' » dans ' + tout.slice(0, 160)); }
+            .replace(mid === 'grandes-ecoles' ? /École nationale des ponts et chaussées|École des Ponts|Institut d’Optique Graduate School|licence portail santé|Mines Paris - PSL|Sorbonne Université|Normale sup|Saint-Germain-des-Prés|Grands Moulins|Commission des titres d’ingénieur|Institut de France|Institut du monde arabe|Institut de physique du globe de Paris/g : mid === 'arts' ? /Le Corbusier|Les Demoiselles d’Avignon|La Mer|Les Temps modernes|Le Sacre du printemps|Salon indien|Grand Café|Nouveau Réalisme|Institut du monde arabe/g : /(?!)/g, ' '), mm = tout.match(mid === 'lespagnol' ? FR_ES : mid === 'lallemand' ? FR_DE : FR); assert.ok(!mm, L + ' ' + cle + ' #' + i + ' : « ' + (mm && mm[0]) + ' » dans ' + tout.slice(0, 160)); }
         x[2].forEach(p => { const r = w.JUGE.juger(L === 'de' ? p[1].replace(/\bdie\b/gi, 'the') : p[1]); assert.ok(r.ok, L + ' ' + cle + ' vanne refusée : ' + p[1] + ' ' + r.raisons); }); n++; });
       // La série d'un chapitre traduit sort dans la langue, sans question française générée.
       for(const ton of ['taquin', 'doux', 'sanspitie']) M.serie(mid, cid, ch.niv[0], 8, 5, ton).forEach(q => assert.strictEqual(q.lang, L, cle));
@@ -2952,7 +2964,7 @@ await test('v6.35 : aide aux devoirs — méthode, questions et relecture par l�
   assert.ok(!d.getElementById('dev-enonce')); assert.match(d.querySelector('main').textContent, /autorisée par un parent/);
   // v10.52 : avec un serveur, l'accord est vérifié : e-mail au parent, confirmation, puis le serveur le garde pour ce jeton d'appareil.
   assert.match(w.AMI_MODULES.cartes.parents.map(f => f()).join(''), /Aide aux devoirs par l’IA[\s\S]*Anthropic[\s\S]*e-mail[\s\S]*Pas encore autorisé/);
-  bouton(w, 'parents'); { const [a, b] = d.querySelector('main').textContent.match(/(\d) × (\d)/).slice(1).map(Number); d.querySelector('#porte-parents').value = String(a * b); clic(w, '[data-a="parents-ouvrir"]'); }
+  await entrerParents(w);
   await attendre(10); assert.ok(d.getElementById('accord-email'), 'champ e-mail du parent');
   d.getElementById('accord-email').value = 'pas-une-adresse'; clic(w, '[data-a="accord-demander"]'); await attendre(10);
   assert.match(d.querySelector('.reglage-devoirs').textContent, /Adresse e-mail invalide/); assert.ok(!accords.some(c => c.action === 'demander'));
@@ -3681,10 +3693,10 @@ await test('v6.77 : « Mon pays » — classes et équivalences, examens du pays
 await test('v6.77 : anglais section internationale (6e → BFI) — 20 questions par classe, en anglais, niveau qui monte jusqu’au C1-C2, vannes acceptées', () => {
   const w = page(), d = w.document, A = w.AmiDesMots, M = w.MATIERES, m = M.trouver('anglais-inter'); A.accueil();
   assert.ok(m, 'matière');
-  const vus = new Set();
+  const vus = new Set(), vusCh = new Set();   // v12.2 : un chapitre de 1re et Tle n'est vérifié qu'une fois
   for(const n of ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle']){ const ch = M.chapitres('anglais-inter', n); assert.ok(ch.length >= 2, n); assert.ok(m.examens[n], n);
     for(const c of ch) assert.strictEqual(c.banque.length, 20, n + ' ' + c.id);
-    for(const q of ch.flatMap(c => c.banque)){ assert.strictEqual(q.lang, 'en'); assert.strictEqual(q.faux.length, 3); assert.ok(q.regle, q.enonce);
+    for(const q of ch.filter(c => !vusCh.has(c.id) && vusCh.add(c.id)).flatMap(c => c.banque)){ assert.strictEqual(q.lang, 'en'); assert.strictEqual(q.faux.length, 3); assert.ok(q.regle, q.enonce);
       assert.strictEqual(new Set([q.bon, ...q.faux.map(f => f.en)]).size, 4, 'doublon : ' + q.enonce); assert.ok(!vus.has(q.enonce), 'question en double : ' + q.enonce); vus.add(q.enonce);
       for(const f of q.faux) assert.ok(w.JUGE.juger(f.vanne).ok, n + ' : ' + f.vanne); }
     const s = M.serie('anglais-inter', 'examen', n, 20, 3, 'taquin'); assert.strictEqual(s.length, 20, n); assert.ok(s.every(q => q.lang === 'en'), n); }
@@ -3700,8 +3712,8 @@ await test('v6.77 : anglais section internationale (6e → BFI) — 20 questions
 await test('v6.78 : section internationale — DNL histoire-géo en anglais et méthode, BFI 2026 de A à Z, BFI blanc (écrits, oral), brevet option internationale blanc', async () => {
   const w = page(), d = w.document, A = w.AmiDesMots, M = w.MATIERES, SI = w.AMI_SECTION_INTER; A.accueil();
   // Trois chapitres de 20 questions par classe au collège (3e), au moins deux partout ; 340 questions en tout.
-  const total = M.trouver('anglais-inter').chapitres.reduce((t, c) => t + c.banque.length, 0); assert.strictEqual(total, 980);   // v10.49 : + 10 chapitres en 6e et en 5e ; v10.50 : + 10 en 4e et en 3e ; v10.51 : + 12 au lycée
-  for(const [n, k] of [['6e', 7], ['5e', 7], ['4e', 7], ['3e', 8], ['2nde', 6], ['1re', 7], ['Tle', 7]]) assert.strictEqual(M.chapitres('anglais-inter', n).length, k, n);
+  const total = M.trouver('anglais-inter').chapitres.reduce((t, c) => t + c.banque.length, 0); assert.strictEqual(total, 1120);   // v12.2 : + 7 chapitres BFI (Connaissance du monde, ACL) ; v10.49 : + 10 chapitres en 6e et en 5e ; v10.50 : + 10 en 4e et en 3e ; v10.51 : + 12 au lycée
+  for(const [n, k] of [['6e', 7], ['5e', 7], ['4e', 7], ['3e', 8], ['2nde', 6], ['1re', 13], ['Tle', 14]]) assert.strictEqual(M.chapitres('anglais-inter', n).length, k, n);
   // Contrôles par trimestre : ils existent pour chaque classe.
   for(const n of ['6e', '3e', '1re', 'Tle']) assert.ok(M.trimestres('anglais-inter', n), 'trimestres ' + n);
   // Carte sur l'écran de la matière → hub.
@@ -4182,7 +4194,7 @@ await test('v10.87 : les 1 220 questions ajoutées en 2026 traduites en portugai
   const visees = ['juriste', 'astrophysicien', 'geologue', 'physique-spe', 'medecine-clinique', 'infirmier', 'banque'];
   let n = 0;
   for(const m of M.LISTE) for(const c of m.chapitres){ if(!Array.isArray(c.banque) || !c.banque.length) continue; const k = (c.src || m.id) + '/' + c.id;
-    const vise = (visees.includes(m.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
+    const vise = (visees.includes(m.id) && !c.src && !V121.includes(c.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
     if(!vise || cles.has(k)) continue; cles.add(k);
     assert.ok(M.traduit(m, c), 'non traduit : ' + k); assert.strictEqual(M.langueDe(m, c), 'pt', k); if(m.id !== 'svt-spe') assert.notStrictEqual(M.nomChap(m, c), c.nom, 'nom de chapitre resté en français : ' + k);
     const q = Q[k]; assert.strictEqual(q.length, c.banque.length, k + ' : même nombre');
@@ -4197,7 +4209,7 @@ await test('v10.85 : les 1 220 questions ajoutées en 2026 traduites en italien 
   const visees = ['juriste', 'astrophysicien', 'geologue', 'physique-spe', 'medecine-clinique', 'infirmier', 'banque'];
   let n = 0;
   for(const m of M.LISTE) for(const c of m.chapitres){ if(!Array.isArray(c.banque) || !c.banque.length) continue; const k = (c.src || m.id) + '/' + c.id;
-    const vise = (visees.includes(m.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
+    const vise = (visees.includes(m.id) && !c.src && !V121.includes(c.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
     if(!vise || cles.has(k)) continue; cles.add(k);
     assert.ok(M.traduit(m, c), 'non traduit : ' + k); assert.strictEqual(M.langueDe(m, c), 'it', k); if(m.id !== 'svt-spe') assert.notStrictEqual(M.nomChap(m, c), c.nom, 'nom de chapitre resté en français : ' + k);
     const q = Q[k]; assert.strictEqual(q.length, c.banque.length, k + ' : même nombre');
@@ -4224,7 +4236,7 @@ await test('v10.84 : chrono réglable — contrôle à la durée habituelle ou s
   clic(w, '[data-a="maths"]'); clic(w, '[data-a="maths-tri"]'); clic(w, '[data-a="maths-tri-ctrl"][data-v="T2"]');
   assert.strictEqual(d.querySelector('[data-a="qz-chrono"][aria-pressed="true"]').dataset.v, 'sans'); assert.match(d.getElementById('chrono-veille').textContent, /Sans chrono/);
   // Examen blanc (concours infirmier) : temps national par défaut, tiers-temps ou sans chrono — pas de durée libre.
-  bouton(w, 'matieres'); bouton(w, 'matiere', 'medecine'); bouton(w, 'matiere-niveau', 'medecine|Sup'); clic(w, '[data-a="ifsi"]'); clic(w, '[data-a="ifsi-epreuve"][data-v="calculs"]');
+  bouton(w, 'matieres'); bouton(w, 'matiere', 'infirmier'); bouton(w, 'matiere-niveau', 'infirmier|Sup'); clic(w, '[data-a="ifsi"]'); clic(w, '[data-a="ifsi-epreuve"][data-v="calculs"]');
   assert.deepStrictEqual(vals(), ['national', 'tiers', 'sans']); assert.strictEqual(d.querySelector('[data-a="qz-chrono"][aria-pressed="true"]').dataset.v, 'national');
   const nat = reste(); assert.ok(nat > 0); assert.match(d.querySelector('[data-a="qz-chrono"][data-v="national"]').textContent, /Temps national/);
   clic(w, '[data-a="qz-chrono"][data-v="tiers"]'); assert.ok(Math.abs(reste() - Math.round((nat + 1) * 4 / 3)) <= 2, 'tiers-temps');
@@ -4237,7 +4249,7 @@ await test('v10.83 : les 1 220 questions ajoutées en 2026 traduites en allemand
   const visees = ['juriste', 'astrophysicien', 'geologue', 'physique-spe', 'medecine-clinique', 'infirmier', 'banque'];
   let n = 0;
   for(const m of M.LISTE) for(const c of m.chapitres){ if(!Array.isArray(c.banque) || !c.banque.length) continue; const k = (c.src || m.id) + '/' + c.id;
-    const vise = (visees.includes(m.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
+    const vise = (visees.includes(m.id) && !c.src && !V121.includes(c.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
     if(!vise || cles.has(k)) continue; cles.add(k);
     assert.ok(M.traduit(m, c), 'non traduit : ' + k); assert.strictEqual(M.langueDe(m, c), 'de', k); if(m.id !== 'svt-spe') assert.notStrictEqual(M.nomChap(m, c), c.nom, 'nom de chapitre resté en français : ' + k);
     const q = Q[k]; assert.strictEqual(q.length, c.banque.length, k + ' : même nombre');
@@ -4251,7 +4263,7 @@ await test('v10.82 : les 1 220 questions ajoutées en 2026 traduites en espagnol
   const visees = ['juriste', 'astrophysicien', 'geologue', 'physique-spe', 'medecine-clinique', 'infirmier', 'banque'];
   let n = 0;
   for(const m of M.LISTE) for(const c of m.chapitres){ if(!Array.isArray(c.banque) || !c.banque.length) continue; const k = (c.src || m.id) + '/' + c.id;
-    const vise = (visees.includes(m.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
+    const vise = (visees.includes(m.id) && !c.src && !V121.includes(c.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
     if(!vise || cles.has(k)) continue; cles.add(k);
     assert.ok(M.traduit(m, c), 'non traduit : ' + k); assert.strictEqual(M.langueDe(m, c), 'es', k); if(m.id !== 'svt-spe') assert.notStrictEqual(M.nomChap(m, c), c.nom, 'nom de chapitre resté en français : ' + k);
     const q = Q[k]; assert.strictEqual(q.length, c.banque.length, k + ' : même nombre');
@@ -4265,7 +4277,7 @@ await test('v10.81 : les 1 220 questions ajoutées en 2026 traduites en anglais 
   const visees = ['juriste', 'astrophysicien', 'geologue', 'physique-spe', 'medecine-clinique', 'infirmier', 'banque'];
   let n = 0;
   for(const m of M.LISTE) for(const c of m.chapitres){ if(!Array.isArray(c.banque) || !c.banque.length) continue; const k = (c.src || m.id) + '/' + c.id;
-    const vise = (visees.includes(m.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
+    const vise = (visees.includes(m.id) && !c.src && !V121.includes(c.id) && Q[k] && Q[k].length === c.banque.length) || ['svt/cours-svts1', 'svt/cours-svtst', 'svt/svt-raisonner', 'svt/svt-bac'].includes(k);
     if(!vise || cles.has(k)) continue; cles.add(k);
     assert.ok(M.traduit(m, c), 'non traduit : ' + k); assert.strictEqual(M.langueDe(m, c), 'en', k); if(m.id !== 'svt-spe') assert.notStrictEqual(M.nomChap(m, c), c.nom, 'nom de chapitre resté en français : ' + k);
     const q = Q[k]; assert.strictEqual(q.length, c.banque.length, k + ' : même nombre');
@@ -4305,30 +4317,31 @@ await test('v10.78 : banque, finance et assurance — 6 chapitres (120 questions
 });
 await test('v10.77 : une fiche pour chacun des 24 chapitres de médecine et d’IFSI, et le niveau infirmier (6 chapitres, 120 questions, 6 fiches)', async () => {
   const w = page('fr'), M = w.MATIERES, F = w.AMI_COURS, d = w.document, ok = f => f && f.essentiel.length >= 4 && f.exemple.etapes.length >= 3 && f.methode.length >= 3 && f.pieges.length >= 3 && w.JUGE.juger(f.vanne).ok;
-  const med = M.trouver('medecine'); assert.strictEqual(med.chapitres.length, 24);
-  for(const c of med.chapitres) assert.ok(ok(F.get('medecine/' + c.id)), 'fiche médecine ' + c.id);
-  const m = M.trouver('infirmier'), vus = new Set(); let n = 0; assert.ok(m && m.chapitres.length === 6);
-  for(const c of m.chapitres){ assert.strictEqual(c.banque.length, 20, c.id);
+  // v12.1 : les 10 leçons IFSI ont rejoint « Études d’infirmier (IFSI) » ; leurs fiches restent valables sous les deux clés.
+  const med = M.trouver('medecine'), inf0 = M.trouver('infirmier'); assert.strictEqual(med.chapitres.length, 14); assert.strictEqual(inf0.chapitres.filter(c => /^ifsi-/.test(c.id)).length, 10);
+  for(const c of med.chapitres.concat(inf0.chapitres.filter(c => /^ifsi-/.test(c.id)))) assert.ok(ok(F.get('medecine/' + c.id)) && ok(F.get((c.src ? 'infirmier' : 'medecine') + '/' + c.id)), 'fiche médecine ' + c.id);
+  const m = M.trouver('infirmier'), vus = new Set(); let n = 0; assert.ok(m && m.chapitres.length === 16);
+  for(const c of m.chapitres.filter(c => !/^ifsi-/.test(c.id))){ assert.strictEqual(c.banque.length, 20, c.id);
     for(const q of c.banque){ assert.strictEqual(q[2].length, 3, c.id); assert.strictEqual(new Set([q[1]].concat(q[2].map(f => f[0]))).size, 4, 'réponses distinctes ' + q[0]);
       assert.ok(q[3] && q[3].length > 10, 'explication ' + q[0]); for(const f of q[2]) assert.ok(w.JUGE.juger(f[1]).ok, 'vanne refusée : ' + f[1]);
       assert.ok(!vus.has(q[0]), 'en double : ' + q[0]); vus.add(q[0]); n++; }
     assert.ok(ok(F.get('infirmier/' + c.id)), 'fiche ' + c.id); assert.strictEqual(M.serie('infirmier', c.id, 'Sup', 10, 3, 'taquin').length, 10, 'série ' + c.id); }
   assert.strictEqual(n, 120);
-  const tout = m.chapitres.flatMap(c => c.banque.map(q => q[0] + ' = ' + q[1])).join(' | ');
+  const tout = m.chapitres.filter(c => !/^ifsi-/.test(c.id)).flatMap(c => c.banque.map(q => q[0] + ' = ' + q[1])).join(' | ');
   for(const r of [/50 g/, /2 mL\/h/, /Braden/, /Claeys-Leonetti/, /2026-130/, /3 ans/]) assert.match(tout, r);
   for(const L of ['en', 'it', 'pt']){ const Ml = page(L === 'en' ? 'en-GB' : L).MATIERES, ml = Ml.trouver('infirmier'); assert.notStrictEqual(Ml.nom(ml), ml.nom, L); assert.ok(ml.chapitres.every(c => Ml.nomChap(ml, c) !== c.nom), L + ' chapitres'); }
   bouton(w, 'matieres'); assert.ok(d.querySelector('[data-a="matiere"][data-v="infirmier"]'), 'carte après le bac');
 });
 await test('v10.76 : médecine clinique et internat (10 chapitres, 200 questions, 10 fiches) ; en spécialité, seuls les vrais niveaux et les chapitres avant les outils', async () => {
   const w = page('fr'), M = w.MATIERES, F = w.AMI_COURS, d = w.document, m = M.trouver('medecine-clinique'), vus = new Set(); let n = 0;
-  assert.ok(m && m.chapitres.length === 10, 'chapitres');
+  assert.ok(m && m.chapitres.length === 16, 'chapitres (v12.1 : 16)');
   for(const c of m.chapitres){ assert.strictEqual(c.banque.length, 20, c.id);
     for(const q of c.banque){ assert.strictEqual(q[2].length, 3, c.id); assert.strictEqual(new Set([q[1]].concat(q[2].map(f => f[0]))).size, 4, 'réponses distinctes ' + q[0]);
       assert.ok(q[3] && q[3].length > 10, 'explication ' + q[0]); for(const f of q[2]) assert.ok(w.JUGE.juger(f[1]).ok, 'vanne refusée : ' + f[1]);
       assert.ok(!vus.has(q[0]), 'en double : ' + q[0]); vus.add(q[0]); n++; }
     const f = F.get('medecine-clinique/' + c.id); assert.ok(f && f.essentiel.length >= 4 && f.exemple.etapes.length >= 3 && f.methode.length >= 3 && f.pieges.length >= 3 && w.JUGE.juger(f.vanne).ok, 'fiche ' + c.id);
     assert.strictEqual(M.serie('medecine-clinique', c.id, 'Sup', 10, 3, 'taquin').length, 10, 'série ' + c.id); }
-  assert.strictEqual(n, 200);
+  assert.strictEqual(n, 320);
   const tout = m.chapitres.flatMap(c => c.banque.map(q => q[0] + ' = ' + q[1])).join(' | ');
   for(const r of [/140\/90/, /sus-décalage du segment ST/, /premières heures/, /1,26 g\/L/, /Escherichia coli/, /anophèle/, /méningocoques ACWY et B/, /3114/, /19 et 20 mai 2027/, /14\/20/]) assert.match(tout, r);
   for(const L of ['en', 'it', 'pt']){ const Ml = page(L === 'en' ? 'en-GB' : L).MATIERES, ml = Ml.trouver('medecine-clinique'); assert.notStrictEqual(Ml.nom(ml), ml.nom, L); assert.ok(ml.chapitres.every(c => Ml.nomChap(ml, c) !== c.nom), L + ' chapitres'); }
@@ -4654,6 +4667,315 @@ await test('v10.69 bis : « Vérifier la note » — l’erreur affiche son code
   clic(w, '[data-a="notes-verif-go"]'); await attendre(20);
   assert.match(d.getElementById('verif-resultat').textContent, /pas disponible[\s\S]*code 502 · ia_indisponible/);
   const php = lire('serveur-php/verif-controle.php'); assert.match(php, /16000, 180\)\);/); assert.match(php, /set_time_limit\(420\)/); assert.match(php, /deux phrases au plus/); // v10.97 : 16000 jetons, 2 appels au plus
+});
+// v12.3 : petite base IndexedDB en mémoire (ouvrir, lire, écrire, lister, effacer), juste ce qu'utilise js/copies-locales.js.
+function fauxIndexedDB(){
+  const bases = {}; const plus_tard = f => setTimeout(f, 0);
+  const requete = (calc, tr) => { const r = {}; plus_tard(() => { try{ r.result = calc(); r.onsuccess && r.onsuccess(); }catch(e){ r.error = e; r.onerror && r.onerror(); } if(tr) tr._fin(); }); if(tr) tr._n++; return r; };
+  return { open(nom){ const r = {}; plus_tard(() => { const neuve = !bases[nom]; const b = bases[nom] = bases[nom] || { magasins:{} };
+    const db = { objectStoreNames:{ contains:k => k in b.magasins }, createObjectStore(k, o){ b.magasins[k] = { cle:o.keyPath, d:new Map() }; },
+      transaction(k){ const m = b.magasins[k], tr = { _n:0, _fin(){ if(--tr._n === 0) plus_tard(() => tr.oncomplete && tr.oncomplete()); },
+        objectStore:() => ({ get:c => requete(() => m.d.get(c), tr), getAll:() => requete(() => [...m.d.values()], tr), getAllKeys:() => requete(() => [...m.d.keys()], tr),
+          put:v => requete(() => { m.d.set(v[m.cle], v); return v[m.cle]; }, tr), delete:c => requete(() => m.d.delete(c), tr), clear:() => requete(() => m.d.clear(), tr) }) }; return tr; } };
+    r.result = db; if(neuve && r.onupgradeneeded) r.onupgradeneeded(); r.onsuccess && r.onsuccess(); }); return r; } };
+}
+
+await test('v12.6 : EPS du collège étoffée — sports collectifs, athlétisme, endurance, rôles et arbitrage, olympisme, santé : 120 questions, 6 fiches, traduits dans les 5 langues', () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, m = M.trouver('eps'), ML = w.MATIERES_LANGUES;
+  const NOUV = ['eps-collectifs', 'eps-athle', 'eps-endurance', 'eps-roles', 'eps-olympisme', 'eps-sante-vie'];
+  const vus = new Set(m.chapitres.filter(c => !NOUV.includes(c.id) && Array.isArray(c.banque)).flatMap(c => c.banque.map(q => Array.isArray(q) ? q[0] : q.enonce)));
+  for(const id of NOUV){ const c = m.chapitres.find(x => x.id === id); assert.ok(c && c.banque.length === 20, id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('eps/' + id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 4 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + id);
+    for(const L of ['en', 'es', 'de', 'it', 'pt']){ const t = ML[L].q['eps/' + id]; assert.ok(t && t.length === 20, L + ' ' + id); } }
+  const b = id => m.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(b('eps-athle')[0][1], '9,58 secondes'); assert.strictEqual(b('eps-sante-vie')[14][1], 'le 112'); assert.match(b('eps-olympisme')[4][1], /1900, 1924 et 2024/);
+  assert.ok(!M.chapitres('eps', '6e').some(c => c.id === 'eps-endurance') && M.chapitres('eps', '3e').filter(c => NOUV.includes(c.id)).length === 6);
+  for(const L of ['en', 'es', 'de', 'it', 'pt']){ const wl = page(L === 'en' ? 'en-GB' : L === 'pt' ? 'pt-PT' : L), ml = wl.MATIERES.trouver('eps'), A = wl.AmiDesMots;
+    for(const id of NOUV) assert.notStrictEqual(wl.MATIERES.nomChap(ml, ml.chapitres.find(c => c.id === id)), m.chapitres.find(c => c.id === id).nom, L + ' nom ' + id);
+    A.base.ui = L; assert.ok(wl.MATIERES.serie('eps', 'eps-olympisme', '4e', 10, 2, 'taquin').every(q => q.lang === L), 'série ' + L); }
+});
+
+await test('v12.5 : arts du collège étoffés — arts plastiques du cycle 4, pratique et repères musicaux, histoire des arts XXe-XXIe, oral du brevet, image et cinéma : 120 questions, 6 fiches, traduits dans les 5 langues', () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, m = M.trouver('arts'), ML = w.MATIERES_LANGUES;
+  const NOUV = ['ap-cycle4', 'mu-pratique', 'mu-reperes', 'hda-xxe', 'hda-oral', 'arts-image'];
+  const vus = new Set(m.chapitres.filter(c => !NOUV.includes(c.id) && Array.isArray(c.banque)).flatMap(c => c.banque.map(q => Array.isArray(q) ? q[0] : q.enonce)));
+  for(const id of NOUV){ const c = m.chapitres.find(x => x.id === id); assert.ok(c && c.banque.length === 20, id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('arts/' + id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 4 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + id);
+    for(const L of ['en', 'es', 'de', 'it', 'pt']){ const t = ML[L].q['arts/' + id]; assert.ok(t && t.length === 20, L + ' ' + id); } }
+  // L’oral du brevet : 15 minutes (5 + 10), noté sur 20 (8 + 12).
+  const b = id => m.chapitres.find(x => x.id === id).banque;
+  assert.match(b('hda-oral')[0][1], /15 minutes.*5 minutes.*10 minutes/); assert.match(b('hda-oral')[1][1], /sur 20 : 8.*12/);
+  assert.strictEqual(M.chapitres('arts', '3e').filter(c => NOUV.includes(c.id)).length, 6); assert.ok(!M.chapitres('arts', '6e').some(c => c.id === 'hda-xxe'));
+  for(const L of ['en', 'es', 'de', 'it', 'pt']){ const wl = page(L === 'en' ? 'en-GB' : L === 'pt' ? 'pt-PT' : L), ml = wl.MATIERES.trouver('arts'), A = wl.AmiDesMots;
+    for(const id of NOUV) assert.notStrictEqual(wl.MATIERES.nomChap(ml, ml.chapitres.find(c => c.id === id)), m.chapitres.find(c => c.id === id).nom, L + ' nom ' + id);
+    A.base.ui = L; assert.ok(wl.MATIERES.serie('arts', 'hda-oral', '3e', 10, 2, 'taquin').every(q => q.lang === L), 'série ' + L); }
+});
+
+await test('v12.4 : technologie au collège selon le programme 2024 — 7 chapitres (OST, SFC, CCRI), 140 questions, 7 fiches, traduits dans les 5 langues, domaines du programme', () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, m = M.trouver('techno'), ML = w.MATIERES_LANGUES;
+  const NOUV = ['t-ost-usages', 't-ost-ia', 't-ost-dd', 't-sfc-energie', 't-sfc-info', 't-sfc-panne', 't-ccri-prog'];
+  const vus = new Set(m.chapitres.filter(c => !NOUV.includes(c.id) && Array.isArray(c.banque)).flatMap(c => c.banque.map(q => Array.isArray(q) ? q[0] : q.enonce)));
+  for(const id of NOUV){ const c = m.chapitres.find(x => x.id === id); assert.ok(c && c.banque.length === 20, id);
+    assert.ok(c.niv.includes('4e') && c.niv.includes('3e'), 'niveaux ' + id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('techno/' + id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 4 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + id);
+    for(const L of ['en', 'es', 'de', 'it', 'pt']){ const t = ML[L].q['techno/' + id]; assert.ok(t && t.length === 20, L + ' ' + id);
+      t.forEach((q, i) => { if(/^[\d ]+$/.test(c.banque[i][1])) assert.strictEqual(q[1], c.banque[i][1], L + ' ' + id + ' #' + i); }); } }
+  assert.strictEqual([...new Set(m.chapitres.filter(c => NOUV.includes(c.id)).map(c => c.dom))].join(' | '), 'Objets et systèmes techniques (OST) | Structure, fonctionnement, comportement (SFC) | Création, conception, réalisation, innovations (CCRI)');
+  // Faits vérifiables : calcul d’énergie, binaire, octet.
+  const b = id => m.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(b('t-sfc-energie')[9][1], '6 kWh'); assert.strictEqual(b('t-sfc-info')[6][1], '5'); assert.strictEqual(b('t-ost-ia')[6][1], '8');
+  // La 5e n’a pas les chapitres IA/numérique et réseaux (programmés en 4e et 3e).
+  const c5 = M.chapitres('techno', '5e').map(c => c.id); assert.ok(c5.includes('t-ost-usages') && !c5.includes('t-ost-ia') && !c5.includes('t-sfc-info'));
+  for(const L of ['en', 'es', 'de', 'it', 'pt']){ const wl = page(L === 'en' ? 'en-GB' : L === 'pt' ? 'pt-PT' : L), ml = wl.MATIERES.trouver('techno'), A = wl.AmiDesMots;
+    for(const id of NOUV) assert.notStrictEqual(wl.MATIERES.nomChap(ml, ml.chapitres.find(c => c.id === id)), m.chapitres.find(c => c.id === id).nom, L + ' nom ' + id);
+    A.base.ui = L; assert.ok(wl.MATIERES.serie('techno', 't-sfc-info', '3e', 10, 2, 'taquin').every(q => q.lang === L), 'série ' + L); }
+  assert.ok(M.serie('techno', 'examen', '3e', 20, 3, 'taquin').length === 20);
+});
+
+await test('v12.3 : progression et sauvegarde sur l’appareil — date du dernier fichier, copies automatiques quotidiennes (3 gardées) dans la base locale, retour à une copie avec confirmation et contrôles stricts, rien n’est envoyé', async () => {
+  const etat = { ui:'fr', cible:'en', son:true, actif:0, joueurs:[{ nom:'Léa', couleur:0, plumes:50, etoiles:{}, jours:[], porte:[], mots:{}, trophees:[], defis:[] }] };
+  const w = page(undefined, undefined, x => { x.indexedDB = fauxIndexedDB(); x.localStorage.setItem('amidesmots:v2', JSON.stringify(etat)); }), d = w.document, A = w.AmiDesMots, C = w.AMI_COPIES;
+  assert.ok(C && C.dispo(), 'module des copies');
+  bouton(w, 'reglages'); const main = () => d.querySelector('main').textContent;
+  assert.match(main(), /Tout reste sur cet appareil : rien n’est envoyé sur internet/); assert.match(main(), /Pas encore de fichier de sauvegarde/);
+  await attendreQue(() => d.querySelector('[data-a="copie-revenir"]'));
+  assert.match(main(), /Copies automatiques[\s\S]*les 3 dernières sont gardées/);
+  let l = await C.liste(); assert.strictEqual(l.length, 1); assert.ok(JSON.parse(await C.lire(l[0].jour)).donnees.joueurs[0].plumes === 50);
+  // Une seule copie par jour ; puis on ne garde que les 3 dernières.
+  assert.strictEqual(await C.faire(l[0].jour, '{}'), false, 'pas de seconde copie le même jour');
+  for(const j of ['2026-01-01', '2026-01-02', '2026-01-03']) assert.strictEqual(await C.faire(j, JSON.stringify({ donnees:etat })), true);
+  l = await C.liste(); assert.strictEqual(l.length, 3); assert.ok(!l.some(c => c.jour === '2026-01-01'), 'la plus ancienne part'); assert.ok(l[0].jour > l[1].jour, 'la plus récente en tête');
+  assert.strictEqual(await C.faire('pas-une-date', '{}'), false);
+  // Retour à une copie : il faut appuyer deux fois ; la copie passe par les mêmes contrôles qu'un fichier.
+  A.J().plumes = 3; bouton(w, 'reglages'); await attendreQue(() => d.querySelectorAll('[data-a="copie-revenir"]').length === 3);
+  const bt = d.querySelector('[data-a="copie-revenir"]'); bt.click(); assert.match(bt.textContent, /Sûr \?/); assert.strictEqual(A.J().plumes, 3);
+  bt.click(); await attendreQue(() => A.J().plumes === 50);
+  await C.faire('2026-01-04', JSON.stringify({ donnees:{ joueurs:[{ nom:'x', plumes:1e12 }] } }), true); await C.faire('2026-01-05', 'pas du json', true);
+  A.J().plumes = 7; bouton(w, 'reglages'); await attendreQue(() => d.querySelector('[data-a="copie-revenir"][data-v="2026-01-05"]'));
+  const abime = d.querySelector('[data-a="copie-revenir"][data-v="2026-01-05"]'); abime.click(); abime.click(); await attendreQue(() => /Cette copie n’a pas pu être lue/.test(main()));
+  assert.strictEqual(A.J().plumes, 7, 'une copie abîmée ne touche à rien');
+  const bornee = d.querySelector('[data-a="copie-revenir"][data-v="2026-01-04"]'); bornee.click(); bornee.click(); await attendreQue(() => A.J().nom === 'x');
+  assert.strictEqual(A.J().plumes, 1e6, 'valeurs bornées comme pour un fichier');
+  // Fichier de sauvegarde : la date du dernier fichier s'affiche, et revient avec une restauration.
+  w.URL.createObjectURL = () => 'blob:x'; w.URL.revokeObjectURL = () => {};
+  bouton(w, 'reglages'); bouton(w, 'sauvegarder');
+  assert.match(d.querySelector('#date-sauvegarde').textContent, /Dernier fichier de sauvegarde/); assert.ok(/^\d{4}-\d\d-\d\d$/.test(A.base.sauveLe));
+  // Rien n'est envoyé sur internet par la sauvegarde ou les copies.
+  assert.ok(!w.__fetch.some(u => /sauvegarde|copie|progres/i.test(u)), w.__fetch.join());
+  // En anglais.
+  A.base.ui = 'en'; bouton(w, 'reglages'); assert.match(main(), /Everything stays on this device/); await attendreQue(() => /Automatic copies/.test(main())); A.base.ui = 'fr';
+});
+
+await test('v12.2 : section internationale étoffée — Connaissance du monde (3 portails officiels + projet et oral), ACL (Shakespeare, roman britannique, épreuves), 140 questions en anglais, 7 fiches, domaines rangés, noms dans les 5 langues', () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, d = w.document, m = M.trouver('anglais-inter');
+  const NOUV = ['cdm-societe', 'cdm-habiter', 'cdm-avenir', 'cdm-projet', 'acl-shakespeare', 'acl-novel', 'acl-exam'];
+  const CDM = 'Connaissance du monde', ACL = 'Approfondissement culturel et linguistique (ACL)';
+  const vus = new Set(m.chapitres.filter(c => !NOUV.includes(c.id)).flatMap(c => c.banque.map(q => q.enonce)));
+  for(const id of NOUV){ const c = m.chapitres.find(x => x.id === id); assert.ok(c && c.banque.length === 20, id); assert.strictEqual(c.dom, /^cdm/.test(id) ? CDM : ACL, id);
+    for(const q of c.banque){ assert.strictEqual(q.lang, 'en'); assert.ok(q.regle.length >= 40, 'règle : ' + q.enonce); assert.strictEqual(new Set([q.bon, ...q.faux.map(f => f.en)]).size, 4, q.enonce);
+      assert.ok(!vus.has(q.enonce), 'doublon : ' + q.enonce); vus.add(q.enonce); for(const f of q.faux) assert.ok(J.juger(f.vanne).ok && f.vanne.length > 8, f.vanne); }
+    const fi = F.get('anglais-inter/' + id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 4 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + id); }
+  // Domaines rangés : la littérature du BFI dans ACL, les « global issues » dans Connaissance du monde, plus de domaine « BFI » fourre-tout.
+  assert.ok(!m.chapitres.some(c => c.dom === 'BFI'));
+  assert.strictEqual(m.chapitres.filter(c => c.dom === CDM).map(c => c.id).join(), 'bfi-tle-cdm,cdm-societe,cdm-habiter,cdm-avenir,cdm-projet');
+  for(const id of ['bfi-1re', 'bfi-tle', 'bfi-1re-poetry', 'bfi-1re-america', 'bfi-tle-world']) assert.strictEqual(m.chapitres.find(c => c.id === id).dom, ACL, id);
+  // Faits officiels : les trois portails, l'oral de 20 minutes sans préparation, l'écrit ACL de 4 heures.
+  const b = id => m.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(b('cdm-projet')[0].bon, '20 minutes'); assert.match(b('cdm-projet')[1].bon, /^none/); assert.strictEqual(b('acl-exam')[0].bon, '4 hours'); assert.strictEqual(b('acl-exam')[2].bon, 'electronic dictionaries');
+  assert.match(b('cdm-projet')[15].bon, /thinking about society, inhabiting the world, building a common future/);
+  assert.strictEqual(M.chapitres('anglais-inter', '1re').filter(c => NOUV.includes(c.id)).map(c => c.id).join(), NOUV.slice(0, 6).join()); assert.strictEqual(M.chapitres('anglais-inter', 'Tle').filter(c => NOUV.includes(c.id)).length, 7);
+  assert.ok(M.serie('anglais-inter', 'cdm-projet', 'Tle', 10, 3, 'taquin').every(q => q.lang === 'en'));
+  // Le BFI en bref suit la note de service : projet avec un partenaire, oral sans préparation, écrit de 4 heures.
+  assert.ok(w.AMI_SECTION_INTER, 'module');
+  for(const L of ['en', 'es', 'de', 'it', 'pt']){ const wl = page(L === 'en' ? 'en-GB' : L), ml = wl.MATIERES.trouver('anglais-inter');
+    for(const id of NOUV) assert.notStrictEqual(wl.MATIERES.nomChap(ml, ml.chapitres.find(c => c.id === id)), m.chapitres.find(c => c.id === id).nom, L + ' nom ' + id);
+    for(const dom of [CDM, ACL]) assert.notStrictEqual(wl.MATIERES.nomDom(ml, dom), dom, L + ' domaine ' + dom); }
+  assert.match(lire('js/mod-section-internationale.js'), /Oral de 20 minutes sans préparation[\s\S]*Écrit de 4 heures|Écrit de 4 heures[\s\S]*Oral de 20 minutes sans préparation/);
+});
+
+await test('v12.1 : études de santé mieux rangées — médecine clinique à 16 chapitres (6 nouveaux, 120 questions, 6 fiches, 5 domaines), IFSI réuni dans « Études d’infirmier », PASS/LAS dans l’ordre des études, traduits dans les 5 langues', async () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, d = w.document;
+  const cl = M.trouver('medecine-clinique'), NOUV = ['hemato-onco', 'dermato', 'orl-ophtalmo', 'rhumato-ortho', 'urgences-rea', 'geriatrie'];
+  assert.strictEqual(cl.chapitres.length, 16);
+  assert.deepStrictEqual([...new Set(cl.chapitres.map(c => c.dom))], ['Spécialités d’organes et sang', 'Cerveau, sens et santé mentale', 'Peau, os et articulations', 'Urgences, infections et âges de la vie', 'Accès à l’internat']);
+  const vus = new Set(cl.chapitres.filter(c => !NOUV.includes(c.id)).flatMap(c => c.banque.map(q => q[0])));
+  for(const id of NOUV){ const c = cl.chapitres.find(x => x.id === id); assert.ok(c && c.banque.length === 20 && c.niv.join() === 'Sup', id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('medecine-clinique/' + id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 4 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + id); }
+  const q = id => cl.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(q('hemato-onco')[0][1], '13 g/dL'); assert.strictEqual(q('urgences-rea')[0][1], '100 à 120 par minute'); assert.strictEqual(q('geriatrie')[13][1], 'la loi Claeys-Leonetti');
+  for(const L of ['en', 'es', 'de']){ const wl = page(L === 'en' ? 'en-GB' : L), T = wl.MATIERES_LANGUES[L], ml = wl.MATIERES.trouver('medecine-clinique');
+    for(const id of NOUV){ assert.strictEqual((T.q['medecine-clinique/' + id] || []).length, 20, L + ' ' + id); assert.notStrictEqual(wl.MATIERES.nomChap(ml, ml.chapitres.find(c => c.id === id)), cl.chapitres.find(c => c.id === id).nom, L + ' nom ' + id); }
+    for(const dom of new Set(ml.chapitres.map(c => c.dom))) assert.notStrictEqual(wl.MATIERES.nomDom(ml, dom), dom, L + ' domaine ' + dom); }
+  for(const L of ['it', 'pt']) assert.match(lire('js/charge-langues.js'), new RegExp('mat-trad-' + L + '-clinique-plus'));
+  // IFSI : 16 chapitres dans « Études d’infirmier (IFSI) », traductions et fiches retrouvées sous « medecine/… ».
+  const inf = M.trouver('infirmier'), med = M.trouver('medecine');
+  assert.strictEqual(inf.nom, 'Études d’infirmier (IFSI)'); assert.strictEqual(inf.chapitres.length, 16); assert.ok(inf.chapitres.slice(0, 10).every(c => /^ifsi-/.test(c.id) && c.src === 'medecine'));
+  assert.ok(!med.chapitres.some(c => /^ifsi-/.test(c.id)) && med.chapitres.length === 14, 'plus d’IFSI dans Médecine');
+  assert.strictEqual(med.nom, 'Médecine : PASS, LAS et premières années');
+  assert.strictEqual(med.chapitres[0].dom, 'Le corps humain'); assert.strictEqual(med.chapitres.at(-1).dom, 'Orientation');
+  assert.ok(F.get('infirmier/ifsi-calculs') && F.get('infirmier/ifsi-calculs') === F.get('medecine/ifsi-calculs') || F.get('infirmier/ifsi-calculs').titre === F.get('medecine/ifsi-calculs').titre, 'fiche IFSI retrouvée');
+  { const we = page('en-GB'); assert.strictEqual(we.MATIERES.nom(we.MATIERES.trouver('infirmier')), 'Nursing studies (IFSI)'); assert.strictEqual(we.MATIERES.nom(we.MATIERES.trouver('medecine')), 'Medicine: PASS, LAS and first years');
+    assert.ok(we.MATIERES.serie('infirmier', 'ifsi-calculs', 'Sup', 6, 2, 'taquin').every(x => x.lang === 'en'), 'IFSI toujours traduit'); }
+  // La progression déjà faite suit les leçons IFSI.
+  { const w2 = page(undefined, undefined, x => x.localStorage.setItem('amidesmots:v2', JSON.stringify({ ui:'fr', cible:'en', son:true, actif:0, joueurs:[{ nom:'', couleur:0, plumes:0, etoiles:{}, jours:[], porte:[], mots:{}, trophees:[], defis:[],
+      matieres:{ niveau:'Sup', chap:{ 'medecine:ifsi-calculs':{ ok:8, n:10 }, 'medecine:anatomie':{ ok:3, n:4 } } }, erreurs:{ 'mat:medecine:ifsi-soins':2 } }] })));
+    const e = w2.AMI_MODULES.api.etatMatieres(); assert.strictEqual(JSON.stringify(e.chap['infirmier:ifsi-calculs']), JSON.stringify({ ok:8, n:10 })); assert.ok(e.chap['medecine:anatomie'] && !e.chap['medecine:ifsi-calculs']);
+    assert.strictEqual(w2.AmiDesMots.J().erreurs['mat:infirmier:ifsi-soins'], 2); }
+  // Écrans : la carte IFSI est dans « Études d’infirmier », plus dans Médecine ; après le bac, ni « Mes trimestres » ni « brevet ».
+  bouton(w, 'matieres'); bouton(w, 'matiere', 'medecine'); assert.ok(!d.querySelector('main [data-a="ifsi"]'), 'pas de carte IFSI dans Médecine');
+  bouton(w, 'matiere', 'infirmier'); assert.ok(d.querySelector('main [data-a="ifsi"]'), 'carte IFSI');
+  for(const mid of ['medecine', 'medecine-clinique', 'infirmier']){ bouton(w, 'matiere', mid); const t = d.querySelector('main').textContent;
+    assert.ok(!d.querySelector('[data-a="mat-tri"]') && !/brevet/i.test(t), mid + ' : rien du collège ni du lycée'); }
+  bouton(w, 'matieres'); assert.match(d.querySelector('[data-a="matiere"][data-v="infirmier"]').textContent, /Études d’infirmier \(IFSI\)/);
+});
+await test('v12.0 : gratuit et Plus bien définis (tableau calculé depuis l’offre, examens blancs et niveaux experts dans Plus, 2 profils gratuits), PayPal et Mollie préparés, procédure admin hors du dépôt', async () => {
+  const O = lire('js/offre.js');
+  assert.match(O, /MODE_PAYANT:false/); assert.match(O, /JOUEURS_GRATUITS:2/); assert.match(O, /COINS_PLUS:\['examens', 'experts', 'salon'\]/);
+  // Payant éteint (phase de test) : tout reste ouvert.
+  { const w = page(), d = w.document; w.AmiDesMots.base.ui = 'fr'; await w.AmiDesMotsPret;
+    const va = (a, v) => { const x = d.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d.body.appendChild(x); x.click(); x.remove(); };
+    va('matiere', 'mathematicien'); assert.ok(!d.querySelector('main.plus'), 'niveau expert ouvert quand le payant est éteint'); }
+  // Payant allumé avec l'offre par défaut.
+  const cfg = { MODE_PAYANT:true, CLE_PUBLIQUE:null, COINS_PLUS:['examens', 'experts', 'salon'], JOUEURS_GRATUITS:2, SERVEUR:'https://ami-des-mots.fr/serveur/', MOYENS:['paypal', 'mollie'],
+    FORMULES:[{ id:'mensuel', prix:'5,99 €', lien:'https://buy.stripe.com/test_abc', essai:'', magasin:false }, { id:'a_vie', prix:'99,90 €', lien:'https://buy.stripe.com/test_vie', essai:'', magasin:false }] };
+  const w = page(undefined, cfg), d = w.document, A = w.AmiDesMots; A.base.ui = 'fr'; await w.AmiDesMotsPret;
+  const va = (a, v) => { const x = d.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d.body.appendChild(x); x.click(); x.remove(); };
+  va('matiere', 'mathematicien'); assert.ok(d.querySelector('main.plus'), 'niveau expert → écran Plus');
+  const tab = d.querySelector('.tableau-offre'); assert.ok(tab, 'tableau Gratuit / Plus');
+  const g = tab.querySelector('.offre-gratuit').textContent, p = tab.querySelector('.offre-plus').textContent;
+  assert.match(g, /Toutes les matières/); assert.match(g, /sauf niveaux experts/); assert.match(g, /2 profil\(s\)/);
+  assert.match(p, /Examens blancs, annales et concours blancs/); assert.match(p, /Niveaux experts/); assert.match(p, /Salon en ligne/); assert.match(p, /Jusqu’à 6 profils/);
+  va('matiere', 'francais'); assert.ok(!d.querySelector('main.plus'), 'les matières restent gratuites');
+  va('matiere-examen', 'francais'); assert.ok(d.querySelector('main.plus'), 'examen blanc → Plus');
+  // Moyens de paiement : Stripe décoché → plus de liens Stripe ; PayPal et Mollie proposés en pass.
+  A.ecranPlus();
+  assert.ok(!d.querySelector('a.carte-formule[href*="stripe"]'), 'Stripe non coché : caché');
+  const bts = [...d.querySelectorAll('[data-a="plus-externe"]')].map(b => b.dataset.v); assert.deepStrictEqual(bts, ['paypal|mensuel', 'mollie|mensuel', 'paypal|a_vie', 'mollie|a_vie']);
+  w.__reponse = { url:'https://pirate.example/paypal.com/' }; clic(w, '[data-a="plus-externe"][data-v="paypal|mensuel"]'); await attendre(20);
+  assert.match(d.getElementById('achat-etat').textContent, /indisponible/, 'adresse de paiement étrangère refusée');
+  assert.ok(w.__fetch.some(u => /paiement-externe\.php$/.test(u)));
+  w.__reponse = { erreur:'deja_abonne' }; clic(w, '[data-a="plus-externe"][data-v="mollie|a_vie"]'); await attendre(20); assert.match(d.getElementById('achat-etat').textContent, /déjà Plus/);
+  // Dans l'appli des stores : jamais PayPal ni Mollie (même cochés).
+  assert.match(lire('js/jeu.js'), /if\(achatsNatifs\(\) \|\| !CONFIG\.SERVEUR \|\| !Array\.isArray\(CONFIG\.MOYENS\)\) return '';/);
+  // Serveur : PayPal / Mollie vérifiés côté serveur, prix du serveur, un paiement compté une fois ; admin invisible tant qu'il n'est pas branché.
+  const PE = lire('serveur-php/paiement-externe.php'), AD = lire('serveur-php/admin/index.php');
+  assert.match(PE, /ami_pe_prix\(\$formule\)/); assert.match(PE, /SET statut = 'paye', maj = \? WHERE reference = \? AND statut <> 'paye'/); assert.match(PE, /\/v2\/checkout\/orders\/' \. rawurlencode\(\$id\) \. '\/capture/);
+  assert.match(AD, /if \(\$hash === '' \|\| \(\$ips && !in_array/); assert.match(AD, /http_response_code\(404\)/);
+  assert.ok(AD.indexOf("const AMI_FORMULES") < AD.indexOf("if ($a === 'offre')"), 'constantes avant « Enregistrer et publier »');
+  assert.match(lire('serveur-php/schema.sql'), /CREATE TABLE IF NOT EXISTS ami_paiements/);
+  // Procédure admin : plus dans le dépôt public ; le générateur local n'est jamais publié.
+  const fs = require('fs'), path = require('path'), R = path.join(__dirname, '..');
+  for(const f of ['docs/ADMIN.md', 'COIN-ADMIN.md', 'docs/PAIEMENT.md']) assert.ok(!fs.existsSync(path.join(R, f)), f + ' hors du dépôt');
+  assert.match(lire('outils/preparer-www.js'), /e\.name === 'admin\.html'\)\) && !\(path\.relative\(ICI, s\) === path\.join\('js', 'admin\.js'\)\)/);
+});
+await test('v11.9 : mots de passe préparés (interrupteur MOTS_DE_PASSE, éteint) — Espace parents (plus de multiplication), code de secours, profils protégés ; rien de stocké en clair, jamais Plus, aucun lien admin visible', async () => {
+  const w = page(undefined, { MODE_PAYANT:true, CLE_PUBLIQUE:null, JOUEURS_GRATUITS:6, MOTS_DE_PASSE:true }), d = w.document, A = w.AmiDesMots, V = w.AMI_VERROU; A.base.ui = 'fr'; A.base.cible = 'en';
+  assert.ok(V && V.dispo(), 'verrous chargés');
+  const va = (a, v) => { const x = d.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d.body.appendChild(x); x.click(); x.remove(); };
+  const msg = () => (d.getElementById('porte-msg') || {}).textContent || '';
+  // 1. Première visite : on crée le mot de passe (8 caractères, confirmé), pas de calcul.
+  va('parents'); assert.ok(d.getElementById('mdp-parent2'), 'création du mot de passe'); assert.ok(!/×/.test(d.querySelector('main').textContent), 'plus de multiplication');
+  d.getElementById('mdp-parent').value = 'court'; d.getElementById('mdp-parent2').value = 'court'; va('parents-creer'); assert.match(msg(), /8 caractères/);
+  d.getElementById('mdp-parent').value = MDP_PARENT; d.getElementById('mdp-parent2').value = MDP_PARENT + 'x'; va('parents-creer'); assert.match(msg(), /pas identiques/);
+  d.getElementById('mdp-parent2').value = MDP_PARENT; va('parents-creer'); await attendreQue(() => d.querySelector('[data-a="parents-code-note"]'));
+  const code = d.querySelector('.code-secours strong').textContent; assert.match(code, /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+  va('parents-code-note'); assert.ok(d.querySelector('.parents'), 'tableau ouvert');
+  const st = w.localStorage.getItem('amidesmots:v2'); assert.ok(!st.includes(MDP_PARENT) && !st.includes(code), 'rien en clair');
+  assert.ok(/^[0-9a-f]{64}$/.test(A.base.parentMdp.h) && /^[0-9a-f]{32}$/.test(A.base.parentMdp.sel) && A.base.parentMdp.it >= 100000, 'empreinte PBKDF2');
+  // 2. Aucun lien vers l'administration dans l'appli.
+  assert.ok(!d.querySelector('a[href*="admin"]') && !/administrat/i.test(d.querySelector('main').textContent), 'coin admin invisible');
+  // 3. Fermer, mauvais mot de passe refusé, bon accepté.
+  va('parents-fermer'); va('parents'); assert.ok(d.getElementById('mdp-parent-entree') && !d.querySelector('.parents'));
+  d.getElementById('mdp-parent-entree').value = 'mauvais'; va('parents-ouvrir'); await attendreQue(() => /pas le bon/.test(msg())); assert.ok(!d.querySelector('.parents'));
+  d.getElementById('mdp-parent-entree').value = MDP_PARENT; va('parents-ouvrir'); await attendreQue(() => d.querySelector('.parents'));
+  // 4. Code de secours : faux refusé ; vrai → nouveau mot de passe ; l'ancien ne marche plus.
+  va('parents-fermer'); va('parents'); va('parents-oubli'); d.getElementById('code-secours').value = 'AAAA-BBBB-CCCC';
+  va('parents-secours'); await attendreQue(() => /ne correspond pas/.test(msg()));
+  d.getElementById('code-secours').value = code.toLowerCase().replace(/-/g, ' '); va('parents-secours'); await attendreQue(() => d.getElementById('mdp-parent2'));
+  d.getElementById('mdp-parent').value = 'Nouveau-mdp-2027'; d.getElementById('mdp-parent2').value = 'Nouveau-mdp-2027'; va('parents-creer'); await attendreQue(() => d.querySelector('[data-a="parents-code-note"]'));
+  assert.notStrictEqual(d.querySelector('.code-secours strong').textContent, code, 'nouveau code de secours');
+  assert.ok(await V.verifier('Nouveau-mdp-2027', A.base.parentMdp) && !(await V.verifier(MDP_PARENT, A.base.parentMdp)));
+  va('parents-code-note');
+  // 5. Profil protégé : mot de passe au choix, demandé avant d'ouvrir ; le mot de passe parent l'ouvre aussi.
+  A.base.joueurs[0].nom = 'Léa'; A.CONFIG.JOUEURS_GRATUITS = 6; va('nouveau-joueur');
+  d.getElementById('nom-joueur').value = 'Tom'; d.getElementById('mdp-joueur').value = 'ab'; d.getElementById('mdp-joueur2').value = 'ab';
+  d.getElementById('form-joueur').dispatchEvent(new w.Event('submit', { cancelable:true })); assert.match(d.getElementById('joueur-msg').textContent, /4 caractères/);
+  d.getElementById('mdp-joueur').value = 'tom-123'; d.getElementById('mdp-joueur2').value = 'tom-123';
+  d.getElementById('form-joueur').dispatchEvent(new w.Event('submit', { cancelable:true })); await attendreQue(() => A.base.joueurs.length === 2 && A.base.joueurs[1].verrou);
+  const tom = A.base.joueurs[1]; assert.ok(!JSON.stringify(tom).includes('tom-123') && await V.verifier('tom-123', tom.verrou));
+  va('qui'); assert.match(d.querySelector('main').textContent, /🔒 Tom/);
+  va('choisir-joueur', 0); va('qui'); 
+  // Tom a été ouvert à sa création ; un nouvel appareil (nouvelle page) redemande le mot de passe.
+  const w2 = page(undefined, { MODE_PAYANT:true, CLE_PUBLIQUE:null, JOUEURS_GRATUITS:6, MOTS_DE_PASSE:true }, x => x.localStorage.setItem('amidesmots:v2', w.localStorage.getItem('amidesmots:v2'))), d2 = w2.document;
+  const va2 = (a, v) => { const x = d2.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d2.body.appendChild(x); x.click(); x.remove(); };
+  va2('qui'); va2('choisir-joueur', 1); assert.ok(d2.getElementById('mdp-profil'), 'profil verrouillé');
+  d2.getElementById('mdp-profil').value = 'faux'; va2('profil-ouvrir'); await attendreQue(() => /pas le bon/.test(d2.getElementById('profil-msg').textContent)); assert.strictEqual(w2.AmiDesMots.base.actif !== 1 || !!d2.getElementById('mdp-profil'), true);
+  d2.getElementById('mdp-profil').value = 'Nouveau-mdp-2027'; va2('profil-ouvrir'); await attendreQue(() => !d2.getElementById('mdp-profil')); assert.strictEqual(w2.AmiDesMots.base.actif, 1, 'le mot de passe parent ouvre le profil');
+  // 6. Cinq essais ratés : attente de 30 secondes, même avec le bon mot de passe.
+  va2('parents'); const msg2 = () => (d2.getElementById('porte-msg') || {}).textContent || '';
+  for(let k = 0; k < 4; k++){ d2.getElementById('mdp-parent-entree').value = 'mauvais-' + k; va2('parents-ouvrir'); await attendreQue(() => /pas le bon/.test(msg2())); d2.getElementById('porte-msg').textContent = ''; }
+  d2.getElementById('mdp-parent-entree').value = 'Nouveau-mdp-2027'; va2('parents-ouvrir'); await attendreQue(() => d2.querySelector('.parents'));
+  va2('parents-fermer'); va2('parents');
+  for(let k = 0; k < 5; k++){ d2.getElementById('mdp-parent-entree').value = 'mauvais-' + k; va2('parents-ouvrir'); await attendreQue(() => /pas le bon/.test(msg2())); d2.getElementById('porte-msg').textContent = ''; }
+  d2.getElementById('mdp-parent-entree').value = 'Nouveau-mdp-2027'; va2('parents-ouvrir'); await attendre(20); assert.match(msg2(), /Trop d’essais/); assert.ok(!d2.querySelector('.parents'), 'bloqué 30 s');
+  // 7. Jamais Plus, jamais de lien admin ; la multiplication a disparu du code.
+  assert.ok(!A.plus() && !w2.AmiDesMots.plus(), 'les mots de passe n’ouvrent pas Plus');
+  assert.ok(!lire('js/verrous.js').match(/admin/i), 'aucune trace admin');
+  // 8. Préparé mais pas encore actif : par défaut (config-site.js), la porte calcul reste et les profils ne demandent rien.
+  assert.match(lire('js/config-site.js'), /MOTS_DE_PASSE:false/);
+  const w3 = page(undefined, undefined, x => x.localStorage.setItem('amidesmots:v2', w.localStorage.getItem('amidesmots:v2'))), d3 = w3.document;
+  const va3 = (a, v) => { const x = d3.createElement('button'); x.dataset.a = a; if(v != null) x.dataset.v = v; d3.body.appendChild(x); x.click(); x.remove(); };
+  va3('parents'); assert.ok(d3.getElementById('porte-parents') && !d3.getElementById('mdp-parent-entree'), 'porte calcul tant que ce n’est pas allumé');
+  va3('qui'); assert.ok(!/🔒/.test(d3.querySelector('main').textContent)); va3('choisir-joueur', 1); assert.ok(!d3.getElementById('mdp-profil'), 'profil ouvert sans mot de passe');
+  va3('nouveau-joueur'); assert.ok(!d3.getElementById('mdp-joueur'), 'pas de champ mot de passe');
+});
+await test('v11.8 : LLCER allemand — nouvelle spécialité, 8 chapitres (160 questions) alignés sur le programme, une fiche par chapitre, carte dans les spécialités, traduite dans les 5 langues', async () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, m = M.trouver('llcer-allemand');
+  assert.ok(m && m.chapitres.length === 8, 'chapitres');
+  assert.strictEqual(m.chapitres.filter(c => c.niv.includes('1re')).length, 4); assert.strictEqual(m.chapitres.filter(c => c.niv.includes('Tle')).length, 6);
+  const vus = new Set();
+  for(const c of m.chapitres){ assert.strictEqual(c.banque.length, 20, c.id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('llcer-allemand/' + c.id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 3 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + c.id); }
+  const q = id => m.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(q('llal1-imaginaires')[0][1], '1812'); assert.strictEqual(q('llal1-memoire')[1][1], 'le 9 novembre 1989'); assert.strictEqual(q('llal-langue')[0][1], 'dem');
+  assert.match(q('llal-bac')[1][1], /16 points/); assert.strictEqual(q('llal-bac')[19][1], 'l’AbiBac');
+  for(const L of ['en', 'es', 'de']){ const wl = page(L === 'en' ? 'en-GB' : L), T = wl.MATIERES_LANGUES[L], ml = wl.MATIERES.trouver('llcer-allemand');
+    assert.notStrictEqual(wl.MATIERES.nom(ml), ml.nom, L);
+    for(const c of m.chapitres){ assert.strictEqual((T.q['llcer-allemand/' + c.id] || []).length, 20, L + ' ' + c.id); assert.ok(T.noms['llcer-allemand'].ch[c.id] && T.noms['llcer-allemand'].dom[c.dom], L + ' nom ' + c.id); } }
+  for(const L of ['it', 'pt']) assert.match(lire('js/charge-langues.js'), new RegExp('mat-trad-' + L + '-llcer-de'));
+  const A = w.AmiDesMots, d = w.document; A.accueil(); bouton(w, 'matieres');
+  assert.ok(d.querySelector('[data-a="matiere"][data-v="llcer-allemand"]'), 'carte LLCER allemand dans les spécialités');
+});
+await test('v11.7 : LLCER espagnol — nouvelle spécialité, 8 chapitres (160 questions) alignés sur le programme, une fiche par chapitre, carte dans les spécialités, traduite dans les 5 langues ; cartes « Pour aller plus loin » mieux ciblées', async () => {
+  const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE, m = M.trouver('llcer-espagnol');
+  assert.ok(m && m.chapitres.length === 8, 'chapitres');
+  assert.strictEqual(m.chapitres.filter(c => c.niv.includes('1re')).length, 4); assert.strictEqual(m.chapitres.filter(c => c.niv.includes('Tle')).length, 5);
+  const vus = new Set();
+  for(const c of m.chapitres){ assert.strictEqual(c.banque.length, 20, c.id);
+    for(const q of c.banque){ assert.ok(q[3].length >= 40, 'explication : ' + q[0]); assert.strictEqual(new Set([q[1], ...q[2].map(x => x[0])]).size, 4, q[0]);
+      assert.ok(!vus.has(q[0]), 'doublon : ' + q[0]); vus.add(q[0]); for(const [, v] of q[2]) assert.ok(J.juger(v).ok && v.length > 8, v); }
+    const fi = F.get('llcer-espagnol/' + c.id); assert.ok(fi && fi.essentiel.length >= 5 && fi.exemple.etapes.length >= 3 && fi.methode.length >= 3 && fi.pieges.length >= 3 && J.juger(fi.vanne).ok, 'fiche ' + c.id); }
+  const q = id => m.chapitres.find(x => x.id === id).banque;
+  assert.strictEqual(q('lles1-voyages')[0][1], '1492'); assert.strictEqual(q('lles-langue')[3][1], 'tuviera'); assert.match(q('lles-bac')[1][1], /16 points/);
+  for(const L of ['en', 'es', 'de']){ const wl = page(L === 'en' ? 'en-GB' : L), T = wl.MATIERES_LANGUES[L], ml = wl.MATIERES.trouver('llcer-espagnol');
+    assert.notStrictEqual(wl.MATIERES.nom(ml), ml.nom, L);
+    for(const c of m.chapitres){ assert.strictEqual((T.q['llcer-espagnol/' + c.id] || []).length, 20, L + ' ' + c.id); assert.ok(T.noms['llcer-espagnol'].ch[c.id] && T.noms['llcer-espagnol'].dom[c.dom], L + ' nom ' + c.id); } }
+  for(const L of ['it', 'pt']) assert.match(lire('js/charge-langues.js'), new RegExp('mat-trad-' + L + '-llcer-es'));
+  const A = w.AmiDesMots, d = w.document; A.accueil(); bouton(w, 'matieres');
+  assert.ok(d.querySelector('[data-a="matiere"][data-v="llcer-espagnol"]'), 'carte LLCER espagnol dans les spécialités');
+  bouton(w, 'matiere', 'mathematicien'); assert.ok(!d.querySelector('[data-a="techno-sujets"], [data-a^="techno-suj"]'), 'pas de sujets STMG/STI2D au niveau mathématicien');
+  assert.ok(!lire('js/mod-techno-sujets.js').match(/PROCHES = \[[^\]]*'mathematicien'/), 'mathematicien hors des séries techno');
+  assert.match(lire('js/mod-trimestres.js'), /niveau !== 'Sup'/); assert.ok(!lire('js/mod-ifsi.js').includes('comme au brevet et au bac'), 'IFSI : pas de brevet');
 });
 await test('v11.6 : sciences de l’ingénieur et LLCER anglais étoffés — 10 chapitres (6 en SI, 4 en LLCER), 200 questions expliquées, une fiche par chapitre, traduits dans les 5 langues', async () => {
   const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE;
@@ -5135,24 +5457,24 @@ await test('v10.44 : droit traduit en allemand, en italien et en portugais — 8
 
 await test('v10.43 : médecine entièrement traduite en allemand, en italien et en portugais — Infirmier 3 à 10 (160 questions par langue) et les 24 chapitres complets, mêmes pièges, séries dans la langue', async () => {
   const CH = ['ifsi-pharmaco', 'ifsi-soins', 'ifsi-hygiene', 'ifsi-urgences', 'ifsi-pathologies', 'ifsi-droit', 'ifsi-relation', 'ifsi-cas'];
-  for(const l of ['de', 'it', 'pt']){ const w = page(l), M = w.MATIERES, m = M.trouver('medecine'), T = w.MATIERES_LANGUES[l]; let n = 0;
+  for(const l of ['de', 'it', 'pt']){ const w = page(l), M = w.MATIERES, m = M.trouver('infirmier'), T = w.MATIERES_LANGUES[l]; let n = 0;
     for(const id of CH){ const c = m.chapitres.find(x => x.id === id), t = T.q['medecine/' + id]; assert.ok(c && t && t.length === c.banque.length, l + ' ' + id);
       t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, l + ' ' + id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]); n++; }); }
     assert.strictEqual(n, 160, l);
-    const avec = m.chapitres.filter(c => (c.banque || []).length);
+    const avec = M.trouver('medecine').chapitres.concat(m.chapitres.filter(c => c.src === 'medecine')).filter(c => (c.banque || []).length);
     assert.ok(avec.length === 24 && avec.every(c => (T.q['medecine/' + c.id] || []).length === c.banque.length), l + ' : les 24 chapitres sont traduits');
-    for(const ch of ['ifsi-urgences', 'ifsi-cas']){ const s = M.serie('medecine', ch, 'Sup', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série ' + ch); }
+    for(const ch of ['ifsi-urgences', 'ifsi-cas']){ const s = M.serie('infirmier', ch, 'Sup', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série ' + ch); }
     if(global.gc) global.gc(); }
 });
 
 await test('v10.42 : médecine traduite en allemand, en italien et en portugais — 8 chapitres de plus (biophysique → éthique, IFSI 1 et 2 ; 160 questions par langue), mêmes pièges, noms des chapitres, séries dans la langue', async () => {
   const CH = ['biophysique', 'pharmacologie', 'sante-publique', 'semiologie', 'secours', 'ethique', 'ifsi-parcours', 'ifsi-calculs'];
-  for(const l of ['de', 'it', 'pt']){ const w = page(l), M = w.MATIERES, m = M.trouver('medecine'), T = w.MATIERES_LANGUES[l]; let n = 0;
-    for(const id of CH){ const c = m.chapitres.find(x => x.id === id), t = T.q['medecine/' + id]; assert.ok(c && t && t.length === c.banque.length, l + ' ' + id);
+  for(const l of ['de', 'it', 'pt']){ const w = page(l), M = w.MATIERES, T = w.MATIERES_LANGUES[l], chap = id => M.trouver('medecine').chapitres.concat(M.trouver('infirmier').chapitres).find(x => x.id === id); let n = 0;
+    for(const id of CH){ const c = chap(id), t = T.q['medecine/' + id]; assert.ok(c && t && t.length === c.banque.length, l + ' ' + id);
       t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, l + ' ' + id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]); n++; });
       assert.ok(T.noms.medecine && T.noms.medecine.ch[id], 'nom ' + l + ' ' + id); }
     assert.strictEqual(n, 160, l);
-    for(const ch of ['secours', 'ifsi-calculs']){ const s = M.serie('medecine', ch, 'Sup', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série ' + ch); }
+    for(const [mid, ch] of [['medecine', 'secours'], ['infirmier', 'ifsi-calculs']]){ const s = M.serie(mid, ch, 'Sup', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série ' + ch); }
     if(global.gc) global.gc(); }
 });
 
@@ -5211,7 +5533,7 @@ await test('v10.37 : arts traduits en allemand, en italien et en portugais — l
     for(const c of m.chapitres){ const t = T.q['arts/' + c.id]; assert.ok(t && t.length === c.banque.length, l + ' ' + c.id);
       t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, l + ' ' + c.id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]); n++; });
       assert.ok(T.noms.arts && T.noms.arts.ch[c.id], 'nom ' + l + ' ' + c.id); }
-    assert.strictEqual(n, 240, l); // v10.98 : + 3 chapitres du collège (js/mat-arts-eps-college.js)
+    assert.strictEqual(n, 360, l); // v12.5 : + 6 chapitres (js/mat-arts-college-2.js) ; v10.98 : + 3 chapitres du collège (js/mat-arts-eps-college.js)
     for(const [ch, niv] of [['ap-bases', '6e'], ['danse-lycee', 'Tle']]){ const s = M.serie('arts', ch, niv, 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série ' + ch); }
     if(global.gc) global.gc(); }
 });
@@ -5234,7 +5556,7 @@ await test('v10.35 : EPS traduite en allemand, en italien et en portugais — le
     for(const c of m.chapitres){ const t = T.q['eps/' + c.id]; assert.ok(t && t.length === c.banque.length, l + ' ' + c.id);
       t.forEach((x, i) => { assert.strictEqual(x[2].length, c.banque[i][2].length, l + ' ' + c.id + ' #' + i); assert.notStrictEqual(x[0], c.banque[i][0], 'non traduit : ' + x[0]); n++; });
       assert.ok(T.noms.eps && T.noms.eps.ch[c.id], 'nom ' + l + ' ' + c.id); }
-    assert.strictEqual(n, 180, l); // v10.98 : + 3 chapitres du collège (js/mat-arts-eps-college.js)
+    assert.strictEqual(n, 300, l); // v12.6 : + 6 chapitres (js/mat-eps-college-2.js) ; v10.98 : + 3 chapitres du collège (js/mat-arts-eps-college.js)
     const s = M.serie('eps', 'eps-secours', 'Tle', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === l), l + ' série');
     if(global.gc) global.gc(); }
 });
@@ -5565,7 +5887,7 @@ await test('v10.20 : SVT, physique-chimie et technologie — une fiche de cours 
       assert.ok(x.essentiel.length >= 4 && x.exemple.etapes.length >= 3 && x.methode.length >= 3 && x.pieges.length >= 3, 'fiche complète : ' + mid + '/' + c.id);
       assert.ok(w.JUGE.juger(x.vanne).ok, x.vanne); }
     for(const k of F.cles().filter(k => k.startsWith(mid + '/'))) assert.ok(ids.has(k.slice(mid.length + 1)), 'pas de fiche orpheline : ' + k); }
-  assert.strictEqual(n, 92); // v11.2 : +4 chapitres de SVT de seconde ; v10.71 : +4 chapitres de spé SVT (cours de l’année, méthode, bac) ; v10.28 : +7 chapitres de seconde ; v10.61 : +13 chapitres de spé SVT de terminale ; v10.64 : +9 de première, chacun avec sa fiche.
+  assert.strictEqual(n, 99); // v12.4 : +7 chapitres de technologie (programme 2024) ; v11.2 : +4 chapitres de SVT de seconde ; v10.71 : +4 chapitres de spé SVT (cours de l’année, méthode, bac) ; v10.28 : +7 chapitres de seconde ; v10.61 : +13 chapitres de spé SVT de terminale ; v10.64 : +9 de première, chacun avec sa fiche.
   const tout = F.cles().filter(k => /^(svt|physique|techno)\//.test(k)).map(k => JSON.stringify(F.get(k))).join(' ');
   for(const r of ['46 chromosomes', '6 CO₂ + 6 H₂O', 'U = R × I', 'CH₄ + 2 O₂ → CO₂ + 2 H₂O', 'Ec = ½ m v²', '1 octet = 8 bits', 'deux disciplines parmi physique-chimie, SVT et technologie']) assert.ok(tout.includes(r), r);
   w.AMI_MODULES.actions['lecon-chap']('svt|cours-s3'); assert.match(d.querySelector('main').textContent, /La fiche de cours : SVT 3e/);
@@ -5642,7 +5964,7 @@ await test('v10.15 : Espace parents — progression par matière (réussite, est
   assert.ok(d.querySelector('.piege-opt[aria-keyshortcuts="1"]'));
   const avant = d.querySelector('.piege-cat').textContent; d.body.dispatchEvent(new w.KeyboardEvent('keydown', { key:'Enter', bubbles:true })); assert.notStrictEqual(d.querySelector('.piege-cat').textContent, avant, 'Entrée passe à la suite');
   // Dans l'Espace parents (code de la porte).
-  { const b = d.createElement('button'); b.dataset.a = 'parents'; d.body.appendChild(b); b.click(); b.remove(); } const q = d.querySelector('main p').textContent.match(/(\d+) × (\d+)/); d.getElementById('porte-parents').value = String(+q[1] * +q[2]); clic(w, '[data-a="parents-ouvrir"]');
+  await entrerParents(w);
   assert.ok(d.querySelector('.progression-parents'), 'section dans l’Espace parents');
 });
 
@@ -6213,7 +6535,7 @@ await test('v8.8 : spécialités HGGSP, HLP et NSI entièrement traduites en ita
 await test('v8.7 : les traductions italiennes et portugaises se chargent à la demande (pas au démarrage pour tout le monde), dans l’ordre, et restent hors connexion', async () => {
   const I = lire('index.html'), SW = lire('sw.js'), C = lire('js/charge-langues.js');
   const lazy = [...C.matchAll(/'(js\/mat-trad-(?:it|pt)-[a-z0-9-]+\.js)'/g)].map(m => m[1]);
-  assert.strictEqual(lazy.length, 54); // v11.6 : + SI et LLCER anglais étoffés en italien et en portugais ; v11.5 : + latin et grec étoffés en italien et en portugais ; v11.4 : + HGGSP approfondie en italien et en portugais ; v11.3 : + SES de première en italien et en portugais ; v11.2 : + SVT de seconde et HLP de première en italien et en portugais ; v10.98 : + arts et EPS du collège en italien et en portugais ; v10.96 : + grandes écoles en italien et en portugais ; v10.95 : + niveau mathématicien et ST2S en italien et en portugais ; v10.93 : + SI et LLCER anglais en italien et en portugais ; v10.88 : + SVT de spécialité en italien et en portugais (terminale), SVT de première en portugais ; v10.87 : + niveaux 2026 en portugais ; v10.85 : + niveaux 2026 en italien ; v10.69 : + SVT de première en italien ; v10.35 : + arts-eps-lca ; v10.38 : + nasa ; v10.39 : + experts ; v10.41 : + medecine, en italien et en portugais ; v10.44 : + droit
+  assert.strictEqual(lazy.length, 66); // v12.6 : + 6 chapitres d’EPS du collège en italien et en portugais ; v12.5 : + 6 chapitres d’arts du collège en italien et en portugais ; v12.4 : + 7 chapitres de technologie (programme 2024) en italien et en portugais ; v12.1 : + 6 chapitres de médecine clinique en italien et en portugais ; v11.8 : + LLCER allemand en italien et en portugais ; v11.7 : + LLCER espagnol en italien et en portugais ; v11.6 : + SI et LLCER anglais étoffés en italien et en portugais ; v11.5 : + latin et grec étoffés en italien et en portugais ; v11.4 : + HGGSP approfondie en italien et en portugais ; v11.3 : + SES de première en italien et en portugais ; v11.2 : + SVT de seconde et HLP de première en italien et en portugais ; v10.98 : + arts et EPS du collège en italien et en portugais ; v10.96 : + grandes écoles en italien et en portugais ; v10.95 : + niveau mathématicien et ST2S en italien et en portugais ; v10.93 : + SI et LLCER anglais en italien et en portugais ; v10.88 : + SVT de spécialité en italien et en portugais (terminale), SVT de première en portugais ; v10.87 : + niveaux 2026 en portugais ; v10.85 : + niveaux 2026 en italien ; v10.69 : + SVT de première en italien ; v10.35 : + arts-eps-lca ; v10.38 : + nasa ; v10.39 : + experts ; v10.41 : + medecine, en italien et en portugais ; v10.44 : + droit
   const NI = lazy.filter(f => f.includes('-it-')).length;
   for(const f of lazy){ assert.ok(!I.includes(f), f + ' ne se charge plus au démarrage'); assert.ok(SW.includes('"' + f + '"'), f + ' reste hors connexion'); assert.ok(require('fs').existsSync(require('path').join(__dirname, '..', f)), f); }
   assert.ok(I.includes('js/charge-langues.js') && SW.includes('"js/charge-langues.js"'));
@@ -6620,7 +6942,7 @@ await test('v6.95 : histoire de 4e en italien et en portugais ; cartes d’une m
   for(const id of ['revolution', 'r-h4', 'cours-h4', 'cpl-h4-femmes', 'cpl-h4-traites']) for(const L of ['it', 'pt']){ const t = T[L].q['histoire/' + id], c = h.chapitres.find(x => x.id === id);
     assert.ok(t && t.length === c.banque.length, L + ' ' + id); t.forEach((q, i) => { assert.ok(q.length === 4 && q[2].length === 3, L + ' ' + id + ' ' + i); for(const f of q[2]) assert.ok(w.JUGE.juger(f[1]).ok, L + ' ' + f[1]); if(/^\d+$/.test(c.banque[i][1])) assert.strictEqual(q[1], c.banque[i][1], L + ' même date'); }); }
   w.AmiDesMots.base.ui = 'it'; assert.ok(M.serie('histoire', 'cours-h4', '4e', 10, 2, 'taquin').every(q => q.lang === 'it')); w.AmiDesMots.base.ui = 'pt'; assert.ok(M.serie('histoire', 'r-h4', '4e', 10, 2, 'taquin').every(q => q.lang === 'pt')); w.AmiDesMots.base.ui = 'fr';
-  bouton(w, 'matieres'); bouton(w, 'matiere', 'medecine'); bouton(w, 'matiere-niveau', 'medecine|Sup');
+  bouton(w, 'matieres'); bouton(w, 'matiere', 'infirmier'); bouton(w, 'matiere-niveau', 'infirmier|Sup');
   const grilles = [...d.querySelectorAll('main .cartes-anglais')].filter(g => g.querySelector('[data-a="ifsi"], [data-a="docs"], [data-a="trimestres"], [data-a^="trim"]'));
   assert.strictEqual(grilles.length, 1, 'une seule grille'); assert.ok(grilles[0].querySelector('[data-a="ifsi"]') && grilles[0].querySelector('[data-a="docs"]') && grilles[0].children.length >= 3, 'cartes côte à côte');
 });
@@ -6642,7 +6964,7 @@ await test('v6.94 : EMC du lycée selon le programme de 2024 — 2nde droits et 
 });
 
 await test('v6.93 : IFSI, suite — urgences (AFGSU), pathologies, droit et éthique, relation et santé publique, cas cliniques, révision de toutes les leçons', async () => {
-  const w = page(), d = w.document, M = w.MATIERES, T = w.MATIERES_LANGUES, A = w.AmiDesMots, m = M.trouver('medecine');
+  const w = page(), d = w.document, M = w.MATIERES, T = w.MATIERES_LANGUES, A = w.AmiDesMots, m = M.trouver('infirmier');
   const neuf = ['ifsi-urgences', 'ifsi-pathologies', 'ifsi-droit', 'ifsi-relation', 'ifsi-cas'];
   assert.strictEqual(M.IFSI.length, 10); assert.ok(neuf.every(id => M.IFSI.includes(id)));
   for(const id of neuf){ const c = m.chapitres.find(x => x.id === id);
@@ -6657,15 +6979,15 @@ await test('v6.93 : IFSI, suite — urgences (AFGSU), pathologies, droit et éth
   // L'examen blanc pioche désormais dans les 10 leçons ; la révision mélangée garde les vannes.
   const I = w.AMI_IFSI; assert.strictEqual(I.liste('blanc').length, 40);
   assert.strictEqual(I.liste('revision').length, 20);
-  bouton(w, 'matieres'); bouton(w, 'matiere', 'medecine'); bouton(w, 'matiere-niveau', 'medecine|Sup'); clic(w, '[data-a="ifsi"]');
+  bouton(w, 'matieres'); bouton(w, 'matiere', 'infirmier'); bouton(w, 'matiere-niveau', 'infirmier|Sup'); clic(w, '[data-a="ifsi"]');
   assert.strictEqual(d.querySelectorAll('.ifsi-ecran [data-a="matiere-chap"]').length, 10);
   clic(w, '[data-a="ifsi-epreuve"][data-v="revision"]'); assert.ok(!d.querySelector('#chrono-veille'));
   { const bon = A.qzBonne(); [...d.querySelectorAll('.piege-opt')].find(x => x.textContent !== bon).click(); assert.ok(d.querySelector('#qz-retour').textContent.length > 10, 'vanne affichée'); }
-  assert.strictEqual(A.J().carnet.at(-1).matiere, 'medecine');
+  assert.strictEqual(A.J().carnet.at(-1).matiere, 'infirmier');
 });
 
 await test('v6.92 : études d’infirmier (IFSI) dans Médecine — 5 chapitres, examen blanc, calculs de doses, documents et textes officiels', async () => {
-  const w = page(), d = w.document, M = w.MATIERES, T = w.MATIERES_LANGUES, A = w.AmiDesMots, m = M.trouver('medecine');
+  const w = page(), d = w.document, M = w.MATIERES, T = w.MATIERES_LANGUES, A = w.AmiDesMots, m = M.trouver('infirmier');
   assert.strictEqual([...M.IFSI].slice(0, 5).join(), 'ifsi-parcours,ifsi-calculs,ifsi-pharmaco,ifsi-soins,ifsi-hygiene');
   for(const id of M.IFSI){ const c = m.chapitres.find(x => x.id === id);
     assert.ok(c && c.banque.length === 20 && c.niv.join() === 'Sup' && c.dom === 'Études d’infirmier (IFSI)', id);
@@ -6676,9 +6998,9 @@ await test('v6.92 : études d’infirmier (IFSI) dans Médecine — 5 chapitres,
   assert.strictEqual(250 / (1000 / 10), 2.5); assert.strictEqual(15 * 20, 300); assert.strictEqual(+(12 / 100).toFixed(4), .12); assert.strictEqual(250 / 125 * 5, 10); assert.strictEqual(+(0.9 * 5).toFixed(4), 4.5);
   // Les textes officiels pointent vers des sites publics reconnus.
   const I = w.AMI_IFSI; assert.ok(I.OFFICIEL.length >= 6 && I.OFFICIEL.every(([, u]) => /^https:\/\/www\.(fhf\.fr|francecompetences\.fr|legifrance\.gouv\.fr|parcoursup\.gouv\.fr|ordre-infirmiers\.fr)\//.test(u + '/')));
-  assert.ok(w.AMI_DOCUMENTS.pour('medecine', 'Sup').some(x => x.id === 'ifsi-prescription') && w.AMI_DOCUMENTS.DOCS.filter(x => /^ifsi-/.test(x.id)).every(x => /fictive/.test(x.source)));
+  assert.ok(w.AMI_DOCUMENTS.pour('infirmier', 'Sup').some(x => x.id === 'ifsi-prescription') && w.AMI_DOCUMENTS.DOCS.filter(x => /^ifsi-/.test(x.id)).every(x => /fictive/.test(x.source)));
   // Parcours : Médecine → carte IFSI → espace IFSI → épreuve de calculs, chronométrée et sans vanne → note sur 20.
-  bouton(w, 'matieres'); bouton(w, 'matiere', 'medecine'); bouton(w, 'matiere-niveau', 'medecine|Sup');
+  bouton(w, 'matieres'); bouton(w, 'matiere', 'infirmier'); bouton(w, 'matiere-niveau', 'infirmier|Sup');
   clic(w, '[data-a="ifsi"]'); const txt = d.querySelector('main').textContent;
   assert.match(txt, /Examen blanc infirmier[\s\S]*calculs de doses[\s\S]*Textes officiels/); assert.ok(d.querySelectorAll('.ifsi-ecran a[href^="https://"]').length >= 6);
   assert.strictEqual(d.querySelectorAll('.ifsi-ecran [data-a="matiere-chap"]').length, M.IFSI.length); assert.ok(d.querySelector('.ifsi-ecran [data-a="docs"]'));
@@ -6687,7 +7009,7 @@ await test('v6.92 : études d’infirmier (IFSI) dans Médecine — 5 chapitres,
   assert.match(d.querySelector('main').textContent, /Note : 18\/20[\s\S]*18 bonnes réponses sur 20[\s\S]*À revoir/); assert.strictEqual(d.querySelectorAll('.correction-controle li').length, 2);
   clic(w, '[data-a="ifsi"]'); clic(w, '[data-a="ifsi-epreuve"][data-v="blanc"]'); assert.ok(A.qzBonne());
   assert.strictEqual(I.liste('blanc').length, 40); assert.strictEqual(new Set(I.liste('blanc').map(q => q.enonce)).size, 40);
-  clic(w, '[data-a="ifsi"]'); clic(w, '.barre [data-a="matiere-medecine"]'); assert.ok(d.querySelector('[data-a="ifsi"]'));
+  clic(w, '[data-a="ifsi"]'); clic(w, '.barre [data-a="matiere-infirmier"]'); assert.ok(d.querySelector('[data-a="ifsi"]'));
 });
 
 await test('v6.91 : géographie complétée selon le programme — risques industriels (5e), États-Unis et Afrique de l’Ouest (4e), Afrique australe (2nde)', async () => {

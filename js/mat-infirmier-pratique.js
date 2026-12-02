@@ -1,4 +1,5 @@
 // Ami des mots — v10.77 : INFIRMIER, DIPLÔME D'ÉTAT ET PRATIQUE : la suite des 10 chapitres IFSI de « Médecine ».
+// v12.1 : la matière s'appelle « Études d’infirmier (IFSI) » et réunit les 16 chapitres (10 leçons IFSI + 6 de pratique).
 // 6 chapitres de 20 questions et une fiche par chapitre. Banques : js/mat-infirmier-pratique-banques.js (window.INFIRMIER_PRATIQUE).
 (function(){
   'use strict';
@@ -35,4 +36,27 @@
     for(const [k, v] of Object.entries(NOMS.dom)) if(!x.dom[k]) x.dom[k] = v[i];
     for(const [k, v] of Object.entries(NOMS.ch)) if(!x.ch[k]) x.ch[k] = v[i];
   });
+
+  // v12.1 : rangement des études de santé. Les 10 leçons IFSI quittent « Médecine » pour rejoindre cette matière, renommée
+  // « Études d’infirmier (IFSI) » : 16 chapitres au même endroit. Leurs traductions et leurs fiches restent rangées sous
+  // « medecine/… » (ch.src) ; la progression déjà faite suit (voir etatMatieres dans js/jeu.js).
+  const inf = M.trouver('infirmier'), med = M.trouver('medecine');
+  if(inf && med){
+    const ifsi = med.chapitres.filter(c => /^ifsi-/.test(c.id));
+    ifsi.forEach(c => { c.src = 'medecine'; });
+    med.chapitres = med.chapitres.filter(c => !/^ifsi-/.test(c.id));
+    inf.chapitres = ifsi.concat(inf.chapitres.filter(c => !/^ifsi-/.test(c.id)));
+    inf.alias = inf.alias || 'medecine';
+    inf.nom = 'Études d’infirmier (IFSI)';
+    inf.noms = { en:'Nursing studies (IFSI)', es:'Estudios de enfermería (IFSI)', de:'Pflegestudium (IFSI)', it:'Studi infermieristici (IFSI)', pt:'Estudos de enfermagem (IFSI)' };
+    // « Médecine » devient « Médecine : PASS, LAS et premières années », domaines dans l'ordre des études.
+    med.nom = 'Médecine : PASS, LAS et premières années';
+    const ORDRE = ['Le corps humain', 'Sciences fondamentales', 'Médicaments et santé publique', 'Clinique', 'Sciences humaines et sociales', 'Orientation'];
+    const rang = c => { const k = ORDRE.indexOf(c.dom); return k < 0 ? ORDRE.length : k; };
+    med.chapitres = med.chapitres.map((c, k) => [c, k]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
+    const NOMS_MAT = { medecine:['Medicine: PASS, LAS and first years', 'Medicina: PASS, LAS y primeros años', 'Medizin: PASS, LAS und erste Studienjahre', 'Medicina: PASS, LAS e primi anni', 'Medicina: PASS, LAS e primeiros anos'],
+      infirmier:['Nursing studies (IFSI)', 'Estudios de enfermería (IFSI)', 'Pflegestudium (IFSI)', 'Studi infermieristici (IFSI)', 'Estudos de enfermagem (IFSI)'] };
+    ['en', 'es', 'de', 'it', 'pt'].forEach((l, i) => { const d = T[l] = T[l] || { noms:{}, q:{} }; d.noms = d.noms || {};
+      for(const [mid, v] of Object.entries(NOMS_MAT)){ const x = d.noms[mid] = d.noms[mid] || { dom:{}, ch:{} }; x.nom = v[i]; } });
+  }
 })();

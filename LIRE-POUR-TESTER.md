@@ -186,7 +186,7 @@ Le sélecteur affiche uniquement français et anglais. Les traductions coréenne
 5. **👪 Espace parents** : ajoute une vanne de famille. Essaie « Ta mère… » : le juge la refuse et dit pourquoi.
 6. Village 3D : parle au **Coach Kim** (« Plumo says »), entre au **café** (Tom) et à **l’école** (Mr Brown), passe près des choses (étiquettes 🏷️), touche 🌦️ (neige) et 📷 (photo).
 7. Mots City : passe près d’un palmier, d’un bus, d’un lieu → l’étiquette anglaise s’affiche ; touche-la pour l’entendre.
-8. **Coin admin** : ouvre `admin.html`, coche/décoche, télécharge `offre.js` (voir COIN-ADMIN.md).
+8. **Réglages de l'offre** : réservés à l'administrateur (procédure privée, hors du dépôt).
 
 ## v5.43 et v5.44 — Maths de la 6e au bac, labo des sciences, serveur PHP, appli Android
 

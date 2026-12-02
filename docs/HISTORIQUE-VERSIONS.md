@@ -5,6 +5,88 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.6 — EPS du collège étoffée
+
+- 6 nouveaux chapitres de 20 questions, chacun avec sa fiche de cours :
+  sports collectifs (handball, basket, football, volley, rugby : règles et tactique) ;
+  athlétisme (courses, relais, haies, sauts, lancers) ;
+  endurance et entraînement (fréquence cardiaque, VMA, échauffement, récupération, sommeil) ;
+  rôles et arbitrage (arbitre, juge, coach, observateur, parade, assurage, fair-play) ;
+  olympisme et culture sportive (Jeux olympiques et paralympiques, Paris 2024, valeurs, antidopage) ;
+  santé et bien-être (60 minutes d’activité par jour, sommeil, écrans, alimentation, posture, sécurité, 112).
+- 120 questions avec vannes et explications ; questions et noms traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 12.5 — Arts du collège étoffés : arts plastiques, musique, histoire des arts, oral du brevet, image
+
+- 6 nouveaux chapitres de 20 questions, chacun avec sa fiche de cours :
+  arts plastiques du cycle 4 (représentation, matérialité, l’œuvre, l’espace et le spectateur) ;
+  éducation musicale — chanter, jouer, lire le rythme et créer (voix, notation, MAO) ;
+  éducation musicale — repères d’histoire de la musique et musiques du monde ;
+  histoire des arts des XXe et XXIe siècles (art moderne, architecture, cinéma, design) ;
+  analyser une œuvre et réussir l’oral du brevet (15 minutes : 5 d’exposé et 10 d’entretien ; noté sur 20 : 8 pour l’expression, 12 pour le sujet) ;
+  image, cinéma et photographie (cadrage, plans, montage, retouche).
+- 120 questions avec vannes et explications ; questions et noms traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 12.4 — Technologie au collège selon le programme 2024
+
+- Programme de technologie du cycle 4 (BO n° 9 du 29 février 2024 ; en 5e et 4e depuis 2024 et 2025, en 3e depuis la rentrée 2026) : 7 nouveaux chapitres de 20 questions, rangés par thème du programme.
+- Objets et systèmes techniques (OST) : besoins, fonctions et évolution des objets ; intelligence artificielle, numérique et usages responsables (4e-3e) ; utilisateurs, ergonomie, cycle de vie et développement durable.
+- Structure, fonctionnement, comportement (SFC) : chaîne d’énergie, transmissions et matériaux ; chaîne d’information, données et réseaux (4e-3e) ; pannes, réparation, fabrication et sécurité à l’atelier.
+- Création, conception, réalisation, innovations (CCRI) : programmer, mener un projet, tester et valider.
+- 140 questions avec vannes et explications, 7 fiches de cours, questions et noms traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 12.3 — La progression reste sur l’appareil, avec des copies automatiques
+
+- Choix confirmé : la progression et la sauvegarde restent sur le téléphone ou l’ordinateur de la personne. Pas de compte en ligne, rien n’est envoyé sur un serveur.
+- Copies automatiques : une fois par jour, une copie de la progression est rangée dans la base locale du navigateur (IndexedDB) ; les 3 dernières sont gardées. Dans « Réglages », « Revenir à la copie du… » (deux appuis pour confirmer) restaure une copie avec les mêmes contrôles stricts qu’un fichier ; une copie abîmée ne touche à rien.
+- Fichier de sauvegarde : la date du dernier fichier s’affiche, avec un rappel discret au-delà de 30 jours ; elle revient avec une restauration.
+- Textes traduits dans les 5 langues.
+
+## Version 12.2 — Section internationale : Connaissance du monde et ACL selon le programme officiel
+
+- Connaissance du monde : 3 chapitres sur les portails thématiques officiels (arrêté du 24 septembre 2021) — penser la société, habiter le monde, construire un avenir commun — et 1 chapitre sur le projet mené avec un partenaire international et l’oral de 20 minutes sans préparation (exposé puis échange, support obligatoire, jury de deux professeurs).
+- Approfondissement culturel et linguistique (ACL) : Shakespeare approfondi, le roman britannique de Jane Austen à Kazuo Ishiguro, et les épreuves (écrit de 4 heures : résumé, commentaire, essai ; oral ; note de service du 3 septembre 2026, session 2027).
+- 7 chapitres, 140 questions en anglais avec vannes et règles, 7 fiches de cours en anglais ; noms traduits dans les 5 langues.
+- Rangement : deux domaines distincts, « Connaissance du monde » et « Approfondissement culturel et linguistique (ACL) », à la place du domaine « BFI » fourre-tout. « Le BFI en bref » précise le format des épreuves.
+
+## Version 12.1 — Études de santé mieux rangées, médecine clinique à 16 spécialités
+
+- Médecine clinique et internat : 6 nouveaux chapitres (hématologie et cancérologie ; dermatologie ; ORL et ophtalmologie ; rhumatologie et orthopédie ; urgences et réanimation ; gériatrie, douleur et soins palliatifs), soit 120 questions expliquées et 6 fiches de cours ; 16 chapitres rangés en 5 domaines (spécialités d’organes et sang ; cerveau, sens et santé mentale ; peau, os et articulations ; urgences, infections et âges de la vie ; accès à l’internat).
+- Études d’infirmier (IFSI) : les 10 leçons IFSI quittent « Médecine » et rejoignent la matière infirmière, renommée « Études d’infirmier (IFSI) » (16 chapitres au même endroit, avec l’examen blanc, les calculs de doses et les études de documents). La progression déjà faite et le carnet d’erreurs suivent.
+- « Médecine » devient « Médecine : PASS, LAS et premières années », avec ses domaines dans l’ordre des études (le corps humain, sciences fondamentales, médicaments et santé publique, clinique, sciences humaines, orientation).
+- Questions, noms des chapitres et des domaines traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 12.0 — Gratuit et Plus bien définis, PayPal et Mollie préparés, administration rendue invisible
+
+- Gratuit / Plus : l’écran ✨ Plus montre un tableau en deux colonnes, calculé à partir des réglages de l’offre (jamais en décalage). Répartition par défaut : toutes les matières, questions et fiches gratuites, 2 profils gratuits ; dans Plus : examens blancs, annales et concours blancs, niveaux experts, salon en ligne, professeur IA et plumes, jusqu’à 6 profils. Elle ne s’applique que lorsque le payant est allumé : pendant la phase de test, tout reste gratuit.
+- Deux nouveaux coins réglables dans l’admin : « Examens blancs, annales et concours blancs » et « Niveaux experts ».
+- Moyens de paiement : Stripe, PayPal et Mollie (carte, virement SEPA, Apple Pay, Bancontact) se cochent dans l’admin. PayPal et Mollie vendent des pass prépayés (1 mois, 12 mois, à vie) ; le prix vient du serveur, chaque paiement est relu chez le prestataire et compté une seule fois ; montant différent ou abonnement déjà en cours : rien n’est ouvert et l’admin le signale. Jamais proposés dans l’appli des stores. Préparés et éteints : il faut les clés dans la configuration du serveur.
+- Offrir la gratuité : toujours possible depuis l’admin (accès offerts à un code, codes cadeaux).
+- Administration : la procédure n’est plus dans le dépôt public ; le coin admin répond « page introuvable » tant qu’il n’est pas branché, et peut être limité à certaines adresses IP ; le générateur d’offre local n’est plus publié sur le site.
+- Correction : « Enregistrer et publier » de l’offre dans l’admin plantait (constante déclarée trop tard) ; c’est réparé et testé.
+
+## Version 11.9 — Mots de passe préparés (Espace parents et profils), pas encore allumés
+
+- Tout est prêt mais éteint : l’interrupteur `MOTS_DE_PASSE` (js/config-site.js) reste à `false` pendant la phase de test. Tant qu’il est éteint, rien ne change pour les testeurs (porte calcul de l’Espace parents, profils ouverts sans mot de passe). Une fois allumé :
+  - Espace parents : un vrai mot de passe parent (8 caractères au moins, confirmé) remplace la multiplication. Il est choisi à la première visite par un adulte.
+  - Code de secours (12 caractères) affiché une seule fois pour choisir un nouveau mot de passe en cas d’oubli ; on peut en refaire un depuis l’Espace parents.
+  - L’Espace parents se referme après 15 minutes sans activité, ou avec « Fermer l’Espace parents » ; 5 essais ratés imposent 30 secondes d’attente.
+  - Chaque profil peut avoir son mot de passe (facultatif, 4 caractères au moins) : il est demandé avant d’ouvrir le profil, de le modifier ou de le supprimer ; le mot de passe parent l’ouvre aussi. Les profils protégés portent un 🔒 dans « Qui joue ? ».
+  - Sécurité : seules des empreintes PBKDF2-SHA-256 (sel aléatoire, 150 000 tours) sont gardées sur l’appareil, jamais les mots de passe. Ces verrous protègent la famille ; ils n’ouvrent jamais Plus, qui reste un certificat signé par le serveur.
+- Aucun accès d’administration n’apparaît dans l’appli.
+
+## Version 11.8 — LLCER allemand : nouvelle spécialité, traduite dans les 5 langues
+
+- Nouvelle matière « LLCER allemand (spécialité) », avec sa carte dans les spécialités du lycée, alignée sur le programme officiel : en première, « Les imaginaires » (contes des Grimm, romantisme, Hoffmann, Kafka, expressionnisme) et « Représentations et expressions de la mémoire » (mur de Berlin, RDA, travail de mémoire) ; en terminale, « Formes et fondements des liens sociaux », « Voyages : circulation des hommes et des idées », « L’espace germanophone et ses mythologies » (Nibelungen, Lorelei, Barberousse).
+- Un chapitre sur l’espace germanophone (Autriche, Suisse, dialectes, arts), un chapitre de langue (cas, place du verbe, subjonctif II, faux amis) et un chapitre sur l’épreuve du bac (synthèse sur 16 points, traduction ou transposition sur 4 points, dossier et oral, AbiBac).
+- 8 chapitres, 160 questions expliquées, une fiche de cours par chapitre ; questions et noms traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 11.7 — LLCER espagnol : nouvelle spécialité, traduite dans les 5 langues ; cartes « Pour aller plus loin » mieux ciblées
+
+- Nouvelle matière « LLCER espagnol (spécialité) », avec sa carte dans les spécialités du lycée, alignée sur le programme officiel : en première, « Circulation des hommes et circulation des idées » (voyages et exils, mémoire) et « Diversité du monde hispanophone » ; en terminale, « Représentations culturelles : entre imaginaires et réalités », « Dominations et insoumissions », « L’Espagne et l’Amérique latine dans le monde » ; plus la langue pour traduire et l’épreuve du bac (synthèse sur 16 points, traduction ou transposition sur 4 points, dossier et oral).
+- 8 chapitres, 160 questions expliquées, une fiche de cours par chapitre ; questions et noms traduits en anglais, espagnol, allemand, italien et portugais.
+- « Pour aller plus loin » : les sujets rédigés STMG et STI2D ne s’affichent plus au niveau mathématicien ; « Mes trimestres » est masqué après le bac ; les études de documents ne parlent plus de brevet et de bac après le bac (médecine, IFSI).
+
 ## Version 11.6 — Sciences de l’ingénieur et LLCER anglais étoffés, traduits dans les 5 langues
 
 - 6 nouveaux chapitres de SI : en première, matériaux et procédés, CAO et lecture de plans, capteurs et mesure ; en terminale, actionneurs et motorisation, données et intelligence artificielle, robotique et systèmes autonomes.

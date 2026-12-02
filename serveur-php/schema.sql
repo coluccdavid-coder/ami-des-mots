@@ -185,3 +185,17 @@ CREATE TABLE IF NOT EXISTS ami_accords_parent (
   maj DATETIME NOT NULL,
   KEY (conf_h), KEY (retrait_h), KEY (email_h, demande)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v12.0 : paiements PayPal et Mollie (pass prépayés). Chaque paiement n'est compté qu'une fois ; statut :
+-- cree, paye, montant_faux (montant ou devise différents : rien n'est ouvert), a_rembourser (payé mais refusé : abonnement déjà en cours).
+CREATE TABLE IF NOT EXISTS ami_paiements (
+  reference VARCHAR(64) NOT NULL PRIMARY KEY,
+  moyen VARCHAR(10) NOT NULL,
+  code VARCHAR(20) NOT NULL,
+  formule VARCHAR(12) NOT NULL,
+  centimes INT NOT NULL,
+  statut VARCHAR(16) NOT NULL,
+  cree DATETIME NOT NULL,
+  maj DATETIME NOT NULL,
+  KEY code (code)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

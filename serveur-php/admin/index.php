@@ -5,6 +5,9 @@
 declare(strict_types=1);
 require dirname(__DIR__) . '/lib.php';
 require dirname(__DIR__) . '/veille-publier.php';   // v6.75 : publier() et les sortes de la veille
+// v12.0 : constantes déclarées avant le traitement des formulaires (sinon « Enregistrer et publier » plantait : constante encore inconnue).
+const AMI_FORMULES = ['mensuel', 'annuel', 'famille', 'a_vie'];
+const AMI_NOMS_PACKS = ['plumes_petit' => 'Petit pack', 'plumes_moyen' => 'Pack moyen', 'plumes_grand' => 'Grand pack'];
 header('Content-Type: text/html; charset=utf-8');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 header('X-Frame-Options: DENY'); header('Cache-Control: no-store'); header('X-Robots-Tag: noindex');
@@ -13,7 +16,9 @@ session_name('ami_admin'); session_start();
 $c = ami_config(); $hash = (string) ($c['admin_mdp_hash'] ?? '');
 $e = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 function page(string $corps): never { echo '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ami des mots — admin serveur</title><style>body{font:16px system-ui;max-width:980px;margin:auto;padding:16px;background:#120c38;color:#f4f1ff}section{background:#1f1757;border-radius:14px;padding:12px 16px;margin:12px 0}button,input{font:inherit;padding:8px 12px;border-radius:10px;border:0}button{background:#ffc93c;font-weight:800;cursor:pointer}.non{background:#e86a6a}td,th{text-align:left;padding:3px 8px;border-bottom:1px solid #3a3080}table{border-collapse:collapse;width:100%}a{color:#ffc93c}.petit{opacity:.8;font-size:.9em}</style>' . $corps . '</html>'; exit; }
-if ($hash === '') page('<h1>Coin admin</h1><p>Mot de passe non configuré (admin_mdp_hash). Voir serveur-php/LISEZMOI.md.</p>');
+// v12.0 : invisible tant qu'il n'est pas branché (pas d'empreinte) ou hors des adresses IP autorisées (admin_ips) : simple page 404.
+$ips = array_values(array_filter((array) ($c['admin_ips'] ?? []), 'is_string'));
+if ($hash === '' || ($ips && !in_array((string) ($_SERVER['REMOTE_ADDR'] ?? ''), $ips, true))) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo 'Not Found'; exit; }
 
 if (($_POST['action'] ?? '') === 'connexion') {
   ami_limiter('admin-connexion', 5);
@@ -62,6 +67,8 @@ function enregistrer_offre(PDO $db, array $p): void {
     'THEMES_GRATUITS' => $garder('THEMES_GRATUITS', $ids($cat['themes'])),
     'JEUX_GRATUITS' => $garder('JEUX_GRATUITS', $ids($cat['jeux'])),
     'COINS_PLUS' => $garder('COINS_PLUS', $coins),
+    // v12.0 : moyens de paiement proposés (Stripe, PayPal, Mollie). Un moyen sans ses clés dans config-ami.php reste caché.
+    'MOYENS' => $garder('MOYENS', ['stripe', 'paypal', 'mollie']),
     // v5.94 : formules (site : lien Stripe ; appli des stores : achat Google / Apple). Prix et essai sont affichés tels quels.
     'FORMULES' => array_values(array_filter(array_map(function ($id) use ($p, $lien) {
       if (empty($p['F_' . $id . '_on'])) return null;
@@ -85,8 +92,22 @@ function enregistrer_offre(PDO $db, array $p): void {
   $db->prepare('INSERT INTO ami_publications (cle, contenu, maj) VALUES (?, ?, ?) ' . ($mysql ? 'ON DUPLICATE KEY UPDATE contenu = VALUES(contenu), maj = VALUES(maj)' : 'ON CONFLICT(cle) DO UPDATE SET contenu = excluded.contenu, maj = excluded.maj'))
     ->execute(['offre', json_encode($o, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), ami_maintenant()]);
 }
-const AMI_FORMULES = ['mensuel', 'annuel', 'famille', 'a_vie'];
-const AMI_NOMS_PACKS = ['plumes_petit' => 'Petit pack', 'plumes_moyen' => 'Pack moyen', 'plumes_grand' => 'Grand pack'];
+// v12.0 : moyens de paiement. Stripe = abonnements (liens ci-dessus) ; PayPal et Mollie = pass prépayés 1 mois, 12 mois ou à vie.
+function formulaire_moyens(array $o, callable $case): string {
+  $m = is_array($o['MOYENS'] ?? null) ? $o['MOYENS'] : ['stripe']; $c = ami_config();
+  $pret = ['stripe' => ($c['stripe_secret'] ?? '') !== '', 'paypal' => ($c['paypal_client_id'] ?? '') !== '' && ($c['paypal_secret'] ?? '') !== '', 'mollie' => (bool) preg_match('/^(test|live)_/', (string) ($c['mollie_cle'] ?? ''))];
+  $noms = ['stripe' => '💳 Stripe (carte, abonnements)', 'paypal' => '🅿️ PayPal (pass 1 mois, 12 mois, à vie)', 'mollie' => '🇪🇺 Mollie (carte, virement SEPA, Apple Pay, Bancontact… — pass)'];
+  $h = '<h3>💶 Moyens de paiement proposés (cochés = proposés)</h3><p>';
+  foreach ($noms as $id => $n) $h .= $case('MOYENS', $id, in_array($id, $m, true), $n . ($pret[$id] ? '' : ' — clés absentes de config-ami.php, reste caché'));
+  return $h . '</p><p class="petit">Prix des pass PayPal et Mollie : <code>paiement_prix_centimes</code> dans config-ami.php (jamais envoyés par le téléphone).</p>';
+}
+function section_paiements(PDO $db, callable $e): string {
+  try { $l = $db->query("SELECT * FROM ami_paiements WHERE statut IN ('a_rembourser', 'montant_faux') ORDER BY maj DESC LIMIT 50")->fetchAll(); } catch (Throwable $x) { return ''; }
+  if (!$l) return '';
+  $h = '<section><h2>⚠️ Paiements à regarder</h2><p class="petit">Payés mais refusés (abonnement déjà en cours) ou montant différent : à rembourser chez le prestataire.</p><table><tr><th>Date</th><th>Moyen</th><th>Code</th><th>Formule</th><th>Montant</th><th>Statut</th></tr>';
+  foreach ($l as $p) $h .= '<tr><td>' . $e($p['maj']) . '</td><td>' . $e($p['moyen']) . '</td><td>' . $e($p['code']) . '</td><td>' . $e($p['formule']) . '</td><td>' . $e(number_format($p['centimes'] / 100, 2, ',', ' ')) . ' €</td><td>' . $e($p['statut']) . '</td></tr>';
+  return $h . '</table></section>';
+}
 function formulaire_plumes(array $o, callable $e): string {
   $c = (array) ($o['CREDITS'] ?? []); $pk = []; foreach ((array) ($c['packs'] ?? []) as $x) if (is_array($x) && isset($x['id'])) $pk[$x['id']] = $x;
   $h = '<h3>🪶 Plumes magiques (crédits d’IA)</h3><p class="petit">Allumées : chaque vanne écrite par l’IA coûte 1 plume (le tri d’une vanne du Clash libre aussi). '
@@ -208,6 +229,7 @@ function formulaire_offre(PDO $db, string $jeton, callable $e): string {
     . '<p><label>Lien de paiement Stripe <input name="LIEN_PAIEMENT" size="60" placeholder="https://buy.stripe.com/…" value="' . $e($o['LIEN_PAIEMENT']) . '"></label><br><label>Portail client Stripe <input name="LIEN_GESTION" size="60" placeholder="https://billing.stripe.com/…" value="' . $e($o['LIEN_GESTION']) . '"></label></p>'
     . formulaire_formules($o, $e)
     . formulaire_plumes($o, $e)
+    . formulaire_moyens($o, $case)
     . '<h3>✨ Coins réservés à Plus (cochés = payants)</h3>';
   foreach ($cat['coins'] as $g) { $h .= '<p><strong>' . $e($g[0]) . '</strong><br>'; foreach ($g[1] as $c) $h .= $case('COINS_PLUS', $c[0], in_array($c[0], $o['COINS_PLUS'], true), $c[1] . ' ' . $c[2]); $h .= '</p>'; }
   $h .= '<h3>🆓 Thèmes de mots gratuits (cochés = gratuits)</h3><p>'; foreach ($cat['themes'] as $t) $h .= $case('THEMES_GRATUITS', $t[0], $th === null || in_array($t[0], $th, true), $t[1]); $h .= '</p>';
@@ -217,7 +239,7 @@ function formulaire_offre(PDO $db, string $jeton, callable $e): string {
 // publier() : voir veille-publier.php (partagé avec la publication automatique de la veille).
 $j = $e($_SESSION['jeton']);
 $l = $db->query("SELECT * FROM ami_veille WHERE statut = 'a_valider' ORDER BY id")->fetchAll();
-$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_entonnoir($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
+$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
 if (!$l) $out .= '<section><p>Rien à valider. Lance la veille : <code>php veille.php</code> (ou la tâche planifiée).</p></section>';
 foreach ($l as $v) {
   $p = json_decode($v['proposition'], true); $so = $p['sorte'] ?? '';

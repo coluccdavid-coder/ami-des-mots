@@ -44,7 +44,7 @@
   const D = window.AMI_DOCUMENTS;
   if(D && Array.isArray(D.DOCS) && !D.DOCS.some(d => d.id === 'ifsi-prescription')){
     D.DOCS.push(
-      { id:'ifsi-prescription', matiere:'medecine', niv:['Sup'], titre:'Lire une prescription médicale (document fictif)',
+      { id:'ifsi-prescription', matiere:'infirmier', niv:['Sup'], titre:'Lire une prescription médicale (document fictif)',
         source:'Document d’exercice : prescription fictive créée pour l’entraînement : elle ne concerne aucun patient réel.',
         texte:'Service de médecine — Patient : M. Exemple, 72 ans, 60 kg. Allergie connue : pénicillines.\n1) Paracétamol 1 g per os toutes les 6 heures si douleur (EVA > 3), sans dépasser 4 g/24 h.\n2) Enoxaparine 4 000 UI en sous-cutanée, une fois par jour, à 20 h.\n3) NaCl 0,9 % : 1 000 mL sur 24 heures, perfuseur standard (20 gouttes/mL).\n4) Surveillance : pouls, tension, température matin et soir ; plaquettes deux fois par semaine.\nDate, nom et signature du médecin prescripteur.',
         q:[
@@ -54,7 +54,7 @@
           ['Pourquoi la prescription demande-t-elle une numération des plaquettes ?', 'pour dépister une thrombopénie induite par l’héparine', [['pour connaître le groupe sanguin', 'Il ne change pas. 🅰️'], ['pour surveiller le paracétamol', 'Ce n’est pas la raison. 💊'], ['par habitude, sans raison', 'Chaque surveillance a un but. 🎯']], 'Une chute des plaquettes impose d’alerter le médecin.'],
           ['Le patient a mal (EVA à 6) à 14 h et a reçu 1 g de paracétamol à 10 h. Que faire ?', 'attendre 16 h pour la dose suivante et prévenir le médecin si la douleur persiste', [['redonner 1 g tout de suite', 'Il faut respecter 6 heures entre deux prises ici. ⏰'], ['donner 4 g d’un coup', 'Dose maximale de la journée en une prise : danger. ⚠️'], ['ne rien faire et ne rien noter', 'La douleur doit être évaluée, tracée et transmise. 📝']], 'La prescription fixe l’intervalle (6 h) et le maximum (4 g/24 h).'],
         ] },
-      { id:'ifsi-surveillance', matiere:'medecine', niv:['Sup'], titre:'Interpréter une feuille de surveillance (document fictif)',
+      { id:'ifsi-surveillance', matiere:'infirmier', niv:['Sup'], titre:'Interpréter une feuille de surveillance (document fictif)',
         source:'Document d’exercice : feuille de surveillance fictive créée pour l’entraînement : elle ne concerne aucun patient réel.',
         texte:'Mme Exemple, 80 ans, opérée hier d’une prothèse de hanche.\n8 h : pouls 82/min, TA 128/76 mmHg, T° 37,2 °C, SpO₂ 97 %, EVA 3, diurèse depuis la veille 900 mL.\n14 h : pouls 112/min, TA 92/58 mmHg, T° 38,6 °C, SpO₂ 93 %, EVA 6, diurèse depuis 8 h : 80 mL.\nPansement : propre et sec à 8 h ; écoulement à 14 h.',
         q:[
@@ -72,9 +72,9 @@
     revision:{ titre:'🔁 Révision IFSI : toutes les leçons', n:20, minutes:0, vannes:true } };
   function liste(type){
     const MT = window.MATIERES, ids = (MT && MT.IFSI) || [], graine = Math.floor(Math.random() * 1e9);
-    if(type === 'calculs') return MT.serie('medecine', 'ifsi-calculs', 'Sup', 20, graine, 'taquin');
+    if(type === 'calculs') return MT.serie('infirmier', 'ifsi-calculs', 'Sup', 20, graine, 'taquin');
     const n = (EPREUVES[type] || EPREUVES.blanc).n, par = Math.ceil(n / Math.max(1, ids.length)), l = [];
-    ids.forEach((id, k) => l.push(...MT.serie('medecine', id, 'Sup', par, graine + k, 'taquin')));
+    ids.forEach((id, k) => l.push(...MT.serie('infirmier', id, 'Sup', par, graine + k, 'taquin')));
     for(let i = l.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
     return l.slice(0, n);
   }
@@ -90,29 +90,30 @@
       '<div class="actions serrees"><button class="moyen plein" data-a="ifsi-epreuve" data-v="' + type + '">' + esc(tx('🔁 Recommencer')) + '</button><button class="moyen" data-a="ifsi">' + esc(tx('🩺 Études d’infirmier (IFSI)')) + '</button></div></main>');
   }
   function ecran(){
-    const A = api(), esc = A.esc, MT = window.MATIERES, m = MT && MT.trouver('medecine'); if(!m) return A.matieresAccueil();
-    const nDocs = D ? D.pour('medecine', 'Sup').length : 0, carte = (a, v, ic, t1, t2) => M.carte(a, v, ic, t1, t2);
+    const A = api(), esc = A.esc, MT = window.MATIERES, m = MT && MT.trouver('infirmier'); if(!m) return A.matieresAccueil();
+    const nDocs = D ? D.pour('infirmier', 'Sup').length : 0, carte = (a, v, ic, t1, t2) => M.carte(a, v, ic, t1, t2);
     const chaps = (MT.IFSI || []).map(id => m.chapitres.find(c => c.id === id)).filter(Boolean);
-    A.poser(A.barre('matiere-medecine') + '<main class="coin-anglais ifsi-ecran"><h2>' + esc(tx('🩺 Études d’infirmier (IFSI)')) + '</h2>' +
+    A.poser(A.barre('matiere-infirmier') + '<main class="coin-anglais ifsi-ecran"><h2>' + esc(tx('🩺 Études d’infirmier (IFSI)')) + '</h2>' +
       '<p class="pieges-intro">' + esc(tx('Trois ans, six semestres, 180 ECTS. Les étudiants entrés avant septembre 2026 suivent le référentiel de 2009 ; les nouveaux entrants, celui du 20 février 2026. Les questions portent sur le socle commun aux deux.')) + '</p>' +
       '<div class="cartes-anglais">' +
         carte('ifsi-epreuve', 'blanc', '📝', esc(tx('📝 Examen blanc infirmier')).replace(/^📝 /, ''), esc(tx('{0} questions · {1} min · chronométré, sans vanne, corrigé à la fin', EPREUVES.blanc.n, EPREUVES.blanc.minutes))) +
         carte('ifsi-epreuve', 'calculs', '🧮', esc(tx('🧮 Épreuve de calculs de doses')).replace(/^🧮 /, ''), esc(tx('{0} questions · {1} min · chronométré, sans vanne, corrigé à la fin', EPREUVES.calculs.n, EPREUVES.calculs.minutes))) +
         carte('ifsi-epreuve', 'revision', '🔁', esc(tx('🔁 Révision IFSI : toutes les leçons')).replace(/^🔁 /, ''), esc(tx('20 questions mélangées des 10 leçons, avec les vannes de Plumo ; les erreurs vont dans le carnet'))) +
-        (nDocs && M.actions.docs ? carte('docs', 'medecine', '📄', esc(tx('📄 Études de documents ({0})', nDocs)).replace(/^📄 /, ''), esc(tx('Un texte ou des mesures, puis des questions : comme au brevet et au bac.'))) : '') +
+        (nDocs && M.actions.docs ? carte('docs', 'infirmier', '📄', esc(tx('📄 Études de documents ({0})', nDocs)).replace(/^📄 /, ''), esc(tx('Un texte, des données ou un cas, puis des questions : comme aux partiels et aux concours.'))) : '') +
       '</div>' +
       '<section class="domaine"><h3>📚 ' + esc(MT.nomDom(m, 'Études d’infirmier (IFSI)')) + '</h3><div class="liste-chap">' +
-        chaps.map(c => '<button class="chap" data-a="matiere-chap" data-v="medecine|' + c.id + '"><span>' + esc(MT.nomChap(m, c)) + '</span><em>▶ ' + c.banque.length + '</em></button>').join('') + '</div></section>' +
+        chaps.map(c => '<button class="chap" data-a="matiere-chap" data-v="infirmier|' + c.id + '"><span>' + esc(MT.nomChap(m, c)) + '</span><em>▶ ' + c.banque.length + '</em></button>').join('') + '</div></section>' +
       '<section class="domaine"><h3>' + esc(tx('📜 Textes officiels')) + '</h3><div class="cartes-anglais">' +
         OFFICIEL.map(([t, u, d]) => '<a class="carte-anglais lien-carte" href="' + esc(u) + '" target="_blank" rel="noopener"><span class="ic">🔗</span><strong>' + esc(t) + '</strong><small>' + esc(d) + '</small></a>').join('') + '</div></section>' +
       '<p class="petit">⚕️ ' + esc(tx('Contenu éducatif : il ne remplace ni la formation en IFSI, ni les protocoles du service, ni l’avis d’un médecin ou d’un pharmacien.')) + '</p></main>');
   }
-  M.cartes['matiere-ecran'].push(() => { const A = api(); if(A.etatMatieres().derniere !== 'medecine') return '';
+  M.cartes['matiere-ecran'].push(() => { const A = api(); if(A.etatMatieres().derniere !== 'infirmier') return '';
     return '<div class="cartes-anglais">' + M.carte('ifsi', '', '🩺', A.esc(tx('🩺 Études d’infirmier (IFSI)')).replace(/^🩺 /, ''), A.esc(tx('Examen blanc, calculs de doses, études de documents et textes officiels'))) + '</div>'; });
   Object.assign(M.actions, {
     'ifsi':() => ecran(),
     'ifsi-epreuve':v => EPREUVES[v] ? lancer(v) : ecran(),
-    'matiere-medecine':() => api().matiereAccueil('medecine')
+    'matiere-medecine':() => api().matiereAccueil('medecine'),
+    'matiere-infirmier':() => api().matiereAccueil('infirmier')
   });
   window.AMI_IFSI = { OFFICIEL, EPREUVES, liste };
 })();

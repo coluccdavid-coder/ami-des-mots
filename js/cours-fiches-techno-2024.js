@@ -1,0 +1,112 @@
+// Ami des mots — v12.4 : fiches de cours des 7 chapitres de technologie du programme de cycle 4 (BO n° 9 du 29 février 2024).
+// Même forme que js/cours-fiches.js. La vanne de Plumo taquine la confusion, jamais l'élève.
+(function(){
+  'use strict';
+  const C = window.AMI_COURS; if(!C || !C.ajouter) return;
+  const t = (id, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter('techno/' + id, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
+
+  t('t-ost-usages', 'Besoins, fonctions et évolution des objets techniques',
+    ['Un objet ou système technique (OST) est conçu pour répondre à un besoin ; sa fonction d’usage s’écrit avec un verbe à l’infinitif.',
+     'Chaque fonction technique (transmettre, guider, freiner…) est réalisée par une solution technique (chaîne, roulement, frein à disque…).',
+     'Une famille d’objets répond au même besoin avec des principes différents ; une lignée garde le même principe et évolue dans le temps.',
+     'Invention = idée nouvelle ; innovation = invention adoptée par la société. Une rupture technologique change le principe (LED, photo numérique).',
+     'Les objets évoluent avec les besoins, les techniques, les matériaux, l’énergie, les normes et les lois.'],
+    'Comparer une lampe à pétrole et une lampe LED.',
+    ['Même besoin et même fonction d’usage : éclairer.',
+     'Principes différents : combustion d’un liquide contre conversion électrique dans une diode.',
+     'Critères de comparaison : sécurité, autonomie, consommation, durée de vie, coût.',
+     'Conclusion : la LED est une rupture technologique dans la famille des objets d’éclairage.'],
+    ['Formule la fonction d’usage avant toute chose.', 'Associe chaque fonction technique à sa solution.', 'Place les objets sur une frise pour montrer une évolution.'],
+    ['Confondre fonction d’usage et fonction d’estime.', 'Confondre invention et innovation.', 'Décrire une forme au lieu d’une fonction.'],
+    'Plumo a dessiné la lignée des perchoirs : branche, bâton, perchoir connecté. Le dernier envoie une alerte quand il manque des graines. 🪵');
+
+  t('t-ost-ia', 'Intelligence artificielle, numérique et usages responsables',
+    ['Une IA par apprentissage automatique apprend à partir de nombreux exemples (données d’entraînement) ; en apprentissage supervisé, ces exemples sont étiquetés.',
+     'Usages : traduction, reconnaissance d’images, géolocalisation, recommandations. Limites : erreurs, inventions, biais liés aux données.',
+     'Un bit vaut 0 ou 1 ; un octet = 8 bits. Unités : ko, Mo, Go, To. L’extension d’un fichier indique son format (.jpg, .mp3, .odt…).',
+     'Cybersécurité : mots de passe longs et uniques, méfiance face à l’hameçonnage, mises à jour.',
+     'Responsabilité : droit à l’image, vie privée (RGPD), propriété intellectuelle (licences), lutte contre le cyberharcèlement (3018).'],
+    'Une IA reconnaît mal les photos de vélos prises la nuit. Pourquoi, et que faire ?',
+    ['Hypothèse : les données d’entraînement contenaient surtout des photos de jour.',
+     'C’est un biais : l’IA généralise mal à des situations qu’elle a peu vues.',
+     'Solution : ajouter des photos de nuit étiquetées et réentraîner.',
+     'Vérifier : tester sur de nouvelles photos de nuit et mesurer le taux de réussite.'],
+    ['Vérifie toujours une réponse d’IA avec une source fiable.', 'Convertis les unités en partant de l’octet.', 'Avant de publier, demande-toi : ai-je le droit, et est-ce respectueux ?'],
+    ['Croire qu’une IA comprend comme un humain.', 'Confondre bit et octet.', 'Penser qu’une photo publiée peut toujours être effacée partout.'],
+    'Plumo a entraîné une IA à reconnaître les biscuits. Elle a pris un bouton de manteau pour un sablé. Il lui faut plus d’exemples. 🍪');
+
+  t('t-ost-dd', 'Utilisateurs, ergonomie, cycle de vie et développement durable',
+    ['L’ergonomie adapte l’objet à l’utilisateur (confort, facilité, sécurité) ; l’expérience utilisateur décrit ce qu’il ressent en l’utilisant.',
+     'Le cahier des charges fixe fonctions, contraintes et critères chiffrés ; normes (CE) et labels (Écolabel) garantissent des exigences.',
+     'Cycle de vie : extraction, fabrication, transport, utilisation, fin de vie. L’analyse du cycle de vie mesure les impacts à chaque étape.',
+     'Développement durable : environnement, social, économie. Écoconception, réemploi, réparation, recyclage.',
+     'Étiquette énergie (A à G), indice de réparabilité (sur 10), empreinte carbone (kg équivalent CO₂) aident à choisir.'],
+    'Choisir entre deux bouilloires pour la salle des professeurs.',
+    ['Lister les critères : contenance, puissance, consommation, indice de réparabilité, sécurité (arrêt automatique), prix.',
+     'Remplir un tableau de comparaison avec les valeurs de chaque modèle.',
+     'Pondérer les critères selon le cahier des charges (par exemple, sécurité et durabilité d’abord).',
+     'Justifier le choix final par écrit.'],
+    ['Pense au cycle de vie entier, pas seulement à l’utilisation.', 'Compare avec des critères mesurables.', 'Pense aux utilisateurs les plus divers (accessibilité).'],
+    ['Croire qu’un objet peint en vert est écologique.', 'Oublier la phase de fabrication pour le numérique.', 'Confondre réemploi et recyclage.'],
+    'Plumo a fait l’analyse du cycle de vie de sa plume préférée. Impact : très faible. Recyclage : en coussin. 🪶');
+
+  t('t-sfc-energie', 'Chaîne d’énergie, transmissions et matériaux',
+    ['Chaîne d’énergie : alimenter (pile, batterie, secteur), distribuer (interrupteur, relais, carte de commande), convertir (moteur, lampe, résistance chauffante), transmettre (engrenages, courroie, chaîne).',
+     'Conversions : moteur = électrique → mécanique ; génératrice = mécanique → électrique ; LED = électrique → lumineuse.',
+     'P = U × I (watts) ; E = P × t (wattheures ou joules). Le rendement est toujours inférieur à 100 %.',
+     'Transmissions : engrenage (petite roue menante → grande roue plus lente), courroie et chaîne (axes éloignés), vérin (translation).',
+     'Matériaux : métaux, plastiques, organiques, céramiques, composites ; on choisit selon les propriétés (conduction, masse volumique, élasticité, résistance à la corrosion).'],
+    'Une perceuse de 600 W fonctionne 15 minutes : quelle énergie consomme-t-elle ?',
+    ['Convertir la durée : 15 min = 0,25 h.',
+     'Appliquer E = P × t = 600 W × 0,25 h.',
+     'Résultat : 150 Wh, soit 0,15 kWh.',
+     'Vérifier l’ordre de grandeur : moins qu’un radiateur allumé une heure.'],
+    ['Repère d’abord la source d’énergie et l’actionneur.', 'Écris la nature de l’énergie à l’entrée et à la sortie de chaque bloc.', 'Convertis les durées en heures avant de calculer des Wh.'],
+    ['Confondre puissance (W) et énergie (Wh).', 'Inverser moteur et génératrice.', 'Oublier les pertes d’énergie (chaleur).'],
+    'Plumo a voulu recharger sa trottinette en battant des ailes. Rendement : excellent pour le cardio, faible pour la batterie. 🛴');
+
+  t('t-sfc-info', 'Chaîne d’information, données et réseaux',
+    ['Chaîne d’information : acquérir (capteurs, boutons), traiter (microcontrôleur), communiquer (écran, voyant, réseau).',
+     'Signal logique : 0 ou 1 ; signal analogique : varie de façon continue. Données : bits, booléens, entiers, caractères (code ASCII).',
+     'Un tableur traite des données mesurées : sommes, moyennes, graphiques.',
+     'Réseau : appareils reliés ; chaque appareil a une adresse IP ; le routeur oriente les paquets grâce à sa table de routage ; le débit se mesure en bit/s.',
+     'Client-serveur et protocoles (HTTP, TCP/IP) ; liaisons sans fil : Bluetooth (proche), Wi-Fi (maison), 4G/5G (grande zone).'],
+    'Décrire la chaîne d’information d’un arrosage automatique connecté.',
+    ['Acquérir : un capteur d’humidité du sol et une horloge.',
+     'Traiter : le microcontrôleur compare l’humidité à un seuil.',
+     'Communiquer : il commande l’électrovanne et envoie un message au téléphone par le Wi-Fi.',
+     'La chaîne d’énergie, elle, alimente la pompe ou l’électrovanne.'],
+    ['Classe chaque composant : capteur, traitement ou communication.', 'Convertis le binaire avec les puissances de 2.', 'Dessine le réseau avant d’expliquer le trajet des données.'],
+    ['Confondre capteur et actionneur.', 'Confondre adresse IP et adresse postale.', 'Penser qu’internet et le Web sont la même chose.'],
+    'Plumo a donné une adresse IP à son nid. Le facteur ne la trouve toujours pas sur sa carte. 📮');
+
+  t('t-sfc-panne', 'Pannes, réparation, fabrication et sécurité à l’atelier',
+    ['Démarche de dépannage : observer, décrire le dysfonctionnement, formuler des hypothèses, les tester une à une, réparer, vérifier.',
+     'Mesures : multimètre (tension, continuité), pied à coulisse (dimensions). Toujours débrancher avant d’ouvrir un appareil.',
+     'Sécurité : équipements de protection individuelle (lunettes, cheveux attachés), règles propres à chaque machine.',
+     'Procédés : ajout de matière (impression 3D), enlèvement (perçage, fraisage, découpe laser), mise en forme (pliage, thermoformage), assemblage démontable ou permanent.',
+     'Fiabilité, durabilité, réparabilité, recyclage : penser la réparation dès la conception.'],
+    'Une lampe de bureau ne s’allume plus.',
+    ['Observer : le voyant d’alimentation est éteint aussi.',
+     'Hypothèses : prise sans courant, fil coupé, interrupteur défectueux, ampoule morte.',
+     'Tester : essayer une autre prise, puis, appareil débranché, la continuité du fil et de l’interrupteur.',
+     'Réparer l’élément fautif, puis vérifier le bon fonctionnement.'],
+    ['Une seule hypothèse testée à la fois.', 'Note chaque mesure dans un tableau.', 'Photographie les étapes du démontage.'],
+    ['Ouvrir un appareil encore branché.', 'Changer toutes les pièces au hasard.', 'Confondre procédé additif et soustractif.'],
+    'Plumo a réparé son réveil. Il reste une vis sur la table. Le réveil marche quand même. Mystère de l’atelier. ⏰');
+
+  t('t-ccri-prog', 'Programmer, mener un projet, tester et valider',
+    ['Algorithme = suite d’instructions ; programme = algorithme écrit dans un langage (Scratch, MakeCode, Python).',
+     'Briques : variables, opérateurs, conditions (si… alors… sinon), boucles (répéter n fois, tant que), listes, événements.',
+     'Un programme bien construit est découpé en sous-programmes, commenté et testé avec des cas prévus et des cas limites.',
+     'Projet : analyser le besoin, imaginer, concevoir, réaliser, tester, valider ; planning (Gantt) et revues de projet.',
+     'Valider = mesurer et comparer aux critères du cahier des charges ; simuler permet de corriger avant de fabriquer.'],
+    'Programmer une barrière de parking : elle s’ouvre quand une voiture est détectée et se referme 5 secondes après son passage.',
+    ['Entrées : capteur de présence ; sortie : moteur de la barrière.',
+     'Algorithme : répéter indéfiniment : si une voiture est détectée alors ouvrir ; attendre qu’elle ne soit plus détectée ; attendre 5 s ; fermer.',
+     'Sécurité : ne jamais fermer tant que le capteur détecte encore une voiture.',
+     'Tests : une voiture, deux voitures de suite, une voiture qui s’arrête sous la barrière.'],
+    ['Écris l’algorithme en français avant de programmer.', 'Teste après chaque petite modification.', 'Affiche les valeurs des variables pour trouver un bug.'],
+    ['Oublier la condition de sortie d’une boucle « tant que ».', 'Tester seulement le cas qui marche.', 'Confondre « si » (une fois) et « tant que » (répété).'],
+    'Plumo a programmé une boucle infinie pour distribuer des graines. Il a fallu débrancher la mangeoire. Il réfléchit à une condition d’arrêt. 🌾');
+})();

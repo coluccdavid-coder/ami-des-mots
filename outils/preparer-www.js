@@ -16,7 +16,8 @@ let n = 0, taille = 0;
     if(src === ICI && EXCLUS.has(e.name)) continue;
     if(e.isSymbolicLink()) continue;   // v5.97 : jamais de lien (ex. node_modules lié)
     if(e.isDirectory()){ if(src === ICI && EXCLUS.has(e.name)) continue; fs.mkdirSync(d, { recursive:true }); copier(s, d); }
-    else if(!(src === ICI && (FICHIERS_EXCLUS.test(e.name) || (APPLI && e.name === 'admin.html')))){ fs.copyFileSync(s, d); n++; taille += fs.statSync(s).size; }
+    // v12.0 : le générateur d'offre (admin.html, js/admin.js) n'est jamais publié : il ne sert qu'en local à l'administrateur.
+    else if(!(src === ICI && (FICHIERS_EXCLUS.test(e.name) || e.name === 'admin.html')) && !(path.relative(ICI, s) === path.join('js', 'admin.js'))){ fs.copyFileSync(s, d); n++; taille += fs.statSync(s).size; }
   }
 })(ICI, DEST);
 if(!fs.existsSync(path.join(DEST, 'index.html'))) throw new Error('index.html manquant');

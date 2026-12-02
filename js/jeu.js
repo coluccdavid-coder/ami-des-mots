@@ -75,6 +75,8 @@
     if(typeof o.MODE_PAYANT === 'boolean') r.MODE_PAYANT = o.MODE_PAYANT;
     if(typeof o.PRIX === 'string' && o.PRIX.length <= 20) r.PRIX = o.PRIX;
     for(const k of ['THEMES_GRATUITS', 'JEUX_GRATUITS', 'COINS_PLUS']){ const l = liste(o[k]); if(l) r[k] = l; }
+    // v12.0 : moyens de paiement cochés dans l'admin (Stripe, PayPal, Mollie). Le serveur vérifie de son côté.
+    if(Array.isArray(o.MOYENS)) r.MOYENS = o.MOYENS.filter(x => ['stripe', 'paypal', 'mollie'].includes(x));
     if(Number.isInteger(o.JOUEURS_GRATUITS) && o.JOUEURS_GRATUITS >= 1 && o.JOUEURS_GRATUITS <= 6) r.JOUEURS_GRATUITS = o.JOUEURS_GRATUITS;
     // v5.85 : liens Stripe réglés dans le coin admin du serveur (seulement des adresses Stripe en https).
     for(const k of ['LIEN_PAIEMENT', 'LIEN_GESTION']) if(typeof o[k] === 'string' && (o[k] === '' || /^https:\/\/(buy|billing)\.stripe\.com\/[A-Za-z0-9_\/?=&.-]{1,200}$/.test(o[k]))) r[k] = o[k];
@@ -261,16 +263,25 @@
     tournoi:['tournoi', 'tournoi-go', 'tournoi-go-memes', 'potes', 'potes-go', 'potes-joue', 'potes-revanche', 'potes-trash'], 'defi-pote':['defi-pote', 'defi-pote-go'],
     salon:['salon', 'salon-creer', 'salon-rejoindre', 'salon-public', 'salon-entrer-public'],
     trompe:['trompe'], oreilles:['oreilles'], vraifaux:['vraifaux'], avent:['avent'], betisier:['betisier'], maison:['maison'],
-    maths:['maths', 'maths-chap', 'maths-melange', 'maths-examen', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'officiel', 'ma-classe', 'matieres-tout'],
+    maths:['maths', 'maths-chap', 'maths-melange', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'officiel', 'ma-classe', 'matieres-tout'],
+    // v12.0 : examens blancs, annales et concours blancs ; niveaux experts (au-delà du bac, entrée par « matiere » : voir EXPERTS).
+    examens:['maths-examen', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'examen-reel', 'examen-rendre', 'examen-sujet'], experts:[],
     village3d:['accueil-3d'], motscity:[]
   };
+  const EXPERTS = ['mathematicien', 'geneticien', 'geophysicien', 'juriste', 'astrophysicien', 'geologue'];
+  // v12.0 : noms des coins pour le tableau « Gratuit / Plus » (mêmes que js/admin.js).
+  const NOMS_COINS = { pieges:'🪤 Pièges des francophones', situations:'☕ Situations de la vie', histoires:'📚 Histoires', dictee:'✍️ Dictée rigolote', parcours:'🗺️ Parcours', phrases:'🧩 Atelier des phrases',
+    battle:'🎤 Battle de vannes', rap:'🎧 Rap battle', tournoi:'🏆 Tournoi en famille', 'defi-pote':'🔗 Défi entre potes', salon:'🚀 Salon en ligne (battles à distance)',
+    trompe:'🦉 Plumo se trompe exprès', oreilles:'👂 Les oreilles de Plumo', vraifaux:'✅ Vrai ou faux rigolo', avent:'🎄 Calendrier de l’Avent', betisier:'📺 Bêtisier', maison:'🏠 Maison de Plumo',
+    maths:'🔢 Coin maths', sciences:'📚 Matières et sciences', examens:'📝 Examens blancs, annales et concours blancs', experts:'🚀 Niveaux experts (au-delà du bac)', village3d:'🌍 Village 3D', motscity:'🛵 Mots City' };
   const COIN_DE = {}; for(const c in COINS) for(const a of COINS[c]) COIN_DE[a] = c;
-  const retourCoin = c => ['rap', 'tournoi', 'defi-pote', 'salon'].includes(c) && coinOuvert('battle') ? 'battle' : ['village3d', 'motscity'].includes(c) ? 'accueil' : 'anglais';
+  const retourCoin = c => ['rap', 'tournoi', 'defi-pote', 'salon'].includes(c) && coinOuvert('battle') ? 'battle' : ['village3d', 'motscity', 'examens', 'experts'].includes(c) ? 'accueil' : 'anglais';
   const coinOuvert = c => plus() || !CONFIG.MODE_PAYANT || !CONFIG.COINS_PLUS.includes(c);
   // Après chaque écran : les boutons et liens d'un coin Plus portent le badge ✨.
   function marquerCoins(r){
     if(!CONFIG.MODE_PAYANT || plus() || !CONFIG.COINS_PLUS.length) return;
     r.querySelectorAll('[data-a]').forEach(b => { const c = COIN_DE[b.dataset.a]; if(c && !coinOuvert(c) && !b.querySelector('.badge-plus')){ b.classList.add('verrou'); b.insertAdjacentHTML('beforeend', ' <span class="badge-plus">✨ ' + esc(t('plus_badge')) + '</span>'); } });
+    r.querySelectorAll('[data-a="matiere"]').forEach(b => { if(EXPERTS.includes(b.dataset.v) && !coinOuvert('experts') && !b.querySelector('.badge-plus')){ b.classList.add('verrou'); b.insertAdjacentHTML('beforeend', ' <span class="badge-plus">✨ ' + esc(t('plus_badge')) + '</span>'); } });
     r.querySelectorAll('a[href="mots-city.html"]').forEach(a => { if(!coinOuvert('motscity')){ a.classList.add('verrou'); a.setAttribute('href', '#plus'); a.dataset.a = 'plus'; a.insertAdjacentHTML('beforeend', ' <span class="badge-plus">✨ ' + esc(t('plus_badge')) + '</span>'); } });
   }
   // Nombre de mots réellement disponibles dans une langue (affiché dans le choix).
@@ -640,11 +651,12 @@
   // v6.38 : à chaque visite, l'appli s'ouvre sur la table des matières (OUVRIR_MATIERES dans config-site.js) ;
   // « Qui joue ? » passe d'abord s'il y a plusieurs profils. Le premier passage y demande la classe.
   // v6.40 : avant la table des matières, une vraie page d'accueil en plein écran (Plumo, langue, programme, bouton « Entrer »).
-  // C'est là que viendront le profil et le mot de passe ; pour l'instant, « Entrer » suffit.
+  // v11.9 : un profil protégé demande son mot de passe (ou celui des parents) avant d'ouvrir.
   function accueilDepart(){
     if(CONFIG.OUVRIR_MATIERES && window.MATIERES){
       if(!bienvenue.entre) return bienvenue();
       if(base.joueurs.length > 1 && !accueil.choisi) return quiJoue();
+      if(!profilLibre(J())) return ecranProfil(base.actif, accueilDepart);
       return window.AMI_PROGRAMMES ? AMI_PROGRAMMES.ouvrir() : matieresAccueil();
     }
     return accueil();
@@ -694,6 +706,7 @@
   function accueil(){
     if(typeof arreterBeat === 'function'){ arreterBeat(); quitterSalon(); }
     if(base.joueurs.length > 1 && !accueil.choisi) return quiJoue();
+    if(!profilLibre(J())) return ecranProfil(base.actif, accueil);
     const fait = J().jours.includes(jour()), s = serie(), rev = aRevoir().length, defiFait = J().defis.includes(jour());
     // v6.54 : quand on entre par la table des matières, cet écran devient « 🎮 Jeux et entraînement » :
     // plus de grand panneau du hibou ni de menus de langue (ils sont sur la page d'entrée), retour vers les matières.
@@ -870,9 +883,34 @@
   function prefs(){ window.Prefs = { data:{ lang:base.cible } }; }
 
   // ── Joueurs ───────────────────────────────────────────────────────
+  // v11.9 : un profil peut avoir son mot de passe (empreinte PBKDF2, js/verrous.js). Ouvert pour la session seulement.
+  const profilsOuverts = new WeakSet();
+  const VER = () => window.AMI_VERROU;
+  // CONFIG.MOTS_DE_PASSE (config-site.js) : false tant que l'administrateur ne l'a pas allumé (phase de test).
+  const mdpActifs = () => !!CONFIG.MOTS_DE_PASSE;
+  const profilLibre = j => !mdpActifs() || !j || !j.verrou || profilsOuverts.has(j);
+  let profilAttente = null;
+  function ecranProfil(i, suite){
+    const j = base.joueurs[i]; if(!j) return suite();
+    profilAttente = { j, suite };
+    poser(barre('') + '<main class="centre ecran-profil"><div class="ami-moyen">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</div>' +
+      '<h2>' + esc(TXT('🔒 Profil protégé')) + ' · ' + esc(j.nom || '—') + '</h2><p>' + esc(TXT('Tape le mot de passe de ce profil (ou le mot de passe parent).')) + '</p>' +
+      '<p><input id="mdp-profil" type="password" autocomplete="current-password" maxlength="200" class="champ-long" aria-label="' + esc(TXT('Mot de passe')) + '"> <button class="moyen plein" data-a="profil-ouvrir">' + esc(TXT('Entrer')) + '</button></p>' +
+      '<p class="aide" id="profil-msg" role="status" aria-live="polite"></p>' +
+      (base.joueurs.length > 1 ? '<p><button class="moyen" data-a="qui">' + esc(TXT('Changer de joueur')) + '</button></p>' : '') + '</main>');
+  }
+  async function profilOuvrir(){
+    const a = profilAttente, z = $('#mdp-profil'), m = $('#profil-msg'); if(!a || !z) return;
+    if(Date.now() < bloqueJusque){ if(m) m.textContent = TXT('Trop d’essais : attendez 30 secondes.'); return; }
+    if(m) m.textContent = TXT('⏳ Vérification…');
+    const ok = await VER().verifier(z.value, a.j.verrou) || (!!base.parentMdp && await VER().verifier(z.value, base.parentMdp));
+    if(ok){ essaisMdp = 0; profilsOuverts.add(a.j); profilAttente = null; return a.suite(); }
+    if(++essaisMdp >= 5){ essaisMdp = 0; bloqueJusque = Date.now() + 30000; }
+    const m2 = $('#profil-msg'); if(m2) m2.textContent = TXT('Ce n’est pas le bon mot de passe.');
+  }
   function quiJoue(){
     poser(barre('') + '<main class="centre"><h2>' + esc(t('qui_joue')) + '</h2><div class="grille joueurs">' +
-      base.joueurs.map((j, i) => '<button class="joueur-carte" data-a="choisir-joueur" data-v="' + i + '"><div class="ami-mini">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</div><strong>' + esc(j.nom || '—') + '</strong><span>🪶 ' + j.plumes + '</span></button>').join('') +
+      base.joueurs.map((j, i) => '<button class="joueur-carte" data-a="choisir-joueur" data-v="' + i + '"><div class="ami-mini">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</div><strong>' + (j.verrou && mdpActifs() ? '🔒 ' : '') + esc(j.nom || '—') + '</strong><span>🪶 ' + j.plumes + '</span></button>').join('') +
       (base.joueurs.length < MAX_JOUEURS ? '<button class="joueur-carte ajout" data-a="nouveau-joueur">' + (plus() ? '' : '<span class="badge-plus">' + esc(t('plus_badge')) + '</span>') + '<span class="plus" aria-hidden="true">＋</span><strong>' + esc(t('ajouter_joueur')) + '</strong></button>' : '') +
       '</div></main>');
   }
@@ -883,16 +921,33 @@
       '<h2>' + esc(j ? t('modifier_joueur') : t('ajouter_joueur')) + '</h2>' +
       '<form id="form-joueur" class="form"><label>' + esc(t('prenom')) + '<input id="nom-joueur" maxlength="20" autocomplete="off" value="' + esc(j ? j.nom : '') + '"></label>' +
       '<fieldset><legend>' + esc(t('couleur')) + '</legend><div class="couleurs">' + COULEURS.map((k, n) => '<label class="pastille-couleur" style="--c:' + k[0] + '"><input type="radio" name="couleur" value="' + n + '"' + (n === c ? ' checked' : '') + '><span></span></label>').join('') + '</div></fieldset>' +
+      (mdpActifs() ? '<label>' + esc(TXT('Mot de passe du profil (facultatif, 4 caractères au moins)')) + '<input id="mdp-joueur" type="password" autocomplete="new-password" maxlength="200"></label>' +
+      '<label>' + esc(TXT('Confirmer le mot de passe')) + '<input id="mdp-joueur2" type="password" autocomplete="new-password" maxlength="200"></label>' +
+      (j && j.verrou ? '<label class="case"><input type="checkbox" id="mdp-joueur-retirer"> ' + esc(TXT('Retirer le mot de passe du profil')) + '</label>' : '') +
+      '<p class="aide" id="joueur-msg" role="status" aria-live="polite"></p>' : '') +
       '<button class="gros" type="submit">' + esc(t('valider')) + '</button></form>' +
       (j && base.joueurs.length > 1 ? '<p><button class="moyen" data-a="supprimer-joueur" data-v="' + i + '">' + esc(t('supprimer_joueur')) + '</button></p>' : '') + '</main>');
     const f = $('#form-joueur');
     f.addEventListener('change', () => { const n = Number(f.querySelector('input[name=couleur]:checked').value); $('#apercu-ami').innerHTML = ami('content', { couleur:n, porte:j ? j.porte : [] }); });
-    f.addEventListener('submit', ev => {
+    f.addEventListener('submit', async ev => {
       ev.preventDefault();
+      // v11.9 : mot de passe du profil (facultatif). undefined = pas de changement, null = retiré.
+      const m1 = ($('#mdp-joueur') || {}).value || '', m2 = ($('#mdp-joueur2') || {}).value || '', ret = $('#mdp-joueur-retirer'), msg = $('#joueur-msg');
+      let verrou;
+      if(ret && ret.checked) verrou = null;
+      else if(m1 || m2){
+        if(!VER() || !VER().dispo()){ if(msg) msg.textContent = TXT('Ce navigateur ne sait pas protéger un mot de passe. Mettez-le à jour.'); return; }
+        if(!VER().valide(m1, 4)){ if(msg) msg.textContent = TXT('Le mot de passe du profil doit faire 4 caractères au moins.'); return; }
+        if(m1 !== m2){ if(msg) msg.textContent = TXT('Les deux mots de passe ne sont pas identiques.'); return; }
+        if(msg) msg.textContent = TXT('⏳ Vérification…');
+        verrou = await VER().empreinte(m1);
+      }
       const nom = $('#nom-joueur').value.trim().slice(0, 20), couleur = Number(f.querySelector('input[name=couleur]:checked').value) || 0;
-      if(j){ j.nom = nom; j.couleur = couleur; }
-      else if(!base.joueurs[0].nom && base.joueurs.length === 1 && !base.joueurs[0].plumes && !Object.keys(base.joueurs[0].mots).length){ Object.assign(base.joueurs[0], { nom, couleur }); base.actif = 0; }
-      else { base.joueurs.push(nouveauJoueur(nom, couleur)); base.actif = base.joueurs.length - 1; }
+      let cible;
+      if(j){ j.nom = nom; j.couleur = couleur; cible = j; }
+      else if(!base.joueurs[0].nom && base.joueurs.length === 1 && !base.joueurs[0].plumes && !Object.keys(base.joueurs[0].mots).length){ Object.assign(base.joueurs[0], { nom, couleur }); base.actif = 0; cible = base.joueurs[0]; }
+      else { base.joueurs.push(nouveauJoueur(nom, couleur)); base.actif = base.joueurs.length - 1; cible = base.joueurs[base.actif]; }
+      if(verrou === null) delete cible.verrou; else if(verrou){ cible.verrou = verrou; profilsOuverts.add(cible); }
       garder(); accueil.choisi = true; accueil();
     });
   }
@@ -3406,8 +3461,11 @@
       '<p class="aide" id="invente-retour" role="status" aria-live="polite"></p></main>');
   }
 
-  // ── Espace parents : petite question de calcul (pour que les enfants ne tombent pas dessus par hasard) ──
-  let porteParents = null, jugeMsg = '';
+  // ── Espace parents : mot de passe parent (v11.9, à la place de la multiplication) ──
+  // Empreinte PBKDF2 sur l'appareil, code de secours affiché une seule fois, fermeture après 15 minutes d'inactivité.
+  let porteParents = null, jugeMsg = '', parentOuvertA = 0, essaisMdp = 0, bloqueJusque = 0, peutCreerParent = false;
+  const PARENT_DUREE = 15 * 60 * 1000;
+  const parentOuvert = () => !!parentOuvertA && Date.now() - parentOuvertA < PARENT_DUREE;
   // Vannes proposées par l'IA : le juge de Plumo trie d'abord, puis un adulte garde ou jette.
   let vannesIA = null, vannesIAMsg = '', vannesIAEnCours = false;
   async function demanderVannesIA(theme, ton){
@@ -3428,10 +3486,74 @@
     vannesIAEnCours = false; if($('#vannes-ia')) revoirVannesIA();
   }
   function revoirVannesIA(){ tableauParents(); const h = $('#vannes-ia'); if(h && h.scrollIntoView) h.scrollIntoView({ block:'start' }); }
+  const titreParents = () => barre('anglais') + '<main class="centre porte-parents-ecran"><h2>👪 ' + esc(TXT('Espace parents')) + '</h2>';
+  const champMdp = (id, label, auto) => '<p><label>' + esc(TXT(label)) + ' <input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="200" class="champ-long"></label></p>';
   function parents(){
-    porteParents = { a:6 + Math.floor(Math.random() * 4), b:6 + Math.floor(Math.random() * 4) };
-    poser(barre('anglais') + TXT('<main class="centre"><h2>👪 Espace parents</h2><p>Pour entrer : combien font ') + porteParents.a + ' × ' + porteParents.b + ' ?</p>' +
-      TXT('<p><input id="porte-parents" type="number" inputmode="numeric" aria-label="Résultat" class="champ-court"> <button class="moyen plein" data-a="parents-ouvrir">Entrer</button></p><p class="aide" id="porte-msg" role="status"></p></main>'));
+    // Tant que les mots de passe ne sont pas allumés : la petite question de calcul (pour que les enfants ne tombent pas dessus par hasard).
+    if(!mdpActifs()){
+      porteParents = { a:6 + Math.floor(Math.random() * 4), b:6 + Math.floor(Math.random() * 4) };
+      return poser(barre('anglais') + TXT('<main class="centre"><h2>👪 Espace parents</h2><p>Pour entrer : combien font ') + porteParents.a + ' × ' + porteParents.b + ' ?</p>' +
+        TXT('<p><input id="porte-parents" type="number" inputmode="numeric" aria-label="Résultat" class="champ-court"> <button class="moyen plein" data-a="parents-ouvrir">Entrer</button></p><p class="aide" id="porte-msg" role="status"></p></main>'));
+    }
+    if(parentOuvert()) return tableauParents();
+    if(!VER() || !VER().dispo()) return poser(titreParents() + '<p>' + esc(TXT('Ce navigateur ne sait pas protéger un mot de passe. Mettez-le à jour.')) + '</p></main>');
+    if(!base.parentMdp){ peutCreerParent = true; return creerParent(); }
+    poser(titreParents() + champMdp('mdp-parent-entree', 'Mot de passe parent', 'current-password') +
+      '<p><button class="moyen plein" data-a="parents-ouvrir">' + esc(TXT('Entrer')) + '</button></p><p class="aide" id="porte-msg" role="status" aria-live="polite"></p>' +
+      '<p><button class="petit-bouton" data-a="parents-oubli">' + esc(TXT('Mot de passe oublié ?')) + '</button></p></main>');
+  }
+  function creerParent(){
+    if(!mdpActifs()) return parents();
+    if(base.parentMdp && !peutCreerParent && !parentOuvert()) return parents();
+    poser(titreParents() + '<p class="petit">' + esc(TXT('À faire par un adulte : ce mot de passe ouvre l’Espace parents et permet de débloquer un profil protégé. 8 caractères au moins.')) + '</p>' +
+      champMdp('mdp-parent', 'Mot de passe parent', 'new-password') + champMdp('mdp-parent2', 'Confirmer le mot de passe', 'new-password') +
+      '<p><button class="moyen plein" data-a="parents-creer">' + esc(TXT('Créer le mot de passe')) + '</button></p><p class="aide" id="porte-msg" role="status" aria-live="polite"></p></main>');
+  }
+  const msgPorte = x => { const m = $('#porte-msg'); if(m) m.textContent = TXT(x); };
+  async function parentsCreer(){
+    if(!mdpActifs()) return parents();
+    if(base.parentMdp && !peutCreerParent && !parentOuvert()) return parents();
+    const a = ($('#mdp-parent') || {}).value || '', b = ($('#mdp-parent2') || {}).value || '';
+    if(!VER().valide(a, 8)) return msgPorte('Le mot de passe doit faire 8 caractères au moins.');
+    if(a !== b) return msgPorte('Les deux mots de passe ne sont pas identiques.');
+    msgPorte('⏳ Vérification…');
+    const code = VER().codeSecours();
+    base.parentMdp = await VER().empreinte(a); base.parentSecours = await VER().empreinte(VER().normaliserCode(code));
+    garder(); peutCreerParent = false; parentOuvertA = Date.now();
+    montrerCodeSecours(code);
+  }
+  function montrerCodeSecours(code){
+    poser(titreParents() + '<h3>' + esc(TXT('Code de secours')) + '</h3><p class="code-secours"><strong>' + esc(code) + '</strong></p>' +
+      '<p>' + esc(TXT('Notez ce code de secours et gardez-le hors de portée des enfants. Il ne s’affichera plus : il sert à choisir un nouveau mot de passe si vous l’oubliez.')) + '</p>' +
+      '<p class="petit">' + esc(TXT('Sans ce code, un mot de passe oublié ne se récupère pas : il faudrait effacer les données du jeu sur cet appareil.')) + '</p>' +
+      '<p><button class="moyen plein" data-a="parents-code-note">' + esc(TXT('J’ai noté le code')) + '</button></p></main>');
+  }
+  async function essaiMdp(verif, succes, msgId, erreur){
+    const m = () => $('#' + msgId);
+    if(Date.now() < bloqueJusque){ if(m()) m().textContent = TXT('Trop d’essais : attendez 30 secondes.'); return; }
+    if(m()) m().textContent = TXT('⏳ Vérification…');
+    if(await verif()){ essaisMdp = 0; return succes(); }
+    if(++essaisMdp >= 5){ essaisMdp = 0; bloqueJusque = Date.now() + 30000; }
+    if(m()) m().textContent = TXT(erreur || 'Ce n’est pas le bon mot de passe.');
+  }
+  function parentsOuvrir(){
+    const zc = $('#porte-parents');
+    if(zc){ if(porteParents && Number(zc.value) === porteParents.a * porteParents.b) return tableauParents(); return msgPorte('Ce n’est pas ça. Demande à un adulte ! 😉'); }
+    const z = $('#mdp-parent-entree'); if(!z || !mdpActifs()) return;
+    return essaiMdp(() => VER().verifier(z.value, base.parentMdp), () => { parentOuvertA = Date.now(); return tableauParents(); }, 'porte-msg');
+  }
+  function parentsOubli(){
+    poser(titreParents() + champMdp('code-secours', 'Code de secours', 'off') +
+      '<p><button class="moyen plein" data-a="parents-secours">' + esc(TXT('Valider le code')) + '</button></p><p class="aide" id="porte-msg" role="status" aria-live="polite"></p></main>');
+  }
+  function parentsSecours(){
+    const z = $('#code-secours'); if(!z || !mdpActifs()) return;
+    return essaiMdp(() => VER().verifier(VER().normaliserCode(z.value), base.parentSecours), () => { peutCreerParent = true; return creerParent(); }, 'porte-msg', 'Ce code de secours ne correspond pas.');
+  }
+  async function parentsNouveauCode(){
+    if(!mdpActifs() || !parentOuvert()) return parents();
+    const code = VER().codeSecours(); base.parentSecours = await VER().empreinte(VER().normaliserCode(code)); garder();
+    montrerCodeSecours(code);
   }
   function libelleErreur(k){
     const [t, x] = [k.slice(0, k.indexOf(':')), k.slice(k.indexOf(':') + 1)];
@@ -3475,6 +3597,7 @@
       (av.length ? TXT('<h3>😂 Ce qui fait rire (ou pas)</h3><ul class="pieges-cats">') + top(1).map(x => '<li><span>😂 ' + esc(x.t) + '</span></li>').join('') + top(-1).map(x => '<li><span>🙄 ' + esc(x.t) + '</span></li>').join('') + '</ul>' : '');
   }
   function tableauParents(){
+    if(mdpActifs()){ if(!parentOuvert()) return parents(); parentOuvertA = Date.now(); }
     const e = etatAnglais(), s = statsAnglais(), nv = window.PARCOURS ? PARCOURS.niveauActuel(e.niveaux) : 0;
     const err = Object.entries(J().erreurs || {}).map(([k, n]) => [libelleErreur(k), n]).filter(x => x[0]).sort((a, b) => b[1] - a[1]).slice(0, 6);
     const der = e.revisions.length ? new Date(e.revisions[e.revisions.length - 1] * 864e5).toLocaleDateString('fr-FR') : 'jamais';
@@ -3500,6 +3623,8 @@
           (vannesIA && vannesIA.length ? '<ul class="pieges-cats">' + vannesIA.map((v, k) => '<li><span>' + esc(v) + '</span><span><button class="petit-bouton" data-a="vanne-ia-garder" data-v="' + k + '" aria-label="Garder">✅</button> <button class="petit-bouton" data-a="vanne-ia-non" data-v="' + k + '" aria-label="Jeter">❌</button></span></li>').join('') + '</ul>' : '')
         : TXT('<p class="petit">✨ Avec Plus, Plumo peut vous proposer des vannes inventées par l’IA, que vous validez une à une.</p>')) : '') +
       TXT('<h3>🛸 Salon des battles</h3><p><label><input type="checkbox" id="salon-chat"') + (base.salonChat ? ' checked' : '') + TXT(' data-a="salon-chat-reglage"> Autoriser le chat écrit dans les salons PRIVÉS (entre potes qui ont le code). Les salons publics restent en réactions toutes faites.</label></p>') +
+      (mdpActifs() ? '<h3>' + esc(TXT('🔐 Mot de passe et sécurité')) + '</h3><p class="petit">' + esc(TXT('L’Espace parents se referme tout seul après 15 minutes.')) + '</p>' +
+      '<p class="actions serrees"><button class="moyen" data-a="parents-changer">' + esc(TXT('Changer le mot de passe parent')) + '</button><button class="moyen" data-a="parents-nouveau-code">' + esc(TXT('Nouveau code de secours')) + '</button><button class="moyen" data-a="parents-fermer">' + esc(TXT('Fermer l’Espace parents')) + '</button></p>' : '') +
       TXT('<p class="petit">🔒 Ces informations restent sur cet appareil. <a href="legal.html#confidentialite">') + esc(tt('donnees')) + '</a> · <a href="legal.html#cgv">' + esc(tt('cgv')) + '</a></p></main>');
   }
 
@@ -3637,12 +3762,13 @@
       '<h3>' + esc(t('joueurs')) + '</h3><div class="liste-joueurs">' + base.joueurs.map((j, i) =>
         '<button class="ligne-carnet" data-a="modifier-joueur" data-v="' + i + '"><span class="ami-icone">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</span><span class="txt"><strong>' + esc(j.nom || '—') + (i === base.actif ? ' ✓' : '') + '</strong><span>🪶 ' + j.plumes + '</span></span><span aria-hidden="true">✏️</span></button>').join('') + '</div>' +
       (base.joueurs.length < MAX_JOUEURS ? '<p><button class="moyen" data-a="nouveau-joueur">＋ ' + esc(t('ajouter_joueur')) + (plus() ? '' : ' ✨') + '</button></p>' : '') +
-      '<h3>💾 ' + esc(t('sauvegarde')) + '</h3><p class="petit">' + esc(t('sauvegarde_aide')) + '</p>' +
+      '<h3>💾 ' + esc(t('sauvegarde')) + '</h3><p class="petit">' + esc(t('sauvegarde_aide')) + '</p>' + etatSauvegardeHtml() +
       '<div class="actions"><button class="moyen" data-a="sauvegarder">⬇️ ' + esc(t('sauvegarder')) + '</button><button class="moyen" data-a="restaurer">⬆️ ' + esc(t('restaurer')) + '</button></div>' +
-      '<input type="file" id="fichier-sauvegarde" accept="application/json,.json" hidden><p id="etat-sauvegarde" class="petit" role="status"></p>' +
+      '<input type="file" id="fichier-sauvegarde" accept="application/json,.json" hidden><p id="etat-sauvegarde" class="petit" role="status"></p><div id="copies-locales"></div>' +
       '<h3>' + esc(t('apropos')) + '</h3><p>' + esc(t('apropos_texte')) + '</p><p class="petit">' + esc(t('apropos_voix')) + '</p>' +
       '<p class="petit">Ami des mots' + (CONFIG.CONTACT ? ' · ' + esc(CONFIG.CONTACT) : '') + ' · <a href="legal.html#mentions">' + esc(tt('mentions')) + '</a></p>' +
       '<p><button class="moyen" data-a="effacer-tout">' + esc(t('effacer_progres')) + '</button></p></main>');
+    majCopies();
   }
 
   // ── Installer l'appli depuis le site (Android, PC : invite du navigateur ; iPhone : Partager → Sur l'écran d'accueil) ──
@@ -3838,8 +3964,10 @@
     const j = J(), o = j.matieres && typeof j.matieres === 'object' ? j.matieres : {}, N = window.MATIERES ? MATIERES.NIVEAUX : [];
     const niveau = N.includes(o.niveau) ? o.niveau : (window.MATHS ? etatMaths().niveau : '6e');
     // v10.70 : les chapitres de SVT de spécialité ont rejoint la matière « svt-spe » : la progression déjà faite les suit.
-    const spe = window.MATIERES && MATIERES.trouver('svt-spe') ? k => k.replace(/^svt:(svt-[pt]-)/, 'svt-spe:$1') : k => k;
+    // v12.1 : les leçons IFSI ont rejoint « Études d’infirmier (IFSI) » (id infirmier) : la progression suit aussi.
+    const spe0 = window.MATIERES && MATIERES.trouver('svt-spe') ? k => k.replace(/^svt:(svt-[pt]-)/, 'svt-spe:$1') : k => k, spe = k => spe0(k).replace(/^medecine:(ifsi-)/, 'infirmier:$1');
     const chap = {}; if(o.chap && typeof o.chap === 'object') for(const [k0, v] of Object.entries(o.chap)){ const k = spe(k0); if(/^[0-9a-z-]{1,20}:[0-9a-z-]{1,30}$/.test(k) && v && typeof v === 'object') chap[k] = { ok:Math.min(1e5, Math.max(0, Math.floor(+v.ok || 0)) + ((chap[k] || {}).ok || 0)), n:Math.min(1e5, Math.max(0, Math.floor(+v.n || 0)) + ((chap[k] || {}).n || 0)) }; }
+    if(j.erreurs && typeof j.erreurs === 'object') for(const k of Object.keys(j.erreurs)) if(/^mat:medecine:ifsi-/.test(k)){ const n = k.replace(/^mat:medecine:/, 'mat:infirmier:'); j.erreurs[n] = (j.erreurs[n] || 0) + j.erreurs[k]; delete j.erreurs[k]; }
     if(j.erreurs && typeof j.erreurs === 'object') for(const k of Object.keys(j.erreurs)) if(/^mat:svt:svt-[pt]-/.test(k) && window.MATIERES && MATIERES.trouver('svt-spe')){ const n = k.replace(/^mat:svt:/, 'mat:svt-spe:'); j.erreurs[n] = (j.erreurs[n] || 0) + j.erreurs[k]; delete j.erreurs[k]; }
     const notes = {}; if(o.notes && typeof o.notes === 'object') for(const [k, v] of Object.entries(o.notes)) if(/^[0-9a-z-]{1,40}$/.test(k) && Number.isFinite(+v)) notes[k] = Math.min(20, Math.max(0, +v));
     const derniere = window.MATIERES && MATIERES.trouver(o.derniere) ? o.derniere : '';
@@ -3901,7 +4029,7 @@
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
       '</div>' + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
-        cs('matiere', 'medecine', '🩺', TXT('Médecine'), TXT('Anatomie, physiologie, études de santé')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('Cardiologie, neurologie, infectiologie, pédiatrie, psychiatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Infirmier : diplôme d’État et pratique'), TXT('Calculs de doses, bloc opératoire, personne âgée, enfant, soins palliatifs, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
+        cs('matiere', 'medecine', '🩺', TXT('Médecine : PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '') +
       (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
   }
@@ -3919,6 +4047,8 @@
       ['matiere', 'nsi', '💻', 'NSI (spécialité 1re, Tle)', 'Binaire, Python, réseaux, SQL, algorithmes', !!M.trouver('nsi')],
       ['matiere', 'si', '⚙️', 'Sciences de l’ingénieur (spécialité 1re, Tle)', 'SysML, mécanique, énergie, asservissements, simulation', !!M.trouver('si')],
       ['matiere', 'llcer-anglais', '📖', 'LLCER anglais (spécialité 1re, Tle)', 'Littérature, films, traduction, synthèse, œuvres du programme', !!M.trouver('llcer-anglais')],
+      ['matiere', 'llcer-espagnol', '💃', 'LLCER espagnol (spécialité 1re, Tle)', 'Exils, mémoire, Quichotte, réalisme magique, synthèse et traduction', !!M.trouver('llcer-espagnol')],
+      ['matiere', 'llcer-allemand', '🏰', 'LLCER allemand (spécialité 1re, Tle)', 'Contes, mémoire du mur, mythes du Rhin, synthèse et traduction', !!M.trouver('llcer-allemand')],
       ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')]].filter(x => x[5]);
     if(!l.length) return '';
     const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
@@ -4177,13 +4307,51 @@
   function formulesOffertes(){
     const valides = (offreLue({ FORMULES:CONFIG.FORMULES }).FORMULES || []);
     const l = valides.length ? valides : (CONFIG.LIEN_PAIEMENT ? [{ id:'mensuel', prix:CONFIG.PRIX, lien:CONFIG.LIEN_PAIEMENT, essai:'', magasin:false }] : []);
-    return achatsNatifs() ? l.filter(f => f.magasin) : l.filter(f => f.lien);
+    return achatsNatifs() ? l.filter(f => f.magasin) : l.filter(f => f.lien && moyenCoche('stripe'));
+  }
+  const moyenCoche = m => !Array.isArray(CONFIG.MOYENS) || CONFIG.MOYENS.includes(m);
+  // v12.0 : PayPal et Mollie (pass 1 mois, 12 mois ou à vie). Jamais dans l'appli des stores (leurs règles l'interdisent).
+  function blocMoyens(){
+    if(achatsNatifs() || !CONFIG.SERVEUR || !Array.isArray(CONFIG.MOYENS)) return '';
+    const m = CONFIG.MOYENS.filter(x => x === 'paypal' || x === 'mollie'); if(!m.length) return '';
+    const fs = (offreLue({ FORMULES:CONFIG.FORMULES }).FORMULES || []).filter(f => ['mensuel', 'annuel', 'a_vie'].includes(f.id)); if(!fs.length) return '';
+    const nomPass = { mensuel:TXT('Pass 1 mois'), annuel:TXT('Pass 12 mois'), a_vie:nomFormule('a_vie') };
+    return '<h3>' + esc(TXT('Autres moyens de paiement')) + '</h3><p class="petit">' + esc(TXT('Pass sans renouvellement automatique : 1 mois, 12 mois ou à vie.')) + '</p><div class="formules moyens">' +
+      fs.map(f => m.map(x => '<button class="carte-formule" data-a="plus-externe" data-v="' + x + '|' + f.id + '"><strong>' + (x === 'paypal' ? '🅿️ PayPal' : '💶 ' + esc(TXT('Carte ou virement (Mollie)'))) + '</strong>' +
+        (f.prix ? '<span class="prix-formule">' + esc(f.prix) + '</span>' : '') + '<small>' + esc(nomPass[f.id]) + '</small></button>').join('')).join('') + '</div>';
+  }
+  async function payerExterne(v){
+    const [moyen, formule] = String(v || '').split('|'), e = $('#achat-etat'); if(e) e.textContent = '…';
+    try{
+      const r = await fetch(String(CONFIG.SERVEUR).replace(/\/?$/, '/') + 'paiement-externe.php', { method:'POST', cache:'no-store', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ code:base.abo.code, moyen, formule }) });
+      const d = await r.json().catch(() => ({}));
+      if(d && typeof d.url === 'string' && /^https:\/\/([a-z0-9-]+\.)*(paypal\.com|mollie\.com)\//.test(d.url)){ location.href = d.url; return; }
+      const z = $('#achat-etat'); if(z) z.textContent = d && d.erreur === 'deja_abonne' ? TXT('Tu as déjà Plus : pas besoin de payer encore.') : TXT('Paiement indisponible pour l’instant. Réessaie plus tard.');
+    }catch(x){ const z = $('#achat-etat'); if(z) z.textContent = TXT('📡 Pas de connexion : réessayez plus tard.'); }
   }
   const achatsNatifs = () => !!(window.ACHATS && ACHATS.natif() && CONFIG.API_MAGASIN);
   // Un certificat signé par le serveur (abonnement, cadeau, store) : on le vérifie avant d'ouvrir Plus.
   async function appliquerCertificat(d, code){
     const dd = d && d.actif ? await verifierJeton(d.jeton, code) : null; if(!dd) return false;
     Object.assign(base.abo, { code, jeton:d.jeton, verifie:jour() }); droits = dd; garder(); annonce('✨ ' + t('plus')); return true;
+  }
+  // v12.0 : ce qui est gratuit et ce qui est dans Plus, calculé à partir des réglages de l'offre (admin) : jamais en décalage.
+  function tableauOffre(){
+    const THm = THEMES.length, th = THEMES.filter(x => CONFIG.THEMES_GRATUITS.includes(x)).length, JE = MECAS.length, je = MECAS.filter(m => CONFIG.JEUX_GRATUITS.includes(m[0])).length;
+    const cp = (CONFIG.COINS_PLUS || []).filter(c => NOMS_COINS[c]), li = x => '<li>' + x + '</li>';
+    const gratuit = [
+      '📚 ' + esc(TXT('Toutes les matières, de la 6e au bac et après : questions expliquées et fiches de cours')) + (cp.includes('experts') ? ' ' + esc(TXT('(sauf niveaux experts)')) : ''),
+      '🔁 ' + esc(TXT('Entraînements, révisions, carnet d’erreurs et Espace parents')),
+      '🖼️ ' + th + '/' + THm + ' ' + esc(TXT('thèmes de mots')) + ' · ' + je + '/' + JE + ' ' + esc(TXT('sortes de jeux')),
+      '👤 ' + CONFIG.JOUEURS_GRATUITS + ' ' + esc(TXT('profil(s) sur l’appareil')),
+      '🎲 ' + esc(TXT('Tous les autres coins : anglais, battles en famille, coins pour rire'))
+    ];
+    const payant = ['✅ ' + esc(TXT('Tout ce qui est gratuit'))].concat(cp.map(c => esc(TXT(NOMS_COINS[c]))),
+      CONFIG.API_VANNES || CONFIG.SERVEUR ? ['🧑‍🏫 ' + esc(TXT('Professeur IA et plumes magiques (vannes et corrections par l’IA)'))] : [],
+      th < THm || je < JE ? ['🖼️ ' + esc(TXT('Tous les thèmes de mots et tous les jeux'))] : [],
+      CONFIG.JOUEURS_GRATUITS < MAX_JOUEURS ? ['👪 ' + esc(TXT('Jusqu’à 6 profils sur l’appareil'))] : []);
+    return '<div class="tableau-offre"><section class="offre-col offre-gratuit"><h3>🆓 ' + esc(TXT('Gratuit')) + '</h3><ul>' + gratuit.map(li).join('') + '</ul></section>' +
+      '<section class="offre-col offre-plus"><h3>✨ ' + esc(t('plus')) + '</h3><ul>' + payant.map(li).join('') + '</ul></section></div>';
   }
   function ecranPlus(retour){
     retourPlus = retour || 'accueil';
@@ -4198,9 +4366,10 @@
     poser(barre(retourPlus) + '<main class="centre plus">' +
       '<div class="ami-moyen">' + ami('fete', { porte:['couronne'] }) + '</div>' +
       '<h2>✨ ' + esc(t('plus')) + '</h2><p>' + esc(t('plus_titre')) + '</p>' +
-      '<ul class="avantages">' + t('plus_avantages').map(a => '<li>' + esc(a) + '</li>').join('') + '</ul>' +
+      tableauOffre() +
       (formules.length ? '<div class="formules">' + formules.map(carte).join('') + '</div><p class="petit">' + esc(t('sans_engagement')) + (natif ? ' · ' + esc(tt('paie_dans', Capacitor.getPlatform() === 'ios' ? 'App Store' : 'Google Play')) : '') + '</p>'
         : '<p class="gros desactive" aria-disabled="true">' + esc(t('bientot')) + '</p>') +
+      blocMoyens() +
       '<p class="aide" id="achat-etat" role="status" aria-live="polite"></p>' +
       (natif ? '<p><button class="moyen" data-a="plus-restaurer">🔄 ' + esc(tt('restaurer')) + '</button></p>' : (CONFIG.LIEN_GESTION ? '<p class="petit"><a href="' + esc(CONFIG.LIEN_GESTION) + '" rel="noopener">' + esc(tt('gerer')) + '</a></p>' : '')) +
       blocPlumes() + cartesModules('plus') +
@@ -4246,8 +4415,10 @@
 
   // ── Sauvegarde : un fichier .json à garder (iPhone peut vider le stockage
   // d'un site non installé après quelques semaines sans visite). ──────────
+  const texteSauvegarde = (indent) => JSON.stringify({ app:'ami-des-mots', version:2, date:new Date().toISOString(), donnees:base }, null, indent);
   function sauvegarder(){
-    const d = JSON.stringify({ app:'ami-des-mots', version:2, date:new Date().toISOString(), donnees:base }, null, 1);
+    base.sauveLe = jour(); garder();   // v12.3 : date du dernier fichier, montrée dans les réglages
+    const d = texteSauvegarde(1);
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([d], { type:'application/json' }));
     a.download = 'ami-des-mots-' + jour() + '.json';
@@ -4260,9 +4431,15 @@
   function restaurer(fichier){
     const etat = $('#etat-sauvegarde'), lu = new FileReader();
     if(!fichier || fichier.size > 2e6){ if(etat) etat.textContent = t('restaure_ko'); return; }
-    lu.onload = async () => {
+    lu.onload = () => { if(!appliquerSauvegarde(lu.result) && etat) etat.textContent = t('restaure_ko'); };
+    lu.readAsText(fichier);
+  }
+  // v12.3 : un même chemin, avec les mêmes contrôles stricts, pour un fichier et pour une copie automatique de l'appareil.
+  function appliquerSauvegarde(texte){
+    {
       try{
-        const d = JSON.parse(lu.result).donnees;
+        if(typeof texte !== 'string' || texte.length > 4e6) throw new Error('taille');
+        const d = JSON.parse(texte).donnees;
         if(!d || !Array.isArray(d.joueurs) || !d.joueurs.length || d.joueurs.length > MAX_JOUEURS) throw new Error('format');
         const propre = j => Object.assign(nouveauJoueur(String(j.nom || '').slice(0, 20), Math.min(COULEURS.length - 1, Math.max(0, Math.floor(Number(j.couleur)) || 0))), {
           plumes:Math.min(1e6, Math.max(0, Math.floor(Number(j.plumes)) || 0)),
@@ -4300,10 +4477,36 @@
         if(base.cible === base.ui) base.cible = base.ui === 'en' ? 'fr' : 'en';   // v6.10 : jamais « Je parle » = « J'apprends » après une restauration
         // Le code d'abonnement revient ; le certificat sera redemandé au serveur.
         if(d.abo && /^AMI-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(d.abo.code)){ base.abo = { code:d.abo.code, jeton:'', verifie:'' }; droits = null; }
+        if(typeof d.sauveLe === 'string' && DATE.test(d.sauveLe)) base.sauveLe = d.sauveLe;
         garder(); annonce('💾 ' + t('restaure_ok')); accueil.choisi = false; accueil(); rafraichir(true);
-      }catch(e){ if(etat) etat.textContent = t('restaure_ko'); }
-    };
-    lu.readAsText(fichier);
+        return true;
+      }catch(e){ return false; }
+    }
+  }
+  // v12.3 : copies automatiques sur l'appareil (IndexedDB), une par jour, les 3 dernières gardées. Rien ne quitte l'appareil.
+  const aDesProgres = () => base.joueurs.some(j => j.plumes > 0 || Object.keys(j.etoiles || {}).length || Object.keys(j.mots || {}).length || Object.keys((j.matieres || {}).chap || {}).length);
+  function copieDuJour(){ const C = window.AMI_COPIES; if(C && aDesProgres()) return C.faire(jour(), texteSauvegarde()); return Promise.resolve(false); }
+  const dateLisible = j => { try{ return new Date(j + 'T12:00:00').toLocaleDateString(base.ui === 'pt' ? 'pt-PT' : base.ui === 'en' ? 'en-GB' : base.ui, { day:'numeric', month:'long', year:'numeric' }); }catch(e){ return j; } };
+  function etatSauvegardeHtml(){
+    const s = base.sauveLe, vieux = s && (Date.now() - new Date(s + 'T12:00:00').getTime()) > 30 * 864e5;
+    return '<p class="petit">🔒 ' + esc(TXT('Tout reste sur cet appareil : rien n’est envoyé sur internet.')) + '</p><p class="petit" id="date-sauvegarde">' +
+      (s ? '📄 ' + esc(TXT('Dernier fichier de sauvegarde : {0}').replace('{0}', dateLisible(s))) + (vieux ? ' · ' + esc(TXT('Ton dernier fichier date de plus de 30 jours : un nouveau serait utile.')) : '')
+        : '📄 ' + esc(TXT('Pas encore de fichier de sauvegarde : pense à en garder un.'))) + '</p>';
+  }
+  async function majCopies(){
+    const C = window.AMI_COPIES, zone = $('#copies-locales'); if(!zone || !C) return;
+    let l = [];
+    try{ await copieDuJour(); l = await C.liste(); }catch(e){}
+    if(!zone.isConnected) return;   // l'écran a changé (ou la page est fermée) pendant la lecture
+    zone.innerHTML = '<h4>🗂️ ' + esc(TXT('Copies automatiques')) + '</h4><p class="petit">' + esc(TXT('Chaque jour, une copie est rangée sur cet appareil (les 3 dernières sont gardées). Elle aide si la progression est effacée par erreur ; elle ne remplace pas le fichier, qui protège aussi d’un téléphone perdu.')) + '</p>' +
+      (l.length ? '<div class="actions">' + l.map(c => '<button class="moyen" data-a="copie-revenir" data-v="' + esc(c.jour) + '">↩️ ' + esc(TXT('Revenir à la copie du {0}').replace('{0}', dateLisible(c.jour) + (c.heure ? ' · ' + c.heure : ''))) + '</button>').join('') + '</div>'
+        : '<p class="petit">' + esc(TXT('Pas encore de copie automatique sur cet appareil.')) + '</p>');
+  }
+  async function copieRevenir(b){
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(b.dataset.v || '')) return;
+    if(!b.dataset.ok){ b.dataset.ok = 1; b.textContent = '↩️ ' + TXT('Sûr ? La progression actuelle sera remplacée. Appuie encore'); return; }
+    const texte = window.AMI_COPIES && await window.AMI_COPIES.lire(b.dataset.v), etat = $('#etat-sauvegarde');
+    if(!texte || !appliquerSauvegarde(texte)){ if(etat) etat.textContent = TXT('Cette copie n’a pas pu être lue.'); }
   }
   document.addEventListener('change', ev => { if(ev.target.id === 'rappel-heure'){ base.rappel = Object.assign({}, base.rappel, { heure:Number(ev.target.value) || 18 }); garder(); majRappels(); } });
   document.addEventListener('change', ev => { if(ev.target.id === 'fichier-sauvegarde' && ev.target.files[0]) restaurer(ev.target.files[0]); });
@@ -4325,6 +4528,7 @@
     dernierClic = RESTAURABLES.has(b.dataset.a) ? { a:b.dataset.a, v:b.dataset.v == null ? null : String(b.dataset.v).slice(0, 120) } : null;   // v10.13
     if(Object.prototype.hasOwnProperty.call(MODULES.actions, b.dataset.a)) return MODULES.actions[b.dataset.a](v, b, ev);
     if(COIN_DE[b.dataset.a] && !coinOuvert(COIN_DE[b.dataset.a])){ ev.preventDefault(); return ecranPlus(retourCoin(COIN_DE[b.dataset.a])); }
+    if(b.dataset.a === 'matiere' && EXPERTS.includes(v) && !coinOuvert('experts')){ ev.preventDefault(); return ecranPlus('accueil'); }
     if(b.tagName === 'A' && b.dataset.a === 'plus') ev.preventDefault();
     switch(b.dataset.a){
       case 'accueil': return depuis3D() ? retour3D() : accueil();
@@ -4515,7 +4719,15 @@
         if(navigator.clipboard) return navigator.clipboard.writeText(txt).then(() => { if(m) m.textContent = tt('bilan_copie'); }, () => { if(m) m.textContent = txt; });
         if(m) m.textContent = txt; return;
       }
-      case 'parents-ouvrir': { const z = $('#porte-parents'); if(porteParents && z && Number(z.value) === porteParents.a * porteParents.b) return tableauParents(); const m = $('#porte-msg'); if(m) m.textContent = TXT('Ce n’est pas ça. Demande à un adulte ! 😉'); return; }
+      case 'parents-ouvrir': return parentsOuvrir();
+      case 'parents-creer': return parentsCreer();
+      case 'parents-code-note': return tableauParents();
+      case 'parents-oubli': return mdpActifs() ? parentsOubli() : parents();
+      case 'parents-secours': return parentsSecours();
+      case 'parents-changer': if(!parentOuvert()) return parents(); peutCreerParent = true; return creerParent();
+      case 'parents-nouveau-code': return parentsNouveauCode();
+      case 'parents-fermer': parentOuvertA = 0; return accueilDepart();
+      case 'profil-ouvrir': return profilOuvrir();
       case 'battle-rep': return repondreBattle(Number(v));
       case 'battle-suivant': if(battle){ battle.i++; } return afficherBattle();
       case 'battle-ecouter': if(battle && battle.manches[battle.i]) direEcoute(battle.manches[battle.i].ami, 'en'); return;
@@ -4574,16 +4786,18 @@
       case 'qui': accueil.choisi = false; return quiJoue();
       case 'bienvenue': bienvenue.entre = false; return bienvenue();
       case 'entrer': bienvenue.entre = true; return accueilDepart();
-      case 'choisir-joueur': base.actif = Number(v); garder(); accueil.choisi = true; return accueilDepart();
+      case 'choisir-joueur': { const i = Number(v), go = () => { base.actif = i; garder(); accueil.choisi = true; return accueilDepart(); }; return profilLibre(base.joueurs[i]) ? go() : ecranProfil(i, go); }
       case 'nouveau-joueur': return base.joueurs.length >= CONFIG.JOUEURS_GRATUITS && !plus() && !(base.joueurs.length === 1 && !base.joueurs[0].nom) ? ecranPlus('reglages') : formJoueur(null);
       case 'plus': return ecranPlus(v || 'accueil');
       case 'plus-acheter': if(achatsNatifs()) return acheterPlus(v); return;
       case 'plumes': return ecranPlumes(false);
       case 'plumes-ouvrir': { const x = Number(($('#porte-plumes') || {}).value); if(portePlumes && x === portePlumes.a * portePlumes.b) return ecranPlumes(true); const m = $('#porte-plumes-msg'); if(m) m.textContent = tt('plumes_rate'); return; }
       case 'plumes-acheter': if(achatsNatifs()) return acheterPlus(v); return;
+      case 'plus-externe': return payerExterne(v);
       case 'plus-restaurer': if(achatsNatifs()){ const e = $('#achat-etat'); if(e) e.textContent = '…'; return ACHATS.restaurer().then(() => { const z = $('#achat-etat'); if(z && !plus()) z.textContent = tt('rien_restaurer'); }); } return;
-      case 'modifier-joueur': return formJoueur(Number(v));
+      case 'modifier-joueur': { const i = Number(v); return profilLibre(base.joueurs[i]) ? formJoueur(i) : ecranProfil(i, () => formJoueur(i)); }
       case 'supprimer-joueur':
+        if(!profilLibre(base.joueurs[Number(v)])) return ecranProfil(Number(v), reglages);
         if(!b.dataset.ok){ b.dataset.ok = 1; b.textContent = t('confirmer'); return; }
         base.joueurs.splice(Number(v), 1); base.actif = 0; garder(); return reglages();
       case 'facile': J().facile = !J().facile; garder(); return reglages();
@@ -4600,7 +4814,8 @@
         const boutonFav = $('#garder-vanne'); if(boutonFav) boutonFav.hidden = true;
         if(partie.finir || (partie.chronoFin && Date.now() >= partie.chronoFin)) return fin();
         partie.i++; return question();
-      case 'sauvegarder': return sauvegarder();
+      case 'sauvegarder': { sauvegarder(); const z = $('#date-sauvegarde'); if(z) z.outerHTML = etatSauvegardeHtml().replace(/^<p[^>]*>.*?<\/p>/, ''); return; }
+      case 'copie-revenir': return copieRevenir(b);
       case 'restaurer': return $('#fichier-sauvegarde').click();
       case 'essai-voix': {
         const sel = document.querySelector('select[data-voix="' + v + '"]');
@@ -4654,11 +4869,17 @@
   // Demande au navigateur de ne pas effacer la progression quand la place manque.
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
   prefs();
+  // v12.3 : copie automatique du jour sur l'appareil, un peu après l'ouverture (rien ne part sur internet).
+  setTimeout(() => { copieDuJour().catch(() => {}); }, 4000);
   // Retour de la page de paiement (?abonne=1) : on vérifie tout de suite.
   const retourPaiement = /[?&]abonne=1/.test(location.search);
   // Accueil en 3D : un lien du village 3D (?aller=…) ouvre directement un jeu ; « Accueil » y ramène.
   const params = new URLSearchParams(location.search), lienAller = params.get('aller'), lienDefi = params.get('defi'), lienSalon = params.get('salon');
-  if(retourPaiement) try{ history.replaceState(history.state, '', location.pathname); }catch(e){}
+  // v12.0 : retour de PayPal / Mollie (?paiement=…) : un mot pour dire ce qui s'est passé.
+  const issuePaiement = params.get('paiement');
+  if(retourPaiement || issuePaiement) try{ history.replaceState(history.state, '', location.pathname); }catch(e){}
+  if(issuePaiement === 'annule') setTimeout(() => annonce(TXT('Paiement annulé : rien n’a été débité.')), 400);
+  else if(issuePaiement === 'erreur') setTimeout(() => annonce(TXT('Le paiement n’a pas abouti. En cas de débit, écris-nous : on vérifie.')), 400);
   // Au lancement : le certificat gardé est vérifié (hors connexion aussi), puis le serveur est consulté.
   // v5.85 : l'offre signée (gardée, puis celle du serveur) est appliquée avant ; l'écran se redessine si elle change.
   const redessiner = () => { if(!partie && !lienAller && !lienDefi && !lienSalon && !depuis3D()) accueil(); };

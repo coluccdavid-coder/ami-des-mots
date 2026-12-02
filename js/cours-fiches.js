@@ -309,7 +309,10 @@
     pieges:['Oublier de convertir les km en cm.', 'Confondre demi-vitesse et vitesse totale d’expansion.', 'Penser que le pôle magnétique est fixe.'],
     vanne:'Plumo voulait voir l’Atlantique s’élargir en direct. Après une heure : 0,00001 mm. Il est allé faire une sieste. 😴' });
 
-  const vraie = cle => F[cle] ? cle : String(cle).replace(/^svt-spe\//, 'svt/');
+  // v12.1 : un chapitre qui a changé de matière (ch.src) garde sa fiche sous sa matière d'origine (IFSI : « medecine/… »).
+  const vraie = cle => { if(F[cle]) return cle; const s = String(cle).replace(/^svt-spe\//, 'svt/'); if(F[s]) return s;
+    const [mid, cid] = s.split('/'), M = window.MATIERES, m = M && M.trouver && M.trouver(mid), c = m && m.chapitres.find(x => x.id === cid);
+    return c && c.src ? c.src + '/' + cid : s; };
   const api = {
     F,
     ajouter:fiche,
