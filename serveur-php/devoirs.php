@@ -98,7 +98,7 @@ $t = ami_claude(SYSTEME_DEVOIRS, $contenu, $modele, $max, 60);
 $a = $t === null ? false : strpos($t, '{'); $b = $t === null ? false : strrpos($t, '}');
 $o = ($a !== false && $b !== false) ? json_decode(substr($t, $a, $b - $a + 1), true) : null;
 $liste = fn($l, $n) => array_values(array_slice(array_filter(array_map(fn($x) => is_string($x) ? $txt($x, 400) : '', (array) $l), 'strlen'), 0, $n));
-$echec = function () use ($garde) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); };
+$echec = function () use ($garde) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); };
 if (!is_array($o)) $echec();
 if ($mode === 'aide') {
   $r = ['consigne' => $txt($o['consigne'] ?? '', 600), 'lecon' => $liste($o['lecon'] ?? [], 4), 'etapes' => $liste($o['etapes'] ?? [], 6), 'questions' => $liste($o['questions'] ?? [], 4), 'verifier' => $liste($o['verifier'] ?? [], 4)];

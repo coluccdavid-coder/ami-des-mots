@@ -22,5 +22,13 @@
     const S = window.SYSTEMES_SCOLAIRES && window.SYSTEMES_SCOLAIRES[m.pays];
     if(S){ S.matieres = S.matieres || []; if(!S.matieres.includes(m.id)) S.matieres.push(m.id); }
   }
-  window.AMI_PAYS_PROGRAMMES = { ajouter, COLLEGE, LYCEE };
+  // v10.99 : chapitre de plus pour une matière d’un autre pays (ch : { id, nom, niv, q, lang }), nom repris dans toutes les langues.
+  function etoffer(mid, ch){
+    const M = window.MATIERES, m = M && M.trouver(mid); if(!m || m.chapitres.some(c => c.id === ch.id)) return;
+    m.chapitres.push({ id:ch.id, nom:ch.nom, dom:ch.dom || m.chapitres[0].dom, niv:ch.niv.slice(), banque:Q(ch.lang, ch.q) });
+    const ML = window.MATIERES_LANGUES || {};
+    for(const l of ['en', 'es', 'de', 'it', 'pt']){ const d = ML[l] && ML[l].noms && ML[l].noms[mid]; if(d){ d.ch = d.ch || {}; d.ch[ch.id] = ch.nom; } }
+    for(const n of ch.niv) if(!m.examens[n]) m.examens[n] = m.examens[ch.niv[0]] || Object.values(m.examens)[0];
+  }
+  window.AMI_PAYS_PROGRAMMES = { ajouter, etoffer, COLLEGE, LYCEE };
 })();

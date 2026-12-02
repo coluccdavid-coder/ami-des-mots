@@ -66,5 +66,5 @@ foreach (is_array($o) ? $o : [] as $x) {
   $vus[$q] = true; $questions[] = ['q' => $q, 'bon' => $bon, 'faux' => array_slice($faux, 0, 3), 'regle' => $regle];
   if (count($questions) >= $n) break;
 }
-if (count($questions) < 3) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if (count($questions) < 3) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 ami_json(['questions' => $questions]);

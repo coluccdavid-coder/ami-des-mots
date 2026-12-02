@@ -3895,6 +3895,7 @@
         c('matiere', 'histoire', '🏛️', TXT('Histoire-géo & EMC'), TXT('Repères, géographie, citoyenneté')) +
         c('matiere', 'svt', '🧬', TXT('SVT'), TXT('Le vivant, le corps humain, la Terre, la génétique')) +
         c('matiere', 'physique', '⚗️', TXT('Physique-chimie'), TXT('Matière, électricité, vitesse, énergie')) +
+        (M.trouver('ens-sci') ? c('matiere', 'ens-sci', '🔬', TXT('Enseignement scientifique (1re, Tle)'), TXT('Matière, Soleil, Terre, son et musique, climat, énergies, vivant')) : '') +
         (M.trouver('techno') ? c('matiere', 'techno', '⚙️', TXT('Technologie (5e → 3e)'), TXT('Objets techniques, matériaux, énergie, programmation, réseaux')) : '') +
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +

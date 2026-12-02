@@ -22,3 +22,15 @@ Coût : surveiller la console Anthropic les premières semaines ; y fixer une li
 Allumées dans l'admin, chaque vanne écrite par l'IA coûte une plume (le tri du Clash libre aussi). Quota mensuel inclus dans Plus, packs en vente (Stripe, Google Play, App Store). Sans plumes, Plumo reprend ses vannes. Mise en route : docs/ADMIN.md.
 
 **v10.61 : accord parental désactivé par défaut.** L'élève a la réponse de l'IA tout de suite (devoirs, copies, contrôles, photos de leçon, vérification de note). Pour remettre l'accord vérifié par e-mail : `ACCORD_PARENT:true` dans `js/config-site.js` **et** `'accord_parent_obligatoire' => true` dans la config du serveur.
+
+## Quand l’IA ne répond pas (v10.97)
+
+Les écrans affichent « code 502 · ia_indisponible · <détail> ». Le détail dit où chercher :
+- `delai_ou_reseau` : l’API n’a pas répondu à temps, ou le serveur ne la joint pas (pare-feu, DNS). Moins de pages à la fois ; vérifier que l’hébergement autorise les connexions sortantes vers api.anthropic.com.
+- `http 401 authentication_error …` : clé `anthropic_cle` refusée (à refaire dans la console Anthropic, puis à recopier dans config-ami.php sur le serveur, jamais dans le dépôt).
+- `http 404 not_found_error …` ou `http 400 invalid_request_error model…` : le modèle de `anthropic_modele` ou `anthropic_modele_devoirs` n’existe pas ou plus.
+- `http 400 invalid_request_error …` (autre message) : image ou PDF refusé par l’API (trop grand, format).
+- `http 429 …` / `http 529 overloaded_error …` : limite de débit ou IA surchargée ; une nouvelle tentative est déjà faite.
+- `reponse_trop_longue` : la réponse a dépassé la longueur permise, même après la demande courte.
+- `reponse_illisible` / `reponse_vide` : l’IA a répondu sans le format attendu.
+Le même détail est écrit dans le journal d’erreurs PHP (« ami claude … modele=… »).

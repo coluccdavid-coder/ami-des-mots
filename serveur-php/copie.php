@@ -69,7 +69,7 @@ foreach ((is_array($o) && is_array($o['criteres'] ?? null)) ? $o['criteres'] : [
   $criteres[] = ['nom' => $net($c['nom'] ?? '', 80), 'points' => round($pts * 2) / 2, 'sur' => $sur, 'explication' => $net($c['explication'] ?? '', 900)];
   if (count($criteres) >= 6) break;
 }
-if (count($criteres) < 3) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if (count($criteres) < 3) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 // La note est recalculée ici à partir des critères (jamais reprise telle quelle), puis ramenée sur 20.
 $total = array_sum(array_column($criteres, 'sur')); $pts = array_sum(array_column($criteres, 'points'));
 $note = round(20 * $pts / max(1, $total) * 2) / 2;

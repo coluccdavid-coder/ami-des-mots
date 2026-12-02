@@ -1037,6 +1037,34 @@
     [
      "6e"
     ]
+   ],
+   [
+    "svt2-cellules-metabolisme",
+    "2nde · Organisme pluricellulaire, cellules spécialisées et métabolisme",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-biodiversite-evolution",
+    "2nde · La biodiversité, résultat et étape de l’évolution",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-paysages-sols",
+    "2nde · Érosion, sédimentation, sols et agrosystèmes",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-sexualite-microbes",
+    "2nde · Procréation, sexualité humaine et micro-organismes",
+    [
+     "2nde"
+    ]
    ]
   ],
   "physique": [
@@ -2544,8 +2572,7 @@
     "ses-1re",
     "Marchés, monnaie, socialisation",
     [
-     "1re",
-     "Tle"
+     "1re"
     ]
    ],
    [
@@ -2653,6 +2680,69 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "ses1-marche-concurrentiel",
+    "1re · Comment un marché concurrentiel fonctionne-t-il ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-marches-imparfaits",
+    "1re · Comment les marchés imparfaitement concurrentiels fonctionnent-ils ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-defaillances",
+    "1re · Quelles sont les principales défaillances du marché ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-financement",
+    "1re · Comment les agents économiques se financent-ils ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-monnaie",
+    "1re · Qu’est-ce que la monnaie et comment est-elle créée ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-socialisation",
+    "1re · Comment la socialisation contribue-t-elle à expliquer les différences de comportement ?",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-liens-deviance",
+    "1re · Liens sociaux, groupes et déviance",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-opinion-vote",
+    "1re · Opinion publique et vote",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-risques-entreprise",
+    "1re · Assurance, protection sociale et gouvernance des entreprises",
+    [
+     "1re"
+    ]
    ]
   ],
   "hggsp": [
@@ -2660,8 +2750,7 @@
     "hggsp-1re",
     "Puissance, frontières, ONU",
     [
-     "1re",
-     "Tle"
+     "1re"
     ]
    ],
    [
@@ -2755,6 +2844,69 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "hggsp1-democratie-plus",
+    "1re · Thème 1 approfondi : démocratie directe et représentative, avancées et reculs",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hggsp1-puissances-plus",
+    "1re · Thème 2 approfondi : essor et déclin, formes indirectes de la puissance",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hggsp1-frontieres-plus",
+    "1re · Thème 3 approfondi : tracer et débattre des frontières",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hggsp1-information-plus",
+    "1re · Thème 4 approfondi : révolutions de l’information, liberté et contrôle",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hggsp1-religions-plus",
+    "1re · Thème 5 approfondi : États et religions, des liens inégaux",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hggspt-guerre-paix-plus",
+    "Tle · Thème 2 approfondi : faire la guerre, faire la paix (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-patrimoine-plus",
+    "Tle · Thème 4 approfondi : identifier, protéger, valoriser le patrimoine (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-environnement-plus",
+    "Tle · Thème 5 approfondi : l’environnement, entre exploitation et protection (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-connaissance-plus",
+    "Tle · Thème 6 approfondi : l’enjeu de la connaissance (évaluable en 2027)",
+    [
+     "Tle"
+    ]
    ]
   ],
   "hlp": [
@@ -2762,8 +2914,7 @@
     "hlp-1re",
     "Les pouvoirs de la parole, les représentations du monde",
     [
-     "1re",
-     "Tle"
+     "1re"
     ]
    ],
    [
@@ -2835,6 +2986,48 @@
     [
      "1re",
      "Tle"
+    ]
+   ],
+   [
+    "hlp1-art-parole",
+    "1re · L’art de la parole : rhétorique antique et éloquence",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-autorite-parole",
+    "1re · L’autorité de la parole : sacré, pouvoir, savoir",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-seductions-parole",
+    "1re · Les séductions de la parole : charme, flatterie, manipulation",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-decouverte-monde",
+    "1re · Découverte du monde et pluralité des cultures",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-decrire-figurer",
+    "1re · Décrire, figurer, imaginer : sciences, arts et fictions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-homme-animal",
+    "1re · L’homme et l’animal",
+    [
+     "1re"
     ]
    ]
   ],
@@ -3038,8 +3231,7 @@
     "st2s-pcs",
     "Physique-chimie pour la santé (1re) : solutions, dilutions, doses, pH",
     [
-     "1re",
-     "Tle"
+     "1re"
     ]
    ],
    [
@@ -3303,6 +3495,25 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "it-italiano-college2",
+    "Scuola media: lessico, testi, miti e poesia",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "it-italiano-lycee2",
+    "Scuola superiore: autori, generi e scrittura (tipologie A, B, C)",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "it-storia": [
@@ -3319,6 +3530,25 @@
    [
     "it-storia-lycee",
     "Scuola superiore: dal Rinascimento a oggi, Costituzione",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "it-storia-college2",
+    "Scuola media: Roma antica, scoperte, rivoluzioni e geografia d’Italia",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "it-storia-lycee2",
+    "Scuola superiore: Novecento, guerra fredda, Italia repubblicana e Unione europea",
     [
      "2nde",
      "1re",
@@ -3345,6 +3575,25 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "es-lengua-college2",
+    "ESO: léxico, textos, acentuación y géneros literarios",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-lengua-lycee2",
+    "Bachillerato: del Siglo de Oro a la actualidad, sintaxis y comentario crítico",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "es-historia": [
@@ -3361,6 +3610,25 @@
    [
     "es-historia-lycee",
     "Bachillerato: Historia de España (hacia la PAU)",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es-historia-college2",
+    "ESO: prehistoria, Edad Media, Edad Moderna y geografía del mundo",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-historia-lycee2",
+    "Bachillerato: siglos XIX y XX, mundo contemporáneo y democracia",
     [
      "2nde",
      "1re",
@@ -3471,12 +3739,40 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "it-scienze-college2",
+    "Scuola media: corpo umano, ecosistemi, energia ed elettricità",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "it-scienze-lycee2",
+    "Scuola superiore: chimica organica, genetica, onde, elettromagnetismo e Terra",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "it-filosofia": [
    [
     "it-filosofia-lycee",
     "Licei: dai presocratici al Novecento",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "it-filosofia-lycee2",
+    "Licei: etica, politica, conoscenza e filosofi italiani",
     [
      "2nde",
      "1re",
@@ -3503,12 +3799,40 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "es-ciencias-college2",
+    "ESO: cuerpo humano, salud, ecosistemas y energía",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-ciencias-lycee2",
+    "Bachillerato: metabolismo, química orgánica, electromagnetismo y física moderna",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "es-filosofia": [
    [
     "es-filosofia-lycee",
     "Bachillerato: Filosofía e Historia de la Filosofía",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es-filosofia-lycee2",
+    "Bachillerato: lógica, ética, filosofía política y pensamiento en español",
     [
      "2nde",
      "1re",
@@ -3754,6 +4078,32 @@
     ]
    ],
    [
+    "ap-cycle3",
+    "Arts plastiques 6e-5e : représenter, matières et outils, l’objet, l’espace",
+    [
+     "6e",
+     "5e"
+    ]
+   ],
+   [
+    "mu-ecoute",
+    "Éducation musicale : écouter et comparer (timbre, tempo, nuances, formes, voix)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "hda-5e4e",
+    "Histoire des arts 5e-4e : du Moyen Âge au XIXe siècle",
+    [
+     "5e",
+     "4e"
+    ]
+   ],
+   [
     "ap-lycee",
     "Lycée · Arts plastiques : mouvements, artistes et notions (forme, espace, lumière, matière…)",
     [
@@ -3830,6 +4180,36 @@
     ]
    ],
    [
+    "eps-nager",
+    "EPS : savoir nager et activités de pleine nature (natation, course d’orientation, escalade)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-gym-danse",
+    "EPS : gymnastique, acrosport, danse et arts du cirque",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps-raquette-combat",
+    "EPS : sports de raquette et de combat (badminton, tennis de table, judo)",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "eps-bac",
     "Lycée · Le bac d’EPS : CCF, champs d’apprentissage, AFL, spécialité EPPCS",
     [
@@ -3889,6 +4269,78 @@
     "Grec ancien 3e : alphabet, mythes et racines grecques",
     [
      "3e"
+    ]
+   ],
+   [
+    "lca5-domus",
+    "Latin 5e · La vie quotidienne à Rome : maison, famille, école, repas",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "lca5-mythes",
+    "LCA 5e · Dieux et héros de la mythologie gréco-romaine",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "lca5-mots",
+    "Latin 5e · Premiers mots latins et étymologie du français",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "lca4-declinaisons",
+    "Latin 4e · Les trois premières déclinaisons et les fonctions",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "lca4-verbes",
+    "Latin 4e · Conjugaisons : présent, imparfait, futur, parfait",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "lca4-republique",
+    "Latin 4e · Rome, des rois à la République : institutions et conquêtes",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "lca3-empire",
+    "Latin 3e · L’Empire romain : Auguste, provinces, jeux, christianisme",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr3-langue",
+    "Grec 3e · Lire et écrire le grec : alphabet, racines, premiers mots",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr3-cite",
+    "Grec 3e · Athènes, Sparte, le théâtre et les Jeux olympiques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr-lycee-textes",
+    "Grec lycée · Homère, la tragédie, l’histoire et la philosophie en textes",
+    [
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ],
    [
@@ -4311,6 +4763,57 @@
    [
     "complexes",
     "Nombres complexes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inegalites",
+    "Inégalités et majorations",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "polynomes",
+    "Polynômes : racines, factorisation, coefficients",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geometrie",
+    "Géométrie : produit scalaire, droites, cercles, espace",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "denombrement",
+    "Dénombrement et combinatoire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "integration",
+    "Intégration : primitives, par parties, sommes de Riemann",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "matrices",
+    "Matrices, systèmes et chaînes de Markov",
     [
      "Tle",
      "Sup"
@@ -4787,6 +5290,48 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "si1-materiaux",
+    "1re · matériaux et procédés : familles, propriétés, fabrication, recyclage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-cao",
+    "1re · représenter et concevoir : CAO 3D, dessin technique, schéma cinématique, tolérances",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-mesure",
+    "1re · mesurer et acquérir : capteurs, incertitudes, unités, conditionnement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sit-actionneurs",
+    "Tle · actionneurs : moteurs, vérins, réducteurs, choix et dimensionnement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-donnees",
+    "Tle · données et intelligence artificielle embarquée : filtrage, apprentissage, image, éthique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-robotique",
+    "Tle · robotique et véhicules autonomes : odométrie, PID, capteurs, sécurité",
+    [
+     "Tle"
+    ]
    ]
   ],
   "llcer-anglais": [
@@ -4890,6 +5435,34 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "ll1-nouvelle",
+    "1re · la nouvelle anglophone : Poe, O. Henry, Joyce, Mansfield, Hemingway, Carver, Munro",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-theatre",
+    "1re · le théâtre anglophone : Shakespeare, Wilde, Shaw, Miller, Williams, Beckett",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llt-poesie",
+    "Tle · la poésie de langue anglaise : romantiques, Whitman, Frost, Hughes, Plath, Heaney",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-monde",
+    "Tle · littératures du monde anglophone : héritages coloniaux, diasporas, identités",
+    [
+     "Tle"
+    ]
    ]
   ],
   "grandes-ecoles": [
@@ -4951,6 +5524,113 @@
     [
      "Tle",
      "Sup"
+    ]
+   ]
+  ],
+  "ens-sci": [
+   [
+    "es1-elements",
+    "1re · Éléments chimiques et radioactivité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-cristaux-cellule",
+    "1re · Cristaux et cellule vivante",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-soleil",
+    "1re · Rayonnement solaire et bilan radiatif terrestre",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-photo-corps",
+    "1re · Photosynthèse et bilan thermique du corps humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-forme-age",
+    "1re · La forme et l’âge de la Terre",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-univers",
+    "1re · La Terre dans l’Univers",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-son",
+    "1re · Le son et l’audition",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-musique-num",
+    "1re · Gammes musicales et numérisation du son",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "est-atmosphere",
+    "Tle · L’atmosphère terrestre, la vie et le cycle du carbone",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-climat",
+    "Tle · Le système climatique et le climat du futur",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-energie-choix",
+    "Tle · Énergie, choix de développement et impacts",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-electricite",
+    "Tle · Deux siècles d’électricité : production, transport, rendements",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-biodiversite",
+    "Tle · Biodiversité et évolution",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-humain",
+    "Tle · L’évolution humaine",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-demo-ia",
+    "Tle · Modèles démographiques et intelligence artificielle",
+    [
+     "Tle"
     ]
    ]
   ],

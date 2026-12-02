@@ -90,7 +90,7 @@ $demande = 'Sujet : ' . SUJETS[$sujet] . ".\nQuestion : " . ($question !== '' ? 
   . ($langue === 'en' ? "Écris les vannes en anglais simple.\n" : "Écris les vannes en français.\n")
   . ($deja ? 'Déjà dites (interdites, ne pas imiter) : ' . json_encode($deja, JSON_UNESCAPED_UNICODE) : '');
 $texte = ami_claude(SYSTEME, [['type' => 'text', 'text' => $demande]], $cfg['anthropic_modele'] ?? 'claude-haiku-5-5', 600, 12);
-if ($texte === null) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible'], 502); }
+if ($texte === null) { ami_credits_rembourser_garde($garde); ami_json(['erreur' => 'ia_indisponible', 'detail' => ami_claude_detail()], 502); }
 
 $a = strpos($texte, '{'); $b = strrpos($texte, '}');
 $o = ($a !== false && $b !== false) ? json_decode(substr($texte, $a, $b - $a + 1), true) : null;

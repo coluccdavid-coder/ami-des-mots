@@ -5,6 +5,108 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 11.6 — Sciences de l’ingénieur et LLCER anglais étoffés, traduits dans les 5 langues
+
+- 6 nouveaux chapitres de SI : en première, matériaux et procédés, CAO et lecture de plans, capteurs et mesure ; en terminale, actionneurs et motorisation, données et intelligence artificielle, robotique et systèmes autonomes.
+- 4 nouveaux chapitres de LLCER anglais : en première, la nouvelle (short story) et le théâtre de Shakespeare à Beckett ; en terminale, la poésie du romantisme à Heaney et les littératures du monde anglophone.
+- 200 questions expliquées, avec les calculs vérifiés (masse volumique, puissance, rendement, énergie cinétique, échos ultrasonores) et les œuvres datées.
+- Une fiche de cours par chapitre (essentiel, exemple corrigé, méthode, pièges, vanne de Plumo).
+- Questions et noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 11.5 — Latin et grec (LCA) étoffés de la 5e au lycée, traduits dans les 5 langues
+
+- 10 nouveaux chapitres : en 5e, la vie quotidienne à Rome, dieux et héros, premiers mots et étymologie ; en 4e, les trois premières déclinaisons, les conjugaisons (présent, imparfait, futur, parfait), Rome des rois à la République ; en 3e, l’Empire romain, lire et écrire le grec, Athènes, Sparte, le théâtre et les Jeux ; au lycée, Homère, la tragédie, l’histoire et la philosophie grecques en textes.
+- 200 questions expliquées, avec les formes latines et grecques vérifiées (cas, terminaisons, temps primitifs, alphabet).
+- Une fiche de cours par chapitre (essentiel, exemple corrigé, méthode, pièges, vanne de Plumo).
+- Questions et noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 11.4 — HGGSP approfondie en première et en terminale, traduite dans les 5 langues
+
+- 9 nouveaux chapitres d’approfondissement : en première, démocratie, puissances, frontières, information, États et religions ; en terminale, guerre et paix, patrimoine, environnement, connaissance.
+- 180 questions expliquées, avec des repères datés vérifiés (Constitution de 1958, réunification allemande, Charte de l’ONU, loi Malraux, Accord de Paris, RGPD…).
+- Une fiche de cours par chapitre (essentiel, exemple corrigé, méthode, pièges, vanne de Plumo).
+- Questions et noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 11.3 — SES de première étoffées, traduites dans les 5 langues
+
+- 9 nouveaux chapitres, un par question du programme de première : marché concurrentiel, marchés imparfaitement concurrentiels, défaillances du marché, financement de l’économie, monnaie, socialisation, liens sociaux et déviance, opinion publique et vote, assurance, protection sociale et gouvernance des entreprises.
+- 180 questions expliquées, dont des calculs vérifiés (prix d’équilibre, surplus, élasticité, coût marginal, intérêts, taux d’autofinancement, inflation, abstention, prime pure).
+- Une fiche de cours par chapitre (essentiel, exemple corrigé, méthode, pièges, vanne de Plumo).
+- Questions et noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais.
+
+## Version 11.2 — SVT de seconde et HLP de première étoffées, traduites dans les 5 langues
+
+- SVT de seconde : 4 nouveaux chapitres (cellules et métabolisme, biodiversité et évolution, paysages et sols, sexualité et microorganismes), 20 questions expliquées chacun.
+- HLP de première : 6 chapitres, un par entrée du programme (les pouvoirs de la parole ; les représentations du monde), 20 questions chacun.
+- Une fiche de cours par chapitre (essentiel, exemple corrigé, méthode, pièges, vanne de Plumo) ; questions et noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais (mêmes pièges, mêmes explications).
+
+## Version 11.1 — Enseignement scientifique (1re et terminale)
+
+- **Nouvelle matière 🔬 Enseignement scientifique**, le tronc commun scientifique de toute la voie générale (coefficient 6 au bac et au BFI). Elle manquait : sans spécialité scientifique, un élève de 1re ou de terminale n’avait presque rien en sciences.
+- **Première** (programme de 2019), 8 chapitres : éléments chimiques et radioactivité ; cristaux et cellule vivante ; rayonnement solaire et bilan radiatif ; photosynthèse et bilan thermique du corps ; forme et âge de la Terre ; la Terre dans l’Univers ; le son et l’audition ; gammes musicales et numérisation du son.
+- **Terminale**, 7 chapitres : atmosphère, vie et cycle du carbone ; système climatique et climat du futur ; énergie, choix de développement et impacts ; deux siècles d’électricité (production, transport, rendements) ; biodiversité et évolution ; évolution humaine ; modèles démographiques et intelligence artificielle.
+- **300 questions**, chacune avec trois pièges, une vanne par piège et une explication d’au moins 40 caractères ; nombreux calculs (demi-vie, loi de Wien, albédo, Ératosthène, décibels, numérisation, rendements, Hardy-Weinberg, croissance exponentielle), tous vérifiés.
+- **15 fiches de cours** (l’essentiel, un exemple corrigé en 4 étapes, méthode, pièges, vanne de Plumo).
+- Noms de la matière, des thèmes et des chapitres dans les 5 langues ; les questions et les fiches restent en français pour l’instant (traductions dans une version suivante).
+- Carte « 🔬 Enseignement scientifique (1re, Tle) » dans l’écran des matières. Un test v11.1.
+
+## Version 11.0 — Section internationale : BFI et admission au lycée Camille-Pissarro
+
+D’après les documents présentés par le lycée Camille-Pissarro (section internationale britannique), transmis par l’utilisateur.
+- **Épreuves de fin de terminale du BFI** : littérature (écrit 4 h, oral 15 min), histoire-géographie en DNL (écrit 4 h, oral 15 min), connaissance du monde (oral 20 min).
+- **Coefficients du BFI** (total 148) : spécialités de terminale 32, connaissance du monde 20, ACL 20, histoire-géographie DNL 20, français 10, Grand oral 10, philosophie 8, spécialité de 1re 8, EPS 6, enseignement scientifique 6, LVB 6, EMC 2. L’épreuve anticipée de mathématiques (2026) ne figure pas sur le document : l’écran le signale.
+- **Calculateur de moyenne** : l’élève entre ses notes, la moyenne pondérée se met à jour (notes gardées sur l’appareil).
+- **Admission en seconde internationale, rentrée 2027** (affiché en 3e) : réunion d’information le 1er décembre 2026, dossier le 22 février 2027, oral du 15 au 19 mars, écrit le 31 mars, résultats en juin, avec un compte à rebours ; **dossier à cocher** (fiche de renseignements avec photo, courte lettre des parents, bulletins de 4e et de 3e, deux travaux écrits) et lien vers le site du lycée.
+- **Les 4 étapes** (la section est-elle faite pour toi, postuler, passer les épreuves, Affelnet : section internationale en premier vœu, dérogation si admis), **format des épreuves d’admission** (écrit d’1 h : texte avec questions de compréhension et paragraphe de 150 mots ; oral de 15 min en groupes de 2 ou 3 : questions, conversation, lecture à voix haute) et **conseils de préparation** du lycée (The Coral Island de R. M. Ballantyne, Vocable, English Grammar in Use, participer en classe, 20 minutes par jour de films ou séries sous-titrés en anglais).
+- **Écrit d’admission blanc** (1 h chronométrée, texte original en anglais, 5 questions, paragraphe avec compteur de mots) et **oral d’admission blanc** (15 min, 8 questions de conversation, lecture à voix haute) : entraînements maison, signalés comme tels, rien n’est envoyé ni enregistré.
+- Textes en 5 langues ; un test v11.0.
+
+## Version 10.99 — Programmes italien et espagnol étoffés
+
+- **14 nouveaux chapitres, 280 questions**, rédigés dans la langue du pays. Jusqu’ici, chaque matière d’un programme étranger n’avait qu’un chapitre pour le collège et un pour le lycée.
+  - Italie : italiano (lessico, testi, miti e poesia ; autori, generi e tipologie A, B, C), storia (Roma antica, scoperte, rivoluzioni, geografia d’Italia ; Novecento, guerra fredda, Italia repubblicana, Costituzione, Unione europea), scienze (corpo umano, ecosistemi, energia ; chimica organica, genetica, onde, elettromagnetismo), filosofia (etica, politica, conoscenza, filosofi italiani).
+  - Espagne : lengua (acentuación, léxico, textos, literatura medieval y del XIX ; Siglo de Oro, siglos XVIII-XX, boom, sintaxis, comentario crítico), historia (prehistoria, al-Ándalus, Edad Moderna, geografía ; siglos XIX y XX, Transición, Constitución de 1978, mundo contemporáneo), ciencias (cuerpo humano, ecosistemas, energía ; metabolismo, biotecnología, química orgánica, física moderna), filosofía (lógica, ética, política, pensamiento en español).
+- Chaque matière a maintenant deux chapitres par classe (la philosophie, au lycée seulement, en a deux en terminale) ; chaque question a trois pièges avec leur vanne et une règle d’au moins 25 caractères.
+- **Une fiche de cours par nouveau chapitre**, dans la langue du pays (14 fiches).
+- Outil : `AMI_PAYS_PROGRAMMES.etoffer(matière, chapitre)` dans js/pays-commun.js, pour ajouter un chapitre à une matière d’un autre pays (nom repris dans toutes les langues de l’interface).
+- Tests : un test v10.99 ; comptes des tests v6.80 et v6.81 mis à jour. Allemagne, États-Unis et Portugal suivront.
+
+## Version 10.98 — Arts et EPS du collège étoffés
+
+- **6 nouveaux chapitres, 120 questions** : en 6e et en 5e, les arts et l’EPS n’avaient que deux chapitres. Chaque classe du collège en a maintenant au moins quatre dans chacune des deux matières.
+  - Arts : arts plastiques 6e-5e (support, médium, outil, cadrage, point de vue, objet détourné, in situ), éducation musicale de la 6e à la 3e (timbre, tempo, nuances, ostinato, canon, formes, familles d’instruments, voix), histoire des arts 5e-4e (roman, gothique, Renaissance, baroque, classicisme, romantisme, réalisme, impressionnisme, présenter une œuvre).
+  - EPS de la 6e à la 3e : savoir nager et pleine nature (ASNS, nages, course d’orientation, escalade et assurage), gymnastique, acrosport, danse et cirque, sports de raquette et de combat (badminton, tennis de table, judo et son code moral).
+- Chaque question a ses trois pièges, chacun avec sa vanne propre (aucune vanne réduite à « Non. »), et une explication d’au moins 40 caractères.
+- **Une fiche de cours par chapitre** (l’essentiel, un exemple en 4 étapes, la méthode, les pièges, une vanne de Plumo), en français et en anglais.
+- **Traductions** : les 120 questions et les noms des chapitres en anglais, espagnol, allemand, italien et portugais (du Portugal). Anglais, espagnol et allemand chargés au démarrage, italien et portugais à la demande.
+- Tests : un test v10.98 (niveaux, banques, fiches, 5 langues, au moins 4 chapitres par classe) ; comptes des tests v10.35 et v10.37 mis à jour.
+
+## Version 10.97 — « Vérifier la note » : panne de l’IA expliquée et mieux évitée
+
+- **Réponse coupée** : sur une copie longue (histoire-géo, plusieurs pages), la réponse de l’IA pouvait dépasser la longueur permise ; le JSON arrivait coupé et l’élève voyait « code 502 · ia_indisponible ». La réponse peut maintenant être deux fois plus longue (16 000 jetons) et, si elle est encore coupée, le serveur redemande aussitôt une version courte.
+- **Pannes passagères** : délai dépassé, IA surchargée (429, 500, 502, 503, 529) → une seule nouvelle tentative, deux secondes plus tard. Un refus net (clé, modèle, requête) n’est pas répété.
+- **Raison visible** : toutes les fonctions d’IA (vérification, contrôles, leçons, devoirs, copies, corrections, vannes, orientation) renvoient avec « ia_indisponible » un « detail » sans aucun secret : `delai_ou_reseau`, `reponse_trop_longue`, `reponse_vide`, `reponse_illisible`, ou `http <code> <type> <message>` tel que l’API le donne (nettoyé). Il s’affiche après le code d’erreur et part aussi dans le journal d’erreurs PHP avec le nom du modèle.
+- Si l’IA a mis trop de temps, l’élève lit un conseil concret : réessayer avec moins de pages à la fois. Les plumes restent rendues à chaque échec.
+- Tests : 4 vérifications serveur de plus (réponse coupée puis version courte, surcharge puis réussite, refus non répété avec détail nettoyé, détail d’une réponse illisible) et un test d’affichage.
+
+## Version 10.96 — Grandes écoles dans les 5 langues
+
+- **800 questions traduites** : les 8 chapitres de la matière 🏛️ Grandes écoles (160 questions) en anglais, espagnol, allemand, italien et portugais (du Portugal), dans le même ordre que les banques françaises. Les vannes sont relues par le juge.
+- Les noms officiels d’établissements, de concours et de diplômes restent en français (École polytechnique, Université Paris-Saclay, licence portail santé…) : ce sont eux que l’élève retrouvera sur les sites officiels.
+- **Les 8 fiches de cours** de la matière existent aussi en anglais.
+- Fiche de physique : la démonstration de la vitesse de la lumière est remise dans l’ordre logique (rotationnel de Maxwell-Faraday, puis identité vectorielle et Maxwell-Ampère).
+- Comme les autres traductions italiennes et portugaises, elles se chargent seulement quand l’interface passe dans l’une de ces langues.
+
+## Version 10.95 — Relecture de toutes les matières, niveau mathématicien étoffé
+
+Après relecture des écrans de toutes les matières (250 couples matière × classe), corrections et ajouts :
+- **Chapitres « Par thème » quasi vides masqués** : un chapitre « Par thème » n’apparaît plus dans une classe que s’il y a au moins 10 questions de cette classe (au lieu de 4). Une trentaine de doublons de 4 à 9 questions disparaissent en physique-chimie, histoire et SVT. Aucune question supprimée : elles restent dans leurs chapitres d’origine.
+- **Chapitres de 1re retirés de la terminale** : SES « Marchés, monnaie, socialisation », HGGSP « Puissance, frontières, ONU », HLP « Les pouvoirs de la parole, les représentations du monde » et ST2S « Physique-chimie pour la santé » (spécialité de 1re seulement) restent en 1re.
+- **Lien vers la spécialité** : en 1re et en terminale, l’écran de physique-chimie et celui de SVT proposent d’ouvrir la spécialité, qui contient le programme complet de la classe.
+- **Niveau mathématicien étoffé** : 6 chapitres de plus (120 questions), chacun avec sa fiche de cours en français et en anglais. En 1re et au-delà : inégalités et majorations ; polynômes ; géométrie (produit scalaire, droites, cercles, espace). En terminale et dans le supérieur : dénombrement ; intégration ; matrices et chaînes de Markov. La 1re passe de 1 à 4 chapitres, la terminale et le supérieur de 5 à 11.
+- **ST2S, physique-chimie pour la santé** : de 9 à 20 questions (concentrations, dilutions, doses, pH, sérum physiologique, échographie, rayons X).
+- Tout est traduit dans les 5 langues de l’interface (131 questions par langue) ; l’italien et le portugais se chargent à la demande.
+
 ## Version 10.94 — Espace grandes écoles
 
 - **Nouvelle matière 🏛️ Grandes écoles** (terminale et supérieur) : 8 chapitres de 20 questions, chacun avec sa fiche de cours.

@@ -2299,3 +2299,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .fig-svg .fig-vecteur + .fig-fleche{ fill:#c0392b; }
 @media (prefers-reduced-motion:no-preference){ .fig-exo{ animation:fig-entree .25s ease-out; } }
 @keyframes fig-entree{ from{ opacity:0; transform:translateY(4px); } to{ opacity:1; transform:none; } }
+/* v11.0 : section internationale — épreuves, coefficients, calculateur, admission */
+.si-table{ width:100%; border-collapse:collapse; margin:.5em 0; }
+.si-table th, .si-table td{ border:1px solid rgba(127,127,127,.35); padding:.35em .5em; text-align:left; }
+.si-table td{ text-align:center; }
+.si-coefs input{ width:5.5em; font:inherit; }
+.si-calendrier li.passe{ opacity:.6; }
+.si-dossier{ list-style:none; padding-left:0; }
