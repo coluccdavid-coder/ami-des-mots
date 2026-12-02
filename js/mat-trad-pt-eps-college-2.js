@@ -1,4 +1,4 @@
-// Ami des mots — v12.6 : traductions (pt) des 6 nouveaux chapitres d’arts du collège (js/mat-eps-college-2.js), 120 questions.
+// Ami des mots — v12.6 : traductions (pt) des 6 nouveaux chapitres d’EPS du collège (js/mat-eps-college-2.js), 120 questions.
 // Même ordre que les banques françaises. Généré par outils-tr/t41/build.js ; chargé à la demande par js/charge-langues.js.
 (function(){
   'use strict';

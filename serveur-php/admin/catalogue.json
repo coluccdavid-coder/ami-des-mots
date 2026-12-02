@@ -2018,6 +2018,54 @@
     ]
    ],
    [
+    "c2-idioms",
+    "C2 · Idioms et proverbes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "c2-phrasal",
+    "C2 · Phrasal verbs et collocations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "c2-grammaire",
+    "C2 · Grammaire avancée : inversion, subjonctif, clivées",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "c2-nuances",
+    "C2 · Nuances, faux amis et registre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "c2-transformations",
+    "C2 · Formation des mots et transformations (C2 Proficiency)",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "c2-rhetorique",
+    "C2 · Rhétorique, figures de style et analyse littéraire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ang-6e-compl",
     "Anglais 6e : articles, premiers prétérits, contes et légendes",
     [
@@ -2299,6 +2347,32 @@
     ]
    ],
    [
+    "es-c4-quotidien",
+    "Espagnol cycle 4 · La maison, les repas, les vêtements, les achats",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-c4-ville",
+    "Espagnol cycle 4 · La ville, les voyages, les transports, la météo",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-c4-communiquer",
+    "Espagnol 4e-3e · Questionner, raconter, donner son avis, l’accent tonique",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "es-2-vivre",
     "2nde · Vivre entre générations, le monde du travail, le village, le quartier, la ville",
     [
@@ -2445,6 +2519,32 @@
    [
     "de-gram",
     "Allemand 4e-3e : pluriels, prépositions, futur, prétérit, superlatif",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-c4-quotidien",
+    "Allemand cycle 4 · La maison, les repas, les vêtements, les achats",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-c4-ville",
+    "Allemand cycle 4 · La ville, les voyages, les transports, la météo",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-c4-communiquer",
+    "Allemand 4e-3e · Questionner, raconter, donner son avis, la prononciation",
     [
      "4e",
      "3e"

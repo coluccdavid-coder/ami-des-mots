@@ -23,11 +23,11 @@
     ],
     'Tle':[
       { id:'T1', mois:'septembre → novembre', themes:'Suites et limites, fonctions : limites, continuité, dérivation, convexité, espace',
-        chap:['T-recurrence', 'T-suites-limites', 'T-limites', 'T-tvi', 'T-derivees', 'T-convexite', 'T-exp-equations', 'T-espace'] },
+        chap:['T-recurrence', 'T-suites-limites', 'T-limites', 'T-tvi', 'T-derivees', 'T-convexite', 'T-exp-equations', 'T-espace', 'T-suites-comparaison'] },
       { id:'T2', mois:'décembre → mars', themes:'Logarithme, sinus et cosinus, dénombrement, loi binomiale, droites de l’espace',
-        chap:['T-logarithme', 'T-ln-equations', 'T-croissances-comparees', 'T-derivees-trigo', 'T-denombrement', 'T-binomiale', 'T-espace-parametrique'] },
+        chap:['T-logarithme', 'T-ln-equations', 'T-croissances-comparees', 'T-derivees-trigo', 'T-denombrement', 'T-binomiale', 'T-espace-parametrique', 'T-ln-derivee', 'T-kuplets', 'T-orthogonalite', 'T-plan-cartesien'] },
       { id:'T3', mois:'mars → juin', themes:'Primitives, calcul intégral, intégration par parties, équations différentielles, sommes de variables aléatoires (avant les épreuves de juin)',
-        chap:['T-primitives', 'T-primitives-exp', 'T-integrales', 'T-ipp', 'T-equa-diff', 'T-binomiale-esperance', 'T-grands-nombres'] }
+        chap:['T-primitives', 'T-primitives-exp', 'T-integrales', 'T-ipp', 'T-equa-diff', 'T-binomiale-esperance', 'T-grands-nombres', 'T-valeur-moyenne'] }
     ]
   };
   const N = 20, MINUTES = 40;
