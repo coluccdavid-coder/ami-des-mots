@@ -346,6 +346,16 @@
     ['Repère le centre et le signe de k.', 'Reporte la distance multipliée par |k|.'],
     ['Oublier l’effet du signe de k.'],
     'Plumo s’est appliqué une homothétie de rapport 2 en rêve. Au réveil, il était toujours de taille normale. 😴');
+  // v12.40 : triangles semblables (3e).
+  f('maths/3-semblables', 'Triangles semblables',
+    ['Deux triangles sont semblables s’ils ont la même forme : leurs angles sont égaux deux à deux.',
+     'Il suffit que deux angles soient égaux deux à deux (le troisième l’est alors aussi, car la somme fait 180°).',
+     'Dans des triangles semblables, les côtés homologues sont proportionnels : on passe de l’un à l’autre en multipliant par le rapport k.',
+     'Rapport k : les longueurs et les périmètres sont multipliés par k, les aires par k² ; k > 1 agrandissement, k < 1 réduction.'],
+    'ABC et DEF sont semblables (A ↔ D, B ↔ E, C ↔ F), AB = 4 cm, BC = 5 cm, DE = 10 cm. Calculer EF.', ['Côtés homologues : [AB] ↔ [DE] et [BC] ↔ [EF].', 'Rapport : k = DE ÷ AB = 10 ÷ 4 = 2,5.', 'EF = k × BC = 2,5 × 5 = 12,5 cm.'],
+    ['Associer les sommets dans le bon ordre pour repérer les côtés homologues.', 'Calculer le rapport avec deux côtés homologues connus.', 'Multiplier (ou diviser) par ce rapport.'],
+    ['Ajouter la même longueur au lieu de multiplier.', 'Diviser dans le mauvais sens (petit ÷ grand pour un agrandissement).', 'Oublier que les aires sont multipliées par k², pas par k.'],
+    'Plumo voulait un triangle deux fois plus grand : il a ajouté 2 cm à chaque côté. Résultat : un triangle tout tordu qui boude. 📐');
   // ═════════ NIVEAUX EXPERTS (v9.3) ═════════
   f('mathematicien/probabilites', 'Probabilités avancées',
     ['Bayes : P_B(A) = P_A(B) × P(A) / P(B). Indispensable pour les tests médicaux et les filtres.',
