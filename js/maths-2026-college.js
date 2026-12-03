@@ -75,6 +75,7 @@
     appQ:['f(x) = {f}. Le point P{p} appartient-il à la courbe de f ?', 'f(x) = {f}. Does the point P{p} lie on the graph of f?', 'f(x) = {f}. ¿Pertenece el punto P{p} a la gráfica de f?', 'f(x) = {f}. Liegt der Punkt P{p} auf dem Graphen von f?', 'f(x) = {f}. Il punto P{p} appartiene al grafico di f?', 'f(x) = {f}. O ponto P{p} pertence ao gráfico de f?'],
     appE:['f({x}) = {fx} : on compare avec l’ordonnée de P, {y}.', 'f({x}) = {fx}: compare it with the y-coordinate of P, {y}.', 'f({x}) = {fx}: se compara con la ordenada de P, {y}.', 'f({x}) = {fx}: man vergleicht mit der y-Koordinate von P, {y}.', 'f({x}) = {fx}: si confronta con l’ordinata di P, {y}.', 'f({x}) = {fx}: compara-se com a ordenada de P, {y}.'],
     oui:['Oui', 'Yes', 'Sí', 'Ja', 'Sì', 'Sim'], non:['Non', 'No', 'No', 'Nein', 'No', 'Não'],
+    savoir:['On ne peut pas savoir', 'It is impossible to tell', 'No se puede saber', 'Das kann man nicht wissen', 'Non si può sapere', 'Não se pode saber'],
     pyQ:['Qu’affiche ce programme Python ?', 'What does this Python program print?', '¿Qué muestra este programa en Python?', 'Was gibt dieses Python-Programm aus?', 'Che cosa stampa questo programma Python?', 'O que mostra este programa em Python?'],
     pyE:['range({a}, {b}) donne les entiers de {a} à {c} : on additionne ou on applique la fonction pas à pas.', 'range({a}, {b}) gives the whole numbers from {a} to {c}: add them or apply the function step by step.', 'range({a}, {b}) da los enteros de {a} a {c}: se suman o se aplica la función paso a paso.', 'range({a}, {b}) liefert die ganzen Zahlen von {a} bis {c}: man addiert sie oder wendet die Funktion Schritt für Schritt an.', 'range({a}, {b}) dà gli interi da {a} a {c}: si sommano o si applica la funzione passo per passo.', 'range({a}, {b}) dá os inteiros de {a} a {c}: somam-se ou aplica-se a função passo a passo.'],
     pyFE:['f({x}) = {k} × {x} + {b} = {r}.', 'f({x}) = {k} × {x} + {b} = {r}.', 'f({x}) = {k} × {x} + {b} = {r}.', 'f({x}) = {k} × {x} + {b} = {r}.', 'f({x}) = {k} × {x} + {b} = {r}.', 'f({x}) = {k} × {x} + {b} = {r}.']
@@ -141,7 +142,7 @@
   G['3-lecture-fonction'] = r => { const k = C(r, [-3, -2, -1, 2, 3, 4]), b = E(r, -7, 7) || 3, f = signe(k, b);
     return C(r, [() => Q(t('ordQ', { f }), P(0, b), [[P(b, 0), 'lecture-fonction'], [P(0, k), 'lecture-fonction'], [P(0, k + b), 'lecture-fonction']], t('ordE', { b:nb(b) })),
       () => { const x = E(r, -4, 4), fx = k * x + b, ok = r() < .5, y = ok ? fx : fx + C(r, [-2, -1, 1, 2]);
-        return Q(t('appQ', { f, p:P(x, y) }), ok ? t('oui') : t('non'), [[ok ? t('non') : t('oui'), 'lecture-fonction']], t('appE', { x:nb(x), fx:nb(fx), y:nb(y) })); }])(); };
+        return Q(t('appQ', { f, p:P(x, y) }), ok ? t('oui') : t('non'), [[ok ? t('non') : t('oui'), 'lecture-fonction'], [t('savoir'), 'lecture-fonction']], t('appE', { x:nb(x), fx:nb(fx), y:nb(y) })); }])(); };
   G['3-python'] = r => C(r, [() => { const a = E(r, 1, 3), c = E(r, 4, 8), s = (c * (c + 1) - (a - 1) * a) / 2;
       const code = 's = 0\nfor i in range(' + a + ', ' + (c + 1) + '):\n    s = s + i\nprint(s)';
       return Q(t('pyQ') + '\n' + code, nb(s), [[nb(s + c + 1), 'python-range'], [nb(s - c), 'python-range'], [nb(c), 'python-range']], t('pyE', { a, b:c + 1, c })); },

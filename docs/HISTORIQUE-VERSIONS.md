@@ -5,6 +5,67 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.25 — maths de 4e terminées : tous les chapitres ont 10 types d’exercices et 10 exemples corrigés
+
+- Pyramide et cône : base rectangulaire, cône en valeur exacte, hauteur à partir du volume, cône donné par son diamètre, cône = tiers du cylindre, pyramide et cube, cornet de glace en centilitres, base triangulaire, rayon et hauteur doublés (× 8).
+- Translations et rotations : translation qui transforme A en B, déplacement en abscisse, quart de tour horaire, symétrie centrale, symétries d’axes, transformation qui ne conserve pas les longueurs, angle d’une rotation, deux translations à la suite.
+- Racine carrée : √0,81, √(9 × 16), (√2)², côté d’un carré, valeur approchée, √(9 + 16) ≠ 3 + 4, x² = 16, carré parfait, comparer √35 et 6.
+- Notion de fonction : image, antécédent et image dans un tableau, programme de calcul, sens de f(5) = −5, x² + x, 12/x, point sur la courbe, expression d’un programme.
+- Algorithmique (blocs) : si… sinon, programme de calcul, remonter un programme, échange de variables, nombre de pas, angle pour un polygone régulier, « répéter jusqu’à », somme dans une boucle, doubler puis ajouter.
+- Nouvelles erreurs vannées (6 langues) : hauteur d’une pyramide, transformations qui conservent les longueurs, racine d’une somme, image et antécédent, programme de calcul, affectation, angle d’un polygone.
+- Correctif : un prénom accentué (« Inès ») était signalé comme du français dans la version anglaise ; il est remplacé par « Lina » (correctif déjà inclus dans le paquet v12.24).
+
+## Version 12.24 — maths de 4e : notation scientifique, vitesse, proportionnalité, moyenne pondérée, deux dés, étendue (10 types par chapitre)
+
+- Notation scientifique : petits nombres, écriture décimale, 45 × 10² et 0,5 × 10³ à normaliser, produit, quotient, comparer, distance Terre-Soleil, reconnaître une notation scientifique.
+- Vitesse : distance, durée en heures et minutes, km/h ↔ m/s, coureuse en minutes, qui va le plus vite, distance d’un orage, escargot.
+- Proportionnalité : prix, prix unitaire, tableau proportionnel ou non, recette, coefficient, pourcentage, carte, train, et le piège de la taille (pas proportionnelle à l’âge).
+- Moyenne pondérée : tableau d’effectifs, centres de classes, note manquante avec coefficients, pourcentages comme coefficients, poids d’un coefficient, mélange de cafés, vitesse moyenne pondérée par le temps, somme des coefficients.
+- Deux dés : double, somme ≥ 10, produit, somme la plus probable, au moins un 6, deux pièces, nombre d’issues, pièce et dé, somme exacte.
+- Étendue et médiane : ajout d’une valeur, comparer deux séries, plus grande valeur, températures négatives, médiane (impair, pair), effet d’une multiplication, tableau d’effectifs.
+- Les anciennes questions de vitesse, de quatrième proportionnelle et de moyenne pondérée proposent maintenant trois réponses au lieu de deux.
+- Nouvelles erreurs vannées (6 langues) : km/h et m/s, proportionnalité additive, tableau proportionnel, situation non proportionnelle, pourcentage, diviser par les coefficients, poids d’un coefficient, comptage des issues, « au moins un », étendue avec des négatifs.
+
+## Version 12.23 — maths de 4e : équations, développer, double distributivité, Pythagore, cosinus (10 types par chapitre)
+
+- Équations : x des deux côtés, avec parenthèses, x/k, « je pense à un nombre », tester une valeur, coefficient négatif, périmètre d’un rectangle, âges, solution décimale.
+- Développer : facteur négatif, x(x + a), −(x − a), deux parenthèses à réduire, soustraction d’une parenthèse, factoriser, réduire, calcul astucieux (7 × 99), aire d’un rectangle.
+- Double distributivité : (ax + b)(cx + d), (x + a)², (x + a)(x − a), 51 × 49, valeur pour un x donné, aire, coefficient de x, terme constant, réduction avec x².
+- Pythagore : hypoténuse arrondie, échelle contre un mur, diagonale d’un rectangle, d’un carré, d’un écran, valeur exacte (√13), quel côté est l’hypoténuse, distance dans un repère. Figures avec l’inconnue notée « ? ».
+- Réciproque de Pythagore : quel côté comparer, en quel sommet est l’angle droit, côtés décimaux, triangle non rectangle, menuisier, cadre rectangulaire, lequel est rectangle, AB² + BC². L’ancienne question propose aussi « On ne peut pas savoir ».
+- Cosinus : calculer cos(Â), l’hypoténuse, l’angle avec arccos, la bonne formule, l’angle à partir des côtés, valeur impossible, côté adjacent, rampe, cos(Ĉ).
+- Correctif : en anglais, les nombres décimaux des nouveaux exercices s’écrivent avec un point (1.05, 4.5 cm).
+- Nouvelles erreurs vannées (6 langues) : membres d’une équation, tester une valeur, signe en développant, « − » devant une parenthèse, x × x, double produit, hypoténuse, plus grand côté.
+
+## Version 12.22 — maths de 4e : relatifs, fractions, puissances (10 types d’exercices par chapitre)
+
+- Produits de relatifs : trois facteurs, signe d’un long produit, (−a)², −a², parenthèses, priorités, facteur nul, facteur manquant, (−a)³.
+- Quotients de relatifs : quotient en écriture fractionnaire, produit puis quotient, inverse d’un négatif, moyenne de températures, quotient décimal, parenthèse puis quotient, signe d’un quotient, dividende manquant, division par 0 (impossible).
+- Produits de fractions : simplifier, entier × fraction, fraction d’une quantité, fraction d’une fraction, fraction négative, carré d’une fraction, produit qui donne un entier, problème (les 3/4 des 2/5), produit en chaîne.
+- Quotients de fractions : entier ÷ fraction, fraction ÷ entier, inverse d’une fraction, fraction de fractions, bouteilles, quotient négatif, priorités, équation x × a/b = c/d, diviser par 1/n.
+- Puissances : produit, quotient, puissance de puissance, a⁰, (−1)^n, exposant négatif, comparer 2^5 et 5^2, même exposant, somme de puissances.
+- Puissances de 10 : écriture décimale, 0,001 = 10^−3, décaler la virgule (× et ÷), puissance de puissance, calcul combiné, préfixes (km, mm, µm, nm…), fraction, ordre de grandeur.
+- Nouvelles erreurs vannées (6 langues) : signes, carré d’un négatif, produit nul, division par 0, entier × fraction, inverse et opposé, puissance de puissance, puissance 0, somme de puissances, préfixes, ordre de grandeur.
+
+## Version 12.21 — maths de 3e terminées : tous les chapitres ont 10 types d’exercices et 10 exemples corrigés
+
+- Se repérer sur la Terre : équateur, pôle Nord, écart de longitude (même côté ou de part et d’autre de Greenwich), distance le long d’un méridien, décalage horaire (15° par heure), lire la latitude, antipode, longueur de l’équateur.
+- Sections de solides : cylindre (parallèle à la base, parallèle à l’axe, par l’axe), cube, cône par le sommet, pyramide réduite, aire d’une section de pavé, de cône et de pyramide à mi-hauteur.
+- Grandeurs composées : vitesse moyenne, distance avec des minutes, durée en heures et minutes, km/h en m/s, débit, temps de remplissage, masse volumique, énergie en kWh, vitesse moyenne d’un aller-retour.
+- Lecture de fonctions : image, point sur l’axe des abscisses, sens de variation, droite passant par l’origine, intersection de deux droites, signe, droites parallèles, point sur la courbe de x², image par x² + b. La question « le point appartient-il à la courbe ? » propose aussi « On ne peut pas savoir ».
+- Python : affectations successives, range(n), dernier nombre de range(a, b), if/else, boucle while, %, //, fonction à deux paramètres, **.
+- Nouvelles erreurs vannées (6 langues) : distance sur un méridien, décalage horaire, latitude/longitude, minutes et heures, heures décimales, watts et kilowatts, vitesse moyenne, droite par l’origine, intersection, droites parallèles, ordre des instructions, if/else, boucle while, opérateurs Python, fonctions Python.
+
+## Version 12.20 — maths de 3e : inéquations, antécédents, agrandissement, sphère, homothétie
+
+- Inéquations : coefficient positif, coefficient négatif (le sens change), tester une valeur, x des deux côtés, plus grand entier solution, budget (nombre de séances), comparer deux tarifs, x/k, −x.
+- Fonctions affines et antécédents : image, antécédent par une fonction linéaire, calcul de b, expression à partir de deux points, lecture d’un tableau, fonction linéaire et proportionnalité, antécédents par la fonction carré, taxi, coefficient d’une hausse ou d’une baisse.
+- Agrandissement et réduction : longueurs, aires (k²), volumes (k³), trouver k, k à partir des aires ou des volumes, maquette à l’échelle, section d’un cône, réduction ou agrandissement ?
+- Sphère et boule : volume à partir du diamètre, aire arrondie, grand cercle, section à une distance du centre (Pythagore), demi-boule, volume en litres, boule dans un cube, sphère ou boule ?, rayon à partir de l’aire. Petites figures.
+- Homothétie : aire de l’image, position pour un rapport négatif, trouver le rapport, coordonnées, distance OA’, rapport −1 = symétrie centrale, réduction ou agrandissement, angles conservés, périmètre.
+- Correctif v12.19 : en anglais, « 0,36 » s’écrit maintenant « 0.36 » (virgule décimale de chaque langue dans les exercices de fractions et de probabilités).
+- Nouvelles erreurs vannées (6 langues) : inégalité stricte, arrondi d’un nombre entier, tester une valeur, x/k, ordonnée à l’origine, antécédents de la fonction carré, linéaire = proportionnel, sens du rapport, racine du coefficient, réduction/agrandissement, échelle d’une maquette, section d’une sphère, sphère ou boule, signe du rapport, rapport −1, angles conservés.
+
 ## Version 12.19 — maths de 3e : pourcentages, statistiques, probabilités, fractions, notation scientifique
 
 - Pourcentages et évolutions : coefficient d’une baisse, nouveau prix, évolution à partir d’un coefficient (hausse et baisse), évolution entre deux valeurs, prix initial, évolutions successives, pourcentage pour revenir au départ, croissance d’une population sur deux ans.
