@@ -199,3 +199,19 @@ CREATE TABLE IF NOT EXISTS ami_paiements (
   maj DATETIME NOT NULL,
   KEY code (code)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v12.28 : 🧪 Atelier IA du coin admin (demandes de chapitres ; le résultat va dans ami_veille, à valider).
+CREATE TABLE IF NOT EXISTS ami_atelier (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  matiere VARCHAR(32) NOT NULL,
+  classe VARCHAR(10) NOT NULL,
+  sujet VARCHAR(300) NOT NULL,
+  nb INT NOT NULL DEFAULT 20,
+  web TINYINT NOT NULL DEFAULT 1,
+  statut VARCHAR(20) NOT NULL DEFAULT 'en_attente',
+  detail VARCHAR(255) NOT NULL DEFAULT '',
+  veille_id INT NULL,
+  cree DATETIME NOT NULL,
+  fait DATETIME NULL,
+  KEY statut (statut)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

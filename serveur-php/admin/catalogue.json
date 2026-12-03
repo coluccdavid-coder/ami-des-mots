@@ -552,6 +552,20 @@
     [
      "1re"
     ]
+   ],
+   [
+    "fr1-figures-textes",
+    "1re · figures de style : reconnaître et interpréter dans les textes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-mini-commentaire",
+    "1re · le mini-commentaire : repérer, citer, interpréter, rédiger",
+    [
+     "1re"
+    ]
    ]
   ],
   "histoire": [
@@ -850,6 +864,20 @@
     "Histoire 3e : la France depuis 1945 et la Ve République",
     [
      "3e"
+    ]
+   ],
+   [
+    "geo1-metropolisation",
+    "1re · géographie : la métropolisation, un processus mondial et inégal",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "geo1-croquis-lyon",
+    "1re · géographie : croquis, schéma et oral — Lyon et le quartier de la Confluence",
+    [
+     "1re"
     ]
    ],
    [
@@ -2149,6 +2177,30 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "news-vocab",
+    "1re · flash test : le vocabulaire de l’information et des médias",
+    [
+     "2nde",
+     "1re"
+    ]
+   ],
+   [
+    "news-report",
+    "1re · écrire un news report et une breaking news",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "compte-rendu-co",
+    "1re · compréhension de l’oral : écouter et rédiger un compte rendu",
+    [
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "philo": [
@@ -2837,6 +2889,20 @@
    [
     "ses1-risques-entreprise",
     "1re · Assurance, protection sociale et gouvernance des entreprises",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-calculs-marche",
+    "1re · calculs : coûts, recette, profit, offre, demande, équilibre et surplus",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-methode-ec",
+    "1re · méthode : EC1, EC2, EC3 (épreuve composée) et lecture de données",
     [
      "1re"
     ]
@@ -3570,6 +3636,27 @@
     "Tle · le bac de SVT 2027 : l’écrit, l’ECE et la méthode",
     [
      "Tle"
+    ]
+   ],
+   [
+    "svt1-inflammation",
+    "1re · la réaction inflammatoire, la phagocytose et les anti-inflammatoires",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-tp-enzymes",
+    "1re · TP enzymes : amylase, réactifs, témoins et résultats",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-tp-methodes",
+    "1re · TP : microscope, mesures (Mesurim), molécules (Libmol) et stratégie",
+    [
+     "1re"
     ]
    ]
   ],
@@ -5188,6 +5275,34 @@
     ]
    ],
    [
+    "algebre-lineaire",
+    "Algèbre linéaire : espaces vectoriels, rang, diagonalisation",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "series",
+    "Séries numériques et séries entières",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "equations-differentielles",
+    "Équations différentielles",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "structures-algebriques",
+    "Groupes, anneaux, corps et cryptographie (RSA)",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "analyse",
     "Suites, limites et analyse",
     [
@@ -6190,6 +6305,13 @@
     "Tle · Modèles démographiques et intelligence artificielle",
     [
      "Tle"
+    ]
+   ],
+   [
+    "es1-frise-echelles",
+    "1re · L’âge de la Terre : frise, échelles et ordres de grandeur",
+    [
+     "1re"
     ]
    ]
   ],

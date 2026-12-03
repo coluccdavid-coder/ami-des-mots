@@ -33,14 +33,27 @@
       if(window.JUGE && !window.JUGE.juger(y[1]).ok) return false; }
     return true;
   }
+  // v12.28 : leçon rédigée par l'Atelier IA (validée dans le coin admin) : seulement des textes courts, aux champs attendus.
+  const liste = (x, n, m) => Array.isArray(x) ? x.filter(y => typeof y === 'string' && y.trim()).slice(0, n).map(y => y.slice(0, m)) : [];
+  function ficheOk(f){
+    if(!f || typeof f !== 'object') return null;
+    const e = f.exemple && typeof f.exemple === 'object' ? f.exemple : {};
+    const r = { titre:s(f.titre, 100), essentiel:liste(f.essentiel, 10, 400), exemple:{ enonce:s(e.enonce, 400), etapes:liste(e.etapes, 10, 300) }, methode:liste(f.methode, 8, 300), pieges:liste(f.pieges, 8, 300), vanne:s(f.vanne, 200) };
+    return r.titre && r.essentiel.length >= 2 ? r : null;
+  }
   function ajouterContenus(c){
     const MT = window.MATIERES; let n = 0; if(!MT || !c || typeof c !== 'object') return 0;
     for(const mat of Object.keys(c)){ const m = MT.trouver(mat); if(!m || !c[mat] || typeof c[mat] !== 'object') continue;
       for(const id of Object.keys(c[mat])){ const x = c[mat][id];
-        if(!/^v-[a-z0-9-]{1,60}$/.test(id) || !x || !MT.NIVEAUX.includes(x.classe) || m.chapitres.some(ch => ch.id === id) || !Array.isArray(x.banque)) continue;
+        // v12.28 : l'Atelier IA publie aussi au niveau « Sup » et « expert » (chapitres des niveaux experts).
+        const niv = MT.NIVEAUX.includes(x.classe) ? [x.classe] : x.classe === 'Sup' ? ['Sup'] : x.classe === 'expert' ? ['1re', 'Tle', 'Sup'] : null;
+        if(!/^v-[a-z0-9-]{1,60}$/.test(id) || !x || !niv || m.chapitres.some(ch => ch.id === id) || !Array.isArray(x.banque)) continue;
         const banque = x.banque.filter(questionOk).slice(0, 40).map(q => [q[0], q[1], q[2].map(y => [y[0], y[1]]), q[3]]);
         if(banque.length < 10) continue;
-        m.chapitres.push({ id, nom:'🆕 ' + s(x.nom, 80), dom:'Programme officiel (mise à jour)', niv:[x.classe], banque, veille:{ source:lienOk(x.source) ? x.source : '', maj:s(x.maj, 10) } }); n++; } }
+        const atelier = x.atelier === 1, sources = atelier && Array.isArray(x.sources) ? x.sources.filter(y => y && lienOk(y.url)).slice(0, 15).map(y => ({ titre:s(y.titre, 120) || s(y.url, 120), url:y.url })) : [];
+        m.chapitres.push({ id, nom:(atelier ? '🧪 ' : '🆕 ') + s(x.nom, 80), dom:atelier ? 'Atelier : nouveaux chapitres' : 'Programme officiel (mise à jour)', niv, banque,
+          veille:{ source:lienOk(x.source) ? x.source : '', maj:s(x.maj, 10), sources } }); n++;
+        const f = atelier ? ficheOk(x.fiche) : null; if(f && window.AMI_COURS && typeof window.AMI_COURS.ajouter === 'function') window.AMI_COURS.ajouter(mat + '/' + id, f); } }
     return n;
   }
   function adopterExamens(e){ examens = e && typeof e === 'object' && !Array.isArray(e) ? e : {}; }

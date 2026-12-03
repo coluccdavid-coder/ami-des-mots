@@ -21,12 +21,29 @@ infos.push('Fonctions masquées par la configuration (rien n’est supprimé) : 
 infos.push('Ouverture : ' + (C.OUVRIR_MATIERES ? 'sur la table des matières' : 'sur l’accueil des jeux'));
 infos.push('→ Captures d’écran, fiche de boutique et textes de présentation doivent montrer exactement cela.');
 
-// 3. Mineurs et IA : l'aide aux devoirs n'envoie rien sans l'accord d'un parent (appli + serveur).
-const dev = lire('js/mod-devoirs.js'), php = lire('serveur-php/devoirs.php');
-if(!/devoirsAccord/.test(dev) || !/ami_exiger_accord_parent\(\$d\)/.test(php) || !/statut'\) === 'actif'|=== 'actif'/.test(lire('serveur-php/lib.php'))) bloquants.push('Aide aux devoirs : l’accord parental n’est pas exigé à la fois dans l’appli et sur le serveur.');
-else infos.push('Aide aux devoirs par IA : seulement avec l’accord d’un parent (Espace parents), confirmé par e-mail et vérifié par le serveur (v10.52).');
-// v10.60 : toutes les fonctions qui envoient le travail ou les photos de l'enfant à l'IA exigent l'accord vérifié par le serveur.
-for(const f of ['copie', 'controle', 'verif-controle', 'lecon-photo']) if(!/ami_exiger_accord_parent\(\$d\)/.test(lire('serveur-php/' + f + '.php'))) bloquants.push('serveur-php/' + f + '.php : l’accord parental n’est pas vérifié par le serveur.');
+// 3. Mineurs et IA (v12.30, audit) : on vérifie les RÉGLAGES EFFECTIFS et le code qui décide, pas seulement des noms.
+//    a) l'appli : ACCORD_PARENT doit valoir true ; avec un serveur, seul l'état « actif » renvoyé par le serveur compte ;
+//    b) le serveur : ami_exiger_accord_parent() refuse sans accord « actif », et aucun réglage ne peut la couper ;
+//    c) chaque point d'entrée qui envoie le travail ou un texte libre de l'enfant à l'IA l'appelle, AVANT l'appel à l'IA ;
+//    d) le test de comportement (tests/accord-ia.test.js : vrai serveur PHP, vraies requêtes) existe et fait partie de npm test.
+{
+  const avant = bloquants.length, lib = lire('serveur-php/lib.php'), dev = lire('js/mod-devoirs.js');
+  const a = lib.indexOf('function ami_exiger_accord_parent'), fn = a < 0 ? '' : lib.slice(a, lib.indexOf('\n}', a));
+  if(C.ACCORD_PARENT !== true) bloquants.push('js/config-site.js : ACCORD_PARENT doit valoir true (l’IA ne doit recevoir le travail d’un enfant qu’avec l’accord d’un parent).');
+  if(!/avecAccordServeur\(\) \? statut\(\) === 'actif'/.test(dev)) bloquants.push('js/mod-devoirs.js : avec un serveur, l’accord affiché doit venir du serveur (statut « actif »), pas d’un booléen local.');
+  if(!fn || /accord_parent_obligatoire|\breturn;/.test(fn) || !/ami_accord_parent_ok\(/.test(fn) || !/'accord_parent'\], 403/.test(fn))
+    bloquants.push('serveur-php/lib.php : ami_exiger_accord_parent() doit refuser (403) sans accord confirmé, sans aucun réglage qui la coupe.');
+  if(!/=== 'actif'/.test(lib)) bloquants.push('serveur-php/lib.php : seul un accord au statut « actif » (confirmé par e-mail) doit compter.');
+  const appel = { devoirs:'ami_exiger_accord_parent($d)', correction:'ami_exiger_accord_parent($d)', copie:'ami_exiger_accord_parent($d)', controle:'ami_exiger_accord_parent($d)',
+    'verif-controle':'ami_exiger_accord_parent($d)', 'lecon-photo':'ami_exiger_accord_parent($d)', lecon:'ami_exiger_accord_si_texte($d, $question)', orientation:'ami_exiger_accord_si_texte($d, $question)' };
+  for(const [f, g] of Object.entries(appel)){ const s = lire('serveur-php/' + f + '.php'), i = s.indexOf(g), k = s.indexOf('ami_claude(');
+    if(i < 0 || k < 0 || i > k) bloquants.push('serveur-php/' + f + '.php : ' + g + ' doit être appelé avant l’appel à l’IA.'); }
+  const pkg = JSON.parse(lire('package.json'));
+  if(!fs.existsSync(path.join(ICI, 'tests/accord-ia.test.js')) || !/tests\/accord-ia\.test\.js/.test(pkg.scripts.test || ''))
+    bloquants.push('tests/accord-ia.test.js (refus réel sans accord, sur un vrai serveur PHP) doit exister et faire partie de npm test.');
+  if(bloquants.length === avant) infos.push('Mineurs et IA : devoirs, copies, contrôles, photos, correction de texte et questions libres ne partent à l’IA qu’avec l’accord d’un parent confirmé par e-mail et vérifié par le serveur (v12.30). Preuve : npm test (tests/accord-ia.test.js).');
+}
+infos.push('⚠️ Ce script lit le dépôt, pas le serveur en ligne : après déploiement, ouvre https://<ton-site>/serveur/etat.php et vérifie « accord_parent_obligatoire »: true.');
 if(/Durée de conservation chez Anthropic : à vérifier/.test(legal)) bloquants.push('Durée de conservation des devoirs chez le fournisseur d’IA : à vérifier dans le contrat et à écrire dans legal.html avant d’allumer l’aide par IA.');
 
 // 4. Ce que ce script ne peut pas vérifier : à faire à la main.

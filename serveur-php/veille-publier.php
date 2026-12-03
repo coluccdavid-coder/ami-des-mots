@@ -88,9 +88,9 @@ function veille_liste($l, int $n, int $max): array { return array_values(array_f
 
 // Questions rédigées par l'IA pour un nouveau chapitre : format strict, rien d'autre.
 // Les vannes sont aussi relues dans le jeu par le juge de Plumo avant d'être montrées.
-function veille_nettoyer_questions(array $src, array $p, string $nom): ?array {
+function veille_nettoyer_questions(array $src, array $p, string $nom, int $max = 20): ?array {
   $t = 'veille_txt'; $q = [];
-  foreach (array_slice(is_array($p['questions'] ?? null) ? $p['questions'] : [], 0, 20) as $x) {
+  foreach (array_slice(is_array($p['questions'] ?? null) ? $p['questions'] : [], 0, max(10, min(40, $max))) as $x) {
     $e = $t($x['q'] ?? '', 240); $b = $t($x['bon'] ?? '', 120); $r = $t($x['regle'] ?? '', 240);
     if ($e === '' || $b === '' || $r === '' || !is_array($x['faux'] ?? null)) continue;
     $f = []; $vus = [mb_strtolower($b) => 1];
@@ -144,8 +144,9 @@ function publier(PDO $db, array $p): void {
   } elseif ($sorte === 'questions' && $sys === 'fr') {
     // Nouveau chapitre du programme, avec ses questions : le jeu l'ajoute à la matière, dans la classe indiquée.
     $cur = veille_lire($db, 'contenus');
-    $id = 'v-' . substr(preg_replace('/[^a-z0-9]+/', '-', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $p['nom']) ?: 'chapitre')), 0, 30) . '-' . strtolower($p['classe']);
-    $cur[$mat][trim($id, '-')] = ['nom' => $p['nom'], 'classe' => $p['classe'], 'banque' => $p['questions'], 'source' => $p['source'], 'maj' => $quand];
+    $id = 'v-' . substr(preg_replace('/[^a-z0-9]+/', '-', strtolower(iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $p['nom']) ?: 'chapitre')), 0, 30) . '-' . strtolower($p['classe']) . (isset($p['atelier']) ? '-a' . (int) $p['atelier'] : '');
+    $cur[$mat][trim($id, '-')] = ['nom' => $p['nom'], 'classe' => $p['classe'], 'banque' => $p['questions'], 'source' => $p['source'], 'maj' => $quand]
+      + (isset($p['atelier']) ? ['fiche' => $p['fiche'] ?? null, 'sources' => $p['sources'] ?? [], 'atelier' => 1] : []);   // v12.28 : chapitre de l'Atelier IA (leçon + sources)
     veille_ecrire($db, 'contenus', $cur);
   }
 }

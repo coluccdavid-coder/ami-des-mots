@@ -21,7 +21,7 @@ Coût : surveiller la console Anthropic les premières semaines ; y fixer une li
 ## Plumes magiques (v5.99)
 Allumées dans l'admin, chaque vanne écrite par l'IA coûte une plume (le tri du Clash libre aussi). Quota mensuel inclus dans Plus, packs en vente (Stripe, Google Play, App Store). Sans plumes, Plumo reprend ses vannes. Mise en route : procédure privée de l’administrateur.
 
-**v10.61 : accord parental désactivé par défaut.** L'élève a la réponse de l'IA tout de suite (devoirs, copies, contrôles, photos de leçon, vérification de note). Pour remettre l'accord vérifié par e-mail : `ACCORD_PARENT:true` dans `js/config-site.js` **et** `'accord_parent_obligatoire' => true` dans la config du serveur.
+**v12.30 (audit) : accord parental de nouveau obligatoire, et vérifié par le serveur.** Le travail ou un texte libre de l'enfant (devoirs, copies, contrôles, photos de leçon, vérification de note, correction de texte, question sur une leçon, question d'orientation) ne part à l'IA qu'avec l'accord d'un parent confirmé par e-mail (statut « actif » gardé par le serveur). Aucun réglage du serveur ne coupe cette vérification (l'ancien `'accord_parent_obligatoire'` est ignoré). Le serveur doit pouvoir envoyer des e-mails (`mail_expediteur` dans config-ami.php). Preuve : `tests/accord-ia.test.js` (vrai serveur PHP, refus 403 sans accord, avant tout appel à l'IA). Ce qui ne contient rien de l'enfant (réexpliquer un chapitre, vannes, conseil sur un profil choisi dans des listes) reste ouvert.
 
 ## Quand l’IA ne répond pas (v10.97)
 

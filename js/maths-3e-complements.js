@@ -160,7 +160,7 @@
     r => { const m = S(r, -4, 4); let p = S(r, -7, 7); while(p === m || p === -m) p = S(r, -7, 7); const x1 = S(r, -4, 2), x2 = x1 + E(r, 1, 3), y1 = m * x1 + p, y2 = m * x2 + p, f = poly([m, p]);
       return Q(t('exprQ', { x1:nb(x1), y1:nb(y1), x2:nb(x2), y2:nb(y2) }), 'f(x) = ' + f, sans([['f(x) = ' + poly([p, m]), 'ordonnee-origine'], ['f(x) = ' + poly([m, -p]), 'ordonnee-origine'], ['f(x) = ' + poly([m, y1]), 'ordonnee-origine']], 'f(x) = ' + f), t('exprE', { y2:nb(y2), y1p:pn(y1), x2:nb(x2), x1p:pn(x1), a:nb(m), y1:nb(y1), b:nb(p), f })); },
     r => { const a = S(r, -4, 4), b = S(r, -6, 6), xs = [-2, 0, 2, 4, 6], ys = xs.map(x => a * x + b), i = E(r, 0, 4), y = ys[i];
-      return Q(t('tabQ', { xs:xs.map(nb).join(' ; '), ys:ys.map(nb).join(' ; '), y:nb(y) }), nb(xs[i]), sans([[nb(a * y + b), 'antecedent-image'], [nb(xs[(i + 1) % 5]), 'antecedent-image'], [nb(y), 'antecedent-image']], nb(xs[i])), t('tabE', { y:nb(y), r:nb(xs[i]) })); },
+      return Q(t('tabQ', { xs:xs.map(x => nb(x)).join(' ; '), ys:ys.map(x => nb(x)).join(' ; '), y:nb(y) }), nb(xs[i]), sans([[nb(a * y + b), 'antecedent-image'], [nb(xs[(i + 1) % 5]), 'antecedent-image'], [nb(y), 'antecedent-image']], nb(xs[i])), t('tabE', { y:nb(y), r:nb(xs[i]) })); },
     r => { const k = C(r, [1.5, 2.5, 3, 4, 0.5]), x1 = 2 * E(r, 2, 6), x2 = x1 + 2 * E(r, 1, 3), y1 = k * x1;
       return Q(t('linQ', { x1, y1:nb(y1), x2 }), nb(k * x2), sans([[nb(y1 + x2 - x1), 'lineaire-ajout'], [nb(y1 * x2), 'lineaire-ajout'], [nb(x2 + k), 'lineaire-ajout']], nb(k * x2)), t('linE', { y1:nb(y1), x1, k:nb(k), x2, r:nb(k * x2) })); },
     r => { const n = E(r, 2, 12), y = n * n;

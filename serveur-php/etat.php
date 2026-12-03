@@ -17,7 +17,7 @@ $r = [
   'mbstring' => function_exists('mb_substr'),
   'openssl' => function_exists('openssl_sign'),
   'origines' => count((array) ($cfg['origines'] ?? [])),
-  'accord_parent_obligatoire' => !empty($cfg['accord_parent_obligatoire']),
+  'accord_parent_obligatoire' => true,   // v12.30 : toujours exigé (lib.php), quel que soit le réglage
   'limite_envoi' => ini_get('post_max_size'),
   'memoire' => ini_get('memory_limit'),
 ];

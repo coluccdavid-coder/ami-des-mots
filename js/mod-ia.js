@@ -13,6 +13,7 @@
     'Tes erreurs et les bonnes réponses :': ['Your mistakes and the right answers:', 'Tus errores y las respuestas correctas:', 'Deine Fehler und die richtigen Antworten:', 'I tuoi errori e le risposte giuste:', 'Os teus erros e as respostas certas:'],
     '✍️ Correction par Plumo': ['✍️ Plumo’s marking', '✍️ Corrección de Plumo', '✍️ Plumo korrigiert', '✍️ Correzione di Plumo', '✍️ Correção do Plumo'],
     'Un petit texte en anglais ou un paragraphe de dissertation, noté et corrigé': ['A short text in English or an essay paragraph, marked and corrected', 'Un textito en inglés o un párrafo de disertación, con nota y corregido', 'Ein kurzer englischer Text oder ein Aufsatzabsatz, benotet und korrigiert', 'Un breve testo in inglese o un paragrafo di tema, valutato e corretto', 'Um pequeno texto em inglês ou um parágrafo de dissertação, com nota e corrigido'],
+    'La correction par l’IA doit d’abord être autorisée par un parent (Espace parents).': ['AI marking must first be allowed by a parent (Parents’ area).', 'La corrección por la IA debe autorizarla antes un padre o una madre (Espacio de padres).', 'Die Korrektur durch die KI muss zuerst ein Elternteil erlauben (Elternbereich).', 'La correzione con l’IA deve prima essere autorizzata da un genitore (Area genitori).', 'A correção pela IA tem de ser autorizada primeiro por um pai ou uma mãe (Espaço dos pais).'],   // v12.30
     'La correction par l’IA arrive avec le serveur du jeu.': ['AI marking comes with the game server.', 'La corrección por IA llega con el servidor del juego.', 'Die KI-Korrektur kommt mit dem Spielserver.', 'La correzione con l’IA arriva con il server del gioco.', 'A correção pela IA chega com o servidor do jogo.'],
     'Type de texte': ['Kind of text', 'Tipo de texto', 'Textart', 'Tipo di testo', 'Tipo de texto'],
     'Texte en anglais': ['Text in English', 'Texto en inglés', 'Text auf Englisch', 'Testo in inglese', 'Texto em inglês'],
@@ -60,15 +61,18 @@
       '<p><label>' + tx('Consigne (facultatif)') + ' <input id="corr-consigne" maxlength="200"></label></p>' +
       '<p><label>' + tx('Ton texte (20 à 1 200 caractères)') + '<textarea id="corr-texte" rows="8" maxlength="1200"></textarea></label></p>' +
       '<p class="petit">' + tx('🔒 N’écris ni ton nom, ni ton adresse, ni rien de personnel : le texte part à l’IA pour être corrigé, puis il est oublié.') + '</p>' +
-      '<p><button class="gros" data-a="corriger">' + tx('✍️ Corriger') + '</button></p><div id="corr-resultat" role="status" aria-live="polite"></div></main>');
+      // v12.30 (audit) : le texte de l'élève ne part à l'IA qu'avec l'accord d'un parent vérifié par le serveur.
+      (window.AMI_ACCORD && AMI_ACCORD.ok() ? '<p><button class="gros" data-a="corriger">' + tx('✍️ Corriger') + '</button></p>'
+        : '<p class="petit corr-accord">' + tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents).') + '</p>') + '<div id="corr-resultat" role="status" aria-live="polite"></div></main>');
   }
   async function corriger(){
     const A = api(), esc = A.esc, z = document.getElementById('corr-resultat'), texte = String((document.getElementById('corr-texte') || {}).value || '').trim();
     if(texte.length < 20){ if(z) z.textContent = tx('Ton texte est trop court.'); return; }
+    if(!(window.AMI_ACCORD && AMI_ACCORD.ok())){ if(z) z.textContent = tx('La correction par l’IA doit d’abord être autorisée par un parent (Espace parents).'); return; }
     if(z) z.innerHTML = '<p class="aide">' + tx('⏳ Plumo sort son stylo rouge…') + '</p>';
-    const r = await M.envoyer('correction.php', Object.assign({ sorte:(document.getElementById('corr-sorte') || {}).value, consigne:(document.getElementById('corr-consigne') || {}).value || '', texte, niveau:A.etatMatieres().niveau, langue:A.base().ui }, A.codePlumes()));
+    const r = await M.envoyer('correction.php', Object.assign({ sorte:(document.getElementById('corr-sorte') || {}).value, consigne:(document.getElementById('corr-consigne') || {}).value || '', texte, niveau:A.etatMatieres().niveau, langue:A.base().ui }, AMI_ACCORD.corps(), A.codePlumes()));
     if(!z || !document.body.contains(z)) return;
-    if(!r.ok || !r.d || r.d.note == null){ z.innerHTML = '<p>' + tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : r.statut === 400 ? 'Ton texte est trop court.' : 'Plumo ne répond pas pour l’instant. Réessaie plus tard.') + '</p>'; return; }
+    if(!r.ok || !r.d || r.d.note == null){ z.innerHTML = '<p>' + tx(r.statut === 403 && r.d && r.d.erreur === 'accord_parent' ? 'La correction par l’IA doit d’abord être autorisée par un parent (Espace parents).' : r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : r.statut === 400 ? 'Ton texte est trop court.' : 'Plumo ne répond pas pour l’instant. Réessaie plus tard.') + '</p>'; return; }
     const li = l => '<ul class="pieges-cats">' + (l || []).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
     z.innerHTML = '<p class="note-examen">' + esc(tx('🤖 Note : {0} / 20', String(r.d.note).replace('.', ','))) + '</p><h3>' + tx('👍 Points forts') + '</h3>' + li(r.d.forts) + '<h3>' + tx('💡 Conseils') + '</h3>' + li(r.d.conseils) +
       '<h3>' + tx('✅ Version corrigée') + '</h3><p class="corrige-ia"' + ((document.getElementById('corr-sorte') || {}).value === 'anglais' ? ' lang="en"' : '') + '>🤖 ' + esc(r.d.corrige) + '</p>';

@@ -42,6 +42,7 @@
     'Tes spécialités (ou ta série)':['Your specialities (or your series)', 'Tus especialidades (o tu serie)', 'Deine Schwerpunktfächer (oder dein Zweig)', 'Le tue specialità (o la tua serie)', 'As tuas especialidades (ou a tua série)'],
     'Ce que tu aimes':['What you like', 'Lo que te gusta', 'Was du magst', 'Cosa ti piace', 'O que gostas'],
     'Ce que tu vises':['What you are aiming for', 'Lo que buscas', 'Was du anstrebst', 'Cosa vuoi raggiungere', 'O que pretendes'],
+    'Pour poser tes propres questions à Plumo, un parent doit d’abord l’autoriser (Espace parents).':['To ask Plumo your own questions, a parent must allow it first (Parents’ area).', 'Para hacer tus propias preguntas a Plumo, un padre o una madre debe autorizarlo antes (Espacio de padres).', 'Um Plumo eigene Fragen zu stellen, muss ein Elternteil es zuerst erlauben (Elternbereich).', 'Per fare le tue domande a Plumo, un genitore deve prima autorizzarlo (Area genitori).', 'Para fazeres as tuas próprias perguntas ao Plumo, um pai ou uma mãe tem de o autorizar primeiro (Espaço dos pais).'],   // v12.30
     'Une question pour Plumo ? (facultatif, sans rien de personnel)':['A question for Plumo? (optional, nothing personal)', '¿Una pregunta para Plumo? (opcional, nada personal)', 'Eine Frage an Plumo? (freiwillig, nichts Persönliches)', 'Una domanda per Plumo? (facoltativa, niente di personale)', 'Uma pergunta para o Plumo? (opcional, nada pessoal)'],
     '🧭 Voir mes pistes':['🧭 See my options', '🧭 Ver mis opciones', '🧭 Meine Möglichkeiten ansehen', '🧭 Vedi le mie opzioni', '🧭 Ver as minhas opções'],
     '🤖 Demander à Plumo':['🤖 Ask Plumo', '🤖 Preguntar a Plumo', '🤖 Plumo fragen', '🤖 Chiedi a Plumo', '🤖 Perguntar ao Plumo'],
@@ -181,7 +182,9 @@
       '<section class="domaine"><h3>' + esc(tx('Tes spécialités (ou ta série)')) + '</h3>' + cases('ge-spe', SPES, p.specialites, (k, t) => t) + '</section>' +
       '<section class="domaine"><h3>' + esc(tx('Ce que tu aimes')) + '</h3>' + cases('ge-gout', GOUTS, p.gouts, (k, ic) => ic + ' ' + tx(NOM_GOUT[k])) + '</section>' +
       '<section class="domaine"><label for="ge-vise">' + esc(tx('Ce que tu vises')) + '</label> <select id="ge-vise">' + opt(VISES.map(k => [k, tx(NOM_VISE[k])]), p.vise) + '</select></section>' +
-      (ia ? '<section class="domaine"><label for="ge-question">' + esc(tx('Une question pour Plumo ? (facultatif, sans rien de personnel)')) + '</label><textarea id="ge-question" maxlength="300" rows="2"></textarea></section>' : '') +
+      // v12.30 (audit) : la question écrite par l'élève ne part qu'avec l'accord d'un parent vérifié par le serveur ; le profil (listes fermées), si.
+      (ia ? (window.AMI_ACCORD && AMI_ACCORD.ok() ? '<section class="domaine"><label for="ge-question">' + esc(tx('Une question pour Plumo ? (facultatif, sans rien de personnel)')) + '</label><textarea id="ge-question" maxlength="300" rows="2"></textarea></section>'
+        : '<p class="petit">' + esc(tx('Pour poser tes propres questions à Plumo, un parent doit d’abord l’autoriser (Espace parents).')) + '</p>') : '') +
       '<div class="actions serrees"><button class="moyen plein" data-a="ge-pistes">' + esc(tx('🧭 Voir mes pistes')) + '</button>' + (ia ? '<button class="moyen" data-a="ge-ia">' + esc(tx('🤖 Demander à Plumo')) + '</button>' : '') + '</div>' +
       '<div id="ge-resultat" aria-live="polite"></div>' +
       '<p class="petit">' + esc(tx('Ces pistes sont des idées, pas une décision : parles-en avec ton professeur principal ou un psychologue de l’Éducation nationale (Psy-EN), et va aux journées portes ouvertes.')) + '</p>' +
@@ -199,7 +202,7 @@
     const qe = document.getElementById('ge-question'), question = qe ? String(qe.value || '').trim().replace(/\s+/g, ' ').slice(0, 300) : '';
     if(question && /https?:|www\.|@|\d{6,}/i.test(question)){ z.innerHTML = '<p class="petit">' + A.esc(tx('Pas de lien, d’adresse ni de numéro dans ta question.')) + '</p>'; return; }
     z.innerHTML = '<p class="aide">' + A.esc(tx('⏳ Plumo réfléchit à ton orientation…')) + '</p>';
-    const r = await M.envoyer('orientation.php', Object.assign({ classe:p.classe, voie:p.voie, specialites:p.specialites, gouts:p.gouts, vise:p.vise, question, langue:A.base().ui }, A.codePlumes()));
+    const r = await M.envoyer('orientation.php', Object.assign({ classe:p.classe, voie:p.voie, specialites:p.specialites, gouts:p.gouts, vise:p.vise, question, langue:A.base().ui }, window.AMI_ACCORD ? AMI_ACCORD.corps() : {}, A.codePlumes()));
     if(!document.body.contains(z)) return;
     if(r.ok && r.d && r.d.texte){ z.innerHTML = ''; const e = document.createElement('p'); e.className = 'explication-ia'; e.textContent = '🤖 ' + r.d.texte; z.appendChild(e); }
     else z.innerHTML = '<p class="petit">' + A.esc(tx(r.statut === 402 ? 'Plus de plumes magiques : demande à un adulte (écran ✨ Plus).' : 'Plumo ne répond pas pour l’instant. Réessaie plus tard.')) + '</p>';
