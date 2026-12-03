@@ -5,6 +5,84 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.34 — la 1re comme en vrai : histoire-géo, enseignement scientifique, français
+
+- Géographie 1re (1er trimestre) : la métropolisation, processus mondial et inégal ; croquis, schéma et oral avec Lyon Confluence. 40 questions en 6 langues, 2 fiches.
+- Enseignement scientifique 1re : l’âge de la Terre — frise à l’échelle, échelles et ordres de grandeur, calculs vérifiés. 20 questions, 1 fiche.
+- Français 1re : figures de style dans les textes et méthode du mini-commentaire (citer, nommer, interpréter, rédiger). 40 questions traduites en anglais et en espagnol, 2 fiches.
+- Tests v12.34 : nombre de questions, absence de doublons, juge des vannes, fiches, noms des chapitres dans les 5 langues.
+
+## Version 12.33 — 🇬🇧 anglais, 1re, 1er trimestre « comme en vrai »
+
+D'après de vraies évaluations de 1re (flash tests de vocabulaire, écriture d'un article et d'une breaking news, compte rendu de compréhension orale, news report de NPR) :
+- **Flash test : le vocabulaire de l'information et des médias** (headline, breaking news, eyewitness, fake news, to broadcast, according to, allegedly, front page, anchor, update, coverage, press release, scoop, live, source, social media, deadline, viewer, to go viral), avec les faux amis.
+- **Écrire un news report et une breaking news** : lead et 5W, pyramide inversée, temps des gros titres (présent, to + verbe), style télégraphique, passif, present perfect, citations et discours indirect, ton neutre, byline, « the police are », vérification des sources.
+- **Compréhension de l'oral : écouter et rédiger un compte rendu** : anticiper, écoutes successives, prise de notes, attitude des locuteurs, mots inconnus et transparents, NPR et BBC, chiffres exacts, ne rien inventer, organiser et relire.
+- 20 questions par chapitre en français (comme les autres chapitres d'anglais), une fiche chacun, noms traduits en 5 langues.
+
+## Version 12.32 — 📈 SES, 1re, 1er trimestre « comme en vrai »
+
+D'après de vraies évaluations de 1re (calcul économique du producteur, offre, demande et équilibre, gains à l'échange, QCM sur les marchés concurrentiels, EC1, EC2, EC3) :
+- **Calculs du marché** : coût total, moyen et marginal, recette, profit, seuil de rentabilité, Cm = prix, preneur de prix, lois de l'offre et de la demande, équilibre calculé (Qd = Qo), pénurie et excédent, surplus du consommateur et du producteur, gains à l'échange, déplacements des courbes (revenu, coûts), prix plancher, taxe, taux de variation.
+- **Méthode de l'épreuve composée** : barème (4, 6, 10), ce qu'attendent l'EC1, l'EC2 et l'EC3, phrase de lecture, coefficient multiplicateur, points de pourcentage, indices base 100, valeurs absolue et relative, médiane, tableau de répartition, AEI, paraphrase, corrélation et causalité, introduction, consignes, conclusion, gestion du temps, choix dissertation ou épreuve composée.
+- 20 questions par chapitre, une fiche chacun (français, anglais), traductions en 5 langues, nouveau domaine « Méthode et épreuves » traduit ; le test refait tous les calculs.
+
+## Version 12.31 — 🧬 SVT de spécialité, 1re, 1er trimestre « comme en vrai »
+
+D'après de vraies évaluations de 1re (réaction inflammatoire, enzymes et doc banane, anti-inflammatoires et Libmol, phagocytose chez la moule, globules blancs et Mesurim, TP amylase, stratégie de TP) :
+- **La réaction inflammatoire, la phagocytose et les anti-inflammatoires** : signes, sentinelles et récepteurs, médiateurs, œdème, diapédèse, neutrophiles, étapes de la phagocytose, TP hémocytes de moule avec témoin à 4 °C, pus, frottis, AINS et COX vus dans Libmol, corticoïdes, prudence avec les médicaments.
+- **TP enzymes** : eau iodée et Fehling, témoins (sans enzyme, enzyme bouillie), maltose, température et pH, froid réversible, spécificité, site actif, saturation, document banane, vitesse initiale, un seul facteur qui varie, un témoin qui réagit (on ne cache pas le résultat).
+- **Méthodes de TP** : grossissement, taille réelle et unités (µm, nm, Å), étalonnage Mesurim, ordres de grandeur, mise au point, coloration, pourcentages, rubans et surfaces dans Libmol, « proposer une stratégie », hypothèse et résultat attendu, moyenne, graphique, tableau, conclusion, sécurité.
+- 20 questions par chapitre (vannes bienveillantes), une fiche de cours chacun (français, anglais), traductions en 5 langues ; le test refait les calculs (grossissement, taille réelle, pourcentage).
+
+## Version 12.30 — audit : l'accord parental est vraiment exigé, et le contrôle de publication le prouve
+
+- **Serveur** : `ami_exiger_accord_parent()` refuse (403) toute demande sans accord parental confirmé par e-mail (statut « actif »). Plus aucun réglage ne la coupe (l'ancien `'accord_parent_obligatoire' => false` de la v10.61 est ignoré). Ce que dit l'appli ne suffit pas : seul l'état gardé par le serveur compte.
+- **Trois points d'entrée qui manquaient** : correction d'un texte (`correction.php`), question libre sur une leçon (`lecon.php`), question libre d'orientation (`orientation.php`). Réexpliquer un chapitre ou commenter un profil choisi dans des listes reste possible sans accord : rien de l'enfant n'est envoyé.
+- **Appli** : `ACCORD_PARENT:true` ; avec un serveur, l'accord affiché vient uniquement du serveur (un booléen local ne suffit plus). Sans accord : pas de bouton d'envoi, un message pour le parent (traduit en 6 langues) ; un refus du serveur remet l'appli à « pas d'accord ».
+- **Test de comportement** `tests/accord-ia.test.js`, dans `npm test` : vrai serveur PHP, base SQLite jetable, faux service d'IA. Pour les 8 points d'entrée : refus sans accord, refus avec un accord « en attente », refus même si l'appli prétend avoir l'accord, et aucun appel à l'IA dans ces cas ; accepté avec un accord confirmé (35 vérifications). Remettre l'ancien interrupteur fait échouer 24 vérifications.
+- **Contrôle de publication** (`npm run publication`) : il lit les réglages effectifs (ACCORD_PARENT, code de la vérification, ordre « accord puis IA » dans chaque point d'entrée, présence du test dans npm test) et bloque si une protection manque. Il rappelle de vérifier `etat.php` sur le serveur en ligne.
+- Reste bloquant : les 17 passages de `legal.html` (identité de l'éditeur, contact, hébergeur, conservation chez le fournisseur d'IA, mineurs), à remplir avec les vraies informations puis à faire relire.
+
+## Version 12.29 — 🧠 niveau mathématicien : niveau licence (4 chapitres, 80 questions, 6 langues)
+
+- Quatre chapitres du supérieur (niveau « Sup ») : **algèbre linéaire** (rang, déterminant, valeurs propres, diagonalisation, théorème spectral, Cayley-Hamilton, Gram-Schmidt), **séries numériques et entières** (Riemann, d’Alembert, convergence absolue, rayon, développements, Bâle, Oresme), **équations différentielles** (ordre 1 et 2, équation caractéristique, résonance, Cauchy-Lipschitz, explosion en temps fini, logistique, systèmes X′ = AX, Euler), **groupes, anneaux, corps et RSA** (Lagrange, ℤ/nℤ, Fermat, Euler, Wilson, théorème chinois, Galois, corps finis, RSA pas à pas).
+- 20 questions par chapitre, une vanne bienveillante par mauvaise réponse, une règle par question ; une fiche de cours par chapitre (français, anglais), avec exemple corrigé.
+- Traductions complètes en anglais, espagnol, allemand (au démarrage), italien et portugais (à la demande).
+- Le test vérifie les calculs (déterminant, sommes de séries, RSA chiffrement puis déchiffrement, théorème chinois) et passe toutes les vannes au juge dans chaque langue.
+
+## Version 12.28 — 🧪 Atelier IA dans le coin admin, ST2S rangée, Prof Pi centré
+
+- **Atelier IA** (coin admin du serveur) : on choisit une matière, un niveau (de la 6e jusqu'à « expert » : chercheurs, ingénieurs, médecins) et un sujet. Claude fait ses recherches sur le web (outil de recherche de l'API, sources citées), puis rédige une leçon complète (l'essentiel, exemple corrigé, méthode, pièges, vanne) et 20 à 40 questions avec leurs vannes.
+- **Rien n'est publié sans validation** : le chapitre arrive dans la liste « à valider » de l'admin, avec la leçon et les sources à relire. Après « Publier », il apparaît dans la matière (🧪, domaine « Atelier : nouveaux chapitres ») ; le jeu revérifie encore tout (format, longueurs, liens https seulement).
+- Serveur : `atelier-lib.php` (protégé par .htaccess), `atelier.php` (ligne de commande ou jeton de la veille), table `ami_atelier`, réglages `atelier_*` (modèle, 10 demandes par jour par défaut, recherches par chapitre). `ami_claude()` accepte des outils.
+- La carte ST2S quitte la grille générale des matières : elle reste dans « Spécialités du lycée ».
+- L'en-tête de Prof Pi (coin maths) est centré.
+
+## Version 12.27 — maths de 5e : fractions et calcul littéral (10 types par chapitre)
+
+- Simplifier : fraction égale à un entier, forme irréductible, simplifier en une ou deux étapes, fraction égale, numérateur ou dénominateur manquant, décimal en fraction, par quel nombre simplifier, pourcentage en fraction.
+- Comparer des fractions : même dénominateur, comparer à 1, la plus petite de trois, dénominateurs multiples, fraction et décimal, encadrer entre deux entiers, fractions égales, comparer à 1/2, même numérateur.
+- Additionner et soustraire : même dénominateur, dénominateurs multiples, entier + fraction, pizza partagée, résultat à simplifier, terme manquant, trois fractions.
+- Valeur d’une expression : k(x + b), deux lettres, x² + x, périmètre, c², x/2 + 1, valeur qui annule, a³, résultat négatif.
+- Réduire : soustraction, quatre termes, x + x + x, 8x × 2, x × x, 2x × 5x, 2x + 1 déjà réduit, termes en x², 6x − x.
+- Tester une égalité : avec x², quelle valeur est solution, égalité toujours vraie, (a + b)² ≠ a² + b², 2(x + 1) = 2x + 2, x² = 1 pour x = −1.
+- Deux anciennes questions proposent maintenant trois réponses (même numérateur, tester une égalité).
+- Nouvelles erreurs vannées (6 langues) : diviseur commun, 3x = 3 × x, termes non semblables, coefficient 1.
+
+## Version 12.26 — maths de 5e : relatifs, droite graduée, priorités, distributivité (10 types par chapitre)
+
+- Sommes de relatifs : trois termes, thermomètre, compte en banque, plongeur, décimaux, terme manquant, nombres opposés, regrouper positifs et négatifs, signe d’une somme sans calculer.
+- Différences de relatifs : petit − grand, négatif − positif, écart de températures, montagne et fosse marine, a − (−b) = a + b, suite d’opérations, décimaux, terme manquant, ascenseur.
+- Comparer des relatifs : le plus petit d’une liste, décimaux négatifs, opposé de l’opposé, nombre compris entre deux autres, ville la plus froide, le plus proche de 0, entiers compris entre deux nombres, le plus grand d’une liste.
+- Droite graduée : milieu, lecture d’une abscisse, distance entre deux négatifs, déplacement, symétrique par rapport à 0, point le plus éloigné, symétrique par rapport à un point, graduations en dixièmes ou en quarts, distance avec des décimaux. Petites droites graduées.
+- Enchaîner les opérations : × avant +, gauche à droite, ÷ puis ×, parenthèses imbriquées, quotient de deux parenthèses, carré, traduire une phrase, placer les parenthèses, a × b − c × d.
+- Distributivité : k × (100 + b), 99 × k, 11 × 15, k(x + a), factoriser k × a − k × b, aire de deux rectangles, 101 × k, expression égale, 25 × 37 × 4.
+- Deux anciennes questions proposent maintenant trois réponses (comparer deux relatifs, distance sur une droite graduée).
+- Sécurité : le `.htaccess` refuse désormais `admin.html` et `js/admin.js` (générateur d’offre local) s’ils sont restés sur le serveur OVH.
+- Correctif : dans les listes de nombres, les décimaux s’affichaient arrondis (−0,05 devenait 0).
+- Nouvelles erreurs vannées (6 langues) : milieu sur une droite graduée, valeur d’une graduation, calcul de gauche à droite.
+
 ## Version 12.25 — maths de 4e terminées : tous les chapitres ont 10 types d’exercices et 10 exemples corrigés
 
 - Pyramide et cône : base rectangulaire, cône en valeur exacte, hauteur à partir du volume, cône donné par son diamètre, cône = tiers du cylindre, pyramide et cube, cornet de glace en centilitres, base triangulaire, rayon et hauteur doublés (× 8).

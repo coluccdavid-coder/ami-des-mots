@@ -28,6 +28,7 @@ $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], t
 if ($chapitre === '' || !$points) ami_json(['erreur' => 'lecon'], 400);
 // Une question qui ressemble à un numéro de téléphone, une adresse mail ou un lien n'est pas envoyée à l'IA.
 if ($question !== '' && preg_match('~https?:|www\.|@|\d{6,}~i', $question)) ami_json(['erreur' => 'question'], 400);
+ami_exiger_accord_si_texte($d, $question);   // v12.30 : la question de l'élève ne part qu'avec l'accord vérifié d'un parent
 // v10.72 : limite du jour par appareil (plafond large par IP), voir ami_quota_jour() dans lib.php.
 ami_quota_jour('L', (int) ($cfg['lecon_par_jour'] ?? 30), 1, 'quota', $d['appareil'] ?? null);
 $garde = ami_credits_garde($d['code'] ?? '', 1);

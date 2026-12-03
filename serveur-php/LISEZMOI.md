@@ -23,6 +23,10 @@ par l'IA, veille des programmes de maths. Il tourne sur un hébergement mutualis
    `customer.subscription.deleted`. Copie le secret `whsec_…` dans `config-ami.php`.
 9. **Veille des programmes** (facultatif, clé Claude nécessaire) : OVH → Hébergement → « Tâches planifiées - Cron » →
    `serveur/veille.php`, une fois par semaine. Puis validation par l'administrateur (procédure privée, hors du dépôt).
+10. **🧪 Atelier IA** (v12.28, facultatif, clé Claude nécessaire) : relance `schema.sql` (table `ami_atelier`), puis dans le coin admin,
+   section « Atelier IA », demande un chapitre (matière, niveau jusqu'à « expert », sujet) et clique « Lancer maintenant ».
+   Ou ajoute une tâche planifiée `serveur/atelier.php` (toutes les 15 minutes). Le chapitre arrive « à valider » : rien n'est publié sans ton clic.
+   Coût maîtrisé par `atelier_par_jour` (10 demandes par jour par défaut) dans `config-ami.php`.
 
 ## Points d'entrée
 | Fichier | Rôle |
@@ -32,6 +36,7 @@ par l'IA, veille des programmes de maths. Il tourne sur un hébergement mutualis
 | `salon.php` | Salon des battles : présence + messages, rafraîchis environ chaque seconde ; rien n'est gardé |
 | `programme.php` | Carte des programmes de maths et sujets officiels **validés** |
 | `veille.php` | Lit les documents officiels (`veille-sources.php`) et propose ; rien n'est publié sans validation |
+| `atelier.php` | 🧪 Atelier IA (v12.28) : rédige les chapitres demandés dans l'admin (recherche web, leçon, 20 à 40 questions, sources) ; tout reste à valider |
 | `admin/` | Compte admin (mot de passe) : 💰 offre et paiement (payant, prix, liens Stripe, ce qui est Plus) + validation de la veille |
 | `vanne-juge.php` | L'IA trie les vannes ajoutées au paquet du Clash libre (refuse ce qui vise la personne, vérifie l'anglais) |
 | `offre.php` | Donne au jeu l'offre réglée dans l'admin, signée (rien de secret) |

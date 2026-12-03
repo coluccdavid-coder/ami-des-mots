@@ -4050,7 +4050,7 @@
         (M.trouver('lespagnol') ? c('matiere', 'lespagnol', '🇪🇸', TXT('Espagnol (LVB, 5e → bac)'), TXT('Ser ou estar, passé, subjonctif, faux amis')) : '') +
         (M.trouver('lallemand') ? c('matiere', 'lallemand', '🇩🇪', TXT('Allemand (LVB, 5e → bac)'), TXT('Cas, place du verbe, parfait, Konjunktiv II')) : '') +
         (M.trouver('philo') ? c('matiere', 'philo', '🤔', TXT('Philosophie (Tle)'), TXT('Auteurs, notions, méthode de la dissertation')) : '') +
-        (M.trouver('st2s') ? c('matiere', 'st2s', '🩺', TXT('ST2S (1re, Tle) : santé-social, vers infirmier·ère'), TXT('Biologie et physiopathologie, chimie, STSS : le bac techno de la santé')) : '') +   // v10.8
+        // v12.28 : la carte ST2S n'est plus dans la grille générale : elle reste dans « Spécialités du lycée » (blocSpecialites).
         (M.trouver('langlais') ? (fc === 'Sup'   // v8.9 : après le bac, la carte annonce les leçons du supérieur (TOEIC, IELTS, anglais pro…), pas « 6e → bac »
           ? c('matiere', 'langlais', '🇬🇧', TXT('Anglais du supérieur'), TXT('TOEIC, IELTS, anglais universitaire, scientifique et professionnel, niveau C1'))
           : c('matiere', 'langlais', '🇬🇧', TXT('Anglais (6e → bac)'), TXT('Grammaire, verbes irréguliers, faux amis, axes du bac, compréhension'))) : '') +

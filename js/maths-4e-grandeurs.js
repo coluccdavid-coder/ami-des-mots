@@ -264,7 +264,7 @@
     r => { const v = [6, 9, 11, 13, 17].map(x => x + E(r, -1, 1)), e = v.map(() => E(r, 1, 7)), Mx = Math.max(...v), mn = Math.min(...v);
       return Q(t('tabEtQ', { l:v.map((x, i) => t('fois', { v:x, n:e[i] })).join(', ') }), nb(Mx - mn), sans([[nb(Math.max(...e) - Math.min(...e)), 'etendue'], [nb(Mx), 'etendue'], [nb(e.reduce((a, b) => a + b, 0)), 'etendue']], nb(Mx - mn)), t('tabEtE', { M:Mx, m:mn, r:Mx - mn })); },
     r => { const l = Array.from({ length:6 }, () => S(r, -9, 15)), Mx = Math.max(...l), mn = Math.min(...l); if(mn >= 0) l[0] = -E(r, 1, 6); const M2 = Math.max(...l), m2 = Math.min(...l);
-      return Q(t('ajoutQ', { l:l.slice(1).map(nb).join(' ; '), x:nb(l[0]) }), nb(M2 - m2), sans([[nb(M2 + m2), 'etendue-signe'], [nb(M2 - Math.abs(m2) === M2 - m2 ? M2 : M2 - Math.abs(m2)), 'etendue-signe'], [nb(Math.max(...l.slice(1)) - Math.min(...l.slice(1))), 'etendue']], nb(M2 - m2)), t('etE', { M:nb(M2), m:pn(m2), r:nb(M2 - m2) })); }
+      return Q(t('ajoutQ', { l:l.slice(1).map(x => nb(x)).join(' ; '), x:nb(l[0]) }), nb(M2 - m2), sans([[nb(M2 + m2), 'etendue-signe'], [nb(M2 - Math.abs(m2) === M2 - m2 ? M2 : M2 - Math.abs(m2)), 'etendue-signe'], [nb(Math.max(...l.slice(1)) - Math.min(...l.slice(1))), 'etendue']], nb(M2 - m2)), t('etE', { M:nb(M2), m:pn(m2), r:nb(M2 - m2) })); }
   ];
 
   const L = (k, ...l) => [k, L6(...l)];

@@ -23,6 +23,7 @@
     'Tu as posé toutes tes questions pour cette leçon : la suite, demande-la à ton professeur 😉': ['You have asked all your questions for this lesson: ask your teacher for the rest 😉', 'Ya has hecho todas tus preguntas de esta lección: lo demás, pregúntaselo a tu profe 😉', 'Du hast alle Fragen zu dieser Lektion gestellt: Den Rest fragst du deine Lehrkraft 😉', 'Hai fatto tutte le tue domande su questa lezione: il resto chiedilo al tuo insegnante 😉', 'Já fizeste todas as perguntas desta lição: o resto, pergunta ao teu professor 😉'],
     'L’explication par l’IA arrive avec le serveur du jeu. En attendant, l’essentiel de la leçon est juste au-dessus.': ['AI explanations come with the game server. Meanwhile, the key points of the lesson are just above.', 'La explicación con IA llega con el servidor del juego. Mientras tanto, lo esencial de la lección está justo arriba.', 'Die KI-Erklärung kommt mit dem Spielserver. Bis dahin steht das Wichtigste der Lektion direkt darüber.', 'La spiegazione con l’IA arriva con il server del gioco. Intanto, l’essenziale della lezione è qui sopra.', 'A explicação por IA chega com o servidor do jogo. Entretanto, o essencial da lição está logo acima.'],
     '✅ Vérifier que j’ai compris (5 questions)': ['✅ Check I’ve understood (5 questions)', '✅ Comprobar que lo he entendido (5 preguntas)', '✅ Prüfen, ob ich es verstanden habe (5 Fragen)', '✅ Verifica se ho capito (5 domande)', '✅ Verificar se percebi (5 perguntas)'],
+    'Pour poser tes propres questions à Plumo, un parent doit d’abord l’autoriser (Espace parents).': ['To ask Plumo your own questions, a parent must allow it first (Parents’ area).', 'Para hacer tus propias preguntas a Plumo, un padre o una madre debe autorizarlo antes (Espacio de padres).', 'Um Plumo eigene Fragen zu stellen, muss ein Elternteil es zuerst erlauben (Elternbereich).', 'Per fare le tue domande a Plumo, un genitore deve prima autorizzarlo (Area genitori).', 'Para fazeres as tuas próprias perguntas ao Plumo, um pai ou uma mãe tem de o autorizar primeiro (Espaço dos pais).'],   // v12.30
     'Ta question est trop courte.': ['Your question is too short.', 'Tu pregunta es demasiado corta.', 'Deine Frage ist zu kurz.', 'La tua domanda è troppo corta.', 'A tua pergunta é demasiado curta.'],
     'Pas de lien, d’adresse ni de numéro dans ta question.': ['No links, addresses or numbers in your question.', 'Nada de enlaces, direcciones ni números en tu pregunta.', 'Keine Links, Adressen oder Nummern in deiner Frage.', 'Niente link, indirizzi o numeri nella tua domanda.', 'Nada de links, moradas ou números na tua pergunta.']
   });
@@ -60,9 +61,11 @@
       (f.exemples.length ? '<section class="lecon-bloc"><h3>' + tx('✏️ Des exemples') + '</h3><ul>' + f.exemples.map(e => '<li>' + esc(e.q) + ' → <strong>' + esc(e.r) + '</strong></li>').join('') + '</ul></section>' : '') +
       '<section class="lecon-bloc lecon-ia"><h3>' + tx('🤖 Plumo t’explique avec ses mots') + '</h3>' +
         (ia ? '<p><button class="moyen plein" data-a="lecon-ia" data-v="' + esc(cle) + '">' + tx('✨ Explique-moi la leçon') + '</button></p><div id="lecon-ia-texte" aria-live="polite"></div>' +
-          '<div id="lecon-question"' + (n > QUESTIONS_MAX ? ' hidden' : '') + '><label for="lecon-q">' + tx('❓ Une question sur cette leçon ?') + '</label>' +
+          // v12.30 (audit) : la question écrite par l'élève ne part qu'avec l'accord d'un parent vérifié par le serveur.
+          (window.AMI_ACCORD && AMI_ACCORD.ok() ? '<div id="lecon-question"' + (n > QUESTIONS_MAX ? ' hidden' : '') + '><label for="lecon-q">' + tx('❓ Une question sur cette leçon ?') + '</label>' +
           '<textarea id="lecon-q" maxlength="300" rows="2" placeholder="' + esc(tx('Ta question (sans ton nom ni rien de personnel)')) + '"></textarea>' +
           '<p><button class="moyen" data-a="lecon-question" data-v="' + esc(cle) + '">' + tx('📨 Demander à Plumo') + '</button></p></div>'
+          : '<p class="petit lecon-accord">' + tx('Pour poser tes propres questions à Plumo, un parent doit d’abord l’autoriser (Espace parents).') + '</p>')
         : '<p class="petit">' + tx('L’explication par l’IA arrive avec le serveur du jeu. En attendant, l’essentiel de la leçon est juste au-dessus.') + '</p>') +
       '</section>' +
       '<p class="lecon-verif"><button class="gros" data-a="lecon-verif" data-v="' + esc(cle) + '">' + tx('✅ Vérifier que j’ai compris (5 questions)') + '</button></p></main>', 'lecon');
@@ -78,7 +81,7 @@
     }
     const f = fiche(c), attente = document.createElement('p'); attente.className = 'aide'; attente.textContent = tx('⏳ Plumo prépare son explication…'); z.appendChild(attente);
     if(question){ const p = document.createElement('p'); p.className = 'lecon-q-eleve'; p.textContent = '🙋 ' + question; z.insertBefore(p, attente); }
-    const r = await M.envoyer('lecon.php', Object.assign({ matiere:c.matiere, niveau:f.niveau, chapitre:c.nom, points:f.tous, exemples:f.exemples.map(e => e.q + ' → ' + e.r), question:question || '', langue:A.base().ui }, A.codePlumes()));
+    const r = await M.envoyer('lecon.php', Object.assign({ matiere:c.matiere, niveau:f.niveau, chapitre:c.nom, points:f.tous, exemples:f.exemples.map(e => e.q + ' → ' + e.r), question:question || '', langue:A.base().ui }, window.AMI_ACCORD ? AMI_ACCORD.corps() : {}, A.codePlumes()));
     if(!document.body.contains(z)) return;
     attente.remove();
     if(r.ok && r.d && r.d.texte){

@@ -131,7 +131,7 @@
     r => { const a = E(r, 2, 9), bon = MO + '1/' + a;
       return Q(t('inverseQ', { a:MO + a }), bon, [[nb(a), 'inverse-oppose'], ['1/' + a, 'signe-relatifs'], [MO + nb(a), 'inverse-oppose']], t('inverseE', { a:pn(-a), r:'(' + bon + ')' })); },
     r => { const n = 4, l = Array.from({ length:n }, () => S(r, -9, 9)); let s = l.reduce((x, y) => x + y, 0); const k = ((s % n) + n) % n; l[0] -= k; s -= k;
-      return Q(t('moyQ', { l:l.map(nb).join(' ; ') }), nb(s / n) + ' °C', sans([[nb(-s / n) + ' °C', 'signe-relatifs'], [nb(r2(l.reduce((x, y) => x + Math.abs(y), 0) / n)) + ' °C', 'signe-relatifs'], [nb(s) + ' °C', 'moyenne-effectif']], nb(s / n) + ' °C'), t('moyE', { s:nb(s), n, r:nb(s / n) })); },
+      return Q(t('moyQ', { l:l.map(x => nb(x)).join(' ; ') }), nb(s / n) + ' °C', sans([[nb(-s / n) + ' °C', 'signe-relatifs'], [nb(r2(l.reduce((x, y) => x + Math.abs(y), 0) / n)) + ' °C', 'signe-relatifs'], [nb(s) + ' °C', 'moyenne-effectif']], nb(s / n) + ' °C'), t('moyE', { s:nb(s), n, r:nb(s / n) })); },
     r => { const a = -(2 * E(r, 1, 9) + 1), b = 2;
       return Q(t('calc', { e:pn(a) + ' ÷ ' + b }), nb(a / b), [[nb(-a / b), 'signe-relatifs'], [nb(a * b), 'signe-relatifs'], [nb(a + b), 'signe-relatifs']], t('quoE', { a:pn(a), b, r:nb(a / b), s:t('differents') })); },
     r => { const b = -E(r, 2, 6), q = S(r, -6, 6), tot = b * q, x = S(r, -9, 9), y = tot - x;

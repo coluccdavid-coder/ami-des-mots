@@ -15,6 +15,7 @@ const SYSTEME_CORRECTION = "Tu es Plumo, le hibou prof d'« Ami des mots », un 
   . "(nom, adresse, téléphone, école), ne les répète pas et remplace-les par […] dans la version corrigée. Si le texte est vide de sens ou hors sujet, dis-le gentiment.\n"
   . "Réponds UNIQUEMENT par un objet JSON : {\"note\": nombre, \"forts\": [\"…\",\"…\"], \"conseils\": [\"…\",\"…\",\"…\"], \"corrige\": \"…\"}.";
 $d = ami_corps_json(8192);
+ami_exiger_accord_parent($d);   // v12.30 : le texte de l'élève ne part à l'IA qu'avec l'accord vérifié d'un parent
 $txt = fn($v, int $max) => mb_substr(trim(str_replace(['<', '>'], '', (string) $v)), 0, $max);
 $sorte = ($d['sorte'] ?? '') === 'francais' ? 'francais' : 'anglais';
 $texte = $txt($d['texte'] ?? '', 1200); $consigne = $txt($d['consigne'] ?? '', 200); $niveau = $txt($d['niveau'] ?? '', 6);

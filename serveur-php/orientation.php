@@ -38,6 +38,7 @@ $langue = in_array($d['langue'] ?? 'fr', ['fr', 'en', 'es', 'de', 'it', 'pt'], t
 if ($classe === '' || (!$spes && !$gouts)) ami_json(['erreur' => 'profil'], 400);
 // Une question qui ressemble à un numéro, une adresse mail ou un lien n'est pas envoyée à l'IA.
 if ($question !== '' && preg_match('~https?:|www\.|@|\d{6,}~i', $question)) ami_json(['erreur' => 'question'], 400);
+ami_exiger_accord_si_texte($d, $question);   // v12.30 : la question de l'élève ne part qu'avec l'accord vérifié d'un parent
 ami_quota_jour('O', (int) ($cfg['orientation_par_jour'] ?? 20), 1, 'quota', $d['appareil'] ?? null);
 $garde = ami_credits_garde($d['code'] ?? '', 1);
 $noms = ['fr' => 'français', 'en' => 'anglais', 'es' => 'espagnol', 'de' => 'allemand', 'it' => 'italien', 'pt' => 'portugais'];

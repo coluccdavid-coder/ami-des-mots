@@ -118,9 +118,11 @@
   // Sans serveur, rien ne part de toute façon : l'interrupteur local suffit.
   // v10.61 : l'accord parental n'est plus exigé par défaut (CONFIG_JEU.ACCORD_PARENT absent ou false) : l'élève a la réponse
   // de l'IA tout de suite. ACCORD_PARENT:true remet tout le parcours (e-mail au parent, vérification par le serveur).
-  const exige = () => !!(window.CONFIG_JEU && window.CONFIG_JEU.ACCORD_PARENT === true);
-  const accord = () => !exige() || api().base().devoirsAccord === true;
+  // v12.30 (audit) : exigé par défaut (seul ACCORD_PARENT:false l'éteint, et « npm run publication » le refuse).
+  // Avec un serveur, seul l'état renvoyé par le serveur compte (statut « actif ») : un booléen local ne suffit pas.
+  const exige = () => !(window.CONFIG_JEU && window.CONFIG_JEU.ACCORD_PARENT === false);
   const avecAccordServeur = () => !!M.serveur('accord.php');
+  const accord = () => !exige() || (avecAccordServeur() ? statut() === 'actif' : api().base().devoirsAccord === true);
   const statut = () => ['aucun', 'attente', 'actif', 'retire'].includes(api().base().accordStatut) ? api().base().accordStatut : 'aucun';
   function poserStatut(st){ const b = api().base(); b.accordStatut = ['aucun', 'attente', 'actif', 'retire'].includes(st) ? st : 'aucun'; b.devoirsAccord = b.accordStatut === 'actif'; api().garder(); }
   window.AMI_ACCORD = { ok:accord, corps:() => ({ accord_parent:accord(), appareil:M.jeton() }), poserStatut };

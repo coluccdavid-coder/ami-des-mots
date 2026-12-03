@@ -194,9 +194,9 @@
       return Q(t('imgQ', { f, a:nb(a) }), nb(v), sans([[nb(k * a - b), 'image-fonction'], [nb(-v), 'image-fonction'], [nb(k + a + b), 'image-fonction']], nb(v)), t('imgE', { a:nb(a), c:nb(k) + ' × ' + pn(a) + ' + ' + pn(b), r:nb(v) })); },
     r => { const xs = [-2, -1, 0, 1, 2, 3], k = S(r, -3, 3), b = S(r, -5, 5), ys = xs.map(x => k * x * x + b), i = E(r, 0, 5), y = ys[i], ants = xs.filter((x, j) => ys[j] === y);
       if(ants.length > 1) return fon[2](r);
-      return Q(t('tabQ', { xs:xs.map(nb).join(' ; '), ys:ys.map(nb).join(' ; '), q:t('qAnt', { y:nb(y) }) }), nb(xs[i]), sans([[nb(y), 'image-antecedent'], [nb(ys.includes(xs[i]) ? xs[ys.indexOf(xs[i])] : xs[(i + 1) % 6]), 'image-antecedent'], [nb(xs[(i + 2) % 6]), 'image-antecedent']], nb(xs[i])), t('tabAE', { y:nb(y), r:nb(xs[i]) })); },
+      return Q(t('tabQ', { xs:xs.map(x => nb(x)).join(' ; '), ys:ys.map(x => nb(x)).join(' ; '), q:t('qAnt', { y:nb(y) }) }), nb(xs[i]), sans([[nb(y), 'image-antecedent'], [nb(ys.includes(xs[i]) ? xs[ys.indexOf(xs[i])] : xs[(i + 1) % 6]), 'image-antecedent'], [nb(xs[(i + 2) % 6]), 'image-antecedent']], nb(xs[i])), t('tabAE', { y:nb(y), r:nb(xs[i]) })); },
     r => { const xs = [-3, -1, 0, 2, 4, 5], k = S(r, -3, 3), b = S(r, -6, 6), ys = xs.map(x => k * x + b), i = E(r, 0, 5);
-      return Q(t('tabQ', { xs:xs.map(nb).join(' ; '), ys:ys.map(nb).join(' ; '), q:t('qImg', { x:nb(xs[i]) }) }), nb(ys[i]), sans([[nb(xs[i]), 'image-antecedent'], [nb(ys[(i + 1) % 6]), 'image-antecedent'], [nb(-ys[i]), 'image-fonction']], nb(ys[i])), t('tabIE', { x:nb(xs[i]), r:nb(ys[i]) })); },
+      return Q(t('tabQ', { xs:xs.map(x => nb(x)).join(' ; '), ys:ys.map(x => nb(x)).join(' ; '), q:t('qImg', { x:nb(xs[i]) }) }), nb(ys[i]), sans([[nb(xs[i]), 'image-antecedent'], [nb(ys[(i + 1) % 6]), 'image-antecedent'], [nb(-ys[i]), 'image-fonction']], nb(ys[i])), t('tabIE', { x:nb(xs[i]), r:nb(ys[i]) })); },
     r => { const k = E(r, 2, 7), b = E(r, 1, 9), a = S(r, -6, 8), v = k * a - b;
       return Q(t('progQ', { k, b, a:nb(a) }), nb(v), sans([[nb(k * (a - b)), 'expression-programme'], [nb(k * a + b), 'expression-programme'], [nb(a - b), 'expression-programme']], nb(v)), t('progE', { k, b, a:nb(a), ap:pn(a), r:nb(v) })); },
     r => { const a = S(r, -6, 9), b = S(r, -9, 9); let bb = b; if(bb === a) bb = a + 1;

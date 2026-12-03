@@ -9,6 +9,7 @@
     calc:['Calcule : ', 'Work out: ', 'Calcula: ', 'Berechne: ', 'Calcola: ', 'Calcula: '],
     astuce:['Calcule astucieusement : ', 'Work out cleverly: ', 'Calcula de forma astuta: ', 'Berechne geschickt: ', 'Calcola in modo furbo: ', 'Calcula de forma esperta: '],
     parenth:['D’abord les parenthèses : ', 'Brackets first: ', 'Primero los paréntesis: ', 'Zuerst die Klammern: ', 'Prima le parentesi: ', 'Primeiro os parênteses: '],
+    savoir:['On ne peut pas savoir', 'It is impossible to tell', 'No se puede saber', 'Das kann man nicht wissen', 'Non si può sapere', 'Não se pode saber'],
     oui:['Oui', 'Yes', 'Sí', 'Ja', 'Sì', 'Sim'], non:['Non', 'No', 'No', 'Nein', 'No', 'Não'],
     premierQ:['Lequel de ces nombres est premier ?', 'Which of these numbers is prime?', '¿Cuál de estos números es primo?', 'Welche dieser Zahlen ist eine Primzahl?', 'Quale di questi numeri è primo?', 'Qual destes números é primo?'],
     premierE:['{n} n’a que deux diviseurs : 1 et {n}.', '{n} has exactly two factors: 1 and {n}.', '{n} solo tiene dos divisores: 1 y {n}.', '{n} hat genau zwei Teiler: 1 und {n}.', '{n} ha solo due divisori: 1 e {n}.', '{n} só tem dois divisores: 1 e {n}.'],
@@ -106,13 +107,13 @@
     return Q(t('decompQ', { n:nb(N) }), ec(fs), [[ec(m), 'decomp-pas-premier'], [ec(oubli), 'decomp-oubli'], [ec([fs[0], N / fs[0]]), N / fs[0] > 1 && !estPremier(N / fs[0]) ? 'decomp-pas-premier' : 'decomp-oubli']], t('decompE', { n:nb(N), d:ec(fs) })); };
   G['5-relatifs-comparer'] = r => C(r, [() => { const i = E(r, 1, 9), d1 = E(r, 1, 8), d2 = E(r, d1 + 1, 9), a = -(i + d1 / 10), b = -(i + d2 / 10);
       return Q(t('grandQ', { a:nb(b), b:nb(a) }), nb(a), [[nb(b), 'relatif-comparer'], [t('egaux'), 'decimal-egal']], t('procheZero')); },
-    () => { const a = -E(r, 3, 15), b = E(r, 1, 9); return Q(t('grandQ', { a:nb(a), b:nb(b) }), nb(b), [[nb(a), 'relatif-comparer']], nb(b) + ' > 0 > ' + nb(a) + '.'); },
+    () => { const a = -E(r, 3, 15), b = E(r, 1, 9); return Q(t('grandQ', { a:nb(a), b:nb(b) }), nb(b), [[nb(a), 'relatif-comparer'], [t('egaux'), 'relatif-comparer']], nb(b) + ' > 0 > ' + nb(a) + '.'); },
     () => { const a = S(r, -20, 20) + C(r, [0, 0.5]); return Q(t('oppose', { a:nb(a) }), nb(-a), [[nb(a), 'relatif-oppose'], [a > 0 ? '1/' + nb(a) : '1/(' + nb(a) + ')', 'relatif-oppose']], t('opposeE', { a:nb(a), b:nb(-a) })); }])();
   G['5-fractions-comparer'] = r => C(r, [() => { let b = E(r, 2, 9), d = E(r, 2, 9); while(d === b) d = E(r, 2, 9); let a = E(r, 1, 2 * b), c = E(r, 1, 2 * d); if(a === b) a++; while(a * d === c * b || c === d) c++;
       const g = a * d > c * b, A = frb(a, b), B = frb(c, d);
       return Q(t('fracQ', { a:A, b:B }), g ? A : B, [[g ? B : A, 'fraction-compare'], [t('egales'), 'fraction-egale']], t('memeDen') + frb(a * d, b * d) + ' ; ' + frb(c * b, b * d) + '.'); },
     () => { const n = E(r, 2, 9); let b = E(r, n + 1, 25), d = E(r, n + 1, 25); while(d === b) d = E(r, n + 1, 25); const A = frb(n, b), B = frb(n, d);
-      return Q(t('fracQ', { a:A, b:B }), b < d ? A : B, [[b < d ? B : A, 'fraction-compare']], t('memeNum')); }])();
+      return Q(t('fracQ', { a:A, b:B }), b < d ? A : B, [[b < d ? B : A, 'fraction-compare'], [t('egales'), 'fraction-compare']], t('memeNum')); }])();
   G['5-fractions-difference'] = r => C(r, [() => { let b = E(r, 2, 7), d = E(r, 2, 7); while(d === b) d = E(r, 2, 7); let a = E(r, 1, 9), c = E(r, 1, 6); while(a * d <= c * b || a === c || a % b === 0) a++;
       return Q(t('calc') + a + '/' + b + ' − ' + c + '/' + d, fr(a * d - c * b, b * d), [[b > d && a > c ? frb(a - c, b - d) : frb(a - c, b + d), 'fractions-add-den'], [frb(a - c, b * d), 'fractions-oubli-mult']], t('memeDen') + frb(a * d, b * d) + ' − ' + frb(c * b, b * d) + ' = ' + frb(a * d - c * b, b * d) + (fr(a * d - c * b, b * d) !== frb(a * d - c * b, b * d) ? ' = ' + fr(a * d - c * b, b * d) : '') + '.'); },
     () => { const b = E(r, 3, 9), a = E(r, 1, b - 1);
@@ -135,7 +136,7 @@
   G['5-tester-egalite'] = r => { const a = E(r, 2, 6), b = E(r, 1, 9), c = E(r, 1, 6), v = E(r, 1, 6), vrai = r() < .5;
     let d = a * v + b - c * v; if(!vrai) d += C(r, [-2, -1, 1, 2]);
     const eg = a + 'x + ' + b + ' = ' + c + 'x ' + (d < 0 ? MOINS + ' ' + (-d) : '+ ' + d), g = a * v + b, dr = c * v + d;
-    return Q(t('testQ', { e:eg, v }), vrai ? t('oui') : t('non'), [[vrai ? t('non') : t('oui'), 'egalite-test']], t('testE', { g:a + ' × ' + v + ' + ' + b + ' = ' + nb(g), d:c + ' × ' + v + ' ' + (d < 0 ? MOINS + ' ' + (-d) : '+ ' + d) + ' = ' + nb(dr) })); };
+    return Q(t('testQ', { e:eg, v }), vrai ? t('oui') : t('non'), [[vrai ? t('non') : t('oui'), 'egalite-test'], [t('savoir'), 'egalite-test']], t('testE', { g:a + ' × ' + v + ' + ' + b + ' = ' + nb(g), d:c + ' × ' + v + ' ' + (d < 0 ? MOINS + ' ' + (-d) : '+ ' + d) + ' = ' + nb(dr) })); };
   G['5-contre-exemple'] = r => { const [f, val, ce, ok] = C(r, [['2n + 1', n => 2 * n + 1, [4, 7, 10, 13], [1, 2, 3, 5, 6, 8]], ['n² + 1', n => n * n + 1, [3, 5, 7], [1, 2, 4, 6]], ['6n − 1', n => 6 * n - 1, [6, 11], [1, 2, 3, 4, 5, 7]], ['n² + n + 1', n => n * n + n + 1, [4, 7], [1, 2, 3, 5, 6]]]);
     const n = C(r, ce), v = val(n), d = [...Array(v)].map((_, i) => i).find(i => i > 1 && v % i === 0), okm = ok.slice().sort(() => r() - .5);
     return Q(t('ceQ', { f }), 'n = ' + n, okm.slice(0, 3).map(x => ['n = ' + x, 'contre-exemple']), t('ceE', { n, f, v:nb(v), d:d + ' × ' + (v / d) })); };
@@ -186,7 +187,7 @@
   G['5-division-decimale'] = r => { const d = C(r, [0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.2, 1.5, 2.5]), q = E(r, 2, 40), a = Math.round(q * d * 10) / 10, k = Number.isInteger(d * 10) && !Number.isInteger(a * 10 / 10) ? 10 : 10;
     return Q(t('calc') + nb(a) + ' ÷ ' + nb(d), nb(q), [[nb(q / 10), 'division-virgule'], [nb(q * 10), 'division-virgule']], nb(a) + ' ÷ ' + nb(d) + ' = ' + nb(a * k) + ' ÷ ' + nb(d * k) + ' = ' + q + '.'); };
   G['5-abscisses'] = r => { const a = -E(r, 1, 12) - C(r, [0, 0.5]), b = E(r, 1, 12);
-    return Q(t('abscQ', { a:nb(a), b:nb(b) }), nb(b - a), [[nb(Math.abs(a + b)), 'distance-abscisses'], [nb(b), 'distance-abscisses']].filter(x => x[0] !== nb(b - a)), nb(b) + ' − (' + nb(a) + ') = ' + nb(b - a) + '.', fg(() => ({ t:'graduee', min:Math.floor(a) - 1, max:b + 1, pas:1, points:[[a, 'A'], [b, 'B']], etiquettes:[0, 1] }))); };
+    return Q(t('abscQ', { a:nb(a), b:nb(b) }), nb(b - a), [[nb(Math.abs(a + b)), 'distance-abscisses'], [nb(b), 'distance-abscisses'], [nb(-a), 'distance-abscisses'], [nb(b - a + 1), 'distance-abscisses']].filter((x, i, l) => x[0] !== nb(b - a) && l.findIndex(y => y[0] === x[0]) === i).slice(0, 3), nb(b) + ' − (' + nb(a) + ') = ' + nb(b - a) + '.', fg(() => ({ t:'graduee', min:Math.floor(a) - 1, max:b + 1, pas:1, points:[[a, 'A'], [b, 'B']], etiquettes:[0, 1] }))); };
 
   // ── Erreurs classiques : [explication, vanne taquine, vanne sans pitié] par langue ──
   const erreurs = {

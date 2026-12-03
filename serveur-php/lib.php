@@ -64,10 +64,16 @@ function ami_accord_parent_ok($appareil): bool {
   $appareil = (string) $appareil; if (!preg_match(AMI_FORMAT_APPAREIL, $appareil)) return false;
   return ami_val(ami_db(), 'SELECT statut FROM ami_accords_parent WHERE appareil = ?', [hash('sha256', $appareil)]) === 'actif';
 }
+// v12.30 (audit) : TOUJOURS exigé. Aucun réglage ne le coupe : l'ancien 'accord_parent_obligatoire' => false est ignoré.
+// Seul compte l'accord confirmé par e-mail et gardé par le serveur (statut « actif ») ; ce que dit l'appli ne suffit pas.
+// Appelé AVANT les quotas et avant tout appel à l'IA.
 function ami_exiger_accord_parent(array $d): void {
-  // v10.61 : exigé seulement si 'accord_parent_obligatoire' => true dans la config (par défaut : réponse directe).
-  if (empty(ami_config()['accord_parent_obligatoire'])) return;
-  if (($d['accord_parent'] ?? null) !== true || !ami_accord_parent_ok($d['appareil'] ?? '')) ami_json(['erreur' => 'accord_parent'], 403);
+  if (!ami_accord_parent_ok($d['appareil'] ?? '')) ami_json(['erreur' => 'accord_parent'], 403);
+}
+// v12.30 : pour les fonctions où l'enfant PEUT écrire un texte libre (question sur une leçon, question d'orientation) :
+// sans texte de l'enfant, rien de lui ne part, pas besoin d'accord ; avec un texte, l'accord vérifié est exigé.
+function ami_exiger_accord_si_texte(array $d, string $texte): void {
+  if (trim($texte) !== '') ami_exiger_accord_parent($d);
 }
 
 function ami_maintenant(): string { return gmdate('Y-m-d H:i:s'); }
@@ -210,11 +216,14 @@ function ami_base(string $cle, string $defaut): string { return rtrim(ami_config
 // v10.97 : la raison d’un échec de l’IA est gardée (sans aucun secret) et renvoyée au client dans « detail » ;
 // une seule nouvelle tentative pour les pannes passagères (délai, 429, 500, 529) ; « max_tokens » est signalé.
 function ami_claude_detail(): string { return (string) ($GLOBALS['ami_claude_erreur'] ?? 'reponse_illisible'); }
-function ami_claude(string $systeme, array $contenu, string $modele, int $max = 800, int $delai = 60): ?string {
+// v12.28 : $outils (facultatif) : outils de l'API, par exemple la recherche web de l'Atelier IA.
+function ami_claude(string $systeme, array $contenu, string $modele, int $max = 800, int $delai = 60, array $outils = []): ?string {
   $GLOBALS['ami_claude_erreur'] = null;
   $cle = ami_config()['anthropic_cle'] ?? '';
   if ($cle === '') { $GLOBALS['ami_claude_erreur'] = 'cle_absente'; error_log('ami claude cle_absente'); return null; }
-  $corps = json_encode(['model' => $modele, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $contenu]]]);
+  $req = ['model' => $modele, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $contenu]]];
+  if ($outils) $req['tools'] = $outils;
+  $corps = json_encode($req);
   if ($corps === false) { $GLOBALS['ami_claude_erreur'] = 'json_requete'; return null; }
   for ($essai = 0; $essai < 2; $essai++) {
     [$st, $r] = ami_http('POST', ami_base('anthropic_api', 'https://api.anthropic.com') . '/v1/messages',

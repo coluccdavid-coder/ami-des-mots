@@ -71,7 +71,8 @@ return [
   'verif_par_jour' => 10,                           // v10.54 : contrôles corrigés vérifiés par l'IA, par jour et par appareil (v10.72)
   'quota_ip_facteur' => 10,                         // v10.72 : les limites « par jour » comptent par appareil ; une même IP (le Wi-Fi d'un lycée) a droit à 10 fois la limite
   'verif_plumes' => 4,                              // v10.54 : coût d'une vérification (+1 plume par photo au-delà de la première)
-  'accord_parent_obligatoire' => false,             // v10.61 : true = l'IA attend l'accord d'un parent confirmé par e-mail (devoirs, copies, contrôles, photos)
+  // v12.30 (audit) : l'accord parental confirmé par e-mail est TOUJOURS exigé par le serveur pour le travail des enfants ;
+  // l'ancien réglage 'accord_parent_obligatoire' n'existe plus (s'il reste dans ta config-ami.php, il est ignoré).
   'lecon_photo_pages_par_jour' => 60,               // v10.66 : pages de leçons photographiées recopiées par l'IA, par jour et par appareil (remplace lecon_photo_par_jour)
   'lecon_photo_plumes' => 2,                        // v10.60 : coût d'une lecture (+1 plume par page au-delà de la première)
 
@@ -82,6 +83,12 @@ return [
   'admin_ips' => [],
   // Lancement de la veille par une tâche planifiée web (OVH : « Tâches planifiées - Cron ») : jeton secret.
   'veille_jeton' => '',
+  // v12.28 : 🧪 Atelier IA (coin admin) : l'IA cherche sur le web et rédige leçon + questions, toujours à valider avant publication.
+  'atelier_modele' => 'claude-opus-5-5',            // le plus capable pour les niveaux experts
+  'atelier_par_jour' => 10,                         // nombre maximal de demandes par jour (coût maîtrisé)
+  'atelier_par_passage' => 2,                       // demandes traitées à chaque lancement de php atelier.php
+  'atelier_recherches' => 8,                        // recherches web au plus par chapitre
+  'atelier_outil_web' => 'web_search_20250305',     // outil de recherche web de l'API Claude
   // v6.75 : publication sans validation pour certaines sortes de la veille (vide = tout passe par le coin admin).
   // Possibles : 'programme', 'annales', 'epreuve', 'diplome'. Les nouvelles QUESTIONS demandent toujours la validation d'un adulte.
   // v10.94 : l'enseignement supérieur (système 'sp' : grandes écoles, accès aux études de santé) passe TOUJOURS par le coin admin.
