@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-cfc5f2bbc0';
+const CACHE = 'amidesmots-b6032e626c';
 const FICHIERS = [
  "./",
  "index.html",
@@ -112,6 +112,7 @@ const FICHIERS = [
  "js/cours-fiches-mathematicien-1re.js",
  "js/cours-fiches-experts-2.js",
  "js/cours-fiches-juriste-astro-2.js",
+ "js/cours-fiches-geologue-banque-2.js",
  "js/cours-fiches-ens-sci.js",
  "js/cours-fiches-svt-2nde-hlp.js",
  "js/cours-fiches-ses-1re.js",
@@ -284,6 +285,7 @@ const FICHIERS = [
  "js/mat-infirmier-pratique.js",
  "js/mat-banque-banques.js",
  "js/mat-banque.js",
+ "js/mat-geologue-banque-2.js",
  "js/mat-trad-en-experts.js",
  "js/mat-trad-en-niveaux2026.js",
  "js/mat-trad-es-niveaux2026.js",
@@ -308,6 +310,9 @@ const FICHIERS = [
  "js/mat-trad-en-juriste-astro-2.js",
  "js/mat-trad-es-juriste-astro-2.js",
  "js/mat-trad-de-juriste-astro-2.js",
+ "js/mat-trad-en-geologue-banque-2.js",
+ "js/mat-trad-es-geologue-banque-2.js",
+ "js/mat-trad-de-geologue-banque-2.js",
  "js/mat-trad-en-grandes-ecoles.js",
  "js/mat-trad-es-grandes-ecoles.js",
  "js/mat-trad-de-grandes-ecoles.js",
@@ -392,10 +397,12 @@ const FICHIERS = [
  "js/mat-trad-it-mathematicien-1re.js",
  "js/mat-trad-it-experts-2.js",
  "js/mat-trad-it-juriste-astro-2.js",
+ "js/mat-trad-it-geologue-banque-2.js",
  "js/mat-trad-pt-v1095.js",
  "js/mat-trad-pt-mathematicien-1re.js",
  "js/mat-trad-pt-experts-2.js",
  "js/mat-trad-pt-juriste-astro-2.js",
+ "js/mat-trad-pt-geologue-banque-2.js",
  "js/mat-trad-it-grandes-ecoles.js",
  "js/mat-trad-pt-grandes-ecoles.js",
  "js/mat-trad-it-arts-eps-college.js",
@@ -472,6 +479,9 @@ const FICHIERS = [
  "js/maths-2026-college.js",
  "js/maths-2026-complements.js",
  "js/maths-2026-tle-plus.js",
+ "js/maths-3e-geometrie.js",
+ "js/maths-3e-algebre.js",
+ "js/maths-3e-donnees.js",
  "js/sciences-en.js",
  "js/sciences-es.js",
  "js/sciences-de.js",

@@ -26,7 +26,7 @@ Relecture de tous les points d'accès de `serveur-php/` comme le ferait un attaq
 
 ## Ajouté en v5.95
 
-- `visite.php` : compteur de fréquentation anonyme. Seuls des totaux par jour sont gardés (événement, plateforme) ;
+- `visite.php` : compteur de fréquentation anonyme (v12.16 : aussi « semaine » et « mois », une fois par appareil et par période, pour estimer les appareils différents). Seuls des totaux par jour sont gardés (événement, plateforme) ;
   aucune IP, aucun cookie, aucun identifiant ; limite anti-abus (20 envois par minute) ; « Ne pas me suivre » respecté.
 - Rappels de l'appli : notifications locales planifiées sur le téléphone, sans serveur, désactivées par défaut.
 

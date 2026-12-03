@@ -2313,3 +2313,9 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .plus .offre-col h3{ margin:0 0 8px; }
 .plus .offre-col ul{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:7px; }
 .plus .offre-col li{ font-weight:700; line-height:1.35; }
+/* v12.17 : 📚 cours d'un chapitre de maths — exemples corrigés, un par type d'exercice. */
+.exemples-corriges{ display:grid; gap:12px; padding-left:1.4rem; }
+.exemples-corriges li{ padding:10px 12px; border-radius:12px; background:rgba(255,255,255,.06); }
+.exemples-corriges .fig-exo{ max-width:240px; margin:6px 0; }
+.exemples-corriges .ex-reponse{ font-weight:700; margin:.3rem 0; }
+.exemples-corriges .ex-calcul{ font-size:.92rem; opacity:.9; margin:.2rem 0 0; }

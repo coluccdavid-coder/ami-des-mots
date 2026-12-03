@@ -2957,12 +2957,22 @@
   let qz = null;
   // v5.95 : fréquentation anonyme. Au plus une « ouverture » et une « partie » par jour et par appareil ;
   // n'envoie que le type d'événement et la plateforme (aucun code, aucun identifiant). Respecte « Ne pas me suivre ».
+  // v12.16 : en plus de l’« ouverture » du jour, une « semaine » par semaine ISO et un « mois » par mois civil (UTC) et par appareil :
+  // le serveur additionne ces compteurs pour estimer les appareils différents sur 7 jours et sur un mois. Toujours aucun identifiant.
+  function periodeVisite(e){
+    const d = new Date(), j = d.toISOString().slice(0, 10);
+    if(e === 'mois') return j.slice(0, 7);
+    if(e === 'semaine'){ const t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); t.setUTCDate(t.getUTCDate() + 3 - (t.getUTCDay() + 6) % 7);
+      const a = t.getUTCFullYear(), n = 1 + Math.floor((t - Date.UTC(a, 0, 1)) / 864e5 / 7); return a + '-S' + String(n).padStart(2, '0'); }
+    return j;
+  }
   function compterVisite(e){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
-    const cle = 'amidesmots:visite:' + e, j = new Date().toISOString().slice(0, 10);
+    const cle = 'amidesmots:visite:' + e, j = periodeVisite(e);
     try{ if(localStorage.getItem(cle) === j) return; localStorage.setItem(cle, j); }catch(x){ return; }
     const p = window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web';
     fetch(CONFIG.API_VISITE, { method:'POST', cache:'no-store', credentials:'omit', keepalive:true, headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ e, p:['android', 'ios'].includes(p) ? p : 'web' }) }).catch(() => {});
+    if(e === 'ouverture'){ compterVisite('semaine'); compterVisite('mois'); }
   }
   function questionsGo(liste, opts){ compterVisite('partie'); qz = Object.assign({ liste, i:0, bonnes:0, repondu:false }, opts); chronoPrepare(qz); afficherQuestion(); }
   // v10.85 : 🧮 calculatrice (seulement quand la question contient des calculs) et ✍️ brouillon (gardé pendant la série).
@@ -3933,11 +3943,37 @@
         TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + cartesModules('maths').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v10.48 : les cartes du coin maths côte à côte, dans une seule grille (comme les matières)
       // v5.75 : les chapitres rangés par domaine, en blocs côte à côte (plus de longue colonne à moitié vide).
       '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.tr.domaine(d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' + d.l.map(c => M.disponible(c[0])
-        ? '<button class="chap" data-a="maths-chap" data-v="' + esc(c[0]) + '"><span>' + esc(M.tr.chap(c)) + '</span><em>' + (etoiles(c[0]) || '▶ ' + SERIE_N) + '</em></button>'
+        ? '<div class="chap-ligne"><button class="chap" data-a="maths-chap" data-v="' + esc(c[0]) + '"><span>' + esc(M.tr.chap(c)) + '</span><em>' + (etoiles(c[0]) || '▶ ' + SERIE_N) + '</em></button><button class="chap-lecon" data-a="maths-cours" data-v="' + esc(c[0]) + '" title="' + esc(TXT('📚 Cours et exemples')) + '" aria-label="' + esc(TXT('📚 Cours et exemples')) + ' : ' + esc(M.tr.chap(c)) + '">📚</button></div>'
         : '<div class="chap bientot" aria-disabled="true"><span>' + esc(M.tr.chap(c)) + '</span><em>🛠️</em></div>').join('') + '</div></section>').join('') + '</div>' +
       (() => { const l = (Array.isArray(annalesMaths[e.niveau]) ? annalesMaths[e.niveau] : []).filter(x => x && /^https:\/\/(www\.)?(education\.gouv\.fr|eduscol\.education\.(gouv\.)?fr)\//.test(x.lien)).slice(0, 20);
         return l.length ? TXT('<h3>📄 Sujets officiels (sur le site du ministère)</h3><ul class="pieges-cats">') + l.map(x => '<li><a href="' + esc(x.lien) + '" target="_blank" rel="noopener noreferrer">' + esc((x.session ? x.session + ' — ' : '') + x.titre) + '</a></li>').join('') + '</ul>' : ''; })() +
       TXT('<p class="petit">👥 Battle en direct : ouvre le salon des battles et choisis « maths ».</p></main>'), 'maths');
+  }
+  // v12.17 : 📚 cours d'un chapitre de maths — la fiche (si elle existe) et un exemple corrigé de chaque type d'exercice (jusqu'à 10).
+  Object.assign(window.TRAD_ECRANS || {}, {
+    '✏️ Exemples corrigés':['✏️ Worked examples', '✏️ Ejemplos resueltos', '✏️ Gelöste Beispiele', '✏️ Esempi svolti', '✏️ Exemplos resolvidos'],
+    'Un exemple de chaque type d’exercice du chapitre, avec la réponse et le calcul.':['One example of each type of exercise in the chapter, with the answer and the working.', 'Un ejemplo de cada tipo de ejercicio del capítulo, con la respuesta y el cálculo.', 'Ein Beispiel für jede Aufgabenart des Kapitels, mit Lösung und Rechenweg.', 'Un esempio per ogni tipo di esercizio del capitolo, con la risposta e il calcolo.', 'Um exemplo de cada tipo de exercício do capítulo, com a resposta e o cálculo.'],
+    '📚 Cours et exemples':['📚 Lesson and examples', '📚 Lección y ejemplos', '📚 Lektion und Beispiele', '📚 Lezione ed esempi', '📚 Lição e exemplos'],
+    '🧠 L’essentiel':['🧠 Key points', '🧠 Lo esencial', '🧠 Das Wichtigste', '🧠 L’essenziale', '🧠 O essencial'],
+    '🧭 Méthode':['🧭 Method', '🧭 Método', '🧭 Vorgehen', '🧭 Metodo', '🧭 Método'],
+    '⚠️ Pièges':['⚠️ Traps', '⚠️ Trampas', '⚠️ Fallen', '⚠️ Trappole', '⚠️ Armadilhas'],
+    '✏️ Exemple corrigé':['✏️ Worked example', '✏️ Ejemplo resuelto', '✏️ Gelöstes Beispiel', '✏️ Esempio svolto', '✏️ Exemplo resolvido'],
+    '💪 M’entraîner':['💪 Practise', '💪 Practicar', '💪 Üben', '💪 Esercitarmi', '💪 Praticar'],
+    '↩️ Retour au coin maths':['↩️ Back to the maths corner', '↩️ Volver al rincón de mates', '↩️ Zurück zur Mathe-Ecke', '↩️ Torna all’angolo di matematica', '↩️ Voltar ao canto da matemática']
+  });
+  function exemplesMathsHTML(id){
+    const M = window.MATHS; if(!M || !M.exemples) return ''; const l = M.exemples(id, 10); if(!l.length) return '';
+    return '<section class="exemples-maths"><h3>' + esc(TXT('✏️ Exemples corrigés')) + ' <small>(' + l.length + ')</small></h3><p class="petit">' + esc(TXT('Un exemple de chaque type d’exercice du chapitre, avec la réponse et le calcul.')) + '</p><ol class="exemples-corriges">' +
+      l.map(e => '<li><p><strong>' + esc(e.enonce) + '</strong></p>' + figureExo(e) + '<p class="ex-reponse">✅ ' + esc(e.bon) + '</p>' + (e.regle ? '<p class="ex-calcul">' + esc(e.regle) + '</p>' : '') + '</li>').join('') + '</ol></section>';
+  }
+  function mathsCours(id){
+    const M = window.MATHS, c = M && M.disponible(id) && M.carte.niveaux[etatMaths().niveau].chapitres.find(x => x[0] === id); if(!c) return mathsAccueil();
+    const F = window.AMI_COURS && AMI_COURS.get && AMI_COURS.get('maths/' + id, base.ui), liste = (t, l) => l && l.length ? '<h3>' + esc(TXT(t)) + '</h3><ul>' + l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+    poser(barre('maths') + '<main class="coin-anglais coin-maths fiche-cours maths-cours"><h2>📚 ' + esc(M.tr.chap(c)) + '</h2>' +
+      (F ? '<div lang="' + esc(F.lang || 'fr') + '">' + liste('🧠 L’essentiel', F.essentiel) +
+        (F.exemple ? '<h3>' + esc(TXT('✏️ Exemple corrigé')) + '</h3><p><strong>' + esc(F.exemple.enonce) + '</strong></p><ol>' + F.exemple.etapes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') + liste('🧭 Méthode', F.methode) + liste('⚠️ Pièges', F.pieges) + (F.vanne ? '<p class="vanne-fiche">🦜 ' + esc(F.vanne) + '</p>' : '') + '</div>' : '') +
+      exemplesMathsHTML(id) +
+      '<div class="actions"><button class="moyen plein" data-a="maths-chap" data-v="' + esc(id) + '">' + esc(TXT('💪 M’entraîner')) + '</button> <button class="moyen" data-a="maths">' + esc(TXT('↩️ Retour au coin maths')) + '</button></div></main>', 'maths-cours');
   }
   const BRAVO_PROF = () => [TXT('Bravo ! Prof Pi range sa vanne… pour l’instant. 😏'), TXT('Juste ! Prof Pi est vexé de ne rien trouver à redire.'), TXT('Exact ! Même ma calculatrice applaudit. 👏'), TXT('Parfait. Je note… et je surveille. 🦝')];
   function mathsSerie(cible, n, titre, fin){
@@ -4575,6 +4611,7 @@
       case 'maths-niveau': if(window.MATHS && MATHS.NIVEAUX.includes(v)){ etatMaths().niveau = v; garder(); } return mathsAccueil();
       case 'programme-choix': base.programme = v === 'gb' ? 'gb' : 'fr'; garder(); return reglages();
       case 'maths-ton': if(TONS_PROF.some(x => x[0] === v)){ etatMaths().ton = v; garder(); } return mathsAccueil();
+      case 'maths-cours': return mathsCours(v);
       case 'maths-chap': { const c = window.MATHS && MATHS.disponible(v) && MATHS.carte.niveaux[etatMaths().niveau].chapitres.find(x => x[0] === v); return c ? mathsSerie(v, SERIE_N, '🔢 ' + MATHS.tr.chap(c)) : mathsAccueil(); }
       case 'maths-melange': return mathsSerie(etatMaths().niveau, SERIE_N, TXT('🔁 Maths ') + etatMaths().niveau);
       case 'maths-examen': return mathsExamen();
@@ -4953,7 +4990,7 @@
   // v6.0 : liens d'invitation (?ligue=, ?classe=, ?parrain=) et autres démarrages de modules.
   { const go = () => setTimeout(() => { for(const f of (window.AMI_MODULES.auDemarrage || [])) try{ f(); }catch(e){} }, 0);
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); }
-  window.AmiDesMots = { calculer, besoinCalcul, restaurerEcran, retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
+  window.AmiDesMots = { periodeVisite, exemplesMathsHTML, mathsCours, calculer, besoinCalcul, restaurerEcran, retourNavigateur, nouvelleVersion, majPrete:() => majPrete, questionsGo, formulesOffertes, appliquerCertificat, qzBonne:() => qz && qz.liste[qz.i] ? qz.liste[qz.i].bon : null, CLE_OFFRE, verifierOffre, base, J, affiche, fnv1a, urlVoix, accueil, themes, choisirJeu, commencer, lettresPossibles, distincts, motsDu, aDire, CATALOGUE, MECAS, disponible, nomJeu, aRevoir, noter, jour, defi, revoir, lecon, astuces, aToi, blague, carnet, noteVoix, sansEmojis, direPhrase, direEcoute, iaPrecharger, iaPrendre, vanneObjets, avecArticle, astuce, niveauHumour, fousRires, reglages, CONFIG, COINS, coinOuvert, offreLue, facile, nbMots, restaurer, verifierJeton, plus, ecranPlus, formatCode, rafraichir,
     get etat(){ return J(); } };
   garder();
   if(lienDefi || lienSalon){

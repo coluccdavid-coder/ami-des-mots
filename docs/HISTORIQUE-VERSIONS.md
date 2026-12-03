@@ -5,6 +5,48 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.19 — maths de 3e : pourcentages, statistiques, probabilités, fractions, notation scientifique
+
+- Pourcentages et évolutions : coefficient d’une baisse, nouveau prix, évolution à partir d’un coefficient (hausse et baisse), évolution entre deux valeurs, prix initial, évolutions successives, pourcentage pour revenir au départ, croissance d’une population sur deux ans.
+- Statistiques : moyenne, médiane d’un nombre pair de valeurs, étendue, moyenne pondérée, fréquence en %, note manquante pour une moyenne, médiane d’un tableau d’effectifs, effet d’un ajout de points, moyenne d’une classe (pas la moyenne des moyennes).
+- Probabilités : urne, événement contraire, dé (pair, multiple de 3, premier…), somme de deux dés, tirages avec et sans remise, fréquence observée, roue à secteurs, valeur impossible.
+- Fractions irréductibles : reconnaître, somme, produit, quotient, simplifier avec le PGCD, fraction égale, décimal en fraction, comparer, simplifier.
+- Notation scientifique : écrire un grand et un petit nombre, quotient, produit à renormaliser, écriture décimale, comparer, vitesse de la lumière, puissances de 10, masse Terre/Lune.
+- Nouvelles erreurs vannées (6 langues) : base d’une évolution, pourcentages additionnés, médiane d’un nombre pair, fréquence, décalage de la moyenne, tirage sans remise, fréquence et probabilité, bornes d’une probabilité, dénominateurs additionnés, fraction égale, comparer des fractions, comparer en notation scientifique.
+
+## Version 12.18 — maths de 3e : algèbre et nombres, 10 types d’exercices par chapitre
+
+- Identités remarquables : (ax + b)², (ax − b)², (ax − b)(ax + b), calcul astucieux (104², 17 × 23), différence de deux carrés développée, compléter une identité, vrai ou faux, (2x + a)² − 4x².
+- Factoriser : facteur commun (nombre, x, parenthèse), a²x² − b², carrés parfaits, a² − x², (x + a)² − b², factoriser jusqu’au bout.
+- Équations produit nul : facteurs à coefficients, solutions fractionnaires, x(x − a) = 0, x² = a², x² + kx = 0, nombre de solutions de (x − a)² = 0, problème.
+- Fonctions linéaires et affines : image, coefficient, coefficient à partir de deux images, ordonnée à l’origine, sens de variation, tarif d’une salle de sport (image et antécédent), remise en fonction linéaire, intersection de deux droites.
+- Arithmétique : décomposition en facteurs premiers, reconnaître un nombre premier, nombre de diviseurs, phares (PPCM), bouquets (PGCD), divisibilité par 3, nombre de multiples, plus petit diviseur premier, division euclidienne.
+- Nouvelles erreurs vannées (6 langues) : coefficient oublié dans le carré, facteur commun mal sorti, double solution imaginaire, sens de variation, inscription oubliée, facteur non premier, impair pris pour premier, diviseurs oubliés, reste trop grand.
+- Test v12.18 : 10 types par chapitre, développements et factorisations vérifiés numériquement, décompositions et divisions euclidiennes recalculées.
+
+## Version 12.17 — maths de 3e : 10 types d’exercices et 10 exemples corrigés par chapitre (géométrie)
+
+- Moteur : un chapitre de maths peut avoir plusieurs types d’exercices (`variantes` dans `MATHS.ajouter`) ; `MATHS.exemples(id)` en tire un exemple corrigé de chaque type, `MATHS.nbTypes(id)` les compte.
+- Théorème de Thalès (3e) : 10 types — triangles emboîtés (AN, MN, AB), papillon (AN, MN), réciproque (parallèles ou non), hauteur d’un arbre par son ombre, coefficient de réduction, piège « MB au lieu de AB », coefficient donné.
+- Trigonométrie (3e) : 10 types — rapports, côté opposé, adjacent, avec la tangente, hypoténuse, angle par cos, sin, tan, l’échelle contre le mur, la pente d’une rampe.
+- Volumes (3e) : 10 types — cylindre, contenance en litres, hauteur d’un cylindre, cône et boule en valeur exacte, fusée (cylindre + cône), silo (cylindre + demi-boule), m³ en litres, agrandissement, aquarium rempli aux trois quarts.
+- Nouvelles erreurs vannées (6 langues) : MB au lieu de AB, addition dans un papillon, réciproque, multiplier au lieu de diviser, calculatrice en radians, demi-boule, fraction du volume.
+- Coin maths : un bouton 📚 à côté de chaque chapitre ouvre la fiche de cours et les exemples corrigés (avec figures) ; les fiches du camp intensif les montrent aussi.
+
+## Version 12.16 — compteur d’appareils différents (semaine, mois)
+
+- En plus de l’« ouverture » du jour, chaque appareil envoie au plus une « semaine » par semaine ISO et un « mois » par mois civil (même requête anonyme : type d’événement et plateforme, rien d’autre ; « Ne pas me suivre » respecté).
+- Page d’administration : nouvelle section « 👥 Appareils différents » (8 dernières semaines, 6 derniers mois, par plateforme), à côté de la fréquentation quotidienne.
+- `visite.php` accepte les événements `semaine` et `mois` (aucune nouvelle table : `ami_visites` suffit). Mentions légales et docs/SECURITE.md mises à jour.
+- Test v5.95 étendu : trois envois à la première ouverture, rien de plus le même jour, seulement l’ouverture un autre jour de la même semaine, semaines ISO aux bords d’année.
+
+## Version 12.15 — géologue et banque étoffés
+
+- Niveau géologue-climatologue : 4 chapitres de plus (10 au total) — tectonique des plaques (dorsales, subduction, points chauds, preuves), histoire de la Terre et de la vie (éons, extinctions, datation), sols, altération et érosion, glaciers et cryosphère.
+- Banque, finance et assurance : 4 chapitres de plus (10 au total) — l’assurance (primes, franchises, sinistres, régimes obligatoires), la finance d’entreprise (bilan, trésorerie, financements), innovation et crypto-actifs (paiements, open banking, MiCA), calculs financiers (intérêts simples et composés, actualisation, pourcentages successifs, VAN).
+- 160 questions, 8 fiches de cours (français et anglais), noms et questions traduits en anglais, espagnol, allemand, italien et portugais (italien et portugais chargés à la demande). Toujours pour comprendre, jamais un conseil d’investissement personnel.
+- Tests : nouveau test v12.15 ; comptes des tests v10.73 (géologue 10 chapitres) et v10.78 (banque 10 chapitres, 200 questions) mis à jour.
+
 ## Version 12.14 — juriste et astrophysicien étoffés
 
 - Niveau juriste : 4 chapitres de plus (11 au total) — droit de la santé (droits des malades, fin de vie, dons d’organes), droit du sport (fédérations, dopage, TAS, arrêt Bosman), droit des animaux (loi de 2021, maltraitance, CITES), fiscalité (impôt sur le revenu, TVA, successions, fraude et optimisation).

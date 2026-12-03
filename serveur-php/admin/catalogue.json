@@ -5556,6 +5556,38 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "tectonique-plaques",
+    "Tectonique des plaques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "histoire-terre",
+    "Histoire de la Terre et de la vie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sols-erosion",
+    "Sols, altération et érosion",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "glaciers",
+    "Glaciers et cryosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "physique-spe": [
@@ -6552,6 +6584,38 @@
    [
     "monnaie",
     "Monnaie, inflation et banques centrales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "assurance",
+    "L’assurance : primes, sinistres, garanties",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "finance-entreprise",
+    "La finance d’entreprise",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "innovation-crypto",
+    "Innovation : fintech, paiements, crypto-actifs",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "calculs-financiers",
+    "Calculs financiers : intérêts, actualisation, rendement",
     [
      "Tle",
      "Sup"

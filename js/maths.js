@@ -328,7 +328,7 @@
   G['3-trigonometrie'] = r => { const [a, b, c] = C(r, TRIPLETS), f = C(r, ['cos', 'sin', 'tan']);
     const bon = { cos:fr(a, c), sin:fr(b, c), tan:fr(b, a) }[f];
     const faux = { cos:[[fr(b, c), 'trigo-confusion'], [fr(c, a), 'trigo-inverse']], sin:[[fr(a, c), 'trigo-confusion'], [fr(c, b), 'trigo-inverse']], tan:[[fr(a, b), 'trigo-confusion'], [fr(b, c), 'trigo-confusion']] }[f];
-    return Q(T('Triangle ABC rectangle en B : AB = ') + a + T(' (côté adjacent à Â), BC = ') + b + ', AC = ' + c + '. ' + f + '(Â) = ?', bon, faux, T('CAH-SOH-TOA.'), fg(F => F.triRect(a, b, ['A', 'B', 'C'], { AB:String(a), BC:String(b), AC:String(c) }, { angles:{ A:'' } }))); };
+    return Q(T('Triangle ABC rectangle en B : AB = ') + a + T(' (côté adjacent à Â), BC = ') + b + ', AC = ' + c + '. ' + f + '(Â) = ?', bon, faux, T('CAH-SOH-TOA.') + ' ' + f + '(Â) = ' + { cos:'AB/AC', sin:'BC/AC', tan:'BC/AB' }[f] + ' = ' + bon + '.', fg(F => F.triRect(a, b, ['A', 'B', 'C'], { AB:String(a), BC:String(b), AC:String(c) }, { angles:{ A:'' } }))); };
   G['3-fonctions'] = r => { const a = S(r, -6, 6), b = S(r, -9, 9), x = S(r, -5, 5), y = a * x + b;
     return C(r, [() => Q('f(x) = ' + poly([a, b]) + T('. Calcule f(') + nb(x) + ').', nb(y), [[nb(a * (x + b)), 'image-priorite'], [nb(-y), 'relatifs-signe']], nb(a) + ' × ' + par(x) + signe(b) + '.'),
       () => Q('f(x) = ' + poly([a, b]) + T('. Antécédent de ') + nb(y) + ' ?', nb(x), [[nb(a * y + b), 'antecedent-image'], [fr(y + b, a), 'equation-signe']], T('On résout ') + poly([a, b]) + ' = ' + nb(y) + '.')])(); };
@@ -342,7 +342,7 @@
   G['3-probabilites'] = r => { const [n, nom] = C(r, [[2, T('pile')], [6, T('6 avec un dé')]]);
     return Q(T('On lance deux fois (pièce ou dé). Probabilité d’obtenir deux fois ') + nom + ' ?', fr(1, n * n), [[fr(2, n), 'proba-deux'], [fr(1, n), 'proba-deux']], '1/' + n + ' × 1/' + n + '.'); };
   G['3-volumes'] = r => { const R = E(r, 2, 6), h = E(r, 3, 12);
-    return Q(T('Volume d’un cylindre de rayon ') + R + T(' cm et de hauteur ') + h + T(' cm, arrondi à l’unité ?'), nb(Math.round(Math.PI * R * R * h)) + ' cm³', [[nb(Math.round(2 * Math.PI * R * h)) + ' cm³', 'volume-aire'], [nb(Math.round(Math.PI * R * h)) + ' cm³', 'volume-carre']], 'π × ' + R + '² × ' + h + '.', fg(() => ({ t:'solide', forme:'cylindre', cotes:[R + ' cm', h + ' cm'] }))); };
+    return Q(T('Volume d’un cylindre de rayon ') + R + T(' cm et de hauteur ') + h + T(' cm, arrondi à l’unité ?'), nb(Math.round(Math.PI * R * R * h)) + ' cm³', [[nb(Math.round(2 * Math.PI * R * h)) + ' cm³', 'volume-aire'], [nb(Math.round(Math.PI * R * h)) + ' cm³', 'volume-carre']], 'V = π × R² × h = π × ' + R + '² × ' + h + ' ≈ ' + nb(Math.round(Math.PI * R * R * h)) + ' cm³.', fg(() => ({ t:'solide', forme:'cylindre', cotes:[R + ' cm', h + ' cm'] }))); };
   // 2nde
   G['2-intervalles'] = r => { const a = S(r, -8, 4), b = a + E(r, 2, 9);
     return Q(T('Les x tels que ') + nb(a) + ' ≤ x < ' + nb(b) + T(' s’écrivent :'), '[' + nb(a) + ' ; ' + nb(b) + '[', [[']' + nb(a) + ' ; ' + nb(b) + ']', 'intervalle-crochets'], ['[' + nb(a) + ' ; ' + nb(b) + ']', 'intervalle-crochets']], T('≤ : crochet fermé, < : crochet ouvert.')); };
@@ -489,12 +489,22 @@
   // v6.23 : extensions du programme 2026 (js/maths-2026-*.js). Chaque fichier apporte ses chapitres, générateurs,
   // erreurs classiques et traductions (en, es, de, it, pt) ; rien n'est remplacé, tout s'ajoute.
   const LANGS = ['fr', 'en', 'es', 'de', 'it', 'pt'];
+  const VARIANTES = {};
+  // v12.17 : exemples corrigés d'un chapitre, un par type d'exercice (au plus n), même graine = mêmes exemples.
+  function exemples(id, n, graine){ const l = VARIANTES[id] || (G[id] ? [G[id]] : []); n = n || 10;
+    return l.slice(0, n).map((v, i) => { let q = null; try{ q = v(hasard((graine || 2027) + 7919 * (i + 1))); }catch(e){ q = null; }
+      return q && { enonce:fin(q.enonce), bon:fin(q.bon), regle:fin(q.expl), ...(q.fig ? { figure:q.fig } : {}) }; }).filter(Boolean); }
+  const nbTypes = id => (VARIANTES[id] || (G[id] ? [G[id]] : [])).length;
   function ajouter(x){
     const L = window.MATHS_LANGUES || {};
     for(const [niv, liste] of Object.entries(x.chapitres || {})){ const n = PROGRAMME.niveaux[niv]; if(!n) continue;
       for(const c of liste){ if(n.chapitres.some(y => y[0] === c[0])) continue; n.chapitres.push([c[0], c[1], c[2]]);
         LANGS.slice(1).forEach((l, i) => { if(L[l] && c[3 + i]) L[l].chapitres[c[0]] = c[3 + i]; }); } }
     Object.assign(G, x.G || {});
+    // v12.17 : plusieurs types d'exercices par chapitre. variantes:{ id:[f1, f2…] } — le générateur garde sa variante d'origine
+    // en premier et tire au hasard parmi toutes ; exemples(id) en sort un exemple corrigé de chaque type.
+    for(const [id, l] of Object.entries(x.variantes || {})){ const base = VARIANTES[id] || (G[id] ? [G[id]] : []), tout = base.concat(l);
+      VARIANTES[id] = tout; G[id] = r => tout[Math.floor(r() * tout.length)](r); }
     for(const [cle, v] of Object.entries(x.erreurs || {})){ const f = v.fr; ERREURS[cle] = { e:f[0], t:[].concat(f[1]), s:[].concat(f[2]) };
       for(const l of LANGS.slice(1)) if(L[l] && v[l]) L[l].erreurs[cle] = { e:v[l][0], t:[].concat(v[l][1]), s:[].concat(v[l][2]) }; }
     for(const [d, v] of Object.entries(x.domaines || {})) LANGS.slice(1).forEach((l, i) => { if(L[l] && v[i]) L[l].domaines[d] = v[i]; });
@@ -506,5 +516,5 @@
   function fg(f){ const F = window.FIGURES && window.FIGURES.fab; if(!F) return undefined; try{ return { fig:f(F) }; }catch(e){ return undefined; } }
   const outils = { Q, E, C, S, pgcd, ppcm, fr, frb, nb, poly, LANGUE, MOINS, fg };
 
-  window.MATHS = { ajouter, tx, outils, tr, NIVEAUX, PROGRAMME, EXAMENS, ERREURS, G, hasard, nb, fr, poly, question, serie, questionsSalon, vanne, disponible, chapitresDe, adopterCarte, get carte(){ return carte; } };
+  window.MATHS = { exemples, nbTypes, VARIANTES, ajouter, tx, outils, tr, NIVEAUX, PROGRAMME, EXAMENS, ERREURS, G, hasard, nb, fr, poly, question, serie, questionsSalon, vanne, disponible, chapitresDe, adopterCarte, get carte(){ return carte; } };
 })();
