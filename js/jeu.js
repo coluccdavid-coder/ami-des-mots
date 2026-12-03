@@ -268,7 +268,7 @@
     examens:['maths-examen', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'examen-reel', 'examen-rendre', 'examen-sujet'], experts:[],
     village3d:['accueil-3d'], motscity:[]
   };
-  const EXPERTS = ['mathematicien', 'geneticien', 'geophysicien', 'juriste', 'astrophysicien', 'geologue'];
+  const EXPERTS = ['mathematicien', 'geneticien', 'geophysicien', 'juriste', 'astrophysicien', 'geologue', 'scientifique'];
   // v12.0 : noms des coins pour le tableau « Gratuit / Plus » (mêmes que js/admin.js).
   const NOMS_COINS = { pieges:'🪤 Pièges des francophones', situations:'☕ Situations de la vie', histoires:'📚 Histoires', dictee:'✍️ Dictée rigolote', parcours:'🗺️ Parcours', phrases:'🧩 Atelier des phrases',
     battle:'🎤 Battle de vannes', rap:'🎧 Rap battle', tournoi:'🏆 Tournoi en famille', 'defi-pote':'🔗 Défi entre potes', salon:'🚀 Salon en ligne (battles à distance)',
@@ -4099,7 +4099,8 @@
       ['geophysicien', '🌋', 'Niveau géophysicien', 'Sismologie, intérieur de la Terre, plaques, magnétisme, gravité : au-delà du programme.'],
       ['juriste', '⚖️', 'Niveau juriste', 'Grands arrêts, procédure, numérique, propriété intellectuelle, consommation, environnement, théorie du droit'],
       ['astrophysicien', '🔭', 'Niveau astrophysicien', 'Relativité, trous noirs, ondes gravitationnelles, cosmologie, exoplanètes, missions spatiales'],
-      ['geologue', '🪨', 'Niveau géologue et climatologue', 'Minéraux et roches, paléoclimats, océans, risques naturels, ressources, géologie de la France']].filter(x => M.trouver(x[0]));
+      ['geologue', '🪨', 'Niveau géologue et climatologue', 'Minéraux et roches, paléoclimats, océans, risques naturels, ressources, géologie de la France'],
+      ['scientifique', '🔬', 'Niveau grand scientifique', 'Méthode scientifique, grandes découvertes, physique quantique, grandes idées de la chimie']].filter(x => M.trouver(x[0]));
     if(!l.length) return '';
     return '<section class="domaine experts" id="experts"><h3>' + TXT('🚀 Au-delà du programme : niveaux experts') + '</h3><p class="petit">' + TXT('Pour ceux qui veulent aller plus loin que le bac : des questions de niveau licence et plus, avec une fiche de cours par chapitre.') + '</p>' +
       '<div class="cartes-anglais">' + l.map(x => '<button class="carte-anglais carte-expert" data-a="matiere" data-v="' + x[0] + '" data-o="classe"><span class="ic">' + x[1] + '</span><strong>' + TXT(x[2]) + '</strong><small>' + TXT(x[3]) + '</small></button>').join('') + '</div></section>';
