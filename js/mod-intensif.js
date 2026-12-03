@@ -190,13 +190,15 @@
   function essentielTire(n){ const vus = new Set(), out = [];
     for(const q of questions(n, 12)){ const r = String(q.regle || '').trim(); if(r && !vus.has(r)){ vus.add(r); out.push(r); } if(out.length >= 6) break; }
     return out; }
+  // v12.17 : en maths, un exemple corrigé de chaque type d'exercice du chapitre (jusqu'à 10), sous la fiche.
+  const exemplesMaths = n => n.mid === 'maths' && window.AmiDesMots && AmiDesMots.exemplesMathsHTML ? AmiDesMots.exemplesMathsHTML(n.cid) : '';
   function htmlFiche(n){
     const A = api(), esc = A.esc, F = window.AMI_COURS && AMI_COURS.get(cle(n), A.base().ui);
     const liste = (t, l) => l && l.length ? '<h3>' + esc(tx(t)) + '</h3><ul>' + l.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
-    if(!F){ const e = essentielTire(n); return '<p class="petit">' + esc(tx('Pas encore de fiche rédigée : voici l’essentiel, tiré des questions.')) + '</p>' + liste('🧠 L’essentiel', e); }
+    if(!F){ const e = essentielTire(n); return '<p class="petit">' + esc(tx('Pas encore de fiche rédigée : voici l’essentiel, tiré des questions.')) + '</p>' + liste('🧠 L’essentiel', e) + exemplesMaths(n); }
     return '<div lang="' + (F.lang || 'fr') + '">' + liste('🧠 L’essentiel', F.essentiel) +
       (F.exemple ? '<h3>' + esc(tx('✏️ Exemple corrigé')) + '</h3><p><strong>' + esc(F.exemple.enonce) + '</strong></p><ol>' + F.exemple.etapes.map(x => '<li>' + esc(x) + '</li>').join('') + '</ol>' : '') +
-      liste('🧭 Méthode', F.methode) + liste('⚠️ Pièges', F.pieges) + (F.vanne ? '<p class="vanne-fiche">🦜 ' + esc(F.vanne) + '</p>' : '') + '</div>';
+      liste('🧭 Méthode', F.methode) + liste('⚠️ Pièges', F.pieges) + (F.vanne ? '<p class="vanne-fiche">🦜 ' + esc(F.vanne) + '</p>' : '') + '</div>' + exemplesMaths(n);
   }
   function mesFiches(mid){ const C = window.AMI_CAHIER; if(!C) return []; const l = C.cahier().lecons; return mid ? l.filter(x => x.matiere === mid || (mid === 'mathematicien' && x.matiere === 'maths')) : l; }
   function ecranFiche(v, depuis){

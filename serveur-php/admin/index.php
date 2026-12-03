@@ -200,6 +200,25 @@ function section_frequentation(PDO $db, callable $e): string {
   return $h . '</table></section>';
 }
 
+// ── v12.16 : appareils différents par semaine et par mois. Chaque appareil envoie au plus une « semaine » par semaine ISO
+// et un « mois » par mois civil : la somme estime le nombre d'appareils distincts, sans aucun identifiant. ──
+function section_appareils(PDO $db, callable $e): string {
+  try { $l = $db->query("SELECT jour, evenement, plateforme, n FROM ami_visites WHERE evenement IN ('semaine', 'mois') AND jour >= '" . gmdate('Y-m-d', time() - 200 * 86400) . "'")->fetchAll(); }
+  catch (Throwable $x) { return ''; }
+  $sem = []; $mois = [];
+  foreach ($l as $r) { $n = (int) $r['n']; $t = strtotime($r['jour'] . ' 12:00:00 UTC');
+    if ($r['evenement'] === 'semaine') { $k = gmdate('o-\SW', $t); $sem[$k][$r['plateforme']] = ($sem[$k][$r['plateforme']] ?? 0) + $n; }
+    else { $k = substr($r['jour'], 0, 7); $mois[$k][$r['plateforme']] = ($mois[$k][$r['plateforme']] ?? 0) + $n; } }
+  krsort($sem); krsort($mois); $sem = array_slice($sem, 0, 8, true); $mois = array_slice($mois, 0, 6, true);
+  $h = '<section><h2>👥 Appareils différents</h2><p class="petit">Estimation anonyme : chaque appareil compte une fois par semaine et une fois par mois, quel que soit le nombre d’ouvertures. Une personne avec un téléphone et un ordinateur compte deux fois ; les navigateurs « Ne pas me suivre » ne comptent pas. La semaine ou le mois en cours ne sont pas terminés.</p>';
+  if (!$sem && !$mois) return $h . '<p>Pas encore de données (compteur ajouté en v12.16).</p></section>';
+  $tab = function (array $x, string $titre) use ($e): string {
+    $t = '<table><tr><th>' . $titre . '</th><th>Appareils</th><th>web</th><th>Android</th><th>iOS</th></tr>';
+    foreach ($x as $k => $p) $t .= '<tr><td>' . $e((string) $k) . '</td><td><strong>' . array_sum($p) . '</strong></td><td>' . ($p['web'] ?? 0) . '</td><td>' . ($p['android'] ?? 0) . '</td><td>' . ($p['ios'] ?? 0) . '</td></tr>';
+    return $t . '</table>'; };
+  return $h . $tab($sem, 'Semaine') . $tab($mois, 'Mois') . '</section>';
+}
+
 // ── Codes cadeaux : seule l'empreinte est gardée ; les codes en clair ne s'affichent qu'une fois. ──
 function creer_cadeaux(PDO $db, array $p): array {
   $n = max(1, min(200, (int) ($p['nombre'] ?? 1))); $mois = max(1, min(24, (int) ($p['mois'] ?? 1))); $lot = mb_substr(trim((string) ($p['lot'] ?? '')), 0, 60);
@@ -239,7 +258,7 @@ function formulaire_offre(PDO $db, string $jeton, callable $e): string {
 // publier() : voir veille-publier.php (partagé avec la publication automatique de la veille).
 $j = $e($_SESSION['jeton']);
 $l = $db->query("SELECT * FROM ami_veille WHERE statut = 'a_valider' ORDER BY id")->fetchAll();
-$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
+$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
 if (!$l) $out .= '<section><p>Rien à valider. Lance la veille : <code>php veille.php</code> (ou la tâche planifiée).</p></section>';
 foreach ($l as $v) {
   $p = json_decode($v['proposition'], true); $so = $p['sorte'] ?? '';
