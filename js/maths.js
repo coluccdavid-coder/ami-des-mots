@@ -313,7 +313,7 @@
   G['4-notation-scientifique'] = r => { const m = E(r, 11, 99) / 10, p = E(r, 3, 7), N = Math.round(m * 10 ** p);
     return Q(T('Écris ') + nb(N) + T(' en notation scientifique.'), nb(m) + ' × 10' + exp(p), [[nb(m * 10) + ' × 10' + exp(p - 1), 'sci-mantisse'], [nb(m) + ' × 10' + exp(p - 1), 'sci-exposant'], [nb(m) + ' × 10' + exp(p + 1), 'sci-exposant']], T('La virgule se déplace de ') + p + T(' rangs.')); };
   G['4-vitesse'] = r => { const v = C(r, [30, 40, 60, 80, 90, 120]), t = C(r, [15, 30, 45, 90]), d = v * t / 60;
-    return Q(T('Une voiture parcourt ') + nb(d) + T(' km en ') + t + T(' minutes. Sa vitesse en km/h ?'), v + ' km/h', [[nb(d / t, 2) + ' km/h', 'vitesse-minutes'], [nb(d * t) + ' km/h', 'vitesse-minutes']], t + T(' min = ') + nb(t / 60) + T(' h, donc ') + nb(d) + ' ÷ ' + nb(t / 60) + '.'); };
+    return Q(T('Une voiture parcourt ') + nb(d) + T(' km en ') + t + T(' minutes. Sa vitesse en km/h ?'), v + ' km/h', [[nb(d / t, 2) + ' km/h', 'vitesse-minutes'], [nb(d * t) + ' km/h', 'vitesse-minutes'], [nb(d) + ' km/h', 'vitesse-minutes']], t + T(' min = ') + nb(t / 60) + T(' h, donc ') + nb(d) + ' ÷ ' + nb(t / 60) + '.'); };
   // 3e
   G['3-identites'] = r => { const a = E(r, 1, 9);
     return C(r, [() => Q(T('Développe : (x + ') + a + ')²', poly([1, 2 * a, a * a]), [[poly([1, 0, a * a]), 'identite-double'], [poly([1, a, a * a]), 'identite-double']], '(a + b)² = a² + 2ab + b².'),

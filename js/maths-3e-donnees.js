@@ -171,10 +171,10 @@
     r => { const n = C(r, [5, 6, 8, 10]), rr = E(r, 2, n - 2);
       return Q(t('sans', { r:rr, n }), fr(rr * (rr - 1), n * (n - 1)), [[fr(rr * rr, n * n), 'proba-remise'], [fr(2 * rr - 1, 2 * n - 1), 'proba-deux']].filter(x => x[0] !== fr(rr * (rr - 1), n * (n - 1))), t('sansE', { r:rr, n, r1:rr - 1, n1:n - 1, q:fr(rr * (rr - 1), n * (n - 1)) })); },
     r => { const N = C(r, [100, 200, 500, 1000]), n = Math.round(N * (0.44 + r() * 0.12));
-      return Q(t('freqP', { N:nb(N), n }), nb(n / N), [['0,5', 'frequence-proba'], [nb(n), 'frequence-pourcent'], [nb(Math.round(N / n * 1000) / 1000), 'frequence-pourcent']].filter(x => x[0] !== nb(n / N)), t('freqPE', { n, N:nb(N), r:nb(n / N) })); },
+      return Q(t('freqP', { N:nb(N), n }), nb(n / N), [[nb(0.5), 'frequence-proba'], [nb(n), 'frequence-pourcent'], [nb(Math.round(N / n * 1000) / 1000), 'frequence-pourcent']].filter(x => x[0] !== nb(n / N)), t('freqPE', { n, N:nb(N), r:nb(n / N) })); },
     r => { const a = C(r, [30, 45, 60, 90, 120, 180]);
       return Q(t('roue', { a }), fr(a, 360), [[nb(a / 100), 'proba-autres'], [fr(1, 360 / a + 1), 'proba-autres'], [fr(a, 180), 'proba-autres']].filter(x => x[0] !== fr(a, 360)), t('roueE', { a, r:fr(a, 360) })); },
-    r => { const b = C(r, ['1,2', '120 %', MO + '0,3', '3/2']), ok = [['0', 'proba-bornes'], ['1', 'proba-bornes'], ['0,99', 'proba-bornes'], ['45 %', 'proba-bornes'], ['2/3', 'proba-bornes']];
+    r => { const b = C(r, [nb(1.2), '120 %', nb(-0.3), '3/2']), ok = [['0', 'proba-bornes'], ['1', 'proba-bornes'], [nb(0.99), 'proba-bornes'], ['45 %', 'proba-bornes'], ['2/3', 'proba-bornes']];
       return Q(t('imposs'), b, [C(r, ok.slice(0, 2)), ok[2 + E(r, 0, 2)]], t('impossE', { b })); }
   ];
 
@@ -193,7 +193,7 @@
       return Q(t('pgcdIrr', { a, b, g }), fr(p, q), [[part, 'simplifier-incomplet'], [fr(q, p), 'simplifier-incomplet']], a + ' ÷ ' + g + ' = ' + p + ' ; ' + b + ' ÷ ' + g + ' = ' + q + '.'); },
     r => { const [a, b] = C(r, [[3, 4], [2, 5], [5, 6], [4, 7], [2, 3]]), k = E(r, 3, 8);
       return Q(t('egale', { f:a + '/' + b }), (a * k) + '/' + (b * k), [[(a + k) + '/' + (b + k), 'fraction-egale'], [(a * k) + '/' + (b + k), 'fraction-egale'], [(a * a) + '/' + (b * b), 'fraction-egale']], t('egaleE', { f:a + '/' + b, a, b, k, r:(a * k) + '/' + (b * k) })); },
-    r => { const n = C(r, [36, 75, 45, 12, 85, 64, 28]), g = pgcd(n, 100), d = '0,' + String(n).padStart(2, '0');
+    r => { const n = C(r, [36, 75, 45, 12, 85, 64, 28]), g = pgcd(n, 100), d = nb(n / 100);
       return Q(t('decFr', { d }), fr(n, 100), [[n + '/100', 'simplifier-incomplet'], [fr(n, 1000), 'conversion-facteur'], [(n / 2 % 1 ? n : n / 2) + '/50', 'simplifier-incomplet']].filter(x => x[0] !== fr(n, 100)), t('decFrE', { d, n, g, r:fr(n, 100) })); },
     r => { const [x, y] = C(r, [[[5, 6], [7, 9]], [[3, 4], [5, 7]], [[2, 3], [5, 8]], [[4, 5], [7, 9]], [[7, 12], [5, 8]], [[3, 8], [2, 5]]]), d = x[1] * y[1] / pgcd(x[1], y[1]), a2 = x[0] * d / x[1], b2 = y[0] * d / y[1];
       const A = x.join('/'), B = y.join('/'), big = a2 > b2 ? A : B, small = a2 > b2 ? B : A;
