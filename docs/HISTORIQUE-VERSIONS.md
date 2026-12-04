@@ -5,6 +5,116 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.47 — 🔬 niveau grand scientifique : les plus grandes connaissances de la science
+
+- Quatre nouveaux chapitres dans le 🔬 Niveau grand scientifique (terminale et supérieur), qui en compte maintenant huit :
+  - relativité et cosmologie : vitesse de la lumière, dilatation du temps, gravitation selon Einstein, GPS, Big Bang et rayonnement fossile, trous noirs, ondes gravitationnelles, exoplanètes, matière et énergie noires ;
+  - les grands théorèmes des mathématiques : Pythagore, Euclide et les nombres premiers, √2 et π, Fermat-Wiles, Gödel, quatre couleurs, Newton et Leibniz, Al-Khwârizmî, Euler, Cantor, Ada Lovelace, Emmy Noether, Riemann ;
+  - biologie moderne : théorie cellulaire, ADN et protéines, mitochondries et endosymbiose, photosynthèse, évolution, génome humain, vaccins, antibiotiques et virus, neurones, plasticité, sommeil, microbiote, biodiversité ;
+  - la révolution numérique : algorithmes, binaire, Turing, loi de Moore, Internet et Web, apprentissage automatique, réseaux de neurones, erreurs et biais des IA, chiffrement, mots de passe, données personnelles, impact environnemental.
+- 20 questions par chapitre (80 en tout), dans les 6 langues ; une vanne par mauvaise réponse ; une fiche de cours par chapitre en français et en anglais.
+- Traductions italiennes et portugaises chargées à la demande.
+- Test v12.47 : questions uniques dans toute l’appli, vannes validées par le juge dans les 6 langues, fiches, séries, traductions.
+
+---
+
+## Version 12.46 — 📐 maths de 5e : cercle et disque, volumes, angles, triangles, parallélogrammes
+
+- Cinq chapitres de géométrie de 5e passent à 10 types d’exercices :
+  - cercle et disque : périmètre par le rayon ou le diamètre, demi-disque, aire exacte avec π, pizza, rayon, quart de disque, roue de vélo, rayon doublé → aire × 4 ;
+  - volumes : cube, caisse en m, prisme (aire de base × hauteur), cylindre exact avec π, hauteur manquante, litres d’un bac en dm, prisme à base triangulaire, petits cubes, verre cylindrique ;
+  - angles et parallèles : correspondants, opposés par le sommet, adjacents supplémentaires, réciproque (parallèles ou non), nommer les angles, angles intérieurs du même côté, complémentaires, alternes-internes ;
+  - triangles : somme des angles, triangle rectangle, équilatéral, isocèle, constructible ou non, longueur possible du troisième côté, rectangle isocèle, deux angles droits impossibles ;
+  - parallélogrammes : angles opposés, angles consécutifs, diagonales, périmètre, losange, diagonales du rectangle, nature (rectangle, losange), aire base × hauteur.
+- Deux nouvelles erreurs vannées (somme des angles, formule du volume).
+- Test v12.46 : 10 types, 300 tirages, corrections recalculées (périmètre, pizza, hauteur d’un pavé, cylindre, angles, inégalité triangulaire, parallélogramme), traductions.
+- Correction (v12.44) : une vanne italienne contenait « tue » (« le tue x »), mot refusé par le juge ; reformulée (« Queste x… »).
+- Cette version contient aussi la v12.45 (équations, ratios, fréquences, probabilités, volumes), livrée avec elle.
+
+## Version 12.45 — 🔢 maths de 5e : équations, ratios, fréquences, probabilités, volumes
+
+- Cinq chapitres de 5e passent à 10 types d’exercices :
+  - équations : x − b = c, ax + b = c, x ÷ a = c, b + x = c, nombre pensé, double / triple / quadruple, côté d’un carré par son périmètre, balance, tester une solution ;
+  - ratios : partage de bonbons, sirop et eau, fraction reçue, simplifier un ratio, ratio filles : garçons, mortier, écart connu, partage en trois (1 : 2 : 3), une part connue ;
+  - fréquences : fraction simplifiée, nombre décimal, effectif à partir d’un pourcentage, complément à 100 %, retrouver le total, comparer deux classes, fréquence du 6, tableau de transports ;
+  - probabilités : nombre supérieur à k sur un dé, roue, cœur dans un jeu de 32 cartes, voyelles d’un mot, pièce, urne à trois couleurs, multiples de 3, comparer deux urnes, événement impossible ;
+  - conversions de volumes : L → cL, m³ → L (piscine), cm³ → L, mL → L, dm³ → L, contenance d’un aquarium, cL → L, comparer deux volumes, nombre de verres.
+- Corrections calculées, erreurs classiques vannées, 6 langues.
+- Test v12.45 : 10 types, 300 tirages par chapitre, corrections recalculées (équations, balance, ratios, fréquences, urnes, aquarium, piscine), traductions.
+
+## Version 12.44 — 🔐 mots de passe allumés, page d’administration sur téléphone, maths de 5e (suite)
+
+- Mots de passe allumés (`MOTS_DE_PASSE:true` dans js/config-site.js), comme préparé en v11.9 :
+  - Espace parents : à la première visite, un adulte choisit un mot de passe parent (8 caractères au moins, confirmé), qui remplace la multiplication ; un code de secours (12 caractères) s’affiche une seule fois pour le cas d’oubli ;
+  - profils : chaque profil peut avoir son mot de passe (facultatif, 4 caractères au moins), demandé avant de l’ouvrir, le modifier ou le supprimer ; le mot de passe parent l’ouvre aussi ; 🔒 dans « Qui joue ? » ;
+  - seules des empreintes PBKDF2-SHA-256 (sel aléatoire, 150 000 tours) sont gardées sur l’appareil ; ces verrous n’ouvrent jamais Plus.
+- Administration : la page tient maintenant sur un téléphone (rien ne dépasse à gauche ou à droite ; les tableaux larges, comme les liens Stripe, défilent dans leur carte ; barres de fréquentation proportionnelles).
+- Maths de 5e : cinq chapitres de plus passent à 10 types d’exercices — division par un décimal (÷ 0,1, moitiés, quarts, ruban, prix au kilo, partage, calcul équivalent, verres, plus grand ou plus petit), nombres premiers (pas premier, 1, seul premier pair, nombre de diviseurs, plus petit diviseur premier, premier ou non, suivant, combien entre deux dizaines, produit de deux premiers), décomposition (avec puissances, retrouver le nombre, plus grand facteur, simplifier une fraction, divisibilité, carré parfait, écriture complète, 100 / 1 000 / 10 000, facteur manquant), puissances (cube, 10ⁿ, 2ⁿ, comparer, priorités, décimal au carré, aire du carré, volume du cube), développer et réduire (k(a + x), k(bx + a), réduire, x × x, factoriser complètement, x(x + a), calculer pour une valeur, aire d’un rectangle). Trois nouvelles erreurs vannées (diviseurs oubliés, puissances de 10, réduire les x).
+- Tests : v11.9 mis à jour (allumé sur le site) ; v12.44 (10 types, 300 tirages, corrections recalculées dont la factorisation complète, traductions, page d’administration).
+
+## Version 12.43 — 🔢 maths de 5e : moyenne, aire du triangle, échelles, pourcentages, événement contraire
+
+- Cinq chapitres de 5e passent de 1 à 10 types d’exercices (donc 10 exemples corrigés chacun) :
+  - moyenne : températures, note manquante pour viser une moyenne, moyenne de deux nombres, somme à partir de la moyenne, tableau d’effectifs, nouvelle note, +p points à toutes les notes, comparer à un seuil, temps de trajet ;
+  - aire du triangle : triangle rectangle, hauteur ou base manquante, terrain en m², hauteur extérieure, même base et même hauteur, triangle dans un rectangle, façade de maison, choisir la bonne hauteur ;
+  - échelles : carte au 1/100 000 en km, réel → plan, trouver l’échelle, maquette, agrandissement, échelle graphique, dimensions d’une pièce, carte la plus détaillée, ce que représente 1 cm ;
+  - pourcentages : p % de N, hausse, 10 %, 50 %, 25 % de tête, retrouver le taux de remise, part d’une classe, fraction → pourcentage, pourboire ;
+  - événement contraire : fraction, pourcentage, dé, météo, sac de boules, événements contraires, nombre pair, jeu de cartes, événement certain.
+- Corrections calculées, 6 nouvelles erreurs classiques vannées (note manquante, moyenne pondérée, mauvaise hauteur, aire → longueur, sens de l’échelle, calcul de pourcentage), 6 langues.
+- Test v12.43 : 10 types, 300 tirages par chapitre sans doublon, vannes, corrections recalculées, traductions.
+- Correction : en anglais et en allemand, « Léo » et « Léa » s’écrivent « Leo » et « Lea » dans les énoncés de 5e (le test v6.6 refuse les accents français dans ces langues).
+
+## Version 12.42 — 📖🧬 3e, 1er trimestre : raconter la guerre et la méiose
+
+- Français 3e « raconter la guerre » : Barbusse (Le Feu), Remarque, Dorgelès, Apollinaire, Primo Levi, le Journal d’Anne Frank, Éluard (« Liberté »), Guernica ; registres pathétique et épique, témoignage, focalisation interne, champ lexical, hyperbole, chiasme, passé simple et imparfait ; radicaux bellum, pax, chronos. 20 questions, fiche, consignes traduites en anglais et en espagnol.
+- SVT 3e « méiose, fécondation et diversité génétique » : 46 chromosomes et 23 paires, gamètes à 23, mitose et méiose, cellule-œuf, chromosomes homologues, caryotype, XX / XY, gènes et allèles, 2²³ gamètes possibles, vrais et faux jumeaux, trisomie. 20 questions dans les 6 langues (italien et portugais à la demande), fiche en français et en anglais.
+- Les deux chapitres sont placés au 1er trimestre de « 📅 Mes trimestres ».
+- Test v12.42 : comptes, doublons, juge des vannes (toutes langues), faits attendus, fiches, séries, trimestre, traductions.
+
+## Version 12.41 — 🇬🇧🇩🇪 langues de 3e : ce qui est vraiment travaillé au 1er trimestre
+
+- Anglais 3e « le monde du travail » : métiers (a / an), CV et rubriques, lettre de motivation (Dear Sir or Madam… Yours faithfully, apply for), stage (work placement), qualités, entretien, prétérit ou present perfect + for / since, consignes de classe, décrire une œuvre d’art et donner son avis. 20 questions, fiche de cours.
+- Allemand 3e « la ville et la Hanse » : la Hanse, Lübeck, Hambourg (HH), Brême, la Kogge ; se repérer en ville (wo / wohin, links, rechts, geradeaus, datif ou accusatif) ; le parfait (haben ou sein, participes faibles, forts, sans ge-), place du verbe. 20 questions, fiche de cours.
+- Les deux chapitres sont placés en tête des chapitres de 3e : « 📅 Mes trimestres » les range au 1er trimestre. Noms traduits dans les 5 autres langues ; consignes de l’allemand traduites en anglais et en espagnol, comme les autres leçons d’allemand.
+- Test v12.41 : comptes, doublons, juge des vannes, faits attendus, fiches, séries, trimestre, noms traduits.
+
+## Version 12.40 — 📐 maths de 3e : triangles semblables et vrais trimestres
+
+- Nouveau chapitre « Triangles semblables » (au programme de 3e) : 10 types d’exercices (longueur manquante, rapport, deux angles égaux, côtés proportionnels ou non, périmètre ×k, aire ×k², angle correspondant, réduction, côté d’origine, hauteur d’un arbre par les ombres), corrections calculées, 4 erreurs classiques vannées, 6 langues, fiche de cours.
+- « 📅 Mes trimestres de maths » en 3e suit maintenant la progression la plus courante au lieu d’un simple découpage en trois : T1 Pythagore (et réciproque), fractions et puissances, arithmétique, notation scientifique, triangles semblables ; T2 calcul littéral, équations et inéquations, Thalès, homothétie, fonctions, pourcentages ; T3 trigonométrie, statistiques, probabilités, volumes, sections, grandeurs composées, Python.
+- Test v12.40 : 10 types, 400 tirages sans doublon, vannes, corrections recalculées (longueurs, aires, périmètres, angles, ombres, proportionnalité), traductions, trimestres complets.
+
+## Version 12.39 — 🔬 nouveau niveau expert : grand scientifique
+
+- Nouvelle carte dans « 🚀 Au-delà du programme : niveaux experts » (terminale et supérieur, réservée à Plus comme les autres niveaux experts) : méthode scientifique et esprit critique (réfutabilité, expérience contrôlée, corrélation et causalité, incertitudes, chiffres significatifs, biais), grandes découvertes et grands savants (de Copernic à l’ADN), physique quantique (quanta, photons, dualité, incertitude, superposition, intrication, effet tunnel, laser, qubits), grandes idées de la chimie (mole, liaisons, pH, oxydoréduction, catalyse, équilibres, polymères, chiralité, chimie verte).
+- 80 questions dans les 6 langues (italien et portugais à la demande), une vanne par mauvaise réponse, 4 fiches de cours en français et en anglais ; nom de la matière, des chapitres et de la carte traduits.
+- Test v12.39 : comptes, doublons avec toutes les autres matières, juge des vannes, fiches, traductions, carte experts, et calculs refaits (quantité de matière, facteur de pH, chiffres significatifs, notation scientifique).
+
+## Version 12.38 — médecine, niveau expert
+
+- 🩺 Quatre chapitres de niveau expert ajoutés à « Médecine clinique et internat » (domaine Accès à l’internat) : lecture critique d’article (RR, NNT, OR, IC, valeur p, randomisation, aveugle, intention de traiter, biais, niveaux de preuve), raisonnement diagnostique (sensibilité, spécificité, VPP, VPN, rapports de vraisemblance, Bayes, ROC, dépistage), pharmacocinétique (demi-vie, état d’équilibre, Vd, clairance, biodisponibilité, interactions, pharmacodynamie), interprétation de la biologie (acide-base, trou anionique, ionogramme, DFG, marqueurs).
+- Connaissances générales et calculs de raisonnement, jamais un avis médical ni une posologie de médicament précis.
+- 80 questions dans les 6 langues (italien et portugais à la demande), une vanne par mauvaise réponse, 4 fiches de cours en français et en anglais.
+- Test v12.38 : comptes, doublons, juge des vannes, fiches, traductions, et 18 calculs refaits (RR, NNT, OR, VPP, VPN, RV, Bayes, demi-vie, Vd, Henderson-Hasselbalch, trou anionique, osmolalité).
+
+## Version 12.37 — niveau astrophysicien : ingénierie spatiale (fusées et espace)
+
+- 🚀 Quatre chapitres de niveau supérieur ajoutés au niveau astrophysicien : physique des fusées (poussée, équation de Tsiolkovski, impulsion spécifique, étages), mécanique orbitale (vitesses orbitale et de libération, Kepler, orbite géostationnaire, transfert de Hohmann, point L2), lancement et rentrée atmosphérique (Max-Q, bouclier thermique, couloir de rentrée, fenêtres de tir, débris), vols habités (support-vie, santé en impesanteur, rayonnements, sorties extravéhiculaires, missions vers Mars).
+- 80 questions dans les 6 langues (italien et portugais à la demande), une vanne par mauvaise réponse, 4 fiches de cours en français et en anglais.
+- Test v12.37 : comptes, doublons, juge des vannes, fiches, traductions, et calculs refaits (Tsiolkovski, Iₛₚ, poussée, vitesses orbitales, période de l’ISS, Hohmann, Kepler, pression dynamique).
+
+## Version 12.36 — niveau généticien, master
+
+- 🧬 Quatre chapitres de niveau master pour le niveau généticien : génétique quantitative (héritabilité, équation du sélectionneur, jumeaux, QTL, scores polygéniques), évolution moléculaire (dN/dS, horloge moléculaire, duplications, transferts horizontaux, coalescence), génétique du développement (gènes Hox, morphogènes, cellules souches, évo-dévo), conseil génétique et calcul de risque (arbres, pénétrance, probabilités de Bayes, empreinte parentale).
+- 80 questions dans les 6 langues (italien et portugais à la demande), une vanne par mauvaise réponse, 4 fiches de cours en français et en anglais.
+- Test v12.36 : comptes, doublons, juge des vannes, fiches, traductions, et calculs refaits (h², réponse à la sélection, Falconer, horloge, Bayes, risques de récurrence).
+
+## Version 12.35 — niveau généticien, licence
+
+- 🧬 Quatre chapitres de niveau licence (supérieur) pour le niveau généticien : génétique des populations (Hardy-Weinberg, dérive, sélection, consanguinité), liaison et cartographie génétique (centimorgans, test trois points, lod score), régulation de l’expression des gènes (opérons, chromatine, épissage alternatif, miARN), génomique et bioinformatique (couverture, assemblage, BLAST, GWAS, exome).
+- 80 questions dans les 6 langues (italien et portugais chargés à la demande), une vanne par mauvaise réponse, 4 fiches de cours en français et en anglais.
+- Test v12.35 : comptes, doublons, juge des vannes, fiches, traductions, et calculs refaits (Hardy-Weinberg, distance génétique, interférence, score Phred).
+
 ## Version 12.34 — la 1re comme en vrai : histoire-géo, enseignement scientifique, français
 
 - Géographie 1re (1er trimestre) : la métropolisation, processus mondial et inégal ; croquis, schéma et oral avec Lyon Confluence. 40 questions en 6 langues, 2 fiches.

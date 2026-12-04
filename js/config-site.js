@@ -13,7 +13,7 @@ window.CONFIG_JEU = Object.assign({
   ACCUEIL_SIMPLE:true,     // accueil en 4 grandes portes (false = l'ancien accueil avec tous les boutons)
   OUVRIR_MATIERES:true,   // v6.38 : l'appli s'ouvre à chaque visite sur la table des matières (false = sur l'accueil des jeux)
   ACCORD_PARENT:true,   // v12.30 (audit) : l'IA ne reçoit le travail d'un enfant qu'avec l'accord d'un parent confirmé par e-mail (vérifié par le serveur)
-  MOTS_DE_PASSE:false,     // v11.9 : mots de passe (Espace parents, profils) préparés mais pas encore actifs ; false = la porte calcul reste     // v10.61 : true = l'IA attend l'accord d'un parent (e-mail) ; false = l'élève a la réponse tout de suite
+  MOTS_DE_PASSE:true,      // v12.44 : mots de passe allumés — Espace parents protégé par un mot de passe parent (plus de multiplication), mot de passe facultatif par profil ; seules des empreintes PBKDF2 sont gardées sur l’appareil
   SERVEUR:'https://ami-des-mots.fr/serveur/',
   CLE_PUBLIQUE:null,
   LIEN_PAIEMENT:'',

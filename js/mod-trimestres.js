@@ -13,6 +13,15 @@
 
   // ── Progression par trimestre (identifiants des chapitres du coin maths) ──
   const TRIMESTRES = {
+    // v12.40 : 3e — progression la plus courante (Pythagore, fractions et puissances, triangles semblables au 1er trimestre).
+    '3e':[
+      { id:'T1', mois:'septembre → novembre', themes:'Pythagore, fractions et puissances, arithmétique, triangles semblables',
+        chap:['4-pythagore', '4-pythagore-reciproque', '4-fractions-produit', '4-fractions-quotient', '4-puissances', '3-irreductible', '3-arithmetique', '3-scientifique-calcul', '3-semblables'] },
+      { id:'T2', mois:'décembre → mars', themes:'Calcul littéral, équations et inéquations, Thalès, homothétie, fonctions, pourcentages',
+        chap:['3-identites', '3-factoriser', '3-produit-nul', '3-inequations', '3-thales', '3-homothetie', '3-agrandissement', '3-fonctions', '3-antecedent', '3-lecture-fonction', '3-evolutions'] },
+      { id:'T3', mois:'mars → juin', themes:'Trigonométrie, statistiques, probabilités, volumes et sphère, sections, grandeurs composées, Python (avant le brevet)',
+        chap:['3-trigonometrie', '3-statistiques', '3-probabilites', '3-volumes', '3-sphere', '3-sections', '3-latitude-longitude', '3-debit', '3-python'] }
+    ],
     '1re':[
       { id:'T1', mois:'septembre → novembre', themes:'Second degré, suites, automatismes',
         chap:['1-automatismes', '1-second-degre', '1-nb-solutions', '1-forme-canonique', '1-signe-trinome', '1-suites', '1-recurrence', '1-sommes-suites', '1-approx-affine'] },
@@ -45,6 +54,9 @@
     'septembre → novembre':['September → November', 'septiembre → noviembre', 'September → November', 'settembre → novembre', 'setembro → novembro'],
     'décembre → mars':['December → March', 'diciembre → marzo', 'Dezember → März', 'dicembre → marzo', 'dezembro → março'],
     'mars → juin':['March → June', 'marzo → junio', 'März → Juni', 'marzo → giugno', 'março → junho'],
+    'Pythagore, fractions et puissances, arithmétique, triangles semblables':['Pythagoras, fractions and powers, number theory, similar triangles', 'Pitágoras, fracciones y potencias, aritmética, triángulos semejantes', 'Pythagoras, Brüche und Potenzen, Teilbarkeit, ähnliche Dreiecke', 'Pitagora, frazioni e potenze, aritmetica, triangoli simili', 'Pitágoras, frações e potências, aritmética, triângulos semelhantes'],
+    'Calcul littéral, équations et inéquations, Thalès, homothétie, fonctions, pourcentages':['Algebra, equations and inequalities, intercept theorem, enlargements, functions, percentages', 'Cálculo algebraico, ecuaciones e inecuaciones, Tales, homotecia, funciones, porcentajes', 'Termumformungen, Gleichungen und Ungleichungen, Strahlensatz, zentrische Streckung, Funktionen, Prozente', 'Calcolo letterale, equazioni e disequazioni, Talete, omotetia, funzioni, percentuali', 'Cálculo literal, equações e inequações, Tales, homotetia, funções, percentagens'],
+    'Trigonométrie, statistiques, probabilités, volumes et sphère, sections, grandeurs composées, Python (avant le brevet)':['Trigonometry, statistics, probability, volumes and spheres, cross-sections, compound measures, Python (before the final exam)', 'Trigonometría, estadística, probabilidad, volúmenes y esfera, secciones, magnitudes compuestas, Python (antes del examen)', 'Trigonometrie, Statistik, Wahrscheinlichkeit, Volumen und Kugel, Schnitte, zusammengesetzte Größen, Python (vor der Abschlussprüfung)', 'Trigonometria, statistica, probabilità, volumi e sfera, sezioni, grandezze composte, Python (prima dell’esame)', 'Trigonometria, estatística, probabilidades, volumes e esfera, secções, grandezas compostas, Python (antes do exame)'],
     'Second degré, suites, automatismes':['Quadratics, sequences, basic skills', 'Segundo grado, sucesiones, automatismos', 'Quadratische Funktionen, Folgen, Grundfertigkeiten', 'Secondo grado, successioni, automatismi', 'Segundo grau, sucessões, automatismos'],
     'Dérivation, probabilités conditionnelles, produit scalaire':['Differentiation, conditional probability, dot product', 'Derivación, probabilidad condicionada, producto escalar', 'Ableitung, bedingte Wahrscheinlichkeit, Skalarprodukt', 'Derivazione, probabilità condizionata, prodotto scalare', 'Derivação, probabilidades condicionadas, produto escalar'],
     'Exponentielle, trigonométrie, géométrie repérée, variables aléatoires':['Exponential, trigonometry, coordinate geometry, random variables', 'Exponencial, trigonometría, geometría analítica, variables aleatorias', 'Exponentialfunktion, Trigonometrie, analytische Geometrie, Zufallsvariablen', 'Esponenziale, trigonometria, geometria analitica, variabili aleatorie', 'Exponencial, trigonometria, geometria analítica, variáveis aleatórias'],
@@ -113,7 +125,7 @@
     const T = TRIMESTRES[niv] ? TRIMESTRES[niv].map(t => t.chap.filter(MA.disponible)) : ids.length >= 3 ? [0, 1, 2].map(tiers) : null;
     if(!T || !T.every(t => t.length)) return null;
     const nom = id => { const c = MA.chapitresDe(niv).find(x => x[0] === id); return c ? MA.tr.chap(c) : id; };
-    return { cle:'maths', niv, notes, k:t => niv + '-' + t, titre:TRIMESTRES[niv] ? tx('📅 Mes trimestres de spé maths') : tx('📅 Mes trimestres de maths'),
+    return { cle:'maths', niv, notes, k:t => niv + '-' + t, titre:TRIMESTRES[niv] && niv !== '3e' ? tx('📅 Mes trimestres de spé maths') : tx('📅 Mes trimestres de maths'),
       parts:t => t === 'bilan' ? [...new Set(T.flat())] : T[TR.indexOf(t)], noms:t => (t === 'bilan' ? [...new Set(T.flat())] : T[TR.indexOf(t)]).map(nom), nomChap:nom,
       themes:t => TRIMESTRES[niv] ? tx(TRIMESTRES[niv][TR.indexOf(t)].themes) : '', repere:TRIMESTRES[niv] ? 'La progression suit l’ordre le plus courant ; ton prof peut avoir le sien : c’est un repère, pas le vrai contrôle de ta classe.' : 'Répartition indicative dans l’ordre du programme ; ton prof peut avoir la sienne : c’est un repère, pas le vrai contrôle de ta classe.',
       serie:t => MA.serie(t === 'bilan' ? [...new Set(T.flat())] : T[TR.indexOf(t)], N, Math.floor(Math.random() * 1e9), api().etatMaths().ton), lang:() => MA.tr.langue(),

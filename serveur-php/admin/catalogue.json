@@ -280,6 +280,13 @@
  "matieres": {
   "francais": [
    [
+    "fr3-guerre",
+    "Français 3e : raconter la guerre (témoigner, dénoncer, émouvoir)",
+    [
+     "3e"
+    ]
+   ],
+   [
     "conjugaison",
     "Conjugaison",
     [
@@ -952,6 +959,13 @@
    ]
   ],
   "svt": [
+   [
+    "svt3-meiose",
+    "SVT 3e : méiose, fécondation et diversité génétique",
+    [
+     "3e"
+    ]
+   ],
    [
     "vivant",
     "Le vivant et la cellule",
@@ -1790,6 +1804,13 @@
     ]
    ],
    [
+    "ang3-travail",
+    "Anglais 3e : le monde du travail (métiers, CV, lettre de motivation, entretien)",
+    [
+     "3e"
+    ]
+   ],
+   [
     "culture",
     "Pays et fêtes anglophones",
     [
@@ -2539,6 +2560,13 @@
    ]
   ],
   "lallemand": [
+   [
+    "de3-hanse",
+    "Allemand 3e : la ville et la Hanse (villes hanséatiques, se repérer, le parfait)",
+    [
+     "3e"
+    ]
+   ],
    [
     "de-bases",
     "Se présenter, articles, négation, ordre des mots",
@@ -5383,6 +5411,62 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "gen-lic-populations",
+    "Licence · génétique des populations : Hardy-Weinberg, dérive, sélection",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-lic-cartographie",
+    "Licence · liaison et cartographie génétique : recombinaison, centimorgans, test trois points",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-lic-regulation",
+    "Licence · régulation de l’expression des gènes : opérons, chromatine, ARN régulateurs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-lic-genomique",
+    "Licence · génomique et bioinformatique : séquençage, assemblage, BLAST, GWAS",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-quantitative",
+    "Master · génétique quantitative : héritabilité, réponse à la sélection, QTL",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-evolution-moleculaire",
+    "Master · évolution moléculaire : dN/dS, horloge moléculaire, duplications",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-developpement",
+    "Master · génétique du développement : gènes Hox, morphogènes, cellules souches",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-conseil",
+    "Master · conseil génétique : calcul de risque, arbres, probabilités de Bayes",
+    [
+     "Sup"
+    ]
    ]
   ],
   "geophysicien": [
@@ -5619,6 +5703,34 @@
     "Galaxies, quasars et trous noirs supermassifs",
     [
      "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ast-ing-propulsion",
+    "Ingénierie spatiale · physique des fusées : poussée, Tsiolkovski, étages",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ast-ing-orbites",
+    "Ingénierie spatiale · mécanique orbitale : vitesses, Kepler, transferts",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ast-ing-lancement-rentree",
+    "Ingénierie spatiale · lancement et rentrée atmosphérique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ast-ing-vols-habites",
+    "Ingénierie spatiale · vols habités : survie, santé, missions vers la Lune et Mars",
+    [
      "Sup"
     ]
    ]
@@ -6544,6 +6656,100 @@
     "internat",
     "Accès à l’internat : EDN, ECOS, rangs A et B, choix de spécialité",
     [
+     "Sup"
+    ]
+   ],
+   [
+    "med-exp-lca",
+    "Expert · lecture critique d’article : risques, NNT, biais, niveaux de preuve",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med-exp-diagnostic",
+    "Expert · raisonnement diagnostique : sensibilité, spécificité, valeurs prédictives, Bayes",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med-exp-pharmacocinetique",
+    "Expert · pharmacocinétique : demi-vie, volume de distribution, clairance, interactions",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med-exp-biologie",
+    "Expert · interpréter la biologie : acide-base, ionogramme, rein, marqueurs",
+    [
+     "Sup"
+    ]
+   ]
+  ],
+  "scientifique": [
+   [
+    "sci-methode",
+    "Méthode scientifique et esprit critique : réfutabilité, preuves, mesures",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-decouvertes",
+    "Grandes découvertes et grands savants : de Copernic à l’ADN",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-quantique",
+    "Physique quantique : quanta, photons, dualité, incertitude, intrication",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-chimie",
+    "Grandes idées de la chimie : mole, liaisons, réactions, équilibres, énergie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-cosmos",
+    "Relativité et cosmologie : Einstein, Big Bang, trous noirs, ondes gravitationnelles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-maths",
+    "Les grands théorèmes des mathématiques : de Pythagore à Gödel",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-vivant",
+    "Biologie moderne : cellule, ADN, évolution, cerveau, immunité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-numerique",
+    "La révolution numérique : algorithmes, Turing, Internet, intelligence artificielle",
+    [
+     "Tle",
      "Sup"
     ]
    ]
