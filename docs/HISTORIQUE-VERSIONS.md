@@ -5,6 +5,125 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.57 — 🎓 maths de Terminale : 20 chapitres à 10 types d’exercices
+
+- Analyse (11 chapitres) : limites (polynômes, quotients, 1/x en 0⁺ et 0⁻, e^(−x), ln en 0⁺, a + b/x), limites de suites (qⁿ, (−1)ⁿ, quotients, série géométrique, gendarmes), dérivées de composées (e^(x²), ln(ax + b), √(x² + k), (x² + 1)ⁿ, 1/(x² + k)), logarithme (quotient, puissance, ln(eᵏ), e^(ln a), ln(1/a), ln(√a)), primitives, intégrales (linéarité, Chasles, bornes égales ou échangées), équations et inéquations avec exp et ln, croissances comparées, convexité (point d’inflexion, tangentes), TVI (dichotomie, encadrement, hypothèses).
+- Probabilités, espace et outils (9 chapitres) : dénombrement (n!, 2ⁿ parties, Pascal, symétrie, arrangements, codes, poignées de main), loi binomiale (P(X = 0), P(X = n), P(X ≥ 1), P(X ≤ 1), coefficient, conditions), espace (vecteurs, milieu, norme, orthogonalité, colinéarité, distance, projection), dérivées trigonométriques, primitives de e^(kx), u′/u, u′eᵘ, u′uⁿ, espérance et variance de la binomiale (σ, n et p, QCM, Y = n − X), récurrence (initialisation, hérédité, sommes, divisibilité), équations différentielles (y′ = ay, y′ = ay + b, solution constante, condition initiale), intégration par parties.
+- Tests v12.57 et v12.57 (suite) : 10 types, énoncés variés, 300 tirages, vannes acceptées, pas de « + − », pas de mot français dans les explications traduites, corrections recalculées (intégrales, ln, TVI, limites de suites, poignées de main, arrangements, binomiale, norme 3D, variance, sommes de carrés, solution constante).
+
+## Version 12.56 — 📈 maths de 1re : les 23 chapitres à 10 types d’exercices — toute la 1re traitée
+
+- Analyse (12 chapitres) : automatismes (fractions, puissances de 10, hausses, équations, identités, écriture scientifique, inverse, images), second degré (racines, Δ, racine double, somme et produit des racines, factorisation, x² = kx, (x − a)² = b²), dérivées (k/x, √x, affine, xⁿ, f′(a), constante, (ax + b)², x³ − kx, kx²), suites (arithmétiques depuis u₀ ou u₁, raison, sens de variation, formule explicite, géométriques), exponentielle (quotient, puissance, e⁰, équations, dérivée de e^(kx), comparaison), produit scalaire (avec la norme et l’angle, orthogonalité, paramètre m, u→ · u→, linéarité, triangle équilatéral, sens contraires, ‖u→ + v→‖²), nombre de solutions, forme canonique, signe du trinôme, récurrence, sommes, tangente.
+- Géométrie et probabilités (11 chapitres) : dérivée d’un produit et d’un quotient, variations et extremums, trigonométrie (radians, valeurs remarquables, angles associés, cos² + sin² = 1, mesure principale), produit scalaire et angles (Al-Kashi, angle entre deux vecteurs), cercle (centre, rayon, forme développée, diamètre), espérance (jeu équitable, linéarité, interprétation), approximation affine, dérivée de g(ax + b), projeté orthogonal (carré, rectangle), Bernoulli (aucun succès, au moins un, espérance et variance), variance (V(aX), σ(aX), König, Bernoulli).
+- Corrections : une mauvaise réponse de la dérivée de √(ax + b) pouvait afficher « −1√(…) » ; elle affiche désormais « −√(…) ».
+- Tests v12.56 et v12.56 (suite) : 10 types, énoncés variés, 300 tirages, vannes acceptées, pas de « + − » ni de « 1√ », corrections recalculées (Δ, f′(a), uₙ, sommes, tangente, ‖u→‖², V(aX), König, rayon, Al-Kashi, Bernoulli, espérance) ; toute la 1re a au moins 10 types.
+
+## Version 12.55 — 📊 maths de 2nde : probabilités, logique, Python et statistiques (9 chapitres à 10 types) — toute la 2nde traitée
+
+- Neuf chapitres passent de 1 à 10 types d’exercices :
+  - fréquences conditionnelles (parmi un groupe, marginale, inverse, intersection, effectif, comparaison de groupes, tableau croisé) ;
+  - tests diagnostiques (sensibilité, spécificité, faux positifs et négatifs, proportion de malades parmi les positifs, de non-malades parmi les négatifs) ;
+  - probabilités conditionnelles (P_A(B), complémentaire, probabilités totales, inversion, indépendance, tirages sans remise, arbre) ;
+  - ensembles et logique (négations, quantificateurs, « non (P et Q) », contraposée, réciproque fausse, complémentaire, différence, inclusion) ;
+  - Python (if/else, indices de liste, L[-1], modulo, range(a, b), range avec pas, while qui double, affectations successives, somme d’une liste) ;
+  - parité (x², x³, 1/x, |x|, x⁴ − 3x², x³ + 1, 5x, symétries, f(−a)) ; écart type (variance, σ = √V, moyenne, translation, dilatation, série constante, dispersion, formule de König) ;
+  - boîtes à moustaches (étendue, médiane, Q₁, Q₃, 25 %, maximum, longueur de la boîte, comparaison de médianes, écart interquartile) ; simulation (dé, pièce, deux pièces, somme de deux dés, fluctuation, randint, fréquence observée, effectif attendu, urne).
+- Trois nouvelles erreurs vannées : négation, suivi d’un programme Python, indices de liste.
+- Correction : la question d’urne de la simulation pouvait afficher « 1 boules » ; elle tire désormais au moins 2 boules de chaque couleur, de deux nombres différents.
+- Test v12.55 : 10 types, énoncés variés, 300 tirages, vannes acceptées, pas de point décimal anglais en français, corrections recalculées (P_A(B), probabilités totales, σ, König, modulo, étendue, spécificité, fréquence conditionnelle).
+
+## Version 12.54 — 📈 maths de 2nde : calculs et statistiques (10 chapitres à 10 types)
+
+- Dix autres chapitres de 2nde passent de 1 à 10 types d’exercices :
+  - quotient nul (valeur interdite, aucune solution, x² − a² sur x − a, produit au numérateur) ; signe d’un produit et d’un quotient (tableau de signes, carré toujours positif, équation produit nul) ;
+  - fonctions de référence (carré, inverse, racine carrée, cube, variations, comparaisons, antécédents) ;
+  - colinéarité (déterminant, paramètre m, points alignés, droites parallèles, réel k, vecteur directeur) ; norme (exacte, isocèle, point sur un cercle, ‖k·u‖, AB², norme d’une somme) ;
+  - équation cartésienne (vecteur directeur, appartenance, équation par un point et un vecteur ou par deux points, équation réduite, parallélisme, intersection avec l’axe, droite verticale) ;
+  - coefficients multiplicateurs, taux d’évolution (variation absolue, indice base 100, −100 %, évolution globale), pourcentage de pourcentage (proportions emboîtées, part totale, remises successives, TVA) ;
+  - quartiles (médiane paire et impaire, Q1, Q3, écart interquartile, étendue d’une série non rangée, rang de Q1).
+- Corrections calculées ; chaque mauvaise réponse est une erreur classique avec sa vanne, en 6 langues. Les questions oui/non proposent aussi « on ne peut pas le savoir ».
+- Test v12.54 : 10 types, énoncés variés, 300 tirages, vannes acceptées par le juge, corrections recalculées (déterminant, norme, AB², pourcentage de pourcentage, taux, Q1, coefficient).
+
+## Version 12.53 — 📈 maths de 2nde : les bases (10 chapitres à 10 types)
+
+- Dix chapitres de 2nde passent de 1 à 10 types d’exercices :
+  - intervalles (x > a, x ≤ b, a < x < b, lecture, appartenance, intersection, réunion, nombre d’entiers, |x| ≤ r) ;
+  - vecteurs (somme, différence, k·u, translation, parallélogramme, vecteur nul, Chasles, opposé, milieu) ;
+  - droites (équation réduite, ordonnée à l’origine, point sur la droite, droite par un point, parallèles, verticales et horizontales, intersection avec l’axe, intersection de deux droites) ;
+  - x² = a (pas de solution, x² = 0, racines exactes, (x − b)² = a², x² < a², identités remarquables) ; signe d’une fonction affine ; taux réciproques (baisse/hausse, prix avant évolution, évolutions successives) ;
+  - probabilités (contraire, intersection, incompatibles, dé, deux lancers, fréquence), ensembles de nombres, valeur absolue, encadrements (opérations sur les inégalités, π, 1/3, √n).
+- Nouvelle erreur vannée : identités remarquables (le 2ab oublié).
+- Test v12.53 : 10 types, 300 tirages, corrections recalculées (vecteurs, parallélogramme, équation de droite, prix avant hausse, P(A ∩ B), valeurs absolues, √n arrondie).
+
+---
+
+## Version 12.52 — 📐 maths de 6e : géométrie — toute la 6e passe à 10 types d’exercices
+
+- Six derniers chapitres de 6e à 10 types : symétrie axiale (cercle, lettres, symétriques dans un repère, conservation, polygones réguliers, figures), droites (perpendiculaires, parallèle unique, points communs, milieu, plus court chemin, notations), quadrilatères (rectangle, carré, losange, diagonales, somme des angles, largeur d’après le périmètre), médiatrice et bissectrice, patrons (cube, prisme, cylindre, pyramide, 11 patrons du cube, arête d’après l’aire), solides (cube, cône, prismes, pyramides, relation d’Euler, ballon, boîte de conserve).
+- Les 34 chapitres de 6e ont maintenant 10 types d’exercices chacun (v12.49 à v12.52), vérifié par le test v12.52.
+- Le test v10.5 garde la forme « Calcule : a × b » de 6-decimaux-produit.
+- Livrée avec les v12.49, v12.50 (mentions légales corrigées) et v12.51.
+
+---
+
+## Version 12.51 — 📏 maths de 6e : grandeurs et mesures (10 chapitres à 10 types)
+
+- Dix chapitres de 6e passent de 1 à 10 types d’exercices :
+  - aires (carré, triangle rectangle, périmètre, largeur, figure trouée, carreaux, carré de périmètre donné, décimaux, deux rectangles) et conversions d’aires (cm², dm², m², mm², a, ha) ;
+  - angles (triangle isocèle, rectangle, équilatéral, angles sur une droite, autour d’un point, quadrilatère, deux angles obtus ?) et types d’angles (horloge, moitié d’un angle droit, supplémentaire) ;
+  - conversions (longueurs, masses, contenances, tonnes, m et cm mélangés), durées (minutes, secondes, trajets, début d’un cours, heures décimales, fractions d’heure, jours, semaines) ;
+  - longueur du cercle (diamètre, rayon, demi-cercle, quart de cercle, roue, valeur exacte avec π, retrouver le diamètre), volumes en cubes ;
+  - probabilités (dé, pièce, impossible, certain, trois couleurs, contraire, roue, cartes) et lecture de tableaux (ventes de la semaine, deux classes, températures).
+- Les tests « corrections justes » gardent les formes d’origine de 6-fractions-somme et 6-durees.
+- Livrée avec les v12.49 et v12.50.
+
+---
+
+## Version 12.50 — 🔢 maths de 6e : fractions, proportionnalité, pourcentages… et mentions légales corrigées
+
+- Neuf autres chapitres de 6e passent de 1 à 10 types d’exercices :
+  - fraction d’une quantité (gâteau, classe, minutes, ce qui reste, retrouver le tout, quelle fraction, bouteille, soldes) ;
+  - fractions d’une même famille (soustraction, fractions égales, simplifier, comparer, trois termes, 1 − a/b, pizza) et fractions quelconques (plus petit dénominateur commun, livre, fraction manquante, minutes, entier + fractions) ;
+  - nombres mixtes : entier + fraction, unités entières, comparer à un entier, parts de pizza, entier en fraction, décimal ;
+  - divisibilité par 2, 3, 4, 5, 10, chiffre manquant, nombre de diviseurs, multiples ;
+  - division euclidienne : reste, quotient, équipes, boîtes d’œufs, dividende, minutes en heures, égalité, plus grand reste ;
+  - proportionnalité : tableaux, recette, vitesse, prix au kilo, coefficient, situations pièges, carte, somme de colonnes ;
+  - pourcentages : 50 %, 10 %, 1 %, remise, hausse, pourcentage d’une classe, fraction d’un pourcentage ;
+  - programmes de calcul : ordre des étapes, remonter un programme, carré, calcul en une ligne.
+- Inclut la v12.49 (chiffres, décimaux, arrondis, encadrements, droite graduée, trous, calculs et produits décimaux, priorités).
+- Audit v12.47 : les mentions légales disaient que l’accord parental n’était plus demandé depuis la v10.61, alors que le code et le serveur l’exigent (v12.30). Corrigé : l’accord est obligatoire, vérifié par le serveur avant chaque envoi à l’IA, et ne peut pas être coupé. Le README dit maintenant que le serveur est réglé, et que son état en ligne se vérifie sur le serveur.
+- Les 18 surlignages des mentions légales = 17 passages à compléter + la légende « surlignés » de l’en-tête (le contrôle de publication compte bien les 17).
+- Tests v12.50 et v12.50 (audit) ; le test « Prof Pi ne répète pas ses vannes » rejoue le type d’origine de 6-decimaux.
+
+---
+
+## Version 12.49 — 🔢 maths de 6e : nombres et calculs (9 chapitres à 10 types)
+
+- Neuf chapitres de 6e passent de 1 à 10 types d’exercices :
+  - chiffres et nombres : nombre de centaines, décomposition, chiffre des centièmes, valeur d’un chiffre, plus grand nombre avec 4 chiffres, + 1 000, unités/dixièmes/centièmes, k/100, entier juste avant ;
+  - comparer les décimaux : plus petit, ordre croissant, zéro inutile, nombre intercalé, signe < ou >, entier le plus proche, chronos, prix ;
+  - arrondir : à l’unité, au centième, à la dizaine, à la centaine, au millier, troncature, le cas du 5, arrondi inverse, prix à l’euro ;
+  - encadrer : entre entiers, au centième, dizaines, centaines, milliers, multiples de 5, fractions, nombre intercalé, infinité de décimaux ;
+  - droite graduée : dixièmes, valeur d’un intervalle, distance, milieu, pas de 5/50/100, quarts, avant un nombre, fraction entre deux entiers ;
+  - opérations à trou, calculs décimaux (× et ÷ par 10, 100, 1 000, sommes, rendu de monnaie), produits de décimaux (carrés, aires, prix au kilo, pas, essence), priorités opératoires.
+- Test v12.49 : 10 types, 300 tirages, calculs refaits par le test (priorités, trous, produits, arrondis, encadrements), traductions.
+
+---
+
+## Version 12.48 — 🔢 maths de 5e : contre-exemple, motifs, formules, symétrie centrale, programmes, droites du triangle
+
+- Les six derniers chapitres de maths de 5e qui n’avaient qu’un type d’exercice passent à 10 types :
+  - démontrer avec un contre-exemple : somme d’impairs, carré plus petit que le nombre, multiplier par 0,5, le nombre premier 2, divisibilité, n² + n + 41, rectangles de même périmètre, nombres finissant par 4, « un seul suffit » ;
+  - suites de motifs : pas de la suite, terme suivant, formule du motif n, rang d’un motif, carrés, pairs, impairs, triangles d’allumettes, suite décroissante ;
+  - formules « en fonction de » : aire et périmètre d’un rectangle, prix, abonnement, calculer y = ax + b et x² + b, âge, triangle équilatéral, volume du cube ;
+  - symétrie centrale : milieu, angles et aires conservés, demi-tour de 180°, coordonnées avec un centre quelconque, image d’une droite, figures et lettres à centre de symétrie, longueur AA′ ;
+  - programmes : ordre des instructions, boucle qui retire, compteur, condition pair/impair, figures du lutin, distance parcourue, somme 1 + 2 + … + n, comparaison ;
+  - droites du triangle : médiatrice, bissectrice, demi-angle, cercle circonscrit, orthocentre, centre de gravité, point de la médiatrice, hauteur dans un triangle rectangle, rayon = moitié de l’hypoténuse.
+- Nouvelles erreurs vannées : rang d’un motif, traduire une phrase en formule, symétrie centrale, ordre des instructions.
+- Test v12.48 : 10 types, 300 tirages, corrections recalculées (contre-exemples vérifiés, motifs, formules, coordonnées, programmes), traductions.
+
+---
+
 ## Version 12.47 — 🔬 niveau grand scientifique : les plus grandes connaissances de la science
 
 - Quatre nouveaux chapitres dans le 🔬 Niveau grand scientifique (terminale et supérieur), qui en compte maintenant huit :

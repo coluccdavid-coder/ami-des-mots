@@ -141,7 +141,7 @@
     return Q(t('boiteQ', { mi, q1, me, q3, ma }), nb(rr), [[nb(ma - mi), 'boite'], [nb(me - q1), 'boite'], [nb(q3 + q1), 'boite']], t('boiteE', { q1, q3, r:rr, e:ma - mi }), fg(() => ({ t:'boite', v:[mi, q1, me, q3, ma] }))); };
   G['2-simulation'] = r => C(r, [() => Q(t('simQ', { x:t('piece'), i:t('pile') }), nb(0.5), [[nb(1), 'stabilisation'], [nb(0.25), 'stabilisation']], t('simE', { p:nb(0.5) })),
     () => Q(t('simQ', { x:t('de6'), i:t('six') }), '1/6', [['1/2', 'stabilisation'], ['6', 'stabilisation'], ['1/5', 'stabilisation']], t('simE', { p:'1/6 ≈ ' + nb(0.167) })),
-    () => { const a = E(r, 1, 6), b = E(r, 1, 6) + (a === 3 ? 1 : 0), p = fr(a, a + b);
+    () => { const a = E(r, 2, 6); let b = E(r, 2, 6); if(b === a) b = a === 6 ? 5 : a + 1; const p = fr(a, a + b);
       return Q(t('simQ', { x:t('urne', { a, b }), i:t('rouge') }), p, [[fr(a, b), 'stabilisation'], ['1/2', 'stabilisation'], [fr(b, a + b), 'stabilisation']], t('simE', { p })); }])();
   // ── 1re ──
   G['1-approx-affine'] = r => C(r, [() => { const a = E(r, 2, 9), h = C(r, [0.1, 0.01, -0.1, 0.2]), app = a * a + 2 * a * h, exa = (a + h) ** 2;
@@ -159,7 +159,7 @@
       exp:['e^(' + u + ')', 'f′(x) = ' + (a === 1 ? '' : a === -1 ? MOINS : A) + 'e^(' + u + ')', 'f′(x) = e^(' + u + ')', 'eᵘ'],
       inv:['1/' + P, 'f′(x) = ' + nb(-a) + '/' + P + '²', 'f′(x) = ' + MOINS + '1/' + P + '²', MOINS + '1/u²'],
       rac:['√(' + u + ')', 'f′(x) = ' + A + '/(2√(' + u + '))', 'f′(x) = 1/(2√(' + u + '))', '1/(2√u)']}[g];
-    const autre = g === 'exp' ? 'f′(x) = ' + ex(a) + ' e^(' + u + ')' : g === 'carre' ? 'f′(x) = ' + nb(2 * a) + 'x' : g === 'inv' ? 'f′(x) = ' + A + '/' + P + '²' : 'f′(x) = ' + A + '√(' + u + ')';
+    const autre = g === 'exp' ? 'f′(x) = ' + ex(a) + ' e^(' + u + ')' : g === 'carre' ? 'f′(x) = ' + nb(2 * a) + 'x' : g === 'inv' ? 'f′(x) = ' + A + '/' + P + '²' : 'f′(x) = ' + (a === 1 ? '' : a === -1 ? MOINS : A) + '√(' + u + ')';
     return Q(t('derQ', { f }), bon, [[oubli, 'derivee-affine'], [autre, 'derivee-affine']], t('derE', { a:A, gp, r:bon.slice(8) })); };
   const comb = (n, k) => { let c = 1; for(let i = 0; i < k; i++) c = c * (n - i) / (i + 1); return c; };
   G['1-bernoulli'] = r => C(r, [() => { const n = C(r, [2, 3, 4]), k = E(r, 1, n - 1), p = C(r, [0.1, 0.2, 0.3, 0.4, 0.5, 0.6]), c = comb(n, k), c1 = p ** k * (1 - p) ** (n - k), res = c * c1;
