@@ -5,14 +5,16 @@ Plumo le hibou. Produit **séparé** de reparole.fr : mêmes images, mêmes mots
 même hibou, mais un jeu grand public, pas un outil de soin. reparole.fr
 n'est pas modifié.
 
-## Ce qui est réellement activé aujourd'hui (v12.47)
+## Ce qui est réellement activé aujourd'hui (v12.57)
 
 La configuration publique (`js/config-site.js`) décide de ce que voit le joueur. Pour l'état exact et les points qui bloquent
 encore une ouverture au public : `npm run publication` (voir `docs/AVANT-PUBLICATION.md`).
 
-- **Sans serveur** (`SERVEUR:''`, réglage actuel) : tout le jeu, les matières, les examens blancs et les révisions marchent sur l'appareil,
+- **Sans serveur** (`SERVEUR:''`) : tout le jeu, les matières, les examens blancs et les révisions marchent sur l'appareil,
   sans compte. Pas d'IA : l'aide aux devoirs donne une méthode pas à pas ; pas de salon en direct, pas de veille des programmes.
-- **Avec serveur** : aide aux devoirs par IA (seulement si un parent l'autorise dans l'Espace parents), veille des programmes,
+- **Avec serveur** (réglage actuel : `SERVEUR:'https://ami-des-mots.fr/serveur/'` dans `js/config-site.js` ; l'état réel du serveur en ligne
+  se vérifie sur le serveur lui-même, `npm run publication` ne le contrôle pas) : aide aux devoirs par IA (seulement avec l'accord
+  d'un parent, confirmé par e-mail et vérifié par le serveur, `ACCORD_PARENT:true`), veille des programmes,
   salon en direct, plumes et abonnement (le paiement reste désactivé tant que `MODE_PAYANT` vaut `false`).
 - **💾 Progression sur l’appareil** (v12.3) : pas de compte en ligne, rien n’est envoyé. Un fichier de sauvegarde à garder (date affichée) et une copie automatique par jour dans la base locale du navigateur (3 gardées), restaurable depuis « Réglages ».
 - **🗂️ Un programme = un pays** (v10.61) : en haut des matières, des onglets 🇫🇷 France · 🏴 England · 🇺🇸 United States · 🇮🇹 Italia · 🇪🇸 España · 🇵🇹 Portugal · 🇩🇪 Deutschland ; chaque onglet n'ouvre que son programme, avec ses propres erreurs à revoir, sans outils d'un autre pays.
