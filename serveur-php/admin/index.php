@@ -16,7 +16,7 @@ session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict', 'secure' 
 session_name('ami_admin'); session_start();
 $c = ami_config(); $hash = (string) ($c['admin_mdp_hash'] ?? '');
 $e = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
-function page(string $corps): never { echo '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ami des mots — admin serveur</title><style>body{font:16px system-ui;max-width:980px;margin:auto;padding:16px;background:#120c38;color:#f4f1ff}section{background:#1f1757;border-radius:14px;padding:12px 16px;margin:12px 0}button,input{font:inherit;padding:8px 12px;border-radius:10px;border:0}button{background:#ffc93c;font-weight:800;cursor:pointer}.non{background:#e86a6a}td,th{text-align:left;padding:3px 8px;border-bottom:1px solid #3a3080}table{border-collapse:collapse;width:100%}a{color:#ffc93c}.petit{opacity:.8;font-size:.9em}</style>' . $corps . '</html>'; exit; }
+function page(string $corps): never { echo '<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ami des mots — admin serveur</title><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{font:16px system-ui;max-width:980px;margin:auto;padding:16px;background:#120c38;color:#f4f1ff;overflow-wrap:break-word}section{background:#1f1757;border-radius:14px;padding:12px 16px;margin:12px 0;max-width:100%;overflow-x:auto}input,select,textarea{max-width:100%}td,th{overflow-wrap:break-word}td:first-child{white-space:nowrap}td input{min-width:9em}@media (max-width:640px){body{padding:8px;font-size:15px}section{padding:10px 12px}td,th{padding:3px 5px}h2{font-size:1.2em}}button,input{font:inherit;padding:8px 12px;border-radius:10px;border:0}button{background:#ffc93c;font-weight:800;cursor:pointer}.non{background:#e86a6a}td,th{text-align:left;padding:3px 8px;border-bottom:1px solid #3a3080}table{border-collapse:collapse;width:100%}a{color:#ffc93c}.petit{opacity:.8;font-size:.9em}</style>' . $corps . '</html>'; exit; }
 // v12.0 : invisible tant qu'il n'est pas branché (pas d'empreinte) ou hors des adresses IP autorisées (admin_ips) : simple page 404.
 $ips = array_values(array_filter((array) ($c['admin_ips'] ?? []), 'is_string'));
 if ($hash === '' || ($ips && !in_array((string) ($_SERVER['REMOTE_ADDR'] ?? ''), $ips, true))) { http_response_code(404); header('Content-Type: text/plain; charset=utf-8'); echo 'Not Found'; exit; }
@@ -199,8 +199,8 @@ function section_frequentation(PDO $db, callable $e): string {
     . '<p><strong>' . $tot['ouverture'] . '</strong> ouvertures · <strong>' . $tot['partie'] . '</strong> parties · web ' . $pf['web'] . ' · Android ' . $pf['android'] . ' · iOS ' . $pf['ios'] . '</p>';
   if (!$j) return $h . '<p>Pas encore de visite.</p></section>';
   $max = max(1, max(array_map(fn($x) => $x['ouverture'] ?? 0, $j)));
-  $h .= '<table><tr><th>Jour</th><th>Ouvertures</th><th>Parties</th><th></th></tr>';
-  foreach ($j as $d => $x) { $o = $x['ouverture'] ?? 0; $h .= '<tr><td>' . $e($d) . '</td><td>' . $o . '</td><td>' . ($x['partie'] ?? 0) . '</td><td><span style="display:inline-block;height:10px;background:#5b8def;width:' . round(160 * $o / $max) . 'px" aria-hidden="true"></span></td></tr>'; }
+  $h .= '<table><tr><th>Jour</th><th>Ouvertures</th><th>Parties</th><th style="width:30%"></th></tr>';
+  foreach ($j as $d => $x) { $o = $x['ouverture'] ?? 0; $h .= '<tr><td>' . $e($d) . '</td><td>' . $o . '</td><td>' . ($x['partie'] ?? 0) . '</td><td><span style="display:inline-block;height:10px;background:#5b8def;width:' . round(100 * $o / $max) . '%;max-width:160px" aria-hidden="true"></span></td></tr>'; }
   return $h . '</table></section>';
 }
 
