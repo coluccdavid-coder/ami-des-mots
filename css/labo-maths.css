@@ -61,3 +61,14 @@ body { font-family:'Nunito', system-ui, sans-serif; color:var(--texte); backgrou
 .labo-algo .labo-tableau { aspect-ratio:1 / 1; }
 .labo-python { margin:.4rem 0; padding:.6rem .8rem; border-radius:12px; background:#0D0A28; color:#B8F5DF; font-size:.95rem; overflow-x:auto; }
 @media (max-width:760px){ .labo-algo { grid-template-columns:1fr; } }
+/* v12.78 : curseurs, points remarquables */
+.labo-curseurs { display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; margin:.3rem 0; }
+.labo-curseur { display:inline-flex; align-items:center; gap:.5rem; font-weight:800; background:rgba(255,255,255,.08); border:1px solid var(--bord); border-radius:999px; padding:.3rem .8rem; }
+.labo-curseur input { width:min(220px, 50vw); accent-color:var(--lune); }
+.labo-curseur output { display:inline-block; min-width:2.6em; color:var(--lune); }
+.labo-rq { columns:2 260px; margin:.2rem 0 .6rem; padding-left:1.2rem; color:var(--texte); }
+.labo-rq:empty { display:none; }
+/* v12.80 : 🧊 3D */
+.labo-3d-grille { display:grid; grid-template-columns:minmax(300px, 1.5fr) minmax(240px, 1fr); gap:1rem; align-items:start; }
+.labo-3d-grille .labo-tableau { aspect-ratio:1 / 1; }
+@media (max-width:760px){ .labo-3d-grille { grid-template-columns:1fr; } }
