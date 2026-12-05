@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-dc1c2284ae';
+const CACHE = 'amidesmots-d93c3aeaba';
 const FICHIERS = [
  "./",
  "index.html",
@@ -316,6 +316,8 @@ const FICHIERS = [
  "js/mat-ses-1re-plus.js",
  "js/mat-ses-1re-t1.js",
  "js/mat-ses-calculs.js",
+ "js/mat-svt-calculs.js",
+ "js/mat-svt-spe-calculs.js",
  "js/mat-hggsp-plus.js",
  "js/mat-lca-plus.js",
  "js/mat-si-llcer-plus.js",

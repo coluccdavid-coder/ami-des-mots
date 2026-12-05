@@ -1,6 +1,6 @@
 {
   "name": "ami-des-mots",
-  "version": "12.75.0",
+  "version": "12.77.0",
   "private": true,
   "description": "Ami des mots — un jeu pour apprendre des mots en images.",
   "scripts": {
