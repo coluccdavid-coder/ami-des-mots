@@ -51,7 +51,7 @@
     inf.noms = { en:'Nursing studies (IFSI)', es:'Estudios de enfermería (IFSI)', de:'Pflegestudium (IFSI)', it:'Studi infermieristici (IFSI)', pt:'Estudos de enfermagem (IFSI)' };
     // « Médecine » devient « Médecine : PASS, LAS et premières années », domaines dans l'ordre des études.
     med.nom = 'Médecine : PASS, LAS et premières années';
-    const ORDRE = ['Le corps humain', 'Sciences fondamentales', 'Médicaments et santé publique', 'Clinique', 'Sciences humaines et sociales', 'Orientation'];
+    const ORDRE = ['Le corps humain', 'Anatomie', 'Sciences fondamentales', 'Médicaments et santé publique', 'Clinique', 'Sciences humaines et sociales', 'Orientation'];
     const rang = c => { const k = ORDRE.indexOf(c.dom); return k < 0 ? ORDRE.length : k; };
     med.chapitres = med.chapitres.map((c, k) => [c, k]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
     const NOMS_MAT = { medecine:['Medicine: PASS, LAS and first years', 'Medicina: PASS, LAS y primeros años', 'Medizin: PASS, LAS und erste Studienjahre', 'Medicina: PASS, LAS e primi anni', 'Medicina: PASS, LAS e primeiros anos'],

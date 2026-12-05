@@ -65,7 +65,10 @@
     "Retirer le mot de passe du profil":["Remove the profile password","Quitar la contraseña del perfil","Profil-Passwort entfernen","Togli la password del profilo","Retirar a palavra-passe do perfil"],
     "Le mot de passe du profil doit faire 4 caractères au moins.":["The profile password must be at least 4 characters long.","La contraseña del perfil debe tener al menos 4 caracteres.","Das Profil-Passwort muss mindestens 4 Zeichen haben.","La password del profilo deve avere almeno 4 caratteri.","A palavra-passe do perfil deve ter pelo menos 4 caracteres."],
     "Ce navigateur ne sait pas protéger un mot de passe. Mettez-le à jour.":["This browser cannot protect a password. Please update it.","Este navegador no sabe proteger una contraseña. Actualícelo.","Dieser Browser kann kein Passwort schützen. Bitte aktualisieren.","Questo browser non sa proteggere una password. Aggiornatelo.","Este navegador não consegue proteger uma palavra-passe. Atualize-o."],
-    "⏳ Vérification…":["⏳ Checking…","⏳ Comprobando…","⏳ Wird geprüft…","⏳ Verifica…","⏳ A verificar…"]
+    "⏳ Vérification…":["⏳ Checking…","⏳ Comprobando…","⏳ Wird geprüft…","⏳ Verifica…","⏳ A verificar…"],
+    "Crée ton profil":["Create your profile","Crea tu perfil","Erstelle dein Profil","Crea il tuo profilo","Cria o teu perfil"],
+    "Écris ton prénom (ou un surnom) : ta progression sera rangée dans ton profil, sur cet appareil.":["Write your first name (or a nickname): your progress will be kept in your profile, on this device.","Escribe tu nombre (o un apodo): tu progreso se guardará en tu perfil, en este dispositivo.","Schreib deinen Vornamen (oder einen Spitznamen): Dein Fortschritt wird in deinem Profil auf diesem Gerät gespeichert.","Scrivi il tuo nome (o un soprannome): i tuoi progressi saranno salvati nel tuo profilo, su questo dispositivo.","Escreve o teu nome (ou uma alcunha): o teu progresso fica guardado no teu perfil, neste dispositivo."],
+    "Écris ton prénom pour continuer.":["Write your first name to continue.","Escribe tu nombre para continuar.","Schreib deinen Vornamen, um weiterzumachen.","Scrivi il tuo nome per continuare.","Escreve o teu nome para continuar."]
   };
   if(window.TRAD_ECRANS) Object.assign(window.TRAD_ECRANS, T);
 })();
