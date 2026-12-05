@@ -5,6 +5,17 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.78 — 🎯 préparer un contrôle, 👪 familles réglées dans le coin admin, page d’accueil qui présente l’outil, 💛 dons prévus (éteints)
+
+- Pour l’instant, les enfants jouent sans profil obligatoire ni mot de passe : l’Espace parents est le seul endroit protégé, par le mot de passe parent.
+- Trois interrupteurs dans le coin admin (admin.html → js/offre.js, et en direct dans le coin admin du serveur, réglages signés) : profil obligatoire (éteint), mot de passe parent (allumé), mots de passe des profils d’enfants (éteint, nouveau réglage `MOTS_DE_PASSE_PROFILS`, séparé du mot de passe parent).
+- Ces réglages quittent js/config-site.js, qui passait devant le coin admin. L’accord parental pour l’IA (`ACCORD_PARENT`) reste dans config-site.js et ne peut pas être coupé par l’offre.
+- Page d’accueil : sous « Entrer », « 🦉 À quoi sert Ami des mots ? » (révisions de la 6e au bac, jeux de mots en 6 langues, Labo maths, pas de compte pour jouer) et « 👪 Pour les parents » : l’Espace parents, seul endroit protégé par un mot de passe, avec un bouton pour y aller. 6 langues (js/textes-accueil.js).
+- 💛 « Soutenir Ami des mots » prévu mais éteint (`DONS:false`, `DONS_LIEN:''` dans config-site.js) : une fois allumé, un lien vers une plateforme de dons connue (Liberapay, Ko-fi, Tipeee, HelloAsso), seulement dans l’Espace parents, seulement sur le site web (caché dans l’appli Android/iOS), nouvel onglet sans référent ; un don ne débloque rien.
+- 🎯 « Préparer un contrôle », pour tous les élèves et toutes les matières (js/mod-controle.js) : l’élève colle ce que le professeur a donné à réviser (Pronote, cahier de textes…) ; l’appli reconnaît la matière et les chapitres par mots-clés (fractions, puissances, statistiques, Pythagore, pourcentages, Scratch, Thalès, équations… et les noms de chapitres), dans la classe de l’élève et la classe d’avant (le DNB demande aussi Pythagore et les puissances de 4e). L’élève vérifie, coche ou décoche, ajoute la date du contrôle (compte à rebours).
+- Le plan de révision, gardé sur l’appareil : 📖 réviser chaque chapitre (l’essentiel, l’exemple corrigé, la méthode, les pièges, les exemples corrigés de chaque type d’exercice), 🎯 s’entraîner (20 questions, tous les chapitres mélangés), 📝 contrôle blanc (20 questions en 30 minutes, noté sur 20) ; à la fin, les chapitres à revoir en priorité. Carte « Reprendre » dans les matières et le coin maths. Aucune IA, rien n’est envoyé.
+- Tests v12.78 (familles, accueil, coin admin, dons, préparer un contrôle) ; anciens tests adaptés au déménagement des réglages.
+
 ## Version 12.77 — 🧬 SVT de spécialité : 10 types de calculs pour 7 chapitres
 
 - 1re, mitose et réplication : cellules après n cycles, nombre de cycles, durée de la réplication (deux fourches), nombre d’origines, ADN en G1 et G2, indice mitotique, durée de la mitose, chromatides, cellules filles, expérience de Meselson et Stahl.

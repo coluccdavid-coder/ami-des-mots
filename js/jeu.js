@@ -74,6 +74,8 @@
     const liste = x => Array.isArray(x) ? x.filter(e => typeof e === 'string' && /^[a-z0-9_-]{1,30}$/.test(e)) : null;
     if(typeof o.MODE_PAYANT === 'boolean') r.MODE_PAYANT = o.MODE_PAYANT;
     if(typeof o.PRIX === 'string' && o.PRIX.length <= 20) r.PRIX = o.PRIX;
+    // v12.78 : réglages des familles choisis dans le coin admin (profil obligatoire, mot de passe parent, mots de passe des profils).
+    for(const k of ['PROFIL_OBLIGATOIRE', 'MOTS_DE_PASSE', 'MOTS_DE_PASSE_PROFILS']) if(typeof o[k] === 'boolean') r[k] = o[k];
     for(const k of ['THEMES_GRATUITS', 'JEUX_GRATUITS', 'COINS_PLUS']){ const l = liste(o[k]); if(l) r[k] = l; }
     // v12.0 : moyens de paiement cochés dans l'admin (Stripe, PayPal, Mollie). Le serveur vérifie de son côté.
     if(Array.isArray(o.MOYENS)) r.MOYENS = o.MOYENS.filter(x => ['stripe', 'paypal', 'mollie'].includes(x));
@@ -663,13 +665,21 @@
     }
     return accueil();
   }
+  // v12.78 : sur la page d’accueil, à quoi sert l’outil, et l’Espace parents présenté comme le seul endroit protégé par un mot de passe.
+  function presentation(){
+    const li = l => l.map(x => '<li>' + esc(TXT(x)) + '</li>').join('');
+    return '<section class="presentation-accueil"><h2>' + esc(TXT('🦉 À quoi sert Ami des mots ?')) + '</h2><p>' + esc(TXT('Réviser toutes les matières, de la 6e au bac, en jouant : des questions avec la correction expliquée, des fiches de cours et des jeux, avec Plumo, un hibou qui taquine les erreurs, jamais l’élève.')) + '</p>' +
+      '<ul>' + li(['📚 Des questions de cours et des calculs, corrigés pas à pas.', '🎮 Des jeux pour apprendre les mots, en 6 langues.', '📐 Un Labo maths pour tracer des courbes et construire des figures.', '🔓 Pas de compte pour jouer : on entre et on joue. La progression reste sur cet appareil.']) + '</ul>' +
+      '<div class="presentation-parents"><h3>' + esc(TXT('👪 Pour les parents')) + '</h3><p>' + esc(mdpActifs() ? TXT('L’Espace parents est le seul endroit protégé par un mot de passe : celui des parents. Vous y gérez les réglages de la famille.') : TXT('L’Espace parents rassemble les réglages de la famille.')) + '</p>' +
+      '<p><button class="moyen" data-a="parents">' + esc(TXT('👪 Espace parents')) + '</button></p></div></section>';
+  }
   function bienvenue(){
     qz = null;
     // v6.44 : les liens légaux en bas de la page d'accueil (mentions, confidentialité, conditions, cookies).
     const legal = '<nav class="liens-legaux-accueil" aria-label="' + esc(TXT('Informations légales')) + '">' +
       [['mentions', TXT('Mentions légales')], ['confidentialite', TXT('Confidentialité')], ['cgu', TXT('Conditions d’utilisation')], ['cookies', TXT('Cookies')]]
         .map(([id, l]) => '<a href="legal.html#' + id + '">' + esc(l) + '</a>').join('') + '</nav>';
-    poser(cielAccueil('<p class="entrer-zone"><button class="gros entrer" data-a="entrer">' + TXT('Entrer') + ' <span aria-hidden="true">→</span></button></p>') + legal, 'bienvenue');
+    poser(cielAccueil('<p class="entrer-zone"><button class="gros entrer" data-a="entrer">' + TXT('Entrer') + ' <span aria-hidden="true">→</span></button></p>' + presentation()) + legal, 'bienvenue');
     brancherLangues(bienvenue);
   }
   function portesAccueil(){
@@ -888,9 +898,11 @@
   // v11.9 : un profil peut avoir son mot de passe (empreinte PBKDF2, js/verrous.js). Ouvert pour la session seulement.
   const profilsOuverts = new WeakSet();
   const VER = () => window.AMI_VERROU;
-  // CONFIG.MOTS_DE_PASSE (config-site.js) : false tant que l'administrateur ne l'a pas allumé (phase de test).
+  // CONFIG.MOTS_DE_PASSE (coin admin, js/offre.js) : l’Espace parents protégé par le mot de passe parent.
+  // v12.78 : CONFIG.MOTS_DE_PASSE_PROFILS (coin admin) : en plus, un mot de passe facultatif sur chaque profil d’enfant.
   const mdpActifs = () => !!CONFIG.MOTS_DE_PASSE;
-  const profilLibre = j => !mdpActifs() || !j || !j.verrou || profilsOuverts.has(j);
+  const mdpProfils = () => mdpActifs() && !!CONFIG.MOTS_DE_PASSE_PROFILS;
+  const profilLibre = j => !mdpProfils() || !j || !j.verrou || profilsOuverts.has(j);
   let profilAttente = null;
   function ecranProfil(i, suite){
     const j = base.joueurs[i]; if(!j) return suite();
@@ -912,7 +924,7 @@
   }
   function quiJoue(){
     poser(barre('') + '<main class="centre"><h2>' + esc(t('qui_joue')) + '</h2><div class="grille joueurs">' +
-      base.joueurs.map((j, i) => '<button class="joueur-carte" data-a="choisir-joueur" data-v="' + i + '"><div class="ami-mini">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</div><strong>' + (j.verrou && mdpActifs() ? '🔒 ' : '') + esc(j.nom || '—') + '</strong><span>🪶 ' + j.plumes + '</span></button>').join('') +
+      base.joueurs.map((j, i) => '<button class="joueur-carte" data-a="choisir-joueur" data-v="' + i + '"><div class="ami-mini">' + ami('content', { couleur:j.couleur, porte:j.porte, immobile:true }) + '</div><strong>' + (j.verrou && mdpProfils() ? '🔒 ' : '') + esc(j.nom || '—') + '</strong><span>🪶 ' + j.plumes + '</span></button>').join('') +
       (base.joueurs.length < MAX_JOUEURS ? '<button class="joueur-carte ajout" data-a="nouveau-joueur">' + (plus() ? '' : '<span class="badge-plus">' + esc(t('plus_badge')) + '</span>') + '<span class="plus" aria-hidden="true">＋</span><strong>' + esc(t('ajouter_joueur')) + '</strong></button>' : '') +
       '</div></main>');
   }
@@ -925,7 +937,7 @@
       '<h2>' + esc(oblig ? TXT('Crée ton profil') : j ? t('modifier_joueur') : t('ajouter_joueur')) + '</h2>' + (oblig ? '<p class="aide">' + esc(TXT('Écris ton prénom (ou un surnom) : ta progression sera rangée dans ton profil, sur cet appareil.')) + '</p>' : '') +
       '<form id="form-joueur" class="form"><label>' + esc(t('prenom')) + '<input id="nom-joueur" maxlength="20" autocomplete="off" value="' + esc(j ? j.nom : '') + '"></label>' +
       '<fieldset><legend>' + esc(t('couleur')) + '</legend><div class="couleurs">' + COULEURS.map((k, n) => '<label class="pastille-couleur" style="--c:' + k[0] + '"><input type="radio" name="couleur" value="' + n + '"' + (n === c ? ' checked' : '') + '><span></span></label>').join('') + '</div></fieldset>' +
-      (mdpActifs() ? '<label>' + esc(TXT('Mot de passe du profil (facultatif, 4 caractères au moins)')) + '<input id="mdp-joueur" type="password" autocomplete="new-password" maxlength="200"></label>' +
+      (mdpProfils() ? '<label>' + esc(TXT('Mot de passe du profil (facultatif, 4 caractères au moins)')) + '<input id="mdp-joueur" type="password" autocomplete="new-password" maxlength="200"></label>' +
       '<label>' + esc(TXT('Confirmer le mot de passe')) + '<input id="mdp-joueur2" type="password" autocomplete="new-password" maxlength="200"></label>' +
       (j && j.verrou ? '<label class="case"><input type="checkbox" id="mdp-joueur-retirer"> ' + esc(TXT('Retirer le mot de passe du profil')) + '</label>' : '') +
       '' : '') + '<p class="aide" id="joueur-msg" role="status" aria-live="polite"></p>' +

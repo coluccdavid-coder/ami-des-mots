@@ -64,6 +64,10 @@ function enregistrer_offre(PDO $db, array $p): void {
   $lien = function ($v) { $v = trim((string) $v); return preg_match('~^https://(buy|billing)\.stripe\.com/[A-Za-z0-9_/?=&.-]{1,200}$~', $v) ? $v : ''; };
   $o = [
     'MODE_PAYANT' => !empty($p['MODE_PAYANT']),
+    // v12.78 : familles (profil obligatoire, mot de passe parent, mots de passe des profils).
+    'PROFIL_OBLIGATOIRE' => !empty($p['PROFIL_OBLIGATOIRE']),
+    'MOTS_DE_PASSE' => !empty($p['MOTS_DE_PASSE']),
+    'MOTS_DE_PASSE_PROFILS' => !empty($p['MOTS_DE_PASSE_PROFILS']),
     'PRIX' => mb_substr(trim((string) ($p['PRIX'] ?? '5,99 €')), 0, 20),
     'LIEN_PAIEMENT' => $lien($p['LIEN_PAIEMENT'] ?? ''),
     'LIEN_GESTION' => $lien($p['LIEN_GESTION'] ?? ''),
@@ -242,11 +246,15 @@ function section_cadeaux(PDO $db, string $jeton, callable $e, array $nouveaux): 
   return $h . '</section>';
 }
 function formulaire_offre(PDO $db, string $jeton, callable $e): string {
-  $o = offre_actuelle($db) + ['MODE_PAYANT' => false, 'PRIX' => '5,99 €', 'LIEN_PAIEMENT' => '', 'LIEN_GESTION' => '', 'JOUEURS_GRATUITS' => 6, 'THEMES_GRATUITS' => null, 'JEUX_GRATUITS' => null, 'COINS_PLUS' => []];
+  $o = offre_actuelle($db) + ['PROFIL_OBLIGATOIRE' => false, 'MOTS_DE_PASSE' => true, 'MOTS_DE_PASSE_PROFILS' => false, 'MODE_PAYANT' => false, 'PRIX' => '5,99 €', 'LIEN_PAIEMENT' => '', 'LIEN_GESTION' => '', 'JOUEURS_GRATUITS' => 6, 'THEMES_GRATUITS' => null, 'JEUX_GRATUITS' => null, 'COINS_PLUS' => []];
   $cat = catalogue();
   $case = fn($nom, $val, $coche, $txt) => '<label style="display:inline-block;min-width:260px;margin:3px 0"><input type="checkbox" name="' . $nom . '[]" value="' . $e($val) . '"' . ($coche ? ' checked' : '') . '> ' . $e($txt) . '</label>';
   $th = $o['THEMES_GRATUITS'] ?? null; $je = $o['JEUX_GRATUITS'] ?? null;
   $h = '<section><h2>💰 Offre et paiement</h2><form method="post"><input type="hidden" name="jeton" value="' . $jeton . '"><input type="hidden" name="action" value="offre">'
+    . '<h3>👪 Familles : profils et mots de passe</h3><p>'
+    . '<label><input type="checkbox" name="PROFIL_OBLIGATOIRE" value="1"' . (!empty($o['PROFIL_OBLIGATOIRE']) ? ' checked' : '') . '> Profil obligatoire <span class="petit">(au premier passage, l’enfant écrit son prénom avant de jouer)</span></label><br>'
+    . '<label><input type="checkbox" name="MOTS_DE_PASSE" value="1"' . (!empty($o['MOTS_DE_PASSE']) ? ' checked' : '') . '> Mot de passe parent <span class="petit">(l’Espace parents est protégé par un mot de passe)</span></label><br>'
+    . '<label><input type="checkbox" name="MOTS_DE_PASSE_PROFILS" value="1"' . (!empty($o['MOTS_DE_PASSE_PROFILS']) ? ' checked' : '') . '> Mots de passe des profils <span class="petit">(chaque profil d’enfant peut avoir son mot de passe)</span></label></p>'
     . '<p><label style="font-size:1.2em"><input type="checkbox" name="MODE_PAYANT" value="1"' . ($o['MODE_PAYANT'] ? ' checked' : '') . '> <strong>Activer le payant (Ami des mots Plus)</strong></label><br><span class="petit">Décoché : tout est gratuit pour tout le monde.</span></p>'
     . '<p><label>Prix affiché <input name="PRIX" maxlength="20" value="' . $e($o['PRIX']) . '"></label> <label>Joueurs gratuits <input type="number" min="1" max="6" name="JOUEURS_GRATUITS" value="' . (int) $o['JOUEURS_GRATUITS'] . '"></label></p>'
     . '<p><label>Lien de paiement Stripe <input name="LIEN_PAIEMENT" size="60" placeholder="https://buy.stripe.com/…" value="' . $e($o['LIEN_PAIEMENT']) . '"></label><br><label>Portail client Stripe <input name="LIEN_GESTION" size="60" placeholder="https://billing.stripe.com/…" value="' . $e($o['LIEN_GESTION']) . '"></label></p>'

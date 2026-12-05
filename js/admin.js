@@ -20,7 +20,11 @@
     ['Mondes 3D', [['village3d', '🌍', 'Village 3D'], ['motscity', '🛵', 'Mots City']]]
   ];
   const TOUS_COINS = COINS.flatMap(([, l]) => l.map(c => c[0]));
-  const DEFAUT = { MODE_PAYANT:false, PRIX:'5,99 €', THEMES_GRATUITS:['animaux', 'manger', 'maison', 'ville', 'nature', 'corps', 'ecole', 'transports'], JEUX_GRATUITS:['decouvrir', 'ecoute', 'quel_mot', 'traduction', 'vrai_faux', 'ombre', 'devinette', 'intrus', 'panier', 'ecoute_mot', 'traduction_inverse', 'premiere_lettre', 'lettre_manquante', 'lettres', 'memoire', 'memoire_trad', 'relier', 'chrono', 'grand_quiz'], JOUEURS_GRATUITS:6, COINS_PLUS:[] };
+  // v12.78 : réglages des familles (cochés = allumés).
+  const FAMILLE = [['PROFIL_OBLIGATOIRE', 'Profil obligatoire', 'au premier passage, l’enfant écrit son prénom avant de jouer'],
+    ['MOTS_DE_PASSE', 'Mot de passe parent', 'l’Espace parents est protégé par un mot de passe (sinon : une petite multiplication)'],
+    ['MOTS_DE_PASSE_PROFILS', 'Mots de passe des profils', 'chaque profil d’enfant peut avoir son mot de passe (demande le mot de passe parent allumé)']];
+  const DEFAUT = { PROFIL_OBLIGATOIRE:false, MOTS_DE_PASSE:true, MOTS_DE_PASSE_PROFILS:false, MODE_PAYANT:false, PRIX:'5,99 €', THEMES_GRATUITS:['animaux', 'manger', 'maison', 'ville', 'nature', 'corps', 'ecole', 'transports'], JEUX_GRATUITS:['decouvrir', 'ecoute', 'quel_mot', 'traduction', 'vrai_faux', 'ombre', 'devinette', 'intrus', 'panier', 'ecoute_mot', 'traduction_inverse', 'premiere_lettre', 'lettre_manquante', 'lettres', 'memoire', 'memoire_trad', 'relier', 'chrono', 'grand_quiz'], JOUEURS_GRATUITS:6, COINS_PLUS:[] };
   const CLE = 'ami_admin_brouillon';
   const THEMES = window.THEMES || [];
   const nomTheme = th => ((window.TEXTES || {}).fr || {})['th_' + th] || th;
@@ -32,6 +36,7 @@
     const r = JSON.parse(JSON.stringify(DEFAUT)); if(!o || typeof o !== 'object') return r;
     const liste = (x, connus) => Array.isArray(x) ? [...new Set(x.filter(e => connus.includes(e)))] : null;
     if(typeof o.MODE_PAYANT === 'boolean') r.MODE_PAYANT = o.MODE_PAYANT;
+    for(const k of FAMILLE) if(typeof o[k[0]] === 'boolean') r[k[0]] = o[k[0]];
     if(typeof o.PRIX === 'string' && o.PRIX.trim() && o.PRIX.length <= 20) r.PRIX = o.PRIX.trim();
     const th = liste(o.THEMES_GRATUITS, THEMES); if(th) r.THEMES_GRATUITS = th;
     const je = liste(o.JEUX_GRATUITS, JEUX.map(j => j[0])); if(je) r.JEUX_GRATUITS = je;
@@ -65,6 +70,10 @@
       '// Il ne donne jamais Plus à personne : il dit seulement ce qui est réservé à Plus.\n' +
       '// Plus lui-même ne s\'ouvre qu\'avec un certificat signé par le serveur.\n' +
       'window.OFFRE_AMI = {\n' +
+      '  // Familles (v12.78) : profil obligatoire, mot de passe parent, mots de passe des profils d’enfants.\n' +
+      '  PROFIL_OBLIGATOIRE:' + o.PROFIL_OBLIGATOIRE + ',\n' +
+      '  MOTS_DE_PASSE:' + o.MOTS_DE_PASSE + ',\n' +
+      '  MOTS_DE_PASSE_PROFILS:' + o.MOTS_DE_PASSE_PROFILS + ',\n' +
       '  // false : tout est ouvert, aucun paiement.\n' +
       '  MODE_PAYANT:' + o.MODE_PAYANT + ',\n' +
       "  PRIX:'" + o.PRIX.replace(/['\\\n]/g, '') + "',\n" +
@@ -90,6 +99,7 @@
       '<header><h1>🛠️ Coin admin — Gratuit ou Plus</h1><p>Coche ce qui est <strong>gratuit</strong>. Ce qui n’est pas coché est réservé à <strong>Plus ✨</strong>.</p><p>💡 Avec le serveur en ligne, règle tout <strong>en direct</strong> (payant, prix, liens Stripe) dans le compte admin protégé : <code>https://ton-domaine.fr/serveur/admin/</code> .</p></header>' +
       '<section class="resume" aria-live="polite"><div><b>' + b.themes + '/' + b.totalThemes + '</b> thèmes gratuits</div><div><b>' + b.jeux + '/' + b.totalJeux + '</b> jeux gratuits</div><div><b>' + b.coins + '/' + b.totalCoins + '</b> coins gratuits</div><div><b>' + o.JOUEURS_GRATUITS + '</b> joueur' + (o.JOUEURS_GRATUITS > 1 ? 's' : '') + ' gratuit' + (o.JOUEURS_GRATUITS > 1 ? 's' : '') + '</div></section>' +
       (b.alertes.length ? '<div class="alerte" role="alert">⚠️ ' + b.alertes.map(esc).join('<br>⚠️ ') + '</div>' : '') +
+      '<section><h2>👪 Familles : profils et mots de passe</h2>' + FAMILLE.map(([k, nom, detail]) => '<label class="ligne"><input type="checkbox" data-famille="' + k + '"' + (o[k] ? ' checked' : '') + '> ' + esc(nom) + ' <small>(' + esc(detail) + ')</small></label>').join('') + '</section>' +
       '<section><h2>💶 L’offre</h2>' +
         '<label class="ligne"><input type="checkbox" id="mode"' + (o.MODE_PAYANT ? ' checked' : '') + '> Offre Plus activée <small>(décoché : tout est gratuit, aucun paiement)</small></label>' +
         '<label class="ligne">Prix affiché <input id="prix" maxlength="20" value="' + esc(o.PRIX) + '"></label>' +
@@ -109,6 +119,7 @@
   document.addEventListener('change', ev => {
     const e = ev.target, o = offre, bascule = (l, x, dans) => { const i = l.indexOf(x); if(dans && i < 0) l.push(x); if(!dans && i >= 0) l.splice(i, 1); };
     if(e.id === 'mode') o.MODE_PAYANT = e.checked;
+    else if(e.dataset.famille && FAMILLE.some(f => f[0] === e.dataset.famille)) o[e.dataset.famille] = e.checked;
     else if(e.id === 'prix') o.PRIX = e.value.trim().slice(0, 20) || DEFAUT.PRIX;
     else if(e.id === 'joueurs') o.JOUEURS_GRATUITS = Math.max(1, Math.min(6, parseInt(e.value, 10) || 1));
     else if(e.dataset.theme) bascule(o.THEMES_GRATUITS, e.dataset.theme, e.checked);
@@ -130,6 +141,6 @@
     else if(id === 'copier'){ const t = fichier(offre); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { ev.target.textContent = '✅ Copié'; }, () => { ev.target.textContent = '❌ Copie impossible : utilise « Voir le fichier »'; }); }
     else if(id === 'annuler'){ offre = publiee(); try{ localStorage.removeItem(CLE); }catch(e){} afficher(); }
   });
-  window.AdminAmi = { JEUX, COINS, TOUS_COINS, propre, bilan, fichier, get offre(){ return offre; } };
+  window.AdminAmi = { JEUX, COINS, TOUS_COINS, FAMILLE, propre, bilan, fichier, get offre(){ return offre; } };
   afficher();
 })();
