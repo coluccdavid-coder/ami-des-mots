@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-2c2d2e7a0d';
+const CACHE = 'amidesmots-eaa9d8238b';
 const FICHIERS = [
  "./",
  "index.html",
@@ -321,15 +321,18 @@ const FICHIERS = [
  "js/mat-ses-calculs.js",
  "js/mat-svt-calculs.js",
  "js/mat-svt-spe-calculs.js",
+ "js/mat-nsi-calculs.js",
  "js/mat-hggsp-plus.js",
  "js/mat-lca-plus.js",
  "js/mat-si-llcer-plus.js",
+ "js/mat-si-calculs.js",
  "js/mat-llcer-espagnol.js",
  "js/mat-llcer-allemand.js",
  "js/mat-medecine-clinique-1.js",
  "js/mat-medecine-clinique-2.js",
  "js/mat-medecine-clinique-3.js",
  "js/mat-techno-programme-2024.js",
+ "js/mat-techno-calculs.js",
  "js/mat-medecine-clinique.js",
  "js/mat-medecine-expert.js",
  "js/mat-scientifique.js",
@@ -341,6 +344,9 @@ const FICHIERS = [
  "js/mat-banque-banques.js",
  "js/mat-banque.js",
  "js/mat-geologue-banque-2.js",
+ "js/mat-banque-calculs.js",
+ "js/mat-geophysicien-calculs.js",
+ "js/mat-astrophysicien-calculs.js",
  "js/mat-trad-en-experts.js",
  "js/mat-trad-en-niveaux2026.js",
  "js/mat-trad-es-niveaux2026.js",
@@ -554,6 +560,7 @@ const FICHIERS = [
  "js/labo-maths.js",
  "js/labo-expr.js",
  "js/labo-programmes.js",
+ "js/labo-3d.js",
  "css/labo-maths.css",
  "js/metiers.js",
  "js/quetes.js",

@@ -5,6 +5,79 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.86 — 🔭 Niveau astrophysicien : 10 types de calculs pour 6 chapitres
+
+- Relativité : facteur de Lorentz, dilatation des durées, contraction des longueurs, E = mc², durée d’un voyage, décalage des horloges GPS, composition des vitesses, énergie cinétique relativiste, muons, temps à bord et sur Terre.
+- Trous noirs et étoiles à neutrons : rayon de Schwarzschild, proportionnalité à la masse, Sgr A*, température de Hawking, luminosité d’Eddington, limite de Chandrasekhar, période d’un pulsar, vitesse à l’équateur, compacité, énergie d’accrétion.
+- Exoplanètes : profondeur d’un transit et rapport des rayons, troisième loi de Kepler dans les deux sens, flux reçu, zone habitable, vitesse radiale, température d’équilibre, masse volumique relative, nombre de transits.
+- Cosmologie : loi de Hubble dans les deux sens, décalage z, vitesse c z, temps de Hubble, facteur d’échelle, température du fond diffus, Ω total, loi de Wien, part de matière noire.
+- Propulsion : Tsiolkovski, poussée, impulsion spécifique, rapport poussée sur poids, accélération, ergols brûlés, rapport de masse, durée de combustion, étages, consommation.
+- Mécanique orbitale : vitesse et période quand le rayon change, vitesse de libération, période d’une orbite, transfert de Hohmann, demi-grand axe, excentricité, orbites par jour, altitude, délai radio vers Mars.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
+## Version 12.85 — 🌋 Niveau géophysicien : 10 types de calculs pour 6 chapitres
+
+- Sismologie et intérieur de la Terre : distance du foyer par l’écart P–S, temps de trajet, énergie (× 32) et amplitude (× 10) selon la magnitude, pression lithostatique, vitesse d’une onde, distance au centre, volume d’un noyau, masse volumique, racine des montagnes.
+- Géodynamique : vitesse GPS des plaques, âge du plancher océanique, déplacement en millions d’années, inversions magnétiques, g en 1/r², subduction, points chauds, inclinaison magnétique, vitesse d’une faille, glissement accumulé.
+- Climat : hausse du CO₂, forçage radiatif, sensibilité climatique, loi en T⁴, albédo, niveau de la mer, kelvins, fonte des glaciers, émissions par habitant, variation de température.
+- Géodésie : distance GPS, longueur d’un parallèle, degrés de latitude, méthode d’Ératosthène, rayon et vitesse d’une orbite, erreur d’horloge, pente, échelle d’une carte, rebond postglaciaire.
+- Géothermie : gradient, profondeur d’une température, flux de chaleur, puissance thermique, énergie en GWh, COP d’une pompe à chaleur, flux total, rendement, coût d’un forage, rendement de Carnot.
+- Météorologie : adiabatiques sèche et humide, pression et altitude, km/h → m/s, nœuds, humidité relative, volume de pluie, base des nuages, °C → °F, distance d’un orage.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
+## Version 12.84 — 🏦 Banque, finance et assurance : 10 types de calculs pour 6 chapitres
+
+- Calculs financiers : intérêts simples et composés, actualisation, taux mensuel, rendement total d’une action, règle de 72, taux réel, variation d’un indice, hausse puis baisse, hausse nécessaire après une baisse.
+- Crédit : mensualité, coût total, taux d’endettement, mensualité maximale à 35 %, intérêts du mois, assurance emprunteur, prêt in fine, apport, frais d’acquisition, amortissements constants.
+- Épargne et marchés : livret, montant investi, prix de revient unitaire, plus-value, rendement du dividende, PER, coupon, capitalisation, baisse d’un portefeuille, répartition.
+- Monnaie : inflation et prix, pouvoir d’achat, multiplicateur, création monétaire, change dans les deux sens, taux d’inflation, croissance réelle, M × V, taux directeur et marge.
+- Assurance : prime pure, franchise, sinistres sur primes, bonus-malus, assurance-vie, prime commerciale, mutualisation, règle proportionnelle, ratio combiné.
+- Finance d’entreprise : résultat, taux de marge, seuil de rentabilité, rentabilité des capitaux propres, BFR, amortissement linéaire, gearing, VAN, délai de récupération, marge d’EBE.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Calculs pédagogiques, sans conseil financier. Les banques existantes restent.
+
+## Version 12.83 — 🔧 Technologie du collège : 10 types de calculs pour 5 chapitres
+
+- Numérique : bits et octets, ko → octets, photos sur une clé USB, nombre de pixels, poids d’une image couleur, durée d’un téléchargement, Mbit/s → Mo/s, binaire → décimal, valeurs codables sur n bits, place occupée sur un disque.
+- Chaîne d’énergie et transmissions : P = U × I, énergie en Wh, coût en euros, rendement, vitesse d’une roue dentée, rapport de transmission, vitesse d’un robot, autonomie d’une batterie, consommation en veille, masse d’une pièce.
+- Chaîne d’information et réseaux : nombre de mesures d’un capteur, fréquence de mesure, stockage des données, adresses libres d’un réseau /24, ping, durée d’un envoi, bits nécessaires, décimal → binaire, données d’une vidéo, taux de perte.
+- Programmation : boucles (avancer, attendre, boucles imbriquées), angle d’un polygone, variables (score, x), condition sur un seuil, nombres pairs, taux de tests réussis, distance d’un robot.
+- Développement durable : CO₂ d’un trajet, consommation annuelle, économie d’une LED, masse recyclable, coût total sur plusieurs années, durée de vie, fuite d’eau, échelle d’un plan, papier jeté, panneau solaire.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
+## Version 12.82 — ⚙️ Sciences de l’ingénieur : 10 types de calculs pour 4 chapitres
+
+- Énergie et puissance : rendement, puissance utile, pertes, rendement d’une chaîne, énergie en kWh, Wh → J, coût de l’énergie, puissance mécanique (C × ω), puissance d’une force (F × v), tr/min → rad/s.
+- Électricité : loi d’Ohm (U et I), puissance U × I, résistances en série et en parallèle, effet Joule (R I²), pont diviseur, résistance de protection d’une LED, autonomie et énergie d’une batterie.
+- Cinématique et transmissions : vitesse moyenne, km/h → m/s, rapport d’engrenage, vitesse de sortie d’un réducteur, couple de sortie, vitesse d’une roue (R ω), poulies, système vis-écrou, accélération, tr/min → rad/s.
+- Statique et dynamique : moment d’une force, levier à l’équilibre, poids, F = m a, pression, contrainte, coefficient de sécurité, énergies cinétique et potentielle, travail.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
+## Version 12.81 — 💻 NSI : 10 types de calculs pour 6 chapitres
+
+- Représentation des données : binaire ↔ décimal, hexadécimal ↔ décimal, binaire → hexadécimal, valeurs codables sur n bits, plus grand entier, complément à 2 (écrire −x, lire un octet négatif), codes ASCII.
+- Architecture : bits et octets, Kio (1024) et ko (1000), taille d’une image RVB, table de vérité, période d’horloge, bus d’adresses, durée de transfert (Mo et Mbit/s), durée d’un programme, instructions par seconde.
+- Algorithmique : dichotomie, recherche séquentielle, tri par sélection, complexité linéaire et quadratique, tours de boucle (range), boucles imbriquées, somme, rendu de monnaie glouton, tri fusion (n log₂ n).
+- Arbres : nœuds au plus, hauteur minimale, feuilles, arêtes, arbres binaires de recherche (parfait, filiforme), arbre strict, niveaux, taille et hauteur à partir des sous-arbres.
+- Graphes : graphe complet, somme des degrés, orienté, matrice d’adjacence, arbre, plus court chemin, graphe régulier, cycle, chemin.
+- Réseaux : adresses et machines d’un /n, masque décimal, adresse du réseau et de diffusion, propagation, nombre de paquets, sous-réseaux, TTL, durée de transfert.
+- Corrections recalculées, erreurs vannées (conversions oubliées, 1000 au lieu de 1024, complexité de la mauvaise forme), toujours 4 choix, 6 langues. Nouveau test v12.81.
+
+## Version 12.80 — 🧊 Labo maths : l’onglet 3D
+
+- Solides : cube, pavé droit, pyramide à base carrée, prisme à base triangle rectangle, cylindre, cône, boule ; dimensions aux curseurs ; volume et aire totale avec la formule écrite.
+- Sections : un plan parallèle à la base coupe le solide ; la section (rectangle, carré réduit de coefficient k, disque…) et son aire suivent le curseur (programme de 3e).
+- Surfaces z = f(x, y) tapées comme sur la copie (x² + y², sin x cos y, √(16 − x² − y²)…), lues sans eval par js/labo-expr.js (la lettre y est permise ici seulement).
+- Points dans l’espace : A et B par leurs coordonnées, segment, milieu, vecteur AB et longueur AB (lycée).
+- On fait tourner la figure au doigt ou avec les curseurs « tourner » et « incliner ». JSXGraph 3D (licence MIT), servi par le site, hors ligne, 6 langues.
+- Nouveau test v12.80 ; essayé dans un vrai navigateur (Chrome), sans erreur.
+
+## Version 12.79 — 📐 Labo maths « version GeoGebra », sans rien d’extérieur
+
+- Grapheur : curseurs a, b, c (tape a(x − b)² + c, a sin(bx), ax + b… et fais glisser ; la courbe suit en direct), tangente en M avec le nombre dérivé et l’équation de la tangente, 🔎 points remarquables dans la fenêtre : zéros, minimums et maximums locaux, intersections entre les courbes (balayage puis dichotomie).
+- Géométrie : nouveaux outils intersection (droites, segments, cercles), perpendiculaire, parallèle, médiatrice, bissectrice, polygone (aire et périmètre), angle (en degrés) ; une ligne se sélectionne à 10 pixels près.
+- Toujours JSXGraph (licence MIT) servi par le site, aucune évaluation de texte (CSP stricte), marche hors ligne. Le lien vers le vrai GeoGebra reste un simple lien, en usage gratuit seulement.
+- Nouveau test v12.79 ; essayé dans un vrai navigateur (Chrome), sans erreur.
+
 ## Version 12.78 — 🎯 préparer un contrôle, 👪 familles réglées dans le coin admin, page d’accueil qui présente l’outil, 💛 dons prévus (éteints)
 
 - Pour l’instant, les enfants jouent sans profil obligatoire ni mot de passe : l’Espace parents est le seul endroit protégé, par le mot de passe parent.

@@ -13,6 +13,6 @@
   const carte = () => M.carte('labo-maths', '', '📐', esc(tx('Labo maths : grapheur et géométrie')), esc(tx(ggb() ? 'Fonctions, figures, programmes de construction, de calcul et algorithmes ; GeoGebra' : 'Fonctions, figures, programmes de construction, de calcul et algorithmes')));
   M.cartes.matiere.push(carte);
   M.cartes.maths.push(() => '<div class="cartes-anglais">' + carte() + '</div>');
-  M.actions['labo-maths'] = v => { location.href = 'labo-maths.html' + (/^(graph|geo|prog|ggb)$/.test(v || '') ? '#onglet=' + v : ''); };
+  M.actions['labo-maths'] = v => { location.href = 'labo-maths.html' + (/^(graph|geo|3d|prog|ggb)$/.test(v || '') ? '#onglet=' + v : ''); };
   window.AMI_LABO_MATHS = { geogebraPermis:ggb };
 })();
