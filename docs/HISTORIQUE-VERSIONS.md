@@ -5,6 +5,28 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.77 — 🧬 SVT de spécialité : 10 types de calculs pour 7 chapitres
+
+- 1re, mitose et réplication : cellules après n cycles, nombre de cycles, durée de la réplication (deux fourches), nombre d’origines, ADN en G1 et G2, indice mitotique, durée de la mitose, chromatides, cellules filles, expérience de Meselson et Stahl.
+- 1re, enzymes : vitesse initiale, effet de la température, activité restante et inhibition, Vmax ÷ 2 au Km, Michaelis-Menten, produit formé, molécules transformées, dilution de l’enzyme, temps de réaction.
+- 1re, structure du globe : vitesse et temps des ondes, écart S − P, profondeur du Moho (aller-retour), gradient géothermique, température en profondeur, masse volumique, rayon du noyau, épaisseur des croûtes.
+- 1re, lithosphère : demi-vitesse et vitesse totale d’expansion, âge du plancher, point chaud, subduction, convergence, GPS, cm/an ↔ km par million d’années, largeur d’océan, sédimentation.
+- Tle, méiose et brassages : combinaisons de gamètes (2^n), cellules-œufs, test-cross, recombinés, phénotypes parentaux, ADN d’un gamète, chromosomes, F2 (9/16), chromatides en métaphase I, trisomie.
+- Tle, génétique des populations : Hardy-Weinberg (2pq, q par √, p par comptage, effectifs attendus, p = 1 − q), dérive (1 ÷ 2N), copies d’un gène, variation par génération, coefficient de sélection, migration.
+- Tle, le temps et les roches : isotope restant ou désintégré après n demi-vies, âge, rapport fils/père, masse restante, durée d’un étage, sédimentation, carbone 14, milliards ↔ millions d’années, nombre de demi-vies.
+- Corrections recalculées, erreurs vannées (aller-retour oublié, puissance de 2 prise pour une multiplication, unités), toujours 4 choix, 6 langues. Les banques écrites à la main restent. Nouveau test v12.77.
+
+## Version 12.76 — 🔬 SVT : 10 types de calculs pour 7 chapitres (collège et 2nde)
+
+- 2nde, cellules et métabolisme : grossissement du microscope, taille réelle et taille de l’image (µm, mm), divisions cellulaires (2^n), nombre de divisions, conversions, cellules alignées, multiplication des bactéries, cellules en division, chromosomes après mitose.
+- Alimentation et digestion : énergie d’un aliment (4, 9 et 4 kcal/g), portion, part du besoin journalier, énergie restante, morceaux de sucre, sucre d’un yaourt, dépense d’une activité, bilan énergétique, longueur de l’intestin, verres d’eau.
+- Respiration et effort : fréquence cardiaque sur 15 s, FC max, pourcentage de la FC max, débit cardiaque, volume d’air par minute, volume pompé, dioxygène prélevé, hausse de la fréquence, battements, consommation de dioxygène.
+- Puberté et reproduction : jour de l’ovulation, règles suivantes, spermatozoïdes, durée de grossesse, vitesse d’un spermatozoïde, chromosomes d’un gamète, probabilité filles/garçons, échec d’une contraception, croissance à la puberté, nombre d’ovulations.
+- Système nerveux et hygiène de vie : vitesse du message nerveux, durée de la nuit, manque de sommeil, temps d’écran, décibels, durée d’écoute sans danger, temps de réaction moyen, distance parcourue pendant la réaction, test d’attention, cellules d’une fibre.
+- Séismes et volcans : distance du foyer, vitesse des ondes, déplacement des plaques, âge d’un océan, magnitude, température en profondeur, coulée de lave, échelle d’une carte, épaisseur de la croûte, volume émis.
+- Écosystèmes et environnement : pyramide de l’énergie (10 %), espèces menacées, densité, capture-recapture, CO₂ d’un trajet, arbres pour compenser, réchauffement, variation d’une population, déchets, forêt perdue.
+- Corrections recalculées, erreurs vannées, toujours 4 choix, 6 langues, sans le mot « sang ». Les banques écrites à la main restent. Nouveau test v12.76.
+
 ## Version 12.75 — 📊 SES : 10 types de calculs pour 6 chapitres
 
 - 1re, calculs de marché : recette totale, coût total, profit, coût moyen, coût marginal, prix et quantité d’équilibre, élasticité-prix, variation de la recette, surplus du consommateur.
