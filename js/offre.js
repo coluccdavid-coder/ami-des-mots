@@ -15,5 +15,12 @@ window.OFFRE_AMI = {
   // Nombre de joueurs gratuits (6 au plus avec Plus).
   JOUEURS_GRATUITS:2,
   // Coins réservés à Plus (vide : tous les coins sont gratuits).
-  COINS_PLUS:['examens', 'experts', 'salon']
+  COINS_PLUS:['examens', 'experts', 'salon'],
+  // v12.78 : familles. Les enfants jouent sans compte ; l’Espace parents est le seul endroit protégé par un mot de passe.
+  // Au premier passage, créer un profil (prénom) avant de jouer.
+  PROFIL_OBLIGATOIRE:false,
+  // Espace parents protégé par le mot de passe parent.
+  MOTS_DE_PASSE:true,
+  // Mot de passe facultatif sur chaque profil d’enfant.
+  MOTS_DE_PASSE_PROFILS:false
 };

@@ -2319,3 +2319,29 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .exemples-corriges .fig-exo{ max-width:240px; margin:6px 0; }
 .exemples-corriges .ex-reponse{ font-weight:700; margin:.3rem 0; }
 .exemples-corriges .ex-calcul{ font-size:.92rem; opacity:.9; margin:.2rem 0 0; }
+/* v12.78 : présentation de l’outil sur la page d’accueil */
+.presentation-accueil { max-width:640px; margin:1.4rem auto 0; padding:1rem 1.3rem; text-align:left; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.17); border-radius:20px; line-height:1.45; }
+.presentation-accueil h2 { font-size:1.25rem; margin:.1rem 0 .5rem; text-align:center; }
+.presentation-accueil ul { margin:.5rem 0; padding-left:1.2rem; }
+.presentation-accueil li { margin:.25rem 0; }
+.presentation-parents { margin-top:.8rem; padding-top:.6rem; border-top:1px solid rgba(255,255,255,.17); }
+.presentation-parents h3 { font-size:1.05rem; margin:.2rem 0; }
+.dons a.bouton-lien { display:inline-block; text-decoration:none; }
+/* v12.78 : présentation de l’outil sur la page d’accueil */
+.presentation-accueil { max-width:640px; margin:1.4rem auto 0; padding:1rem 1.3rem; text-align:left; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.17); border-radius:20px; line-height:1.45; }
+.presentation-accueil h2 { font-size:1.25rem; margin:.1rem 0 .5rem; text-align:center; }
+.presentation-accueil ul { margin:.5rem 0; padding-left:1.2rem; }
+.presentation-accueil li { margin:.25rem 0; }
+.presentation-parents { margin-top:.8rem; padding-top:.6rem; border-top:1px solid rgba(255,255,255,.17); }
+.presentation-parents h3 { font-size:1.05rem; margin:.2rem 0; }
+.dons a.bouton-lien { display:inline-block; text-decoration:none; }
+/* v12.78 : 🎯 préparer un contrôle */
+.controle-plan { list-style:none; padding:0; margin:.4rem 0 .8rem; }
+.controle-plan li { margin:.3rem 0; }
+.controle-champ { display:block; margin:.6rem 0; font-weight:700; }
+.controle-champ textarea { display:block; width:100%; margin-top:.35rem; font:inherit; border-radius:14px; padding:.6rem .8rem; border:2px solid rgba(255,255,255,.2); }
+.controle-cases { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:.3rem .8rem; margin:.4rem 0 .8rem; }
+.controle-case { display:flex; gap:.45rem; align-items:flex-start; padding:.4rem .6rem; border-radius:12px; background:rgba(255,255,255,.07); cursor:pointer; }
+.controle-jours { font-weight:900; font-size:1.15rem; color:#FFC93C; }
+.controle-ecran details { margin:.4rem 0; }
+.controle-ecran summary { cursor:pointer; font-weight:800; }
