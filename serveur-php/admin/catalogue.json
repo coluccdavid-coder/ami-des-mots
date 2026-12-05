@@ -573,6 +573,13 @@
     [
      "1re"
     ]
+   ],
+   [
+    "lectures-liberte",
+    "1re · lectures cursives : défendre la liberté (Halimi, « Noire », Thoreau) et présenter une œuvre",
+    [
+     "1re"
+    ]
    ]
   ],
   "histoire": [
@@ -1148,6 +1155,32 @@
     ]
    ],
    [
+    "anat-organisation",
+    "Le corps humain : niveaux d’organisation, métabolisme, cellule et tissus",
+    [
+     "2nde",
+     "1re"
+    ]
+   ],
+   [
+    "anat-squelette",
+    "Le corps humain : squelette, articulations et muscles",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
+    "anat-sens",
+    "Le corps humain : les sens (peau, vue, ouïe, goût, odorat)",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
     "svt2-cellules-metabolisme",
     "2nde · Organisme pluricellulaire, cellules spécialisées et métabolisme",
     [
@@ -1391,6 +1424,20 @@
    [
     "sang-immunite",
     "Sang, hormones et immunité",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "anat-os-articulations",
+    "Anatomie détaillée : crâne, bassin, articulations, croissance osseuse et muscles",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "anat-recepteurs-sens",
+    "Anatomie détaillée : récepteurs de la peau, œil, oreille, goût et odorat",
     [
      "Sup"
     ]
@@ -2218,6 +2265,14 @@
    [
     "compte-rendu-co",
     "1re · compréhension de l’oral : écouter et rédiger un compte rendu",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ai-env-vocab",
+    "1re · flash test : l’IA, les data centers et les enjeux environnementaux",
     [
      "1re",
      "Tle"

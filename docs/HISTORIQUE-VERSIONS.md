@@ -5,6 +5,185 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 12.75 — 📊 SES : 10 types de calculs pour 6 chapitres
+
+- 1re, calculs de marché : recette totale, coût total, profit, coût moyen, coût marginal, prix et quantité d’équilibre, élasticité-prix, variation de la recette, surplus du consommateur.
+- 1re, monnaie et financement : multiplicateur de crédit, création monétaire maximale, taux d’intérêt réel, intérêts simples et composés, pouvoir d’achat, inflation, part de la monnaie scripturale, vitesse de circulation, agrégat M2.
+- Tle, croissance : taux de variation, indice base 100, coefficient multiplicateur, taux de croissance annuel moyen, croissance en volume, PIB par habitant, productivité horaire et ses gains, règle de 70, contribution à la croissance.
+- Tle, commerce international : taux de couverture, solde commercial, taux d’ouverture, taux d’exportation, termes de l’échange, part de marché, coût d’opportunité, droit de douane, taux de pénétration.
+- Tle, chômage : taux de chômage, population active, taux d’activité et d’emploi, nombre de chômeurs, variation en points, chômage de longue durée, coût du travail, loi d’Okun simplifiée.
+- Tle, mobilité sociale : tables de destinée et de recrutement, immobilité et mobilité observée, rapport des chances (odds ratio), mobilité nette, rapport interdécile D9/D1, part des 10 % les plus riches.
+- Corrections recalculées, erreurs vannées (pourcentage calculé sur la mauvaise base, pourcentages additionnés au lieu d’être multipliés, points confondus avec des %), toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Nouveau test v12.75.
+
+## Version 12.74 — 🧬 généticien : 10 types de calculs pour 6 chapitres
+
+- Génétique moléculaire : nombre d’acides aminés, brin complémentaire, ARNm transcrit, règle de Chargaff, « mots » de k bases (4^k), longueur de l’ARNm codant, longueur d’un ADN (0,34 nm par paire), paires de bases par gène, part codante du génome, erreurs de l’ADN polymérase.
+- Hérédité : monohybridisme (récessifs, dominants, hétérozygotes, 2/3 parmi les [A]), test-cross, dihybridisme (9/16, 3/16, 1/16), gènes liés, types de gamètes (2^n), brassage interchromosomique (2^n), effectifs attendus, hérédité liée à l’X, probabilité de plusieurs enfants, fréquence de recombinaison.
+- Génétique des populations : 2pq, q à partir de q², porteurs sains d’une maladie récessive, fréquence allélique par comptage, fixation d’une mutation neutre (1/2N), perte d’hétérozygotie par dérive, coefficient de sélection, effectif attendu d’homozygotes, mélange de populations, effectif efficace.
+- Cartographie : distance en cM, gamètes parentaux, chaque classe recombinée, additivité des distances, doubles crossing-over attendus, coefficient de coïncidence et interférence, recombinés attendus, cM → paires de bases.
+- Génétique quantitative : h² = VA ÷ VP, VP = VG + VE, H², R = h² × S, différentielle de sélection, héritabilité réalisée, moyenne de la génération suivante, Falconer (jumeaux), VA, gain sur plusieurs générations.
+- Conseil génétique : risques autosomiques récessif et dominant, 2/3 pour un frère non atteint, risque d’un couple, pénétrance, « au moins un enfant atteint », Bayes avec des fils sains, deux enfants atteints, filles conductrices.
+- Toujours 4 choix ; les séquences d’ADN contiennent les 4 bases pour que les pièges ne se confondent pas. Les banques de 20 questions restent.
+- Test v12.74 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, 4 choix, corrections recalculées.
+
+## Version 12.73 — 🩺 médecine : 10 types de calculs pour la pharmacologie, la santé publique et la biophysique
+
+- Pharmacologie (pharmacocinétique) : concentration après n demi-vies, nombre de demi-vies écoulées, concentration initiale (D ÷ Vd), biodisponibilité, dose de charge (C × Vd), index thérapeutique, délai d’équilibre (≈ 5 demi-vies), débit d’entretien (clairance × concentration), demi-vie à partir de k (0,693 ÷ k), mg/L ↔ µg/mL.
+- Santé publique et biostatistiques : prévalence, incidence pour 100 000, sensibilité, spécificité, valeur prédictive positive, risque relatif, moyenne, médiane, nombre de patients à traiter (NNT), taux de mortalité pour 1 000.
+- Biophysique et imagerie : mmHg → kPa, débit cardiaque, pression artérielle moyenne, décroissance du technétium 99m, couches de demi-atténuation, nombre d’examens pour une dose en mSv, profondeur d’un écho, longueur d’onde des ultrasons, osmolarité du NaCl, colonne d’eau en mmHg.
+- Valeurs d’entraînement, sans aucun nom de médicament ; toujours 4 choix. Les banques de 20 questions restent.
+- Test v12.73 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, 4 choix, corrections recalculées.
+
+## Version 12.72 — 💉 école d’infirmier : 10 types de calculs de doses pour 3 chapitres, et un test instable réparé
+
+- Calculs de doses et débits : dose en mg/kg, volume à prélever, débit en mL/h, gouttes par minute (perfuseur standard), durée d’une perfusion, nombre de comprimés, dose par prise, pourcentage → mg, conversions g, mg, µg, L, mL, volume perfusé.
+- Calculs avancés : concentration d’une dilution, reconstitution d’une poudre, C₁V₁ = C₂V₂, glucose d’une poche, insuline U-100, µg/kg/min → mg/h, pousse-seringue, potassium d’un apport de KCl, gouttes/min → mL/h, pourcentage → mg/mL.
+- Soins à l’enfant : dose par prise en mg/kg/jour, dose unique en mg/kg, volume de sirop, dose maximale journalière, débit d’apports en mL/kg/jour, règle « 4-2-1 », poids en g → kg, nombre de prises par 24 h, perte de poids en %, volume d’eau perdu.
+- Chaque question générée a toujours 4 choix, comme à l’épreuve chronométrée de calculs de l’espace IFSI (si deux erreurs se confondent, une erreur d’un facteur 10 ou 2 complète).
+- Valeurs d’entraînement, sans aucun nom de médicament. Nouvelle vanne « facteur 10, 100 ou 1000 », l’erreur la plus dangereuse en calcul de dose ; elle rappelle de vérifier l’ordre de grandeur et de faire recompter.
+- Test v10.85 (calculatrice et brouillon) stabilisé : il dépendait de la première question tirée au hasard et échouait de temps en temps. Le hasard y est maintenant reproductible, et le message d’échec montre le texte réellement affiché.
+- Test v12.72 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, aucun nom de médicament, corrections recalculées.
+
+## Version 12.71 — 🔭 enseignement scientifique : les 4 derniers chapitres ont leurs 10 types de calculs
+
+- La Terre dans l’Univers : année-lumière en km, trajet de la lumière de la Lune, « regarder loin, c’est regarder dans le passé », 3e loi de Kepler (période et demi-grand axe), vitesse orbitale, parallaxe, parsecs en années-lumière, hauteur du Soleil à midi (équinoxe et solstice d’été), rotation de la Terre en degrés.
+- Photosynthèse et bilan thermique du corps : chaleur dégagée au repos, durée pour dégager une énergie, kcal ↔ kJ, énergie stockée par un champ, rendement de la photosynthèse, proportions de l’équation 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ (dans les deux sens), évaporation de la sueur, puissance thermique moyenne.
+- Frise, échelles et ordres de grandeur : échelle d’une frise, placement d’un événement, notation scientifique (milliards et millions d’années), histoire de la Terre ramenée à 24 h, rapport de tailles Soleil / astres, ordre de grandeur, graduations d’une échelle logarithmique, méthode de Joly, fraction restante d’un isotope.
+- L’évolution humaine : horloge moléculaire, part d’ADN néandertalien, pourcentage d’identité de séquences, rapport de volumes cérébraux, écart entre fossiles, nombre de générations, vitesse de la sortie d’Afrique, fréquence de la digestion du lactose, différences humain-chimpanzé, frise en milliers d’années.
+- Les 16 chapitres d’enseignement scientifique (1re et Tle) ont désormais leurs calculs générés, en plus de leurs banques de 20 questions.
+- Test v12.71 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées, et les 16 chapitres tous équipés.
+
+## Version 12.70 — 🌍 enseignement scientifique de Terminale : 10 types de calculs pour 6 chapitres
+
+- Atmosphère et cycle du carbone : ppm et pourcentages, hausse du CO₂ depuis 280 ppm, ppm ↔ GtC, part des émissions qui reste dans l’air, hausse annuelle en ppm, CO₂ produit par le carbone brûlé (44/12), temps de résidence, unités Dobson, âge de la glace d’une carotte.
+- Système climatique : ΔT = λ × ΔF, moyenne de températures, réchauffement depuis 1850-1900, hausse par décennie, montée des mers, dilatation de l’océan, équivalent CO₂ du méthane, budget carbone restant, pourcentage de baisse pour diviser les émissions, albédo banquise / océan.
+- Énergie et choix de développement : économie d’isolation, kWh ↔ MJ, CO₂ d’un trajet, voiture contre train, part des fossiles, baisse d’empreinte carbone, coût de l’électricité, durée des réserves, énergie grise d’un panneau, thermostat baissé.
+- Électricité : E = P × t (kW et h, W et min), rendement, puissance utile, panneau photovoltaïque, effet Joule, pertes divisées par k² en haute tension, P = U × I, I = P ÷ U, rendement d’une chaîne de conversions.
+- Biodiversité et évolution : capture-marquage-recapture, Hardy-Weinberg (2pq, p², q², q à partir de q²), fréquence allélique par comptage, effectif attendu d’hétérozygotes, densité, déclin en pourcentage, sélection sur deux générations.
+- Démographie et IA : suite arithmétique, croissance de x % par an, doublements, coefficient multiplicateur, natalité et mortalité en ‰, taux d’accroissement naturel, taux de bonnes réponses d’une IA, neurone artificiel (w₁x₁ + w₂x₂ + b), modèle linéaire, écart relatif d’un modèle.
+- Les banques de 20 questions restent. Vannes nouvelles : pourcentage calculé sur la mauvaise base, croissance additionnée au lieu de multipliée, racine oubliée pour remonter de q² à q.
+- Test v12.70 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées.
+
+## Version 12.69 — 📐 Labo maths : grapheur, géométrie, 🧩 programmes à construire, GeoGebra
+
+- Nouvelle page « Labo maths » (labo-maths.html), ouverte par une carte dans les outils des matières et dans le coin maths.
+- 📈 Grapheur : jusqu’à 4 fonctions tapées comme sur la copie (2x+3, 2,5x, x², 3(x−1), sin x, √x, e^x, ln(x), |x|…), point M qui glisse sur la courbe avec ses coordonnées, tableau de valeurs réglable, exemples en un clic. Les fautes de frappe ont leur vanne (parenthèse seule, expression coupée…). L’expression est lue par js/labo-expr.js, sans eval ni new Function.
+- 📐 Géométrie : points, segments, droites, cercles, milieux, déplacement, annuler, aimant sur la grille ; mesures mises à jour quand on déplace un point.
+- 🧩 Programmes, quatre sortes :
+  - Programme de construction : 7 défis (segment et milieu, cercle et diamètre, triangle rectangle 3-4-5, carré, rectangle et diagonales, cercle de diamètre donné, triangle isocèle). L’élève construit avec les outils, l’appli vérifie la figure (longueurs, milieux, angles droits, polygones fermés).
+  - Remettre dans l’ordre : 4 programmes de construction (carré, médiatrice, cercle et diamètre, triangle de côtés donnés). Une étape placée trop tôt est signalée.
+  - Programme de calcul : blocs (ajoute, soustrais, multiplie, divise, au carré, avec ou sans le nombre de départ), test sur un nombre étape par étape, expression obtenue, tracé dans le grapheur ; 7 défis (2x + 3, 3(x + 4), (x − 1)², x² + 1, x² + 2x, toujours 5 sans tricher avec × 0, le double en au moins 3 blocs) et un mode libre.
+  - Algorithme (tortue) : blocs avancer, tourner, répéter, comme Scratch, avec la traduction en Python (module turtle) écrite en même temps ; 6 défis (carré, triangle équilatéral, rectangle, hexagone, escalier, étoile). Le dessin est comparé au modèle, quel que soit l’ordre des traits ; le symétrique est accepté ; pas de boucle sans fin.
+- Le tracé utilise JSXGraph (licence MIT), servi par le site lui-même (vendor/jsxgraph) : le Labo marche hors ligne et sa sécurité du contenu reste stricte (aucun script extérieur, aucun eval).
+- 🌐 GeoGebra : quatre boutons ouvrent le site officiel (calculatrice graphique, géométrie, 3D, classique) dans un nouvel onglet, sans référent. L’intégration dans la page a été testée puis écartée : GeoGebra y exige du script en ligne avec l’accès complet à l’origine du site, donc aux profils et à la progression des enfants. GeoGebra est gratuit seulement pour un usage non commercial : l’onglet disparaît dès que l’offre payante est allumée, sauf si GEOGEBRA_LICENCE:true (licence obtenue auprès de GeoGebra). Réglages GEOGEBRA et GEOGEBRA_LICENCE dans js/config-site.js.
+- Confidentialité (legal.html) : le Labo calcule et dessine sur l’appareil ; le lien GeoGebra mène à un site extérieur qui ne reçoit rien d’Ami des mots.
+- Textes en 6 langues. Test v12.69 : lecture des expressions, refus des écritures dangereuses, CSP stricte, fichiers hors ligne, règle GeoGebra gratuit/payant/licence, vérification des 7 constructions, de l’ordre, des 7 programmes de calcul, des 6 algorithmes et de la traduction Python, textes sans mot français, vannes acceptées.
+
+## Version 12.68 — 🔬 enseignement scientifique de 1re : 10 types de calculs pour 6 chapitres
+
+- Éléments chimiques et radioactivité : noyaux restants, fraction et pourcentage restants, nombre de demi-vies, datation au carbone 14, neutrons (A − Z), nombre de masse, masse restante, durée pour atteindre 1/2ⁿ, désintégration β⁻ (Z et A du noyau fils).
+- Cristaux et cellule : atomes par maille (cubique simple, centrée, à faces centrées), volume de la maille, masse volumique d’un métal, compacité, grossissement et taille réelle au microscope, conversions µm, mm, nm, rapport surface ÷ volume, cellules alignées, mailles le long d’un cristal de sel.
+- Rayonnement solaire : E = mc², masse perdue par une étoile, loi de Wien (température et longueur d’onde), albédo (puissance réfléchie et absorbée), division par 4, durée du trajet de la lumière, loi en 1/d², puissance reçue par un panneau.
+- Forme et âge de la Terre : méthode d’Ératosthène, rayon, longueur d’un arc, écart de latitude, distance entre deux latitudes, demi-vies écoulées dans une roche, âge d’une roche, rapport père/fils, sédimentation, distance de l’horizon.
+- Le son : fréquence et période, distance d’un orage, écho, harmoniques et fondamental, longueur d’onde, décibels (intensité multipliée, plusieurs sources, L = 10 log(I ÷ I₀)).
+- Gammes et numérisation : octave, quinte, gamme de Pythagore, gamme tempérée, niveaux de quantification, échantillons, taille d’un fichier, débit binaire, fréquence d’échantillonnage minimale, nombre de bits.
+- Les banques de 20 questions restent. Corrections calculées, chaque erreur classique a sa vanne, en 6 langues.
+- Test v12.68 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées.
+
+## Version 12.67 — 🩻 anatomie détaillée en médecine : os et articulations, récepteurs et organes des sens
+
+- Suite de la v12.66, niveau Supérieur, dans la matière médecine.
+- Crâne, bassin, articulations, croissance osseuse et muscles : les 8 os du crâne, les sutures (coronale, sagittale, lambdoïde), le foramen magnum, l’os hyoïde, l’os coxal et l’acétabulum, le sacrum, l’axis et sa dent, les trochoïdes, l’articulation en selle du pouce, les amphiarthroses, les os sésamoïdes, le cartilage de croissance, l’ossification endochondrale, ostéoblastes et ostéoclastes, le diaphragme, la coiffe des rotateurs, le sartorius.
+- Récepteurs et organes des sens : corpuscules de Meissner et de Pacini, corps vitré, fovéa, muscles oculomoteurs, nerf optique, muscles ciliaires, organe de Corti, endolymphe, étrier et fenêtre ovale, les quatre papilles, l’umami, le bulbe olfactif, couche basale et mélanocytes, glandes eccrines, fuseaux neuromusculaires, proprioception, analgésie.
+- 40 questions vannées en français, anglais et espagnol ; noms des chapitres en 6 langues ; 2 fiches de cours.
+- Questions traduites dans les 6 langues (français, anglais, espagnol, allemand, italien, portugais), comme le reste de la médecine.
+- Le domaine « Anatomie » est rangé juste après « Le corps humain » ; « Orientation » reste le dernier.
+- Tests v10.77 et v12.1 (16 chapitres de médecine), v10.43 (26 chapitres traduits) et v6.7 mis à jour.
+- Test v12.67 : 20 questions par chapitre sans doublon, traductions complètes, vannes acceptées, fiches complètes, séries jouables.
+
+## Version 12.66 — 🦴 anatomie en SVT : organisation du corps, squelette et muscles, les sens
+
+- Trois chapitres de SVT « Le corps humain », construits à partir du sommaire d’une encyclopédie illustrée envoyée par l’utilisateur. Les questions sont rédigées pour l’appli, sans reprendre le texte du livre.
+- Organisation du corps (2nde, 1re) : niveaux d’organisation, quatre tissus, métabolisme (anabolisme, catabolisme), homéostasie, organites, mitose et méiose.
+- Squelette et muscles (4e, 3e, 2nde) : os (diaphyse, épiphyses, périoste, moelle rouge), diarthroses, amphiarthroses et synarthroses, colonne (7 cervicales, 12 dorsales, 5 lombaires, atlas et axe), ligaments et tendons, trois types de muscles.
+- Les sens (4e, 3e, 2nde) : peau et ses annexes, œil, oreille (audition et équilibre), goût et odorat.
+- Les erreurs du livre sont corrigées : pas de « carte des saveurs » sur la langue, noms actuels des os (scapula, ulna, fibula).
+- 60 questions vannées en 6 langues (français, anglais, espagnol, allemand, italien, portugais) et 3 fiches de cours.
+- Test v10.20 mis à jour : 112 fiches de SVT, physique-chimie et technologie.
+- Test v12.66 : 20 questions par chapitre sans doublon, traductions complètes, vannes acceptées par le juge, fiches complètes, séries jouables.
+
+## Version 12.65 — 🎒 1re générale « comme en vrai » : vocabulaire anglais de l’IA et de l’environnement, lectures cursives sur la liberté
+
+- D’après de vrais devoirs de 1re générale.
+- Anglais LV1 : flash test « l’IA, les data centers et les enjeux environnementaux » (data center, carbon footprint, energy consumption, cooling, the power grid, e-waste, sustainability, faux amis actually et eventually, on the one hand… on the other hand…).
+- Français : lectures cursives du parcours sur la liberté — « Une farouche liberté » (Gisèle Halimi avec Annick Cojean), « Noire » de Tania de Montaigne (Claudette Colvin), « La Désobéissance civile » de Thoreau, le lien avec La Boétie — et la méthode pour présenter une œuvre à l’oral.
+- 20 questions par chapitre, chaque mauvaise réponse a sa vanne ; questions de français aussi en anglais et en espagnol ; une fiche de cours par chapitre ; noms des chapitres en 6 langues.
+- Test v12.65 : 40 questions sans doublon, vannes acceptées, fiches complètes, séries jouables, noms traduits.
+
+## Version 12.64 — ⚗️ physique-chimie de spécialité (Terminale) : 10 types de calculs pour 6 chapitres
+
+- Acides et bases : pH et [H₃O⁺], acide fort, base forte, pKa, espèce prédominante, pH = pKa + log([A⁻] ÷ [AH]), produit ionique de l’eau, dilution, rapport [A⁻] ÷ [AH].
+- Dosages : loi de Beer-Lambert (c et A), loi de Kohlrausch, titrage A + 2 B, quantité et masse titrées, pourcentage massique, conductivité, volume à l’équivalence, absorbance après dilution.
+- Cinétique et radioactivité : vitesses volumiques, noyaux restants, pourcentage restant, nombre de demi-vies, constante radioactive, activité, temps de demi-réaction, ordre 1, datation au carbone 14.
+- Mécanique : deuxième loi de Newton (a et ΣF), chute libre (v et z), troisième loi de Kepler, accélération centripète, tir horizontal, quantité de mouvement, recul, conservation du débit.
+- Thermodynamique : gaz parfait, Q = m c ΔT, ΔT, kelvins, premier principe, flux et résistance thermiques, gaz à volume constant, Q = P × Δt, fusion.
+- Ondes et signaux : niveau sonore, variation de niveau, diffraction, interfrange, effet Doppler, lunette afocale, effet photoélectrique, circuit RC (τ et 63 %), longueur d’onde seuil.
+- Les banques de 20 questions restent. Corrections calculées, chaque erreur classique a sa vanne, en 6 langues.
+- Test v12.64 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées.
+
+## Version 12.63 — ⚗️ physique-chimie de spécialité (1re) : 10 types de calculs pour 4 chapitres
+
+- Suivi d’une transformation : n = m ÷ M, m = n × M, n = C × V, C = n ÷ V, avancement maximal, réactif limitant, quantité de produit, titrage à l’équivalence, volume molaire, masse molaire.
+- Interactions et champs : loi de Coulomb, effet de la distance, poids sur Mars ou la Lune, champ électrique (E = F ÷ q, F = q × E, E = U ÷ d), pression, loi de la statique des fluides, pression absolue, loi de Boyle-Mariotte.
+- Énergie : énergie cinétique, potentielle de pesanteur, mécanique, chute libre, travail (force parallèle ou à 60°), théorème de l’énergie cinétique, puissance électrique, effet Joule, rendement.
+- Ondes, lentilles, photon : célérité, longueur d’onde (v × T, v ÷ f), période, relation de conjugaison, grandissement, énergie d’un photon (J et eV), fréquence, couleurs complémentaires.
+- Les banques de 20 questions restent. Corrections calculées, chaque erreur classique a sa vanne, en 6 langues.
+- Test v12.63 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées.
+
+## Version 12.62 — ⚗️ physique-chimie de seconde : 10 types de calculs pour 6 chapitres
+
+- Solutions : concentration en masse (g/L et mL), masse de soluté, volume de solution, dilution (facteur, volume de solution mère), masse volumique, droite d’étalonnage, pourcentage massique.
+- Atome et mole : n = N ÷ NA, N = n × NA, neutrons, électrons de l’atome et des ions, masse d’un atome, électrons de valence, période, charge du noyau, électrons d’une molécule.
+- Mouvement et interactions : v = d ÷ t, d = v × t, t = d ÷ v, km/h ↔ m/s, poids, chronophotographie, gravitation (distance et masse), principe d’inertie.
+- Ondes sonores : fréquence et période, écho, domaine audible, niveau sonore de deux sources, durée de propagation, longueur d’onde, oscillogramme, son dans l’eau.
+- Lumière : distance et durée à la vitesse de la lumière, Snell-Descartes, indice de réfraction, vergence et distance focale, grandissement, taille de l’image, domaine visible.
+- Signaux électriques : loi d’Ohm (U et I), loi des mailles, loi des nœuds, résistance en série, caractéristique, capteur linéaire, puissance, dérivation.
+- Les banques écrites à la main restent. Corrections calculées, chaque erreur classique a sa vanne, en 6 langues.
+- Test v12.62 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées (concentration, neutrons, km/h, écho, vergence, loi d’Ohm).
+
+## Version 12.61 — 🧠 niveau mathématicien : 10 types calculés pour 9 chapitres (Tle experte et Supérieur)
+
+- Arithmétique (PGCD, PPCM, reste, congruences, diviseurs, inverse modulaire, Bézout, primalité, décomposition, Gauss), nombres complexes (module, conjugué, produit, argument, puissances de i, z z̄, z² négatif, somme, e^(iθ), partie imaginaire).
+- Matrices et algèbre linéaire (déterminant, trace, produit, inversibilité, valeurs propres, rang, det(kA), dimension, système 2 × 2, A²), séries (géométriques, convergence, rayon, exponentielle, télescopage, sommes partielles).
+- Équations différentielles (y′ = ay, y′ = ay + b, condition initiale, équation caractéristique, racine double, oscillateur, ordre), structures algébriques (ordre dans ℤ/nℤ, indicatrice d’Euler, RSA, Lagrange, Fermat, corps ℤ/nℤ), probabilités (géométrique, Poisson, uniforme, exponentielle, variance, Bayes, E(X²)), intégration (∫ xⁿ, parties, arctan, arcsin, Riemann, intégrale impropre).
+- Les banques de 20 questions écrites à la main restent. Les types hors programme de terminale (valeurs propres, rang, lois de Poisson, géométrique, exponentielle, arctan…) ne sortent qu’au niveau Supérieur.
+- Corrections calculées ; chaque mauvaise réponse a sa vanne, en 6 langues.
+- Test v12.61 : au moins 10 types et 8 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées par le juge, PGCD, déterminants, φ(n) et inverses recalculés ; rien du Supérieur en Tle.
+
+## Version 12.60 — 👤 profil obligatoire à l’ouverture
+
+- Au tout premier passage (après l’écran de bienvenue), l’enfant crée son profil : un écran « Crée ton profil » demande le prénom avant d’arriver à la table des matières. Un prénom vide est refusé avec un message clair.
+- Ensuite, on entre directement : l’écran n’apparaît plus dès que le profil a un prénom. Réglage `PROFIL_OBLIGATOIRE` dans js/config-site.js (activé).
+- Textes traduits dans les 6 langues.
+- Test v12.60 : premier passage → formulaire, prénom vide refusé, puis accès direct aux matières.
+
+## Version 12.59 — ⚗️ physique-chimie : 10 types de calculs pour électricité, vitesse et poids, énergie, masse volumique
+
+- Électricité : I = U ÷ R, R = U ÷ I, intensité d’un appareil sur le secteur, additivité des tensions en série, loi des nœuds, unicité de l’intensité en série, énergie en kWh, conversion mA → A, puissance reçue par une résistance (en plus de U = R × I et P = U × I). En 5e, toujours pas de loi d’Ohm ni de puissance.
+- Vitesse et poids : d = v × t, t = d ÷ v, km/h ↔ m/s, poids sur la Lune, masse à partir du poids, distance d’un orage, vitesse en m/s, durée en minutes à convertir.
+- Énergie : Wh → kWh, joules, P = E ÷ t, coût d’une consommation, énergie cinétique, énergie de position, rendement, durée de chauffe, Wh → J.
+- Masse volumique : m = ρ × V, V = m ÷ ρ, L → cm³, flotte ou coule, g/cm³ → kg/m³, masse d’eau, liquides superposés, g/L, mL = cm³.
+- Corrections calculées ; chaque mauvaise réponse a sa vanne liée à l’erreur, en 6 langues. Correction d’une vanne allemande de la loi d’Ohm refusée par le juge.
+- Test v5.76 adapté : il vérifie U = R × I sur la nouvelle forme d’énoncé.
+- Test v12.59 : au moins 10 types et 10 formes d’énoncé par chapitre dans les 6 langues, aucun mot français dans les traductions, vannes acceptées, corrections recalculées.
+
+## Version 12.58 — 🎓 maths de Terminale : les 8 derniers chapitres à 10 types — toutes les maths de la 6e à la Terminale ont 10 types par chapitre
+
+- Représentation paramétrique (vecteur directeur, point de paramètre t, appartenance, paramètre d’un point, droite (AB), parallélisme, intersection avec z = 0), loi des grands nombres (E(Mₙ), V(Mₙ), somme, inégalité de concentration, taille d’échantillon, Tchebychev, σ(Mₙ)), comparaison de suites (comparaison, convergence monotone, encadrement, sin(n)/n), dérivées avec ln (ln(ax + b), x² ln x, ln(x)/x, (ln x)², maximum de ln x − kx), k-uplets (mots, anagrammes, bureau, pile ou face, menus, rangements, classements, mots de passe), orthogonalité (paramètre m, vecteur normal, droite orthogonale à un plan, base orthonormée, Pythagore, plans perpendiculaires), plans (d, intersections avec les axes, plans parallèles, (xOy), appartenance), valeur moyenne (constante, x, 2x, affine, eˣ, 1/x, température).
+- Anciens tests v6.23, v10.5 et v12.8 limités aux énoncés de base qu’ils recalculent (les nouveaux types ont leurs propres vérifications).
+- Test v12.58 : 10 types, énoncés variés, 300 tirages, vannes acceptées, corrections recalculées ; **tous les chapitres de maths de la 6e à la Terminale ont au moins 10 types d’exercices**.
+
 ## Version 12.57 — 🎓 maths de Terminale : 20 chapitres à 10 types d’exercices
 
 - Analyse (11 chapitres) : limites (polynômes, quotients, 1/x en 0⁺ et 0⁻, e^(−x), ln en 0⁺, a + b/x), limites de suites (qⁿ, (−1)ⁿ, quotients, série géométrique, gendarmes), dérivées de composées (e^(x²), ln(ax + b), √(x² + k), (x² + 1)ⁿ, 1/(x² + k)), logarithme (quotient, puissance, ln(eᵏ), e^(ln a), ln(1/a), ln(√a)), primitives, intégrales (linéarité, Chasles, bornes égales ou échangées), équations et inéquations avec exp et ln, croissances comparées, convexité (point d’inflexion, tangentes), TVI (dichotomie, encadrement, hypothèses).

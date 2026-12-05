@@ -655,6 +655,8 @@
   function accueilDepart(){
     if(CONFIG.OUVRIR_MATIERES && window.MATIERES){
       if(!bienvenue.entre) return bienvenue();
+      // v12.60 : profil obligatoire — au premier passage, on crée son profil (prénom, couleur) avant la table des matières.
+      if(profilAcreer()) return formJoueur(0, true);
       if(base.joueurs.length > 1 && !accueil.choisi) return quiJoue();
       if(!profilLibre(J())) return ecranProfil(base.actif, accueilDepart);
       return window.AMI_PROGRAMMES ? AMI_PROGRAMMES.ouvrir() : matieresAccueil();
@@ -914,17 +916,19 @@
       (base.joueurs.length < MAX_JOUEURS ? '<button class="joueur-carte ajout" data-a="nouveau-joueur">' + (plus() ? '' : '<span class="badge-plus">' + esc(t('plus_badge')) + '</span>') + '<span class="plus" aria-hidden="true">＋</span><strong>' + esc(t('ajouter_joueur')) + '</strong></button>' : '') +
       '</div></main>');
   }
-  function formJoueur(i){
+  // v12.60 : un seul profil, encore sans prénom, et le réglage PROFIL_OBLIGATOIRE allumé.
+  const profilAcreer = () => !!CONFIG.PROFIL_OBLIGATOIRE && base.joueurs.length === 1 && !base.joueurs[0].nom;
+  function formJoueur(i, oblig){
     const j = i != null ? base.joueurs[i] : null;
     const c = j ? j.couleur : base.joueurs.length % COULEURS.length;
-    poser(barre(base.joueurs.length > 1 || j ? 'reglages' : 'accueil') + '<main class="centre"><div class="ami-moyen" id="apercu-ami">' + ami('content', { couleur:c, porte:j ? j.porte : [] }) + '</div>' +
-      '<h2>' + esc(j ? t('modifier_joueur') : t('ajouter_joueur')) + '</h2>' +
+    poser((oblig ? '' : barre(base.joueurs.length > 1 || j ? 'reglages' : 'accueil')) + '<main class="centre' + (oblig ? ' profil-oblig' : '') + '"><div class="ami-moyen" id="apercu-ami">' + ami('content', { couleur:c, porte:j ? j.porte : [] }) + '</div>' +
+      '<h2>' + esc(oblig ? TXT('Crée ton profil') : j ? t('modifier_joueur') : t('ajouter_joueur')) + '</h2>' + (oblig ? '<p class="aide">' + esc(TXT('Écris ton prénom (ou un surnom) : ta progression sera rangée dans ton profil, sur cet appareil.')) + '</p>' : '') +
       '<form id="form-joueur" class="form"><label>' + esc(t('prenom')) + '<input id="nom-joueur" maxlength="20" autocomplete="off" value="' + esc(j ? j.nom : '') + '"></label>' +
       '<fieldset><legend>' + esc(t('couleur')) + '</legend><div class="couleurs">' + COULEURS.map((k, n) => '<label class="pastille-couleur" style="--c:' + k[0] + '"><input type="radio" name="couleur" value="' + n + '"' + (n === c ? ' checked' : '') + '><span></span></label>').join('') + '</div></fieldset>' +
       (mdpActifs() ? '<label>' + esc(TXT('Mot de passe du profil (facultatif, 4 caractères au moins)')) + '<input id="mdp-joueur" type="password" autocomplete="new-password" maxlength="200"></label>' +
       '<label>' + esc(TXT('Confirmer le mot de passe')) + '<input id="mdp-joueur2" type="password" autocomplete="new-password" maxlength="200"></label>' +
       (j && j.verrou ? '<label class="case"><input type="checkbox" id="mdp-joueur-retirer"> ' + esc(TXT('Retirer le mot de passe du profil')) + '</label>' : '') +
-      '<p class="aide" id="joueur-msg" role="status" aria-live="polite"></p>' : '') +
+      '' : '') + '<p class="aide" id="joueur-msg" role="status" aria-live="polite"></p>' +
       '<button class="gros" type="submit">' + esc(t('valider')) + '</button></form>' +
       (j && base.joueurs.length > 1 ? '<p><button class="moyen" data-a="supprimer-joueur" data-v="' + i + '">' + esc(t('supprimer_joueur')) + '</button></p>' : '') + '</main>');
     const f = $('#form-joueur');
@@ -943,12 +947,13 @@
         verrou = await VER().empreinte(m1);
       }
       const nom = $('#nom-joueur').value.trim().slice(0, 20), couleur = Number(f.querySelector('input[name=couleur]:checked').value) || 0;
+      if(oblig && !nom){ if(msg) msg.textContent = TXT('Écris ton prénom pour continuer.'); const ch = $('#nom-joueur'); if(ch) ch.focus(); return; }
       let cible;
       if(j){ j.nom = nom; j.couleur = couleur; cible = j; }
       else if(!base.joueurs[0].nom && base.joueurs.length === 1 && !base.joueurs[0].plumes && !Object.keys(base.joueurs[0].mots).length){ Object.assign(base.joueurs[0], { nom, couleur }); base.actif = 0; cible = base.joueurs[0]; }
       else { base.joueurs.push(nouveauJoueur(nom, couleur)); base.actif = base.joueurs.length - 1; cible = base.joueurs[base.actif]; }
       if(verrou === null) delete cible.verrou; else if(verrou){ cible.verrou = verrou; profilsOuverts.add(cible); }
-      garder(); accueil.choisi = true; accueil();
+      garder(); accueil.choisi = true; if(oblig) return accueilDepart(); accueil();
     });
   }
 

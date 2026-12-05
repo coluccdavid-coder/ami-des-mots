@@ -1,0 +1,63 @@
+/* Ami des mots — v12.69 : Labo maths (grapheur, géométrie, GeoGebra). Les couleurs reprennent celles du jeu. */
+@font-face { font-family:'Nunito'; src:url('../fonts/nunito-latin-wght-normal.woff2') format('woff2'); font-weight:200 1000; font-display:swap; }
+:root { --bg0:#100A33; --bg1:#1C1460; --bg2:#2C2196; --lune:#FFC93C; --menthe:#22D8A8; --corail:#FF5D7A; --texte:#F5F2FF; --doux:#B8B0E8; --encre:#1B1446; --bord:rgba(255,255,255,.17); }
+* { box-sizing:border-box; }
+html, body { margin:0; min-height:100%; }
+body { min-height:100vh; }
+html { background:var(--bg0); }
+body { font-family:'Nunito', system-ui, sans-serif; color:var(--texte); background:radial-gradient(circle at 20% 0%, var(--bg2), var(--bg1) 45%, var(--bg0)); background-attachment:fixed; }
+.labo-haut { display:flex; align-items:center; gap:1rem; padding:.8rem 1rem; }
+.labo-haut h1 { margin:0; font-size:1.5rem; }
+.labo-retour { color:var(--texte); text-decoration:none; font-weight:800; padding:.45rem .9rem; border:1px solid var(--bord); border-radius:999px; background:rgba(255,255,255,.08); }
+.labo-onglets { display:flex; gap:.5rem; flex-wrap:wrap; padding:0 1rem .6rem; }
+.labo-onglets button, .labo-outil, .labo-bouton, .labo-puce { font:inherit; font-weight:800; cursor:pointer; border-radius:999px; border:1px solid var(--bord); color:var(--texte); background:rgba(255,255,255,.09); padding:.5rem 1rem; }
+.labo-onglets button.actif, .labo-outil.actif { background:var(--lune); color:var(--encre); border-color:var(--lune); }
+.labo-bouton.plein { background:var(--menthe); color:var(--encre); border-color:var(--menthe); }
+.labo-puce { padding:.25rem .65rem; font-weight:700; margin:.15rem; }
+.labo-panneau { max-width:1100px; margin:0 auto; padding:0 1rem 1rem; }
+.labo-intro, .labo-aide { color:var(--doux); margin:.3rem 0 .7rem; }
+.labo-champ { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:.35rem 0; }
+.labo-champ label { font-weight:900; background:#fff; border-radius:10px; padding:.25rem .5rem; }
+.labo-saisie { flex:1 1 220px; font:inherit; font-size:1.15rem; padding:.5rem .7rem; border-radius:12px; border:2px solid var(--bord); background:#fff; color:var(--encre); }
+.labo-mini { font:inherit; border:0; border-radius:50%; width:2rem; height:2rem; cursor:pointer; }
+.labo-erreur { flex-basis:100%; color:#FFB4C2; font-weight:700; min-height:0; }
+.labo-erreur:empty { display:none; }
+.labo-actions, .labo-outils { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.5rem 0; }
+.labo-case { display:inline-flex; gap:.35rem; align-items:center; font-weight:700; }
+.labo-tableau { width:100%; aspect-ratio:4 / 3; max-height:72vh; border-radius:18px; border:0; background:#fff; overflow:hidden; }
+.labo-point { font-weight:800; min-height:1.4em; margin:.5rem 0; }
+.labo-valeurs { background:rgba(255,255,255,.07); border:1px solid var(--bord); border-radius:16px; padding:.6rem .9rem; }
+.labo-valeurs summary { cursor:pointer; font-weight:800; }
+.labo-bornes input { width:5.5rem; font:inherit; border-radius:8px; border:1px solid var(--bord); padding:.2rem .4rem; }
+#valeurs { overflow-x:auto; }
+.labo-table { border-collapse:collapse; margin:.5rem 0; background:#fff; color:var(--encre); border-radius:10px; overflow:hidden; }
+.labo-table th, .labo-table td { border:1px solid #d9d4f5; padding:.3rem .55rem; text-align:center; white-space:nowrap; }
+.labo-table th { background:#EEE9FF; }
+.labo-mesures { margin-top:.8rem; background:rgba(255,255,255,.07); border:1px solid var(--bord); border-radius:16px; padding:.4rem 1rem; }
+.labo-mesures h2 { font-size:1.1rem; margin:.4rem 0; }
+.labo-mesures ul { columns:2 220px; margin:.2rem 0 .5rem; padding-left:1.1rem; }
+.labo-pied { text-align:center; color:var(--doux); font-size:.85rem; padding:1rem; }
+@media (max-width:600px){ .labo-haut h1 { font-size:1.2rem; } .labo-tableau { aspect-ratio:1 / 1; } }
+.labo-lien { text-decoration:none; display:inline-block; }
+/* 🧩 Programmes */
+.labo-sous { display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .6rem; }
+.labo-defis { display:flex; flex-wrap:wrap; gap:.25rem; margin:.4rem 0; }
+.labo-puce.actif { background:var(--lune); color:var(--encre); border-color:var(--lune); }
+.labo-etapes { background:rgba(255,255,255,.07); border:1px solid var(--bord); border-radius:16px; padding:.6rem 1rem .6rem 2.2rem; margin:.4rem 0; line-height:1.5; }
+.labo-etapes:empty { display:none; }
+.labo-ordre { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1rem; align-items:start; }
+.labo-ordre h2 { font-size:1.1rem; margin:.2rem 0; }
+.labo-etape { display:block; width:100%; text-align:left; font:inherit; cursor:pointer; margin:.35rem 0; padding:.6rem .8rem; border-radius:14px; border:1px solid var(--bord); background:#fff; color:var(--encre); }
+.labo-verdict { font-weight:800; min-height:1.2em; padding:.2rem 0; }
+.labo-verdict.bon { color:var(--menthe); } .labo-verdict.faux { color:#FFB4C2; }
+.labo-blocs { list-style:none; padding:0; margin:.5rem 0; }
+.labo-bloc { display:flex; flex-wrap:wrap; align-items:center; gap:.4rem; margin:.3rem 0; padding:.45rem .7rem; border-radius:12px; background:#FFC93C; color:var(--encre); font-weight:800; width:fit-content; max-width:100%; }
+.labo-bloc.depart { background:#22D8A8; }
+.labo-bloc select, .labo-bloc input { font:inherit; border-radius:8px; border:0; padding:.15rem .35rem; }
+.labo-bloc input { width:5rem; }
+.labo-bloc.bloc-av { background:#6E9BFF; } .labo-bloc.bloc-dr, .labo-bloc.bloc-ga { background:#4FD8FF; } .labo-bloc.bloc-rep, .labo-bloc.bloc-fin { background:#FFC93C; }
+.labo-trace, .labo-expr { font-weight:800; }
+.labo-algo { display:grid; grid-template-columns:minmax(280px, 1fr) minmax(300px, 1.2fr); gap:1rem; align-items:start; }
+.labo-algo .labo-tableau { aspect-ratio:1 / 1; }
+.labo-python { margin:.4rem 0; padding:.6rem .8rem; border-radius:12px; background:#0D0A28; color:#B8F5DF; font-size:.95rem; overflow-x:auto; }
+@media (max-width:760px){ .labo-algo { grid-template-columns:1fr; } }
