@@ -192,6 +192,15 @@
     ['Calcule les racines.', 'Applique la règle « signe de a à l’extérieur ».'],
     ['Inverser intérieur et extérieur.'],
     'Plumo a dit que le trinôme était positif « parce qu’il a l’air content ». La règle : signe de a sauf entre les racines. 😊');
+  f('1-signe-produit-quotient', 'Forme factorisée, signe d’un produit ou d’un quotient',
+    ['Si Δ > 0 : f(x) = a(x − x₁)(x − x₂) ; si Δ = 0 : f(x) = a(x − x₀)² ; si Δ < 0 : pas de forme factorisée dans ℝ.',
+     'Fonction affine ax + b : nulle en −b/a, du signe de a à droite de cette valeur.',
+     'Tableau de signes : une ligne par facteur, les valeurs qui annulent chaque facteur rangées dans l’ordre, puis la règle des signes colonne par colonne.',
+     'Quotient : la valeur qui annule le dénominateur est interdite (double barre), son crochet est toujours ouvert.'],
+    'Résous (x − 1)/(x + 2) ≤ 0.', ['x − 1 s’annule en 1, x + 2 en −2 (valeur interdite).', 'Tableau : + sur ]−∞ ; −2[, − sur ]−2 ; 1[, + sur ]1 ; +∞[.', 'S = ]−2 ; 1] : 1 compris (≤), −2 exclu (interdite).'],
+    ['Factorise ou trouve les racines de chaque facteur.', 'Range toutes les valeurs dans le tableau, une ligne par facteur.', 'Lis la dernière ligne et soigne les crochets.'],
+    ['Oublier le coefficient a dans la forme factorisée.', 'Fermer le crochet sur une valeur interdite.', 'Oublier une ligne du tableau (le facteur affine).'],
+    'Plumo a fermé le crochet sur la valeur interdite. Le dénominateur s’est évanoui : division par zéro ! 🫠');
   f('1-recurrence', 'Suites définies par récurrence',
     ['uₙ₊₁ = f(uₙ) : chaque terme se calcule à partir du précédent, à partir de u₀.',
      'On calcule les premiers termes un par un.',

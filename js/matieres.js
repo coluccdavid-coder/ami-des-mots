@@ -25,7 +25,10 @@
   const banqueTraduite = (m, ch) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return !!(t && ch.banque && t.length === ch.banque.length); };
   // v6.12 : un générateur peut savoir parler d'autres langues (ch.genLangues = ['en', 'es', …]).
   const genTraduit = ch => !!(ch.gen && ch.genLangues && ch.genLangues.includes(LANGUE()));
-  const traduit = (m, ch) => LANGUE() !== 'fr' && (banqueTraduite(m, ch) || genTraduit(ch)) && (!ch.banque || !ch.banque.length || banqueTraduite(m, ch));
+  // v13.1 : un chapitre dont le générateur parle la langue est « traduit » même si sa banque écrite ne l'est pas encore :
+  // il propose alors seulement ses questions générées dans cette langue (la banque française n'est pas mélangée).
+  // Un chapitre sans générateur traduit garde la règle d'avant : banque traduite en entier, sinon tout en français.
+  const traduit = (m, ch) => LANGUE() !== 'fr' && (banqueTraduite(m, ch) || genTraduit(ch));
   const langueDe = (m, ch) => (ch ? traduit(m, ch) : m && m.chapitres.some(c => traduit(m, c))) ? LANGUE() : 'fr';
   // v10.70 : m.noms = { en, es, de, it, pt } donne le nom traduit d'une matière sans fichier de traduction propre ;
   // m.alias = matière d'origine dont on reprend les noms traduits de chapitres et de domaines.
@@ -110,7 +113,8 @@
     const ps = melanger(parts.map(p => ({ ch:m.chapitres.find(c => c.id === p.ch), idx:p.idx })).filter(p => p.ch), r); if(!ps.length) return [];
     for(let essais = 0; out.length < n && essais < n * 15; essais++){
       const p = ps[(out.length + essais) % ps.length], ch = p.ch; let x = null, idx = null;
-      const tr = traduit(m, ch), genOk = !p.idx && ch.gen && (!tr || genTraduit(ch)), bqOk = ch.banque && ch.banque.length && (!tr || banqueTraduite(m, ch));
+      // v13.1 : une tranche de banque non traduite est remplacée par le générateur traduit du chapitre.
+      const tr = traduit(m, ch), bqOk = ch.banque && ch.banque.length && (!tr || banqueTraduite(m, ch)), genOk = (!p.idx || (tr && !bqOk)) && ch.gen && (!tr || genTraduit(ch));
       if(genOk && (!bqOk || r() < .6)) x = ch.gen(r, niveau, tr ? LANGUE() : 'fr');
       else if(bqOk){ const nv = indicesNiveau(ch, niveau), pool = (p.idx || ch.banque.map((_, i) => i)).filter(i => !nv || nv.includes(i)); if(!pool.length) continue; idx = pool[Math.floor(r() * pool.length)]; x = ch.banque[idx]; }
       if(!x) continue;

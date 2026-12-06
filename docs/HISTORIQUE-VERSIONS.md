@@ -5,6 +5,183 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.3 — 🏛️ Cours de 1re « Révolution et nation » et 📐 tableaux de signes du second degré
+
+- Histoire : nouveau chapitre « Cours de 1re (1H1) : la Révolution française et l’Empire, une nouvelle conception de la nation » (js/mat-histoire-1re-h1.js), 20 questions tirées d’un vrai cours et de son sujet blanc, en français, anglais, espagnol, allemand, italien et portugais. Les pièges relevés dans le cahier ont leur question (exécution de Louis XVI le 21 janvier 1793, 17 juin / 20 juin / 9 juillet 1789, Olympe de Gouges, « la patrie en danger » proclamée par l’Assemblée législative).
+- Fiche de cours 1H1 avec le plan du devoir semi-complet (introduction, partie rédigée, plan détaillé, conclusion) et la gestion des 55 minutes ; le chapitre est aussi rangé dans le thème « La Révolution française et l’Empire ».
+- Maths de 1re : nouveau chapitre généré « Forme factorisée, signe d’un produit ou d’un quotient » (10 types : forme a(x − x₁)(x − x₂) et a(x − x₀)², valeur interdite, signe d’une fonction affine, inéquations quotient strictes et larges, produits trinôme × facteur affine et de deux facteurs affines), 6 langues, cinq nouvelles erreurs expliquées, une fiche de cours, rangé au 1er trimestre. Le test recalcule chaque ensemble de solutions point par point.
+
+## Version 13.2 — 🚀 Objectif NASA et calculs d’astrophysicien en allemand, italien et portugais
+
+- Suite de l'audit de la v13.0 : 7 chapitres restaient en français en allemand, italien et portugais, faute de générateur dans ces langues.
+- `js/nasa.js` : les calculs de fusées, orbites, communications, unités et survie parlent maintenant 6 langues (T(langue, fr, en, es, de, it, pt), anglais en secours) ; virgule décimale en de/it/pt, grands nombres au format de chaque pays.
+- `js/mat-sup.js` : calculs d'astrophysicien (temps de lumière, années-lumière, Wien, Kepler, Hubble, parallaxe) et débit cardiaque (médecine) en 6 langues.
+- Test v13.2 : les 7 chapitres en allemand, italien et portugais — proposés dans la langue, questions dans la langue, sans reste de français, virgule décimale, 4 choix.
+
+## Version 13.1 — 🌍 Calculs générés visibles dans toutes les langues
+
+- Correction relevée par l'audit de la v13.0 : dans une autre langue que le français, un chapitre n'était proposé dans cette langue que si **toute** sa banque écrite était traduite. Sinon il restait entièrement en français (avec le drapeau 🇫🇷), même quand ses calculs générés parlaient déjà la langue.
+- `js/matieres.js` : un chapitre dont le générateur connaît la langue est maintenant proposé dans cette langue ; il ne sert alors que ses questions générées (la banque française n'est pas mélangée). Dans les contrôles par trimestre, une tranche de banque non traduite est remplacée par le générateur traduit.
+- Effet immédiat : les 16 chapitres de l'enseignement scientifique passent en anglais, espagnol, allemand, italien et portugais (80 couples chapitre/langue). Les noms de chapitres étaient déjà traduits.
+- Rien ne change pour un chapitre sans générateur traduit : banque non traduite → tout le chapitre reste en français, avec le drapeau.
+- Test v13.1 : enseignement scientifique dans les 5 langues (proposé, nom traduit, série sans question française), français/homophones toujours en français en allemand, contrôles par trimestre. Le test échoue sur l'ancienne règle.
+
+## Version 13.0 — 🧪 Médecine, suite : calculs générés
+
+- Passage en 13.0 plutôt qu'en 12.100 : le code de version Android vaut a × 10000 + b × 100 + c, et 12.100.0 aurait donné le même code que 13.0.0.
+- Nouveau fichier `js/mat-med-suite-calculs.js` : 10 types de calculs pour 6 chapitres de médecine qui n'en avaient pas.
+  - Hématologie et cancérologie : g/dL → g/L, réticulocytes absolus, VGM, TCMH, neutrophiles et lymphocytes absolus, survie à 5 ans, hématocrite ≈ 3 × Hb, taux de réponse, saturation de la transferrine.
+  - Infectiologie : croissance bactérienne, nombre de divisions, R0 par génération, seuil d'immunité collective, incidence pour 100 000, létalité, couverture vaccinale, demi-vie d'un antibiotique, prévalence, taux d'attaque.
+  - Gériatrie, douleur et soins palliatifs : test cognitif sur 30, vitesse de marche, protéines et eau par kg, chutes, révision d'ordonnance, autonomie, années de vie restantes, part des 75 ans et plus, baisse de la douleur.
+  - Lecture critique d'article : risque relatif, réduction relative et absolue du risque, NNT, odds ratio, perdus de vue, risque d'un groupe, NNH, différence de moyennes, effectif à inclure.
+  - Raisonnement diagnostique : sensibilité, spécificité, VPP, VPN, rapports de vraisemblance, prévalence, faux positifs attendus, exactitude, probabilité après test.
+  - Interpréter la biologie : trou anionique, osmolalité calculée, calcémie corrigée, créatinine en mg/L, LDL de Friedewald, clairance, rapport albumine/créatinine, dilution, µmol/L → mmol/L, dépassement de la normale.
+- Valeurs fictives pour s'entraîner aux calculs ; les formules sont écrites dans l'énoncé.
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v13.0 : couples matière/chapitre, corrections recalculées (NNT, sensibilité, trou anionique, croissance bactérienne, hémoglobine), langues.
+
+## Version 12.99 — 🩺 Géologue, fin, et médecine : calculs générés
+
+- Nouveau fichier `js/mat-geo-med-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas.
+  - Sols, altération et érosion (géologue) : perte de sol, mm perdus par an, formation du sol, ruissellement, matière organique, texture, infiltration, haies, transport des fleuves, masse volumique apparente.
+  - Géologie de la France (géologue) : échelle de carte, altitudes, âges des chaînes, terrains sédimentaires, température d'un forage, carrière, érosion des montagnes, pente des rivières, galets, calcaire.
+  - Cardiologie (médecine) : débit cardiaque, fréquence maximale théorique, pression artérielle moyenne et pulsée, fréquence sur l'ECG et par l'intervalle RR, fraction d'éjection, index cardiaque, durée du QRS, zone d'entraînement.
+  - Pneumologie (médecine) : ventilation minute et alvéolaire, rapport VEMS/CVF, FiO2 sous lunettes, autonomie d'une bouteille, paquets-années, % de la valeur prédite, variation du débit de pointe, kPa → mmHg, ventilation protectrice.
+  - Endocrinologie (médecine) : IMC, glycémie en g/L et mmol/L, rapport tour de taille/taille, perte de poids, surface corporelle, kcal d'un repas, iode, cholestérol, calcémie.
+  - Urgences et réanimation (médecine) : score de Glasgow, formule de Parkland, règle des 9, index de choc, débit d'un remplissage, cycles et rythme des compressions, bilan entrées/sorties, diurèse, temps de trajet.
+- Valeurs fictives pour s'entraîner aux calculs ; les formules utilisées sont écrites dans l'énoncé.
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.99 : couples matière/chapitre, corrections recalculées (fréquence maximale, Glasgow, IMC, intervalle RR, texture), langues.
+
+## Version 12.98 — 🌌 Astronomie, fin, et géologue : calculs générés
+
+- Nouveau fichier `js/mat-astro-cosmo-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas.
+  - Galaxies et matière noire : loi de Hubble, matière ordinaire et noire, comptage de galaxies, rencontre avec Andromède, amas, taille angulaire, trou noir central, luminosité.
+  - Cosmologie : âge ≈ 978 ÷ H0, décalage vers le rouge, v ≈ c × z, facteur d'échelle, température du fond diffus, budget de l'Univers, loi de Wien en mm, hélium primordial.
+  - Exoplanètes : profondeur d'un transit, rapport des rayons, zone habitable, Kepler avec la masse de l'étoile, masses de Jupiter, masse volumique, message aller-retour, température d'équilibre, vitesse radiale.
+  - Objets compacts : rayon de Schwarzschild, étoile à neutrons, pulsars, ondes gravitationnelles, énergie rayonnée, déformation d'un interféromètre, fusion de trous noirs, limite de Chandrasekhar, accrétion.
+  - Histoire de la Terre (géologue) : journée de 24 h, durée des périodes, carbone 14, crises biologiques, âge d'un fossile, Ga et Ma, oxygène, calendrier d'un an.
+  - Paléoclimats (géologue) : cycles de Milankovitch, CO₂, remontée de la mer, carottes de glace, pollens, rythme du réchauffement, âge des sédiments.
+- Le chapitre « métiers du spatial » est déplacé par `nasa.js` dans sa propre matière : il n'est pas concerné.
+- Corrections calculées, erreurs classiques vannées, unités traduites, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.98 : couples matière/chapitre (astro et géologue), corrections recalculées (Hubble, Schwarzschild, fusion de trous noirs, carbone 14, pollens), langues.
+
+## Version 12.97 — 🔭 Astronomie : calculs générés, unités traduites en SI
+
+- Nouveau fichier `js/mat-astro-calculs.js` : 10 types de calculs pour 6 chapitres d'astronomie qui n'en avaient pas.
+  - Système solaire : UA, temps de lumière, poids sur un autre astre, troisième loi de Kepler, durée d'un voyage, maquette, Kelvin, masse volumique d'une planète.
+  - Lumière et spectroscopie : longueur d'onde et fréquence, loi de Wien, énergie d'un photon, effet Doppler, magnitudes, inverse du carré, raie Hα.
+  - Gravitation et Kepler : poids, effet de la distance et des masses, vitesse orbitale, demi-grand axe, chute libre, g en altitude, vitesse de libération, poids sur la Lune.
+  - Vie et mort des étoiles : durée de vie, luminosité, fusion, E = mc², perte de masse du Soleil, lois en R² et T⁴, séquence principale, nébuleuse.
+  - Étoiles, galaxies et Univers : années-lumière, parallaxe, parsecs, tours galactiques, calendrier cosmique, voyage vers Proxima, densité d'étoiles.
+  - Télescopes et missions : grossissement, pouvoir collecteur, pouvoir séparateur, rapport f/D, surface d'un miroir, temps des signaux, orbites, volume de données, mégapixels.
+- Correction des v12.94 et v12.95 : dans 7 chapitres de SI, des réponses gardaient des unités françaises dans les autres langues (« tr/min », « ko », « Mo », « octets »). Elles sont maintenant traduites (rpm, U/min, giri/min, kB, MB, bytes…), comme dans les autres fichiers de calculs.
+- Tests v12.97 : couples matière/chapitre et corrections recalculées pour l'astronomie ; unités traduites dans 12 chapitres de SI et 2 d'astronomie, le français gardant ses unités.
+
+## Version 12.96 — 🪨 Géologue : calculs générés
+
+- Nouveau fichier `js/mat-geologue-calculs.js` : 10 types de calculs pour 6 chapitres du parcours géologue qui n'en avaient pas.
+  - Roches : masse volumique, porosité, durée de sédimentation, demi-vies et âge, composition d'un granite, gradient géothermique, échelle de carte, pente.
+  - Risques naturels : magnitude et amplitude, énergie des séismes, distance au foyer (écart P–S), vitesse et arrivée d'un tsunami, période de retour, débit de crue, volume de pluie, population exposée, coulée de lave.
+  - Ressources : durée des réserves, teneur d'un minerai, récupération, géothermie, barils, volume d'une nappe, recyclage, pouvoir calorifique, CO₂, consommation par habitant.
+  - Océans : pression, salinité, temps de résidence, sonar, marnage, courants, thermocline, niveau marin, volume, masse d'eau de mer.
+  - Tectonique des plaques : expansion, âge du plancher, vitesse des plaques, plan de subduction, point chaud, surrection, épaisseur de la lithosphère, isostasie, inversions magnétiques, glissement d'une faille.
+  - Glaciers : recul, glace et eau, contribution à la mer, vitesse, bilan de masse, amincissement, perte de surface, carottes, blocs erratiques, albédo.
+- Les ordres de grandeur utilisés (8 km par seconde d'écart P–S, 360 Gt pour 1 mm de mer, racine ≈ 4,5 × altitude…) sont annoncés dans l'énoncé.
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.96 : couples matière/chapitre, corrections recalculées (demi-vies, magnitudes, géotherme, expansion, pression), langues.
+
+## Version 12.95 — 💻 Sciences de l’ingénieur, fin : calculs générés
+
+- Nouveau fichier `js/mat-si-fin-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas.
+  - Information numérique : binaire ↔ décimal, hexadécimal, plus grand entier sur n bits, quantum et valeur d'un CAN, taille d'image, durée de transfert, nombre de bits, modulo.
+  - Réseaux : machines d'un réseau /n, volume transféré, ping, paquets, propagation en fibre, bits d'une trame, débit réel, messages d'un objet connecté.
+  - Mesure : résolution, incertitude relative, km/h → m/s, capteur linéaire, pont diviseur, Shannon, boucle 4–20 mA.
+  - Chaînes de puissance et d'information : puissance utile, énergie, vitesse d'un tapis, engrenages, CAN, MLI, résistance de LED, durée d'exécution.
+  - Sciences physiques : longueur d'onde, fréquence, constante RC, énergie d'un condensateur, flux et résistance thermiques, énergie cinétique, travail, puissance, décibels.
+  - Données et IA embarquée : moyenne glissante, taille d'image, couleurs, exactitude, rappel, précision, seuillage, normalisation, neurone, partage entraînement/test.
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.95 : couples matière/chapitre, corrections recalculées (binaire, hexadécimal, IPv4, modulo, fréquence), langues.
+
+## Version 12.94 — ⚙️ Sciences de l’ingénieur, suite : calculs générés
+
+- Nouveau fichier `js/mat-si-suite-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas.
+  - Statique (1re) : moments, levier, poids, résultantes, réactions d'appui, pression, couple de serrage, frottement.
+  - Résistance des matériaux : contrainte, section, allongement, loi de Hooke, coefficient de sécurité, section minimale, module d'Young, cisaillement.
+  - Systèmes asservis : erreur statique, gain, boucle fermée, temps de réponse à 5 %, dépassement, constante de temps, échantillonnage.
+  - Stockage et conversion : Wh d'une batterie, autonomie, rendement, pertes, solaire, éolien, supercondensateur, stockage gravitaire, rendement global.
+  - Actionneurs : puissance mécanique, rad/s, réducteur, vérin, moteur pas à pas, vis-écrou, courant absorbé.
+  - Robotique : odométrie, codeur, ultrasons, freinage, correcteur P, distance de réaction, rotation sur place, autonomie.
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.94 : couples matière/chapitre, corrections recalculées, langues.
+
+## Version 12.93 — 🔭 Physique-chimie, suite : calculs générés
+
+- Nouveau fichier `js/mat-pc-suite-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas encore.
+  - 6e : premiers algorithmes (boucles, variables, polygones, compteurs, capteur avec « strictement supérieur », pixels, octets, bits) et familles de matériaux (recyclage, tri, dilatation, masse volumique, volume d'un pavé).
+  - Univers et éléments chimiques : distances en lumière, années-lumière, neutrons, électrons d'un ion, masse d'un noyau, tailles atome/noyau.
+  - 1re, structure des entités : électrons de valence, liaisons et doublets, électronégativité, extraction, solubilité, géométrie.
+  - Méthode : moyenne, écart relatif, quotient |mesure − référence| ÷ u, chiffres significatifs, arrondi, notation scientifique, type A, Python.
+  - Bac : barèmes fictifs pour s'entraîner (note sur 20, coefficients, minutes par exercice, moyenne pondérée, QCM).
+- Corrections calculées, erreurs classiques vannées, toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.93 : couples matière/chapitre, corrections recalculées, langues.
+
+## Version 12.92 — ⚗️ Physique-chimie : calculs générés
+
+- Nouveau fichier `js/mat-pc-chimie-calculs.js` : 10 types de calculs pour 6 chapitres qui n'en avaient pas.
+  - Collège : la matière (masse volumique, concentration, dilution, solubilité, pourcentage en masse) et électricité (loi d'Ohm, puissance, kWh, lois des circuits, fréquence, coût).
+  - Seconde : transformations (moles, masse molaire, réactif limitant, avancement maximal, fusion, fission, énergie thermique).
+  - Première : chimie organique (alcanes, combustion, rendement, pourcentage de carbone).
+  - Terminale : équilibres, pH et piles (quotient de réaction, taux d'avancement, pH, pKa, tampon, électrolyse, mAh) et stratégies de synthèse (rendement, degré de polymérisation, économie d'atomes, pureté, sélectivité, rendement global).
+- Corrections calculées, erreurs classiques vannées (inversion, unité mal convertie, oubli d'un facteur), toujours 4 choix, 6 langues. Les banques écrites à la main restent.
+- Test v12.92 : couples matière/chapitre, corrections recalculées sur plusieurs types, langues.
+
+## Version 12.91 — 💉 Calculs de doses et de débits : 10 types de calculs pour 6 chapitres
+
+- Pharmacologie (infirmier) : dose en mg/kg, volume à prélever, nombre de comprimés, concentration, g → mg, mg → µg, solution en %, dose sur 24 h, seringue électrique, unités internationales.
+- Soins (infirmier) : débit en mL/h et en gouttes par minute, durée et heure de fin d’une perfusion, IMC, diurèse en mL/kg/h, bilan entrées-sorties, glycémie en mmol/L, pression artérielle moyenne, besoins hydriques.
+- Urgences (infirmier) : score de Glasgow, fréquences cardiaque et respiratoire, réanimation 30:2, rythme des compressions, règle des 9, formule de remplissage des brûlés, autonomie d’une bouteille d’oxygène, indice de choc, débit d’un remplissage.
+- Pharmacocinétique (médecine) : concentration après des demi-vies, élimination, volume de distribution, clairance, ke, dose de charge, biodisponibilité (dose et AUC), débit d’entretien, plateau.
+- Néphrologie : Cockcroft, créatinine en µmol/L, débit urinaire, seuil d’oligurie, DFG en %, osmolarité, volume filtré par jour, protéinurie, hémodialyse, potassium apporté.
+- Mère-enfant : dose pédiatrique par prise, poids estimé, règle de Holliday, semaines avant le terme, biberons, prise de poids, score d’Apgar, contractions, âge de la grossesse, rythme cardiaque fœtal.
+- Exercices de calcul aux valeurs fictives, sans nom de médicament : ils entraînent au raisonnement et ne remplacent ni une prescription ni un protocole. Toujours 4 choix, 6 langues. Les banques existantes restent.
+
+## Version 12.90 — 🧮 Niveau mathématicien (2/2) : 10 types de calculs pour 5 chapitres
+
+- Dérivation : dérivée de axⁿ, d’un polynôme, de 1/x, de √x, d’un carré (composée), tangente à y = x² (pente et ordonnée à l’origine), point où f′ s’annule, vitesse, approximation affine.
+- Exponentielle et logarithme : ln(eᵏ), équation ln x = k, ln a + ln b, n ln a, ln a − ln b, dérivée de e^(ax), demi-vie, temps de doublement, log₁₀, eᵃ × eᵇ.
+- Trigonométrie : valeurs exactes de cos et sin, degrés ↔ radians, sin² x, cos 2x, période de sin(kx), longueur d’arc, tan x, aire d’un secteur.
+- Analyse : intégrales de ax, x², d’une constante et d’une fonction affine, valeur moyenne, limites (fraction rationnelle, (x² − a²)/(x − a), sin(kx)/x), dichotomie, point d’inflexion.
+- Probabilités : dé, somme de deux dés, espérance et variance d’une binomiale, pièces, événements indépendants, réunion, probabilité conditionnelle, « au moins un 6 », espérance d’un jeu.
+- Les réponses en fraction (1/4, √3/2, π/3…) reçoivent des erreurs plausibles, jamais des « 10/2 ». Toujours 4 choix, 6 langues. Les banques existantes restent.
+
+## Version 12.89 — 🧮 Niveau mathématicien (1/2) : 10 types de calculs pour 6 chapitres
+
+- Raisonnement et arithmétique : table de vérité, sous-ensembles, somme 1 + … + n, somme des impairs, reste euclidien, PGCD, PPCM, nombre de diviseurs, écriture en base 2, entiers d’un intervalle.
+- Inégalités : |x − a| ≤ b, minimum de x + k/x, inéquations (y compris en divisant par un négatif), Bernoulli, inégalité triangulaire, encadrements de x + y, x − y et x², moyennes arithmétique et géométrique.
+- Polynômes : valeur P(a), somme et produit des racines, discriminant, reste par (x − a), degré d’un produit, coefficient binomial, racine double, sommet, nombre de racines réelles.
+- Géométrie analytique : distance, milieu, coefficient directeur, produit scalaire, norme, aire par le déterminant, vecteurs orthogonaux, ordonnée à l’origine, rayon d’un cercle, cosinus d’un angle.
+- Dénombrement : factorielles, combinaisons, arrangements, codes avec répétition, anagrammes, poignées de main, chemins sur une grille, formule de Pascal, inclusion-exclusion, diagonales.
+- Suites et récurrence : termes arithmétiques et géométriques, sommes, récurrence u(n+1) = 2u(n) + 1, série géométrique, point fixe, rang, Fibonacci, croissance en pourcentage.
+- Une réponse égale à 0 reçoit aussi 3 erreurs distinctes. Toujours 4 choix, 6 langues. Les banques existantes restent.
+
+## Version 12.88 — ❓ Mode d’emploi du Labo maths et 🔭 fin de l’astrophysicien
+
+- Labo maths : chaque onglet (Grapheur, Géométrie, 3D, Programmes, GeoGebra) affiche en haut un « ❓ Mode d’emploi » : à quoi sert l’onglet, ce qu’il faut faire étape par étape, et des défis « 🎯 Essaie ceci ». Pour le Grapheur, le bouton « Préparer » tape la fonction et la trace ; pour la Géométrie, il choisit le bon outil.
+- Le mode d’emploi s’ouvre la première fois qu’on visite un onglet, puis reste replié (un clic le rouvre). 6 langues, hors ligne, sans compte.
+- Astrophysicien : 10 types de calculs pour les 4 derniers chapitres — astroparticules (eV, GeV, flux, neutrinos, demi-vies, annihilation, muons), astrobiologie (Drake, température d’équilibre, bactéries, messages, Proxima, O₂), lancement et rentrée (énergie, g, rotation terrestre, bouclier, traînée, pression dynamique, charge utile), vols habités (oxygène, eau recyclée, doses, gravité artificielle, délai Terre–Lune).
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
+## Version 12.87 — 🌋🔭 Géophysicien et astrophysicien, suite : 10 types de calculs pour 6 chapitres de plus
+
+- Volcans et planètes : indice VEI, volume d’une coulée, vitesse de lave, masse de magma, gravité d’une planète, poids sur la Lune, délai d’une nuée ardente, temps-lumière, volume d’un cône, masse volumique d’une planète.
+- L’eau sur Terre : débit d’une rivière, pluie sur un bassin versant, temps de résidence, bilan hydrique, coefficient de ruissellement, porosité, loi de Darcy, consommation d’une ville, crue, évaporation.
+- Ondes gravitationnelles : écart entre détecteurs, déformation d’un bras, amplitude en 1/d, volume sondé, masse rayonnée, fréquence, période, longueur d’onde, énergie, taux de détections.
+- Soleil et météo de l’espace : temps-lumière, vent solaire, éjection de masse coronale, rotation, flux selon la distance, cycles, loi de Wien, loi en T⁴, perte de masse, taille des taches.
+- Galaxies et quasars : tours du Soleil autour de la Galaxie, parsecs, magnitudes, distance d’un quasar, luminosités, nombre d’étoiles, rencontre avec Andromède, taille angulaire, densité d’un amas, rapport d’Eddington.
+- Grandes missions spatiales : délai des signaux, distance d’une sonde, transmission des données, panneaux solaires, générateur à radio-isotopes, durée d’un voyage, temps-lumière, ergols, volume d’images, coût annuel.
+- Toujours 4 choix, corrections recalculées, erreurs vannées gentiment, 6 langues. Les banques existantes restent.
+
 ## Version 12.86 — 🔭 Niveau astrophysicien : 10 types de calculs pour 6 chapitres
 
 - Relativité : facteur de Lorentz, dilatation des durées, contraction des longueurs, E = mc², durée d’un voyage, décalage des horloges GPS, composition des vitesses, énergie cinétique relativiste, muons, temps à bord et sur Terre.

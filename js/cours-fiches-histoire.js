@@ -115,6 +115,22 @@
     ['Croire que la République est proclamée en 1789.', 'Dire que la Déclaration donne le droit de vote aux femmes.', 'Confondre Louis XIV et Louis XVI.'],
     'Plumo est arrivé à la Bastille le 15 juillet 1789. Il a demandé où était la fête. Il était là un jour trop tard. 🗓️');
 
+  // v13.3 : cours de 1re (1H1), avec la méthode du devoir semi-complet du sujet blanc.
+  f(['h1-nation'], 'Cours de 1re (1H1) : Révolution, Empire et nouvelle conception de la nation',
+    ['Ancien Régime : monarchie absolue de droit divin, société d’ordres (clergé, noblesse, tiers état), privilèges.',
+     '1789 : ouverture des États généraux (5 mai), le tiers état réclame le vote par tête ; Assemblée nationale (17 juin) ; serment du Jeu de paume (20 juin) ; Assemblée constituante (9 juillet) ; Bastille (14 juillet) ; abolition des privilèges (4 août) ; DDHC (26 août) : égalité (art. 1), souveraineté nationale (art. 3), séparation des pouvoirs (art. 16).',
+     '1791 : fuite à Varennes (21 juin) ; Constitution du 3 septembre : monarchie constitutionnelle, suffrage censitaire masculin ; Olympe de Gouges, Déclaration des droits de la femme et de la citoyenne.',
+     '1792 : « la patrie en danger » (11 juillet), chute du roi (10 août), Valmy (20 septembre), République (21 septembre), Convention élue au suffrage universel masculin ; Louis XVI exécuté le 21 janvier 1793.',
+     'Radicalisation : guerre contre les monarchies européennes, Vendée (1793), Girondins contre Montagnards, Terreur (1793-1794) ; abolition de l’esclavage (4 février 1794) ; Directoire (1795-1799) ; coup d’État de Bonaparte le 9 novembre 1799 (18 brumaire), Code civil et Empire en 1804.'],
+    'Sujet blanc : comment la Révolution transforme-t-elle les rapports entre le pouvoir politique et la nation entre 1789 et 1799 ?',
+    ['Introduction : accroche (serment du Jeu de paume), définitions (nation, pouvoir politique, souveraineté nationale), contexte (monarchie absolue), bornes 1789-1799, problématique, annonce du plan.',
+     'Partie I rédigée : la fin de la monarchie absolue et les nouveaux principes. A. 1789, la nation prend le pouvoir. B. De la monarchie constitutionnelle à la République.',
+     'Partie II en plan détaillé : un régime fragilisé qui se radicalise. A. Menaces extérieures et intérieures (guerre, émigrés, Vendée). B. Divisions et violence politique (exécution du roi, Terreur, Directoire, 18 brumaire).',
+     'Conclusion : la souveraineté passe du roi à la nation, mais le régime reste fragile ; ouverture sur Bonaparte et l’Empire.'],
+    ['Devoir semi-complet en 55 min : 5 min de brouillon, 8 min d’introduction, 22 min pour la partie rédigée, 10 min pour le plan détaillé, 5 min de conclusion, 5 min de relecture.', 'Chaque paragraphe : une idée, un argument, un exemple daté.', 'Dans le plan détaillé : idée, argument, exemple pour chaque point.'],
+    ['Louis XVI est exécuté le 21 janvier 1793, pas le 21 juin (le 21 juin 1791, c’est Varennes).', 'Le 20 juin 1789, c’est le serment ; l’Assemblée nationale date du 17 juin, la constituante du 9 juillet.', 'C’est Olympe de Gouges, et c’est l’Assemblée législative qui proclame « la patrie en danger ».'],
+    'Plumo a révisé « 21 juin » pour l’exécution du roi. Louis XVI, lui, était encore en route pour Varennes. 🐎');
+
   f(['th-xixe', 'r-h1', 'cours-h4'], 'Le XIXe siècle : industrialisation, République et colonisation',
     ['Les Lumières et la Révolution (programme de 4e) ouvrent un siècle de changements politiques : monarchies, Second Empire, puis République.',
      'Industrialisation : machine à vapeur, charbon, chemin de fer, usines ; naissance d’une classe ouvrière et d’une bourgeoisie industrielle ; exode rural.',
