@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-eaa9d8238b';
+const CACHE = 'amidesmots-a585a4fbe6';
 const FICHIERS = [
  "./",
  "index.html",
@@ -188,6 +188,7 @@ const FICHIERS = [
  "js/mat-trad-en-nasa.js",
  "js/mat-trad-es-nasa.js",
  "js/mat-histoire-pgm.js",
+ "js/mat-histoire-1re-h1.js",
  "js/mat-cours.js",
  "js/mat-cours-francais.js",
  "js/mat-cours-histoire.js",
@@ -347,6 +348,11 @@ const FICHIERS = [
  "js/mat-banque-calculs.js",
  "js/mat-geophysicien-calculs.js",
  "js/mat-astrophysicien-calculs.js",
+ "js/mat-geo-astro-calculs.js",
+ "js/mat-astro-fin-calculs.js",
+ "js/mat-mathematicien-calculs.js",
+ "js/mat-mathematicien-2-calculs.js",
+ "js/mat-soins-calculs.js",
  "js/mat-trad-en-experts.js",
  "js/mat-trad-en-niveaux2026.js",
  "js/mat-trad-es-niveaux2026.js",
@@ -453,6 +459,15 @@ const FICHIERS = [
  "js/mat-trad-de-parcoursup-2027.js",
  "js/mat-physique-seconde.js",
  "js/mat-pc2-calculs.js",
+ "js/mat-pc-chimie-calculs.js",
+ "js/mat-pc-suite-calculs.js",
+ "js/mat-si-suite-calculs.js",
+ "js/mat-si-fin-calculs.js",
+ "js/mat-geologue-calculs.js",
+ "js/mat-astro-calculs.js",
+ "js/mat-astro-cosmo-calculs.js",
+ "js/mat-geo-med-calculs.js",
+ "js/mat-med-suite-calculs.js",
  "js/mat-espagnol-lycee.js",
  "js/mat-allemand-lycee.js",
  "js/mat-arts-lycee.js",
@@ -557,6 +572,7 @@ const FICHIERS = [
  "js/mod-angleterre.js",
  "js/mod-programmes.js",
  "labo-maths.html",
+ "js/labo-aide.js",
  "js/labo-maths.js",
  "js/labo-expr.js",
  "js/labo-programmes.js",

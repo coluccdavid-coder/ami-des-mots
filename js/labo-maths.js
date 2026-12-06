@@ -1,6 +1,7 @@
 // Ami des mots — v12.69 : 📐 le Labo maths.
 // • Grapheur : jusqu’à 4 fonctions tapées comme sur la copie (2x+3, x², sin x, √x…), point mobile, tableau de valeurs.
 // • Géométrie : points, segments, droites, cercles, milieux, avec les longueurs mises à jour quand on déplace un point.
+// v12.89 : ❓ mode d’emploi de chaque onglet (but, étapes, défis « Essaie ceci »), dans js/labo-aide.js.
 // v12.80 : 🧊 onglet 3D (js/labo-3d.js) : solides, sections, surfaces z = f(x, y), points dans l’espace.
 // v12.78 (comme GeoGebra, sans rien d’extérieur) : curseurs a, b, c, tangente en M, zéros, extremums et intersections des courbes ;
 //   intersections, perpendiculaires, parallèles, médiatrices, bissectrices, polygones (aire, périmètre) et angles (en degrés).
@@ -117,7 +118,9 @@
     $('onglets').innerHTML = l.map(([id, n]) => '<button role="tab" data-o="' + id + '" aria-selected="' + (id === onglet) + '"' + (id === onglet ? ' class="actif"' : '') + '>' + esc(n) + '</button>').join('');
   }
   function libererTableaux(){ for(const b of [bG, bGeo]) if(b) try{ JXG.JSXGraph.freeBoard(b); }catch(e){} bG = bGeo = null; }
-  function ouvrir(o, opt){ onglet = o; libererTableaux(); onglets(); if(o === 'prog' && window.LABO_PROGRAMMES) return window.LABO_PROGRAMMES.ouvrir(CTX, opt); if(o === '3d' && window.LABO_3D) return window.LABO_3D.ouvrir(CTX); ({ graph:grapheur, geo:geometrie, ggb:geogebra })[o] ? ({ graph:grapheur, geo:geometrie, ggb:geogebra })[o]() : grapheur(); }
+  // v12.89 : ❓ mode d’emploi de l’onglet (js/labo-aide.js), posé au-dessus du Labo pour ne pas être effacé quand l’onglet se redessine.
+  function modeEmploi(o){ if(window.LABO_AIDE && $('aide-labo')) window.LABO_AIDE.poser(o, langue, $('aide-labo')); }
+  function ouvrir(o, opt){ onglet = o; libererTableaux(); onglets(); modeEmploi(o); if(o === 'prog' && window.LABO_PROGRAMMES) return window.LABO_PROGRAMMES.ouvrir(CTX, opt); if(o === '3d' && window.LABO_3D) return window.LABO_3D.ouvrir(CTX); ({ graph:grapheur, geo:geometrie, ggb:geogebra })[o] ? ({ graph:grapheur, geo:geometrie, ggb:geogebra })[o]() : grapheur(); }
   function libererTout(){ libererTableaux(); }
   const OPTIONS = (bb, axes) => ({ boundingbox:bb, axis:axes, grid:{ majorStep:1, minorElements:0 }, showCopyright:false, showNavigation:true, keepAspectRatio:!axes ? true : false,
     pan:{ enabled:true, needTwoFingers:true }, zoom:{ wheel:true, needShift:false }, defaultAxes:{ x:{ ticks:{ minorTicks:0 } }, y:{ ticks:{ minorTicks:0 } } } });

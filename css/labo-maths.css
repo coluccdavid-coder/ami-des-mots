@@ -72,3 +72,11 @@ body { font-family:'Nunito', system-ui, sans-serif; color:var(--texte); backgrou
 .labo-3d-grille { display:grid; grid-template-columns:minmax(300px, 1.5fr) minmax(240px, 1fr); gap:1rem; align-items:start; }
 .labo-3d-grille .labo-tableau { aspect-ratio:1 / 1; }
 @media (max-width:760px){ .labo-3d-grille { grid-template-columns:1fr; } }
+/* v12.89 : ❓ mode d’emploi */
+.labo-mode-emploi { background:rgba(255,255,255,.08); border:1px solid var(--bord); border-radius:16px; padding:.5rem 1rem; margin:0 0 .6rem; }
+.labo-mode-emploi summary { cursor:pointer; font-weight:900; color:var(--lune); }
+.labo-mode-emploi h3 { font-size:1rem; margin:.7rem 0 .3rem; color:var(--menthe); }
+.labo-mode-emploi p, .labo-mode-emploi li { line-height:1.45; }
+.labo-mode-emploi ol { padding-left:1.3rem; margin:.2rem 0; }
+.labo-essais { list-style:none; padding:0; margin:.2rem 0 .4rem; }
+.labo-essais li { background:rgba(255,201,60,.1); border-radius:12px; padding:.4rem .6rem; margin:.3rem 0; }
