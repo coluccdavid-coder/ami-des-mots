@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-e45a9b0481';
+const CACHE = 'amidesmots-e86a94c794';
 const FICHIERS = [
  "./",
  "index.html",
@@ -64,6 +64,9 @@ const FICHIERS = [
  "js/cours-fiches-lycee.js",
  "js/cours-fiches-plus.js",
  "js/cours-fiches-maths-college.js",
+ "js/cours-fiches-maths-primaire.js",
+ "js/cours-fiches-francais-primaire.js",
+ "js/cours-fiches-sciences-primaire.js",
  "js/cours-fiches-maths-lycee.js",
  "js/cours-fiches-anglais.js",
  "js/cours-fiches-en.js",
@@ -574,9 +577,13 @@ const FICHIERS = [
  "js/mat-histoire-1re-plus.js",
  "js/mat-svt-1re-plus.js",
  "js/mat-francais-1re-plus.js",
+ "js/mat-francais-cm1.js",
+ "js/mat-francais-cm2.js",
  "js/mat-medecine-grands.js",
  "js/mat-medecine-grands-2.js",
  "js/mat-medecine-grands-3.js",
+ "js/mat-sciences-cm-trad.js",
+ "js/mat-sciences-cm.js",
  "js/themes.js",
  "js/mod-angleterre.js",
  "js/mod-programmes.js",
@@ -644,6 +651,8 @@ const FICHIERS = [
  "js/maths-4e-calcul.js",
  "js/maths-4e-algebre-geo.js",
  "js/maths-4e-grandeurs.js",
+ "js/maths-primaire-cm1.js",
+ "js/maths-primaire-cm2.js",
  "js/maths-4e-fin.js",
  "js/maths-5e-nombres.js",
  "js/maths-5e-fractions-litteral.js",
@@ -668,6 +677,7 @@ const FICHIERS = [
  "js/epreuves-oraux.js",
  "js/epreuves-pro.js",
  "js/matieres.js",
+ "js/niveaux-primaire.js",
  "js/mat-trad-es.js",
  "js/mat-trad-en.js",
  "js/mat-trad-en-sciences.js",

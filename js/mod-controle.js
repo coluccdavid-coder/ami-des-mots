@@ -84,7 +84,8 @@
   const mathsOk = () => !!(window.MATHS && MATHS.carte);
   function niveaux(mid){
     const A = api();
-    if(mid === 'maths'){ const N = MATHS.NIVEAUX, i = Math.max(0, N.indexOf(A.etatMaths().niveau)); return N.slice(0, i + 1).reverse(); }
+    if(mid === 'maths'){ const N = MATHS.NIVEAUX, n = A.etatMaths().niveau, i = Math.max(0, N.indexOf(n));   // v13.12 : le CM ne revient qu’en CM et en 6e
+      return N.slice(0, i + 1).filter(x => !/^CM/.test(x) || /^CM|^6e$/.test(n)).reverse(); }
     const N = MATIERES.NIVEAUX || [], i = Math.max(0, N.indexOf(A.etatMatieres().niveau)); return N.slice(Math.max(0, i - 3), i + 1).reverse();
   }
   // [{ niv, chs:[{ id, nom }] }], la classe de l’élève d’abord.

@@ -4155,12 +4155,12 @@
     qz = null; const M = window.MATIERES, m = M && M.trouver(id); if(!m) return matieresAccueil();
     const e = etatMatieres(); e.derniere = id;
     // v5.82 : une matière sans chapitre à ce niveau (médecine, droit… niveau « Sup ») s'ouvre directement à son niveau.
-    if(!M.chapitres(id, e.niveau).length && M.niveauxDe(id).length) e.niveau = M.niveauxDe(id).slice(-1)[0];
+    if(!M.chapitres(id, e.niveau).length && M.niveauxDe(id).length) e.niveau = /^CM/.test(e.niveau) ? M.niveauxDe(id)[0] : M.niveauxDe(id).slice(-1)[0];   // v13.12 : un élève de CM ouvre une matière sans CM à son premier niveau
     // v10.76 : une matière du lycée et du supérieur (spécialités, niveaux experts…) n'affiche que ses vrais niveaux (plus de 6e ou de 3e
     // vides pour la SVT de spécialité) ; les autres gardent tous les onglets.
     const vrais = M.niveauxDe(id), lycee = vrais.length && vrais.every(n => ['1re', 'Tle', 'Sup'].includes(n));
     if(lycee && !vrais.includes(e.niveau)) e.niveau = vrais.includes('Tle') ? 'Tle' : vrais[0];
-    const niveaux = lycee ? vrais : M.NIVEAUX, chs = M.chapitres(id, e.niveau), ton = etatMaths().ton, doms = [];
+    const niveaux = lycee ? vrais : M.NIVEAUX.filter(n => !/^CM/.test(n) || vrais.includes(n)), chs = M.chapitres(id, e.niveau), ton = etatMaths().ton, doms = [];
     for(const c of chs){ let d = doms.find(x => x.d === c.dom); if(!d) doms.push(d = { d:c.dom, l:[] }); d.l.push(c); }
     const etoiles = cid => { const s = e.chap[id + ':' + cid]; if(!s || !s.n) return ''; const p = s.ok / s.n; return s.n >= 10 && p >= .9 ? '⭐⭐⭐' : p >= .7 ? '⭐⭐' : '⭐'; };
     const ex = m.examens && m.examens[e.niveau];

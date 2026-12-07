@@ -580,6 +580,90 @@
     [
      "1re"
     ]
+   ],
+   [
+    "cm1-classes-mots",
+    "CM1 : les classes de mots (nom, verbe, adjectif, déterminant, pronom…)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-phrase",
+    "CM1 : la phrase — sujet, verbe, compléments, types et formes",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-conjugaison",
+    "CM1 : conjuguer au présent, au futur, à l’imparfait et au passé composé",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-accords",
+    "CM1 : les accords — sujet et verbe, groupe nominal, pluriels et féminins",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-homophones",
+    "CM1 : les homophones (a/à, et/est, son/sont, on/ont, ou/où, ces/ses)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-vocabulaire",
+    "CM1 : le vocabulaire — synonymes, contraires, familles, préfixes et suffixes, sens figuré",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-phrase-complexe",
+    "CM2 : la phrase complexe — juxtaposition, coordination, subordination",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-conjugaison",
+    "CM2 : passé simple, plus-que-parfait, conditionnel et impératif",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-participe",
+    "CM2 : le participe passé — avec être, avec avoir, COD placé avant",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-fonctions",
+    "CM2 : les fonctions — COD, COI, compléments circonstanciels, attribut, épithète, complément du nom",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-homophones",
+    "CM2 : les homophones (c’est/s’est, leur/leurs, quel/qu’elle, peu/peut, la/l’a/là, ce/se)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-lexique",
+    "CM2 : lexique et lecture — figures de style, origine des mots, expressions, types de textes",
+    [
+     "CM2"
+    ]
    ]
   ],
   "histoire": [
@@ -1214,6 +1298,30 @@
     [
      "2nde"
     ]
+   ],
+   [
+    "cm-vivant",
+    "CM : le vivant — classer, se nourrir, se développer, se reproduire",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-corps",
+    "CM : le corps humain et la santé",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-terre",
+    "CM : la Terre, le ciel et l’environnement",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "physique": [
@@ -1410,6 +1518,22 @@
     "2nde · Signaux électriques et capteurs (lois des circuits, loi d’Ohm)",
     [
      "2nde"
+    ]
+   ],
+   [
+    "cm-matiere",
+    "CM : la matière — états de l’eau, mélanges, matériaux",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-energie",
+    "CM : l’énergie et l’électricité",
+    [
+     "CM1",
+     "CM2"
     ]
    ]
   ],
@@ -4380,6 +4504,14 @@
      "5e",
      "4e",
      "3e"
+    ]
+   ],
+   [
+    "cm-objets",
+    "CM : objets techniques et programmation",
+    [
+     "CM1",
+     "CM2"
     ]
    ]
   ],

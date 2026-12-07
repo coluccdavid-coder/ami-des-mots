@@ -136,7 +136,7 @@
   const niveau = () => { const A = api(); return (A.etatMatieres && A.etatMatieres().niveau) || '6e'; };
   const niveauMaths = () => { const A = api(), N = window.MATHS ? MATHS.NIVEAUX : [], n = (A.etatMaths && A.etatMaths().niveau) || niveau(); return N.includes(n) ? n : N.includes(niveau()) ? niveau() : (N[N.length - 1] || '6e'); };
   // v9.9 : prendre de l'avance — chaque matière (français, anglais, maths) peut avoir un niveau d'avance validé par un test de passage.
-  const ORDRE = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'], PROGRAMME = ['francais', 'langlais', 'maths'];
+  const ORDRE = ['CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'], PROGRAMME = ['francais', 'langlais', 'maths'];
   const niveauBase = mid => mid === 'maths' ? niveauMaths() : niveau();
   const niveauxDispo = mid => mid === 'maths' ? (window.MATHS ? MATHS.NIVEAUX.filter(n => ORDRE.includes(n)) : []) : (MATR() && MATR().trouver(mid) ? ORDRE.filter(n => MATR().chapitres(mid, n).some(c => !c.theme)) : []);
   const niveauDe = mid => { if(!PROGRAMME.includes(mid)) return niveauBase(mid); const a = (camp().avance || {})[mid], b = niveauBase(mid);
