@@ -5,6 +5,26 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.24 — 🎯 Chapitres ciblés de CM, deuxième lot (22 notions)
+
+- **Une notion par chapitre**, comme pour le français et les maths de CM (v13.19, v13.20) : 22 nouveaux chapitres ciblés, tirés des chapitres à l’infini des versions 13.21 à 13.23. Chacun ne pose qu’un seul type d’exercice, garde la fiche, le domaine et les 6 langues de son chapitre d’origine.
+  - **CM1 (programme 2026)** : quel roi ?, les continents, la distance-temps, grammes et kilogrammes, transparent / translucide / opaque, durées et vitesses, ovipares et vivipares, chaînes alimentaires, le rôle du cerveau, objets et besoins.
+  - **CM2** : dater la République, dater les guerres mondiales, trier ses déchets, conducteurs et isolants, organes et fonctions.
+  - **Arts et EPS (CM1 et CM2)** : familles d’instruments, reconnaître une technique, mélanges et couleurs complémentaires, performances et mesures, calculer son pouls, points cardinaux, règles des sports collectifs.
+- Au CM1 : 19 chapitres en histoire-géographie-EMC, 9 en SVT, 6 en physique, 4 en technologie, 10 en arts, 13 en EPS. Au CM2 : 23, 10, 8, 5, 10 et 13.
+- Nouveau fichier : `js/mat-cm-cibles-2.js`. Test : v13.24 ; v10.20 compte 151 fiches de sciences.
+- **Publication GitHub Pages** : le déploiement échouait (« No artifacts named github-pages were found »). Le workflow passe à `actions/upload-pages-artifact@v5` et `actions/deploy-pages@v5`, avec la permission `actions: read`.
+
+## Version 13.23 — 🎨 Arts et EPS de CM : 8 chapitres
+
+- **8 nouveaux chapitres pour le CM1 et le CM2**, à l’infini, en 6 langues, chacun avec sa fiche :
+  - **Arts plastiques** : les couleurs (primaires, mélanges, complémentaires, chaudes et froides) ; techniques et genres (peinture, collage, modelage, gravure, photographie ; portrait, paysage, nature morte, plans).
+  - **Éducation musicale** : instruments par familles et vocabulaire (tempo, nuances, couplet, refrain, canon).
+  - **Histoire des arts** : grandes œuvres de Léonard de Vinci, Van Gogh, Monet et Picasso, et de Vivaldi, Mozart, Saint-Saëns, Prokofiev et Ravel.
+  - **EPS** : athlétisme (comparer des performances, tours de piste), jeux collectifs et fair-play (football, handball, basket, rugby), le corps et l’effort (échauffement, pouls, hydratation), s’orienter (points cardinaux, couleurs de la carte, balises).
+- Les arts passent de 3 à 7 chapitres en CM, l’EPS de 5 à 9. Chaque chapitre propose au moins 21 questions différentes.
+- Nouveaux fichiers : `js/mat-arts-eps-cm-plus.js`, `js/cours-fiches-arts-eps-cm.js`. Test : v13.23.
+
 ## Version 13.22 — 🎒 CM2 plus complet : 10 chapitres
 
 - Le CM2 suit encore les programmes de 2018 cette année (les nouveaux programmes arrivent au CM2 à la rentrée 2027). **10 nouveaux chapitres de CM2**, à l’infini, en 6 langues, chacun avec sa fiche :

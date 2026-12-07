@@ -1611,6 +1611,48 @@
     [
      "CM2"
     ]
+   ],
+   [
+    "cm1-y-rois",
+    "CM1 : quel roi ? François Ier, Henri IV, Louis XIV",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-continents",
+    "CM1 : sur quel continent ?",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-distance-temps",
+    "CM1 : calculer une distance-temps",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-y-dates-republique",
+    "CM2 : dater la République (1848-1905)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-y-dates-guerres",
+    "CM2 : dater les guerres mondiales",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-y-tri",
+    "CM2 : trier ses déchets",
+    [
+     "CM2"
+    ]
    ]
   ],
   "svt": [
@@ -1942,6 +1984,34 @@
     [
      "CM2"
     ]
+   ],
+   [
+    "cm1-y-ovipares",
+    "CM1 : ovipare ou vivipare ?",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-chaines",
+    "CM1 : lire une chaîne alimentaire",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-cerveau",
+    "CM1 : à quoi sert le cerveau ?",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-y-organes",
+    "CM2 : quel organe pour quelle fonction ?",
+    [
+     "CM2"
+    ]
    ]
   ],
   "physique": [
@@ -2206,6 +2276,34 @@
    [
     "cm2-s-electricite",
     "CM2 : l’électricité (circuits, conducteurs, sécurité)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-y-masses",
+    "CM1 : grammes et kilogrammes",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-transparence",
+    "CM1 : transparent, translucide ou opaque ?",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-y-durees-vitesses",
+    "CM1 : durées et vitesses",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-y-conducteurs",
+    "CM2 : conducteur ou isolant ?",
     [
      "CM2"
     ]
@@ -5422,6 +5520,13 @@
     [
      "CM2"
     ]
+   ],
+   [
+    "cm1-y-besoins",
+    "CM1 : à quel besoin répond cet objet ?",
+    [
+     "CM1"
+    ]
    ]
   ],
   "arts": [
@@ -5589,6 +5694,62 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "cm-ap-couleurs",
+    "CM : les couleurs (primaires, mélanges, chaudes et froides)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-ap-techniques",
+    "CM : techniques et genres (peinture, collage, portrait, paysage…)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-mu-instruments",
+    "CM : les instruments et le vocabulaire de la musique",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-hda-oeuvres",
+    "CM : grandes œuvres (peintres et compositeurs)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-familles-instruments",
+    "CM : les familles d’instruments",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-techniques",
+    "CM : reconnaître une technique",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-melanges",
+    "CM : mélanges et couleurs complémentaires",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "eps": [
@@ -5746,6 +5907,70 @@
      "2nde",
      "1re",
      "Tle"
+    ]
+   ],
+   [
+    "cm-eps-athle",
+    "CM : athlétisme — courir, sauter, mesurer",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-eps-collectifs",
+    "CM : jeux collectifs et fair-play",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-eps-effort",
+    "CM : le corps et l’effort (échauffement, pouls, hydratation)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-eps-orientation",
+    "CM : s’orienter (points cardinaux, carte, balises)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-performances",
+    "CM : performances et mesures",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-pouls",
+    "CM : calculer son pouls",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-points-cardinaux",
+    "CM : les points cardinaux",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-y-regles-sports",
+    "CM : les règles des sports collectifs",
+    [
+     "CM1",
+     "CM2"
     ]
    ]
   ],
