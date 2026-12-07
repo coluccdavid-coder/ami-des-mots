@@ -5,6 +5,27 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.17 — ♾️ Français de CM1 et de CM2 : des exercices à l’infini
+
+- **12 générateurs**, un par chapitre de français de CM, en plus des 15 questions écrites de chaque chapitre (nouveau fichier `js/mat-francais-cm-gen.js`) :
+  - **Conjugaison** : 39 verbes (1er et 2e groupes, et être, avoir, aller, faire, dire, venir, prendre, pouvoir, vouloir, voir, partir), avec toutes les personnes. CM1 : présent, futur, imparfait, passé composé. CM2 : en plus le passé simple (3e personne), le plus-que-parfait, le conditionnel présent et l’impératif. Les pièges sont les vraies erreurs : autre personne, autre temps, « j’ai manger », « je chantait », « il parlit ».
+  - **Accords** : sujet-verbe (avec des sujets pièges comme « Le chat des voisins »), accord de l’adjectif (genre et nombre) et pluriels en -al, -eau, -eu, -ou, -ail, avec les exceptions.
+  - **Homophones** : CM1 a/à, et/est, son/sont, on/ont, ou/où, ces/ses ; CM2 leur/leurs, ce/se, c’est/s’est, la/là/l’a, quel/quelle/qu’elle, peu/peut/peux, sans/s’en/cent. Chaque correction rappelle l’astuce de remplacement.
+  - **Classes de mots**, **sujet et verbe**, **types de phrases**, **fonctions** (COD, COI, compléments circonstanciels, attribut), **propositions** (juxtaposées, coordonnées, subordonnées).
+  - **Vocabulaire et lexique** : synonymes, contraires, familles de mots, préfixes, niveaux de langue, sens propre et sens figuré.
+  - **Participe passé** : avec être, avec avoir, COD placé avant, choix entre -é et -er.
+- Ces exercices existent en français, en anglais et en espagnol. Chaque piège a sa vanne et chaque question son explication.
+- Le bouton d’un chapitre qui a des exercices à l’infini affiche ♾️.
+- Test : v13.17.
+
+## Version 13.16 — 🖥️ Affichage : accueil plus riche, coin maths centré, « du CM1 au bac »
+
+- **Coin maths** : l’en-tête (Prof Pi + titre) est enfin centré sur ordinateur. La mascotte gardait une marge automatique qui poussait le titre à droite.
+- **Page d’accueil** : la présentation devient plus vivante, avec 4 pastilles (Du CM1 au bac, Toutes les matières, 6 langues, Corrigé pas à pas) et 6 cartes d’atouts (questions expliquées, fiches de cours, contrôles et trimestres, jeux et battles, Labo maths, sans compte).
+- **Ordinateur** : à partir de 1100 px, l’accueil s’élargit (jusqu’à 1180 px), le texte grossit et les atouts passent sur 3 colonnes. **Téléphone inchangé** (une colonne).
+- **Textes** : « de la 6e au bac » devient « du CM1 au bac » (accroche, programme, matières, Prof Pi, technologie CM1 → 3e, liste Plus), traduit dans les 6 langues (nouveau fichier `js/textes-primaire.js`). La carte d’anglais garde « 6e → bac » tant que l’anglais n’a pas de leçons de CM.
+- Test : v13.16.
+
 ## Version 13.15 — 🏛️ Histoire, géographie et EMC de CM1 et de CM2
 
 - Quatre chapitres de 12 questions dans la matière « Histoire-géo & EMC » (js/mat-histoire-cm.js), programme du cycle 3 :

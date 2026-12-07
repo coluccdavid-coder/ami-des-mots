@@ -2352,3 +2352,38 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .rappel-cours{ margin:.6rem 0; padding:.5rem .7rem; border-radius:12px; background:rgba(120,180,255,.10); border:1px solid rgba(120,180,255,.30); }
 .rappel-cours summary{ cursor:pointer; font-weight:600; }
 .rappel-cours p{ margin:.45rem 0 0; }
+
+/* ═════ v13.16 : en-tête des coins centré, accueil plus riche, texte plus large sur ordinateur ═════ */
+/* La mascotte avait margin:0 auto : dans une boîte flex, cette marge mangeait toute la place et poussait le titre à droite. */
+.prof-entete .ami-moyen{ margin:0; }
+.prof-entete > div:not(.ami-moyen){ flex:0 1 auto; min-width:0; }
+.presentation-intro{ margin:.2rem 0 .7rem; }
+.accueil-pastilles{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin:.4rem 0 .9rem; }
+.accueil-pastilles span{ padding:6px 12px; border-radius:999px; font-weight:800; font-size:.88rem; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.22); }
+.accueil-atouts{ display:grid; grid-template-columns:1fr; gap:10px; margin:.4rem 0 .8rem; }
+.atout{ display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border-radius:16px; text-align:left;
+  background:linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.04)); border:1px solid rgba(255,255,255,.16); }
+.atout-ic{ font-size:1.7rem; line-height:1.1; flex:0 0 auto; }
+.atout strong{ display:block; font-size:1rem; margin-bottom:2px; }
+.atout small{ display:block; font-size:.9rem; line-height:1.35; opacity:.88; }
+@media (min-width:620px){ .accueil-atouts{ grid-template-columns:1fr 1fr; } }
+/* Ordinateur seulement : rien ne change sur téléphone. */
+@media (min-width:1100px){
+  .presentation-accueil{ max-width:min(1180px, 88vw); padding:1.6rem 2.2rem; font-size:1.12rem; }
+  .presentation-accueil h2{ font-size:1.7rem; }
+  .accueil-pastilles span{ font-size:1rem; padding:8px 16px; }
+  .accueil-atouts{ grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .atout{ padding:18px 20px; }
+  .atout-ic{ font-size:2.2rem; }
+  .atout strong{ font-size:1.15rem; }
+  .atout small{ font-size:1rem; }
+  #app .matieres-ecran > .pieges-intro, #app .coin-maths .pieges-intro{ max-width:min(1100px, 90%); margin-left:auto; margin-right:auto; }
+  #app .prof-entete{ gap:28px; margin-bottom:8px; }
+  #app .prof-entete .ami-moyen{ flex-basis:120px; height:120px; }
+}
+@media (min-width:1100px){
+  /* L’accueil s’élargit sur ordinateur : la présentation et les choix de langue respirent. */
+  #app[data-ecran=bienvenue] .ciel-in{ max-width:min(1240px, 92vw); }
+  #app[data-ecran=bienvenue] .choix-langues{ max-width:620px; }
+  #app[data-ecran=bienvenue] .accroche, #app[data-ecran=bienvenue] .ciel-in > p{ font-size:1.25rem; }
+}
