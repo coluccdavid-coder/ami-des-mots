@@ -7,6 +7,8 @@
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter || !M.PROGRAMME) return;
   const { Q, E, C, nb } = M.outils;
+  // v13.20 : un type d’exercice peut être imposé (chapitres ciblés) : M.FORCE_CM[chapitre] = numéro du type.
+  const CS = M.choixCM = (id, r, l) => { const k = M.FORCE_CM && M.FORCE_CM[id]; return k != null ? l[k % l.length] : C(r, l); };
 
   // ═════════ Les niveaux CM1 et CM2, avant la 6e ═════════
   const P = M.PROGRAMME;
@@ -245,7 +247,7 @@
   const G = {};
   const RANGS = [null, null, 'r2', 'r3', 'r4', 'r5'];
 
-  G['CM1-entiers'] = r => C(r, [() => {
+  G['CM1-entiers'] = r => CS('CM1-entiers', r, [() => {
       const n = E(r, 100000, 999999), k = E(r, 2, 5), c = Math.floor(n / 10 ** k) % 10, ch = String(n).split('').reverse();
       return Q(t('rangQ', { rang:t(RANGS[k]), n:nb(n) }), String(c), uniq(c, [[ch[k - 1], 'cm-rang'], [ch[k + 1] != null ? ch[k + 1] : ch[0], 'cm-rang'], [ch[0], 'cm-rang']]), t('rangE', { n:nb(n), rang:t(RANGS[k]), c })); },
     () => {
@@ -263,7 +265,7 @@
   // Retenue oubliée : on additionne chiffre à chiffre sans garder les retenues.
   const sansRetenue = (a, b) => { let r = 0, p = 1; while(a || b){ r += ((a % 10 + b % 10) % 10) * p; a = Math.floor(a / 10); b = Math.floor(b / 10); p *= 10; } return r; };
   const inverse = (a, b) => { let r = 0, p = 1; while(a || b){ r += Math.abs(a % 10 - b % 10) * p; a = Math.floor(a / 10); b = Math.floor(b / 10); p *= 10; } return r; };
-  G['CM1-addsous'] = r => C(r, [() => {
+  G['CM1-addsous'] = r => CS('CM1-addsous', r, [() => {
       let a, b; do{ a = E(r, 1000, 89999); b = E(r, 100, 9999); }while(sansRetenue(a, b) === a + b);
       return Q(t('addQ', { a:nb(a), b:nb(b) }), nb(a + b), uniq(nb(a + b), [[nb(sansRetenue(a, b)), 'cm-retenue'], [nb(a + b + 100), 'cm-retenue'], [nb(a + b - 10), 'cm-calcul']]), t('addE', { a:nb(a), b:nb(b), s:nb(a + b) })); },
     () => {
@@ -274,7 +276,7 @@
       return Q(t('pbQ', { a:nb(a), b:nb(b), c:nb(c) }), nb(s), uniq(nb(s), [[nb(a + b + c), 'cm-probleme-etapes'], [nb(a - b - c), 'cm-probleme-etapes'], [nb(a - c), 'cm-probleme-etapes']]), t('pbE', { a:nb(a), b:nb(b), c:nb(c), x:nb(x), s:nb(s) })); }])();
 
   const sansRetMul = (a, b) => { let r = 0, p = 1; while(a){ r += ((a % 10) * b % 10) * p; a = Math.floor(a / 10); p *= 10; } return r; };
-  G['CM1-multiplication'] = r => C(r, [() => {
+  G['CM1-multiplication'] = r => CS('CM1-multiplication', r, [() => {
       const a = E(r, 6, 9), b = E(r, 6, 9), p = a * b;
       return Q(t('mulQ', { a, b }), nb(p), uniq(nb(p), [[nb(a * (b + 1)), 'cm-table'], [nb(a * (b - 1)), 'cm-table'], [nb(a + b), 'cm-operation']]), t('tableE', { a, b, p, b1:b - 1, q:a * (b - 1) })); },
     () => {
@@ -287,7 +289,7 @@
       const a = E(r, 23, 98), u = E(r, 2, 9), d = E(r, 1, 9), b = d * 10 + u, p1 = a * u, p2 = a * d * 10;
       return Q(t('mulQ', { a, b }), nb(a * b), uniq(nb(a * b), [[nb(p1 + a * d), 'cm-decalage'], [nb(a * u + a * d * 100), 'cm-decalage'], [nb(a * b + a), 'cm-table']]), t('deuxE', { a, b, u, d, p1:nb(p1), p2:nb(p2), p:nb(a * b) })); }])();
 
-  G['CM1-division'] = r => C(r, [() => {
+  G['CM1-division'] = r => CS('CM1-division', r, [() => {
       const d = E(r, 3, 9), q = E(r, 12, 120), rr = E(r, 1, d - 1), n = d * q + rr;
       const qr = (a, b) => t('qr', { q:nb(a), r:nb(b) });
       return Q(t('divQ', { n:nb(n), d }), qr(q, rr), uniq(qr(q, rr), [[qr(q - 1, rr + d), 'cm-reste-grand'], [qr(q + 1, 0), 'cm-reste-oublie'], [qr(q, d - rr), 'cm-reste-grand']]), t('divE', { d, q:nb(q), p:nb(d * q), n:nb(n), r:rr })); },
@@ -298,7 +300,7 @@
       const d = C(r, [6, 10, 12]), q = E(r, 3, 25), rr = E(r, 1, d - 1), n = d * q + rr;
       return Q(t('boiteQ', { n, d }), nb(q + 1), uniq(nb(q + 1), [[nb(q), 'cm-reste-oublie'], [nb(rr), 'cm-reste-oublie'], [nb(n - d), 'cm-operation']]), t('boiteE', { n, d, q, r:rr, q1:q + 1 })); }])();
 
-  G['CM1-calcul-mental'] = r => C(r, [() => {
+  G['CM1-calcul-mental'] = r => CS('CM1-calcul-mental', r, [() => {
       const n = E(r, 26, 499), d1 = Math.floor(n / 10) * 20, d2 = (n % 10) * 2;
       return Q(t('doubleQ', { n }), nb(2 * n), uniq(nb(2 * n), [[nb(d1 + (n % 10)), 'cm-double'], [nb(n + 2), 'cm-double'], [nb(Math.floor(n / 2)), 'cm-double']]), t('doubleE', { d1:nb(d1), d2, r:nb(2 * n) })); },
     () => {
@@ -311,7 +313,7 @@
       const n = 2 * E(r, 7, 99), d = n * 10;
       return Q(t('cinqQ', { n }), nb(n * 5), uniq(nb(n * 5), [[nb(d), 'cm-calcul'], [nb(n + 5), 'cm-operation'], [nb(n * 5 + 5), 'cm-table']]), t('cinqE', { n, d:nb(d), r:nb(n * 5) })); }])();
 
-  G['CM1-fractions'] = r => C(r, [() => {
+  G['CM1-fractions'] = r => CS('CM1-fractions', r, [() => {
       const n = C(r, [4, 6, 8, 10, 12]), k = E(r, 1, n - 1);
       return Q(t('colQ', { n, k }), k + '/' + n, uniq(k + '/' + n, [[n + '/' + k, 'cm-fraction-inverse'], [k + '/' + (n - k), 'cm-fraction-parts'], [(n - k) + '/' + n, 'cm-fraction-parts']]), t('colE', { n, k })); },
     () => {
@@ -322,7 +324,7 @@
       return Q(t('decoQ', { a, b }), k + '/' + b, uniq(k + '/' + b, [[a + '/' + b, 'cm-fraction-unite'], [k + '/' + a, 'cm-fraction-unite'], ['1/' + b, 'cm-fraction-unite']]), t('decoE', { a, b, k })); }])();
 
   const dec = (x, d) => nb(x, d);
-  G['CM1-decimaux'] = r => C(r, [() => {
+  G['CM1-decimaux'] = r => CS('CM1-decimaux', r, [() => {
       const b = C(r, [10, 100]), a = b === 10 ? E(r, 11, 199) : E(r, 101, 1999), v = a / b, u = b === 10 ? t('u10') : t('u100');
       return Q(t('dixQ', { a, b }), dec(v), uniq(dec(v), [[dec(b === 10 ? v / 10 : v * 10), 'cm-virgule'], [nb(Math.floor(a / b)) + (M.outils.LANGUE() === 'en' ? '.' : ',') + b, 'cm-virgule'], [dec(v * b), 'cm-virgule']]), t('dixE', { a, b, u, r:dec(v) })); },
     () => {
@@ -332,7 +334,7 @@
       const e = E(r, 1, 99), d1 = E(r, 1, 9), d2 = E(r, 1, 9), n = e + d1 / 10 + d2 / 100;
       return Q(t('dixiemeQ', { n:dec(n, 2) }), String(d1), uniq(d1, [[d2, 'cm-rang-decimal'], [e % 10, 'cm-rang-decimal'], [d1 + d2, 'cm-calcul']]), t('dixiemeE', { n:dec(n, 2), c:d1 })); }])();
 
-  G['CM1-problemes'] = r => C(r, [() => {
+  G['CM1-problemes'] = r => CS('CM1-problemes', r, [() => {
       const a = E(r, 12, 90), b = E(r, 5, 40), hh = a + b, s = a + hh;
       return Q(t('plusQ', { a, b }), nb(s), uniq(nb(s), [[nb(a + b), 'cm-probleme-etapes'], [nb(hh), 'cm-probleme-etapes'], [nb(2 * a), 'cm-probleme-etapes']]), t('plusE', { a, b, h:hh, s })); },
     () => {
@@ -342,7 +344,7 @@
       const a = C(r, [35, 40, 45, 50, 55]), q = E(r, 2, 6), rr = E(r, 1, a - 1), n = a * q + rr;
       return Q(t('busQ', { a, n }), nb(q + 1), uniq(nb(q + 1), [[nb(q), 'cm-reste-oublie'], [nb(q + 2), 'cm-calcul'], [nb(rr), 'cm-reste-oublie']]), t('busE', { a, n, q, r:rr, q1:q + 1 })); }])();
 
-  G['CM1-durees'] = r => C(r, [() => {
+  G['CM1-durees'] = r => CS('CM1-durees', r, [() => {
       const debut = E(r, 9, 20) * 60 + C(r, [0, 15, 30, 40, 45, 50]), d = E(r, 70, 150), f = debut + d;
       const faux100 = Math.floor(debut / 60) * 60 + Math.floor(((debut % 60) + d) / 100) * 60 + ((debut % 60) + d) % 100;
       return Q(t('finQ', { h:h(debut), d }), h(f), uniq(h(f), [[h(faux100), 'cm-base60'], [h(debut + d - 60), 'cm-base60'], [h(f + 40), 'cm-base60']]), t('finE', { d, dh:Math.floor(d / 60), dm:d % 60, h:h(debut), f:h(f) })); },
@@ -355,7 +357,7 @@
         t('dureeE', { a:h(a), b:h(b), c:h(c), x:c - a, y:duree(b - c), r:duree(d) })); }])();
 
   const UNITES = [['km', 'm', 1000], ['m', 'cm', 100], ['m', 'mm', 1000], ['cm', 'mm', 10], ['kg', 'g', 1000], ['L', 'cL', 100], ['L', 'mL', 1000]];
-  G['CM1-mesures'] = r => C(r, [() => {
+  G['CM1-mesures'] = r => CS('CM1-mesures', r, [() => {
       const [u1, u2, k] = C(r, UNITES), v = E(r, 2, 9), res = v * k;
       return Q(t('convQ', { v, u1, u2 }), nb(res), uniq(nb(res), [[nb(res / 10), 'cm-conversion'], [nb(res * 10), 'cm-conversion'], [nb(v + k), 'cm-operation']]), t('convE', { u1, u2, k:nb(k), v, r:nb(res) })); },
     () => {
@@ -367,7 +369,7 @@
 
   G['CM1-geometrie'] = geo;
 
-  G['CM1-donnees'] = r => C(r, [() => {
+  G['CM1-donnees'] = r => CS('CM1-donnees', r, [() => {
       const a = E(r, 12, 60), b = E(r, 12, 60), c = E(r, 12, 60), s = a + b + c;
       return Q(t('venteQ', { a, b, c }), nb(s), uniq(nb(s), [[nb(a + b), 'cm-donnees-lecture'], [nb(Math.max(a, b, c)), 'cm-donnees-lecture'], [nb(s + 10), 'cm-calcul']]), t('venteE', { a, b, c, s })); },
     () => {

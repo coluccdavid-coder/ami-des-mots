@@ -664,6 +664,335 @@
     [
      "CM2"
     ]
+   ],
+   [
+    "cm1-x-present-er",
+    "CM1 : le présent des verbes en -er",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-present-ir",
+    "CM1 : le présent des verbes comme finir",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-present-irr",
+    "CM1 : le présent d’être, avoir, aller, faire, dire, venir, prendre…",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-futur",
+    "CM1 : le futur",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-imparfait",
+    "CM1 : l’imparfait",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-passe-compose",
+    "CM1 : le passé composé",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-accord-sujet-verbe",
+    "CM1 : accorder le verbe avec son sujet",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-accord-adjectif",
+    "CM1 : accorder l’adjectif (genre et nombre)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-pluriels",
+    "CM1 : le pluriel des noms (-al, -eau, -eu, -ou, -ail…)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-a",
+    "CM1 : homophones a / à",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-et",
+    "CM1 : homophones et / est",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-son",
+    "CM1 : homophones son / sont",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-on",
+    "CM1 : homophones on / ont",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-ou",
+    "CM1 : homophones ou / où",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-h-ces",
+    "CM1 : homophones ces / ses / c’est",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-sujet",
+    "CM1 : trouver le sujet du verbe",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-verbe",
+    "CM1 : trouver le verbe conjugué",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-types",
+    "CM1 : les types de phrases",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-synonymes",
+    "CM1 : synonymes et contraires",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-familles",
+    "CM1 : les familles de mots",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-prefixes",
+    "CM1 : les préfixes du contraire (in-, im-, dé-, mal-…)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-x-passe-simple",
+    "CM2 : le passé simple (il, ils)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-plus-que-parfait",
+    "CM2 : le plus-que-parfait",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-conditionnel",
+    "CM2 : le conditionnel présent",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-imperatif",
+    "CM2 : l’impératif présent",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-futur-imparfait",
+    "CM2 : futur et imparfait (révision)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-present-irr",
+    "CM2 : le présent des verbes irréguliers (révision)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-passe-compose",
+    "CM2 : le passé composé (révision)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-pp-etre",
+    "CM2 : le participe passé avec être",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-pp-avoir",
+    "CM2 : le participe passé avec avoir",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-pp-cod",
+    "CM2 : avoir et le COD placé avant",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-e-ou-er",
+    "CM2 : -é ou -er ?",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-leur",
+    "CM2 : homophones leur / leurs",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-ce",
+    "CM2 : homophones ce / se",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-cest",
+    "CM2 : homophones c’est / s’est",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-la",
+    "CM2 : homophones la / là / l’a",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-quel",
+    "CM2 : homophones quel / quelle / qu’elle",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-peu",
+    "CM2 : homophones peu / peut / peux",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-h-sans",
+    "CM2 : homophones sans / s’en / cent",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-cod-coi",
+    "CM2 : COD et COI",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-complements",
+    "CM2 : les compléments circonstanciels (lieu, temps, manière)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-sujet-attribut",
+    "CM2 : le sujet et l’attribut du sujet",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-compter",
+    "CM2 : compter les propositions",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-liens",
+    "CM2 : juxtaposées, coordonnées ou subordonnées ?",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-synonymes",
+    "CM2 : synonymes et contraires",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-registres",
+    "CM2 : les niveaux de langue",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-sens",
+    "CM2 : sens propre et sens figuré",
+    [
+     "CM2"
+    ]
    ]
   ],
   "histoire": [
@@ -1084,6 +1413,104 @@
      "CM1",
      "CM2"
     ]
+   ],
+   [
+    "cm1-x-dates",
+    "CM1 : dater les grands événements",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-frise",
+    "CM1 : la frise chronologique (qu’est-ce qui vient en premier ?)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-siecles",
+    "CM1 : les siècles",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-x-dates",
+    "CM2 : dater les grands événements",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-frise",
+    "CM2 : la frise chronologique (qu’est-ce qui vient en premier ?)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-x-siecles",
+    "CM2 : les siècles",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-fleuves",
+    "CM : les fleuves de France et leurs mers",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-villes-fleuves",
+    "CM : les villes au bord des fleuves",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-montagnes",
+    "CM : les montagnes de France",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-capitales",
+    "CM : les capitales d’Europe",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-symboles",
+    "CM : les symboles de la République",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-elections",
+    "CM : qui élit qui ?",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-mandats",
+    "CM : la durée des mandats",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "svt": [
@@ -1352,6 +1779,46 @@
      "CM1",
      "CM2"
     ]
+   ],
+   [
+    "cm-x-classer-animaux",
+    "CM : classer les animaux (mammifères, oiseaux, insectes…)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-regimes",
+    "CM : que mangent les animaux ?",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-aliments",
+    "CM : les familles d’aliments",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-ordre-planetes",
+    "CM : l’ordre des planètes",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-records-planetes",
+    "CM : les records des planètes",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "physique": [
@@ -1561,6 +2028,38 @@
    [
     "cm-energie",
     "CM : l’énergie et l’électricité",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-noms-etats",
+    "CM : nommer les changements d’état",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-etats-vie",
+    "CM : les changements d’état dans la vie courante",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-renouvelables",
+    "CM : reconnaître une énergie renouvelable",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-epuisables",
+    "CM : les énergies qui s’épuisent",
     [
      "CM1",
      "CM2"
@@ -2468,6 +2967,161 @@
     "CM : be, have got, can, pluriels, possessifs, présent simple",
     [
      "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-couleurs",
+    "CM : les couleurs",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-animaux",
+    "CM : les animaux",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-famille",
+    "CM : la famille",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-corps",
+    "CM : le corps",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-ecole",
+    "CM : l’école et la classe",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-nourriture",
+    "CM : la nourriture",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-verbes",
+    "CM : les verbes d’action",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-vetements",
+    "CM2 : les vêtements",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-meteo",
+    "CM2 : la météo",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-maison",
+    "CM2 : la maison",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-adjectifs",
+    "CM2 : décrire (big, small, happy…)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-nombres",
+    "CM : les nombres en anglais",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-jours",
+    "CM : les jours de la semaine",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-mois",
+    "CM : les mois de l’année",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-be",
+    "CM : le verbe be (am, is, are)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-have",
+    "CM : have got / has got",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-can",
+    "CM : can / can’t",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-pl",
+    "CM : le pluriel des noms anglais",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-poss",
+    "CM : les possessifs (my, your, his, her…)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-pres",
+    "CM2 : le présent simple (he plays)",
+    [
      "CM2"
     ]
    ]
@@ -4571,6 +5225,30 @@
    [
     "cm-objets",
     "CM : objets techniques et programmation",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-energie-objets",
+    "CM : l’énergie qui fait fonctionner les objets",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-materiaux",
+    "CM : les familles de matériaux",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-conducteurs",
+    "CM : conducteurs et isolants",
     [
      "CM1",
      "CM2"

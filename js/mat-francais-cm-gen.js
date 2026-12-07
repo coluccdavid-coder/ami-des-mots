@@ -117,10 +117,11 @@
   };
   const T_CM1 = ['pres', 'pres', 'fut', 'imp', 'pc'], T_CM2 = ['pres', 'fut', 'imp', 'pc', 'ps', 'ps', 'pqp', 'cond', 'cond', 'imper', 'imper'];
   const TOUS_T = ['pres', 'fut', 'imp', 'pc', 'ps', 'pqp', 'cond'];
-  function genConj(r, niveau, lang){
+  function genConj(r, niveau, lang, o){
     const l = L3(lang), cm2 = niveau === 'CM2', TT = TEMPS[l];
+    const LV = o && o.groupe ? VERBES.filter(v => groupe(v) === o.groupe) : VERBES;
     for(let essai = 0; essai < 40; essai++){
-      const t = pick(r, cm2 ? T_CM2 : T_CM1), v = pick(r, VERBES);
+      const t = pick(r, o && o.temps ? o.temps : cm2 ? T_CM2 : T_CM1), v = pick(r, LV);
       const etre = (t === 'pc' || t === 'pqp') && ETRE.has(v);
       const pers = t === 'imper' ? [1, 3, 4] : (t === 'ps' || etre) ? [2, 5] : [0, 1, 2, 3, 4, 5];
       const p = pick(r, pers), f = forme(v, t, p); if(!f) continue;
@@ -196,8 +197,8 @@
       adjR:(nom, g, n, b) => 'El adjetivo concuerda en género y número con el sustantivo al que acompaña: ' + G(nom) + ' es ' + (g === 'f' ? 'femenino' : 'masculino') + ' ' + (n ? 'plural' : 'singular') + ', así que ' + b + '.',
       pl:(d, s) => '¿Cuál es el plural de « ' + d + ' ' + s + ' »?' }
   };
-  function genAccords(r, niveau, lang){
-    const l = L3(lang), A = ACC[l], x = r();
+  function genAccords(r, niveau, lang, o){
+    const l = L3(lang), A = ACC[l], x = (o && o.type in { sv:.1, adj:.5, pl:.9 } ? { sv:.1, adj:.5, pl:.9 }[o.type] : r());
     if(x < .4){
       const [s, n] = pick(r, SUJETS), [v, c] = pick(r, VSUJ), bon = G(forme(v, 'pres', n ? 5 : 2));
       return Qg(l, A.sv(v, s, c), bon, melange(r, [[G(forme(v, 'pres', n ? 2 : 5)), n ? A.vPl : A.vSg], [G(forme(v, 'pres', 1)), A.vTu], [G(forme(v, 'pres', 4)), A.vVous]]), A.svR(s, n, bon));
@@ -285,8 +286,8 @@
       'peu':'se puede decir « pas beaucoup » en su lugar.', 'peut':'es el verbo « pouvoir » con « il », « elle » u « on »: se puede decir « pouvait ».', 'peux':'es el verbo « pouvoir » con « je » o « tu ».',
       'sans':'significa lo contrario de « avec ».', 's’en':'se puede decir « m’en » en su lugar (« je m’en vais »).', 'cent':'es el número 100.' }
   };
-  function genHomo(r, niveau, lang){
-    const l = L3(lang), fam = H[pick(r, niveau === 'CM2' ? H_CM2 : H_CM1)], [phrase, rep] = pick(r, fam.s), bon = G(rep), A = AST[l];
+  function genHomo(r, niveau, lang, o){
+    const l = L3(lang), fam = H[o && o.fam ? o.fam : pick(r, niveau === 'CM2' ? H_CM2 : H_CM1)], [phrase, rep] = pick(r, fam.s), bon = G(rep), A = AST[l];
     const faux = fam.o.filter(o => o !== rep).map(o => [G(o), l === 'fr' ? 'Ta réponse a choisi ' + G(o) + ', mais l’astuce mène à ' + bon + ' : ' + A[rep] + ' 🔁' : l === 'en' ? 'Your answer chose ' + G(o) + ', but the trick leads to ' + bon + ': ' + A[rep] + ' 🔁' : 'Tu respuesta eligió ' + G(o) + ', pero el truco lleva a ' + bon + ': ' + A[rep] + ' 🔁']);
     const en = l === 'fr' ? 'Complète avec le bon homophone : « ' + phrase + ' »' : l === 'en' ? 'Fill in the right homophone: « ' + phrase + ' »' : 'Completa con el homófono correcto: « ' + phrase + ' »';
     const ast = A[rep];
@@ -363,8 +364,8 @@
       type:ph => '¿De qué tipo es la oración « ' + ph + ' »?', t:{ dec:'una oración enunciativa', int:'una oración interrogativa', exc:'una oración exclamativa', imp:'una oración imperativa' },
       td:{ dec:'una oración enunciativa da una información y termina en punto.', int:'una oración interrogativa hace una pregunta y termina en « ? ».', exc:'una oración exclamativa expresa una emoción y termina en « ! ».', imp:'una oración imperativa da una orden o un consejo, a menudo sin sujeto escrito.' } }
   };
-  function genPhrase(r, niveau, lang){
-    const l = L3(lang), P = PH[l], x = r();
+  function genPhrase(r, niveau, lang, o){
+    const l = L3(lang), P = PH[l], x = (o && o.type in { suj:.1, verbe:.5, type:.9 } ? { suj:.1, verbe:.5, type:.9 }[o.type] : r());
     if(x < .45){ const [g, s, v] = pick(r, GROUPES), ph = phraseDe(g, s), inv = s > v;
       const faux = g.filter((_, i) => i !== s && i !== v).map(z => [G(z), inv ? P.vInv : P.vSuj]).concat([[G(g[v]), P.vSuj]]);
       return Qg(l, P.suj(ph, g[v]), G(g[s]), melange(r, faux), P.rSuj(g[s], g[v])); }
@@ -397,8 +398,9 @@
       q:(ph, g) => 'En « ' + ph + ' », ¿qué función tiene ' + G(g) + '?', non:(x, d) => 'No es ' + x + ': ' + d + ' 🔍', ici:(g, x, d) => 'Aquí, ' + G(g) + ' es ' + x + ': ' + d }
   };
   const phraseF = gs => { let t = ''; gs.forEach(([g, f], i) => { t += (i ? ' ' : '') + g + (i === 0 && /^CC/.test(f) ? ',' : ''); }); return t.charAt(0).toUpperCase() + t.slice(1) + '.'; };
-  function genFonctions(r, niveau, lang){
-    const l = L3(lang), F = FN[l], gs = pick(r, FONCT), ph = phraseF(gs), [g, f] = pick(r, gs.filter(x => x[1] !== 'V'));
+  function genFonctions(r, niveau, lang, o){
+    const garde = x => x[1] !== 'V' && (!o || !o.f || o.f.includes(x[1]));
+    const l = L3(lang), F = FN[l], gs = pick(r, FONCT.filter(z => z.some(garde))), ph = phraseF(gs), [g, f] = pick(r, gs.filter(garde));
     const autres = melange(r, Object.keys(F.n).filter(k => k !== f)).slice(0, 3);
     return Qg(l, F.q(ph, g), F.n[f], autres.map(k => [F.n[k], F.non(F.n[k], F.d[k])]), F.ici(g, F.n[f], F.d[f]));
   }
@@ -423,9 +425,9 @@
       lien:ph => '¿Cómo se unen las proposiciones en « ' + ph + ' »?', k:{ jux:'están yuxtapuestas', coord:'están coordinadas', sub:'una principal y una subordinada', simple:'solo hay una proposición' },
       kd:{ jux:'las proposiciones yuxtapuestas se separan con una coma, un punto y coma o dos puntos.', coord:'las proposiciones coordinadas se unen con « mais », « ou », « et », « donc », « or », « ni », « car ».', sub:'una subordinada empieza por una palabra subordinante (« que », « qui », « quand », « si », « où », « parce que »…) y depende de la principal.', simple:'una oración simple solo tiene un verbo conjugado.' } }
   };
-  function genComplexe(r, niveau, lang){
-    const l = L3(lang), P = PC[l], [ph, k, t] = pick(r, PROPS);
-    if(t === 'simple' || r() < .45) return Qg(l, P.nb(ph), P.n(k), melange(r, [1, 2, 3, 4].filter(x => x !== k).map(x => [P.n(x), P.vNb])), P.rNb(k));
+  function genComplexe(r, niveau, lang, o){
+    const l = L3(lang), P = PC[l], [ph, k, t] = pick(r, o && o.type === 'lien' ? PROPS.filter(z => z[2] !== 'simple') : PROPS);
+    if(!(o && o.type === 'lien') && (t === 'simple' || (o && o.type === 'nb') || r() < .45)) return Qg(l, P.nb(ph), P.n(k), melange(r, [1, 2, 3, 4].filter(x => x !== k).map(x => [P.n(x), P.vNb])), P.rNb(k));
     const non = l === 'fr' ? 'Non : ' : l === 'en' ? 'No: ' : 'No: ';
     return Qg(l, P.lien(ph), P.k[t], melange(r, ['jux', 'coord', 'sub', 'simple'].filter(x => x !== t).map(x => [P.k[x], non + P.kd[x] + ' 🔗'])), P.kd[t].charAt(0).toUpperCase() + P.kd[t].slice(1));
   }
@@ -477,15 +479,15 @@
     if(r() < .5) return Qg(l, V.syn(w), G(s), melange(r, [[G(a), V.vAnt]].concat(autres.map(x => [G(x[1]), V.vRien]))), V.rSyn(w, s, a));
     return Qg(l, V.ant(w), G(a), melange(r, [[G(s), V.vSyn]].concat(autres.map(x => [G(x[2]), V.vRien]))), V.rSyn(w, s, a));
   }
-  function genVocab(r, niveau, lang){
-    const l = L3(lang), V = VO[l], x = r();
+  function genVocab(r, niveau, lang, o){
+    const l = L3(lang), V = VO[l], x = (o && o.type in { syn:.1, fam:.6, pre:.9 } ? { syn:.1, fam:.6, pre:.9 }[o.type] : r());
     if(x < .5) return synAnt(r, l, SYN1);
     if(x < .78){ const [w, f, intrus] = pick(r, FAM); return Qg(l, V.fam(w), G(f), melange(r, intrus.map(i => [G(i), V.vFam])), V.rFam(w, f)); }
     const [w, p] = pick(r, PREF), autres = melange(r, ['im', 'in', 'il', 'ir', 'mal', 'dé', 'mé', 're'].filter(y => y !== p)).slice(0, 3);
     return Qg(l, V.pre(w), G(p + '-'), autres.map(y => [G(y + '-'), V.vPre]), V.rPre(w, p));
   }
-  function genLexique(r, niveau, lang){
-    const l = L3(lang), V = VO[l], x = r();
+  function genLexique(r, niveau, lang, o){
+    const l = L3(lang), V = VO[l], x = (o && o.type in { syn:.1, reg:.5, sens:.9 } ? { syn:.1, reg:.5, sens:.9 }[o.type] : r());
     if(x < .45) return synAnt(r, l, SYN2);
     if(x < .7){ const t = pick(r, REG), k = Math.floor(r() * 3); return Qg(l, V.reg(t[k]), V.r[k], [0, 1, 2].filter(i => i !== k).map(i => [V.r[i], V.vReg]), V.rReg(t)); }
     const [ph, w, fig] = pick(r, SENS); return Qg(l, V.sens(ph, w), V.s[fig], [[V.s[1 - fig], V.vSens[fig]]], V.rSens);
@@ -524,8 +526,8 @@
       vE:'Con « être », mira el sujeto: su género y su número deciden. 👀', vA:'Con « avoir », el participio no concuerda con el sujeto. 🙅', vInf:'Es el infinitivo: después de « avoir » o « être », va el participio. ✍️', vC:'El complemento « que » va delante: busca el sustantivo al que sustituye. 🔙',
       vER0:'Sustituye por « vendu »: ¿funciona? Entonces es el participio en -é. 🔁', vER1:'Sustituye por « vendre »: ¿funciona? Entonces es el infinitivo en -er. 🔁', vEz:'La terminación -ez va con « vous ». 🙋' }
   };
-  function genParticipe(r, niveau, lang){
-    const l = L3(lang), P = PA[l], x = r();
+  function genParticipe(r, niveau, lang, o){
+    const l = L3(lang), P = PA[l], x = (o && o.type in { etre:.1, avoir:.4, cod:.6, er:.9 } ? { etre:.1, avoir:.4, cod:.6, er:.9 }[o.type] : r());
     if(x < .3){ const [s, g, n] = pick(r, SUJ_E), [v, ms] = pick(r, PP_E), fo = formesPP(ms), k = (n ? 2 : 0) + (g === 'f' ? 1 : 0), bon = G(fo[k]);
       return Qg(l, P.etre(s, n ? 'sont' : 'est', v), bon, melange(r, fo.filter((_, i) => i !== k).map(f => [G(f), P.vE]).concat([[G(v), P.vInf]])), P.rE(s, g, n, bon)); }
     if(x < .5){ const [s, , n] = pick(r, SUJ_E.filter(y => y[2])), [v, ms, c] = pick(r, PP_A), fo = formesPP(ms), bon = G(ms);
@@ -549,4 +551,6 @@
   }
   // Pour les tests et les fiches : le conjugueur est réutilisable.
   window.AMI_CONJ_CM = { forme, VERBES, participe };
+  // v13.19 : les générateurs, réglables, servent aussi aux chapitres ciblés (js/mat-cm-chapitres.js).
+  window.AMI_GEN_CM = Object.assign(window.AMI_GEN_CM || {}, { conj:genConj, accords:genAccords, homo:genHomo, nature:genNature, phrase:genPhrase, fonctions:genFonctions, complexe:genComplexe, vocab:genVocab, lexique:genLexique, participe:genParticipe });
 })();

@@ -61,8 +61,8 @@
       'Data chiave: {e} → {y}. Per trovare il secolo si prendono le centinaia e si aggiunge 1: 1515 → XVI secolo (un anno tondo come il 1800 appartiene ancora al XVIII secolo).',
       'Data importante: {e} → {y}. Para encontrar o século, tomam-se as centenas e soma-se 1: 1515 → século XVI (um ano redondo como 1800 ainda pertence ao século XVIII).']
   };
-  function genHistoire(r, niveau, lang){
-    const l = langue(lang), k = ix(l), cm = niveau === 'CM2' ? 2 : 1, pool = EV.filter(e => e[7] === cm), x = r();
+  function genHistoire(r, niveau, lang, o){
+    const l = langue(lang), k = ix(l), cm = niveau === 'CM2' ? 2 : 1, pool = EV.filter(e => e[7] === cm), x = o && o.type ? { date:.1, premier:.5, siecle:.9 }[o.type] : r();
     if(x < .4){ const e = pick(r, pool), autres = melange(r, EV.filter(z => z !== e).sort((a, b) => Math.abs(a[6] - e[6]) - Math.abs(b[6] - e[6])).slice(0, 5)).slice(0, 3);
       return Qg(l, remplir(HX.date[k], { e:e[k] }), annee(e[6], k), autres.map(z => [annee(z[6], k), remplir(HX.autre[k], { y:annee(z[6], k), e:z[k] })]), remplir(HX.regleD[k], { e:l === 'fr' ? e[k] : maj(e[k]), y:annee(e[6], k) })); }
     if(x < .75){ const choix = melange(r, pool).slice(0, 4).sort((a, b) => a[6] - b[6]);
@@ -129,8 +129,8 @@
       'La capital {p} es {c}. Francia limita con Bélgica, Luxemburgo, Alemania, Suiza, Italia, Mónaco, España y Andorra.', 'Die Hauptstadt {p} ist {c}. Frankreich grenzt an Belgien, Luxemburg, Deutschland, die Schweiz, Italien, Monaco, Spanien und Andorra.',
       'La capitale {p} è {c}. La Francia confina con Belgio, Lussemburgo, Germania, Svizzera, Italia, Monaco, Spagna e Andorra.', 'A capital {p} é {c}. A França faz fronteira com a Bélgica, o Luxemburgo, a Alemanha, a Suíça, a Itália, o Mónaco, a Espanha e Andorra.']
   };
-  function genGeo(r, niveau, lang){
-    const l = langue(lang), k = ix(l), x = r();
+  function genGeo(r, niveau, lang, o){
+    const l = langue(lang), k = ix(l), x = o && o.type ? { mer:.1, ville:.3, massif:.55, capitale:.9 }[o.type] : r();
     if(x < .2){ const f = pick(r, Object.keys(FLEUVES)), [nom, mer] = FLEUVES[f]; return Qg(l, remplir(GX.mer[k], { f:nom[k] }), maj(MERS[mer][k]), Object.keys(MERS).filter(m => m !== mer).map(m => [maj(MERS[m][k]), remplir(GX.pasMer[k], { m:maj(MERS[m][k]) })]), GX.regleF[k]); }
     if(x < .45){ const [v, f] = pick(r, VILLES); return Qg(l, remplir(GX.ville[k], { v:v[k] }), maj(FLEUVES[f][0][k]), melange(r, Object.keys(FLEUVES).filter(g => g !== f)).slice(0, 3).map(g => [maj(FLEUVES[g][0][k]), remplir(GX.pasVille[k], { f:maj(FLEUVES[g][0][k]) })]), remplir(GX.regleV[k], { v:v[k], f:FLEUVES[f][0][k] })); }
     if(x < .65){ const [m, q] = pick(r, MQ); return Qg(l, q[k], maj(MASSIFS[m][k]), melange(r, Object.keys(MASSIFS).filter(z => z !== m)).slice(0, 3).map(z => [maj(MASSIFS[z][k]), GX.pasMassif[k]]), GX.regleM[k]); }
@@ -187,9 +187,9 @@
     ici:['{a} : {f}. Les {f}, {d}. Un repas équilibré associe plusieurs familles d’aliments.', '{a}: {f}. {F}: {d}. A balanced meal combines several food groups.', '{a}: {f}. {F}: {d}. Una comida equilibrada combina varios grupos de alimentos.', '{a}: {f}. {F}: {d}. Eine ausgewogene Mahlzeit verbindet mehrere Lebensmittelgruppen.', '{a}: {f}. {F}: {d}. Un pasto equilibrato combina più gruppi di alimenti.', '{a}: {f}. {F}: {d}. Uma refeição equilibrada combina vários grupos de alimentos.']
   };
   const G = s => '« ' + s + ' »';
-  function genVivant(r, niveau, lang){
-    const l = langue(lang), k = ix(l), a = pick(r, ANIMAUX);
-    if(a[7] && r() < .4){ const reg = a[7]; return Qg(l, remplir(SX.regime[k], { a:G(a[k]) }), REGIMES[reg][k], Object.keys(REGIMES).filter(z => z !== reg).map(z => [REGIMES[z][k], remplir(SX.pas[k], { d:RD[z][k] })]), remplir(SX.ici[k], { a:maj(a[k]), g:REGIMES[reg][k], d:RD[reg][k] })); }
+  function genVivant(r, niveau, lang, o){
+    const l = langue(lang), k = ix(l), a = pick(r, o && o.type === 'regime' ? ANIMAUX.filter(z => z[7]) : ANIMAUX);
+    if(a[7] && (o && o.type ? o.type === 'regime' : r() < .4)){ const reg = a[7]; return Qg(l, remplir(SX.regime[k], { a:G(a[k]) }), REGIMES[reg][k], Object.keys(REGIMES).filter(z => z !== reg).map(z => [REGIMES[z][k], remplir(SX.pas[k], { d:RD[z][k] })]), remplir(SX.ici[k], { a:maj(a[k]), g:REGIMES[reg][k], d:RD[reg][k] })); }
     const g = a[6], autres = melange(r, Object.keys(GROUPES).filter(z => z !== g)).slice(0, 3);
     return Qg(l, remplir(SX.groupe[k], { a:G(a[k]) }), GROUPES[g][k], autres.map(z => [GROUPES[z][k], remplir(SX.pas[k], { d:GD[z][k] })]), remplir(SX.ici[k], { a:maj(a[k]), g:GROUPES[g][k], d:GD[g][k] }));
   }
@@ -215,9 +215,9 @@
       'Los ocho planetas, del Sol hacia fuera: {l}. Los cuatro primeros son rocosos; los cuatro últimos son gigantes gaseosos o helados.', 'Die acht Planeten von der Sonne nach außen: {l}. Die ersten vier sind Gesteinsplaneten, die letzten vier Gas- oder Eisriesen.',
       'Gli otto pianeti, dal Sole verso l’esterno: {l}. I primi quattro sono rocciosi, gli ultimi quattro giganti gassosi o ghiacciati.', 'Os oito planetas, do Sol para fora: {l}. Os quatro primeiros são rochosos; os quatro últimos são gigantes gasosos ou gelados.']
   };
-  function genTerre(r, niveau, lang){
+  function genTerre(r, niveau, lang, o){
     const l = langue(lang), k = ix(l), reg = remplir(PX.regle[k], { l:PLANETES.map(p => p[k]).join(', ') });
-    if(r() < .5){ const i = Math.floor(r() * 8), autres = melange(r, [0, 1, 2, 3, 4, 5, 6, 7].filter(j => j !== i)).slice(0, 3);
+    if(o && o.type ? o.type === 'rang' : r() < .5){ const i = Math.floor(r() * 8), autres = melange(r, [0, 1, 2, 3, 4, 5, 6, 7].filter(j => j !== i)).slice(0, 3);
       return Qg(l, remplir(PX.rang[k], { n:i + 1 }), maj(PLANETES[i][k]), autres.map(j => [maj(PLANETES[j][k]), remplir(PX.place[k], { p:maj(PLANETES[j][k]), n:j + 1 })]), reg); }
     const [i, q] = pick(r, PFAITS), autres = melange(r, [0, 1, 2, 3, 4, 5, 6, 7].filter(j => j !== i)).slice(0, 3);
     return Qg(l, q[k], maj(PLANETES[i][k]), autres.map(j => [maj(PLANETES[j][k]), remplir(PX.pasFait[k], { p:PLANETES[j][k] })]), reg);
@@ -262,17 +262,18 @@
       'Uma energia renovável vem de uma fonte que se renova depressa (sol, vento, água, madeira, calor da Terra). O petróleo, o carvão, o gás e o urânio são reservas limitadas: não são renováveis.']
   };
   const chgtDe = c => [c[0], c[1]];
-  function genMatiere(r, niveau, lang){
+  function genMatiere(r, niveau, lang, o){
     const l = langue(lang), k = ix(l), faux = c => Object.keys(CHGT).filter(z => z !== c).map(z => [maj(CHGT[z][k]), remplir(MX.pasChgt[k], { c:CHGT[z][k], a:ETATS[chgtDe(z)[0]][k], b:ETATS[chgtDe(z)[1]][k] })]);
-    if(r() < .5){ const c = pick(r, Object.keys(CHGT)), [a, b] = chgtDe(c); return Qg(l, remplir(MX.chgt[k], { a:ETATS[a][k], b:ETATS[b][k] }), maj(CHGT[c][k]), faux(c), MX.regle[k]); }
+    if(o && o.type ? o.type === 'nom' : r() < .5){ const c = pick(r, Object.keys(CHGT)), [a, b] = chgtDe(c); return Qg(l, remplir(MX.chgt[k], { a:ETATS[a][k], b:ETATS[b][k] }), maj(CHGT[c][k]), faux(c), MX.regle[k]); }
     const e = pick(r, EXEMPLES); return Qg(l, remplir(MX.ex[k], { e:e[k] }), maj(CHGT[e[6]][k]), faux(e[6]), MX.regle[k]);
   }
-  function genEnergie(r, niveau, lang){
-    const l = langue(lang), k = ix(l), renouv = r() < .5, bons = ENERGIES.filter(e => e[6] === (renouv ? 1 : 0)), mauvais = ENERGIES.filter(e => e[6] !== (renouv ? 1 : 0));
+  function genEnergie(r, niveau, lang, o){
+    const l = langue(lang), k = ix(l), renouv = o && o.type ? o.type === 'renouv' : r() < .5, bons = ENERGIES.filter(e => e[6] === (renouv ? 1 : 0)), mauvais = ENERGIES.filter(e => e[6] !== (renouv ? 1 : 0));
     const b = pick(r, bons), f = melange(r, mauvais).slice(0, 3);
     return Qg(l, renouv ? MX.renouv[k] : MX.nonRenouv[k], maj(b[k]), f.map(e => [maj(e[k]), renouv ? MX.vN[k] : MX.vR[k]]), MX.regleE[k]);
   }
 
+  window.AMI_GEN_CM = Object.assign(window.AMI_GEN_CM || {}, { histoire:genHistoire, geo:genGeo, vivant:genVivant, corps:genCorps, terre:genTerre, matiere:genMatiere, energie:genEnergie });
   // ═════════════════ Branchement ═════════════════
   const BR = [['histoire', 'cm1-histoire', genHistoire], ['histoire', 'cm2-histoire', genHistoire], ['histoire', 'cm-geo', genGeo], ['svt', 'cm-vivant', genVivant], ['svt', 'cm-corps', genCorps], ['svt', 'cm-terre', genTerre],
     ['physique', 'cm-matiere', genMatiere], ['physique', 'cm-energie', genEnergie]];

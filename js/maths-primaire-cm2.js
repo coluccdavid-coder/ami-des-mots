@@ -6,6 +6,7 @@
   'use strict';
   const M = window.MATHS; if(!M || !M.ajouter || !M.primaire || !M.PROGRAMME.niveaux.CM2) return;
   const { Q, E, C, nb } = M.outils;
+  const CS = M.choixCM;
   const { uniq, h, duree, T6, L6, err } = M.primaire;
   const LG = () => Math.max(0, ['fr', 'en', 'es', 'de', 'it', 'pt'].indexOf(M.outils.LANGUE()));
   const t = M.tx({
@@ -146,7 +147,7 @@
   const sep = () => M.outils.LANGUE() === 'en' ? '.' : ',';
   const eu = x => (Math.round(x * 100) / 100).toFixed(2).replace('.', sep());
   const G = {};
-  G['CM2-grands-nombres'] = r => C(r, [() => {
+  G['CM2-grands-nombres'] = r => CS('CM2-grands-nombres', r, [() => {
       const n = E(r, 10, 999) * 1000000 + E(r, 0, 999999), c = Math.floor(n / 1e6) % 10;
       return Q(t('millionQ', { n:nb(n) }), String(c), uniq(c, [[Math.floor(n / 1e5) % 10, 'cm-rang'], [Math.floor(n / 1e7) % 10, 'cm-rang'], [Math.floor(n / 1e3) % 10, 'cm-rang']]), t('millionE', { n:nb(n), c })); },
     () => {
@@ -156,7 +157,7 @@
       const n = E(r, 100000, 9999999), x = Math.floor(n / 1000);
       return Q(t('combienM', { n:nb(n) }), nb(x), uniq(nb(x), [[nb(x % 10), 'cm-nombre-de'], [nb(Math.floor(n / 100)), 'cm-nombre-de'], [nb(Math.floor(n / 1e6)), 'cm-nombre-de']]), t('combienME', { n:nb(n), r:nb(x) })); }])();
 
-  G['CM2-decimaux'] = r => C(r, [() => {
+  G['CM2-decimaux'] = r => CS('CM2-decimaux', r, [() => {
       const a = E(r, 1001, 29999), v = a / 1000;
       return Q(t('milQ', { a }), nb(v), uniq(nb(v), [[nb(v * 10), 'cm-virgule'], [nb(v / 10), 'cm-virgule'], [nb(Math.floor(v)) + sep() + String(a % 1000).replace(/0+$/, ''), 'cm-virgule']]), t('milE', { a, r:nb(v) })); },
     () => {
@@ -170,7 +171,7 @@
     const da = (String(a).split('.')[1] || '').length, db = (String(b).split('.')[1] || '').length;
     if(da === db) return o === '+' ? a + b + 1 : a - b - 1;
     const k = 10 ** Math.abs(da - db); return da > db ? (o === '+' ? a + b / k : a - b / k) : (o === '+' ? a / k + b : a / k - b); };
-  G['CM2-calcul-decimaux'] = r => C(r, [() => {
+  G['CM2-calcul-decimaux'] = r => CS('CM2-calcul-decimaux', r, [() => {
       const a = E(r, 11, 999) / 10, b = E(r, 101, 999) / 100, s = Math.round((a + b) * 100) / 100;
       return Q(t('calcQ', { a:nb(a), o:'+', b:nb(b) }), nb(s), uniq(nb(s), [[nb(Math.round(alignFaux(a, b, '+') * 1000) / 1000), 'cm-alignement'], [nb(s + 1), 'cm-retenue'], [nb(Math.round((s - 0.1) * 100) / 100), 'cm-retenue']]), t('alignE', { a:nb(a), o:'+', b:nb(b), r:nb(s) })); },
     () => {
@@ -183,7 +184,7 @@
       const a = E(r, 101, 9999) / 100, z = E(r, 1, 3), k = 10 ** z, res = Math.round(a * k * 1000) / 1000;
       return Q(t('calcQ', { a:nb(a), o:'×', b:nb(k) }), nb(res), uniq(nb(res), [[nb(a) + '0'.repeat(z), 'cm-zeros'], [nb(Math.round(a * k / 10 * 1000) / 1000), 'cm-zeros'], [nb(Math.round(a * k * 10 * 1000) / 1000), 'cm-zeros']]), t('dix', { a:nb(a), k:nb(k), z, r:nb(res) })); }])();
 
-  G['CM2-division'] = r => C(r, [() => {
+  G['CM2-division'] = r => CS('CM2-division', r, [() => {
       const d = E(r, 12, 45), q = E(r, 11, 99), rr = E(r, 1, d - 1), n = d * q + rr, qr = (a, b) => t('qr', { q:nb(a), r:nb(b) });
       return Q(t('div2Q', { n:nb(n), d }), qr(q, rr), uniq(qr(q, rr), [[qr(q - 1, rr + d), 'cm-reste-grand'], [qr(q + 1, 0), 'cm-reste-oublie'], [qr(q, d - rr), 'cm-reste-grand']]), t('div2E', { d, q:nb(q), p:nb(d * q), n:nb(n), r:rr })); },
     () => {
@@ -193,7 +194,7 @@
       const n = C(r, [4, 5, 8, 10]), u = E(r, 3, 24) / 2 + C(r, [0, 0.25]), p = Math.round(n * u * 100) / 100;
       return Q(t('prixQ', { n, p:eu(p) }), eu(u) + ' €', uniq(eu(u) + ' €', [[eu(p * n) + ' €', 'cm-operation'], [eu(p - n) + ' €', 'cm-operation'], [eu(Math.floor(u)) + ' €', 'cm-calcul']]), t('prixE', { n, p:eu(p), r:eu(u) })); }])();
 
-  G['CM2-fractions'] = r => C(r, [() => {
+  G['CM2-fractions'] = r => CS('CM2-fractions', r, [() => {
       const b = C(r, [3, 4, 5, 6, 8, 10]), a = E(r, 1, b - 1), u = E(r, 2, 15), n = b * u;
       return Q(t('fqQ', { a, b, n }), nb(a * u), uniq(nb(a * u), [[nb(u), 'cm-fraction-quantite'], [nb(n * a), 'cm-fraction-quantite'], [nb(n - a), 'cm-fraction-quantite']]), t('fqE', { a, b, n, u, r:nb(a * u) })); },
     () => {
@@ -206,7 +207,7 @@
       const d = E(r, 4, 12), a = E(r, 1, d - 1); let b; do{ b = E(r, 1, d + 3); }while(b === a); const g = (a > b ? a : b) + '/' + d;
       return Q(t('fcQ', { a, b, d }), g, [[(a > b ? b : a) + '/' + d, 'cm-fraction-unite']], t('fcE', { g })); }])();
 
-  G['CM2-proportionnalite'] = r => C(r, [() => {
+  G['CM2-proportionnalite'] = r => CS('CM2-proportionnalite', r, [() => {
       const a = C(r, [2, 4, 5, 6]), u = C(r, [25, 30, 40, 50, 60]), x = a * u, b = a + C(r, [1, 2, 3, 4]) * (a === 2 ? 1 : 1);
       return Q(t('recQ', { a, x, b }), nb(b * u) + ' g', uniq(nb(b * u) + ' g', [[nb(x + (b - a)) + ' g', 'cm-proportion-additif'], [nb(x + b) + ' g', 'cm-proportion-additif'], [nb(x * b) + ' g', 'cm-operation']]), t('recE', { a, x, u, b, r:nb(b * u) })); },
     () => {
@@ -216,7 +217,7 @@
       const d = E(r, 12, 25), hh = E(r, 2, 5);
       return Q(t('vitQ', { d, h:hh }), nb(d * hh) + ' km', uniq(nb(d * hh) + ' km', [[nb(d + hh) + ' km', 'cm-proportion-additif'], [nb(d * (hh + 1)) + ' km', 'cm-table'], [nb(d) + ' km', 'cm-operation']]), t('vitE', { d, h:hh, r:nb(d * hh) })); }])();
 
-  G['CM2-durees'] = r => C(r, [() => {
+  G['CM2-durees'] = r => CS('CM2-durees', r, [() => {
       const m = E(r, 2, 15), s = E(r, 5, 55), x = m * 60;
       return Q(t('secQ', { m, s }), nb(x + s) + ' s', uniq(nb(x + s) + ' s', [[nb(m * 100 + s) + ' s', 'cm-base60'], [nb(m + s) + ' s', 'cm-base60'], [nb(x) + ' s', 'cm-base60']]), t('secE', { m, s, x, r:nb(x + s) })); },
     () => {
@@ -226,7 +227,7 @@
       const a = E(r, 55, 99), b = E(r, 30, 90), s = a + b, m = Math.floor(s / 60), rr = s % 60, f = (mm, ss) => mm + ' min ' + String(ss).padStart(2, '0') + ' s';
       return Q(t('courseQ', { a, b }), f(m, rr), uniq(f(m, rr), [[f(Math.floor(s / 100), s % 100), 'cm-base60'], [f(m + 1, rr), 'cm-calcul'], [f(m, (rr + 40) % 60), 'cm-base60']]), t('courseE', { a, b, s, m, r:rr })); }])();
 
-  G['CM2-aires'] = r => C(r, [() => {
+  G['CM2-aires'] = r => CS('CM2-aires', r, [() => {
       const L = E(r, 4, 15), l = E(r, 2, L - 1);
       return Q(t('aireRQ', { L, l }), (L * l) + ' cm²', uniq((L * l) + ' cm²', [[2 * (L + l) + ' cm²', 'cm-perimetre-aire'], [(L + l) + ' cm²', 'cm-perimetre-aire'], [(L * l) + ' cm', 'cm-unite-aire']]), t('aireRE', { L, l, a:L * l, p:2 * (L + l) })); },
     () => {
@@ -237,7 +238,7 @@
       return Q(t('aireLQ', { a, b, c, d }), (x + y) + ' m²', uniq((x + y) + ' m²', [[(a + c) * (b + d) + ' m²', 'cm-aire-decoupage'], [2 * (a + b + c + d) + ' m²', 'cm-perimetre-aire'], [(x * y) + ' m²', 'cm-aire-decoupage']]), t('aireLE', { a, b, c, d, x, y, r:x + y })); }])();
 
   const UNI = [['km', 'm', 1000], ['m', 'cm', 100], ['kg', 'g', 1000], ['L', 'cL', 100], ['t', 'kg', 1000]];
-  G['CM2-mesures'] = r => C(r, [() => {
+  G['CM2-mesures'] = r => CS('CM2-mesures', r, [() => {
       const [u1, u2, k] = C(r, UNI), v = E(r, 11, 99) / 10, res = Math.round(v * k * 1000) / 1000;
       return Q(t('convQ', { v:nb(v), u1, u2 }), nb(res), uniq(nb(res), [[nb(res / 10), 'cm-conversion'], [nb(res * 10), 'cm-conversion'], [nb(v) + '0', 'cm-zeros']]), t('convE', { v:nb(v), u1, u2, k:nb(k), r:nb(res) })); },
     () => {
@@ -245,7 +246,7 @@
       return Q(t('convQ', { v:nb(v), u1, u2 }), nb(res), uniq(nb(res), [[nb(v * k), 'cm-conversion'], [nb(res * 10), 'cm-conversion'], [nb(res / 10), 'cm-conversion']]), t('convInvE', { v:nb(v), u1, u2, k:nb(k), r:nb(res) })); }])();
 
   const FIG = [['carre', 4], ['rect', 2], ['equi', 3], ['iso', 1], ['losange', 2]];
-  G['CM2-angles'] = r => C(r, [() => {
+  G['CM2-angles'] = r => CS('CM2-angles', r, [() => {
       const x = C(r, [E(r, 15, 85), 90, E(r, 95, 170)]), c = x < 90 ? 'aigu' : x === 90 ? 'droit' : 'obtus';
       return Q(t('angleQ', { x }), t(c), ['aigu', 'droit', 'obtus'].filter(k => k !== c).map(k => [t(k), 'cm-angle']), t('angleE', { x, c:t(c) })); },
     () => {
@@ -253,7 +254,7 @@
       return Q(t('axesQ', { f:t(f) }), String(n), uniq(n, [[n === 4 ? 2 : 4, 'cm-symetrie'], [n === 2 ? 0 : 2, 'cm-symetrie'], [n + 1, 'cm-symetrie']]), t('axesE', { f:t(f), n })); },
     r2 => M.primaire.geo(r)])();
 
-  G['CM2-probabilites'] = r => C(r, [() => {
+  G['CM2-probabilites'] = r => CS('CM2-probabilites', r, [() => {
       const rr = E(r, 2, 9), b = E(r, 2, 9);
       return Q(t('urneQ', { r:rr, b }), t('imp'), [[t('poss'), 'cm-probabilite'], [t('cert'), 'cm-probabilite']], t('urneE')); },
     () => {
@@ -263,7 +264,7 @@
       const pair = r() < 0.4, x = pair ? t('pair') : String(E(r, 1, 6)), k = pair ? 3 : 1, c = pair ? t('chances', { k:3, n:6 }) : t('chance', { n:6 });
       return Q(t('deQ', { x }), c, uniq(c, [[t('chance', { n:pair ? 2 : 1 }), 'cm-probabilite'], [t('chance', { n:pair ? 3 : 2 }), 'cm-probabilite'], [t('chances', { k:6, n:6 }), 'cm-probabilite']]), t('deE', { x, k, c })); }])();
 
-  G['CM2-algebre'] = r => C(r, [() => {
+  G['CM2-algebre'] = r => CS('CM2-algebre', r, [() => {
       const plus = r() < 0.5, a = E(r, 12, 250), x = E(r, 15, 400), b = plus ? x + a : x * C(r, [2, 3, 4, 5]), aa = plus ? a : b / x;
       const o = plus ? '+' : '×', oi = plus ? '−' : '÷', res = x;
       return Q(t('cacheQ', { o, a:nb(aa), b:nb(b) }), nb(res), uniq(nb(res), [[nb(plus ? b + aa : b * aa), 'cm-nombre-cache'], [nb(plus ? res + 10 : res + aa), 'cm-calcul'], [nb(b), 'cm-nombre-cache']]), t('cacheE', { o, oi, a:nb(aa), b:nb(b), r:nb(res) })); },
