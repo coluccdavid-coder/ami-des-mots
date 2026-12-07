@@ -44,7 +44,7 @@
     { id:'th-moyen-age', nom:'Le Moyen Âge', refs:[['moyen-age', [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]], ['r-h5', [1]], ['cours-h5', [0, 1, 2, 3, 4, 5, 6]], ['cpl-h5-capetiens'], ['cpl-h5-mondes', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]] },
     { id:'th-renaissance', nom:'Renaissance, Réformes, absolutisme et Lumières', refs:[['moyen-age', [1, 3]], ['r-h5', [3, 4]], ['r-h2', [0, 1, 2]], ['cours-h5', [7, 8, 9, 10, 11]], ['cours-h4', [0]], ['r-h2', [4, 5, 6, 7, 8, 9, 10, 11, 12]], ['lycee', [19]], ['cours-hg2', [14, 15]], ['cpl-h5-mondes', [10, 11, 12, 13, 14, 15, 16, 17, 18, 19]], ['cpl-h4-traites', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]] },
     { id:'th-revolution', nom:'La Révolution française et l’Empire', refs:[['revolution', [0, 1, 2, 6, 7, 8, 9, 10, 11]], ['r-h4', [1]], ['lycee', [0]], ['cours-h4', [1, 2, 3, 4]], ['lycee', [5, 6, 7]], ['r-h2', [13]], ['r-h1', [10]], ['cpl-h4-traites', [10]], ['h1-nation']] },
-    { id:'th-xixe', nom:'Le XIXe siècle et la IIIe République', refs:[['revolution', [3, 4, 5, 12, 13]], ['r-h4', [3, 4]], ['r-h1', [0]], ['cours-h4', [5, 6, 7, 8, 9, 10, 11]], ['cpl-h4-femmes'], ['lycee', [8, 9]], ['r-h1', [3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]], ['cours-hg1', [12, 13, 14, 15]], ['cpl-h4-traites', [11, 12, 13, 14, 15, 16, 17, 18, 19]]] },
+    { id:'th-xixe', nom:'Le XIXe siècle et la IIIe République', refs:[['revolution', [3, 4, 5, 12, 13]], ['r-h4', [3, 4]], ['r-h1', [0]], ['cours-h4', [5, 6, 7, 8, 9, 10, 11]], ['cpl-h4-femmes'], ['lycee', [8, 9]], ['r-h1', [3, 4, 5, 6, 7, 8, 9, 11, 12, 13, 14]], ['r-h1', [20, 21, 22, 23, 24, 25, 26, 27, 28, 29]], ['cours-hg1', [12, 13, 14, 15]], ['cpl-h4-traites', [11, 12, 13, 14, 15, 16, 17, 18, 19]]] },
     { id:'th-1gm', nom:'La Première Guerre mondiale (1914-1918)', refs:[['xxe', [0]], ['r-h3', [0, 1]], ['pgm-cours']] },
     { id:'th-entre-deux', nom:'L’entre-deux-guerres : crise, totalitarismes, Front populaire', refs:[['r-h3', [2]], ['lycee', [1]], ['cours-h3', [0, 1, 2]], ['cpl-h3-entre'], ['lycee', [11]], ['r-ht', [4]], ['r-ht', [0]]] },
     { id:'th-2gm', nom:'La Seconde Guerre mondiale (1939-1945) : toutes les questions', refs:[['xxe', [1, 7]], ['seconde-guerre'], ['sgm-cours'], ['cpl-h3-refonder', [11]]] },
@@ -82,12 +82,12 @@
   // ───── Physique-chimie ─────
   ajouterThemes('physique', 'Par thème', [
     { id:'th-etats', nom:'États de la matière, mélanges et gaz', refs:[['matiere', [2, 3]], ['r-p6', [0, 2, 3, 6, 8, 10, 11, 18]], ['r-pt', [6]], ['cours-p5', [1, 2, 3, 4, 11, 12, 13, 14, 15]]] },
-    { id:'th-chimie', nom:'Atomes, molécules et transformations chimiques', refs:[['r-p1', [10, 11, 12, 19]], ['r-pt', [11, 19]], ['matiere', [0, 4, 5]], ['r-p1', [0, 3, 5, 8]], ['cours-p4', [0, 1, 2, 12, 13, 14]], ['cours-p3', [0, 1, 12]]] },
+    { id:'th-chimie', nom:'Atomes, molécules et transformations chimiques', refs:[['r-p1', [10, 11, 12, 19]], ['r-pt', [11, 19]], ['matiere', [0, 4, 5]], ['r-p1', [0, 3, 5, 8]], ['r-p1', [20, 26, 28, 29]], ['cours-p4', [0, 1, 2, 12, 13, 14]], ['cours-p3', [0, 1, 12]]] },
     { id:'th-ph', nom:'Acides, bases, pH et équilibres', refs:[['r-pt', [9, 10]], ['matiere', [1]], ['r-pt', [1, 7]], ['cours-p3', [2, 13, 14]]] },
     { id:'th-electricite', nom:'Électricité', refs:[['r-p1', [16]], ['r-pt', [14]], ['elec'], ['r-p6', [5, 16]], ['r-pt', [5]], ['cours-p5', [5, 6, 7, 18]], ['cours-p4', [3, 4, 5, 15, 16]], ['cours-p3', [3, 4]], ['cpl-pc-elec']] },
     { id:'th-mouvement', nom:'Mouvements, forces et gravitation', refs:[['r-p1', [15]], ['r-pt', [12, 13]], ['r-p6', [7, 14, 19]], ['r-pt', [0, 3, 8]], ['cours-p4', [6, 7, 17, 18]], ['cours-p3', [6, 7, 8, 11, 15]]] },
-    { id:'th-energie', nom:'L’énergie', refs:[['r-p1', [13, 14]], ['r-pt', [17]], ['r-p6', [4, 9, 12, 13, 17]], ['r-p1', [1, 4, 6]], ['cours-p3', [5, 9, 10, 16, 17, 18, 19]]] },
-    { id:'th-ondes', nom:'Ondes, lumière et radioactivité', refs:[['r-p1', [17, 18]], ['r-pt', [15, 16, 18]], ['r-p6', [15]], ['r-p1', [2, 7, 9]], ['r-pt', [2]], ['cours-p5', [8, 9, 10, 16, 17, 19]], ['cours-p4', [8, 9, 10, 11, 19]]] }
+    { id:'th-energie', nom:'L’énergie', refs:[['r-p1', [13, 14]], ['r-pt', [17]], ['r-p6', [4, 9, 12, 13, 17]], ['r-p1', [1, 4, 6]], ['r-p1', [21, 22, 25, 27]], ['cours-p3', [5, 9, 10, 16, 17, 18, 19]]] },
+    { id:'th-ondes', nom:'Ondes, lumière et radioactivité', refs:[['r-p1', [17, 18]], ['r-pt', [15, 16, 18]], ['r-p6', [15]], ['r-p1', [2, 7, 9]], ['r-p1', [23, 24]], ['r-pt', [2]], ['cours-p5', [8, 9, 10, 16, 17, 19]], ['cours-p4', [8, 9, 10, 11, 19]]] }
   ], {
     en:{ dom:'By topic', ch:{ 'th-etats':'States of matter, mixtures and gases', 'th-chimie':'Atoms, molecules and chemical reactions', 'th-ph':'Acids, bases, pH and equilibria',
       'th-electricite':'Electricity', 'th-mouvement':'Motion, forces and gravity', 'th-energie':'Energy', 'th-ondes':'Waves, light and radioactivity' } },

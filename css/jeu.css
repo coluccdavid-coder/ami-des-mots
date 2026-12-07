@@ -2345,3 +2345,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .controle-jours { font-weight:900; font-size:1.15rem; color:#FFC93C; }
 .controle-ecran details { margin:.4rem 0; }
 .controle-ecran summary { cursor:pointer; font-weight:800; }
+/* v13.8 : 📖 J'apprends — leçon guidée et rappel de cours dans la correction */
+.apprendre-progres{ margin:.2rem 0 .3rem; font-size:.9rem; opacity:.85; }
+.apprendre-barre{ display:block; height:8px; margin:0 0 1rem; }
+.apprendre-etapes li{ margin:.35rem 0; }
+.rappel-cours{ margin:.6rem 0; padding:.5rem .7rem; border-radius:12px; background:rgba(120,180,255,.10); border:1px solid rgba(120,180,255,.30); }
+.rappel-cours summary{ cursor:pointer; font-weight:600; }
+.rappel-cours p{ margin:.45rem 0 0; }

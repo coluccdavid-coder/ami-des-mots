@@ -3254,6 +3254,8 @@
     return '<details class="pourquoi-pas"><summary>🔎 ' + esc(TXT('Pourquoi pas les autres propositions ?')) + '</summary><ul>' +
       l.map(f => '<li><strong>' + esc(String(f.en)) + '</strong> — ' + esc(String(f.vanne).replace(/\s*(\p{Extended_Pictographic}|\uFE0F)+\s*$/u, '')) + '</li>').join('') + '</ul></details>';
   }
+  // v13.8 : les modules peuvent compléter la correction (📖 rappel de cours…).
+  const correctionModules = (q, juste, z) => (MODULES.hooks.correction || []).map(f => { try{ return f(q, juste, z) || ''; }catch(e){ return ''; } }).join('');
   function repondreQuestion(i){
     const z = qz; if(!z || z.repondu) return;
     const q = z.liste[z.i], choix = z.options[i]; if(choix == null) return;
@@ -3326,7 +3328,7 @@
       bande.potes.map((p, k) => '<p class="pote" style="animation-delay:' + (k * 0.45).toFixed(2) + 's"><span class="pote-ic" aria-hidden="true">' + (window.BANDE && BANDE.svg(p.id) || p.ic) + '</span><span><strong>' + esc(p.nom) + '</strong> ' + esc(p.dit) + '</span></p>').join('') + '</div>' : '';
     if(r) r.innerHTML = (raccrochage ? '<p class="raccroche">' + esc(raccrochage) + '</p>' : '') + bandeHtml + (juste && bande ? '<p class="piege-bravo">🏆 ' + esc(z.suite + TXT(' d’affilée !')) + '</p>' : juste ? '<p class="piege-bravo">' + esc(bravoTrash || (z.bravo ? z.bravo() : fr_ ? TXT('Bravo ! 🎉') : 'Yes! 🎉')) + '</p>' : '<p class="piege-vanne">' + (z.prof ? '🦝 ' : '😂 ') + esc(f && f.vanne ? f.vanne : fr_ ? TXT('Presque !') : 'Nearly!') + '</p>') +
       ((!juste && f && f.vanne) || (juste && bravoTrash) ? '<p class="avis-vanne"><button class="petit-bouton" data-a="qz-avis" data-v="1">😂 ' + (fr_ ? TXT('Trop drôle') : 'Funny') + '</button> <button class="petit-bouton" data-a="qz-avis" data-v="-1">🙄 ' + (fr_ ? TXT('Pas drôle') : 'Not funny') + '</button></p>' : '') +
-      '<p class="piege-bon" lang="' + (fr_ ? 'fr' : 'en') + '">✅ ' + esc(q.bonTexte || q.bon) + '</p>' + (q.regle ? '<p class="piege-regle">💡 ' + esc(q.regle) + '</p>' : '') + pourquoiPasAutres(q, i) +
+      '<p class="piege-bon" lang="' + (fr_ ? 'fr' : 'en') + '">✅ ' + esc(q.bonTexte || q.bon) + '</p>' + (q.regle ? '<p class="piege-regle">💡 ' + esc(q.regle) + '</p>' : '') + pourquoiPasAutres(q, i) + correctionModules(q, juste, z) +
       (z.confiance === 'sur' && !juste ? '<p class="conf-alerte">🎯 ' + esc(TXT('Tu étais sûr(e) de toi : c’est l’erreur à retenir en priorité. Relis bien la règle.')) + '</p>' : '') +
       (z.confiance === 'doute' && juste ? '<p class="conf-doute">🤔 ' + esc(TXT('Juste, mais tu hésitais : cette question reviendra demain pour bien l’ancrer.')) + '</p>' : '') +
       ((z.prof || q.matiere) && !q.vanneDe ? '<p class="signaler"><button class="petit-bouton" data-a="qz-signaler">🚩 ' + esc(TXT('Signaler une erreur')) + '</button></p>' : '') +

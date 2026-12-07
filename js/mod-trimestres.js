@@ -24,7 +24,7 @@
     ],
     '1re':[
       { id:'T1', mois:'septembre → novembre', themes:'Second degré, suites, automatismes',
-        chap:['1-automatismes', '1-second-degre', '1-nb-solutions', '1-forme-canonique', '1-signe-trinome', '1-signe-produit-quotient', '1-suites', '1-recurrence', '1-sommes-suites', '1-approx-affine'] },
+        chap:['1-automatismes', '1-second-degre', '1-nb-solutions', '1-forme-canonique', '1-signe-trinome', '1-signe-produit-quotient', '1-problemes-second-degre', '1-suites', '1-recurrence', '1-sommes-suites', '1-approx-affine'] },
       { id:'T2', mois:'décembre → mars', themes:'Dérivation, probabilités conditionnelles, produit scalaire',
         chap:['1-derivees', '1-tangente', '1-derivee-produit', '1-variations', '1-derivee-affine', '1-probas-conditionnelles', '1-bernoulli', '1-produit-scalaire', '1-scalaire-angle', '1-projete'] },
       { id:'T3', mois:'mars → juin', themes:'Exponentielle, trigonométrie, géométrie repérée, variables aléatoires',

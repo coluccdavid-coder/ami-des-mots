@@ -201,6 +201,15 @@
     ['Factorise ou trouve les racines de chaque facteur.', 'Range toutes les valeurs dans le tableau, une ligne par facteur.', 'Lis la dernière ligne et soigne les crochets.'],
     ['Oublier le coefficient a dans la forme factorisée.', 'Fermer le crochet sur une valeur interdite.', 'Oublier une ligne du tableau (le facteur affine).'],
     'Plumo a fermé le crochet sur la valeur interdite. Le dénominateur s’est évanoui : division par zéro ! 🫠');
+  f('1-problemes-second-degre', 'Problèmes du second degré',
+    ['Choisir l’inconnue x et écrire ce qu’elle représente (une longueur, un temps, un nombre d’objets).',
+     'Traduire l’énoncé par une fonction du second degré ou une équation : aire = longueur × largeur, bénéfice, hauteur h(t)…',
+     'Un maximum (ou un minimum) se lit au sommet : α = −b/(2a) dit OÙ, β = f(α) dit COMBIEN.',
+     'Une équation se résout avec Δ ; on garde les solutions qui ont un sens (pas de durée ni de longueur négatives).'],
+    'Avec 40 m de grillage, on clôture trois côtés d’un enclos contre un mur. Quelle largeur rend l’aire maximale ?', ['Largeur x, longueur 40 − 2x : A(x) = x(40 − 2x) = −2x² + 40x.', 'a = −2 < 0 : maximum au sommet, x = −40/(2 × (−2)) = 10.', 'Largeur 10 m, longueur 20 m, aire maximale 200 m².'],
+    ['Inconnue, mise en équation, résolution, retour au problème.', 'Une phrase de conclusion avec l’unité.'],
+    ['Confondre α (l’endroit du maximum) et β (sa valeur).', 'Garder une solution négative pour une durée ou une longueur.', 'Répondre à une autre question que celle posée.'],
+    'Plumo a trouvé t = −2 s pour le retour au sol de sa balle. Elle serait donc retombée avant d’être lancée. Il a gardé l’autre racine. ⚾');
   f('1-recurrence', 'Suites définies par récurrence',
     ['uₙ₊₁ = f(uₙ) : chaque terme se calcule à partir du précédent, à partir de u₀.',
      'On calcule les premiers termes un par un.',
