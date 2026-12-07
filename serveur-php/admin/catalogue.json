@@ -1385,13 +1385,6 @@
     ]
    ],
    [
-    "cm1-histoire",
-    "CM1 : de la Préhistoire à l’Empire — Gaulois, rois, Révolution",
-    [
-     "CM1"
-    ]
-   ],
-   [
     "cm2-histoire",
     "CM2 : de la République à l’Union européenne — école, industrie, guerres mondiales",
     [
@@ -1402,7 +1395,6 @@
     "cm-geo",
     "CM : géographie — la France, lire une carte, habiter, se déplacer, communiquer",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1412,27 +1404,6 @@
     [
      "CM1",
      "CM2"
-    ]
-   ],
-   [
-    "cm1-x-dates",
-    "CM1 : dater les grands événements",
-    [
-     "CM1"
-    ]
-   ],
-   [
-    "cm1-x-frise",
-    "CM1 : la frise chronologique (qu’est-ce qui vient en premier ?)",
-    [
-     "CM1"
-    ]
-   ],
-   [
-    "cm1-x-siecles",
-    "CM1 : les siècles",
-    [
-     "CM1"
     ]
    ],
    [
@@ -1460,7 +1431,6 @@
     "cm-x-fleuves",
     "CM : les fleuves de France et leurs mers",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1468,7 +1438,6 @@
     "cm-x-villes-fleuves",
     "CM : les villes au bord des fleuves",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1476,7 +1445,6 @@
     "cm-x-montagnes",
     "CM : les montagnes de France",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1484,7 +1452,6 @@
     "cm-x-capitales",
     "CM : les capitales d’Europe",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1509,6 +1476,139 @@
     "CM : la durée des mandats",
     [
      "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-h-moyen-age",
+    "CM1 : la vie quotidienne au Moyen Âge (XIe-XIIIe siècle)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-h-monarchie",
+    "CM1 : la monarchie en France (XVIe-XVIIe siècle)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-h-explorations",
+    "CM1 : explorations et conquêtes par les Européens (XVe-XVIIe siècle)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-h-1789",
+    "CM1 : 1789, une année révolutionnaire en France",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-g-se-nourrir",
+    "CM1 : se nourrir dans le monde",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-g-inegalites",
+    "CM1 : les inégalités dans le monde",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-g-se-deplacer",
+    "CM1 : se déplacer dans le monde",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-g-internet",
+    "CM1 : communiquer dans le monde avec Internet",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-histoire",
+    "CM1 (ancien programme) : de la Préhistoire à l’Empire — Gaulois, rois, Révolution",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-dates",
+    "CM1 : dater les grands événements",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-frise",
+    "CM1 : la frise chronologique (qu’est-ce qui vient en premier ?)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-siecles",
+    "CM1 : les siècles",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-h-republique",
+    "CM2 : le temps de la République (1870–1905)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-h-industrie",
+    "CM2 : l’âge industriel en France",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-h-guerres",
+    "CM2 : les deux guerres mondiales",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-h-europe",
+    "CM2 : la construction européenne",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-g-mieux-habiter",
+    "CM2 : mieux habiter (nature en ville, recyclage, écoquartier)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-g-se-deplacer",
+    "CM2 : se déplacer en France, en Europe et dans le monde",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-g-internet",
+    "CM2 : communiquer d’un bout à l’autre du monde grâce à Internet",
+    [
      "CM2"
     ]
    ]
@@ -1768,7 +1868,6 @@
     "cm-corps",
     "CM : le corps humain et la santé",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1776,7 +1875,6 @@
     "cm-terre",
     "CM : la Terre, le ciel et l’environnement",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1800,7 +1898,6 @@
     "cm-x-aliments",
     "CM : les familles d’aliments",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1808,7 +1905,6 @@
     "cm-x-ordre-planetes",
     "CM : l’ordre des planètes",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -1816,7 +1912,34 @@
     "cm-x-records-planetes",
     "CM : les records des planètes",
     [
-     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-s-especes",
+    "CM1 : espèces, classification et reproduction",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-ecosystemes",
+    "CM1 : écosystèmes, réseaux alimentaires et météo",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-cerveau",
+    "CM1 : le cerveau, apprendre et grandir",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-s-digestion-respiration",
+    "CM2 : digestion, respiration et mouvement",
+    [
      "CM2"
     ]
    ]
@@ -2021,7 +2144,6 @@
     "cm-matiere",
     "CM : la matière — états de l’eau, mélanges, matériaux",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -2029,7 +2151,6 @@
     "cm-energie",
     "CM : l’énergie et l’électricité",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -2037,7 +2158,6 @@
     "cm-x-noms-etats",
     "CM : nommer les changements d’état",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -2045,7 +2165,6 @@
     "cm-x-etats-vie",
     "CM : les changements d’état dans la vie courante",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -2053,7 +2172,6 @@
     "cm-x-renouvelables",
     "CM : reconnaître une énergie renouvelable",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -2061,7 +2179,34 @@
     "cm-x-epuisables",
     "CM : les énergies qui s’épuisent",
     [
-     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-s-masses-melanges",
+    "CM1 : masses et mélanges (dissoudre, tamiser, décanter, filtrer)",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-lumiere-ombres",
+    "CM1 : la lumière et les ombres",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-lune-mouvements",
+    "CM1 : les phases de la Lune et les mouvements",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-s-electricite",
+    "CM2 : l’électricité (circuits, conducteurs, sécurité)",
+    [
      "CM2"
     ]
    ]
@@ -5226,7 +5371,6 @@
     "cm-objets",
     "CM : objets techniques et programmation",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -5234,7 +5378,6 @@
     "cm-x-energie-objets",
     "CM : l’énergie qui fait fonctionner les objets",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -5242,7 +5385,6 @@
     "cm-x-materiaux",
     "CM : les familles de matériaux",
     [
-     "CM1",
      "CM2"
     ]
    ],
@@ -5250,7 +5392,34 @@
     "cm-x-conducteurs",
     "CM : conducteurs et isolants",
     [
-     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-s-besoins",
+    "CM1 : les objets techniques répondent à des besoins",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-fonctionnement",
+    "CM1 : comment fonctionne un objet",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-s-programmer",
+    "CM1 : programmer un robot",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-s-programmer",
+    "CM2 : programmer un robot",
+    [
      "CM2"
     ]
    ]

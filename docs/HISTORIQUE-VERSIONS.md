@@ -5,6 +5,37 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.22 — 🎒 CM2 plus complet : 10 chapitres
+
+- Le CM2 suit encore les programmes de 2018 cette année (les nouveaux programmes arrivent au CM2 à la rentrée 2027). **10 nouveaux chapitres de CM2**, à l’infini, en 6 langues, chacun avec sa fiche :
+  - **Histoire** : le temps de la République (1870-1905, école de Jules Ferry, laïcité), l’âge industriel, les deux guerres mondiales, la construction européenne.
+  - **Géographie** : mieux habiter (tri, compost, nature en ville, écoquartier), se déplacer en France, en Europe et dans le monde, communiquer grâce à Internet.
+  - **Sciences** : l’électricité (circuits, conducteurs et isolants, sécurité), digestion, respiration et mouvement.
+  - **Technologie** : programmer un robot.
+- Les chapitres « se déplacer », « Internet » et « programmer » reprennent les exercices du CM1 2026 : ces notions sont aussi au programme du CM2.
+- Chaque chapitre propose au moins 21 questions différentes. Le CM2 passe à 20 chapitres en histoire-géographie-EMC, 9 en SVT, 7 en physique et 5 en technologie.
+- Nouveaux fichiers : `js/mat-cm2-plus.js`, `js/cours-fiches-cm2-plus.js`. Test : v13.22 ; v10.20 compte 142 fiches de sciences.
+
+## Version 13.21 — 📘 CM1 aligné sur les programmes 2026
+
+- **Programmes officiels 2026** : le CM1 suit les nouveaux programmes du cycle 3. Histoire-géographie : BO n° 22 du 28 mai 2026. Sciences et technologie : BO n° 24 du 11 juin 2026. Ils sont en vigueur au CM1 depuis la rentrée 2026 ; le CM2 suivra à la rentrée 2027.
+- **17 nouveaux chapitres de CM1**, à l’infini, en 6 langues, chacun avec sa fiche de cours :
+  - **Histoire** : la vie quotidienne au Moyen Âge, la monarchie (François Ier, Henri IV, Louis XIV), explorations et conquêtes (traite, commerce triangulaire, Code noir), 1789.
+  - **Géographie** : se nourrir, les inégalités dans le monde, se déplacer (dont la distance-temps), communiquer avec Internet.
+  - **Physique** : masses et mélanges, lumière et ombres, phases de la Lune et mouvements (durées, vitesses).
+  - **SVT** : espèces et reproduction, écosystèmes et météo, le cerveau (apprendre, sommeil, puberté).
+  - **Technologie** : besoins et objets, fonctionnement d’un objet (stylo, casque, vélo, lampe de poche, matériaux), programmer un robot.
+- **Rien n’est supprimé** :
+  - la géographie de la France et les anciens chapitres de sciences (corps, Terre, matière, énergie, objets) passent au CM2 ; « le vivant » reste aux deux niveaux ;
+  - l’ancien chapitre d’histoire du CM1 reste disponible, marqué « ancien programme », rangé après les nouveaux.
+- **Frise du CM1** : Alésia, le sacre de Napoléon et Waterloo sortent du CM1. Ils entrent : 476, Notre-Dame (1163), Magellan (1519), Versailles (1682), le Code noir (1685), la fin du règne de Louis XIV (1715).
+- Nouveaux fichiers :
+  - moteur commun : `js/mat-cm1-2026-moteur.js` ;
+  - chapitres : `js/mat-cm1-2026-hg.js`, `js/mat-cm1-2026-sciences.js`, `js/mat-cm1-2026-plus.js` ;
+  - alignement : `js/mat-cm1-2026-alignement.js` ;
+  - fiches : `js/cours-fiches-cm1-2026.js`.
+- Test : v13.21.
+
 ## Version 13.20 — 🔢 Maths de CM : 71 chapitres ciblés
 
 - **Un type d’exercice = un chapitre** (nouveau fichier `js/maths-cm-chapitres.js`). Les maths de CM passent de 12 à **48 chapitres en CM1** et à **47 en CM2** (34 en 6e).

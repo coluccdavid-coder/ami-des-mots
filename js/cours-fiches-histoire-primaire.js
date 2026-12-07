@@ -4,7 +4,7 @@
   const C = window.AMI_COURS; if(!C || !C.ajouter) return;
   const f = (cle, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter(cle, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
 
-  f('histoire/cm1-histoire', 'CM1 : de la Préhistoire à l’Empire',
+  f('histoire/cm1-histoire', 'CM1 (ancien programme) : de la Préhistoire à l’Empire',
     ['Préhistoire : avant l’écriture ; peintures de Lascaux (plus de 15 000 ans). Antiquité : les Gaulois, puis la conquête romaine (Alésia, 52 av. J.-C.).',
      'Moyen Âge : Clovis baptisé vers 500, Charlemagne empereur en 800 ; seigneurs, châteaux forts, paysans qui paient taxes et corvées.',
      'Le temps des rois : François Ier (Renaissance), Henri IV et l’édit de Nantes (1598), Louis XIV le Roi-Soleil à Versailles.',
