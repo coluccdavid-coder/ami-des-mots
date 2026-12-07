@@ -5,6 +5,42 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.20 — 🔢 Maths de CM : 71 chapitres ciblés
+
+- **Un type d’exercice = un chapitre** (nouveau fichier `js/maths-cm-chapitres.js`). Les maths de CM passent de 12 à **48 chapitres en CM1** et à **47 en CM2** (34 en 6e).
+  - Exemples en CM1 : tables de 6 à 9, multiplier par 10, 100, 1 000, multiplication posée, quotient et reste, doubles, moitiés, compléments à 1 000, fractions et 1, fractions décimales, heure de fin, conversions, périmètres, diagrammes.
+  - Exemples en CM2 : millions, arrondis, millièmes, calcul sur les décimaux, division par un nombre à deux chiffres, prix unitaire, fraction d’une quantité, recettes, vitesse, aires, angles, axes de symétrie, chances, nombre caché, suites, motifs.
+- Chaque chapitre ciblé garde la correction calculée, les vannes par erreur classique, les 6 langues et la fiche de cours de son chapitre d’origine. Les 12 chapitres d’origine continuent de tout mélanger.
+- Technique : `MATHS.FORCE_CM` impose un type d’exercice le temps d’une question, puis il est toujours remis à zéro.
+- Test : v13.20. Le test v13.12 compte les 12 chapitres d’origine à part des chapitres ciblés.
+
+## Version 13.19 — 🎯 92 chapitres ciblés de CM, EMC et technologie à l’infini
+
+- **Chapitres ciblés** (nouveau fichier `js/mat-cm-chapitres.js`) : une notion par chapitre, comme au collège. Chaque chapitre a des questions à l’infini, le nom traduit, la fiche de son chapitre d’origine, et il est rangé dans le même domaine. Les grands chapitres restent, comme révision mélangée.
+  - **Français CM1** : 27 chapitres au lieu de 6 :
+    - présent des verbes en -er, comme finir, irréguliers ; futur ; imparfait ; passé composé ;
+    - accord sujet-verbe, accord de l’adjectif, pluriels ;
+    - un chapitre par homophone ;
+    - sujet, verbe, types de phrases ;
+    - synonymes, familles de mots, préfixes.
+  - **Français CM2** : 32 chapitres au lieu de 6 :
+    - passé simple, plus-que-parfait, conditionnel, impératif, révisions ;
+    - participe avec être, avec avoir, COD placé avant, -é ou -er ;
+    - un chapitre par homophone ;
+    - COD et COI, compléments circonstanciels, sujet et attribut ;
+    - compter les propositions, les relier ;
+    - synonymes, niveaux de langue, sens figuré.
+  - **Anglais** : un chapitre par thème de vocabulaire, plus les nombres, les jours, les mois, be, have got, can, pluriels, possessifs et présent simple (19 chapitres en CM1, 24 en CM2).
+  - **Histoire-géo-EMC** : dates, frise et siècles (CM1 et CM2), fleuves, villes, montagnes, capitales, symboles, élections et mandats.
+  - **Sciences et technologie** : classer les animaux, ce qu’ils mangent, aliments, ordre et records des planètes, changements d’état, énergies, énergie des objets, matériaux, conducteurs.
+- Les générateurs acceptent désormais un réglage (un temps, un homophone, un thème…).
+- **EMC de CM** (nouveau fichier `js/mat-emc-techno-cm-gen.js`), en 6 langues :
+  - les symboles de la République (devise, hymne, drapeau, fête nationale, Marianne), avec des pièges proches (« Liberté, Égalité, Solidarité », « La Carmagnole », le 11 novembre…) ;
+  - qui élit qui (président, députés, sénateurs, conseillers municipaux, maire ; qui nomme le Premier ministre) ;
+  - la durée des mandats. Deux réponses qui seraient toutes les deux justes ne sont jamais proposées ensemble (« les citoyens » et « les électeurs de la commune »).
+- **Technologie de CM**, en 6 langues : l’énergie qui fait fonctionner un objet, les familles de matériaux, les conducteurs et les isolants électriques (avec le piège de la mine de crayon, qui conduit le courant).
+- Tests : deux tests v13.19 (EMC et technologie ; chapitres ciblés : une seule notion par chapitre, fiches, noms traduits, trimestres, affichage). Les tests v13.13 et v13.18 comptent les chapitres d’origine à part des chapitres ciblés. Le test v10.20 compte 130 fiches de sciences au lieu de 118 (les 12 chapitres ciblés de sciences et de technologie). Les chapitres ciblés de français ont aussi leur nom en allemand, en italien et en portugais (test v6.40).
+
 ## Version 13.18 — 🎒 Anglais, histoire-géo, sciences, arts et EPS de CM1 et de CM2
 
 - **Anglais de CM** (nouveau fichier `js/mat-anglais-cm.js`) : 4 chapitres d’exercices à l’infini, avec consignes, vannes et corrections en français, espagnol, allemand, italien et portugais.

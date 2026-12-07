@@ -5,7 +5,7 @@ Plumo le hibou. Produit **séparé** de reparole.fr : mêmes images, mêmes mots
 même hibou, mais un jeu grand public, pas un outil de soin. reparole.fr
 n'est pas modifié.
 
-## Ce qui est réellement activé aujourd'hui (v13.18)
+## Ce qui est réellement activé aujourd'hui (v13.20)
 
 La configuration publique (`js/config-site.js`) décide de ce que voit le joueur. Pour l'état exact et les points qui bloquent
 encore une ouverture au public : `npm run publication` (voir `docs/AVANT-PUBLICATION.md`).

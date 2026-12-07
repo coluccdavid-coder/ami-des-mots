@@ -61,8 +61,8 @@
       'Tema: {t}. {a} diz-se {b} em inglês. Para memorizar uma palavra, diz-a em voz alta e faz uma frase com ela: « I like… », « I have got… ».']
   };
   const remplir = (s, o) => s.replace(/\{(\w)\}/g, (_, k) => o[k]);
-  function genMots(r, niveau, lang){
-    const l = LG.includes(lang) ? lang : 'fr', k = ix(l), theme = pick(r, niveau === 'CM2' ? THEMES_CM2 : THEMES_CM1), liste = MOTS[theme], mot = pick(r, liste), autres = melange(r, liste.filter(x => x !== mot)).slice(0, 3);
+  function genMots(r, niveau, lang, o){
+    const l = LG.includes(lang) ? lang : 'fr', k = ix(l), theme = o && o.theme ? o.theme : pick(r, niveau === 'CM2' ? THEMES_CM2 : THEMES_CM1), liste = MOTS[theme], mot = pick(r, liste), autres = melange(r, liste.filter(x => x !== mot)).slice(0, 3);
     const G2 = s => l === 'de' ? '„' + s + '“' : G(s);
     const reg = remplir(VX.regle[k], { t:NOM_THEME[theme][k], a:G2(mot[k]), b:G2(mot[5]) });
     if(r() < .55) return Qg(l, remplir(VX.versEn[k], { w:G2(mot[k]) }), G(mot[5]), autres.map(x => [G(x[5]), remplir(VX.veut[k], { a:G2(x[5]), b:G2(x[k]) })]), reg);
@@ -98,8 +98,8 @@
       'Die Monate auf Englisch werden immer großgeschrieben: January, February, March, April, May, June, July, August, September, October, November, December.', 'I mesi in inglese hanno sempre la maiuscola: January, February, March, April, May, June, July, August, September, October, November, December.',
       'Os meses em inglês escrevem-se sempre com maiúscula: January, February, March, April, May, June, July, August, September, October, November, December.']
   };
-  function genNombres(r, niveau, lang){
-    const l = LG.includes(lang) ? lang : 'fr', k = ix(l), cm2 = niveau === 'CM2', x = r(), G2 = s => l === 'de' ? '„' + s + '“' : G(s);
+  function genNombres(r, niveau, lang, o){
+    const l = LG.includes(lang) ? lang : 'fr', k = ix(l), cm2 = niveau === 'CM2', x = o && o.type ? { nb:.1, jours:.6, mois:.9 }[o.type] : r(), G2 = s => l === 'de' ? '„' + s + '“' : G(s);
     if(x < .55){
       const max = cm2 ? 100 : 31, n = 1 + Math.floor(r() * max);
       const voisins = new Set();
@@ -110,7 +110,7 @@
       if(r() < .6) return Qg(l, remplir(NX.ecrire[k], { n:String(n) }), G(nombre(n)), faux.map(v => [G(nombre(v)), remplir(NX.vaut[k], { w:G2(nombre(v)), n:String(v) })]), NX.regleN[k]);
       return Qg(l, remplir(NX.lire[k], { w:G2(nombre(n)) }), String(n), faux.map(v => [String(v), remplir(NX.vaut[k], { w:G2(nombre(v)), n:String(v) })]), NX.regleN[k]);
     }
-    const liste = x < .8 || !cm2 ? JOURS : MOIS, i = Math.floor(r() * liste.length), suiv = liste[(i + 1) % liste.length];
+    const liste = o && o.type ? (o.type === 'mois' ? MOIS : JOURS) : x < .8 || !cm2 ? JOURS : MOIS, i = Math.floor(r() * liste.length), suiv = liste[(i + 1) % liste.length];
     const faux = melange(r, liste.filter((_, j) => j !== (i + 1) % liste.length && j !== i)).slice(0, 3);
     const jours = liste === JOURS;
     return Qg(l, remplir(jours ? NX.apres[k] : NX.moisApres[k], { w:G2(liste[i][5]) }), G(suiv[5]), faux.map(f => [G(f[5]), remplir(jours ? NX.jourDe[k] : NX.moisDe[k], { w:G2(f[5]), b:G2(f[k]) })]), jours ? NX.regleJ[k] : NX.regleM[k]);
@@ -210,9 +210,9 @@
     regle:['Présent simple (habitudes) : I / you / we / they play, he / she / it plays. Après -s, -sh, -ch, -o, on ajoute -es : watches, goes.', 'Presente simple (costumbres): I / you / we / they play, he / she / it plays. Después de -s, -sh, -ch, -o se añade -es: watches, goes.',
       'Simple present (Gewohnheiten): I / you / we / they play, he / she / it plays. Nach -s, -sh, -ch, -o hängt man -es an: watches, goes.', 'Present simple (abitudini): I / you / we / they play, he / she / it plays. Dopo -s, -sh, -ch, -o si aggiunge -es: watches, goes.',
       'Present simple (hábitos): I / you / we / they play, he / she / it plays. Depois de -s, -sh, -ch, -o junta-se -es: watches, goes.'] };
-  function genGrammaire(r, niveau, lang){
+  function genGrammaire(r, niveau, lang, o){
     const l = LG.includes(lang) ? lang : 'fr', k = ix(l), cm2 = niveau === 'CM2', x = r(), C = w => remplir(COMPLETE[k], { w:G(w) });
-    const types = cm2 ? ['be', 'have', 'can', 'pl', 'poss', 'pres', 'pres'] : ['be', 'be', 'have', 'can', 'pl', 'poss'], t = types[Math.floor(x * types.length)];
+    const types = cm2 ? ['be', 'have', 'can', 'pl', 'poss', 'pres', 'pres'] : ['be', 'be', 'have', 'can', 'pl', 'poss'], t = o && o.type ? o.type : types[Math.floor(x * types.length)];
     if(t === 'be'){ const [s, b] = pick(r, BE.sujets), fin = pick(r, BE.fins); return Qg(l, C(s + ' ___ ' + fin), b, melange(r, ['am', 'is', 'are', 'be'].filter(y => y !== b).map(y => [y, BE.v[y][k]])), BE.regle[k]); }
     if(t === 'have'){ const [s, b] = pick(r, HAVE.sujets), fin = pick(r, HAVE.fins); return Qg(l, C(s + ' ___ ' + fin), b, melange(r, ['have', 'has', 'is', 'are'].filter(y => y !== b).map(y => [y, HAVE.v[y][k]])), HAVE.regle[k]); }
     if(t === 'can'){ const [ph, b] = pick(r, CAN.phr); return Qg(l, C(ph), b, melange(r, [[b === 'can' ? 'can’t' : 'can', CAN.v.reel[k]], ['cans', CAN.v.cans[k]], ['is can', CAN.v.iscan[k]]]), CAN.regle[k]); }
@@ -224,6 +224,7 @@
     return Qg(l, C(s + ' ___ ' + fin), b, melange(r, [[n ? v : vs, n ? PRES.v.s[k] : PRES.v.sansS[k]], [v + 'ing', PRES.v.ing[k]], ['to ' + v, PRES.v.to[k]]]), PRES.regle[k]);
   }
 
+  window.AMI_GEN_CM = Object.assign(window.AMI_GEN_CM || {}, { enMots:genMots, enNombres:genNombres, enPhrases:genPhrases, enGrammaire:genGrammaire });
   // ═════════ Rangement : 4 chapitres pour CM1 et CM2 ═════════
   const VOC = 'Vocabulaire et culture', GRAM = 'Grammaire';
   const ch = (id, nom, dom, gen, noms) => { M.cours('langlais', { id, nom, dom, niv:['CM1', 'CM2'], gen:(r, niveau, lang) => { for(let i = 0; i < 20; i++){ const q = gen(r, niveau === 'CM2' ? 'CM2' : 'CM1', lang); if(q && q.faux.length >= 2) return q; } return null; }, genLangues:LL.slice() },
