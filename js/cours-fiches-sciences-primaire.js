@@ -1,0 +1,73 @@
+// Ami des mots — v13.14 : fiches de cours de sciences et technologie de CM1 et de CM2 (programme du cycle 3).
+(function(){
+  'use strict';
+  const C = window.AMI_COURS; if(!C || !C.ajouter) return;
+  const f = (cle, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter(cle, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
+
+  f('svt/cm-vivant', 'Le vivant : classer, se nourrir, se développer, se reproduire',
+    ['Un être vivant naît, se nourrit, grandit, se reproduit et meurt.',
+     'On classe les êtres vivants selon les caractères qu’ils partagent : vertébrés (colonne vertébrale), mammifères (poils, mamelles), oiseaux (plumes)…',
+     'Les plantes vertes sont des producteurs : avec la lumière, l’eau, les sels minéraux et le dioxyde de carbone, elles fabriquent leur matière.',
+     'Chaîne alimentaire : producteur → consommateurs ; la flèche veut dire « est mangé par ». Les décomposeurs recyclent les restes en sels minéraux.',
+     'Reproduction des plantes à fleurs : pollinisation (souvent par les insectes), fécondation, fruit, graine, germination. Certains animaux font une métamorphose.'],
+    'Range ces êtres vivants dans une chaîne alimentaire : renard, herbe, lapin. Qui est le producteur ?',
+    ['L’herbe fabrique sa propre matière : c’est le producteur.', 'Le lapin mange l’herbe : herbe → lapin.', 'Le renard mange le lapin : herbe → lapin → renard.'],
+    ['Commence toujours une chaîne par une plante.', 'Lis chaque flèche « est mangé par ».', 'Pour classer, cherche ce que les êtres vivants ONT en commun (squelette, plumes, poils).'],
+    ['Classer selon la taille, la couleur ou le milieu de vie.', 'Inverser le sens des flèches.', 'Croire qu’une plante « mange » la terre.'],
+    'Plumo a voulu ranger le dauphin chez les poissons. Le dauphin a respiré un grand coup, en mammifère vexé. 🐬');
+  f('svt/cm-corps', 'Le corps humain et la santé',
+    ['Digestion : bouche, œsophage, estomac, intestin grêle (les nutriments passent dans le sang), gros intestin.',
+     'Respiration : dans les poumons, le sang prend le dioxygène et rejette le dioxyde de carbone.',
+     'Circulation : le cœur, un muscle, pompe le sang dans les vaisseaux jusqu’à tous les organes.',
+     'Mouvement : les muscles se contractent et tirent sur les os au niveau des articulations.',
+     'Santé : alimentation variée, activité physique, sommeil (9 à 11 h à 10 ans), hygiène et vaccins protègent le corps.'],
+    'Pourquoi le cœur bat-il plus vite quand on court ?',
+    ['Les muscles travaillent plus : ils ont besoin de plus de nutriments et de dioxygène.', 'Le cœur accélère pour leur envoyer plus de sang.', 'On respire aussi plus vite pour prendre plus de dioxygène dans les poumons.'],
+    ['Suis le trajet d’un aliment ou de l’air dans un schéma.', 'Relie chaque organe à sa fonction.', 'Pense à la santé : que faut-il faire chaque jour ?'],
+    ['Croire que les aliments passent dans le sang dès l’estomac.', 'Confondre dioxygène (pris) et dioxyde de carbone (rejeté).', 'Penser que dormir est du temps perdu.'],
+    'Plumo a essayé de digérer avec les poumons. Il a surtout réussi à faire des bulles. 🫧');
+  f('svt/cm-terre', 'La Terre, le ciel et l’environnement',
+    ['La Terre tourne sur elle-même en environ 24 h (jour et nuit) et autour du Soleil en environ un an.',
+     'Les planètes depuis le Soleil : Mercure, Vénus, Terre, Mars, Jupiter, Saturne, Uranus, Neptune.',
+     'La Lune ne brille pas seule : ses phases viennent de la partie éclairée que l’on voit.',
+     'Les saisons viennent de l’inclinaison de l’axe de la Terre ; le Soleil fait tourner le cycle de l’eau.',
+     'Séismes et volcans montrent que la Terre est active ; trier ses déchets et utiliser des énergies renouvelables protègent l’environnement.'],
+    'Pourquoi fait-il nuit à Paris quand il fait jour en Australie ?',
+    ['La Terre est une boule éclairée d’un seul côté par le Soleil.', 'En tournant sur elle-même, elle présente au Soleil tour à tour chaque côté.', 'Paris et l’Australie sont de part et d’autre : quand l’un est éclairé, l’autre est dans l’ombre.'],
+    ['Fais une maquette avec une lampe (Soleil) et une balle (Terre).', 'Distingue rotation (sur elle-même) et révolution (autour du Soleil).', 'Retiens l’ordre des planètes avec une phrase-mémoire.'],
+    ['Croire que le Soleil tourne autour de la Terre.', 'Expliquer les saisons par la distance au Soleil.', 'Confondre phases de la Lune et éclipse.'],
+    'Plumo a cru que le Soleil allait se coucher dans la mer. Il l’attend encore sur la plage avec une serviette. 🏖️');
+  f('physique/cm-matiere', 'La matière : états de l’eau, mélanges, matériaux',
+    ['L’eau existe à l’état solide (glace), liquide et gazeux (vapeur, invisible) ; elle gèle à 0 °C et bout à 100 °C.',
+     'Changements d’état : fusion, solidification, vaporisation, condensation ; la masse ne change pas.',
+     'Un mélange peut être homogène (sel dissous dans l’eau) ou hétérogène (sable et eau) ; on sépare par décantation, filtration ou évaporation.',
+     'L’air est de la matière : il a une masse et occupe un volume.',
+     'Propriétés des matériaux : le fer est attiré par l’aimant, les métaux conduisent la chaleur et l’électricité, la laine isole.'],
+    'Comment récupérer le sel d’une eau salée ?',
+    ['Le sel est dissous : un filtre ne le retient pas.', 'On laisse l’eau s’évaporer (ou on la chauffe doucement).', 'Le sel reste au fond du récipient : il n’avait pas disparu.'],
+    ['Repère l’état de la matière avant et après.', 'Pour séparer un mélange, demande-toi si le constituant est dissous ou non.', 'Vérifie les unités : litre (volume), kilogramme (masse), degré (température).'],
+    ['Croire que le sel dissous a disparu.', 'Penser qu’un glaçon perd de la masse en fondant.', 'Croire que l’air ne pèse rien.'],
+    'Plumo a cherché le sel disparu dans son verre avec une loupe. Il l’a retrouvé en buvant : très salé. 🧂');
+  f('physique/cm-energie', 'L’énergie et l’électricité',
+    ['Un circuit électrique doit être fermé : pile, fils, ampoule, retour à la pile.',
+     'Conducteurs (métaux) et isolants (plastique, verre, bois sec) ; un interrupteur ouvert coupe le circuit.',
+     'En série, si une ampoule grille, l’autre s’éteint aussi.',
+     'Sources d’énergie renouvelables (vent, Soleil, eau, chaleur de la Terre) et non renouvelables (pétrole, charbon, gaz) ; l’énergie se transforme (mouvement → chaleur par frottement).',
+     'Sécurité : on ne touche jamais au courant du secteur (230 V) ; on économise l’énergie en éteignant et en choisissant des LED.'],
+    'Une ampoule reliée à une pile ne s’allume pas. Que vérifier ?',
+    ['Le circuit est-il bien fermé, sans fil débranché ?', 'Les contacts sont-ils sur les bornes de la pile et de l’ampoule ?', 'La pile est-elle usée, l’ampoule grillée ? Teste-les dans un autre circuit.'],
+    ['Suis le trajet du courant avec ton doigt sur le schéma.', 'Repère les matériaux conducteurs et isolants.', 'Pour une source d’énergie, demande-toi si elle se renouvelle rapidement.'],
+    ['Croire qu’une pile posée à côté suffit.', 'Penser que l’interrupteur ouvert laisse passer le courant.', 'Croire que le pétrole se reforme chaque année.'],
+    'Plumo a posé la pile à côté de l’ampoule et a attendu poliment. L’ampoule, elle, attendait un circuit fermé. 💡');
+  f('techno/cm-objets', 'Objets techniques et programmation',
+    ['Un objet technique répond à un besoin et remplit une fonction (le vélo sert à se déplacer).',
+     'Mécanismes simples : levier (point d’appui), engrenages (sens inverse, la petite roue tourne plus vite), freins (frottement).',
+     'Avant de fabriquer : schéma ou croquis coté, choix des matériaux selon leurs propriétés (flotter, conduire, résister).',
+     'Un algorithme est une suite d’instructions précises et ordonnées.',
+     'En programmation (Scratch) : séquence, boucle (« répéter »), condition (« si … alors »), événement (« quand drapeau cliqué »).'],
+    'Écris un algorithme pour qu’un lutin dessine un carré.',
+    ['Un carré a 4 côtés égaux et 4 angles droits.', 'Instructions : avancer de 100, tourner de 90°.', 'On les répète 4 fois avec une boucle : « répéter 4 fois [avancer de 100, tourner de 90°] ».'],
+    ['Découpe le problème en petites étapes.', 'Repère ce qui se répète : c’est une boucle.', 'Teste le programme et corrige pas à pas.'],
+    ['Écrire 4 fois les mêmes blocs au lieu d’une boucle.', 'Confondre « répéter » et « si … alors ».', 'Choisir un matériau sans penser à sa fonction.'],
+    'Plumo a programmé son lutin pour tourner de 90° sans jamais avancer. Le lutin a fait une belle toupie, mais pas un carré. 🌀');
+})();

@@ -5,6 +5,36 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.14 — 🔬 Sciences et technologie de CM1 et de CM2
+
+- Six chapitres de 10 questions (12 pour la technologie) pour le CM1 et le CM2 (programme du cycle 3), rangés dans les matières existantes (js/mat-sciences-cm.js) :
+  - SVT : le vivant (classer, chaînes alimentaires, décomposeurs, métamorphose, pollinisation, germination) ; le corps humain et la santé (digestion, cœur, respiration, muscles, hygiène, sommeil, alimentation, puberté, vaccins) ; la Terre, le ciel et l’environnement (jour et nuit, année, planètes, phases de la Lune, cycle de l’eau, séismes, volcans, tri, énergies renouvelables, saisons) ;
+  - Physique-chimie : la matière (états de l’eau, changements d’état, mélanges, air, aimant, isolants, unités) ; l’énergie et l’électricité (circuit fermé, conducteurs, interrupteur, sécurité, éolienne, panneau solaire, frottements, pétrole, LED, circuit en série) ;
+  - Technologie : objets techniques et programmation (besoin et fonction, levier, engrenages, boucle, algorithme, freins, schéma, piles, flottaison, « si … alors », poulie, événement « drapeau vert »).
+- Les 62 questions sont traduites dans les 6 langues (anglais et espagnol dans le même fichier, allemand, italien et portugais dans js/mat-sciences-cm-trad.js), avec une explication complète et une vanne par piège.
+- 6 fiches de cours (js/cours-fiches-sciences-primaire.js).
+- Avec la classe CM1 ou CM2, la SVT, la physique-chimie et la technologie apparaissent maintenant dans « Ma classe ».
+- Test v13.14 ajouté ; le test v13.12 vérifie l’absence d’onglet CM vide sur une matière qui n’a pas encore de chapitre de CM.
+
+## Version 13.13 — 🎒 Le français de CM1 et de CM2
+
+- Français de CM1 (js/mat-francais-cm1.js), programme de français du cycle 3 en vigueur en CM1 depuis la rentrée 2025 : 6 chapitres de 15 questions — les classes de mots, la phrase (sujet, verbe, compléments, types et formes), la conjugaison (présent, futur, imparfait, passé composé), les accords, les homophones (a/à, et/est, son/sont, on/ont, ou/où, ces/ses), le vocabulaire (synonymes, contraires, familles, préfixes et suffixes, sens figuré).
+- Français de CM2 (js/mat-francais-cm2.js), programme en vigueur en CM2 depuis la rentrée 2026 : 6 chapitres de 15 questions — la phrase complexe (juxtaposition, coordination, subordination, liens logiques), passé simple, plus-que-parfait, conditionnel et impératif, le participe passé (avec être, avec avoir, COD placé avant), les fonctions (COD, COI, compléments circonstanciels, attribut, épithète, complément du nom), les homophones (c’est/s’est, leur/leurs, quel/qu’elle, peu/peut, la/l’a/là, ce/se), lexique et lecture (figures de style, origine des mots, expressions, types de textes).
+- 180 questions, chacune avec une explication complète et une vanne par piège ; traduites en anglais et en espagnol comme les autres chapitres de français (les exemples en français restent entre « »), noms des chapitres dans les 6 langues.
+- 12 fiches de cours (js/cours-fiches-francais-primaire.js).
+- Avec la classe CM1 ou CM2, le français apparaît maintenant dans « Ma classe » et s’ouvre directement au bon niveau.
+- Test v13.13 ajouté.
+
+## Version 13.12 — 🎒 CM1 et CM2 : les maths du cycle 3 arrivent
+
+- Deux nouvelles classes, avant la 6e : CM1 et CM2. On peut les choisir dans « Ma classe », dans le coin maths (onglets CM1 et CM2), dans le défi de classe du prof, le coach du jour et « prendre de l’avance ».
+- Maths de CM1 (js/maths-primaire-cm1.js), programme du cycle 3 en vigueur en CM1 depuis la rentrée 2025 : 12 chapitres — nombres jusqu’à 999 999, addition et soustraction, multiplication (tables, posée, par un nombre à deux chiffres), division (quotient et reste, partages, « une boîte de plus »), calcul mental, fractions simples, décimaux (dixièmes et centièmes), problèmes en plusieurs étapes, heures et durées, mesures et périmètres, géométrie (droites, figures, cercle), tableaux et graphiques.
+- Maths de CM2 (js/maths-primaire-cm2.js), programme en vigueur en CM2 depuis la rentrée 2026 : 12 chapitres — grands nombres jusqu’au milliard et arrondis, décimaux jusqu’aux millièmes, calculs avec les décimaux, division posée, fractions (d’une quantité, décimales, sommes, comparaisons), proportionnalité, durées avec les secondes, aires, conversions, angles et symétrie, premières probabilités, nombre caché, suites et motifs (initiation à la pensée algébrique).
+- Comme pour le collège et le lycée : énoncés tirés au hasard à l’infini, bonne réponse calculée, explication pas à pas, pièges construits sur les erreurs classiques des élèves (retenue oubliée, décalage, reste trop grand, 100 minutes dans une heure, virgules mal alignées, périmètre et aire confondus…), avec une explication et une vanne de Plumo pour chacune, en 6 langues.
+- 24 fiches de cours (js/cours-fiches-maths-primaire.js) : l’essentiel, un exemple corrigé, la méthode, les pièges.
+- Une matière qui n’a pas encore de chapitre de CM n’affiche pas d’onglet CM vide ; un élève de CM qui l’ouvre arrive à son premier niveau.
+- Test v13.12 ajouté.
+
 ## Version 13.11 — 🩺 Médecine, troisième lot : les hormones, le sang, les cancers et les médicaments
 
 - Médecine clinique (js/mat-medecine-grands-3.js) : 60 questions nouvelles, en 6 langues, chacune avec une explication complète.

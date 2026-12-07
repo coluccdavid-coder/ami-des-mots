@@ -33,7 +33,7 @@
     '⚠️ Score pas envoyé (connexion). Rejoue plus tard : seul le meilleur compte.': ['⚠️ Score not sent (connection). Play again later: only the best one counts.', '⚠️ Puntuación no enviada (conexión). Vuelve a jugar más tarde: solo cuenta la mejor.', '⚠️ Ergebnis nicht gesendet (Verbindung). Spiel später noch mal: Nur das beste zählt.', '⚠️ Punteggio non inviato (connessione). Rigioca più tardi: conta solo il migliore.', '⚠️ Pontuação não enviada (ligação). Joga mais tarde: só conta a melhor.']
   });
   const tx = M.tx, api = () => M.api;
-  const NIVEAUX = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'];
+  const NIVEAUX = ['CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'];   // v13.12 : CM1 et CM2
   const carte = () => M.carte('classe', '', '👩‍🏫', tx('👩‍🏫 Défi de classe').replace(/^👩‍🏫 /, ''), tx('Le prof lance une série, toute la classe joue la même'));
   M.cartes.matiere.push(carte); M.cartes.battle.push(carte);
   const msg = t => { const m = document.getElementById('classe-msg'); if(m) m.textContent = t; };

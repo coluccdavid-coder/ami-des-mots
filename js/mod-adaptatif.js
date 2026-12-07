@@ -33,7 +33,7 @@
     'Retour aux matières':['Back to subjects', 'Volver a las asignaturas', 'Zurück zu den Fächern', 'Torna alle materie', 'Voltar às disciplinas']
   });
 
-  const NIVEAUX = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'];
+  const NIVEAUX = ['CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'];   // v13.12 : CM1 et CM2
   const ETRANGER = /^(it|es|de|us|pt|gb)-/;
   const virg = x => String(x).replace('.', ',');
   const aujourdhui = () => AD().jourDe(Date.now());
