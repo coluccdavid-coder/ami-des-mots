@@ -1054,6 +1054,36 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "cm1-histoire",
+    "CM1 : de la Préhistoire à l’Empire — Gaulois, rois, Révolution",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-histoire",
+    "CM2 : de la République à l’Union européenne — école, industrie, guerres mondiales",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-geo",
+    "CM : géographie — la France, lire une carte, habiter, se déplacer, communiquer",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-emc",
+    "CM : enseignement moral et civique — République, droits, vivre ensemble",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "svt": [

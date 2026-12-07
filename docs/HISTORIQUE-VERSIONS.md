@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.15 — 🏛️ Histoire, géographie et EMC de CM1 et de CM2
+
+- Quatre chapitres de 12 questions dans la matière « Histoire-géo & EMC » (js/mat-histoire-cm.js), programme du cycle 3 :
+  - CM1 — de la Préhistoire à l’Empire : Préhistoire, Lascaux, Vercingétorix et Alésia, Clovis, Charlemagne, seigneurs et paysans, Henri IV et l’édit de Nantes, Louis XIV, 14 juillet 1789, Déclaration des droits de l’homme et du citoyen, Napoléon ;
+  - CM2 — de la République à l’Union européenne : abolition de l’esclavage (1848), lois Ferry, machine à vapeur, 11 novembre 1918, les poilus, appel du 18 juin 1940, Shoah, vote des femmes, Ve République, construction européenne, euro, abolition de la peine de mort ;
+  - Géographie (CM1 et CM2) : fleuves et montagnes, 13 régions, mers et océan, légende et échelle, aires urbaines, trajets domicile-travail, mobilités douces, Internet, écoquartiers ;
+  - EMC (CM1 et CM2) : devise et symboles de la République, laïcité, Parlement, commune et maire, droits de l’enfant, vote à 18 ans, harcèlement (3018), délégués, fraternité, règles, prudence sur Internet.
+- 48 questions, chacune avec une explication complète et une vanne par piège (sobre et sans plaisanterie pour la Shoah), dans les 6 langues (allemand, italien et portugais dans js/mat-histoire-cm-trad.js).
+- 4 fiches de cours (js/cours-fiches-histoire-primaire.js).
+- Avec la classe CM1 ou CM2, l’histoire-géo et l’EMC apparaissent maintenant dans « Ma classe ».
+- Test v13.15 ajouté ; le test v6.19 (une guerre = un chapitre « Par thème ») ne s’applique pas aux chapitres du CM, qui gardent leur frise de repères de la Préhistoire à l’Union européenne.
+
 ## Version 13.14 — 🔬 Sciences et technologie de CM1 et de CM2
 
 - Six chapitres de 10 questions (12 pour la technologie) pour le CM1 et le CM2 (programme du cycle 3), rangés dans les matières existantes (js/mat-sciences-cm.js) :
