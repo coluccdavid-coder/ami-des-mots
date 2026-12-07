@@ -5,6 +5,23 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.18 — 🎒 Anglais, histoire-géo, sciences, arts et EPS de CM1 et de CM2
+
+- **Anglais de CM** (nouveau fichier `js/mat-anglais-cm.js`) : 4 chapitres d’exercices à l’infini, avec consignes, vannes et corrections en français, espagnol, allemand, italien et portugais.
+  - Les mots du quotidien : 11 thèmes (couleurs, animaux, famille, corps, école, nourriture, actions ; et au CM2, vêtements, météo, maison, adjectifs).
+  - Les nombres jusqu’à 31 en CM1 et jusqu’à 100 en CM2, avec les pièges -teen et -ty ; les jours et les mois.
+  - 26 phrases utiles pour se présenter, saluer et parler en classe.
+  - La grammaire : be, have got, can, pluriels (y compris les irréguliers), possessifs, présent simple en CM2.
+  - La carte d’anglais devient « Anglais (CM1 → bac) », traduite dans les 6 langues.
+  - Une fiche de cours par chapitre (nouveau fichier `js/cours-fiches-anglais-primaire.js`) : l’essentiel, un exemple corrigé, la méthode, les pièges.
+- **Histoire-géographie et sciences de CM à l’infini** (nouveau fichier `js/mat-hist-sci-cm-gen.js`), en 6 langues :
+  - **Histoire** : 24 repères, d’Alésia à l’euro (CM1 jusqu’en 1815, CM2 ensuite), avec trois exercices : retrouver la date, retrouver l’événement le plus ancien, retrouver le siècle.
+  - **Géographie** : les 5 grands fleuves et leurs mers, les villes sur ces fleuves, les 5 massifs, 12 capitales d’Europe.
+  - **SVT** : 22 animaux (groupe et régime alimentaire), 17 aliments (familles), les 8 planètes (ordre et records).
+  - **Physique** : changements d’état (avec des exemples de la vie courante), énergies renouvelables ou non.
+- **Arts et EPS en CM1 et en CM2** : le programme est commun au cycle 3 (CM1, CM2, 6e), donc les chapitres du cycle 3 s’ouvrent au CM, avec leurs questions déjà traduites (nouveau fichier `js/mat-arts-eps-cm.js`). Arts : arts plastiques, écouter la musique, pratiquer la musique. EPS : savoir nager, règles, santé et sécurité, olympisme, rôles.
+- Test : v13.18 (corrections des nombres et des dates recalculées, trimestres, écran de la classe CM2, langues). Le test v13.12 cherche maintenant une matière sans CM parmi le latin, l’espagnol et la philosophie, puisque les arts et l’EPS ont leurs chapitres de CM.
+
 ## Version 13.17 — ♾️ Français de CM1 et de CM2 : des exercices à l’infini
 
 - **12 générateurs**, un par chapitre de français de CM, en plus des 15 questions écrites de chaque chapitre (nouveau fichier `js/mat-francais-cm-gen.js`) :

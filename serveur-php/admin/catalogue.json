@@ -2438,6 +2438,38 @@
      "1re",
      "Tle"
     ]
+   ],
+   [
+    "cm-en-mots",
+    "CM : les mots du quotidien (couleurs, animaux, famille, corps, école, nourriture, actions…)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-nombres",
+    "CM : les nombres, les jours et les mois",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-phrases",
+    "CM : se présenter, saluer, parler en classe",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-grammaire",
+    "CM : be, have got, can, pluriels, possessifs, présent simple",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "philo": [
@@ -4578,6 +4610,8 @@
     "ap-cycle3",
     "Arts plastiques 6e-5e : représenter, matières et outils, l’objet, l’espace",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e"
     ]
@@ -4586,6 +4620,8 @@
     "mu-ecoute",
     "Éducation musicale : écouter et comparer (timbre, tempo, nuances, formes, voix)",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4612,6 +4648,8 @@
     "mu-pratique",
     "Éducation musicale : chanter, jouer, lire le rythme et créer (voix, notation, MAO)",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4711,6 +4749,8 @@
     "eps-sante",
     "EPS : s’échauffer, l’effort, la santé et la sécurité",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4721,6 +4761,8 @@
     "eps-regles",
     "EPS : règles des sports collectifs et de l’athlétisme",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4731,6 +4773,8 @@
     "eps-nager",
     "EPS : savoir nager et activités de pleine nature (natation, course d’orientation, escalade)",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4790,6 +4834,8 @@
     "eps-roles",
     "EPS : rôles et arbitrage — arbitre, juge, coach, observateur, sécurité, fair-play",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",
@@ -4800,6 +4846,8 @@
     "eps-olympisme",
     "EPS : olympisme et culture sportive — Jeux olympiques et paralympiques, valeurs, dopage",
     [
+     "CM1",
+     "CM2",
      "6e",
      "5e",
      "4e",

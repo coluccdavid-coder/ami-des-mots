@@ -212,7 +212,7 @@
     ['« She is said to be the best player in the team. » Que comprend-on ?', 'On dit qu’elle est la meilleure joueuse de l’équipe.', [['Elle dit qu’elle est la meilleure joueuse.', 'Ce n’est pas elle qui le dit : « is said » = on dit. 🗣️'], ['Elle a été la meilleure joueuse.', 'Le temps est au présent : on dit qu’elle EST. ⚽'], ['Elle doit devenir la meilleure joueuse.', 'Rien sur l’avenir dans cette phrase. 🔮']], 'Be said to + base = on dit que…']
   ];
   const ajouter = (id, nom, dom, niv, banque, gen) => ({ id, nom, dom, niv, banque, gen });
-  window.MATIERES.ajouter({ id:'langlais', nom:'Anglais (6e → bac)', ic:'🇬🇧',
+  window.MATIERES.ajouter({ id:'langlais', nom:'Anglais (CM1 → bac)', ic:'🇬🇧',
     examens:{ '6e':'Évaluation de fin de 6e (A1)', '5e':'Évaluation de fin de 5e (A1+)', '4e':'Évaluation de fin de 4e (A2)', '3e':'Évaluation de fin de 3e (A2, socle du brevet)',
       '2nde':'Évaluation de fin de 2nde (B1)', '1re':'Bac blanc d’anglais · 1re (vers B2)', 'Tle':'Bac blanc d’anglais LVA (B2, attestation)' },
     chapitres:[
