@@ -2656,7 +2656,7 @@
   // Chaque joueur répond à la même formule (mêmes types, mêmes niveaux) ; Plumo commente entre les tours et
   // charrie les réponses, jamais les joueurs. Liens vers le défi par lien, le salon en direct et la battle contre Plumo.
   let potes = null;
-  const MATIERES_POTES = [['melange', '🎲', TXT('Le grand mélange'), TXT('Maths, anglais ET vannes')], ['culture', '📚', TXT('Culture G'), TXT('Français, histoire-géo, SVT, physique')], ['maths', '🔢', TXT('Maths'), TXT('Calcul, fractions, équations…')], ['anglais', '🇬🇧', TXT('Anglais'), TXT('Pièges, oreille, vrai ou faux')], ['langlais', '🎓', TXT('Anglais du programme'), TXT('De la 6e au bac, à ton niveau : grammaire, irréguliers, faux amis')], [TXT('vannes'), '🎤', TXT('Vannes'), TXT('Plumo clashe : trouve la meilleure punchline')]];
+  const MATIERES_POTES = [['melange', '🎲', TXT('Le grand mélange'), TXT('Maths, anglais ET vannes')], ['culture', '📚', TXT('Culture G'), TXT('Français, histoire-géo, SVT, physique')], ['maths', '🔢', TXT('Maths'), TXT('Calcul, fractions, équations…')], ['anglais', '🇬🇧', TXT('Anglais'), TXT('Pièges, oreille, vrai ou faux')], ['langlais', '🎓', TXT('Anglais du programme'), TXT('Du CM1 au bac, à ton niveau : vocabulaire, grammaire, irréguliers, faux amis')], [TXT('vannes'), '🎤', TXT('Vannes'), TXT('Plumo clashe : trouve la meilleure punchline')]];
   // Questions d'une battle : graine → toujours les mêmes pour une graine (revanche équitable).
   // Longueur : nombre de questions par joueur (mélange ; une seule matière : un peu moins).
   const LONGUEURS_POTES = { courte:[9, 6, TXT('⚡ Courte')], normale:[15, 10, TXT('🔥 Normale')], marathon:[24, 16, TXT('🏃 Marathon')] };
@@ -4075,9 +4075,9 @@
         (M.trouver('lallemand') ? c('matiere', 'lallemand', '🇩🇪', TXT('Allemand (LVB, 5e → bac)'), TXT('Cas, place du verbe, parfait, Konjunktiv II')) : '') +
         (M.trouver('philo') ? c('matiere', 'philo', '🤔', TXT('Philosophie (Tle)'), TXT('Auteurs, notions, méthode de la dissertation')) : '') +
         // v12.28 : la carte ST2S n'est plus dans la grille générale : elle reste dans « Spécialités du lycée » (blocSpecialites).
-        (M.trouver('langlais') ? (fc === 'Sup'   // v8.9 : après le bac, la carte annonce les leçons du supérieur (TOEIC, IELTS, anglais pro…), pas « 6e → bac »
+        (M.trouver('langlais') ? (fc === 'Sup'   // v8.9 : après le bac, la carte annonce les leçons du supérieur (TOEIC, IELTS, anglais pro…), pas « CM1 → bac »
           ? c('matiere', 'langlais', '🇬🇧', TXT('Anglais du supérieur'), TXT('TOEIC, IELTS, anglais universitaire, scientifique et professionnel, niveau C1'))
-          : c('matiere', 'langlais', '🇬🇧', TXT('Anglais (6e → bac)'), TXT('Grammaire, verbes irréguliers, faux amis, axes du bac, compréhension'))) : '') +
+          : c('matiere', 'langlais', '🇬🇧', TXT('Anglais (CM1 → bac)'), TXT('Grammaire, verbes irréguliers, faux amis, axes du bac, compréhension'))) : '') +
         (M.trouver('anglais-inter') ? c('matiere', 'anglais-inter', '🌐', TXT('Anglais section internationale (6e → BFI)'), TXT('Littérature, Shakespeare, rhétorique, histoire en anglais, jusqu’au BFI')) : '') +   // v6.77
         (window.MATHS ? c('maths', '', '🔢', TXT('Maths'), TXT('Du CM1 au bac, avec Prof Pi')) : '') +
         c('matiere', 'histoire', '🏛️', TXT('Histoire-géo & EMC'), TXT('Repères, géographie, citoyenneté')) +
