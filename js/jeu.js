@@ -667,9 +667,14 @@
   }
   // v12.78 : sur la page d’accueil, à quoi sert l’outil, et l’Espace parents présenté comme le seul endroit protégé par un mot de passe.
   function presentation(){
-    const li = l => l.map(x => '<li>' + esc(TXT(x)) + '</li>').join('');
-    return '<section class="presentation-accueil"><h2>' + esc(TXT('🦉 À quoi sert Ami des mots ?')) + '</h2><p>' + esc(TXT('Réviser toutes les matières, de la 6e au bac, en jouant : des questions avec la correction expliquée, des fiches de cours et des jeux, avec Plumo, un hibou qui taquine les erreurs, jamais l’élève.')) + '</p>' +
-      '<ul>' + li(['📚 Des questions de cours et des calculs, corrigés pas à pas.', '🎮 Des jeux pour apprendre les mots, en 6 langues.', '📐 Un Labo maths pour tracer des courbes et construire des figures.', '🔓 Pas de compte pour jouer : on entre et on joue. La progression reste sur cet appareil.']) + '</ul>' +
+    // v13.16 : présentation plus riche — repères en pastilles et six atouts en cartes (une colonne sur téléphone, trois sur ordinateur).
+    const puce = x => '<span>' + esc(TXT(x)) + '</span>';
+    const atout = ([ic, t, d]) => '<div class="atout"><span class="atout-ic" aria-hidden="true">' + ic + '</span><span><strong>' + esc(TXT(t)) + '</strong><small>' + esc(TXT(d)) + '</small></span></div>';
+    return '<section class="presentation-accueil"><h2>' + esc(TXT('🦉 À quoi sert Ami des mots ?')) + '</h2><p class="presentation-intro">' + esc(TXT('Réviser toutes les matières, du CM1 au bac, en jouant : des questions avec la correction expliquée, des fiches de cours et des jeux, avec Plumo, un hibou qui taquine les erreurs, jamais l’élève.')) + '</p>' +
+      '<div class="accueil-pastilles">' + ['🎒 Du CM1 au bac', '📚 Toutes les matières', '🌍 6 langues', '✅ Corrigé pas à pas'].map(puce).join('') + '</div>' +
+      '<div class="accueil-atouts">' + [['🧠', 'Des questions expliquées', 'Chaque réponse est corrigée pas à pas, avec la règle à retenir.'], ['📖', 'Des fiches de cours', 'L’essentiel, un exemple corrigé, la méthode et les pièges de chaque chapitre.'],
+        ['🎯', 'Contrôles et trimestres', 'Contrôle surprise, contrôles du 1er, 2e et 3e trimestre, brevet et bac blancs.'], ['🎮', 'Des jeux et des battles', 'Apprendre les mots en 6 langues et défier ses potes.'],
+        ['📐', 'Le Labo maths', 'Tracer des courbes, construire des figures, écrire des programmes.'], ['🔓', 'Sans compte', 'On entre et on joue : la progression reste sur cet appareil.']].map(atout).join('') + '</div>' +
       '<div class="presentation-parents"><h3>' + esc(TXT('👪 Pour les parents')) + '</h3><p>' + esc(mdpActifs() ? TXT('L’Espace parents est le seul endroit protégé par un mot de passe : celui des parents. Vous y gérez les réglages de la famille.') : TXT('L’Espace parents rassemble les réglages de la famille.')) + '</p>' +
       '<p><button class="moyen" data-a="parents">' + esc(TXT('👪 Espace parents')) + '</button></p></div></section>';
   }
@@ -688,7 +693,7 @@
       porte('porte-mots', '🗣️', esc(progTx('porteLangues')) + ' · ' + esc(LANGUES_APPRENDRE[base.cible] || ''), esc(progTx('porteLanguesSous')), 'porte-mots') +
       // v6.54 : sur l'écran Jeux, plus de porte « Mes matières » : le bouton retour y ramène déjà.
 
-      (window.MATHS && !CONFIG.OUVRIR_MATIERES ? porte('maths', '🔢', TXT('Maths'), en ? 'Year 6 to final exam · Prof Pi teases' : TXT('De la 6e au bac · Prof Pi te vanne'), 'porte-maths') : '') +
+      (window.MATHS && !CONFIG.OUVRIR_MATIERES ? porte('maths', '🔢', TXT('Maths'), en ? 'Year 6 to final exam · Prof Pi teases' : TXT('Du CM1 au bac · Prof Pi te vanne'), 'porte-maths') : '') +
       (CONFIG.OUVRIR_MATIERES ? '' : window.MATIERES ? porte('matieres', '📚', en ? 'Subjects' : TXT('Matières'), en ? 'French, history, biology, physics, exams' : TXT('Français, histoire-géo, SVT, physique, brevet & bac'), 'porte-sciences')
         : window.SCIENCES ? porte('sciences', '🚀', TXT('Sciences'), en ? 'Planets, rockets, human body' : TXT('Planètes, fusées, corps humain'), 'porte-sciences') : '') +
       // v6.22 : le professeur IA (anglais ET maths) a sa propre porte : on ne le découvrait qu'en ouvrant « Mots & anglais ».
@@ -739,7 +744,7 @@
         '<button class="gros monde-3d-accueil" data-a="accueil-3d">🌍 ' + (base.ui === 'en' ? 'Play in the 3D village' : base.ui === 'fr' ? TXT('Jouer dans le village 3D') : '3D') + ' <span>🚀</span></button>') +
         (CONFIG.MOTS_CITY_CACHE ? '' : TXT('<a class="gros monde-3d-accueil mots-city-accueil" href="mots-city.html">🛵 Mots City — l’anglais en rigolant <span>😂</span></a>')) +
         (installation ? TXT('<button class="moyen plein installer-appli" data-a="installer">📲 Installer l’appli sur cet appareil</button>') : '') +
-        (window.MATHS ? TXT('<button class="gros monde-3d-accueil maths-accueil" data-a="maths">🔢 Maths de la 6e au bac — Prof Pi te vanne <span>🦝</span></button>') : '') +
+        (window.MATHS ? TXT('<button class="gros monde-3d-accueil maths-accueil" data-a="maths">🔢 Maths du CM1 au bac — Prof Pi te vanne <span>🦝</span></button>') : '') +
         TXT('<a class="gros monde-3d-accueil professeur-ia-accueil" href="professeur.html">🧑‍🏫 Le professeur IA — Anglais & maths <span>✨</span></a>') +
         (window.SCIENCES ? TXT('<button class="gros monde-3d-accueil sciences-accueil" data-a="sciences">🚀 Sciences : planètes, fusées, corps humain <span>🔬</span></button>') : '') +
         (window.MATHS || A_EN() ? '<button class="gros monde-3d-accueil potes-accueil" data-a="potes">⚔️ ' + (base.ui === 'en' ? 'Battle with friends — maths, English, comebacks' : TXT('Battle entre potes — maths, anglais et vannes')) + ' <span>🔥</span></button>' : '')) +
@@ -3750,12 +3755,12 @@
     titre:{ fr:'Programme scolaire suivi', en:'School curriculum you follow', es:'Programa escolar que sigues', de:'Lehrplan, dem du folgst', it:'Programma scolastico che segui', pt:'Programa escolar que segues' },
     aide:{ fr:'Indépendant de la langue de l’appli : choisis le pays dont tu suis le programme.', en:'Independent of the app language: choose the country whose curriculum you follow.', es:'Independiente del idioma de la app: elige el país cuyo programa sigues.',
       de:'Unabhängig von der App-Sprache: Wähle das Land, dessen Lehrplan du folgst.', it:'Indipendente dalla lingua dell’app: scegli il Paese di cui segui il programma.', pt:'Independente da língua da aplicação: escolhe o país cujo programa segues.' },
-    fr:{ fr:'🇫🇷 France (6e → bac)', en:'🇫🇷 France (6e → baccalauréat)', es:'🇫🇷 Francia (6e → bac)', de:'🇫🇷 Frankreich (6e → Bac)', it:'🇫🇷 Francia (6e → bac)', pt:'🇫🇷 França (6e → bac)' },
+    fr:{ fr:'🇫🇷 France (CM1 → bac)', en:'🇫🇷 France (CM1 → baccalauréat)', es:'🇫🇷 Francia (CM1 → bac)', de:'🇫🇷 Frankreich (CM1 → Bac)', it:'🇫🇷 Francia (CM1 → bac)', pt:'🇫🇷 França (CM1 → bac)' },
     gb:{ fr:'🏴 Angleterre (Year 6 → A level)', en:'🏴 England (Year 6 → A level)', es:'🏴 Inglaterra (Year 6 → A level)', de:'🏴 England (Year 6 → A level)', it:'🏴 Inghilterra (Year 6 → A level)', pt:'🏴 Inglaterra (Year 6 → A level)' },
     // v6.22 : l'accueil ne parle plus de « Je parle / J'apprends » : on choisit sa langue et son programme ; la langue étrangère se choisit dans « Langues ».
     maLangue:{ fr:'🌐 Ma langue', en:'🌐 My language', es:'🌐 Mi idioma', de:'🌐 Meine Sprache', it:'🌐 La mia lingua', pt:'🌐 A minha língua' },
     monProg:{ fr:'📚 Mon programme', en:'📚 My curriculum', es:'📚 Mi programa', de:'📚 Mein Lehrplan', it:'📚 Il mio programma', pt:'📚 O meu programa' },
-    frCourt:{ fr:'🇫🇷 France · 6e → bac', en:'🇫🇷 France · 6e → bac', es:'🇫🇷 Francia · 6e → bac', de:'🇫🇷 Frankreich · 6e → Bac', it:'🇫🇷 Francia · 6e → bac', pt:'🇫🇷 França · 6e → bac' },
+    frCourt:{ fr:'🇫🇷 France · CM1 → bac', en:'🇫🇷 France · CM1 → bac', es:'🇫🇷 Francia · CM1 → bac', de:'🇫🇷 Frankreich · CM1 → Bac', it:'🇫🇷 Francia · CM1 → bac', pt:'🇫🇷 França · CM1 → bac' },
     gbCourt:{ fr:'🏴 Angleterre · Year 6 → A level', en:'🏴 England · Year 6 → A level', es:'🏴 Inglaterra · Year 6 → A level', de:'🏴 England · Year 6 → A level', it:'🏴 Inghilterra · Year 6 → A level', pt:'🏴 Inglaterra · Year 6 → A level' },
     langueApprise:{ fr:'🗣️ La langue que j’apprends', en:'🗣️ The language I’m learning', es:'🗣️ El idioma que aprendo', de:'🗣️ Die Sprache, die ich lerne', it:'🗣️ La lingua che imparo', pt:'🗣️ A língua que aprendo' },
     porteLangues:{ fr:'Langues', en:'Languages', es:'Idiomas', de:'Sprachen', it:'Lingue', pt:'Línguas' },
@@ -4062,7 +4067,7 @@
       TXT('Aide aux devoirs, toutes les matières : comprendre la consigne, retrouver la leçon, trouver la méthode — sans faire le devoir à ta place') + '</small></span></button>' : '';
     const nErr = carnetDe('fr').length, outils = cartesModules('matiere') + (nErr ? c('carnet-erreurs', 'fr', '🎯', 'Mes erreurs (' + nErr + ')', TXT('Toutes les questions ratées : elles reviennent jusqu’à ce qu’elles soient maîtrisées')) : '') +
       (window.SCIENCES ? c('sciences', '', '🚀', TXT('Sciences rigolotes'), TXT('Planètes, fusées, médecine… avec des clashs')) : '');
-    poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme de la 6e au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
+    poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CM1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
       (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
       '<div class="cartes-anglais">' +
         c('matiere', 'francais', '📝', TXT('Français'), TXT('Conjugaison, orthographe, grammaire, figures de style, littérature')) +
@@ -4074,12 +4079,12 @@
           ? c('matiere', 'langlais', '🇬🇧', TXT('Anglais du supérieur'), TXT('TOEIC, IELTS, anglais universitaire, scientifique et professionnel, niveau C1'))
           : c('matiere', 'langlais', '🇬🇧', TXT('Anglais (6e → bac)'), TXT('Grammaire, verbes irréguliers, faux amis, axes du bac, compréhension'))) : '') +
         (M.trouver('anglais-inter') ? c('matiere', 'anglais-inter', '🌐', TXT('Anglais section internationale (6e → BFI)'), TXT('Littérature, Shakespeare, rhétorique, histoire en anglais, jusqu’au BFI')) : '') +   // v6.77
-        (window.MATHS ? c('maths', '', '🔢', TXT('Maths'), TXT('De la 6e au bac, avec Prof Pi')) : '') +
+        (window.MATHS ? c('maths', '', '🔢', TXT('Maths'), TXT('Du CM1 au bac, avec Prof Pi')) : '') +
         c('matiere', 'histoire', '🏛️', TXT('Histoire-géo & EMC'), TXT('Repères, géographie, citoyenneté')) +
         c('matiere', 'svt', '🧬', TXT('SVT'), TXT('Le vivant, le corps humain, la Terre, la génétique')) +
         c('matiere', 'physique', '⚗️', TXT('Physique-chimie'), TXT('Matière, électricité, vitesse, énergie')) +
         (M.trouver('ens-sci') ? c('matiere', 'ens-sci', '🔬', TXT('Enseignement scientifique (1re, Tle)'), TXT('Matière, Soleil, Terre, son et musique, climat, énergies, vivant')) : '') +
-        (M.trouver('techno') ? c('matiere', 'techno', '⚙️', TXT('Technologie (5e → 3e)'), TXT('Objets techniques, matériaux, énergie, programmation, réseaux')) : '') +
+        (M.trouver('techno') ? c('matiere', 'techno', '⚙️', TXT('Technologie (CM1 → 3e)'), TXT('Objets techniques, matériaux, énergie, programmation, réseaux')) : '') +
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
@@ -4174,7 +4179,7 @@
       (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
         (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + (lycee ? '' : cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '')) +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
         '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
-          d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + '</em></button>';
+          d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + (c.gen ? ' <span class="infini" title="∞" aria-label="∞">♾️</span>' : '') + '</em></button>';
             // v6.54 : 📖 « Je n'ai pas compris la leçon » à côté de chaque chapitre qui a des questions écrites.
             return MODULES.actions['lecon-chap'] && Array.isArray(c.banque) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button></div>' : btn; }).join('') + '</div></section>').join('') + '</div>' +
           (lycee ? '<h3 class="outils-matiere">' + TXT('🧰 Pour aller plus loin') + '</h3>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') : '')   // v10.76 : en spécialité, les chapitres d'abord
@@ -4396,7 +4401,7 @@
     const THm = THEMES.length, th = THEMES.filter(x => CONFIG.THEMES_GRATUITS.includes(x)).length, JE = MECAS.length, je = MECAS.filter(m => CONFIG.JEUX_GRATUITS.includes(m[0])).length;
     const cp = (CONFIG.COINS_PLUS || []).filter(c => NOMS_COINS[c]), li = x => '<li>' + x + '</li>';
     const gratuit = [
-      '📚 ' + esc(TXT('Toutes les matières, de la 6e au bac et après : questions expliquées et fiches de cours')) + (cp.includes('experts') ? ' ' + esc(TXT('(sauf niveaux experts)')) : ''),
+      '📚 ' + esc(TXT('Toutes les matières, du CM1 au bac et après : questions expliquées et fiches de cours')) + (cp.includes('experts') ? ' ' + esc(TXT('(sauf niveaux experts)')) : ''),
       '🔁 ' + esc(TXT('Entraînements, révisions, carnet d’erreurs et Espace parents')),
       '🖼️ ' + th + '/' + THm + ' ' + esc(TXT('thèmes de mots')) + ' · ' + je + '/' + JE + ' ' + esc(TXT('sortes de jeux')),
       '👤 ' + CONFIG.JOUEURS_GRATUITS + ' ' + esc(TXT('profil(s) sur l’appareil')),
