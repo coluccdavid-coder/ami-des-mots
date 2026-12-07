@@ -5,6 +5,65 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.11 — 🩺 Médecine, troisième lot : les hormones, le sang, les cancers et les médicaments
+
+- Médecine clinique (js/mat-medecine-grands-3.js) : 60 questions nouvelles, en 6 langues, chacune avec une explication complète.
+- Endocrinologie : +20 questions — Addison, Cushing, acromégalie, Basedow, Hashimoto, dépistage néonatal, phéochromocytome, hyperparathyroïdie, diabète insipide, analogues du GLP-1 et gliflozines, hypothalamus, glucagon, boucle fermée, ostéoporose, SOPK, prolactinome, iode radioactif, sel iodé et la première hormone (sécrétine, 1902).
+- Hématologie et cancérologie : +20 questions — triade de Virchow, première chimiothérapie (1942), Farber, imatinib, trastuzumab, immunothérapie (Nobel 2018), CAR-T, greffe de moelle, curiethérapie, Doll et Hill, vaccins anticancer, drépanocytose « maladie moléculaire », thalassémie, anti-D, donneur universel, biopsie, PSA, Henrietta Lacks, Hodgkin, cancers évitables.
+- Nouveau chapitre « Pharmacologie : les médicaments qui ont changé l’histoire » : aspirine, morphine, quinine, paracétamol, thalidomide, Mediator, pilule, statines, bêtabloquants, Helicobacter, ivermectine, artémisinine, AZT, génériques, phases des essais, pamplemousse, ciclosporine, héparine, warfarine, pharmacovigilance ; avec sa fiche de cours.
+
+## Version 13.10 — 🩺 Médecine, deuxième lot : la psychiatrie, le souffle et le bloc opératoire
+
+- Médecine clinique (js/mat-medecine-grands-2.js) : 60 questions nouvelles, en 6 langues, chacune avec une explication complète.
+- Psychiatrie : +20 questions, de Pinel et Pussin, Kraepelin, Bleuler et Freud à la chlorpromazine (1952), au lithium (Cade), à l’imipramine et aux ISRS ; thérapie cognitive (Beck), DSM et CIM, électroconvulsivothérapie, autisme (Kanner), TDAH, Korsakoff, delirium tremens, syndrome malin des neuroleptiques, psychiatrie de secteur, catatonie, thérapie comportementale dialectique, effet placebo.
+- Pneumologie : +20 questions — spiromètre de Hutchinson, mucoviscidose et CFTR, surfactant, pneumothorax, amiante, D-dimères, polio de Copenhague et naissance de la réanimation, légionellose, coqueluche, corticoïdes inhalés, hippocratisme digital, apnée du sommeil et PPC, corps étranger, tuberculine, VRS et nirsévimab, oxygène et BPCO, sarcoïdose, transsudat et exsudat, poumon d’acier.
+- Nouveau chapitre « Chirurgie et anesthésie » : éther (Morton), chloroforme (John Snow et la reine Victoria), gants (Halsted), curare, score ASA, check-list de l’OMS, hyperthermie maligne, jeûne, cœlioscopie (Mouret), opération Lindbergh, Kocher, Billroth, cœur-poumon artificiel (Gibbon), greffe de visage, rachianesthésie (Bier), cocaïne (Koller), autoclave, lever précoce, PCA, triage de Larrey ; avec sa fiche de cours.
+
+## Version 13.9 — 🩺 Médecine : le cœur, le cerveau, les épidémies et les grands médecins
+
+- Médecine clinique (js/mat-medecine-grands.js) : 80 questions nouvelles, en 6 langues (français, anglais, espagnol, allemand, italien, portugais), chacune avec une explication complète.
+- Cardiologie : +20 questions (nœud sinusal et ECG, tétralogie de Fallot, tako-tsubo, péricardite, rétrécissement aortique, anévrisme, NYHA, cardiomyopathie hypertrophique, DAE, pacemaker) et les grands noms du cœur : Harvey, Laennec, Withering, Forssmann, Barnard.
+- Neurologie, le cerveau : +20 questions (aires de Broca et de Wernicke, thrombectomie, héminégligence, SLA, amyloïde, barrière hémato-encéphalique, neuroplasticité, hippocampe, IRM fonctionnelle, méningocoque, aura) et ses découvreurs : Charcot, Parkinson, Cajal, Sherrington, Berger, Penfield.
+- Nouveau chapitre « Épidémies et pandémies » : peste, choléra et John Snow, variole et Jenner, rage et Pasteur, Koch, grippe de 1918, fièvre jaune, découverte des virus, VIH, Ebola, ARN messager, R0 et immunité collective, quarantaine, Semmelweis.
+- Nouveau chapitre « Histoire de la médecine » : d’Hippocrate et Galien à Avicenne, Vésale, Paré, Claude Bernard, Lister, Röntgen, Marie Curie, Landsteiner, l’insuline, les sulfamides, les greffes, Salk, Nightingale, Dunant, Madeleine Brès, l’ADN et la médecine fondée sur les preuves.
+- Une fiche de cours pour chacun des deux nouveaux chapitres (js/cours-fiches-medecine-specialites.js), utilisée aussi par « 📖 J’apprends » et le rappel de cours.
+
+## Version 13.8 — 📖 J’apprends : la leçon avant les exercices, et plus de questions
+
+- Nouveau parcours « 📖 J’apprends » (js/mod-apprendre.js) : quand on ouvre un chapitre jamais travaillé, l’appli propose de commencer par la leçon guidée (réglage « Leçon avant un nouveau chapitre », activé par défaut ; CONFIG_JEU.LECON_AUTO pour la valeur par défaut).
+- La leçon guidée suit la fiche de cours du chapitre, en étapes courtes avec une barre de progression : l’essentiel (deux points par écran), un exemple corrigé dévoilé étape par étape, la méthode et les pièges, puis 3 questions pour vérifier qu’on a compris. 2 sur 3 : leçon validée ✅ (gardée sur l’appareil), on passe à l’entraînement ; sinon, l’appli propose de relire la leçon.
+- Dans chaque correction, « 📖 Rappel de cours » donne le point de la fiche le plus proche de la question, ouvert d’office quand on s’est trompé (nouveau crochet MODULES.hooks.correction dans js/jeu.js).
+- Plus de questions : histoire-géo et EMC de 1re (js/mat-histoire-1re-plus.js) — 10 questions de plus, chacune avec une explication complète, pour le cours 1H1 (Concordat, plébiscites, préfets, Austerlitz, Waterloo, Restauration…), le XIXe siècle et la IIIe République, la métropolisation et l’EMC de 1re, dans les 6 langues et dans le même ordre. Ces chapitres passent de 20 à 30 questions. L’italien et le portugais, chargés à la demande, reçoivent leur part à leur arrivée.
+- Et aussi (js/mat-svt-1re-plus.js) : SVT de spécialité de 1re — mutations de l’ADN, expression du génome, système immunitaire — et repères de physique-chimie de 1re (moles, énergies, ondes, puissance, liaisons, concentration), 10 questions de plus chacun, dans les 6 langues. Les calculs des nouvelles questions de physique sont vérifiés par le test.
+- Les nouvelles questions du XIXe siècle sont aussi rangées dans le thème « Le XIXe siècle et la IIIe République ».
+- Français de 1re (js/mat-francais-1re-plus.js) : 10 questions de plus en grammaire du bac, figures de style et parcours du programme, en français, anglais et espagnol, toujours avec une explication complète.
+- Les questions de physique ajoutées sont rangées dans les thèmes de physique (chimie, énergie, ondes) ; les vannes allemandes ont été revues pour passer le juge.
+
+## Version 13.7 — 📊 SES : des calculs dans tous les chapitres
+
+- Les 21 chapitres de SES qui n’avaient que leur banque écrite ont maintenant des exercices générés à l’infini, en 6 langues, avec 4 choix et des erreurs expliquées.
+- Deux nouvelles séries de 10 types : sociologie et science politique (taux d’abstention et de participation, part des suffrages exprimés, marge d’erreur et intervalle de confiance d’un sondage, effectifs et proportions, variations en points, taux de plainte) ; environnement (émissions par habitant, taxe carbone, quotas à acheter, objectif de réduction, intensité carbone, part des renouvelables, empreinte carbone, coût de dépollution, indice base 100).
+- Les autres chapitres reprennent la série de leur thème (marché, financement, croissance, commerce, chômage, mobilité) ; « Cours de SES » mélange toutes les séries.
+
+## Version 13.6 — 🌍 Plus aucun générateur en français seulement
+
+- Les quatre derniers générateurs qui ne parlaient que français parlent maintenant anglais, espagnol, allemand, italien et portugais (js/mat-gens-traduits.js) : verbes irréguliers anglais (sens du verbe dans la langue de l’élève), écriture binaire en NSI, indicateurs de santé ST2S (incidence, prévalence, mortalité, taux d’évolution) et physique-chimie pour la santé (dilution, masse de soluté, dose par kilo, pH).
+- En français, chaque chapitre garde exactement son générateur d’origine. Ces quatre chapitres s’affichent désormais dans les autres langues.
+- Le test vérifie la langue de chaque question (aucun mot français), les choix distincts, les vannes acceptées par le juge, la virgule décimale et les conversions binaires.
+
+## Version 13.5 — 📐 Problèmes du second degré (1re)
+
+- Nouveau chapitre généré « Problèmes du second degré » (js/maths-1re-problemes.js) pour l’exercice « problème, aucune indication » des évaluations de 1re. 10 types : aire maximale d’un enclos (clôturé entièrement ou contre un mur), bénéfice (où il est maximal, combien il vaut, quand il est positif), hauteur d’une balle (instant du maximum, retour au sol), entiers consécutifs, dimensions d’un rectangle, deux nombres de somme et de produit donnés.
+- Chaque correction donne la mise en équation (inconnue, fonction ou équation, sommet ou Δ, retour au problème). Deux nouvelles erreurs expliquées : confondre l’endroit et la valeur du maximum, et garder une solution qui n’a pas de sens.
+- 6 langues, fiche de cours avec un exemple rédigé, rangé au 1er trimestre de 1re. Le test recalcule chaque réponse à partir de l’énoncé.
+
+## Version 13.4 — ⚡ Contrôle surprise
+
+- Nouveau mode « ⚡ Contrôle surprise » (js/mod-surprise.js), dans les matières et dans le coin maths : sans prévenir, comme en classe. L’appli choisit elle-même 2 à 4 chapitres déjà travaillés, maths et autres matières mélangées, en tirant plus souvent ceux où l’on se trompe le plus. Elle pose 10 questions en 12 minutes, notées sur 20.
+- Les chapitres ne sont dévoilés qu’à la fin, avec le score de chacun (🔴 à revoir, ✅ acquis). Les réponses comptent dans la progression et dans le carnet d’erreurs.
+- La carte affiche la dernière note et la moyenne (30 dernières notes gardées sur l’appareil). Un jour sur trois environ, jamais le lendemain d’un contrôle surprise, l’accueil annonce « ⚡ Contrôle surprise ! Sortez une feuille… ».
+- Sans chapitre travaillé, le contrôle prend des chapitres de la classe au hasard. 6 langues, rien n’est envoyé.
+
 ## Version 13.3 — 🏛️ Cours de 1re « Révolution et nation » et 📐 tableaux de signes du second degré
 
 - Histoire : nouveau chapitre « Cours de 1re (1H1) : la Révolution française et l’Empire, une nouvelle conception de la nation » (js/mat-histoire-1re-h1.js), 20 questions tirées d’un vrai cours et de son sujet blanc, en français, anglais, espagnol, allemand, italien et portugais. Les pièges relevés dans le cahier ont leur question (exécution de Louis XVI le 21 janvier 1793, 17 juin / 20 juin / 9 juillet 1789, Olympe de Gouges, « la patrie en danger » proclamée par l’Assemblée législative).

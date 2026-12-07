@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-a585a4fbe6';
+const CACHE = 'amidesmots-e45a9b0481';
 const FICHIERS = [
  "./",
  "index.html",
@@ -48,6 +48,8 @@ const FICHIERS = [
  "js/mod-labo-maths.js",
  "js/mod-dons.js",
  "js/mod-controle.js",
+ "js/mod-surprise.js",
+ "js/mod-apprendre.js",
  "js/mod-retro-plus.js",
  "js/mod-trimestres.js",
  "js/mod-revision.js",
@@ -85,6 +87,7 @@ const FICHIERS = [
  "js/cours-fiches-llcer.js",
  "js/cours-fiches-medecine-clinique.js",
  "js/cours-fiches-medecine-clinique-plus.js",
+ "js/cours-fiches-medecine-specialites.js",
  "js/cours-fiches-medecine-expert.js",
  "js/cours-fiches-scientifique.js",
  "js/cours-fiches-scientifique-2.js",
@@ -568,6 +571,12 @@ const FICHIERS = [
  "js/mat-emc-lycee.js",
  "js/mat-histoire-niveaux.js",
  "js/mat-niveaux-revus-2026.js",
+ "js/mat-histoire-1re-plus.js",
+ "js/mat-svt-1re-plus.js",
+ "js/mat-francais-1re-plus.js",
+ "js/mat-medecine-grands.js",
+ "js/mat-medecine-grands-2.js",
+ "js/mat-medecine-grands-3.js",
  "js/themes.js",
  "js/mod-angleterre.js",
  "js/mod-programmes.js",
@@ -604,6 +613,7 @@ const FICHIERS = [
  "js/maths-2026-5e.js",
  "js/maths-2026-2nde.js",
  "js/maths-2026-1re.js",
+ "js/maths-1re-problemes.js",
  "js/maths-2026-autres.js",
  "js/maths-2026-college.js",
  "js/maths-2026-complements.js",
@@ -701,6 +711,7 @@ const FICHIERS = [
  "js/mat-st2s-tle.js",
  "js/mat-st2s-expert.js",
  "js/mat-st2s-pcs-plus.js",
+ "js/mat-gens-traduits.js",
  "js/mat-ses-programme.js",
  "js/mat-hggsp-programme.js",
  "js/mat-hlp-programme.js",
