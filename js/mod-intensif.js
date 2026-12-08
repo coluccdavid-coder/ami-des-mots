@@ -386,7 +386,7 @@
   const carteCamp = (d) => '<div class="cartes-anglais">' + M.carte('camp', d, '🎖️', api().esc(tx('🎖️ Camp d’entraînement')).replace(/^🎖️ /, ''), api().esc(tx('Mission du jour, séries sans filet, fiches de cours : l’entraînement intensif pour réussir ses examens.'))) + '</div>';
   M.cartes.matiere.unshift(() => carteCamp('matieres'));
   M.cartes.maths.unshift(() => carteCamp('maths'));
-  M.cartes.maths.push(() => MATR() && MATR().trouver('mathematicien') ? '<div class="cartes-anglais">' + M.carte('matiere', 'mathematicien', '🧠', api().esc(tx('Niveau mathématicien')), api().esc(tx('Raisonnement, arithmétique, nombres complexes : au-delà du programme.'))) + '</div>' : '');
+  M.cartes.maths.push(() => MATR() && MATR().trouver('mathematicien') && !/^CM/.test((api().etatMaths && api().etatMaths().niveau) || '') ? '<div class="cartes-anglais">' + M.carte('matiere', 'mathematicien', '🧠', api().esc(tx('Niveau mathématicien')), api().esc(tx('Raisonnement, arithmétique, nombres complexes : au-delà du programme.'))) + '</div>' : '');
 
   Object.assign(M.actions, {
     'camp':v => { if(v === 'maths' || v === 'matieres') origine = v; return accueil(); },

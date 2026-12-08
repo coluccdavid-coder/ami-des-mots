@@ -5,6 +5,84 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.32 — 🌍 Section internationale : la 2nde étoffée
+
+- La 2nde internationale passe de 6 à 9 chapitres, pour se rapprocher de la 1re et de la terminale. 3 chapitres de 20 questions, en anglais comme le reste de la section, chacun avec sa fiche :
+  - **poetry and drama** : sonnet, iambic pentameter, blank verse, enjambment, soliloquy, aside, dramatic irony, tragic hero ;
+  - **non-fiction, media and rhetoric** : ethos, pathos, logos, rule of three, bias, clickbait, fact-checking, primary sources ;
+  - **DNL, geography in English** : population, migration, cities, risks, resources, sustainable development, HDI.
+- Les noms des chapitres sont traduits dans les 5 langues. Les nouveaux chapitres sont rangés après les autres chapitres de 2nde. Nouveau fichier : `js/mat-anglais-inter-2nde.js`. Test : v13.32.
+
+## Version 13.31 — 🩺 Études d’infirmier et médecine clinique plus complètes
+
+- **4 nouveaux chapitres**, à l’infini, en 6 langues, chacun avec sa fiche :
+  - IFSI, **constantes vitales** : fréquence cardiaque et respiratoire, pression artérielle, température, SpO2, glycémie, avec les repères chez l’adulte ; diurèse et score de Glasgow ;
+  - IFSI, **échelles et transmissions** : douleur (EVA, Algoplus, EVENDOL…), escarre (Braden, Norton), conscience, dénutrition ; transmissions ciblées (DAR), macrocible, SAED ;
+  - médecine clinique, **sémiologie** : Murphy, McBurney, Babinski, Kernig, Lasègue, signe du godet… et les symptômes à nommer ;
+  - médecine clinique, **ECG de base** : fréquence par les grands carreaux, PR, QRS, rythme sinusal, fibrillation atriale.
+- Les chapitres restent groupés par domaine. IFSI : 18 chapitres ; médecine clinique : 26. Nouveau fichier : `js/mat-sante-plus.js`. Test : v13.31.
+
+## Version 13.30 — 🧹 Collège : la classe choisie bien identifiée
+
+- De la 6e à la 3e, un chapitre ou un domaine commun à plusieurs classes s’affiche avec la classe choisie, comme au CM1 et au CM2 :
+  - « EMC 6e-5e : … » devient « EMC 5e : … » en 5e ;
+  - « SVT cycle 4 · … » devient « SVT 4e · … » en 4e ;
+  - « Cycle 4 : le vivant… » devient « 3e : le vivant… » en 3e.
+- Même chose dans les noms traduits : « Civics, Years 6–7 » devient « Civics, Year 7 » en 5e ; « Klassen 8–9 » devient « Klasse 9 » en 3e.
+- Rien n’est renommé dans les données : sans classe choisie, le nom d’origine reste. Fonction `auCollege` dans `js/matieres.js`. Test : v13.30.
+
+## Version 13.29 — 🩺 Médecine : plus complète et mieux rangée
+
+- **4 nouveaux chapitres de PASS et LAS**, à l’infini, en 6 langues, chacun avec sa fiche :
+  - **embryologie** : de la fécondation (ampoule de la trompe) au fœtus, morula, blastocyste, nidation, gastrulation et les trois feuillets, neurulation ;
+  - **biostatistiques** : moyenne, médiane, sensibilité, spécificité (calculs générés), prévalence, incidence, essai randomisé ;
+  - **anatomie du système nerveux** : lobes et fonctions (Broca, Wernicke), cervelet, tronc cérébral, neurone, synapse, myéline, nerfs crâniens et rachidiens ;
+  - **anatomie de l’appareil digestif** : rôle de chaque organe et des glandes annexes, duodénum, chyme, villosités, vitamine B12.
+- **Rangement** : le chapitre d’anatomie générale rejoint le domaine « Anatomie », avec les os, les articulations, les sens et les deux nouveaux chapitres.
+- La médecine (PASS, LAS) passe de 16 à 20 chapitres. Nouveau fichier : `js/mat-medecine-plus.js`. Test : v13.29.
+
+## Version 13.28 — 📅 CM2 : en avance sur le programme 2027
+
+- Le nouveau programme d’histoire-géographie du cycle 3 (BO n° 22 du 28 mai 2026) arrive au CM2 à la rentrée 2027. Trois de ses thèmes, absents du CM2 actuel, sont déjà là, à l’infini, en 6 langues, chacun avec sa fiche :
+  - **de la République à l’Empire (1792-1815)** : Ire République, Consulat, Code civil, préfets, lycées, Légion d’honneur, sacre, Austerlitz, Waterloo ;
+  - **l’eau douce, une ressource à partager** : eau douce et salée, parcours de l’eau du robinet, usages, gestes pour l’économiser ;
+  - **l’organisation du territoire français** : communes, 101 départements, 18 régions, qui gère quoi, grandes villes et régions, outre-mer.
+- Rien ne change au CM1 ; les chapitres actuels du CM2 restent. Nouveau fichier : `js/mat-cm2-2027.js`. Test : v13.28.
+
+## Version 13.27 — 🧹 Outils adaptés au CM
+
+- Avec la classe CM1 ou CM2, les cartes d’outils (page des matières et page de maths) parlent d’école primaire : le camp d’entraînement sert à « bien réussir en classe » (plus « réussir ses examens »), la correction par Plumo corrige « un petit texte en français ou en anglais » (plus de « dissertation »), le labo maths propose « figures, constructions et programmes de calcul » (plus de « fonctions »).
+- Test : v13.26 (CM1 et CM2 bien identifiés) vérifie aussi ces cartes.
+
+## Version 13.26 — 🧹 CM1 et CM2 bien identifiés, révision du second degré, Officiel complété, lire et comprendre, EMC
+
+- **CM1 et CM2 bien identifiés** :
+  - avec la classe CM1 choisie, chaque chapitre s’affiche « CM1 : … » (les chapitres communs « CM : … », les arts et l’EPS du cycle 3 sans la mention « 6e-5e ») et les domaines « (CM1) » ; même chose au CM2 ;
+  - les cartes des matières annoncent ce qu’on travaille vraiment à ce niveau (« Français · CM1 : conjugaison, accords, homophones… »), sans « jusqu’au bac » ni « oral du brevet » ;
+  - en maths, la carte « Niveau mathématicien » n’apparaît plus au CM.
+- **« Après le bac »** : les études supérieures (médecine, infirmier, droit, banque, astrophysique) remontent juste sous les matières, avant les niveaux experts et les outils.
+- **Révision de 1re dans l’appli** : chapitre de maths « Révision : évaluation sur le second degré » qui mélange, comme un contrôle, racines et forme factorisée, équations, signe et inéquations, produit et quotient, problèmes ; corrections calculées, 6 langues, fiche de révision complète.
+- **Officiel** : 6 liens de plus — tous les niveaux, cycle 2, école élémentaire (programmes et horaires), cycle 3 (CM1, CM2, 6e) avec le BO n° 24 du 11 juin 2026, nouveau programme d’histoire-géographie (BO n° 22 du 28 mai 2026), programmes du collège ; traduits. La référence du programme dans chaque matière est trouvée par titre, et s’affiche aussi au CM.
+
+- **Lire et comprendre (CM1 et CM2)** : 8 courts textes originaux (une matinée, un phare, un hérisson, une pièce de théâtre, les hirondelles, une boîte du grenier, un club de robotique, un camping), 3 questions chacun. Questions en français, anglais ou espagnol ; chaque piège renvoie au passage du texte qui donne la réponse.
+- **EMC (CM1 et CM2)**, 6 langues :
+  - les droits de l’enfant et les devoirs de l’élève (Convention de 1989, UNICEF, règlement) ;
+  - vivre ensemble (respect, harcèlement et numéro 3018, conseil d’élèves, tolérance, égalité filles-garçons) ;
+  - la sécurité (15, 17, 18, 112, 119, casque à vélo, données personnelles en ligne).
+- Chaque chapitre propose au moins 20 questions différentes. Nouveaux fichiers : `js/mat-cm-lecture-emc.js`, `js/maths-1re-revision-second-degre.js`. Tests : deux tests v13.26.
+
+## Version 13.25 — ✍️ Français et anglais de CM : 15 chapitres à l’infini
+
+- **Français** (questions en français, anglais et espagnol, mots français entre « ») :
+  - au CM1 : c ou ç, g, ge ou gu ; m devant m, b, p ; les pronoms personnels sujets ; le féminin des noms ; l’ordre alphabétique et le dictionnaire ;
+  - au CM1 et au CM2 : les mots invariables ;
+  - au CM2 : les adverbes en -ment.
+- **Anglais** (consignes en français, espagnol, allemand, italien et portugais) :
+  - au CM1 et au CM2 : les prépositions de lieu (in, on, under, behind, next to, in front of), dire l’heure, there is / there are, like / don’t like / do you like, les mots interrogatifs (what, where, who, when, how), les lieux de la ville, les sports et les loisirs ;
+  - au CM2 : ce qui se passe maintenant (am / is / are + -ing).
+- Chaque chapitre propose au moins 20 questions différentes, garde la fiche et le domaine de son chapitre d’origine.
+- Nouveaux fichiers : `js/mat-francais-cm-2.js`, `js/mat-anglais-cm-2.js`. Test : v13.25.
+
 ## Version 13.24 — 🎯 Chapitres ciblés de CM, deuxième lot (22 notions)
 
 - **Une notion par chapitre**, comme pour le français et les maths de CM (v13.19, v13.20) : 22 nouveaux chapitres ciblés, tirés des chapitres à l’infini des versions 13.21 à 13.23. Chacun ne pose qu’un seul type d’exercice, garde la fiche, le domaine et les 6 langues de son chapitre d’origine.

@@ -993,6 +993,64 @@
     [
      "CM2"
     ]
+   ],
+   [
+    "cm1-x-c-g",
+    "CM1 : c ou ç ? g, ge ou gu ?",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-m-mbp",
+    "CM1 : m devant m, b, p",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm-x-invariables",
+    "CM : les mots invariables à connaître",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm1-x-pronoms",
+    "CM1 : les pronoms personnels sujets",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-feminin-noms",
+    "CM1 : le féminin des noms",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm1-x-ordre-alpha",
+    "CM1 : l’ordre alphabétique et le dictionnaire",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "cm2-x-adverbes",
+    "CM2 : les adverbes en -ment",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-x-lecture",
+    "CM : lire et comprendre un texte",
+    [
+     "CM1",
+     "CM2"
+    ]
    ]
   ],
   "histoire": [
@@ -1650,6 +1708,51 @@
    [
     "cm2-y-tri",
     "CM2 : trier ses déchets",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-emc-droits",
+    "CM : les droits de l’enfant et les devoirs de l’élève",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-emc-ensemble",
+    "CM : vivre ensemble (respect, harcèlement, conseil d’élèves)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-emc-securite",
+    "CM : la sécurité (numéros d’urgence, vélo, Internet)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-h-empire",
+    "CM2 : de la République à l’Empire (1792-1815)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-g-eau",
+    "CM2 : l’eau douce, une ressource à partager",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm2-g-territoire",
+    "CM2 : l’organisation du territoire français (communes, départements, régions)",
     [
      "CM2"
     ]
@@ -2311,13 +2414,6 @@
   ],
   "medecine": [
    [
-    "anatomie",
-    "Anatomie",
-    [
-     "Sup"
-    ]
-   ],
-   [
     "physio",
     "Physiologie, microbes et essais cliniques",
     [
@@ -2332,6 +2428,13 @@
     ]
    ],
    [
+    "anatomie",
+    "Anatomie",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "anat-os-articulations",
     "Anatomie détaillée : crâne, bassin, articulations, croissance osseuse et muscles",
     [
@@ -2341,6 +2444,20 @@
    [
     "anat-recepteurs-sens",
     "Anatomie détaillée : récepteurs de la peau, œil, oreille, goût et odorat",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "anat-nerveux",
+    "Anatomie du système nerveux",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "anat-digestif",
+    "Anatomie de l’appareil digestif",
     [
      "Sup"
     ]
@@ -2381,6 +2498,13 @@
     ]
    ],
    [
+    "embryologie",
+    "Embryologie : de la fécondation au fœtus",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "pharmacologie",
     "Pharmacologie",
     [
@@ -2390,6 +2514,13 @@
    [
     "sante-publique",
     "Santé publique et biostatistiques",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "biostatistiques",
+    "Biostatistiques : moyenne, médiane, sensibilité, spécificité",
     [
      "Sup"
     ]
@@ -3365,6 +3496,69 @@
     "cm-en-g-pres",
     "CM2 : le présent simple (he plays)",
     [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-prep",
+    "CM : in, on, under, behind… (prépositions de lieu)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-heure",
+    "CM : dire l’heure en anglais",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-there",
+    "CM : there is / there are",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-like",
+    "CM : like, don’t like, do you like ?",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-questions",
+    "CM : poser une question (what, where, who, when, how)",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-g-ing",
+    "CM2 : ce qui se passe maintenant (am / is / are + -ing)",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-ville",
+    "CM : les lieux de la ville",
+    [
+     "CM1",
+     "CM2"
+    ]
+   ],
+   [
+    "cm-en-t-loisirs",
+    "CM : les sports et les loisirs",
+    [
+     "CM1",
      "CM2"
     ]
    ]
@@ -6413,6 +6607,27 @@
     ]
    ],
    [
+    "si-2nde-poetry",
+    "2nde internationale : poetry and drama — form, metre, stagecraft",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "si-2nde-nonfiction",
+    "2nde internationale : non-fiction, media and rhetoric",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "dnl-2nde-geo",
+    "DNL 2nde : geography in English — population, cities, risks, resources",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "bfi-1re-grammar",
     "BFI 1re : advanced grammar (C1) — subjunctive, inversion, clefts",
     [
@@ -7934,6 +8149,13 @@
     ]
    ],
    [
+    "ecg-base",
+    "ECG de base : fréquence, PR, QRS, rythmes",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "neurologie",
     "Neurologie : AVC, épilepsie, Parkinson, méningite",
     [
@@ -8034,6 +8256,13 @@
    [
     "med-exp-biologie",
     "Expert · interpréter la biologie : acide-base, ionogramme, rein, marqueurs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "semiologie",
+    "Sémiologie : les grands signes cliniques",
     [
      "Sup"
     ]
@@ -8207,6 +8436,20 @@
    [
     "perioperatoire",
     "Périopératoire et douleur : avant, pendant et après le bloc",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "constantes",
+    "Constantes vitales : valeurs normales chez l’adulte",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "echelles-transmissions",
+    "Échelles d’évaluation et transmissions ciblées",
     [
      "Sup"
     ]

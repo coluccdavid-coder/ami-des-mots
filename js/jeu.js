@@ -3964,7 +3964,7 @@
       TXT('<p class="ton-prof">Ton de Prof Pi : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === e.ton ? ' actif' : '') + '" data-a="maths-ton" data-v="' + k + '" aria-pressed="' + (k === e.ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       TXT('<div class="actions serrees"><button class="moyen plein" data-a="maths-melange">🔁 Entraînement mélangé</button>') +
         (niv.examen && M.EXAMENS[niv.examen] ? '<button class="moyen" data-a="maths-examen">📝 ' + esc(M.tr.examen(niv.examen)) + (e.examens[e.niveau] != null ? ' (' + window.MATHS.nb(e.examens[e.niveau], 1) + '/20)' : '') + '</button>' : '') +
-        TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + cartesModules('maths').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v10.48 : les cartes du coin maths côte à côte, dans une seule grille (comme les matières)
+        TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + pourCM(cartesModules('maths'), etatMaths().niveau).replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v10.48 : les cartes du coin maths côte à côte, dans une seule grille (comme les matières)
       // v5.75 : les chapitres rangés par domaine, en blocs côte à côte (plus de longue colonne à moitié vide).
       '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.tr.domaine(d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' + d.l.map(c => M.disponible(c[0])
         ? '<div class="chap-ligne"><button class="chap" data-a="maths-chap" data-v="' + esc(c[0]) + '"><span>' + esc(M.tr.chap(c)) + '</span><em>' + (etoiles(c[0]) || '▶ ' + SERIE_N) + '</em></button><button class="chap-lecon" data-a="maths-cours" data-v="' + esc(c[0]) + '" title="' + esc(TXT('📚 Cours et exemples')) + '" aria-label="' + esc(TXT('📚 Cours et exemples')) + ' : ' + esc(M.tr.chap(c)) + '">📚</button></div>'
@@ -4054,19 +4054,38 @@
   // une leçon de 16 questions donne donc une série de 16. Le bouton du chapitre affiche le vrai nombre.
   const SERIE_N = 20;
   function nbSerie(c, niveau){ if(c.gen || !Array.isArray(c.banque)) return SERIE_N; const ix = MATIERES.indicesNiveau(c, niveau); return Math.min(SERIE_N, ix ? ix.length : c.banque.length); }
+  // v13.26 : au CM, les cartes d’outils parlent d’école primaire (pas d’examens, de dissertation ni de fonctions).
+  const OUTILS_CM = [['l’entraînement intensif pour réussir ses examens.', 'l’entraînement intensif pour bien réussir en classe.'], ['Un petit texte en anglais ou un paragraphe de dissertation, noté et corrigé', 'Un petit texte en français ou en anglais, noté et corrigé'],
+    ['Fonctions, figures, programmes de construction, de calcul et algorithmes ; GeoGebra', 'Figures, constructions et programmes de calcul ; GeoGebra'], ['Fonctions, figures, programmes de construction, de calcul et algorithmes', 'Figures, constructions et programmes de calcul']];
+  const pourCM = (h, niv) => !/^CM[12]$/.test(niv || '') || base.ui !== 'fr' ? h : OUTILS_CM.reduce((x, [a, b]) => x.split(a).join(b), h);
   function matieresAccueil(){
     qz = null; const M = window.MATIERES; if(!M) return accueil();
     // v6.89 : la table des matières française ne s'affiche que pour le programme français ; les autres pays ont leur écran.
     if(window.AMI_PROGRAMMES && AMI_PROGRAMMES.courant() !== 'fr') return AMI_PROGRAMMES.ouvrir();
     const fc = filtreClasse(), voit = (a, v) => !fc || (a === 'matiere' ? M.chapitres(v, fc).length > 0 : a === 'maths' ? !!(window.MATHS && MATHS.NIVEAUX.includes(fc)) : true);
-    const c = (a, v, ic, t1, t2) => !voit(a, v) ? '' : '<button class="carte-anglais" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + (a === 'matiere' || a === 'maths' ? ' data-o="classe"' : '') + '><span class="ic">' + ic + '</span><strong>' + t1 + '</strong><small>' + t2 + '</small></button>';
+    // v13.26 : avec la classe CM1 ou CM2 choisie, chaque carte annonce ce qu’on travaille vraiment à ce niveau (pas « jusqu’au bac »).
+    const CMT = { francais:['Français', 'Conjugaison (présent, futur, imparfait, passé composé), accords, homophones, vocabulaire, lecture', 'Passé simple, conditionnel, participe passé, fonctions, phrase complexe, homophones, lecture'],
+      langlais:['Anglais', 'Mots du quotidien, nombres, l’heure, be, have got, can, prépositions, questions', 'Présent simple, ce qui se passe maintenant (-ing), la ville, les loisirs, décrire'],
+      maths:['Maths', 'Grands nombres, calcul posé et mental, fractions, décimaux, mesures, durées, géométrie', 'Grands nombres, décimaux, division, proportionnalité, fractions, aires, angles, problèmes'],
+      histoire:['Histoire-géo & EMC', 'Moyen Âge, monarchie, explorations, 1789 ; se nourrir, inégalités, se déplacer, Internet ; EMC', 'République, âge industriel, guerres mondiales, Europe ; la France, mieux habiter ; EMC'],
+      svt:['SVT', 'Espèces et reproduction, écosystèmes et météo, le cerveau', 'Le vivant, le corps humain, digestion et respiration, la Terre et le ciel'],
+      physique:['Physique-chimie', 'Masses et mélanges, lumière et ombres, phases de la Lune, durées et vitesses', 'États de l’eau, mélanges, énergie, électricité'],
+      techno:['Technologie', 'Objets et besoins, comment fonctionne un objet, programmer un robot', 'Objets techniques, matériaux, conducteurs et isolants, programmer un robot'],
+      arts:['Arts plastiques, musique, histoire des arts', 'Couleurs, techniques, instruments, grandes œuvres de peintres et de compositeurs', 'Couleurs, techniques, instruments, grandes œuvres de peintres et de compositeurs'],
+      eps:['EPS', 'Athlétisme, jeux collectifs et fair-play, échauffement et pouls, orientation, savoir nager', 'Athlétisme, jeux collectifs et fair-play, échauffement et pouls, orientation, savoir nager'] };
+    const cm = /^CM[12]$/.test(fc || ''), cmCarte = (a, v, t1, t2) => { const x = cm && CMT[v || a]; return x ? [TXT(x[0]) + ' · ' + fc, TXT(x[fc === 'CM1' ? 1 : 2])] : [t1, t2]; };
+    const c = (a, v, ic, t1, t2) => { [t1, t2] = cmCarte(a, v, t1, t2); return !voit(a, v) ? '' : '<button class="carte-anglais" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + (a === 'matiere' || a === 'maths' ? ' data-o="classe"' : '') + '><span class="ic">' + ic + '</span><strong>' + t1 + '</strong><small>' + t2 + '</small></button>'; };
     const cs = (a, v, ic, t1, t2) => '<button class="carte-anglais" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + (a === 'matiere' || a === 'maths' ? ' data-o="classe"' : '') + '><span class="ic">' + ic + '</span><strong>' + t1 + '</strong><small>' + t2 + '</small></button>';
     // v6.38 : la table des matières est l'écran d'arrivée (OUVRIR_MATIERES) ; l'aide aux devoirs est mise en avant ;
     // les outils de révision sont regroupés sous les matières ; les jeux ont leur propre bouton.
     const heros = CONFIG.OUVRIR_MATIERES || MODULES.actions.devoirs ? '<button class="devoirs-hero" data-a="devoirs"><span class="ic" aria-hidden="true">📚</span><span><strong>' + TXT('Un devoir à faire ? On t’aide à démarrer') + '</strong><small>' +
       TXT('Aide aux devoirs, toutes les matières : comprendre la consigne, retrouver la leçon, trouver la méthode — sans faire le devoir à ta place') + '</small></span></button>' : '';
-    const nErr = carnetDe('fr').length, outils = cartesModules('matiere') + (nErr ? c('carnet-erreurs', 'fr', '🎯', 'Mes erreurs (' + nErr + ')', TXT('Toutes les questions ratées : elles reviennent jusqu’à ce qu’elles soient maîtrisées')) : '') +
+    const nErr = carnetDe('fr').length, outils = pourCM(cartesModules('matiere'), fc) + (nErr ? c('carnet-erreurs', 'fr', '🎯', 'Mes erreurs (' + nErr + ')', TXT('Toutes les questions ratées : elles reviennent jusqu’à ce qu’elles soient maîtrisées')) : '') +
       (window.SCIENCES ? c('sciences', '', '🚀', TXT('Sciences rigolotes'), TXT('Planètes, fusées, médecine… avec des clashs')) : '');
+    // v13.26 : « Après le bac » : les études supérieures (médecine, droit, banque…) remontent juste sous les matières.
+    const apresBac = (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
+        cs('matiere', 'medecine', '🩺', TXT('Médecine : PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
+        cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CM1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
       (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
       '<div class="cartes-anglais">' +
@@ -4088,9 +4107,7 @@
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
-      '</div>' + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
-        cs('matiere', 'medecine', '🩺', TXT('Médecine : PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
-        cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '') +
+      '</div>' + (fc === 'Sup' ? apresBac : '') + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (fc !== 'Sup' ? apresBac : '') +
       (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
   }
   // v10.70 : toutes les spécialités du lycée au même endroit, au même niveau (la SVT de spécialité comprise),
@@ -4170,7 +4187,7 @@
     const etoiles = cid => { const s = e.chap[id + ':' + cid]; if(!s || !s.n) return ''; const p = s.ok / s.n; return s.n >= 10 && p >= .9 ? '⭐⭐⭐' : p >= .7 ? '⭐⭐' : '⭐'; };
     const ex = m.examens && m.examens[e.niveau];
     // v5.83 : la référence du programme officiel du niveau, avec le lien vers éduscol.
-    const O = window.EPREUVES && EPREUVES.OFFICIEL, ref = O && ({ '6e':0, '5e':1, '4e':1, '3e':1, '2nde':2, '1re':2, 'Tle':2 })[e.niveau], pr = O && ref != null ? O.programmes[ref] : null;
+    const O = window.EPREUVES && EPREUVES.OFFICIEL, ref = O && ({ CM1:'cycle 3', CM2:'cycle 3', '6e':'cycle 3', '5e':'cycle 4', '4e':'cycle 4', '3e':'cycle 4', '2nde':'Lycée', '1re':'Lycée', 'Tle':'Lycée' })[e.niveau], pr = O && ref ? O.programmes.find(p => p[0].includes(ref)) || null : null;   // v13.26 : par titre (la liste s’est allongée)
     poser(barre('matieres') + '<main class="coin-anglais coin-maths matiere-ecran"><h2>' + m.ic + ' ' + esc(M.nom(m)) + '</h2>' +
       (pr ? '<p class="petit ref-programme">📜 Programme officiel (' + esc(pr[0]) + ') : ' + esc(pr[2]) + ' · <a href="' + esc(pr[1]) + TXT('" target="_blank" rel="noopener">voir sur éduscol</a></p>') : '') +
       '<div class="onglets-niveaux" role="tablist">' + niveaux.map(n => { const vide = !M.chapitres(id, n).length;
@@ -4178,8 +4195,8 @@
       TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
         (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + (lycee ? '' : cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '')) +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
-        '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
-          d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + (c.gen ? ' <span class="infini" title="∞" aria-label="∞">♾️</span>' : '') + '</em></button>';
+        '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d, e.niveau)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
+          d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c, e.niveau)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + (c.gen ? ' <span class="infini" title="∞" aria-label="∞">♾️</span>' : '') + '</em></button>';
             // v6.54 : 📖 « Je n'ai pas compris la leçon » à côté de chaque chapitre qui a des questions écrites.
             return MODULES.actions['lecon-chap'] && Array.isArray(c.banque) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button></div>' : btn; }).join('') + '</div></section>').join('') + '</div>' +
           (lycee ? '<h3 class="outils-matiere">' + TXT('🧰 Pour aller plus loin') + '</h3>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') : '')   // v10.76 : en spécialité, les chapitres d'abord
@@ -4681,7 +4698,7 @@
       case 'matiere-niveau': { const [id, n] = String(v).split('|'); if(window.MATIERES && MATIERES.NIVEAUX.includes(n)){ etatMatieres().niveau = n; garder(); } return matiereAccueil(id); }
       case 'maths-ton-matiere': { const [id, k] = String(v).split('|'); if(TONS_PROF.some(x => x[0] === k)){ etatMaths().ton = k; garder(); } return matiereAccueil(id); }
       case 'lecon-chap': return matieresAccueil();   // v6.54 : réponse normale dans js/mod-lecon.js (repli si le module manque)
-      case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch)) : matieresAccueil(); }
+      case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch, etatMatieres().niveau)) : matieresAccueil(); }
       case 'matiere-melange': { const m = window.MATIERES && MATIERES.trouver(v); return m ? matiereSerie(v, 'melange', SERIE_N, m.ic + ' ' + MATIERES.nom(m) + ' · ' + etatMatieres().niveau) : matieresAccueil(); }
       case 'matiere-examen': { const m = window.MATIERES && MATIERES.trouver(v), e = etatMatieres(), t = m && m.examens && m.examens[e.niveau]; if(!t) return matiereAccueil(v);
         return matiereSerie(v, 'examen', 20, '📝 ' + t, z => { const note = noteSur20(z); etatMatieres().notes[v + '-' + e.niveau] = note; garder(); finMatiere(z, '📝 ' + t, v, note); }); }
