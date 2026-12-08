@@ -45,7 +45,13 @@
   // ───── Espace « Officiel » : programmes et annales (liens vérifiés vers les sites du ministère) ─────
   E.OFFICIEL = {
     programmes:[
-      ['Collège · cycle 3 (6e)', 'https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3', 'Français et maths : BO n° 16 du 17 avril 2025'],
+      // v13.26 : l’école élémentaire (cycles 2 et 3) a ses propres liens ; le cycle 3 réunit CM1, CM2 et 6e.
+      ['Tous les niveaux, de la maternelle au lycée', 'https://eduscol.education.gouv.fr/4332/niveaux', 'Cycles 1 à 4, lycée général, technologique et professionnel'],
+      ['École · cycle 2 (CP, CE1, CE2)', 'https://eduscol.education.gouv.fr/4347/enseigner-au-cycle-2', 'Programmes du cycle 2 à la rentrée 2026-2027'],
+      ['École élémentaire : programmes et horaires', 'https://www.education.gouv.fr/programmes-et-horaires-l-ecole-elementaire-9011', 'Ce qu’on apprend du CP au CM2, heures par matière'],
+      ['École et collège · cycle 3 (CM1, CM2, 6e)', 'https://eduscol.education.gouv.fr/4356/enseigner-au-cycle-3', 'Français et maths : BO n° 16 du 17 avril 2025 ; sciences et technologie : BO n° 24 du 11 juin 2026'],
+      ['Histoire-géographie au cycle 3 : nouveau programme', 'https://eduscol.education.gouv.fr/260/histoire-geographie-cycle-3', 'BO n° 22 du 28 mai 2026 : CM1 en 2026-2027, CM2 et 6e en 2027-2028'],
+      ['Les programmes du collège', 'https://www.education.gouv.fr/les-programmes-du-college-470408', 'Les cycles 3 et 4 expliqués aux familles'],
       ['Collège · cycle 4 (5e, 4e, 3e)', 'https://eduscol.education.gouv.fr/4362/enseigner-au-cycle-4', 'Français et maths : BO n° 10 du 5 mars 2026 (5e en 2026, 4e en 2027, 3e en 2028) ; autres matières : BO n° 31 du 30 juillet 2020'],
       ['Lycée général et technologique', 'https://eduscol.education.gouv.fr/4368/enseigner-au-lycee-generaltechnologique', 'Tous les programmes, matière par matière'],
       ['Voie générale : spécialités', 'https://eduscol.education.gouv.fr/5418/cycle-terminal-de-la-voie-generale', 'Les spécialités de première et de terminale'],

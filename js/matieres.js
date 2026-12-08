@@ -34,8 +34,23 @@
   // m.alias = matière d'origine dont on reprend les noms traduits de chapitres et de domaines.
   const nom = m => { const d = D(), x = d && d.noms && d.noms[m.id]; return (x && x.nom) || (m.noms && m.noms[LANGUE()]) || m.nom; };
   const nomsDe = (d, m, k) => [m.id, m.alias].map(id => id && d && d.noms && d.noms[id] && d.noms[id][k]).filter(Boolean);
-  const nomChap = (m, c) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return x[c.id]; return c.nom; };
-  const nomDom = (m, dom) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return x[dom]; return dom; };
+  // v13.26 : au CM1 ou au CM2, un chapitre commun « CM : … » s’affiche avec la classe choisie (« CM1 : … »), et le domaine « (CM) » aussi.
+  const auNiveau = (s, niv, dom) => !/^CM[12]$/.test(niv || '') || typeof s !== 'string' ? s : s.replace(/^CM(\s?):\s/, (x, sp) => niv + sp + ': ')
+    .replace(/^Primary:\s/, (niv === 'CM1' ? 'Year 5' : 'Year 6') + ': ').replace(/^(Primaria|Grundschule|Primária):\s/, niv + ': ').replace(/\(CM\)/, '(' + niv + ')')
+    // Un chapitre du cycle 3 ouvert au CM sans préfixe (arts, EPS) : on affiche aussi la classe, sans la mention « 6e-5e ».
+    .replace(/^(?!CM[12]\b|Year [56]\b)(.*)$/, (x, t) => { if(dom) return t; t = t.replace(/\s6e-5e(\s?:)/, '$1').replace(/^EPS\s?:\s/, '').replace(/\s?:\s/, ' — ');
+      return (LANGUE() === 'en' ? (niv === 'CM1' ? 'Year 5' : 'Year 6') + ': ' : niv + (LANGUE() === 'fr' ? ' : ' : ': ')) + t.charAt(0).toLocaleLowerCase() + t.slice(1); });
+  // v13.30 : au collège, un chapitre ou un domaine commun à plusieurs classes (« 6e-5e », « cycle 4 », « Years 6–7 ») s’affiche avec la classe choisie.
+  const COLL = ['6e', '5e', '4e', '3e'], RANG = { '6e':6, '5e':7, '4e':8, '3e':9, 'Tle':12, '2de':10, '1re':11 };
+  const auCollege = (s, niv, fr) => { const g = RANG[niv]; if(!COLL.includes(niv) || typeof s !== 'string') return s;
+    const dans = (a, b) => RANG[a] <= g && g <= RANG[b];
+    // Décalage de la classe dans l’intervalle du nom français (« 4e-3e » en 3e : 1), pour les noms traduits « Years 9–10 », « Klassen 8–9 ».
+    const m = /(?:^|[\s(])(6e|5e|4e|3e)\s?[-–]\s?(5e|4e|3e|Tle)(?=[\s)·:,]|$)/.exec(fr || s), k = m && dans(m[1], m[2]) ? g - RANG[m[1]] : -1;
+    return s.replace(/(^|[\s(])(6e|5e|4e|3e)\s?[-–]\s?(5e|4e|3e|Tle)(?=[\s)·:,]|$)/g, (x, av, a, b) => dans(a, b) ? av + niv : x)
+      .replace(/\b(cycle|Cycle|ciclo|Ciclo|Zyklus) 4\b/g, (x, c) => c === 'Cycle' ? niv : c === 'cycle' ? niv : x === 'Zyklus 4' ? 'Klasse ' + g : niv)
+      .replace(/\b(Years|Klassen) (\d+)\s?[-–]\s?(\d+)/g, (x, w, a, b) => k >= 0 && +a + k <= +b ? (w === 'Years' ? 'Year ' : 'Klasse ') + (+a + k) : x); };
+  const nomChap = (m, c, niv) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return auCollege(auNiveau(x[c.id], niv), niv, c.nom); return auCollege(auNiveau(c.nom, niv), niv); };
+  const nomDom = (m, dom, niv) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return auCollege(auNiveau(x[dom], niv, true), niv, dom); return auCollege(auNiveau(dom, niv, true), niv); };
   function enQuestion(m, ch, x, ton, r, idx){
     // v10.86 : figure de l'exercice — portée par la question (x.figure) ou par le registre js/figures-questions.js (énoncé français d'origine).
     const x0 = x, figure = (x0 && !Array.isArray(x0) && x0.figure) || (window.FIGURES_QUESTIONS && window.FIGURES_QUESTIONS[Array.isArray(x0) ? x0[0] : x0 && x0.enonce]) || null;
@@ -169,5 +184,5 @@
   }
   const AUTRE = { fr:'Ça, c’est la réponse à une autre question du même chapitre : relis bien ce qu’on te demande. 🔍', en:'That is the answer to another question in the same chapter: read carefully what you are asked. 🔍', es:'Esa es la respuesta a otra pregunta del mismo capítulo: lee bien lo que se pregunta. 🔍', de:'Das ist die Antwort auf eine andere Frage aus demselben Kapitel: Lies genau, was gefragt wird. 🔍' };
   function ajouter(m){ if(!trouver(m.id)) LISTE.push(m); }
-  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom };
+  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom, auNiveau };
 })();
