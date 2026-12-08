@@ -1,6 +1,6 @@
 {
   "name": "ami-des-mots",
-  "version": "13.32.0",
+  "version": "13.39.0",
   "private": true,
   "description": "Ami des mots — un jeu pour apprendre des mots en images.",
   "scripts": {
@@ -9,7 +9,8 @@
     "cles": "node outils/generer-cles.js",
     "verifier": "node outils/construire-sw.js && node outils/construire-catalogue.js && npm test",
     "test:serveur": "bash outils/tests-serveur/lancer-local.sh",
-    "publication": "node outils/verifier-publication.js"
+    "publication": "node outils/verifier-publication.js",
+    "peremption": "node outils/peremption.js"
   },
   "devDependencies": {
     "esbuild": "0.25.12",

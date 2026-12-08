@@ -5,6 +5,64 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.39 — 🩺 Licence portail santé et 🗓️ faits datés
+
+- **Médecine prête pour la rentrée 2027** : la matière s’appelle « Médecine : licence portail santé, PASS, LAS et premières années » (dans les 6 langues).
+- **Nouveau chapitre « Réussir sa licence portail santé (rentrée 2027) »** dans le domaine « Orientation » (supérieur ; l’espace Grandes écoles en parle déjà dès la terminale), à l’infini, en 6 langues, avec sa fiche : les trois blocs (santé, disciplinaire, transversal), les filières MMOPK, le classement sans compensation, l’interclassement sur le bloc santé, la deuxième chance en fin de L2, la passerelle. Faits relevés sur les pages de l’Université Paris Cité le 8 décembre 2026.
+- **Outil des faits datés** (`npm run peremption`, `outils/peremption.js`) : il liste les questions et les fiches qui contiennent une année, repère les faits « volatils » (classement, places, rentrée, session, calendrier…) et indique ceux à revoir quand l’année est passée. Rapport : `docs/PEREMPTION.md`. Il ne modifie rien.
+- Test : v13.39.
+
+## Version 13.38 — ⚖️ Droit : « Préparer le CRFPA »
+
+- **Faits vérifiés** sur l’arrêté du 17 octobre 2016 modifié et les pages de la Commission nationale (CNB) pour la session 2026 : les chapitres « Devenir avocat » existants étaient à jour (4 écrits, coefficients, grand oral, anglais, 3 passages au plus, écrits du 1er au 4 septembre 2026).
+- **Nouveau domaine « Préparer le CRFPA »**, juste après « Devenir avocat » : 4 chapitres à l’infini, en 6 langues, chacun avec sa fiche, pour s’entraîner aux épreuves :
+  - **méthode** : ce qui est obligatoire, recommandé ou à éviter dans la note de synthèse ; les étapes du cas pratique (faits, majeure, mineure, conclusion) ;
+  - **droit des obligations** : reconnaître l’erreur, le dol ou la violence dans un cas, et les grands articles (1103, 1195, 1219, 1231-1, 1240, 1242, 2224) ;
+  - **grand oral** : les droits de la Déclaration de 1789, du Préambule de 1946 et de la Charte de l’environnement ; QPC, référé-liberté, CEDH, contrôle de conventionnalité, Défenseur des droits ;
+  - **procédure** : calcul de délais (appel, pourvoi, délais en jours), assignation, référé, exceptions de procédure, fins de non-recevoir, procédure participative, signification.
+- Nouveau fichier : `js/mat-droit-crfpa.js`. Test : v13.38.
+
+## Version 13.37 — 📊 Maths complémentaires (option de terminale)
+
+- **4 nouveaux chapitres de maths en terminale**, rangés dans le domaine « Maths complémentaires » (pour les élèves qui ont arrêté la spécialité après la 1re), à l’infini, 10 types d’exercices chacun, corrections calculées, erreurs classiques vannées, en 6 langues, avec une fiche chacun :
+  - **suites et modèles d’évolution** : arithmétiques, géométriques, coefficient multiplicateur, hausses successives, sommes, limite de qⁿ, seuil, intérêts composés ;
+  - **fonctions** : dérivées (polynômes, e^(kx), ln, 1/x), variations, tangente, convexité, équations eˣ = a, propriétés de ln ;
+  - **lois de probabilité** : Bernoulli, binomiale (espérance, variance, P(X = 0)), uniforme, exponentielle, géométrique ;
+  - **statistiques à deux variables et calcul intégral** : point moyen, ajustement affine, corrélation, intégrales, primitives, valeur moyenne, aire sous x².
+- Comme les maths expertes, l’option reste en dehors des contrôles de trimestre de la spécialité (identifiants `MC-…`). Nouveau fichier : `js/maths-tle-complementaires.js`. Test : v13.37.
+
+## Version 13.36 — ➗ Maths expertes (option de terminale)
+
+- **4 nouveaux chapitres de maths en terminale**, rangés dans le domaine « Maths expertes », à l’infini, 10 types d’exercices chacun, corrections calculées, erreurs classiques vannées par Prof Pi, en 6 langues, avec une fiche chacun :
+  - **nombres complexes** : somme, produit, conjugué, puissances de i, module, z × z̄, partie réelle de z², z² = −k², équations du second degré à Δ < 0, argument ;
+  - **arithmétique** : division euclidienne, congruences, PGCD, PPCM, premiers entre eux, nombre de diviseurs, décomposition en facteurs premiers, puissances de 10 modulo n, Bézout, produit de congruences ;
+  - **matrices** : somme, kA, produit, déterminant, inversibilité, inverse, AX, taille d’un produit, A², écriture matricielle d’un système ;
+  - **graphes et chaînes de Markov** : somme des degrés, graphe complet, Euler (chaîne et cycle), ordre, chemins de longueur 2, état stable, une étape, ligne d’une matrice de transition.
+- L’option reste en dehors des contrôles de trimestre de la spécialité (identifiants `ME-…`). Nouveau fichier : `js/maths-tle-expertes.js`. Test : v13.36.
+
+## Version 13.35 — 🧹 Lycée : la classe choisie bien identifiée
+
+- Même ménage qu’au CM et au collège, de la 2nde à la terminale : un chapitre commun à plusieurs classes s’affiche avec la classe choisie.
+  - « SES 1re-Tle : … » devient « SES Tle : … » en terminale ; « 3e-Tle · Premiers secours » devient « 2nde · Premiers secours » en 2nde.
+  - « Lycée · … » (arts, EPS, langues) et « Latin lycée · … » deviennent « 1re · … », « Latin 1re · … ».
+  - En anglais : « Years 12-13 » devient « Year 13 » en terminale, « Upper school · » devient « Year 12 · » en 1re.
+- Rien n’est renommé dans les données. Test : v13.35.
+
+## Version 13.34 — 🏛️ Entrer à Paris Cité et à Paris-Saclay
+
+- **Nouveau chapitre dans 🏛️ Grandes écoles** (terminale et supérieur), juste après celui sur l’Université Paris Cité : 20 questions, traduites dans les 5 langues, avec sa fiche (fr, en).
+  - **Licence portail santé** à l’Université Paris Cité (rentrée 2027) : 60 ECTS, bloc santé, bloc disciplinaire et bloc transversal, 9 parcours disciplinaires, vœu « LPS Île-de-France » et sous-vœux sur Parcoursup, classement sans compensation entre les blocs, interclassement sur le bloc santé, nouvelle candidature en fin de L2, redoublement avec au moins 70 % des ECTS dans chaque bloc.
+  - **Doubles licences** : les licences double diplôme (LDD) de Paris-Saclay (240 ECTS, LDD1 Mathématiques, Physique à Orsay, spécialités recommandées, semestre d’adaptation en physique-chimie) et la double licence Mathématiques / Physique de Paris Cité (deux diplômes, charge de travail plus forte).
+- Faits relevés le 8 décembre 2026 sur les fiches officielles (odf.u-paris.fr, universite-paris-saclay.fr). Nouveau fichier : `js/mat-grandes-ecoles-acces.js`. Test : v13.34.
+
+## Version 13.33 — 🔬 Niveaux experts : des calculs à l’infini
+
+- **3 nouveaux chapitres**, à l’infini, en 6 langues, avec corrections recalculées et une fiche chacun :
+  - niveau grand scientifique, **ordres de grandeur et notation scientifique** : écrire un nombre en a × 10ⁿ, préfixes (kilo → téra, milli → nano), produits de puissances de 10, repères (UA, année-lumière, Avogadro) ;
+  - niveau grand scientifique, **mesures et incertitudes** : incertitude relative, chiffres significatifs, moyenne de mesures, erreurs systématiques et aléatoires, étalonnage ;
+  - niveau géophysicien, **calculs de sismologie** : distance par l’écart S-P (8 km par seconde), vitesse des ondes, magnitude (amplitude × 10, énergie × 32 environ par degré), ondes P et S, foyer, épicentre, Moho.
+- Les fiches existent aussi en anglais. Les chapitres sont rangés avec leur domaine (« Penser comme un scientifique », « Sismologie »). Nouveau fichier : `js/mat-experts-calculs.js`. Test : v13.33.
+
 ## Version 13.32 — 🌍 Section internationale : la 2nde étoffée
 
 - La 2nde internationale passe de 6 à 9 chapitres, pour se rapprocher de la 1re et de la terminale. 3 chapitres de 20 questions, en anglais comme le reste de la section, chacun avec sa fiche :

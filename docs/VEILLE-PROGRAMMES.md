@@ -71,3 +71,12 @@ Les adresses des ministères changent parfois. Une source qui ne répond plus ap
 
 - Les nouveaux chapitres avec questions concernent la France. Pour les autres pays, la veille publie les programmes et les examens (onglet Officiel). Elle ne rédige pas encore de questions, car le jeu n'a pas encore de parcours par pays.
 - Une page d'actualité qui change souvent produit souvent une nouvelle proposition. Préférer les pages de programme ou les textes du Bulletin officiel.
+
+## Faits datés à revérifier (v13.39)
+
+Certaines questions contiennent des faits qui vieillissent : classement de Shanghai, places offertes à un concours, rentrée, session, calendrier Parcoursup…
+
+- `npm run peremption` liste tout ce qui est daté et écrit `docs/PEREMPTION.md`, rangé par année.
+- La rubrique « À revoir maintenant » ne garde que les faits « volatils » d’une année passée. Un fait historique (un prix Nobel, une loi de 2021) n’y figure pas.
+- `node outils/peremption.js --annee 2028` simule une autre année ; `--strict` renvoie une erreur s’il reste des faits à revoir (utile en début d’année scolaire).
+- L’outil ne modifie rien : un adulte relit et corrige, comme pour la veille.
