@@ -49,12 +49,12 @@
     inf.alias = inf.alias || 'medecine';
     inf.nom = 'Études d’infirmier (IFSI)';
     inf.noms = { en:'Nursing studies (IFSI)', es:'Estudios de enfermería (IFSI)', de:'Pflegestudium (IFSI)', it:'Studi infermieristici (IFSI)', pt:'Estudos de enfermagem (IFSI)' };
-    // « Médecine » devient « Médecine : PASS, LAS et premières années », domaines dans l'ordre des études.
-    med.nom = 'Médecine : PASS, LAS et premières années';
+    // « Médecine » devient « Médecine : licence portail santé, PASS, LAS et premières années », domaines dans l'ordre des études.
+    med.nom = 'Médecine : licence portail santé, PASS, LAS et premières années';
     const ORDRE = ['Le corps humain', 'Anatomie', 'Sciences fondamentales', 'Médicaments et santé publique', 'Clinique', 'Sciences humaines et sociales', 'Orientation'];
     const rang = c => { const k = ORDRE.indexOf(c.dom); return k < 0 ? ORDRE.length : k; };
     med.chapitres = med.chapitres.map((c, k) => [c, k]).sort((a, b) => rang(a[0]) - rang(b[0]) || a[1] - b[1]).map(x => x[0]);
-    const NOMS_MAT = { medecine:['Medicine: PASS, LAS and first years', 'Medicina: PASS, LAS y primeros años', 'Medizin: PASS, LAS und erste Studienjahre', 'Medicina: PASS, LAS e primi anni', 'Medicina: PASS, LAS e primeiros anos'],
+    const NOMS_MAT = { medecine:['Medicine: licence portail santé, PASS, LAS and first years', 'Medicina: licence portail santé, PASS, LAS y primeros años', 'Medizin: licence portail santé, PASS, LAS und erste Studienjahre', 'Medicina: licence portail santé, PASS, LAS e primi anni', 'Medicina: licence portail santé, PASS, LAS e primeiros anos'],
       infirmier:['Nursing studies (IFSI)', 'Estudios de enfermería (IFSI)', 'Pflegestudium (IFSI)', 'Studi infermieristici (IFSI)', 'Estudos de enfermagem (IFSI)'] };
     ['en', 'es', 'de', 'it', 'pt'].forEach((l, i) => { const d = T[l] = T[l] || { noms:{}, q:{} }; d.noms = d.noms || {};
       for(const [mid, v] of Object.entries(NOMS_MAT)){ const x = d.noms[mid] = d.noms[mid] || { dom:{}, ch:{} }; x.nom = v[i]; } });

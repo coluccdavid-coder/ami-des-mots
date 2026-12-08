@@ -40,14 +40,17 @@
     // Un chapitre du cycle 3 ouvert au CM sans préfixe (arts, EPS) : on affiche aussi la classe, sans la mention « 6e-5e ».
     .replace(/^(?!CM[12]\b|Year [56]\b)(.*)$/, (x, t) => { if(dom) return t; t = t.replace(/\s6e-5e(\s?:)/, '$1').replace(/^EPS\s?:\s/, '').replace(/\s?:\s/, ' — ');
       return (LANGUE() === 'en' ? (niv === 'CM1' ? 'Year 5' : 'Year 6') + ': ' : niv + (LANGUE() === 'fr' ? ' : ' : ': ')) + t.charAt(0).toLocaleLowerCase() + t.slice(1); });
-  // v13.30 : au collège, un chapitre ou un domaine commun à plusieurs classes (« 6e-5e », « cycle 4 », « Years 6–7 ») s’affiche avec la classe choisie.
-  const COLL = ['6e', '5e', '4e', '3e'], RANG = { '6e':6, '5e':7, '4e':8, '3e':9, 'Tle':12, '2de':10, '1re':11 };
+  // v13.30 : au collège (v13.35 : et au lycée), un chapitre ou un domaine commun à plusieurs classes (« 6e-5e », « cycle 4 », « Years 6–7 ») s’affiche avec la classe choisie.
+  const COLL = ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle'], RANG = { '6e':6, '5e':7, '4e':8, '3e':9, '2nde':10, '2de':10, '1re':11, 'Tle':12 };   // v13.35 : le lycée aussi
   const auCollege = (s, niv, fr) => { const g = RANG[niv]; if(!COLL.includes(niv) || typeof s !== 'string') return s;
     const dans = (a, b) => RANG[a] <= g && g <= RANG[b];
     // Décalage de la classe dans l’intervalle du nom français (« 4e-3e » en 3e : 1), pour les noms traduits « Years 9–10 », « Klassen 8–9 ».
-    const m = /(?:^|[\s(])(6e|5e|4e|3e)\s?[-–]\s?(5e|4e|3e|Tle)(?=[\s)·:,]|$)/.exec(fr || s), k = m && dans(m[1], m[2]) ? g - RANG[m[1]] : -1;
-    return s.replace(/(^|[\s(])(6e|5e|4e|3e)\s?[-–]\s?(5e|4e|3e|Tle)(?=[\s)·:,]|$)/g, (x, av, a, b) => dans(a, b) ? av + niv : x)
+    const m = /(?:^|[\s(])(6e|5e|4e|3e|2nde|1re)\s?[-–]\s?(5e|4e|3e|2nde|1re|Tle)(?=[\s)·:,]|$)/.exec(fr || s), k = m && dans(m[1], m[2]) ? g - RANG[m[1]] : -1;
+    return s.replace(/(^|[\s(])(6e|5e|4e|3e|2nde|1re)\s?[-–]\s?(5e|4e|3e|2nde|1re|Tle)(?=[\s)·:,]|$)/g, (x, av, a, b) => dans(a, b) ? av + niv : x)
       .replace(/\b(cycle|Cycle|ciclo|Ciclo|Zyklus) 4\b/g, (x, c) => c === 'Cycle' ? niv : c === 'cycle' ? niv : x === 'Zyklus 4' ? 'Klasse ' + g : niv)
+      // v13.35 : au lycée, « Lycée · », « Latin lycée · » ou « Upper school · » deviennent la classe choisie (« 1re · », « Year 12 · »).
+      .replace(/(^|\s)[Ll]ycée(?= · )/, (x, av) => ['2nde', '1re', 'Tle'].includes(niv) ? av + niv : x)
+      .replace(/(^|\s)[Uu]pper school(?= · )/, (x, av) => ['2nde', '1re', 'Tle'].includes(niv) ? av + 'Year ' + (g + 1) : x)
       .replace(/\b(Years|Klassen) (\d+)\s?[-–]\s?(\d+)/g, (x, w, a, b) => k >= 0 && +a + k <= +b ? (w === 'Years' ? 'Year ' : 'Klasse ') + (+a + k) : x); };
   const nomChap = (m, c, niv) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return auCollege(auNiveau(x[c.id], niv), niv, c.nom); return auCollege(auNiveau(c.nom, niv), niv); };
   const nomDom = (m, dom, niv) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return auCollege(auNiveau(x[dom], niv, true), niv, dom); return auCollege(auNiveau(dom, niv, true), niv); };

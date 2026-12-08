@@ -2547,6 +2547,13 @@
     ]
    ],
    [
+    "lps-reussir",
+    "Réussir sa licence portail santé (rentrée 2027)",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "etudes",
     "Les études de santé",
     [
@@ -2712,6 +2719,34 @@
    [
     "avocat-pratique",
     "Avocat 4 : la pratique — procès, garde à vue, plaidoirie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "crfpa-methode",
+    "CRFPA 1 : méthode — note de synthèse et cas pratique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "crfpa-obligations",
+    "CRFPA 2 : droit des obligations — vices du consentement et grands articles",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "crfpa-libertes",
+    "CRFPA 3 : grand oral — libertés et droits fondamentaux",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "crfpa-procedure",
+    "CRFPA 4 : procédure — délais, actes et moyens de défense",
     [
      "Sup"
     ]
@@ -7038,8 +7073,32 @@
     ]
    ],
    [
+    "sismo-calculs",
+    "Calculs de sismologie : distance S-P, vitesse des ondes, magnitude",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "geodynamique",
     "Géodynamique : plaques, magnétisme, gravité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geodesie",
+    "Géodésie, GPS et satellites : mesurer la Terre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geothermie",
+    "Chaleur interne et géothermie",
     [
      "Tle",
      "Sup"
@@ -7062,8 +7121,8 @@
     ]
    ],
    [
-    "geodesie",
-    "Géodésie, GPS et satellites : mesurer la Terre",
+    "meteorologie",
+    "Météorologie : pression, vents, nuages, prévision",
     [
      "Tle",
      "Sup"
@@ -7072,22 +7131,6 @@
    [
     "eau-terre",
     "L’eau sur Terre : cycle, nappes, crues, sécheresses",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "geothermie",
-    "Chaleur interne et géothermie",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "meteorologie",
-    "Météorologie : pression, vents, nuages, prévision",
     [
      "Tle",
      "Sup"
@@ -7805,6 +7848,14 @@
     ]
    ],
    [
+    "ge-acces",
+    "Entrer à Paris Cité et à Paris-Saclay : licence portail santé et doubles licences",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ge-maths",
     "Maths niveau concours : algèbre, analyse, probabilités",
     [
@@ -8293,6 +8344,22 @@
    [
     "sci-methode",
     "Méthode scientifique et esprit critique : réfutabilité, preuves, mesures",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-ordres-grandeur",
+    "Ordres de grandeur et notation scientifique : préfixes, puissances de 10",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-incertitudes",
+    "Mesures et incertitudes : incertitude relative, chiffres significatifs, moyenne",
     [
      "Tle",
      "Sup"
