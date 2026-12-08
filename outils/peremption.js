@@ -14,12 +14,39 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const VOLATIL = /(classement|Shanghai|\bplaces?\b|capacit|rentrée|session|calendrier|\bdates?\b|épreuves? (?:écrites|orales)|Parcoursup|campagne|actuellement|aujourd’hui|cette année)/i;
 const ANNEE = /\b(20[2-3]\d)\b/g;
 
+// Faits relus et confirmés (début du texte, année de la vérification, raison). Ils ne reviennent « à revoir » que l’année suivante.
+// À la vérification suivante, il suffit de mettre l’année à jour ici après avoir relu le fait.
+const VERIFIES = [
+  ['Combien d’êtres humains vivent sur Terre aujourd’hui', 2026, 'toujours « un peu plus de 8 milliards » (ONU)'],
+  ['« J’habite ici depuis 2020 »', 9999, 'phrase d’exemple de grammaire, pas un fait'],
+  ['Comment présenter la source d’un article', 9999, 'phrase d’exemple, pas un fait'],
+  ['Le temps d’échange sur le projet d’orientation existe-t-il encore', 2026, 'BO n° 36 du 28 septembre 2023 : supprimé à compter de la session 2024'],
+  ['Que doit contenir une bonne phrase de lecture d’une donnée', 9999, 'phrase d’exemple de méthode'],
+  ['Comment la Turquie a-t-elle évolué', 9999, 'fait historique (Sainte-Sophie, 2020)'],
+  ['Qu’est-ce que l’espérance de vie à la naissance', 2026, 'chiffres 2025 de l’Insee (bilan démographique publié en janvier 2026)'],
+  ['Que veut dire « parité » aux Jeux de Paris 2024', 9999, 'fait historique'],
+  ['Quelle loi encadre en France les recherches sur l’embryon', 2026, 'dernière révision de la loi de bioéthique : 2021'],
+  ['Combien de places l’X a-t-elle offertes aux candidats français au concours 2025', 9999, 'question datée sur le concours 2025 (431 places, livret officiel)'],
+  ['Depuis quand l’Université Paris-Saclay existe-t-elle', 2026, 'Shanghai 2026 : 13e, toujours dans le top 20'],
+  ['À quoi sert l’assurance emprunteur', 2026, 'loi Lemoine (2022) toujours en vigueur'],
+  ['Le present perfect', 9999, 'exemple de grammaire'], ['L’essentiel de l’anglais en 4e', 9999, 'exemple de grammaire'],
+  ['Construction européenne, ONU et mondialisation', 2026, '193 États membres de l’ONU'],
+  ['Géographie 5e : population, ressources', 2026, 'toujours plus de 8 milliards'],
+  ['Lectures cursives : défendre la liberté', 9999, 'date de parution d’un livre'],
+  ['L’École polytechnique (l’X)', 2026, 'fiche relue : 431 places pour les candidats français, inchangées depuis 2022'],
+  ['Modèles démographiques et intelligence artificielle', 2026, 'fiche relue'],
+  ['Identifier, protéger, valoriser le patrimoine', 9999, 'faits historiques'],
+  ['Mémoire(s) : écrire l’histoire', 9999, 'faits historiques'],
+  ['CM2 : la construction européenne', 2026, '27 États membres depuis 2020']
+];
+const verifie = texte => { const v = VERIFIES.find(x => texte.startsWith(x[0])); return v ? v[1] : 0; };
+
 // Analyse une page déjà chargée (fenêtre du jeu) ; utilisée par la ligne de commande et par les tests.
 function analyser(w, annee){
   const M = w.MATIERES, F = w.AMI_COURS, sortie = [];
   const voir = (ou, texte) => { if(typeof texte !== 'string') return; const ans = [...new Set([...texte.matchAll(ANNEE)].map(m => +m[1]))]; if(!ans.length) return;
     const volatil = VOLATIL.test(texte), max = Math.max(...ans);
-    sortie.push({ ou, texte:texte.length > 220 ? texte.slice(0, 217) + '…' : texte, annees:ans, volatil, aRevoir:volatil && max < annee }); };
+    const v = verifie(texte); sortie.push({ ou, texte:texte.length > 220 ? texte.slice(0, 217) + '…' : texte, annees:ans, volatil, verifie:v || null, aRevoir:volatil && max < annee && v < annee }); };
   if(M) for(const m of M.LISTE) for(const c of m.chapitres) (c.banque || []).forEach((q, i) => voir(m.id + '/' + c.id + ' #' + (i + 1), [q[0], q[1], q[3]].filter(Boolean).join(' — ')));
   if(F && F.cles) for(const k of F.cles()){ const f = F.get(k); if(!f) continue; voir('fiche ' + k, [f.titre].concat(f.essentiel || []).join(' ')); }
   return sortie;
@@ -58,4 +85,4 @@ if(require.main === module){
   console.log('Faits datés : ' + liste.length + ' ; volatils : ' + liste.filter(x => x.volatil).length + ' ; à revoir pour ' + annee + ' : ' + aRevoir + ' (détail : docs/PEREMPTION.md)');
   if(args.includes('--strict') && aRevoir) process.exit(1);
 }
-module.exports = { analyser, rapport, chargerPage, VOLATIL };
+module.exports = { analyser, rapport, chargerPage, VOLATIL, VERIFIES };
