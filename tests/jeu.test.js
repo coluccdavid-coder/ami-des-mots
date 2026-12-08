@@ -4042,6 +4042,8 @@ await test('v10.62 : publication plus rapide — tous les tests une seule fois, 
   assert.match(tst, /partie: \[0, 1, 2, 3, 4, 5\]/); assert.match(tst, /PARTIE=\$\{\{ matrix\.partie \}\}\/6 node/);
   for(const f of ['apprentissage-adaptatif', 'moteur-adaptatif', 'tuteur-pedagogique', 'professeur-ia', 'paquet']) assert.match(tst, new RegExp('tests/' + f + '\\.test\\.js'), f);
   // Pages et OVH ne se déclenchent plus seuls à chaque mise à jour (sinon les tests tourneraient 3 fois) ; lancés à la main, ils refont les tests.
+  // v13.40 : une archive Pages par tentative, pour que « Re-run » ne trouve pas deux archives du même nom.
+  assert.match(pages, /upload-pages-artifact@v5\n\s+with: \{ path: _site, name: 'github-pages-\$\{\{ github\.run_attempt \}\}' \}/); assert.match(pages, /artifact_name: 'github-pages-\$\{\{ github\.run_attempt \}\}'/);
   for(const x of [pages, ovh]){ assert.ok(!/\n  push:/.test(x)); assert.match(x, /workflow_call:/); assert.match(x, /if: (steps\.pret\.outputs\.ok == '1' && )?inputs\.tester\n\s+run: npm run verifier/); }
   // Le découpage en paquets ne saute aucun test : chaque test tombe dans exactement un paquet.
   const J = lire('tests/jeu.test.js'); assert.match(J, /if\(PARTIE\.length === 2 && k % PARTIE\[1\] !== PARTIE\[0\]\) return;/);
@@ -4831,6 +4833,16 @@ await test('v12.71 : 🔭 enseignement scientifique — Terre dans l’Univers, 
     }
     if(L === 'fr') assert.ok(m.chapitres.every(c => c.typesCalcul >= 10), 'tous les chapitres d’enseignement scientifique ont leurs 10 types : ' + m.chapitres.filter(c => !(c.typesCalcul >= 10)).map(c => c.id));
   }
+});
+
+await test('v13.40 : 🗓️ faits datés relus — plus rien « à revoir » pour 2026, espérance de vie mise à jour (Insee 2025), vérifications notées avec leur année', async () => {
+  const w = page(), P = require(path.join(ICI, 'outils', 'peremption.js'));
+  assert.strictEqual(P.analyser(w, 2026).filter(x => x.aRevoir).length, 0, 'rien à revoir en 2026');
+  assert.ok(P.analyser(w, 2027).filter(x => x.aRevoir).length > 0, 'les faits relus en 2026 reviennent en 2027');
+  assert.ok(P.VERIFIES.every(v => typeof v[0] === 'string' && v[0].length > 10 && v[1] >= 2026 && v[2].length > 5));
+  const q = w.MATIERES.trouver('st2s').chapitres.find(c => c.id === 'st2s-stss-sante').banque.find(x => /espérance de vie à la naissance/.test(x[0]));
+  assert.match(q[3], /2025, Insee\) : environ 85,9 ans pour les femmes et 80,3 ans pour les hommes/);
+  for(const L of ['en', 'es', 'de', 'it', 'pt']){ const T = page(L === 'en' ? 'en-GB' : L).MATIERES_LANGUES[L].q['st2s/st2s-stss-sante']; assert.ok(T.some(x => /85[.,]9/.test(x[3]) && /80[.,]3/.test(x[3])), L); }
 });
 
 await test('v13.39 : 🩺 licence portail santé — la médecine prépare la rentrée 2027 (nom, chapitre, fiche) ; 🗓️ outil des faits datés à revérifier', async () => {

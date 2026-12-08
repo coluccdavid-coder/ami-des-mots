@@ -5,6 +5,16 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.40 — 🗓️ Faits datés relus
+
+- Les 23 faits signalés « à revoir » par `npm run peremption` ont été relus un par un :
+  - **corrigé** : l’espérance de vie à la naissance en France passe aux chiffres 2025 de l’Insee (85,9 ans pour les femmes, 80,3 ans pour les hommes), dans les 6 langues ;
+  - **confirmés** : la suppression du 3e temps du grand oral à compter de la session 2024 (BO n° 36 du 28 septembre 2023), les 431 places de l’X pour les candidats français, la population mondiale (un peu plus de 8 milliards), l’Union européenne à 27, l’ONU à 193 membres, la loi Lemoine, la loi de bioéthique de 2021 ;
+  - **fausses alertes** : phrases d’exemple de grammaire ou de méthode, faits historiques.
+- L’outil garde la liste de ces vérifications avec leur année (`VERIFIES` dans `outils/peremption.js`) : un fait relu en 2026 revient « à revoir » en 2027 ; les fausses alertes ne reviennent plus.
+- Rapport à jour : 0 fait à revoir pour 2026. Test : v13.40.
+- **GitHub Pages** : quand on relançait le job « publier » (« Re-run »), l’archive de la tentative précédente restait dans le même run et `deploy-pages` en trouvait deux (« Multiple artifacts named github-pages… Artifact count is 2 »). L’archive porte maintenant le numéro de tentative (`github-pages-${{ github.run_attempt }}`). Test : v10.62.
+
 ## Version 13.39 — 🩺 Licence portail santé et 🗓️ faits datés
 
 - **Médecine prête pour la rentrée 2027** : la matière s’appelle « Médecine : licence portail santé, PASS, LAS et premières années » (dans les 6 langues).
