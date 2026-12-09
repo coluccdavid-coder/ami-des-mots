@@ -4100,6 +4100,7 @@
     const apresBac = (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
         cs('matiere', 'medecine', '🩺', TXT('Médecine : licence portail santé, PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') + (M.trouver('ingenieur') ? cs('matiere', 'ingenieur', '🛠️', TXT('Ingénieur : prépas, écoles et sciences de l’ingénieur'), TXT('Prépas, spécialités, mécanique, électricité, matériaux')) : '') + (M.trouver('informatique') ? cs('matiere', 'informatique', '💻', TXT('Informatique et cybersécurité'), TXT('Binaire, algorithmes, réseaux, attaques et protections, métiers')) : '') +   // v13.45
        (M.trouver('enseignant') ? cs('matiere', 'enseignant', '🍎', TXT('Devenir enseignant : concours, école et pédagogie'), TXT('CRPE, CAPES, agrégation, cycles, évaluation, moyennes')) : '') + (M.trouver('architecte') ? cs('matiere', 'architecte', '📐', TXT('Devenir architecte : études, chantier et conception'), TXT('Acteurs du chantier, permis, échelles, styles, bioclimatique')) : '') +   // v13.47
+       (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CM1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
@@ -4123,7 +4124,7 @@
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
-      '</div>' + (fc === 'Sup' ? apresBac : '') + blocSpecialites(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (fc !== 'Sup' ? apresBac : '') +
+      '</div>' + (fc === 'Sup' ? apresBac : '') + blocSpecialites(fc) + blocPlusLoin(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (fc !== 'Sup' ? apresBac : '') +
       (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
   }
   // v10.70 : toutes les spécialités du lycée au même endroit, au même niveau (la SVT de spécialité comprise),
@@ -4149,6 +4150,17 @@
       '<div class="cartes-anglais">' + l.map(x => k(x[0], x[1], x[2], TXT(x[3]), TXT(x[4]))).join('') + bac + '</div></section>';
   }
   // v10.73 : les niveaux experts, au-delà du programme, réunis au même endroit (1re, Tle, après le bac, ou sans classe choisie).
+  // v13.53 : « aller plus loin que le programme », du CM1 à la terminale — Défis (un niveau au-dessus), Grandes découvertes, Aérospatial.
+  function blocPlusLoin(fc){
+    const M = window.MATIERES; if(!M) return '';
+    const lycee = !fc || ['2nde', '1re', 'Tle', 'Sup'].includes(fc);
+    const l = [['defis', '🚀', 'Défis : un niveau au-dessus', 'Des calculs à l’infini qui prennent de l’avance sur la classe suivante', fc !== 'Sup'],
+      ['decouvertes', '🏆', 'Grandes découvertes', 'Les plus grands théorèmes, découvertes et énigmes encore ouvertes, dans toutes les sciences', lycee],
+      ['aerospatial', '✈️', 'Aéronautique et spatial', 'Voler, lancer, explorer : forces du vol, orbites, lanceurs, histoire, métiers', lycee]].filter(x => x[4] && M.trouver(x[0]));
+    if(!l.length) return '';
+    return '<section class="domaine plus-loin" id="plus-loin"><h3>' + TXT('🌟 Plus loin que le programme') + '</h3>' +
+      '<div class="cartes-anglais">' + l.map(x => '<button class="carte-anglais carte-expert" data-a="matiere" data-v="' + x[0] + '" data-o="classe"><span class="ic">' + x[1] + '</span><strong>' + TXT(x[2]) + '</strong><small>' + TXT(x[3]) + '</small></button>').join('') + '</div></section>';
+  }
   function blocExperts(fc){
     const M = window.MATIERES; if(!M || (fc && !['1re', 'Tle', 'Sup'].includes(fc))) return '';
     const l = [['mathematicien', '🧠', 'Niveau mathématicien', 'Raisonnement, arithmétique, nombres complexes : au-delà du programme.'],

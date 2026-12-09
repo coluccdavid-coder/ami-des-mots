@@ -6848,6 +6848,15 @@
     ]
    ],
    [
+    "math-demonstrations",
+    "Choisir sa démonstration : récurrence, absurde, contre-exemple, disjonction de cas",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "arithmetique",
     "Arithmétique : divisibilité, PGCD, congruences",
     [
@@ -6856,8 +6865,64 @@
     ]
    ],
    [
+    "math-arith-calc",
+    "Arithmétique à l’infini : PGCD, PPCM, restes, diviseurs, Euler",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math-premiers",
+    "Nombres premiers et décomposition",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "complexes",
     "Nombres complexes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "polynomes",
+    "Polynômes : racines, factorisation, coefficients",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "matrices",
+    "Matrices, systèmes et chaînes de Markov",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "algebre-lineaire",
+    "Algèbre linéaire : espaces vectoriels, rang, diagonalisation",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "structures-algebriques",
+    "Groupes, anneaux, corps et cryptographie (RSA)",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math-matrices-calc",
+    "Matrices : déterminants, traces, produits",
     [
      "Tle",
      "Sup"
@@ -6873,42 +6938,8 @@
     ]
    ],
    [
-    "polynomes",
-    "Polynômes : racines, factorisation, coefficients",
-    [
-     "1re",
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "geometrie",
-    "Géométrie : produit scalaire, droites, cercles, espace",
-    [
-     "1re",
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "denombrement",
-    "Dénombrement et combinatoire",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
     "integration",
     "Intégration : primitives, par parties, sommes de Riemann",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "matrices",
-    "Matrices, systèmes et chaînes de Markov",
     [
      "Tle",
      "Sup"
@@ -6942,31 +6973,6 @@
     ]
    ],
    [
-    "trigonometrie",
-    "Trigonométrie : cercle, formules, équations",
-    [
-     "1re",
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "probas-conditionnelles",
-    "Probabilités conditionnelles et variables aléatoires",
-    [
-     "1re",
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "algebre-lineaire",
-    "Algèbre linéaire : espaces vectoriels, rang, diagonalisation",
-    [
-     "Sup"
-    ]
-   ],
-   [
     "series",
     "Séries numériques et séries entières",
     [
@@ -6981,13 +6987,6 @@
     ]
    ],
    [
-    "structures-algebriques",
-    "Groupes, anneaux, corps et cryptographie (RSA)",
-    [
-     "Sup"
-    ]
-   ],
-   [
     "analyse",
     "Suites, limites et analyse",
     [
@@ -6996,8 +6995,76 @@
     ]
    ],
    [
+    "math-analyse-calc",
+    "Analyse à l’infini : limites, dérivées, intégrales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geometrie",
+    "Géométrie : produit scalaire, droites, cercles, espace",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "trigonometrie",
+    "Trigonométrie : cercle, formules, équations",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math-vecteurs",
+    "Vecteurs : produit scalaire, normes, distances, aires",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "denombrement",
+    "Dénombrement et combinatoire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "probas-conditionnelles",
+    "Probabilités conditionnelles et variables aléatoires",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "probabilites",
     "Probabilités avancées",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math-proba-calc",
+    "Combinaisons et loi binomiale",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math-graphes",
+    "Théorie des graphes : degrés, arbres, graphes complets",
     [
      "Tle",
      "Sup"
@@ -7332,6 +7399,14 @@
     ]
    ],
    [
+    "astroparticules",
+    "Astroparticules : rayons cosmiques, neutrinos, antimatière",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "cosmologie-avancee",
     "Cosmologie : Big Bang, matière noire, énergie noire",
     [
@@ -7348,6 +7423,14 @@
     ]
    ],
    [
+    "galaxies-quasars",
+    "Galaxies, quasars et trous noirs supermassifs",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "missions-spatiales",
     "Grandes missions spatiales",
     [
@@ -7356,32 +7439,8 @@
     ]
    ],
    [
-    "soleil-heliophysique",
-    "Le Soleil et la météo de l’espace",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "astroparticules",
-    "Astroparticules : rayons cosmiques, neutrinos, antimatière",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
     "astrobiologie",
     "Astrobiologie : origine et recherche de la vie",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "galaxies-quasars",
-    "Galaxies, quasars et trous noirs supermassifs",
     [
      "Tle",
      "Sup"
@@ -7414,6 +7473,30 @@
     [
      "Sup"
     ]
+   ],
+   [
+    "soleil-heliophysique",
+    "Le Soleil et la météo de l’espace",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ast-petits-corps",
+    "Comètes, astéroïdes, planètes naines et météorites",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ast-distances",
+    "Distances dans l’espace : UA, années-lumière, temps de la lumière",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "geologue": [
@@ -7428,6 +7511,38 @@
    [
     "geologie-france",
     "Géologie de la France",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "tectonique-plaques",
+    "Tectonique des plaques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-mineraux",
+    "Identifier les minéraux : dureté de Mohs, clivage, éclat",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-roches",
+    "Magmatique, sédimentaire ou métamorphique ? Classer les roches",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-calculs",
+    "Calculs de géologue : datation, expansion océanique, séismes",
     [
      "Tle",
      "Sup"
@@ -7450,6 +7565,14 @@
     ]
    ],
    [
+    "geo-volcans",
+    "Volcans : subduction, point chaud ou rift ?",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "paleoclimats",
     "Paléoclimats et changement climatique",
     [
@@ -7466,8 +7589,24 @@
     ]
    ],
    [
-    "tectonique-plaques",
-    "Tectonique des plaques",
+    "glaciers",
+    "Glaciers et cryosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-atmosphere",
+    "L’atmosphère en couches, effet de serre et albédo",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-gradients",
+    "Gradients de température et montée de la mer : calculs",
     [
      "Tle",
      "Sup"
@@ -7482,6 +7621,14 @@
     ]
    ],
    [
+    "geo-eres",
+    "Les ères géologiques et les principes de datation relative",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sols-erosion",
     "Sols, altération et érosion",
     [
@@ -7490,8 +7637,8 @@
     ]
    ],
    [
-    "glaciers",
-    "Glaciers et cryosphère",
+    "geo-paysages",
+    "Lire un paysage : glacier, rivière, vent ou mer ?",
     [
      "Tle",
      "Sup"
@@ -8918,6 +9065,389 @@
    [
     "arch-bioclimatique",
     "Conception bioclimatique : capter, stocker, conserver, protéger",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "decouvertes": [
+   [
+    "dec-maths",
+    "Les plus grands théorèmes : d’Euclide à Perelman",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-defis",
+    "Grands problèmes résolus et grandes énigmes encore ouvertes",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-physique",
+    "Physique : de Newton au boson de Higgs",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-astro",
+    "Astronomie : de Copernic à l’image d’un trou noir",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-vivant",
+    "Vivant et médecine : de Darwin à CRISPR",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-terre",
+    "Terre, chimie et climat : de Lavoisier à la courbe de Keeling",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-info",
+    "Informatique et IA : d’Ada Lovelace à AlphaFold",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "aerospatial": [
+   [
+    "aero-forces",
+    "Les quatre forces du vol et les gouvernes",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-calculs",
+    "Calculs de pilote : vitesses, Mach, nœuds, finesse",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-orbites",
+    "Orbites et satellites : tours par jour, signaux radio, Kepler",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-lanceurs",
+    "Lanceurs, stations et grandes puissances spatiales",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-histoire",
+    "De la montgolfière à Mars : histoire de l’aviation et de l’espace",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-metiers",
+    "Les métiers de l’aéronautique et du spatial",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "defis": [
+   [
+    "defi-cm1",
+    "Défi CM1 : grandes multiplications, fractions, pourcentages, priorités",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "defi-logique-cm1",
+    "Défi logique CM1 : suites, multiples, dénombrement",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "defi-sciences-cm1",
+    "Défi sciences CM1 : conversions, vitesse, énergie, électricité",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "defi-cm2",
+    "Défi CM2 : décimaux, nombres relatifs, aires, carrés",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-logique-cm2",
+    "Défi logique CM2 : suites, multiples, dénombrement",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-sciences-cm2",
+    "Défi sciences CM2 : conversions, vitesse, énergie, électricité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-6e",
+    "Défi 6e : relatifs, équations, puissances, fractions",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "defi-logique-6e",
+    "Défi logique 6e : suites, multiples, dénombrement",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "defi-sciences-6e",
+    "Défi sciences 6e : conversions, vitesse, énergie, électricité",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "defi-5e",
+    "Défi 5e : Pythagore, développement, puissances de 10, probabilités",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-logique-5e",
+    "Défi logique 5e : suites, multiples, dénombrement",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-sciences-5e",
+    "Défi sciences 5e : conversions, vitesse, énergie, électricité",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-4e",
+    "Défi 4e : identités remarquables, systèmes, puissances, fonctions",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "defi-logique-4e",
+    "Défi logique 4e : suites, multiples, dénombrement",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "defi-sciences-4e",
+    "Défi sciences 4e : conversions, vitesse, énergie, électricité",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "defi-3e",
+    "Défi 3e : droites, carrés, suites, trigonométrie",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-logique-3e",
+    "Défi logique 3e : suites, multiples, dénombrement",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-sciences-3e",
+    "Défi sciences 3e : conversions, vitesse, énergie, électricité",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-2nde",
+    "Défi 2nde : dérivée, discriminant, sommes, produit scalaire",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "defi-logique-2nde",
+    "Défi logique 2nde : suites, multiples, dénombrement",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "defi-sciences-2nde",
+    "Défi sciences 2nde : conversions, vitesse, énergie, électricité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "defi-1re",
+    "Défi 1re : intégrales, exponentielle, combinaisons, complexes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "defi-logique-1re",
+    "Défi logique 1re : suites, multiples, dénombrement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "defi-sciences-1re",
+    "Défi sciences 1re : conversions, vitesse, énergie, électricité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "defi-tle",
+    "Défi terminale : déterminants, séries, intégrales impropres, permutations",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "defi-logique-tle",
+    "Défi logique terminale : suites, multiples, dénombrement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "defi-sciences-tle",
+    "Défi sciences terminale : conversions, vitesse, énergie, électricité",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "psychologie": [
+   [
+    "psy-metiers",
+    "Psychologue, psychiatre, psychomotricien : études et métiers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-courants",
+    "Les grands courants de la psychologie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-experiences",
+    "Expériences célèbres : Pavlov, Asch, Milgram, Piaget…",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-memoire",
+    "Les mémoires et comment mieux apprendre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-biais",
+    "Biais cognitifs et esprit critique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-piaget",
+    "Développement de l’enfant : les stades de Piaget",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-stats",
+    "Statistiques du psychologue : score z, médiane, pourcentages",
     [
      "Tle",
      "Sup"

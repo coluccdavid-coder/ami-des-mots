@@ -109,6 +109,11 @@
       const q = enQuestion(m, ch, x, ton, r, idx); if(vus.has(q.enonce + '|' + q.bon) || !q.faux.length) continue;
       vus.add(q.enonce + '|' + q.bon); out.push(q);
     }
+    // v13.54 : un chapitre ciblé au petit vivier (les 5 symboles de la République, les jours de la semaine…) ne donnait que 5 à 9 questions.
+    // On complète jusqu’à 10 avec son chapitre d’origine (même notion élargie), sans doublon ; le reste de la série reste ciblé.
+    const seul = chs.length === 1 ? chs[0] : null, mini = Math.min(n, 10);
+    if(seul && seul.cible && seul.cible !== seul.id && out.length < mini)
+      for(const q of serie(id, seul.cible, niveau, n, (graine || 1) + 7, ton)){ if(out.length >= mini) break; if(!vus.has(q.enonce + '|' + q.bon)){ vus.add(q.enonce + '|' + q.bon); out.push(q); } }
     return out;
   }
   // v6.66 : contrôles par trimestre. Un « morceau » = un chapitre, entier ou une tranche de ses questions (idx).

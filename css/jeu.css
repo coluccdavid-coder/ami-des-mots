@@ -2211,6 +2211,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .coach-plan{list-style:none;margin:8px 0;padding:0;display:grid;gap:8px}
 .coach-plan .chap{width:100%;display:flex;justify-content:space-between;gap:12px;text-align:left}
 .coach-plan .chap em{font-style:normal;font-size:.9rem;opacity:.9;white-space:nowrap}
+.coach-plan .coach-lecon{margin:4px 0 0 auto;display:block}
+.coach-defi{margin-top:12px;padding-top:10px;border-top:1px dashed currentColor}
+.coach-defi h4{margin:0 0 4px}
+.coach-defi .chap{width:100%;text-align:left}
 @media(max-width:520px){.coach-du-jour{border-radius:14px;padding:12px}.coach-plan .chap{flex-direction:column;gap:2px}.coach-plan .chap em{white-space:normal}}
 
 /* v10.54 — carnet de notes */
@@ -2387,3 +2391,8 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
   #app[data-ecran=bienvenue] .choix-langues{ max-width:620px; }
   #app[data-ecran=bienvenue] .accroche, #app[data-ecran=bienvenue] .ciel-in > p{ font-size:1.25rem; }
 }
+/* v13.55 : bilan de rentrée */
+.bilan-matieres{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px;text-align:left}
+.bilan-matieres li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bilan-matieres em{font-style:normal;margin-left:auto}
+.bilan-matieres .moyen{flex-basis:100%}

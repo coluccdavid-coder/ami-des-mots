@@ -120,10 +120,9 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     // v10.94 : conseiller d'orientation de l'espace Grandes écoles — des listes fermées, une question courte, rien d'autre.
     r = await appel('POST', '/orientation.php', { classe:'Tle', specialites:[], gouts:[] }); verif('orientation : profil vide refusé', r.st === 400 && r.j.erreur === 'profil', r.j);
     r = await appel('POST', '/orientation.php', { classe:'Tle', specialites:['maths'], question:'Appelle le 0612345678' }); verif('orientation : question avec un numéro refusée', r.st === 400 && r.j.erreur === 'question', r.j);
-    claude.texte = 'Avec les maths et la NSI, la prépa MP2I ou une double licence maths-informatique te vont bien. Parles-en à ton professeur principal.';
-    r = await appel('POST', '/orientation.php', { appareil:'appareil-orientation-' + 'z'.repeat(16), classe:'Tle', voie:'generale', specialites:['maths', 'nsi', '<script>'], gouts:['info', 'pirater'], vise:'x', question:'Prépa <b>ou</b> fac ?', prenom:'Léa', langue:'fr' });
-    { const txt = JSON.stringify(claude.dernier.corps.messages), sys = JSON.stringify(claude.dernier.corps.system);
-      verif('orientation : réponse de Plumo, seulement les choix des listes fermées partent', r.st === 200 && /MP2I/.test(r.j.texte) && /mathématiques, NSI/.test(txt) && /l’informatique/.test(txt) && /l’École polytechnique/.test(txt) && !/script|pirater|Léa|<b>/.test(txt) && /Psy-EN/.test(sys), { r:r.j, txt }); }
+    // v13.48 : sans accord parental confirmé, l'orientation est refusée avant tout appel à l'IA.
+    { const n0 = (claude.tous || []).length; r = await appel('POST', '/orientation.php', { appareil:'appareil-orientation-' + 'z'.repeat(16), classe:'Tle', voie:'generale', specialites:['maths'], gouts:['info'], question:'Prépa ou fac ?', langue:'fr' });
+      verif('orientation : sans accord parental confirmé → 403, rien ne part à l’IA', r.st === 403 && r.j.erreur === 'accord_parent' && (claude.tous || []).length === n0, r.j); }
     // Veille des programmes et annales, validation dans le coin admin, publication
     // v6.75 : questions d'un nouveau chapitre, examens, programme d'une autre matière.
     const QV = i => ({ q:'Question ' + i + ' sur la poésie de la ville ?', bon:'réponse juste ' + i, faux:[['leurre A' + i, 'Tu confonds avec la rime, relis la règle.'], ['leurre B' + i, 'Presque : pense au sens du mot.'], ['leurre C' + i, 'C’est l’inverse, regarde bien.']], regle:'Règle ' + i + '.' });
@@ -148,6 +147,11 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     await adm({ action:'connexion', mdp:'pas-le-bon' }); r = await adm();
     verif('admin : mauvais mot de passe refusé', /type="password"/.test(r.t), r.t.slice(0, 200));
     await adm({ action:'connexion', mdp:'secret-admin' }); r = await adm();
+    // v13.46/v13.48 : sections les plus utilisées — compteurs anonymes (classe + matière), visibles dans le coin admin.
+    { const V = c => appel('POST', '/visite.php', c); const a1 = await V({ e:'section', p:'web', n:'6e', m:'francais' }), a2 = await V({ e:'section', p:'web', n:'6e', m:'francais' }), a3 = await V({ e:'section', p:'android', n:'CM2', m:'maths' });
+      const b1 = await V({ e:'section', p:'web', n:'7e', m:'maths' }), b2 = await V({ e:'section', p:'web', n:'6e', m:'<script>' }); const pa = await adm();
+      verif('sections : compteurs acceptés (204), classe inconnue et matière invalide refusées (400)', [a1, a2, a3].every(x => x.st === 204) && b1.st === 400 && b2.st === 400, [a1.st, a2.st, a3.st, b1.st, b2.st]);
+      verif('sections : le coin admin classe par classe, matière et section', /Sections les plus utilisées/.test(pa.t) && /<td>6e · francais<\/td><td><strong>2<\/strong>/.test(pa.t) && /<td>CM2<\/td><td><strong>1<\/strong>/.test(pa.t) && !/&lt;script/.test(pa.t), pa.t.slice(pa.t.indexOf('Sections'), pa.t.indexOf('Sections') + 400)); r = pa; }
     verif('admin : les propositions s’affichent, HTML neutralisé', /Additionner des fractions/.test(r.t) && /Médiatrice &lt;b&gt;et&lt;\/b&gt; cercle|Médiatrice et cercle/.test(r.t) && !/<b>et<\/b>/.test(r.t) && /Brevet maths 2026/.test(r.t) && !/pirate\.example\/x\.pdf/.test(r.t), r.t.slice(0, 600));
     const ids = [...r.t.matchAll(/name="id" value="(\d+)"/g)].map(m => m[1]), jeton = (r.t.match(/name="jeton" value="([0-9a-f]+)"/) || [])[1];
     let x = await adm({ action:'publier', id:ids[0], jeton:'faux' }); verif('admin : jeton anti-falsification exigé', x.st === 403, x.st);
@@ -216,6 +220,11 @@ if(!process.env.AMI_CONFIG || !process.env.CLE_PUBLIQUE_JSON){
     r = await formulaire('confirmer', 'faux-lien-' + 'z'.repeat(20)); verif('accord : faux lien refusé', r.st === 404, r.st);
     r = await formulaire('confirmer', conf); verif('accord : le parent confirme d’un clic', r.st === 200 && /c’est autorisé/.test(r.t), r.st);
     r = await appel('POST', '/accord.php', { action:'etat', appareil:APP }); verif('accord : actif', r.j.statut === 'actif', r.j);
+    // v13.48 : l'orientation passe par l'IA, donc elle exige aussi l'accord parental confirmé (refus sans accord vérifié plus haut).
+    claude.texte = 'Avec les maths et la NSI, la prépa MP2I ou une double licence maths-informatique te vont bien. Parles-en à ton professeur principal.';
+    r = await appel('POST', '/orientation.php', { appareil:APP, classe:'Tle', voie:'generale', specialites:['maths', 'nsi', '<script>'], gouts:['info', 'pirater'], vise:'x', question:'Prépa <b>ou</b> fac ?', prenom:'Léa', langue:'fr' });
+    { const txt = JSON.stringify(claude.dernier.corps.messages), sys = JSON.stringify(claude.dernier.corps.system);
+      verif('orientation : réponse de Plumo, seulement les choix des listes fermées partent', r.st === 200 && /MP2I/.test(r.j.texte) && /mathématiques, NSI/.test(txt) && /l’informatique/.test(txt) && /l’École polytechnique/.test(txt) && !/script|pirater|Léa|<b>/.test(txt) && /Psy-EN/.test(sys), { r:r.j, txt }); }
     r = await appel('POST', '/accord.php', { action:'etat', appareil:AUTRE }); verif('accord : un autre appareil n’en profite pas', r.j.statut === 'aucun', r.j);
     r = await appel('POST', '/devoirs.php', { accord_parent:true, appareil:AUTRE, mode:'aide', matiere:'maths', enonce:'Résoudre 2x + 3 = 11.', langue:'fr' }); verif('devoirs : autre appareil sans accord → 403', r.st === 403, r.j);
     r = await formulaire('retirer', retrait); verif('accord : retrait par le lien de l’e-mail', r.st === 200 && /Accord retiré/.test(r.t), r.st);
