@@ -2428,6 +2428,13 @@
     ]
    ],
    [
+    "transfusion",
+    "Groupes sanguins et transfusion : antigènes, anticorps, compatibilité",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "anatomie",
     "Anatomie",
     [
@@ -2505,6 +2512,13 @@
     ]
    ],
    [
+    "microbiologie",
+    "Microbiologie : bactéries, virus, champignons, parasites et leurs traitements",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "pharmacologie",
     "Pharmacologie",
     [
@@ -2559,47 +2573,19 @@
     [
      "Sup"
     ]
+   ],
+   [
+    "metiers-sante",
+    "Les métiers de la santé : qui fait quoi ?",
+    [
+     "Sup"
+    ]
    ]
   ],
   "droit": [
    [
     "institutions",
     "Les institutions",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "bases",
-    "Les bases du droit et les métiers",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "droit-quotidien",
-    "Le droit au quotidien",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "introduction",
-    "Introduction au droit (sources, hiérarchie des normes)",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "histoire-droit",
-    "Histoire du droit et des institutions",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "methodologie",
-    "Méthodologie juridique (cas pratique, arrêt, dissertation)",
     [
      "Sup"
     ]
@@ -2633,15 +2619,15 @@
     ]
    ],
    [
-    "europeen",
-    "Droit de l’Union européenne et CEDH",
+    "fabrique-loi",
+    "Qui fait la loi ? La procédure législative",
     [
      "Sup"
     ]
    ],
    [
-    "international",
-    "Droit international public",
+    "bases",
+    "Les bases du droit et les métiers",
     [
      "Sup"
     ]
@@ -2691,6 +2677,83 @@
    [
     "justice",
     "Organisation de la justice et métiers",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "successions",
+    "Successions : réserve héréditaire et quotité disponible",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "contrats-travail",
+    "Contrats de travail : CDI, CDD, intérim, alternance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "droit-quotidien",
+    "Le droit au quotidien",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "introduction",
+    "Introduction au droit (sources, hiérarchie des normes)",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "histoire-droit",
+    "Histoire du droit et des institutions",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "methodologie",
+    "Méthodologie juridique (cas pratique, arrêt, dissertation)",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "juridictions",
+    "Quelle juridiction saisir ? Ordres judiciaire et administratif",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "hierarchie-normes",
+    "La hiérarchie des normes : Constitution, traités, lois, règlements",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "europeen",
+    "Droit de l’Union européenne et CEDH",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "international",
+    "Droit international public",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "institutions-ue",
+    "Les institutions européennes : Commission, Parlement, Conseils, CJUE, CEDH",
     [
      "Sup"
     ]
@@ -7163,6 +7226,14 @@
     ]
    ],
    [
+    "infractions",
+    "Contravention, délit ou crime : classer les infractions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "numerique",
     "Droit du numérique : RGPD, plateformes, IA, cybercriminalité",
     [
@@ -7213,6 +7284,14 @@
    [
     "droit-animal",
     "Droit des animaux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "qualifier-contrat",
+    "Qualifier un contrat : vente, bail, prêt, mandat, travail, entreprise",
     [
      "Tle",
      "Sup"
@@ -8094,6 +8173,14 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "lles-grammaire",
+    "Grammaire à l’infini : ser, estar ou hay ; subjonctif ; temps du passé",
+    [
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "llcer-allemand": [
@@ -8152,6 +8239,14 @@
     "llal-bac",
     "Tle · l’épreuve de LLCER allemand : synthèse, traduction, dossier et oral",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "llal-grammaire",
+    "Grammaire à l’infini : cas après les prépositions, place du verbe, genre des noms",
+    [
+     "1re",
      "Tle"
     ]
    ]
@@ -8314,6 +8409,13 @@
    [
     "semiologie",
     "Sémiologie : les grands signes cliniques",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "imagerie",
+    "Imagerie médicale : radio, scanner, échographie, IRM, médecine nucléaire",
     [
      "Sup"
     ]
@@ -8522,6 +8624,20 @@
     ]
    ],
    [
+    "bilan-hydrique",
+    "Bilan hydrique, diurèse et débit sur 24 h",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "plaies-escarres",
+    "Plaies, cicatrisation et escarres",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "personne-agee",
     "Soins à la personne âgée : escarres, chutes, dénutrition, bientraitance",
     [
@@ -8584,6 +8700,30 @@
     ]
    ],
    [
+    "assurance",
+    "L’assurance : primes, sinistres, garanties",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "innovation-crypto",
+    "Innovation : fintech, paiements, crypto-actifs",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "placements-risque",
+    "Placements et niveaux de risque",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "regulation",
     "Réglementation et conformité : ACPR, AMF, blanchiment, Bâle",
     [
@@ -8600,14 +8740,6 @@
     ]
    ],
    [
-    "assurance",
-    "L’assurance : primes, sinistres, garanties",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
     "finance-entreprise",
     "La finance d’entreprise",
     [
@@ -8616,16 +8748,176 @@
     ]
    ],
    [
-    "innovation-crypto",
-    "Innovation : fintech, paiements, crypto-actifs",
+    "calculs-financiers",
+    "Calculs financiers : intérêts, actualisation, rendement",
     [
      "Tle",
      "Sup"
     ]
    ],
    [
-    "calculs-financiers",
-    "Calculs financiers : intérêts, actualisation, rendement",
+    "budget-endettement",
+    "Budget et endettement : taux d’endettement, 35 %, rendement réel, intérêts",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "ingenieur": [
+   [
+    "ing-prepas",
+    "Prépas et écoles d’ingénieurs : choisir sa voie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-specialites",
+    "Spécialités d’ingénieur et conduite de projet",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-mecanique",
+    "Mécanique : puissance, contrainte, rendement, couple",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-electricite",
+    "Électricité : loi d’Ohm, puissance, énergie, résistances",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-materiaux",
+    "Matériaux : familles et propriétés",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "informatique": [
+   [
+    "info-metiers",
+    "Les métiers du numérique et de la cybersécurité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-binaire",
+    "Binaire, hexadécimal et codage",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-algo",
+    "Algorithmes et boucles en Python",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-reseaux",
+    "Réseaux : couches TCP/IP, adresses, DNS",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-attaques",
+    "Cybersécurité : reconnaître les attaques et s’en protéger",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "enseignant": [
+   [
+    "ens-concours",
+    "Les concours pour enseigner : CRPE, CAPES, CAPLP, CAPEPS, agrégation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-cycles",
+    "L’école en cycles, de la maternelle à la troisième",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-evaluer",
+    "Évaluer et faire apprendre : types d’évaluation, taxonomie de Bloom",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-moyennes",
+    "Moyennes, coefficients et taux de réussite",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
+  "architecte": [
+   [
+    "arch-acteurs",
+    "Études d’architecte et acteurs d’un chantier",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-urbanisme",
+    "Autorisations d’urbanisme : déclaration préalable ou permis de construire ?",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-echelles",
+    "Échelles, surfaces et pentes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-styles",
+    "Les grands styles d’architecture",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-bioclimatique",
+    "Conception bioclimatique : capter, stocker, conserver, protéger",
     [
      "Tle",
      "Sup"

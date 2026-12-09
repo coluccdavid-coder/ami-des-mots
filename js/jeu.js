@@ -2988,13 +2988,26 @@
       const a = t.getUTCFullYear(), n = 1 + Math.floor((t - Date.UTC(a, 0, 1)) / 864e5 / 7); return a + '-S' + String(n).padStart(2, '0'); }
     return j;
   }
+  // Un seul envoi vers visite.php : { e, p } (+ n, m pour une section). Jamais d'identifiant ni de cookie.
+  function envoyerVisite(o){
+    const p = window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web';
+    fetch(CONFIG.API_VISITE, { method:'POST', cache:'no-store', credentials:'omit', keepalive:true, headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(Object.assign({ e:o.e, p:['android', 'ios'].includes(p) ? p : 'web' }, o.n ? { n:o.n, m:o.m } : {})) }).catch(() => {});
+  }
   function compterVisite(e){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     const cle = 'amidesmots:visite:' + e, j = periodeVisite(e);
     try{ if(localStorage.getItem(cle) === j) return; localStorage.setItem(cle, j); }catch(x){ return; }
-    const p = window.Capacitor && Capacitor.getPlatform ? Capacitor.getPlatform() : 'web';
-    fetch(CONFIG.API_VISITE, { method:'POST', cache:'no-store', credentials:'omit', keepalive:true, headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ e, p:['android', 'ios'].includes(p) ? p : 'web' }) }).catch(() => {});
+    envoyerVisite({ e });
     if(e === 'ouverture'){ compterVisite('semaine'); compterVisite('mois'); }
+  }
+  // v13.46 : sections les plus utilisées (coin admin) — anonyme : niveau + matière, au plus une fois par jour et par appareil.
+  const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup'];
+  function compterSection(niveau, matiere){
+    if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+    const n = String(niveau || ''), m = String(matiere || ''); if(!NIV_SECTION.includes(n) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(m)) return;
+    const cle = 'amidesmots:section:' + n + '|' + m, j = periodeVisite('ouverture');
+    try{ if(localStorage.getItem(cle) === j) return; localStorage.setItem(cle, j); }catch(x){ return; }
+    envoyerVisite({ e:'section', n, m });
   }
   function questionsGo(liste, opts){ compterVisite('partie'); qz = Object.assign({ liste, i:0, bonnes:0, repondu:false }, opts); chronoPrepare(qz); afficherQuestion(); }
   // v10.85 : 🧮 calculatrice (seulement quand la question contient des calculs) et ✍️ brouillon (gardé pendant la série).
@@ -4003,6 +4016,7 @@
   function mathsSerie(cible, n, titre, fin){
     const M = window.MATHS, e = etatMaths(), liste = M.serie(cible, n, Math.floor(Math.random() * 1e9), e.ton);
     if(!liste.length) return mathsAccueil();
+    compterSection(e.niveau, 'maths');
     questionsGo(liste, { titre, retour:'maths', prof:true, lang:M.tr.langue(), bravo:() => bravoVarie(BRAVO_PROF(), M.tr.langue()),
       onReponse:(juste, q) => { const s = e.chap[q.chap] || (e.chap[q.chap] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('maths:' + q.chap); garder(); },
       fin:fin || (z => finJeuMaths(z, titre)) });
@@ -4084,7 +4098,9 @@
       (window.SCIENCES ? c('sciences', '', '🚀', TXT('Sciences rigolotes'), TXT('Planètes, fusées, médecine… avec des clashs')) : '');
     // v13.26 : « Après le bac » : les études supérieures (médecine, droit, banque…) remontent juste sous les matières.
     const apresBac = (M.trouver('medecine') && (!fc || fc === 'Tle' || fc === 'Sup') ? TXT('<section class="domaine"><h3>🎓 Après le bac</h3><div class="cartes-anglais">') +
-        cs('matiere', 'medecine', '🩺', TXT('Médecine : licence portail santé, PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') +
+        cs('matiere', 'medecine', '🩺', TXT('Médecine : licence portail santé, PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') + (M.trouver('ingenieur') ? cs('matiere', 'ingenieur', '🛠️', TXT('Ingénieur : prépas, écoles et sciences de l’ingénieur'), TXT('Prépas, spécialités, mécanique, électricité, matériaux')) : '') + (M.trouver('informatique') ? cs('matiere', 'informatique', '💻', TXT('Informatique et cybersécurité'), TXT('Binaire, algorithmes, réseaux, attaques et protections, métiers')) : '') +   // v13.45
+       (M.trouver('enseignant') ? cs('matiere', 'enseignant', '🍎', TXT('Devenir enseignant : concours, école et pédagogie'), TXT('CRPE, CAPES, agrégation, cycles, évaluation, moyennes')) : '') + (M.trouver('architecte') ? cs('matiere', 'architecte', '📐', TXT('Devenir architecte : études, chantier et conception'), TXT('Acteurs du chantier, permis, échelles, styles, bioclimatique')) : '') +   // v13.47
+       
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CM1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
       (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
@@ -4207,6 +4223,7 @@
   function matiereSerie(id, cible, n, titre, fin){
     const M = window.MATIERES, e = etatMatieres(), liste = M.serie(id, cible, e.niveau, n, Math.floor(Math.random() * 1e9), etatMaths().ton);
     if(!liste.length) return matiereAccueil(id);
+    compterSection(e.niveau, id);
     const lq = liste.every(q => q.lang && q.lang !== 'fr') ? liste[0].lang : 'fr', BR = lq !== 'fr' && window.MATIERES_LANGUES && MATIERES_LANGUES[lq] && MATIERES_LANGUES[lq].bravo;
     questionsGo(liste, { titre, retour:'matiere', lang:lq, sujet:id, bravo:BR ? () => bravoVarie(BR, lq) : undefined,
       onReponse:(juste, q) => { const k = id + ':' + q.chap, s = e.chap[k] || (e.chap[k] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('mat:' + id + ':' + q.chap); garder(); },

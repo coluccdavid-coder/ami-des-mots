@@ -104,6 +104,15 @@ CREATE TABLE IF NOT EXISTS ami_visites (
   PRIMARY KEY (jour, evenement, plateforme)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+-- v13.46 : sections les plus utilisées (niveau + matière par jour, sans identifiant ni adresse IP).
+CREATE TABLE IF NOT EXISTS ami_sections (
+  jour CHAR(10) NOT NULL,
+  niveau VARCHAR(8) NOT NULL,
+  matiere VARCHAR(40) NOT NULL,
+  n INT NOT NULL DEFAULT 0,
+  PRIMARY KEY (jour, niveau, matiere)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 -- v5.99 : plumes magiques (crédits d'IA). Solde acheté + quota du mois inclus dans Plus.
 CREATE TABLE IF NOT EXISTS ami_credits (
   code VARCHAR(20) NOT NULL PRIMARY KEY,
