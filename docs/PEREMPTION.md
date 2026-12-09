@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **407** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **72**.
+- Éléments datés : **408** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **72**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)

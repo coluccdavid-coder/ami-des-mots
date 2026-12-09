@@ -48,6 +48,8 @@ Relecture de tous les points d'accès de `serveur-php/` comme le ferait un attaq
 
 - Relancer `schema.sql` (nouvelle table `ami_visites`).
 
+- v13.46 : relancer `schema.sql` (nouvelle table `ami_sections` : jour, niveau, matière, compteur ; aucun identifiant).
+
 - Ranger `config-ami.php`, la clé privée, la clé Google (`.json`) et la clé Apple (`.p8`) **un dossier au-dessus** du site.
 - Activer HTTPS (OVH : certificat Let's Encrypt gratuit) et forcer la redirection vers HTTPS.
 - Mettre un mot de passe admin long (au moins 16 caractères).

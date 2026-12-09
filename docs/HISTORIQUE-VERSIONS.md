@@ -5,6 +5,59 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.47 — Nouveaux métiers : enseignant et architecte
+
+- Nouveau fichier `js/mat-enseignant-architecte.js` : deux nouvelles matières « Après le bac » (Tle et supérieur), 9 chapitres générés à l’infini, en 6 langues, chacun avec sa fiche.
+- **🍎 Devenir enseignant** : concours (CRPE, CAPES, CAPLP, CAPEPS, agrégation ; INSPE, titularisation), cycles de la maternelle à la troisième, types d’évaluation et taxonomie de Bloom, moyennes pondérées et taux de réussite (calculs).
+- **📐 Devenir architecte** : études (DEA, HMONP, Ordre) et acteurs du chantier, autorisations d’urbanisme (aucune formalité, déclaration préalable, permis, seuil des 150 m²), échelles, surfaces et pentes (calculs), grands styles, conception bioclimatique.
+- Deux cartes ajoutées dans « Après le bac », textes traduits ; nouveau test v13.47 (dont la justesse des moyennes et des échelles).
+
+## Version 13.46 — Coin admin : les sections les plus utilisées
+
+- Le jeu envoie un compteur anonyme quand une série commence : la classe (CM1, CM2, 6e… Tle, Sup) et la matière (ou « maths »), au plus une fois par jour et par appareil pour chaque section. Rien n’est envoyé sans serveur ni si le navigateur demande « Ne pas me suivre ».
+- `serveur-php/visite.php` accepte l’événement « section » (classe sur liste blanche, matière contrôlée) et l’ajoute à la nouvelle table `ami_sections` (jour, niveau, matière, compteur) — **relancer `schema.sql`**.
+- Administration (`serveur-php/admin/`) : nouvelle partie « 📊 Sections les plus utilisées (30 jours) » — classement par classe, par matière et par couple classe + matière, avec la part de chacun.
+- Mentions légales et docs/SECURITE.md mis à jour ; nouveau test v13.46.
+
+## Version 13.45 — Nouveaux métiers : ingénieur, informatique et cybersécurité
+
+- Nouveau fichier `js/mat-ingenieur-info.js` : deux nouvelles matières « Après le bac » (Tle et supérieur), 10 chapitres générés à l’infini, en 6 langues, chacun avec sa fiche.
+- **🛠️ Ingénieur** : prépas et écoles (MPSI, MP2I, PCSI, PTSI, TSI, BCPST, CTI, prépas intégrées), spécialités et conduite de projet, mécanique (puissance, contrainte, rendement, couple — calculs), électricité (loi d’Ohm, puissance, kWh, résistances — calculs), matériaux.
+- **💻 Informatique et cybersécurité** : métiers du numérique (et cadre légal), binaire et hexadécimal (calculs), algorithmes et boucles Python (calculs), réseaux TCP/IP, attaques et protections.
+- Deux cartes ajoutées dans « Après le bac », textes traduits ; nouveau test v13.45 (dont la justesse des conversions binaires et hexadécimales).
+
+## Version 13.44 — Le droit s’étoffe
+
+- Nouveau fichier `js/mat-droit-etoffe.js` : 6 chapitres générés à l’infini dans la matière Droit (27 → 33 chapitres), en 6 langues, chacun avec sa fiche.
+- **Fondamentaux** : « Quelle juridiction saisir ? » (tribunal judiciaire, prud’hommes, juridiction commerciale, tribunal administratif ; appel, cassation, Tribunal des conflits) et « La hiérarchie des normes » (blocs constitutionnel, conventionnel, législatif, réglementaire ; QPC, Jacques Vabre, Nicolo).
+- **Droit public** : « Qui fait la loi ? » (projet et proposition, Conseil d’État, navette, CMP, Conseil constitutionnel, promulgation).
+- **Droit européen** : « Les institutions européennes » (Commission, Parlement, Conseil de l’UE, Conseil européen, CJUE, et la CEDH du Conseil de l’Europe).
+- **Droit privé** : « Successions » (réserve de 1/2, 2/3 ou 3/4 selon l’article 913 du Code civil, quotité disponible — calculs) et « Contrats de travail » (CDI, CDD, intérim, alternance).
+- Nouveau test v13.44, qui vérifie aussi chaque calcul de réserve.
+
+## Version 13.43 — La santé s’étoffe
+
+- Nouveau fichier `js/mat-sante-etoffe.js` : 6 chapitres générés à l’infini, en 6 langues, chacun avec sa fiche (niveau supérieur).
+- **Médecine** : « Microbiologie » (bactéries, virus, champignons, parasites et familles de traitements), « Groupes sanguins et transfusion » (compatibilité des globules rouges calculée à partir des antigènes A, B, D ; anticorps naturels) et « Les métiers de la santé : qui fait quoi ? ».
+- **Médecine clinique** : « Imagerie médicale » (rayons X, ultrasons, IRM, médecine nucléaire ; contraste, ALARA, contre-indications).
+- **Infirmier** : « Bilan hydrique, diurèse et débit sur 24 h » (calculs) et « Plaies, cicatrisation et escarres » (stades 1 à 4, phases de cicatrisation, prévention).
+- Comptes de chapitres mis à jour (médecine 24, médecine clinique 27, infirmier 20) ; nouveau test v13.43.
+
+## Version 13.42 — Les métiers les plus minces s’étoffent
+
+- Nouveau fichier `js/mat-metiers-plus.js` : 6 chapitres générés à l’infini, en 6 langues, chacun avec sa fiche.
+- **Objectif NASA** : « Le corps dans l’espace » (os, cœur et liquides, oreille interne, contre-mesures) et « Planètes et lunes du Système solaire ».
+- **Banque, finance et assurance** : « Budget et endettement » (taux d’endettement, norme de 35 % du HCSF, rendement réel, intérêts — calculs tirés au hasard) et « Placements et niveaux de risque ».
+- **Niveau juriste** : « Contravention, délit ou crime » (peines, juridictions, cour criminelle départementale, prescription) et « Qualifier un contrat » (vente, bail, prêt, mandat, travail, entreprise).
+- Tests v10.73 et v10.78 : les comptes portent sur les chapitres à banque fixe ; nouveau test v13.42.
+
+## Version 13.41 — 🗣️ LLCER espagnol et allemand : la grammaire à l’infini
+
+- **Un chapitre de grammaire par langue** (1re et terminale, domaine « Méthode et épreuve du bac »), à l’infini, dans les 6 langues de l’interface, avec sa fiche. Les phrases étudiées restent en espagnol ou en allemand :
+  - **espagnol** : ser, estar ou hay ; subjonctif, indicatif ou infinitif (quiero que, no creo que, cuando + futur) ; indefinido, imperfecto ou futur ;
+  - **allemand** : le cas après une préposition (accusatif, datif, génitif) ; la place du verbe (principale, question, subordonnée) ; le genre d’après le suffixe (-ung, -heit, -chen, -ling…).
+- Chaque spécialité passe de 8 à 9 chapitres. Nouveau fichier : `js/mat-llcer-grammaire.js`. Test : v13.41.
+
 ## Version 13.40 — 🗓️ Faits datés relus
 
 - Les 23 faits signalés « à revoir » par `npm run peremption` ont été relus un par un :

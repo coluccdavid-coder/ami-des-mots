@@ -208,6 +208,24 @@ function section_frequentation(PDO $db, callable $e): string {
   return $h . '</table></section>';
 }
 
+// ── v13.46 : sections les plus utilisées sur 30 jours : par niveau (CM2, 6e…), par matière et par couple niveau + matière.
+// Chaque appareil compte au plus une fois par jour et par section : le nombre approche les « élèves-jours » de chaque section. ──
+function section_sections(PDO $db, callable $e): string {
+  $t = '<section><h2>📊 Sections les plus utilisées (30 jours)</h2>';
+  try { $l = $db->query("SELECT niveau, matiere, SUM(n) n FROM ami_sections WHERE jour >= '" . gmdate('Y-m-d', time() - 29 * 86400) . "' GROUP BY niveau, matiere")->fetchAll(); }
+  catch (Throwable $x) { return $t . '<p>Table <code>ami_sections</code> absente : relancez <code>schema.sql</code>.</p></section>'; }
+  $t .= '<p class="petit">Compteurs anonymes : un appareil compte au plus une fois par jour pour chaque section (niveau + matière) où il lance une série. Aucun identifiant, aucune adresse IP.</p>';
+  if (!$l) return $t . '<p>Pas encore de données (compteur ajouté en v13.46).</p></section>';
+  $niv = []; $mat = []; $paires = [];
+  foreach ($l as $r) { $n = (int) $r['n']; $niv[$r['niveau']] = ($niv[$r['niveau']] ?? 0) + $n; $mat[$r['matiere']] = ($mat[$r['matiere']] ?? 0) + $n; $paires[$r['niveau'] . ' · ' . $r['matiere']] = $n; }
+  arsort($niv); arsort($mat); arsort($paires); $tot = max(1, array_sum($niv));
+  $tab = function (array $x, string $titre, int $max) use ($e, $tot): string {
+    $h = '<table><tr><th>' . $titre . '</th><th>Utilisations</th><th>Part</th><th style="width:30%"></th></tr>'; $haut = max(1, (int) reset($x));
+    foreach (array_slice($x, 0, $max, true) as $k => $n) $h .= '<tr><td>' . $e((string) $k) . '</td><td><strong>' . $n . '</strong></td><td>' . round(100 * $n / $tot) . ' %</td><td><span style="display:inline-block;height:10px;background:#5b8def;width:' . round(100 * $n / $haut) . '%"></span></td></tr>';
+    return $h . '</table>'; };
+  return $t . '<p><strong>' . array_sum($niv) . '</strong> utilisations au total.</p><h3>Par niveau</h3>' . $tab($niv, 'Niveau', 20) . '<h3>Par matière</h3>' . $tab($mat, 'Matière', 15) . '<h3>Top niveau + matière</h3>' . $tab($paires, 'Section', 15) . '</section>';
+}
+
 // ── v12.16 : appareils différents par semaine et par mois. Chaque appareil envoie au plus une « semaine » par semaine ISO
 // et un « mois » par mois civil : la somme estime le nombre d'appareils distincts, sans aucun identifiant. ──
 function section_appareils(PDO $db, callable $e): string {
@@ -295,7 +313,7 @@ function section_atelier(PDO $db, string $j, callable $e, string $msg): string {
 // publier() : voir veille-publier.php (partagé avec la publication automatique de la veille).
 $j = $e($_SESSION['jeton']);
 $l = $db->query("SELECT * FROM ami_veille WHERE statut = 'a_valider' ORDER BY id")->fetchAll();
-$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
+$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_sections($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []) . '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
 $out .= section_atelier($db, $j, $e, $msgAtelier ?? '');
 if (!$l) $out .= '<section><p>Rien à valider. Lance la veille : <code>php veille.php</code> (ou la tâche planifiée).</p></section>';
 foreach ($l as $v) {
