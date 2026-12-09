@@ -2396,3 +2396,12 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .bilan-matieres li{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .bilan-matieres em{font-style:normal;margin-left:auto}
 .bilan-matieres .moyen{flex-basis:100%}
+/* v13.56 : impression de l’Espace parents (bouton « 🖨️ Imprimer ce bilan ») */
+@media print{
+  .barre,nav,.sans-impression,.parents button,.parents .cartes-anglais,#plumo,.plumo,canvas{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .parents,.progression-parents{box-shadow:none!important;background:#fff!important;color:#000!important}
+  .tableau-progression{border-collapse:collapse;width:100%}
+  .tableau-progression th,.tableau-progression td{border:1px solid #999;padding:4px}
+  .jauge-prog{display:none}
+}

@@ -9228,6 +9228,20 @@
     ]
    ],
    [
+    "defi-francais-cm1",
+    "Défi français CM1 : fonctions, préfixes, passé simple, images",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "defi-histoire-cm1",
+    "Défi histoire-géo CM1 : premières civilisations, Gaulois et Romains, continents",
+    [
+     "CM1"
+    ]
+   ],
+   [
     "defi-cm2",
     "Défi CM2 : décimaux, nombres relatifs, aires, carrés",
     [
@@ -9244,6 +9258,20 @@
    [
     "defi-sciences-cm2",
     "Défi sciences CM2 : conversions, vitesse, énergie, électricité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-francais-cm2",
+    "Défi français CM2 : mythes, compléments, temps du récit, étymologie",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-histoire-cm2",
+    "Défi histoire-géo CM2 : Grèce, Rome, premiers monothéismes, grandes villes",
     [
      "CM2"
     ]
@@ -9270,6 +9298,20 @@
     ]
    ],
    [
+    "defi-francais-6e",
+    "Défi français 6e : subordonnées, subjonctif, figures, grands textes",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "defi-histoire-6e",
+    "Défi histoire-géo 6e : Moyen Âge, Islam, féodalité, développement durable",
+    [
+     "6e"
+    ]
+   ],
+   [
     "defi-5e",
     "Défi 5e : Pythagore, développement, puissances de 10, probabilités",
     [
@@ -9286,6 +9328,20 @@
    [
     "defi-sciences-5e",
     "Défi sciences 5e : conversions, vitesse, énergie, électricité",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-francais-5e",
+    "Défi français 5e : voix passive, circonstancielles, Moyen Âge, Molière",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-histoire-5e",
+    "Défi histoire-géo 5e : Lumières, Révolution, empires, urbanisation",
     [
      "5e"
     ]
@@ -9312,6 +9368,20 @@
     ]
    ],
    [
+    "defi-francais-4e",
+    "Défi français 4e : discours rapporté, réalisme, argumentation, concordance",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "defi-histoire-4e",
+    "Défi histoire-géo 4e : guerres mondiales, totalitarismes, aménagement",
+    [
+     "4e"
+    ]
+   ],
+   [
     "defi-3e",
     "Défi 3e : droites, carrés, suites, trigonométrie",
     [
@@ -9328,6 +9398,20 @@
    [
     "defi-sciences-3e",
     "Défi sciences 3e : conversions, vitesse, énergie, électricité",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-francais-3e",
+    "Défi français 3e : autobiographie, engagement, poésie, analyse",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-histoire-3e",
+    "Défi histoire-géo 3e : Antiquité et Méditerranée, Renaissance, Réforme, transitions",
     [
      "3e"
     ]
@@ -9354,6 +9438,20 @@
     ]
    ],
    [
+    "defi-francais-2nde",
+    "Défi français 2nde : mouvements littéraires, versification, récit, théâtre",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "defi-histoire-2nde",
+    "Défi histoire-géo 2nde : Révolution et Empire, XIXe siècle, industrialisation, métropoles",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "defi-1re",
     "Défi 1re : intégrales, exponentielle, combinaisons, complexes",
     [
@@ -9375,6 +9473,20 @@
     ]
    ],
    [
+    "defi-francais-1re",
+    "Défi français 1re : essai, registres, grands poètes, rhétorique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "defi-histoire-1re",
+    "Défi histoire-géo 1re : crise de 1929, guerre froide, décolonisation, mondialisation",
+    [
+     "1re"
+    ]
+   ],
+   [
     "defi-tle",
     "Défi terminale : déterminants, séries, intégrales impropres, permutations",
     [
@@ -9391,6 +9503,20 @@
    [
     "defi-sciences-tle",
     "Défi sciences terminale : conversions, vitesse, énergie, électricité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "defi-francais-tle",
+    "Défi français terminale : histoire de la langue, linguistique, littérature comparée",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "defi-histoire-tle",
+    "Défi histoire-géo terminale : historiens, géopolitique, droit international, puissances",
     [
      "Tle"
     ]
