@@ -599,7 +599,12 @@
     return !!document.querySelector('#app main');
   }
   let majPrete = false;   // v10.9 : une nouvelle version est installée et attend le prochain écran d'accueil
+  // v13.57 : une partie des traductions se charge après le démarrage (js/charge-langues.js). Si l’élève est déjà sur la liste
+  // des matières ou sur une matière quand elles arrivent, on redessine cet écran (jamais au milieu d’une série).
+  let poses = 0, ecranLangue = null;
+  document.addEventListener('ami:langue-chargee', () => { try{ if(ecranLangue && ecranLangue.n === poses && !qz) ecranLangue.f(); }catch(e){} });
   function poser(html, ecran){
+    poses++;
     // v10.9 : une nouvelle version attend ? On recharge en revenant à un écran d'accueil (jamais au milieu d'une série).
     if(majPrete && (ecran === 'bienvenue' || /^[^<]*<main class="(accueil\b|[^"]*\b(porte-mots-ecran|matieres-ecran)\b)/.test(String(html).replace(/<header[\s\S]*?<\/header>/, '')))){ majPrete = false; return recharger(); }
     if(typeof fermerFenetre === 'function') fermerFenetre();
@@ -4073,6 +4078,7 @@
     ['Fonctions, figures, programmes de construction, de calcul et algorithmes ; GeoGebra', 'Figures, constructions et programmes de calcul ; GeoGebra'], ['Fonctions, figures, programmes de construction, de calcul et algorithmes', 'Figures, constructions et programmes de calcul']];
   const pourCM = (h, niv) => !/^CM[12]$/.test(niv || '') || base.ui !== 'fr' ? h : OUTILS_CM.reduce((x, [a, b]) => x.split(a).join(b), h);
   function matieresAccueil(){
+    ecranLangue = { n:poses + 1, f:() => matieresAccueil() };
     qz = null; const M = window.MATIERES; if(!M) return accueil();
     // v6.89 : la table des matières française ne s'affiche que pour le programme français ; les autres pays ont leur écran.
     if(window.AMI_PROGRAMMES && AMI_PROGRAMMES.courant() !== 'fr') return AMI_PROGRAMMES.ouvrir();
@@ -4202,6 +4208,7 @@
       '</nav></section>';
   }
   function matiereAccueil(id){
+    ecranLangue = { n:poses + 1, f:() => matiereAccueil(id) };
     qz = null; const M = window.MATIERES, m = M && M.trouver(id); if(!m) return matieresAccueil();
     const e = etatMatieres(); e.derniere = id;
     // v5.82 : une matière sans chapitre à ce niveau (médecine, droit… niveau « Sup ») s'ouvre directement à son niveau.

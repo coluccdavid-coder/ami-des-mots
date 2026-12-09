@@ -5,6 +5,34 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.59 — 🚀 Défis approfondis : 32 questions par classe
+
+- `js/mat-defis-francais-plus.js` et `js/mat-defis-histoire-plus.js` : 16 questions de plus par classe et par matière (288 au total), qui rejoignent les défis de la v13.58 — chaque défi de français et d’histoire-géo compte désormais 32 questions de cours, plus 6 définitions.
+- Français : pluriels et conjugaisons difficiles, mythes (Thésée, Icare, Orphée, Œdipe), expressions d’origine antique, Corneille, Rutebeuf, Mérimée, Beaumarchais, Primo Levi, Aragon, la Pléiade, Lamartine, les moralistes, Rabelais et More, OuLiPo, Jakobson, Chomsky, la francophonie…
+- Histoire-géo : mégalithes et âge du bronze, guerres médiques, Colisée, Carolingiens et Vikings, guerre de Cent Ans, Versailles et la Révolution, conquistadors, Front populaire, Stalingrad et le Vél’ d’Hiv’, Tordesillas, GIEC, Commune de Paris, unités allemande et italienne, Marie Curie, OTAN, décolonisation, Simone Veil, Brexit, Hobsbawm, Lemkin, Clausewitz, Indo-Pacifique…
+- Toutes les dates et attributions ont été relues ; les pièges sont tous vérifiés par le juge des vannes. Nouveau test v13.59.
+
+## Version 13.58 — 🚀 Défis de français et d’histoire-géographie
+
+- `js/mat-defis-francais.js` : un défi de français par classe, du CM1 à la terminale — 16 questions de cours avec pièges expliqués et 6 définitions par classe : fonctions et préfixes (CM1), mythes et étymologie (CM2), subordonnées, subjonctif et figures (6e), voix passive, Moyen Âge et Molière (5e), discours rapporté, réalisme et argumentation (4e), autobiographie et poésie engagée (3e), mouvements littéraires et versification (2nde), essai, registres et rhétorique (1re), histoire de la langue, linguistique et littérature comparée (terminale).
+- `js/mat-defis-histoire.js` : un défi d’histoire-géographie par classe — premières civilisations (CM1), Grèce et Rome (CM2), Moyen Âge et Islam (6e), Lumières et Révolution (5e), guerres mondiales et totalitarismes (4e), Renaissance et Réforme (3e), XIXe siècle et industrialisation (2nde), guerre froide, décolonisation et mondialisation (1re), historiens, géopolitique et droit international (terminale).
+- Chaque classe a maintenant cinq défis, dans l’ordre : maths, logique, sciences, français, histoire-géo. Questions en français pour cette première version (noms des chapitres traduits dans les 5 autres langues) ; une fiche par chapitre.
+- Nouveau test v13.58 (pièges, vannes, doublons, séries de 20, fiches, ordre, quelques faits contrôlés) ; tests v13.50 et v13.53 adaptés.
+
+## Version 13.57 — ⚡ Démarrage allégé (étape 1)
+
+- Mesure : au démarrage, `index.html` chargeait 694 scripts, soit 35,7 Mo de JavaScript, dont 10,6 Mo de traductions des matières dans les cinq autres langues — chargées aussi pour un élève en français.
+- 117 fichiers de traductions anglaises, espagnoles et allemandes (7,9 Mo) passent « à la demande » (`js/charge-langues.js`, comme l’italien et le portugais depuis la v8.7) : ils ne sont chargés que si l’interface est dans cette langue, juste après le démarrage. Le service worker les garde hors connexion. Démarrage : 577 scripts, ≈ 27,8 Mo (− 22 %).
+- Seuls les fichiers dont le chargement tardif donne exactement le même résultat ont été déplacés : nouvel outil `outils/verifier-langues-a-la-demande.js`, qui compare chargement au démarrage et chargement à la demande (traductions, chapitres, fiches) pour les cinq langues — 0 différence. Les autres fichiers (qui partagent des noms de chapitres avec des fichiers chargés plus tard) restent au démarrage.
+- Si l’élève est déjà sur la liste des matières ou sur une matière quand les traductions arrivent, l’écran est redessiné (jamais pendant une série).
+- Tests anciens « chargé au démarrage » acceptent désormais « au démarrage ou à la demande » ; nouveau test v13.57.
+
+## Version 13.56 — 👪 Espace parents : bilan imprimable
+
+- `js/mod-progression.js` : la progression par matière de l’Espace parents affiche aussi le dernier bilan de rentrée (date, classe, note sur 20, score par matière) et les défis « plus loin que le programme » tentés (nombre de chapitres, réussite).
+- Bouton « 🖨️ Imprimer ce bilan » et feuille d’impression (`css/jeu.css`, `@media print`) : barre, boutons et décor masqués, tableau lisible en noir et blanc. Rien n’est envoyé.
+- Nouveau test v13.56.
+
 ## Version 13.55 — 🧭 Bilan de rentrée
 
 - `js/mod-bilan-rentree.js` : nouvelle carte « 🧭 Mon bilan de rentrée » dans les outils des matières. Environ 15 minutes, sans chrono : 20 questions du programme de la classe (5 de français — de philosophie en terminale —, 5 de maths, 10 dans trois autres matières de la classe), matières alternées, sans doublon.
