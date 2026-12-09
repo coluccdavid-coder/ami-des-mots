@@ -5,6 +5,60 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.55 — 🧭 Bilan de rentrée
+
+- `js/mod-bilan-rentree.js` : nouvelle carte « 🧭 Mon bilan de rentrée » dans les outils des matières. Environ 15 minutes, sans chrono : 20 questions du programme de la classe (5 de français — de philosophie en terminale —, 5 de maths, 10 dans trois autres matières de la classe), matières alternées, sans doublon.
+- Résultat par matière : 🚀 au-dessus du niveau (≥ 80 %), ✅ dans le rythme, 🔧 à consolider (< 50 %, avec la leçon guidée du chapitre le plus raté). Défi de la classe proposé si une matière est au-dessus du niveau. Le coach du jour est nourri par chaque réponse et affiche son plan dès la fin du bilan.
+- Le dernier bilan (date, classe, score par matière) est gardé sur l’appareil et rappelé sur la carte ; rien n’est envoyé. Textes en 6 langues ; nouveau test v13.55.
+
+## Version 13.54 — Audit du contenu
+
+- Nouvel outil `outils/audit-contenu.js` (`npm run audit:contenu`, ≈ 1 min, Node seul) : tire des séries dans les 1 203 chapitres, à chaque classe et dans chaque langue traduite (≈ 126 000 questions), et signale séries trop courtes, textes cassés, mauvaise réponse égale à la bonne, vannes refusées, mots français dans une autre langue, fiches absentes, questions recopiées entre chapitres. Documenté dans `docs/TESTS.md`.
+- Premier passage : 147 séries trop courtes (chapitres ciblés de CM1-CM2 au petit vivier : symboles de la République, jours de la semaine, homophones…). Corrigé : un chapitre ciblé complète sa série jusqu’à 10 questions avec son chapitre d’origine (`js/matieres.js`), et les 11 familles d’homophones de CM1-CM2 passent de 7-8 à 15-16 phrases (`js/mat-francais-cm-gen.js`).
+- Résultat : aucun problème bloquant ; les mots français repérés dans les autres langues étaient des noms propres, des sigles ou de l’italien (« qui », « est ») — détecteur affiné ; 256 questions partagées entre chapitres thématiques de matières différentes, laissées volontairement ; la notation e^{2x} des maths du supérieur est admise.
+- 🎯 Coach du jour (`js/mod-adaptatif.js`) : quand l’élève maîtrise déjà au moins un chapitre (ou une maîtrise estimée ≥ 14/20), le coach propose « 🚀 Prêt(e) pour un défi ? » — le défi de sa classe le moins travaillé (maths, logique ou sciences) ; pour un chapitre à consolider, un bouton « 📖 Revoir la leçon » ouvre la leçon guidée de la fiche. Textes en 6 langues.
+- Nouveaux tests v13.54 (audit, coach).
+
+## Version 13.53 — 🚀 Défis étoffés : logique et sciences
+
+- `js/mat-defis-plus.js` : pour chaque classe du CM1 à la terminale, deux défis de plus, générés à l’infini en 6 langues, avec fiche — 🧩 logique (suites arithmétiques et géométriques, PPCM, somme de Gauss, poignées de main, Fibonacci, carrés, rangements n!, combinaisons) et 🔬 sciences (conversions, vitesse, masse volumique, P = U × I, énergie en kWh, énergie cinétique, loi d’Ohm, poids sur d’autres planètes). La difficulté monte avec la classe.
+- Chaque classe a désormais trois défis (maths, logique, sciences) : les « Trimestres et contrôles » fonctionnent pour la matière Défis, et le test v6.66 n’a plus d’exception.
+- Nouveau test v13.53 (dont calculs recalculés).
+
+## Version 13.52 — Fiches du mathématicien en anglais
+
+- `js/cours-fiches-mathematicien-infini-en.js` : les 8 fiches des chapitres ajoutés en v13.50 (démonstrations, arithmétique, nombres premiers, vecteurs, analyse, probabilités, matrices, graphes) traduites en anglais.
+- Test v9.8 revenu à l’exigence complète (53 fiches expertes, toutes en anglais) ; nouveau test v13.52.
+
+## Version 13.51 — 🧠 Études de psychologie
+
+- `js/mat-psychologie.js` : nouvelle matière « Après le bac » (Tle et supérieur), 7 chapitres générés à l’infini, 6 langues, une fiche par chapitre — psychologue, psychiatre, psychomotricien, Psy-EN (études et métiers) ; grands courants (psychanalyse, behaviorisme, cognitif, humaniste, développement) ; expériences célèbres (Pavlov, Skinner, Asch, Milgram, Ebbinghaus, Piaget, Ainsworth, Loftus…) et éthique de la recherche ; mémoires et façons d’apprendre ; biais cognitifs et esprit critique ; stades de Piaget et Vygotski ; statistiques du psychologue (score z, médiane, pourcentages — calculs).
+- Carte dans « Après le bac », textes traduits ; nouveau test v13.51 (dont le score z recalculé).
+- Tests anciens adaptés aux chapitres générés de v13.50 : mathématicien à 28 chapitres (v10.95), banques filtrées (v9.6, v10.39, v10.95, v12.12, v12.29), fiches anglaises exigées seulement pour les chapitres à banque ou déjà traduits (v9.8) ; « Défis » (un chapitre hors programme par classe) n’a pas de trimestres (v6.66).
+
+## Version 13.50 — Plus loin que le programme : Défis du CM1 à la terminale, aérospatial, mathématicien et astrophysicien étoffés
+
+- `js/mat-defis-niveau.js` : nouvelle matière **🚀 Défis : un niveau au-dessus**, un chapitre par classe (CM1, CM2, 6e, 5e, 4e, 3e, 2nde, 1re, Tle), calculs à l’infini qui anticipent la classe suivante (ex. Pythagore en 5e, dérivée en 2nde, intégrales en 1re, séries en Tle), 6 langues, fiche par chapitre.
+- `js/mat-aerospatial.js` : nouvelle matière **✈️ Aéronautique et spatial** (2nde → supérieur) — forces du vol et gouvernes, calculs de pilote (m/s, Mach, nœuds, finesse), orbites et satellites, lanceurs et puissances spatiales, histoire de la montgolfière à Mars, métiers ; **Niveau astrophysicien** +2 (petits corps du Système solaire, distances dans l’espace).
+- `js/mat-mathematicien-infini.js` : **Niveau mathématicien** 20 → 28 chapitres — choisir sa démonstration, arithmétique (PGCD, PPCM, congruences, diviseurs, Euler), nombres premiers, vecteurs, limites/dérivées/intégrales, combinaisons et loi binomiale, matrices, théorie des graphes (nouveau domaine).
+- Nouvelle partie **🌟 Plus loin que le programme** dans l’écran des matières (Défis, Grandes découvertes, Aérospatial) ; Grandes découvertes y quitte les niveaux experts.
+- Nouveau test v13.50 (dont PGCD, déterminants et défis recalculés, leurres jamais égaux à la réponse).
+
+## Version 13.49 — Niveau géologue étoffé et 🏆 Grandes découvertes
+
+- `js/mat-geologue-plus.js` : **Niveau géologue et climatologue** passe de 10 à 18 chapitres (générés à l’infini, 6 langues, fiches) — minéraux et échelle de Mohs, classer les roches, calculs (carbone 14, expansion océanique, magnitude, distance au foyer), volcans et contextes (subduction, point chaud, rift), atmosphère en couches, gradients et montée de la mer (calculs), ères géologiques et datation relative, lire un paysage.
+- `js/mat-decouvertes.js` : nouvelle matière **🏆 Grandes découvertes** (2nde → supérieur), 7 chapitres : grands théorèmes (Euclide → Perelman), problèmes résolus et énigmes ouvertes (Riemann, P = NP, matière noire…), physique (Newton → boson de Higgs), astronomie (Copernic → image d’un trou noir), vivant et médecine (Darwin → CRISPR, ARN messager), Terre, chimie et climat (Lavoisier → courbe de Keeling), informatique et IA (Ada Lovelace → AlphaFold). Carte en tête de « Au-delà du programme ».
+- Tests v10.73 ajustés (chapitres à banque fixe) ; nouveau test v13.49 (dont le carbone 14 et la distance au foyer recalculés).
+
+## Version 13.48 — Stabilisation après l’audit v13.40
+
+- **Tests serveur exécutés pour de vrai (MariaDB)** : `npm run test:serveur` → 137 réussis, 0 échec. Il a révélé un test devenu faux : l’orientation exige l’accord parental depuis v13.x, mais le test l’appelait sans accord. Le test vérifie maintenant les deux cas : sans accord → 403 et rien ne part à l’IA ; avec accord confirmé → réponse.
+- Nouveaux tests serveur : compteurs de sections (v13.46) acceptés ou refusés, et classement affiché dans le coin admin.
+- `npm run publication` : la légende « surlignés » de legal.html a sa propre classe et n’est plus confondue avec un passage à compléter ; le contrôle annonce « 17 passages (18 balises dont 1 légende) » et regroupe les passages identiques (× 4).
+- `npm run prerequis` (nouveau) dit ce qui manque pour lancer tous les tests (Node, jsdom, PHP + pdo_sqlite, pdo_mysql, MariaDB) ; `npm run test:independants` lance les tests sans jsdom.
+- `docs/TESTS.md` : comment lancer toute la suite et derniers résultats ; nouveau test v13.48.
+- Les 17 passages juridiques restent à remplir par l’éditeur (statut, adresse, SIRET, e-mail, hébergeur, TVA, médiateur) et à faire relire : rien n’est inventé.
+
 ## Version 13.47 — Nouveaux métiers : enseignant et architecte
 
 - Nouveau fichier `js/mat-enseignant-architecte.js` : deux nouvelles matières « Après le bac » (Tle et supérieur), 9 chapitres générés à l’infini, en 6 langues, chacun avec sa fiche.

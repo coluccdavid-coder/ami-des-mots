@@ -8,8 +8,12 @@ const lire = f => fs.readFileSync(path.join(ICI, f), 'utf8');
 const bloquants = [], infos = [];
 
 // 1. Mentions légales : chaque passage encore surligné « à compléter ».
-const legal = lire('legal.html'), trous = [...legal.matchAll(/<span class="a-completer">([\s\S]*?)<\/span>/g)].map(m => m[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()).filter(t => t !== 'surlignés');
-if(trous.length) bloquants.push('Mentions légales et confidentialité (legal.html) : ' + trous.length + ' passage(s) à compléter, puis relecture par un juriste :\n' + trous.map(t => '     · ' + t).join('\n'));
+// v13.48 : la légende du début (« Les passages surlignés… », classe « a-completer legende ») n’est pas un trou ; on la compte à part pour que le total
+// corresponde à un comptage manuel des balises (18 balises = 17 passages + 1 légende). Les passages identiques sont regroupés (× n).
+const legal = lire('legal.html'), balises = [...legal.matchAll(/<span class="a-completer( legende)?">([\s\S]*?)<\/span>/g)];
+const trous = balises.filter(m => !m[1]).map(m => m[2].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()), legendes = balises.length - trous.length;
+const groupes = [...trous.reduce((acc, t) => acc.set(t, (acc.get(t) || 0) + 1), new Map())];
+if(trous.length) bloquants.push('Mentions légales et confidentialité (legal.html) : ' + trous.length + ' passage(s) à compléter (' + balises.length + ' balises surlignées dont ' + legendes + ' légende non comptée), puis relecture par un juriste :\n' + groupes.map(([t, n]) => '     · ' + t + (n > 1 ? ' (× ' + n + ')' : '')).join('\n'));
 
 // 2. Réglages publics : ce qui est réellement allumé.
 global.window = {}; eval(lire('js/config-site.js')); const C = global.window.CONFIG_JEU || {};

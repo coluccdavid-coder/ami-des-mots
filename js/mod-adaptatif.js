@@ -26,6 +26,10 @@
     '🎯 Entraînement sur mesure':['🎯 Tailor-made practice', '🎯 Entrenamiento a medida', '🎯 Training nach Maß', '🎯 Allenamento su misura', '🎯 Treino à medida'],
     'Les questions ratées reviennent, et un chapitre presque parfait monte d’un cran.':['Missed questions come back, and a nearly perfect chapter goes up a level.', 'Las preguntas falladas vuelven, y un capítulo casi perfecto sube de nivel.', 'Verpasste Fragen kommen wieder, und ein fast perfektes Kapitel steigt eine Stufe auf.', 'Le domande sbagliate ritornano e un capitolo quasi perfetto sale di livello.', 'As perguntas erradas voltam e um capítulo quase perfeito sobe de nível.'],
     '{0} bonnes réponses sur {1}':['{0} correct answers out of {1}', '{0} respuestas correctas de {1}', '{0} richtige Antworten von {1}', '{0} risposte giuste su {1}', '{0} respostas certas em {1}'],
+    '🚀 Prêt(e) pour un défi ?':['🚀 Ready for a challenge?', '🚀 ¿Listo/a para un reto?', '🚀 Bereit für eine Knobelei?', '🚀 Pronto/a per una sfida?', '🚀 Pronto/a para um desafio?'],
+    'Tu maîtrises déjà {0} chapitre(s) : essaie le défi de ta classe, un niveau au-dessus du programme.':['You have already mastered {0} chapter(s): try your class challenge, one level above the curriculum.', 'Ya dominas {0} capítulo(s): prueba el reto de tu clase, un nivel por encima del programa.', 'Du beherrschst schon {0} Kapitel: Probier die Knobelei deiner Klasse, eine Stufe über dem Lehrplan.', 'Padroneggi già {0} capitolo/i: prova la sfida della tua classe, un livello sopra il programma.', 'Já dominas {0} capítulo(s): experimenta o desafio da tua turma, um nível acima do programa.'],
+    'Ta maîtrise est solide : essaie le défi de ta classe, un niveau au-dessus du programme.':['Your mastery is solid: try your class challenge, one level above the curriculum.', 'Tu dominio es sólido: prueba el reto de tu clase, un nivel por encima del programa.', 'Du bist sicher: Probier die Knobelei deiner Klasse, eine Stufe über dem Lehrplan.', 'La tua padronanza è solida: prova la sfida della tua classe, un livello sopra il programma.', 'O teu domínio é sólido: experimenta o desafio da tua turma, um nível acima do programa.'],
+    '📖 Revoir la leçon':['📖 Review the lesson', '📖 Repasar la lección', '📖 Lektion wiederholen', '📖 Ripassa la lezione', '📖 Rever a lição'],
     'Ton plan est mis à jour :':['Your plan has been updated:', 'Tu plan se ha actualizado:', 'Dein Plan wurde aktualisiert:', 'Il tuo piano è aggiornato:', 'O teu plano foi atualizado:'],
     'Mon coach du jour':['My coach for today', 'Mi entrenador del día', 'Mein Coach für heute', 'Il mio coach di oggi', 'O meu treinador do dia'],
     'Ton programme sur mesure : {0} chapitre(s) à travailler aujourd’hui':['Your tailor-made plan: {0} chapter(s) to work on today', 'Tu programa a medida: {0} capítulo(s) para trabajar hoy', 'Dein Programm nach Maß: {0} Kapitel für heute', 'Il tuo programma su misura: {0} capitolo/i da lavorare oggi', 'O teu programa à medida: {0} capítulo(s) para trabalhar hoje'],
@@ -81,6 +85,17 @@
   function calcul(max){ const suivis = chapitresSuivis(), j = aujourdhui();
     return { suivis, bilan:AD().bilan(suivis, j), plan:AD().plan(suivis, nouveaux(suivis), j, max || 3) }; }
 
+  // v13.54 : défi proposé quand l’élève maîtrise déjà des chapitres (ou une maîtrise estimée ≥ 14/20) — le défi de sa classe
+  // le moins travaillé (maths, logique, sciences) ; et, pour un chapitre à consolider, un accès direct à la leçon guidée.
+  function defiPropose(bilan){
+    const MT = window.MATIERES, m = MT && MT.trouver('defis'); if(!m || !bilan.reponses) return null;
+    if(!(bilan.maitrises >= 1 || (bilan.sur20 != null && bilan.sur20 >= 14))) return null;
+    const cl = classe(), chs = m.chapitres.filter(c => (c.niv || []).includes(cl)); if(!chs.length) return null;
+    const st = (api().J().matieres || {}).chap || {}, n = c => (st['defis:' + c.id] || {}).n || 0;
+    return chs.slice().sort((a, b) => n(a) - n(b))[0];
+  }
+  function leconDe(cle){ const [s, a, b] = cle.split(':'), AP = window.AMI_APPRENDRE; if(!AP || !AP.fiche) return null;
+    const k = (s === 'maths' ? 'maths/' + a : a + '/' + b); try{ return AP.fiche(k) ? k : null; }catch(e){ return null; } }
   // 3. Le bilan et le plan (écran du coach).
   function carte(){
     if(!AD() || !window.MATIERES) return '';
@@ -91,9 +106,12 @@
       (!bilan.reponses ? '<p class="petit">' + esc(tx('Fais une première série dans une matière : le coach te prépare ensuite un programme sur mesure, chaque jour.')) + '</p>' :
         (chiffres.length ? '<p class="coach-chiffres">' + esc(chiffres.join(' · ')) + '</p>' : '') +
         (bilan.forts.length || bilan.faibles.length ? '<p class="petit">' + [bilan.forts.length ? esc(tx('💪 Point fort : {0}', nom(bilan.forts[0]))) : '', bilan.faibles.length ? esc(tx('🔧 À consolider : {0}', nom(bilan.faibles[0]))) : ''].filter(Boolean).join('<br>') + '</p>' : '')) +
-      (plan.length ? '<ol class="coach-plan">' + plan.map(a => '<li><button class="chap"' + bouton(a.cle) + '><span>' + esc(nom(a.cle)) + '</span><em>' + esc(raison(a)) + '</em></button></li>').join('') + '</ol>' +
+      (plan.length ? '<ol class="coach-plan">' + plan.map(a => { const lc = a.raison === 'fragile' ? leconDe(a.cle) : null; return '<li><button class="chap"' + bouton(a.cle) + '><span>' + esc(nom(a.cle)) + '</span><em>' + esc(raison(a)) + '</em></button>' + (lc ? '<button class="moyen coach-lecon" data-a="apprendre" data-v="' + esc(lc) + '">' + esc(tx('📖 Revoir la leçon')) + '</button>' : '') + '</li>'; }).join('') + '</ol>' +
         '<div class="actions serrees"><button class="moyen plein" data-a="adapt-serie">' + esc(tx('🎯 Entraînement sur mesure (20 questions)')) + '</button></div>' +
-        '<p class="petit">' + esc(tx('Les questions ratées reviennent, et un chapitre presque parfait monte d’un cran.')) + '</p>' : '') + '</section>';
+        '<p class="petit">' + esc(tx('Les questions ratées reviennent, et un chapitre presque parfait monte d’un cran.')) + '</p>' : '') + (() => {
+        const d = defiPropose(bilan); if(!d) return ''; const MT = window.MATIERES, m = MT.trouver('defis');
+        return '<div class="coach-defi"><h4>' + esc(tx('🚀 Prêt(e) pour un défi ?')) + '</h4><p class="petit">' + esc(bilan.maitrises >= 1 ? tx('Tu maîtrises déjà {0} chapitre(s) : essaie le défi de ta classe, un niveau au-dessus du programme.', bilan.maitrises) : tx('Ta maîtrise est solide : essaie le défi de ta classe, un niveau au-dessus du programme.')) + '</p>' +
+          '<button class="chap" data-a="matiere-chap" data-v="' + esc('defis|' + d.id) + '"><span>' + esc(m.ic + ' ' + (MT.nomChap ? MT.nomChap(m, d) : d.nom)) + '</span></button></div>'; })() + '</section>';
   }
   // v10.57 : une petite carte dans les outils de révision (plus de grand encadré en haut des matières).
   function petiteCarte(){
@@ -141,5 +159,5 @@
       '<div class="actions serrees"><button class="moyen" data-a="matieres">' + esc(tx('Retour aux matières')) + '</button></div></main>');
   }
   Object.assign(M.actions, { 'adapt-serie':() => serie(), coach:() => ecran() });
-  window.AMI_COACH = { calcul, carte, memoire };
+  window.AMI_COACH = { calcul, carte, memoire, defiPropose };
 })();
