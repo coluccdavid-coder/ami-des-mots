@@ -5,6 +5,61 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.67 — 💻 NSI de 1re étoffée et 📖 leçon pour tous les chapitres
+
+- `js/mat-nsi-premiere-plus.js` : cinq chapitres de plus en NSI de 1re (20 questions chacun) — histoire de l’informatique ; réseaux (couches, adresses IP et masques, routeurs, TCP et UDP, bit alterné) ; systèmes d’exploitation et ligne de commande ; traitement de données en tables ; mise au point des programmes (spécification, assertions, erreurs, tests). Une fiche de cours avec du code commenté pour chacun (`js/cours-fiches-nsi.js`), noms traduits.
+- Le bouton 📖 « Je n’ai pas compris la leçon » apparaît maintenant aussi à côté des chapitres à questions générées (∞) : 346 chapitres de plus. Tous les chapitres ont une fiche de cours (`js/jeu.js`, `js/mod-lecon.js`).
+- Les cinq chapitres de NSI sont traduits dans les 5 langues, comme le reste de la NSI (`js/mat-trad-<langue>-nsi-1re-plus.js`, chargés à la demande). Tests v10.67 et v8.7 mis à jour (25 chapitres de NSI en allemand ; 106 fichiers italiens et portugais à la demande).
+- Nouveau test v13.67.
+
+## Version 13.66 — ⚗️ Physique-chimie de 1re étoffée
+
+- `js/mat-physique-spe-1re-plus.js` : six chapitres de plus en physique-chimie de spécialité, 1re (20 questions chacun, pièges expliqués) — mouvement d’un système et variation du vecteur vitesse ; énergie électrique (loi d’Ohm, générateur réel, effet Joule, rendement) ; couleur des solutions et spectrophotométrie ; lumière et photon (spectres, niveaux d’énergie, électronvolt) ; lentilles, œil et appareil photo ; ondes mécaniques (retard, double périodicité, sonar, séismes).
+- Une fiche de cours par chapitre (`js/cours-fiches-physique-spe.js`), noms de chapitres traduits dans les 5 langues. La spécialité passe de 16 à 22 chapitres (440 questions) ; questions en français.
+- Nouveau test v13.66 ; test v10.75 mis à jour (22 chapitres, 440 questions).
+
+## Version 13.65 — 🔭 Défis de culture scientifique en anglais
+
+- `js/mat-trad-en-defis-culture.js` : les 9 défis de culture scientifique (CM1 à terminale) traduits en anglais — 32 questions avec pièges et explications, 6 définitions et une fiche par classe. Le fichier est chargé à la demande quand l’interface passe en anglais (`js/charge-langues.js`) ; `outils/verifier-langues-a-la-demande.js en` : 0 différence.
+- Nouveau test v13.65 (séries entièrement en anglais, réponses gentilles vérifiées, français inchangé).
+
+## Version 13.64 — Mentions légales : éditeur anonyme
+
+- `legal.html` : l’éditeur, particulier éditant à titre non professionnel, ne publie pas son adresse ; mention de l’article 6, III, 2 de la LCEN (coordonnées communiquées à l’hébergeur OVH SAS). Le SIRET est retiré (pas de statut). Restent 13 passages à compléter (e-mail de contact, et mentions de vente qui ne servent que si la vente est activée).
+
+## Version 13.63 — 🎨 Culture générale
+
+- `js/mat-culture-generale.js` : nouvelle matière « 🎨 Culture générale », un chapitre par classe du CM1 à la terminale — 16 questions de cours (pièges expliqués) et 6 définitions par classe, fiche par chapitre : peintres, instruments et inventions (CM1) ; monuments, compositeurs, argent (CM2) ; art antique, mesure, échanges (6e) ; roman, gothique, Renaissance, baroque, offre et demande (5e) ; romantisme, photographie, travail, PIB (4e) ; art moderne, cinéma, jazz, inflation (3e) ; grands économistes, histoire de l’art, musique (2nde) ; philosophes, art contemporain, Nouvelle Vague, idées politiques (1re) ; existentialisme, Piketty, Duflo, Bourdieu, Cage, Rawls (terminale). Questions en français, noms traduits.
+- Carte dans « 🌟 Plus loin que le programme » pour toutes les classes. Comme la culture générale a un seul chapitre par classe, elle n’a pas de trimestres (test v6.66).
+- Nouveau test v13.63.
+
+## Version 13.62 — 🔭 Culture scientifique à 32 questions ; 🏅 parcours défis ; mentions légales
+
+- `js/mat-defis-culture-plus.js` : 16 questions de plus par classe (144 au total) dans les défis de culture scientifique, qui passent à 32 questions par classe — fémur et insectes, Gagarine et étoiles filantes, Archimède et Galilée, dorsales et subduction, hormones et sommeil paradoxal, immunité de groupe et carbone 14, effet Doppler et hélium du Soleil, épigénétique et IRM, qubits, cellules souches, Voyager 1…
+- `js/mod-defis-parcours.js` : « 🏅 Mon parcours défis », nouvelle carte dans « Plus loin que le programme » — les six défis de la classe avec leur avancement (✅ réussi, 🔸 commencé, ⬜ à faire) et des badges : 🥉 bronze (2 défis réussis), 🥈 argent (4), 🥇 or (les 6). Un défi est réussi avec au moins 10 réponses et 70 % de bonnes réponses. Une ligne dans l’Espace parents. Textes en 6 langues.
+- La carte « Défis » décrit désormais les six défis (maths, logique, sciences, culture scientifique, français, histoire-géo).
+- `legal.html` : éditeur « particulier (personne physique, sans société) », hébergement du jeu chez OVH SAS (2 rue Kellermann, 59100 Roubaix, RCS Lille Métropole 424 761 419). Il reste 15 passages à compléter.
+- Nouveau test v13.62.
+
+## Version 13.61 — 🎓 Niveau master ; dons annoncés sur l’accueil ; coin admin plus large
+
+- `js/mat-master.js` : nouvelle matière « 🎓 Niveau master » dans « Après le bac », quatre chapitres de notions avancées (cours, pas calculs) — 20 questions et 6 définitions chacun, pièges expliqués, fiche :
+  - mathématiques : compacité, Banach et Hilbert, point fixe, mesure de Lebesgue, convergence dominée, groupes simples, Galois, idéaux premiers, théorème central limite, martingales, Stokes, Poincaré-Perelman, hypothèse de Riemann ;
+  - médecine : niveaux de preuve et essais randomisés, sensibilité, spécificité et valeurs prédictives, pharmacocinétique, aspirine, lymphocytes T, VIH, auto-immunité, vaccins à ARNm, cohortes ;
+  - droit : QPC, décision de 1971, grands arrêts (Blanco, Jacques Vabre, Nicolo, Perreux, Benjamin, Morsang-sur-Orge), droit de l’Union (Van Gend en Loos, Costa, primauté, subsidiarité), CEDH, imprévision ;
+  - physique fondamentale : relativité et GPS, Schrödinger, intrication (Nobel 2022), quarks, énergie sombre, ondes gravitationnelles, Hawking, Pauli, Chandrasekhar, James-Webb.
+  Questions en français ; noms de la matière, des domaines et des chapitres traduits ; fiche de maths aussi en anglais. Une matière à part, pour ne pas mêler du contenu seulement en français aux matières médecine et droit, entièrement traduites.
+- 💛 Dons (`js/mod-dons.js`) : quand les dons sont allumés (`DONS:true` + lien Liberapay, Ko-fi, Tipeee ou HelloAsso), l’accueil affiche aussi une phrase — « gratuit, sans publicité, fait par une seule personne ; parents : vous pouvez le soutenir depuis l’Espace parents » — sans aucun lien sortant (les enfants voient l’accueil) : elle ouvre l’Espace parents, où se trouve le bouton. Éteinte avec les dons, cachée dans l’appli Android/iOS.
+- Coin admin (`serveur-php/admin/index.php`) : la page n’est plus bloquée à 980 px ; elle prend presque toute la largeur de l’écran et, à partir de 1 280 px, place les sections sur deux colonnes ; barres des graphiques plus longues.
+- Coin admin : nouvelle section « 👪 Parents » — l’appli n’ayant pas de comptes, elle compte les parents connus du serveur, c’est-à-dire les accords parentaux pour l’IA confirmés par e-mail (adresses distinctes, par empreinte) : actifs, en attente, retirés, nouveaux sur 30 jours, nombre d’appareils ; et les abonnements Plus en cours. Test serveur : 138/138 (MariaDB).
+- Nouveaux tests v13.61 et v13.61 bis.
+
+## Version 13.60 — 🔭 Défis de culture scientifique
+
+- `js/mat-defis-culture.js` : un défi de culture scientifique par classe, du CM1 à la terminale — des questions de cours (pas des calculs) sur les grandes découvertes, les savants et les notions de SVT, physique-chimie et astronomie, un cran au-dessus du programme : vivant, matière et ciel (CM1) ; corps humain, énergie et Terre (CM2) ; cellule, classification et Univers (6e) ; circulation, atomes et géologie (5e) ; système nerveux, réactions, lumière et génétique (4e) ; évolution, immunité, énergie et gravitation (3e) ; atome, ondes, Big Bang et biologie cellulaire (2nde) ; ADN, radioactivité, mécanique et climat (1re) ; relativité, quantique, évolution, neurosciences et cosmologie (terminale).
+- 16 questions et 6 définitions par classe, pièges expliqués, fiche par chapitre ; noms des chapitres traduits dans les 5 autres langues.
+- Chaque classe a désormais six défis : maths, logique, sciences (calculs), culture scientifique, français, histoire-géo. Nouveau test v13.60 ; tests v13.50, v13.53 et v13.58 adaptés.
+
 ## Version 13.59 — 🚀 Défis approfondis : 32 questions par classe
 
 - `js/mat-defis-francais-plus.js` et `js/mat-defis-histoire-plus.js` : 16 questions de plus par classe et par matière (288 au total), qui rejoignent les défis de la v13.58 — chaque défi de français et d’histoire-géo compte désormais 32 questions de cours, plus 6 définitions.

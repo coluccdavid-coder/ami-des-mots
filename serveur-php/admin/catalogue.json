@@ -4802,6 +4802,46 @@
     ]
    ],
    [
+    "nsi-p-histoire",
+    "1re · Histoire de l’informatique : machines, langages, réseaux, figures clés",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-reseaux",
+    "1re · Réseaux : couches, adresses IP, routeurs, TCP et UDP, bit alterné",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-systemes",
+    "1re · Systèmes d’exploitation : arborescence, commandes, droits, processus",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-tables",
+    "1re · Traitement de données en tables : CSV, sélection, tri, fusion",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-mise-au-point",
+    "1re · Mise au point des programmes : spécification, assertions, erreurs, tests",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "cours-nsi",
     "NSI 1re-Tle : données, algorithmes, réseaux, bases de données, structures, programmation",
     [
@@ -7689,6 +7729,48 @@
     ]
    ],
    [
+    "pc1-mouvement",
+    "1re · mouvement d’un système : référentiel, vecteur vitesse, variation de vitesse et forces",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-electrique",
+    "1re · énergie électrique : intensité, loi d’Ohm, générateur réel, effet Joule, rendement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-spectro",
+    "1re · couleur des solutions, absorbance et dosage par étalonnage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-lumiere",
+    "1re · lumière et photon : spectres, niveaux d’énergie, électronvolt",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-optique",
+    "1re · lentilles minces, œil et appareil photo : vergence, conjugaison, grandissement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-ondes-meca",
+    "1re · ondes mécaniques : retard, célérité, double périodicité, sons et séismes",
+    [
+     "1re"
+    ]
+   ],
+   [
     "pct-acide-base",
     "Tle · acides et bases : pH, Ka, pKa, prédominance, tampons",
     [
@@ -9228,6 +9310,13 @@
     ]
    ],
    [
+    "defi-culture-cm1",
+    "Défi culture scientifique CM1 : vivant, matière, ciel",
+    [
+     "CM1"
+    ]
+   ],
+   [
     "defi-francais-cm1",
     "Défi français CM1 : fonctions, préfixes, passé simple, images",
     [
@@ -9258,6 +9347,13 @@
    [
     "defi-sciences-cm2",
     "Défi sciences CM2 : conversions, vitesse, énergie, électricité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "defi-culture-cm2",
+    "Défi culture scientifique CM2 : corps humain, énergie, Terre",
     [
      "CM2"
     ]
@@ -9298,6 +9394,13 @@
     ]
    ],
    [
+    "defi-culture-6e",
+    "Défi culture scientifique 6e : cellule, classification, mélanges, Univers",
+    [
+     "6e"
+    ]
+   ],
+   [
     "defi-francais-6e",
     "Défi français 6e : subordonnées, subjonctif, figures, grands textes",
     [
@@ -9328,6 +9431,13 @@
    [
     "defi-sciences-5e",
     "Défi sciences 5e : conversions, vitesse, énergie, électricité",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "defi-culture-5e",
+    "Défi culture scientifique 5e : respiration, circulation, atomes, géologie",
     [
      "5e"
     ]
@@ -9368,6 +9478,13 @@
     ]
    ],
    [
+    "defi-culture-4e",
+    "Défi culture scientifique 4e : système nerveux, réactions chimiques, lumière, génétique",
+    [
+     "4e"
+    ]
+   ],
+   [
     "defi-francais-4e",
     "Défi français 4e : discours rapporté, réalisme, argumentation, concordance",
     [
@@ -9398,6 +9515,13 @@
    [
     "defi-sciences-3e",
     "Défi sciences 3e : conversions, vitesse, énergie, électricité",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "defi-culture-3e",
+    "Défi culture scientifique 3e : évolution, immunité, énergie, gravitation",
     [
      "3e"
     ]
@@ -9438,6 +9562,13 @@
     ]
    ],
    [
+    "defi-culture-2nde",
+    "Défi culture scientifique 2nde : atome, ondes, Univers, biologie cellulaire",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "defi-francais-2nde",
     "Défi français 2nde : mouvements littéraires, versification, récit, théâtre",
     [
@@ -9473,6 +9604,13 @@
     ]
    ],
    [
+    "defi-culture-1re",
+    "Défi culture scientifique 1re : génétique, radioactivité, mécanique, climat",
+    [
+     "1re"
+    ]
+   ],
+   [
     "defi-francais-1re",
     "Défi français 1re : essai, registres, grands poètes, rhétorique",
     [
@@ -9503,6 +9641,13 @@
    [
     "defi-sciences-tle",
     "Défi sciences terminale : conversions, vitesse, énergie, électricité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "defi-culture-tle",
+    "Défi culture scientifique terminale : relativité, quantique, évolution, neurosciences",
     [
      "Tle"
     ]
@@ -9577,6 +9722,101 @@
     [
      "Tle",
      "Sup"
+    ]
+   ]
+  ],
+  "master": [
+   [
+    "master-maths",
+    "Master de mathématiques : topologie, mesure, analyse fonctionnelle, algèbre",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-medecine",
+    "Médecine approfondie : physiopathologie, pharmacologie, immunologie, recherche clinique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-droit",
+    "Droit approfondi : contentieux constitutionnel, droit de l’Union, sources, grands arrêts",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-physique",
+    "Physique fondamentale : relativité, mécanique quantique, cosmologie, particules",
+    [
+     "Sup"
+    ]
+   ]
+  ],
+  "culture": [
+   [
+    "culture-cm1",
+    "Culture générale CM1 : peintres, instruments, inventions",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "culture-cm2",
+    "Culture générale CM2 : monuments, compositeurs, argent, grandes inventions",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "culture-6e",
+    "Culture générale 6e : art antique, mythes en peinture, mesure, échanges",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "culture-5e",
+    "Culture générale 5e : art roman et gothique, Renaissance, baroque, marché",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "culture-4e",
+    "Culture générale 4e : romantisme, révolution industrielle, photographie, travail",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "culture-3e",
+    "Culture générale 3e : art moderne, cinéma, jazz, mondialisation des échanges",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "culture-2nde",
+    "Culture générale 2nde : économie, histoire de l’art, musique, sciences et société",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "culture-1re",
+    "Culture générale 1re : philosophes, art contemporain, cinéma, idées politiques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "culture-tle",
+    "Culture générale terminale : grandes questions, économie contemporaine, arts du XXe siècle",
+    [
+     "Tle"
     ]
    ]
   ]

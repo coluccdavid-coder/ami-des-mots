@@ -131,4 +131,52 @@
     ['Lire tout le sujet et répartir le temps (environ 1 h 10 par exercice).', 'Soigner la rédaction : elle rapporte 2 points.', 'S’entraîner sur des sujets officiels en temps limité.'],
     ['Laisser une question vide au lieu d’écrire une démarche.', 'Oublier les unités et les conversions.', 'Négliger la partie pratique, qui compte pour un cinquième.'],
     'Plumo a révisé la veille au soir avec une lampe frontale. Il a surtout appris que la lumière se propage en ligne droite. 🔦');
+  // v13.66 : fiches des six nouveaux chapitres de 1re.
+  f('pc1-mouvement', 'Mouvement d’un système et variation de vitesse',
+    ['Un mouvement se décrit dans un référentiel : trajectoire et vitesse en dépendent.', 'Vecteur vitesse moyen : v = M₁M₂ / Δt, tangent à la trajectoire.', 'Principe d’inertie : forces qui se compensent ⇔ immobile ou mouvement rectiligne uniforme.', 'Approche de la 2e loi : m × Δv / Δt ≈ ΣF ; Δv a la direction et le sens de ΣF.', 'Actions réciproques : A sur B et B sur A ont même valeur et des sens opposés.'],
+    'Sur une chronophotographie (Δt = 0,10 s), une balle passe de M₂ à M₃ (12 cm) puis de M₃ à M₄ (15 cm), en ligne droite. Que dire de la somme des forces ?',
+    ['v₃ ≈ M₂M₄ / (2Δt) = 0,27 / 0,20 = 1,35 m/s ; les écarts augmentent : le mouvement est accéléré.', 'Δv est donc orienté dans le sens du mouvement.', 'La somme des forces a la même direction et le même sens que Δv : elle est non nulle et dirigée vers l’avant.'],
+    ['Toujours nommer le référentiel avant de décrire le mouvement.', 'Reporter les vecteurs vitesse au même point pour construire Δv.', 'Relier Δv à ΣF, jamais v à ΣF.'],
+    ['Croire qu’un objet en mouvement a forcément une force dans le sens du mouvement.', 'Croire que vitesse nulle veut dire forces nulles (sommet d’un lancer).', 'Oublier qu’un virage à vitesse constante est un mouvement varié.'],
+    'Plumo a voulu tester le principe d’inertie sur son skate. Le trottoir, lui, a testé le principe des frottements. 🛹');
+
+  f('pc1-electrique', 'Aspects énergétiques des phénomènes électriques',
+    ['Intensité : I = Q / Δt ; porteurs de charge : électrons dans les métaux, ions dans les solutions.', 'Loi d’Ohm : U = R × I ; générateur réel : U = E − r × I.', 'Puissance : P = U × I ; effet Joule : P = R × I² ; énergie : E = P × Δt.', 'Rendement : η = puissance utile / puissance reçue, toujours inférieur à 1.'],
+    'Une batterie de E = 12 V et r = 0,20 Ω alimente un moteur avec I = 5,0 A. Tension aux bornes, puissance fournie, pertes ?',
+    ['U = E − r × I = 12 − 0,20 × 5,0 = 11 V.', 'Puissance fournie au moteur : P = U × I = 11 × 5,0 = 55 W.', 'Pertes par effet Joule dans la batterie : r × I² = 0,20 × 25 = 5,0 W (60 W − 55 W).'],
+    ['Écrire la relation littérale avant les nombres.', 'Faire un bilan de puissance : reçue = utile + pertes.', 'Vérifier qu’un rendement reste entre 0 et 1.'],
+    ['Oublier le carré de I dans l’effet Joule.', 'Confondre tension à vide E et tension aux bornes U.', 'Brancher un voltmètre en série ou un ampèremètre en dérivation.'],
+    'Plumo a branché toutes ses guirlandes sur une seule prise. L’effet Joule a fait la fête avant lui. 🎄');
+
+  f('pc1-spectro', 'Couleur des solutions et dosage par étalonnage',
+    ['Une solution a la couleur complémentaire de celle qu’elle absorbe (cercle chromatique).', 'Le spectrophotomètre mesure l’absorbance A à une longueur d’onde choisie, au maximum d’absorption.', 'Pour des solutions assez diluées : A = k × C (droite d’étalonnage passant par l’origine).', 'Cm = m / V et Cm = C × M ; dilution : C(mère) × V(mère) = C(fille) × V(fille).'],
+    'Droite d’étalonnage : A = 0,50 pour C = 2,0 × 10⁻³ mol/L. Une solution inconnue a A = 0,35. Sa concentration ?',
+    ['Coefficient : k = 0,50 / 2,0 × 10⁻³ = 250 L/mol.', 'C = A / k = 0,35 / 250.', 'C = 1,4 × 10⁻³ mol/L, bien dans le domaine de la droite.'],
+    ['Faire le blanc avec le solvant seul.', 'Choisir des étalons qui encadrent la solution inconnue.', 'Diluer une solution trop absorbante et corriger par le facteur de dilution.'],
+    ['Croire qu’une solution a la couleur qu’elle absorbe.', 'Mélanger synthèse additive (lumières) et soustractive (pigments).', 'Utiliser la droite hors de son domaine de validité.'],
+    'Plumo a voulu doser son sirop à l’œil. Résultat : une échelle de teintes allant de « un peu » à « beaucoup trop ». 🍹');
+
+  f('pc1-lumiere', 'Lumière et photon',
+    ['Énergie d’un photon : E = h × ν = h × c / λ, avec h ≈ 6,63 × 10⁻³⁴ J·s.', '1 eV ≈ 1,6 × 10⁻¹⁹ J.', 'Les niveaux d’énergie d’un atome sont quantifiés : émission ou absorption d’un photon d’énergie ΔE.', 'Corps chaud : spectre continu ; gaz : spectre de raies (émission ou absorption), propre à chaque élément.'],
+    'Une raie du sodium a λ = 589 nm. Énergie du photon en joules puis en électronvolts ?',
+    ['E = h × c / λ = 6,63 × 10⁻³⁴ × 3,00 × 10⁸ / 589 × 10⁻⁹.', 'E ≈ 3,38 × 10⁻¹⁹ J.', 'E ≈ 3,38 × 10⁻¹⁹ / 1,6 × 10⁻¹⁹ ≈ 2,1 eV.'],
+    ['Convertir les nanomètres en mètres.', 'Relier chaque raie à un écart entre deux niveaux.', 'Vérifier qu’un photon visible a une énergie de 1,5 à 3 eV environ.'],
+    ['Croire qu’un photon de grande longueur d’onde est plus énergétique.', 'Confondre spectre d’émission et spectre d’absorption.', 'Oublier qu’un atome n’absorbe que des énergies bien précises.'],
+    'Plumo a demandé un photon violet à la boulangerie. On lui a répondu qu’ici, l’énergie se vend au kilo, pas au quantum. 🥐');
+
+  f('pc1-optique', 'Lentilles minces, œil et appareil photo',
+    ['Lentille convergente : foyer image F′, distance focale f′ = OF′, vergence V = 1 / f′ (en dioptries).', 'Relation de conjugaison : 1/OA′ − 1/OA = 1/f′ (mesures algébriques).', 'Grandissement : γ = OA′ / OA = A′B′ / AB ; γ < 0 : image renversée.', 'Œil réduit : iris = diaphragme, cristallin = lentille, rétine = écran ; accommodation = changement de vergence.'],
+    'Un objet est à 30 cm devant une lentille de f′ = 10 cm. Position, sens et taille de l’image ?',
+    ['OA = −30 cm ; 1/OA′ = 1/10 + 1/(−30) = 2/30.', 'OA′ = +15 cm : image réelle, derrière la lentille.', 'γ = OA′ / OA = 15 / (−30) = −0,5 : image renversée, deux fois plus petite.'],
+    ['Orienter l’axe dans le sens de la lumière.', 'Construire l’image avec deux rayons particuliers pour vérifier le calcul.', 'Garder toutes les distances dans la même unité.'],
+    ['Oublier le signe de OA.', 'Confondre foyer objet et foyer image.', 'Corriger une myopie avec une lentille convergente.'],
+    'Plumo a voulu regarder la Lune avec une loupe. Il a surtout vu son pouce, en très grand. 🔍');
+
+  f('pc1-ondes-meca', 'Ondes mécaniques progressives',
+    ['Une onde mécanique transporte de l’énergie sans transport de matière, dans un milieu matériel.', 'Retard : τ = d / v ; célérité : v = d / Δt.', 'Onde périodique : période T, fréquence f = 1 / T, longueur d’onde λ = v × T = v / f.', 'Onde transversale (corde) ou longitudinale (son dans l’air).'],
+    'Un sonar envoie une salve ultrasonore ; l’écho revient 0,80 s plus tard (v = 1 500 m/s dans l’eau). Profondeur ?',
+    ['Le son fait l’aller et le retour : distance totale = v × t = 1 500 × 0,80 = 1 200 m.', 'Profondeur = 1 200 / 2.', 'Profondeur = 600 m.'],
+    ['Mesurer plusieurs périodes pour réduire l’incertitude.', 'Penser à l’aller-retour pour un écho.', 'Distinguer la célérité de l’onde et la vitesse des particules du milieu.'],
+    ['Croire que l’onde emporte la matière.', 'Oublier de diviser par deux pour un écho.', 'Confondre fréquence et amplitude.'],
+    'Plumo a crié dans la montagne pour mesurer la célérité du son. L’écho lui a répondu, avec deux secondes de réflexion. ⛰️');
 })();
