@@ -101,4 +101,85 @@
     ['Modèle exponentiel : on multiplie par 1,02 chaque année.', 'Calcul : 50 000 × 1,02³.', '1,02³ ≈ 1,0612.', 'Résultat : environ 53 060 habitants.'], CALC,
     ['Ajouter 2 % de la population initiale chaque année (modèle linéaire) au lieu de multiplier.', 'Croire qu’un modèle est une prévision certaine.', 'Faire confiance à une IA sans vérifier ses sources.'],
     'Plumo a demandé à une IA d’écrire sa biographie. Elle lui a inventé un prix Nobel. Il a gardé la page. 🏅');
+
+  // v13.68 : fiches des cinq sous-thèmes de terminale ajoutés (js/mat-ens-sci-tle-plus.js).
+  f('est-atouts-elec', 'Les atouts de l’électricité',
+    ['L’électricité est un vecteur d’énergie : elle se transporte bien et se convertit facilement en lumière, chaleur ou mouvement.', 'Production : induction électromagnétique (alternateur, Faraday 1831), effet photovoltaïque (semi-conducteurs), effet piézoélectrique.', 'Conversions : moteur (électrique → mécanique), pile (chimique → électrique), lampe, pompe à chaleur.', 'Rendement η = énergie utile / énergie reçue ; une chaîne énergétique montre les conversions et les pertes.', 'Limite majeure : le stockage (batteries, stations de pompage, hydrogène, volants d’inertie).'],
+    'Un panneau solaire de 1,5 m² reçoit 1 000 W/m² ; son rendement est de 20 %. Puissance électrique fournie ?',
+    ['Puissance lumineuse reçue : 1 000 × 1,5 = 1 500 W.', 'Puissance électrique : 0,20 × 1 500 = 300 W.', 'Le reste, 1 200 W, est surtout perdu sous forme de chaleur ou réfléchi.', 'En 5 h de plein soleil : 300 × 5 = 1 500 Wh, soit 1,5 kWh.'],
+    ['Dessiner la chaîne énergétique avant de calculer.', 'Écrire le rendement comme un rapport entre énergies ou puissances de même unité.', 'Distinguer source primaire et vecteur.'],
+    ['Dire que l’électricité est une source d’énergie.', 'Oublier les pertes à chaque conversion.', 'Croire que l’électricité se stocke aussi facilement que le carburant.'],
+    'Plumo a voulu stocker l’électricité dans un bocal. Le bocal est resté vide, mais très bien rangé. ⚡');
+
+  f('est-transport-elec', 'Optimiser le transport de l’électricité',
+    ['Un réseau se modélise par un graphe : sommets (sources, nœuds, consommateurs) et arêtes (lignes), éventuellement pondérées.', 'Loi des nœuds : la somme des intensités entrantes égale la somme des intensités sortantes.', 'Pertes par effet Joule dans une ligne : P = R × I² ; à puissance égale, une tension plus élevée diminue I et les pertes.', 'Les transformateurs élèvent la tension (400 kV) pour le transport puis l’abaissent (230 V) pour les foyers.', 'Optimiser, c’est choisir la répartition des intensités qui minimise les pertes en satisfaisant la demande.'],
+    'Deux lignes alimentent une ville qui demande 100 A. Ligne 1 : R₁ = 2 Ω ; ligne 2 : R₂ = 3 Ω. Répartition 60 A / 40 A ou 40 A / 60 A ?',
+    ['Cas 1 : pertes = 2 × 60² + 3 × 40² = 7 200 + 4 800 = 12 000 W.', 'Cas 2 : pertes = 2 × 40² + 3 × 60² = 3 200 + 10 800 = 14 000 W.', 'La première répartition est meilleure : plus d’intensité dans la ligne la moins résistante.', 'Dans les deux cas, la loi des nœuds est respectée : 60 + 40 = 100 A.'],
+    ['Écrire la loi des nœuds pour chaque sommet.', 'Calculer les pertes de chaque ligne avant de les additionner.', 'Comparer plusieurs répartitions ou utiliser un tableur.'],
+    ['Oublier le carré de l’intensité.', 'Confondre tension de transport et tension domestique.', 'Ne pas vérifier que toute la demande est satisfaite.'],
+    'Plumo a voulu transporter l’électricité dans une brouette. Le réseau RTE a poliment décliné sa candidature. 🗼');
+
+  f('est-choix-societes', 'Choix énergétiques et impacts sur les sociétés',
+    ['Le mix électrique est la répartition de la production entre les sources ; en France, le nucléaire en fournit environ deux tiers.', 'Chaque source a ses atouts et ses limites : émissions, intermittence, déchets, risques, paysages, coûts, ressources minérales.', 'Facteur de charge : énergie réellement produite / énergie produite à pleine puissance toute l’année.', 'Enjeux sociaux : dépendance énergétique, précarité énergétique, emplois, acceptabilité, débat public.', 'Leviers : sobriété, efficacité, diversification du mix, sources bas carbone ; objectif de l’accord de Paris (2015).'],
+    'Une éolienne de 3 MW a un facteur de charge de 25 %. Quelle énergie produit-elle en un an (8 760 h) ?',
+    ['Énergie à pleine puissance : 3 MW × 8 760 h = 26 280 MWh.', 'Énergie réelle : 0,25 × 26 280 = 6 570 MWh.', 'Soit environ 6,6 GWh par an.', 'Une installation pilotable a souvent un facteur de charge bien plus élevé.'],
+    ['Comparer les sources avec plusieurs critères à la fois.', 'Utiliser des ordres de grandeur sourcés.', 'Distinguer énergie primaire, énergie finale et électricité.'],
+    ['Juger une source sur un seul critère.', 'Confondre puissance installée et énergie produite.', 'Oublier les impacts sociaux et territoriaux.'],
+    'Plumo a fait son mix énergétique : un peu de soleil, un peu de vent, et beaucoup de goûter. Le goûter reste sa source la plus pilotable. 🍪');
+
+  f('est-grille-evolution', 'L’évolution comme grille de lecture du monde',
+    ['Sélection artificielle : l’être humain choisit les reproducteurs (chien issu du loup, choux issus du chou sauvage).', 'Sélection naturelle à l’œuvre aujourd’hui : résistance aux antibiotiques, aux insecticides, variants de virus.', 'Les « imperfections » (nerf laryngé de la girafe, tache aveugle, accouchement difficile) s’expliquent par l’histoire évolutive et des compromis.', 'Coévolution et course aux armements entre espèces en interaction (fleurs et pollinisateurs, hôtes et parasites).', 'L’évolution éclaire la médecine, l’agriculture et la conservation : diversité génétique, usage raisonné des traitements.'],
+    'Un champ est traité chaque année avec le même insecticide. Au début, 1 insecte sur 1 000 est résistant. Pourquoi la proportion augmente-t-elle ?',
+    ['La mutation de résistance existait avant le traitement, par hasard.', 'L’insecticide élimine surtout les insectes sensibles.', 'Les résistants survivent et se reproduisent davantage : leur proportion augmente à chaque génération.', 'Changer de méthodes de lutte ralentit cette sélection.'],
+    ['Partir d’une variation héréditaire préexistante.', 'Identifier le facteur de sélection.', 'Raisonner sur plusieurs générations et en proportions.'],
+    ['Croire qu’un être vivant mute pour s’adapter volontairement.', 'Penser que l’évolution produit des organismes parfaits.', 'Confondre sélection naturelle et sélection artificielle.'],
+    'Plumo a essayé de sélectionner des plumes dorées. Après trois générations, il a surtout obtenu des pigeons très fiers. 🕊️');
+
+  f('est-ia', 'L’intelligence artificielle',
+    ['L’apprentissage automatique ajuste un modèle à partir de données plutôt que de programmer chaque règle à la main.', 'Apprentissage supervisé (données étiquetées), non supervisé, par renforcement (récompenses).', 'On entraîne sur un jeu d’entraînement et on évalue sur un jeu de test ; le surapprentissage empêche de bien généraliser.', 'Réseaux de neurones profonds : couches de neurones artificiels calculant des sommes pondérées.', 'Enjeux : biais des données, erreurs et « hallucinations », consommation d’énergie, données personnelles (RGPD), règlement européen sur l’IA (2024).'],
+    'Une IA classe 200 images de test : 170 bonnes réponses. Sur les 100 images de chats, 95 sont reconnues. Interpréter.',
+    ['Taux de réussite global : 170 / 200 = 85 %.', 'Chats reconnus : 95 / 100 = 95 %.', 'Autres images : 170 − 95 = 75 bonnes réponses sur 100, soit 75 %.', 'L’IA est moins fiable pour les autres images : il faut peut-être plus de données de ce type.'],
+    ['Toujours évaluer sur des données que le modèle n’a pas vues.', 'Analyser les erreurs par catégorie, pas seulement le taux global.', 'Vérifier l’origine et la qualité des données.'],
+    ['Croire qu’une IA comprend le monde comme un humain.', 'Tester une IA sur ses données d’entraînement.', 'Faire confiance à une réponse générée sans la vérifier.'],
+    'Plumo a entraîné une IA à reconnaître les perroquets. Elle répond « perroquet » à tout. Taux de réussite parfait… à la volière. 🦜');
+  // v13.71 : fiches des cinq sous-thèmes de 1re ajoutés (js/mat-ens-sci-1re-plus.js).
+  f('es1-cellule', 'Une structure complexe : la cellule vivante',
+    ['Théorie cellulaire : tout être vivant est fait de cellules, et toute cellule provient d’une autre cellule (Schleiden, Schwann, Virchow).', 'Toutes les cellules ont une membrane, un cytoplasme et de l’ADN ; les eucaryotes ont un noyau et des organites (mitochondries, chloroplastes chez les végétaux).', 'Les molécules du vivant sont organiques, bâties sur le carbone : glucides, lipides, protéines, acides nucléiques ; l’eau fait environ 70 % de la masse.', 'Échelles : molécule (nm), bactérie (quelques µm), cellule animale (10 à 100 µm), organisme.', 'Le rapport surface/volume d’une sphère vaut 3/r : les petites cellules échangent mieux avec leur milieu.'],
+    'Une cellule sphérique de rayon 10 µm grossit jusqu’à un rayon de 20 µm. Comment évolue son rapport surface/volume ?',
+    ['Pour une sphère, S/V = 3/r.', 'Avant : 3 ÷ 10 = 0,3 µm⁻¹.', 'Après : 3 ÷ 20 = 0,15 µm⁻¹.', 'Le rapport est divisé par deux : la cellule a moins de surface d’échange pour chaque µm³ à nourrir.'],
+    ['Convertir toutes les longueurs dans la même unité avant de calculer.', 'Placer chaque structure sur une échelle de tailles.', 'Relier chaque organite à sa fonction.'],
+    ['Confondre cellule et molécule.', 'Croire qu’un virus est une cellule.', 'Oublier que les végétaux ont aussi des mitochondries.'],
+    'Plumo a cherché le noyau de sa cellule de téléphone. Il n’a trouvé qu’une batterie. 🔋');
+
+  f('es1-bilan-radiatif', 'Le bilan radiatif terrestre',
+    ['La Terre reçoit en moyenne 1 360 ÷ 4 ≈ 340 W/m² du Soleil au sommet de l’atmosphère.', 'L’albédo est la part de lumière réfléchie : environ 0,3 pour la Terre, 0,9 pour la neige fraîche, 0,06 pour l’océan.', 'La surface absorbe surtout le visible et émet de l’infrarouge ; les gaz à effet de serre (vapeur d’eau, CO₂, méthane) en absorbent une partie et en renvoient vers le sol.', 'Sans effet de serre, la température moyenne serait d’environ −18 °C au lieu de 15 °C.', 'Rétroactions : la fonte des glaces diminue l’albédo et amplifie le réchauffement ; les nuages ont un effet double.'],
+    'Une région reçoit 340 W/m². Couverte de neige (albédo 0,8), puis de prairie (albédo 0,2) : quelle puissance absorbe-t-elle dans chaque cas ?',
+    ['Puissance absorbée = (1 − albédo) × puissance reçue.', 'Neige : 0,2 × 340 = 68 W/m².', 'Prairie : 0,8 × 340 = 272 W/m².', 'Quand la neige fond, la surface absorbe quatre fois plus : c’est une rétroaction positive.'],
+    ['Distinguer puissance reçue, réfléchie et absorbée.', 'Vérifier que la somme réfléchie + absorbée redonne la puissance reçue.', 'Raisonner en équilibre : absorbé = émis.'],
+    ['Confondre albédo et effet de serre.', 'Croire que l’effet de serre est seulement dû à l’activité humaine.', 'Oublier de diviser la constante solaire par 4.'],
+    'Plumo a peint son perchoir en blanc pour l’été. Il a un peu ébloui les pigeons, mais il a eu frais. 🪞');
+
+  f('es1-photosynthese', 'La photosynthèse, une conversion biologique de l’énergie solaire',
+    ['Dans les chloroplastes, la chlorophylle capte surtout le bleu et le rouge : 6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂.', 'Le CO₂ entre par les stomates ; le dioxygène libéré vient de l’eau (expérience de Ruben et Kamen).', 'Le glucose est stocké sous forme d’amidon (révélé par l’eau iodée) ou sert à fabriquer cellulose et autres molécules.', 'Le rendement est faible (environ 1 % à l’échelle d’un champ), mais la production primaire nourrit toutes les chaînes alimentaires.', 'Charbon, pétrole et gaz sont de l’énergie solaire fossile ; la biomasse est de l’énergie solaire récente.'],
+    'Un champ de 1 ha (10 000 m²) reçoit 1 200 kWh/m² par an. Avec un rendement de 1 %, quelle énergie la culture stocke-t-elle ?',
+    ['Énergie reçue : 1 200 × 10 000 = 12 000 000 kWh.', 'Énergie stockée : 1 % de 12 000 000 = 120 000 kWh.', 'Soit 120 MWh par an et par hectare.', 'Le reste est réfléchi, transmis ou dissipé en chaleur.'],
+    ['Écrire l’équation bilan et vérifier qu’elle est équilibrée.', 'Suivre l’énergie : lumière → énergie chimique → chaleur.', 'Comparer avec la respiration, réaction inverse.'],
+    ['Croire que la masse de la plante vient surtout du sol.', 'Dire que la plante ne respire pas.', 'Penser que le dioxygène vient du CO₂.'],
+    'Plumo s’est mis au soleil pour faire la photosynthèse. Il a juste pris des couleurs, et faim. 🌞');
+
+  f('es1-forme-terre', 'La forme de la Terre',
+    ['Indices de rotondité : ombre ronde sur la Lune pendant les éclipses, navires qui disparaissent coque d’abord, étoiles qui changent avec la latitude.', 'Ératosthène (vers 240 av. J.-C.) : un angle de 7,2° entre Syène et Alexandrie correspond à 1/50 de la circonférence.', 'Le mètre (1791) vaut 1/10 000 000 du quart de méridien, mesuré par triangulation par Delambre et Méchain.', 'La Terre est légèrement aplatie aux pôles (Newton) ; le GPS et les satellites la mesurent au centimètre près.', 'Sur une sphère, le plus court chemin est un arc de grand cercle ; un degré de latitude vaut environ 111 km.'],
+    'Deux villes sur le même méridien ont des latitudes de 48° N et 36° N. Quelle distance les sépare (circonférence 40 000 km) ?',
+    ['Écart de latitude : 48 − 36 = 12°.', 'Fraction du tour : 12 ÷ 360 = 1/30.', 'Distance : 40 000 ÷ 30 ≈ 1 333 km.', 'Vérification : 12 × 111 km ≈ 1 332 km.'],
+    ['Faire un schéma avec le centre de la Terre et les angles.', 'Utiliser la proportionnalité entre angle et longueur d’arc.', 'Vérifier l’ordre de grandeur avec 111 km par degré.'],
+    ['Confondre latitude et longitude.', 'Oublier que les méridiens se rejoignent aux pôles.', 'Croire qu’une droite sur une carte plane est le plus court chemin.'],
+    'Plumo a voulu mesurer la Terre avec une règle de 30 cm. Il en est à son troisième jardin. 📏');
+
+  f('es1-entendre', 'Entendre la musique',
+    ['Oreille externe (pavillon, conduit), moyenne (tympan, osselets), interne (cochlée) : la vibration devient un message nerveux.', 'Les cellules ciliées de la cochlée sont spécialisées selon la fréquence (aigus à la base, graves au sommet) et ne se renouvellent pas.', 'Le nerf auditif conduit le message au cortex auditif, qui reconnaît hauteur, timbre et mélodie.', 'Niveaux : conversation 60 dB, seuil de risque 85 dB(A) pendant 8 h, concert 100 dB, douleur 120 dB.', 'Au-dessus de 85 dB(A), chaque hausse de 3 dB divise par deux la durée d’exposition sans risque.'],
+    'Un baladeur diffuse 97 dB(A). Combien de temps peut-on l’écouter sans risque par jour, si 85 dB(A) est sans risque pendant 8 h ?',
+    ['Écart : 97 − 85 = 12 dB, soit quatre fois 3 dB.', 'La durée est divisée par 2 quatre fois : 8 ÷ 16 = 0,5 h.', 'Soit 30 minutes par jour.', 'Baisser le volume de 6 dB permet d’écouter quatre fois plus longtemps.'],
+    ['Suivre le trajet du son, de l’air au cerveau.', 'Raisonner sur les décibels par écarts, pas par proportions.', 'Associer chaque danger à un geste de prévention.'],
+    ['Croire que la surdité due au bruit se soigne toujours.', 'Additionner directement les décibels.', 'Confondre hauteur (fréquence) et niveau sonore (intensité).'],
+    'Plumo a monté le son pour mieux entendre ses propres chansons. Ses voisins aussi, hélas. 🎧');
 })();

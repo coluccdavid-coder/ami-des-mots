@@ -3538,13 +3538,15 @@
     vannesIAEnCours = false; if($('#vannes-ia')) revoirVannesIA();
   }
   function revoirVannesIA(){ tableauParents(); const h = $('#vannes-ia'); if(h && h.scrollIntoView) h.scrollIntoView({ block:'start' }); }
-  const titreParents = () => barre('anglais') + '<main class="centre porte-parents-ecran"><h2>👪 ' + esc(TXT('Espace parents')) + '</h2>';
+  // v13.69 : la flèche retour de l’Espace parents ramène là d’où l’on vient (accueil, ou coin anglais), plus toujours au coin anglais.
+  let retourParents = 'accueil';
+  const titreParents = () => barre(retourParents) + '<main class="centre porte-parents-ecran"><h2>👪 ' + esc(TXT('Espace parents')) + '</h2>';
   const champMdp = (id, label, auto) => '<p><label>' + esc(TXT(label)) + ' <input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="200" class="champ-long"></label></p>';
   function parents(){
     // Tant que les mots de passe ne sont pas allumés : la petite question de calcul (pour que les enfants ne tombent pas dessus par hasard).
     if(!mdpActifs()){
       porteParents = { a:6 + Math.floor(Math.random() * 4), b:6 + Math.floor(Math.random() * 4) };
-      return poser(barre('anglais') + TXT('<main class="centre"><h2>👪 Espace parents</h2><p>Pour entrer : combien font ') + porteParents.a + ' × ' + porteParents.b + ' ?</p>' +
+      return poser(barre(retourParents) + TXT('<main class="centre"><h2>👪 Espace parents</h2><p>Pour entrer : combien font ') + porteParents.a + ' × ' + porteParents.b + ' ?</p>' +
         TXT('<p><input id="porte-parents" type="number" inputmode="numeric" aria-label="Résultat" class="champ-court"> <button class="moyen plein" data-a="parents-ouvrir">Entrer</button></p><p class="aide" id="porte-msg" role="status"></p></main>'));
     }
     if(parentOuvert()) return tableauParents();
@@ -3654,7 +3656,7 @@
     const err = Object.entries(J().erreurs || {}).map(([k, n]) => [libelleErreur(k), n]).filter(x => x[0]).sort((a, b) => b[1] - a[1]).slice(0, 6);
     const der = e.revisions.length ? new Date(e.revisions[e.revisions.length - 1] * 864e5).toLocaleDateString('fr-FR') : 'jamais';
     const ligne = (ic, t, v) => '<li><span>' + ic + ' ' + t + '</span><strong>' + v + '</strong></li>';
-    poser(barre('anglais') + TXT('<main class="coin-anglais parents"><h2>👪 Espace parents</h2>') + cartesModules('parents') +
+    poser(barre(retourParents) + TXT('<main class="coin-anglais parents"><h2>👪 Espace parents</h2>') + cartesModules('parents') +
       TXT('<p class="pieges-intro">Niveau réussi : <strong>') + (nv ? nv + ' / 3' : TXT('pas encore')) + TXT('</strong> · Révisions : <strong>') + e.revisions.length + ' jour' + (e.revisions.length > 1 ? 's' : '') + TXT('</strong> (dernière : ') + der + TXT(', série : ') + serieRevisions() + ')</p>' +
       '<ul class="pieges-cats">' + ligne('📚', TXT('Mots anglais bien connus'), s.mots) + ligne('🪤', TXT('Pièges déjoués'), s.pieges + '/' + (window.PIEGES ? PIEGES.liste.length : 0)) + ligne('☕', TXT('Situations réussies'), s.situations + '/' + A_EN().SITUATIONS.length) +
         ligne('📖', TXT('Histoires lues'), s.histoires + '/' + (window.HISTOIRES ? HISTOIRES.liste.length : 0)) + ligne('✍️', TXT('Phrases parfaites en dictée'), s.dictees) + ligne('🗣️', TXT('Phrases dites à voix haute'), s.repete) + ligne('🎤', TXT('Battles gagnées'), s.victoires) + '</ul>' +
@@ -4830,7 +4832,9 @@
       case 'repeter-micro': return enregistrerPhrase();
       case 'repeter-bien': { if(rep1){ const e = etatAnglais(); if(!e.repete.includes(rep1.i)){ e.repete.push(rep1.i); J().plumes += 1; garder(); } const s2 = $('#rep-etat'); if(s2) s2.textContent = TXT('✅ Bravo ! Phrase suivante ?'); bruit('juste'); } return; }
       case 'repeter-suivant': { const l = PARCOURS.REPETER, e = etatAnglais(); let i = l.findIndex((x, k) => !e.repete.includes(k) && (!rep1 || k !== rep1.i)); if(i < 0) i = rep1 ? (rep1.i + 1) % l.length : 0; return afficherRepeter(i); }
-      case 'parents': return parents();
+      case 'parents': { const mm = $('#app main'), k = mm ? mm.classList : { contains:() => false };   // v13.69 : d’où vient-on ?
+        if(!k.contains('parents')) retourParents = k.contains('matieres-ecran') ? 'matieres' : k.contains('coin-anglais') ? 'anglais' : k.contains('accueil') ? 'accueil' : retourParents;
+        return parents(); }
       case 'bilan-partager': {
         const m = $('#bilan-msg'), txt = bilanTexte || TXT('Bilan Ami des mots');
         if(navigator.share) return navigator.share({ title:TXT('Bilan Ami des mots'), text:txt }).catch(() => {});

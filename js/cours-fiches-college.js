@@ -325,6 +325,18 @@
     ['Repère l’angle, puis l’hypoténuse et le côté adjacent.', 'Écris la formule, remplace, calcule.', 'Vérifie que la calculatrice est en degrés.'],
     ['Confondre côté adjacent et côté opposé.', 'Calculatrice en radians.'],
     'Plumo avait sa calculatrice en radians : il a trouvé un cosinus de −0,95. Le triangle a fait la grimace. 📐');
+  // v13.73 : Thalès en 4e, d’après un vrai cours de 4e (rédaction « On sait que / On utilise / On conclut »).
+  f('maths/4-thales', 'Le théorème de Thalès',
+    ['Théorème : ABC est un triangle, B’ ∈ (AB) et C’ ∈ (AC). Si (B’C’) // (BC), alors AB’/AB = AC’/AC = B’C’/BC.',
+     'Trois configurations : B’ et C’ sur les côtés, au-delà de B et C, ou de l’autre côté de A (le « papillon ») ; l’égalité s’écrit toujours en partant du sommet commun A.',
+     'Chaque rapport : côté du petit triangle / côté correspondant du grand triangle.',
+     'Pour calculer une longueur : on remplace par les valeurs connues, on garde l’égalité utile, puis produit en croix.',
+     'Réciproque : si A, B’, B et A, C’, C sont alignés dans le même ordre et si AB’/AB = AC’/AC, alors (B’C’) // (BC). Si les rapports sont différents, les droites ne sont pas parallèles.'],
+    'Sur la figure, (CF) // (DE), C ∈ [BD] et F ∈ [BE]. BC = 4 cm, CF = 3 cm, DE = 7 cm et BF = 4,5 cm. Calculer BD : valeur exacte, puis arrondi au dixième.',
+    ['On sait que : C ∈ (BD), F ∈ (BE) et (CF) // (DE).', 'On utilise le théorème de Thalès : BC/BD = BF/BE = CF/DE, soit 4/BD = 4,5/BE = 3/7.', 'En particulier 4/BD = 3/7, donc BD = 4 × 7 ÷ 3 = 28/3.', 'On conclut : [BD] mesure 28/3 cm, soit environ 9,3 cm.'],
+    ['Rédiger en trois temps : On sait que… / On utilise le théorème de Thalès / On conclut.', 'Colorier le sommet commun dans chaque rapport pour ne pas se tromper de côté.', 'Pour la réciproque, calculer les deux rapports séparément avant de comparer.'],
+    ['Écrire AM/MB au lieu de AM/AB.', 'Oublier de vérifier que les droites sont parallèles avant d’utiliser le théorème.', 'Conclure au parallélisme « parce que ça a l’air parallèle ».'],
+    'Thalès a mesuré la hauteur d’une pyramide avec son ombre. Plumo a essayé avec la sienne : il mesure 1 247 mètres, à 18 h en hiver. 🌅');
   f('maths/3-factoriser', 'Factoriser',
     ['Factoriser, c’est transformer une somme en produit.',
      'Facteur commun : ka + kb = k(a + b). Exemple : 6x + 9 = 3(2x + 3).',

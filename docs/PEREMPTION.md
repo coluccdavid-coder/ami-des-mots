@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **413** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **72**.
+- Éléments datés : **421** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **73**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -18,9 +18,10 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 - `fiche grandes-ecoles/ge-paris-cite` : L’Université Paris Cité Créée par le décret du 20 mars 2019 (fusion de Paris Descartes, Paris Diderot et intégration de l’IPGP), en fonctionnement depuis le 1er janvier 2020. Nom officiel « Université Paris Cité » dep…
 - `fiche histoire/cm2-h-europe` : CM2 : la construction européenne Après 1945, des pays d’Europe décident de coopérer pour garantir la paix. 1951 : la CECA ; 1957 : le traité de Rome ; 1992 : le traité de Maastricht crée l’Union européenne. L’Union eu…
 
-## 2021 — faits volatils (3)
+## 2021 — faits volatils (4)
 
 - `geneticien/bioethique #1` : Quelle loi encadre en France les recherches sur l’embryon et les tests génétiques ? — la loi de bioéthique — La première date de 1994 ; elle est révisée régulièrement (dernière révision en 2021).
+- `fiche arts/hda-spe` : Histoire des arts de spécialité : patrimoine, musées, photographie et design Patrimoine : UNESCO (convention de 1972), monuments historiques (Mérimée, loi de 1913), patrimoine immatériel. Restauration : Viollet-le-Duc…
 - `fiche hggsp/hg-t-connaissance` : L’enjeu de la connaissance (thème 6, évaluable en 2027) Société de la connaissance : la production et la diffusion des savoirs sont au cœur de l’économie et du pouvoir. Circulation des savoirs : imprimerie (vers 1450)…
 - `fiche hggsp/hggspt-patrimoine-plus` : Identifier, protéger, valoriser le patrimoine Naissance de la protection en France : Mérimée (1834), Viollet-le-Duc, loi de 1913 sur les monuments historiques. Échelle mondiale : campagne d’Abou Simbel, convention de …
 

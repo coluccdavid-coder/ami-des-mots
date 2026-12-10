@@ -203,6 +203,8 @@
       (r, l) => { const n = C(r, [3, 4, 8, 10, 12, 16]), N = 2 ** n; return Q(l, 'bits', { N }, String(n), [[nbL(N / 2, l), 'puiss'], [String(n + 1), 'calc'], [String(2 * n), 'calc']], '2^' + n + ' = ' + nbL(N, l) + ' → ' + n); }
     ]
   };
+  // v13.71 : les cinq chapitres de 1re détachés (js/mat-ens-sci-1re-plus.js) reprennent la série du chapitre dont ils sont issus.
+  for(const [a, b] of [['es1-cellule', 'es1-cristaux-cellule'], ['es1-bilan-radiatif', 'es1-soleil'], ['es1-photosynthese', 'es1-photo-corps'], ['es1-forme-terre', 'es1-forme-age'], ['es1-entendre', 'es1-son']]) if(T[b] && !T[a]) T[a] = T[b];
   for(const [cid, types] of Object.entries(T)){
     const ch = m.chapitres.find(c => c.id === cid); if(!ch || ch.gen) continue;
     ch.typesCalcul = types.length;
