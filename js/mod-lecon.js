@@ -32,7 +32,7 @@
   const echanges = {};   // chapitre → nombre de réponses de l'IA demandées pendant la séance
   function chapitre(v){
     const [id, cid] = String(v || '').split('|'), MA = window.MATIERES, m = MA && MA.trouver(id), ch = m && m.chapitres.find(x => x.id === cid);
-    return ch && Array.isArray(ch.banque) ? { id, cid, m, ch, nom:MA.nomChap(m, ch), matiere:MA.nom(m) } : null;
+    return ch && (Array.isArray(ch.banque) || ch.gen) ? { id, cid, m, ch, nom:MA.nomChap(m, ch), matiere:MA.nom(m) } : null;
   }
   // La fiche de la leçon : les explications des questions du niveau (sans doublon) et quelques exemples.
   function fiche(c){
