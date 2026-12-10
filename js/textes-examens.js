@@ -23,6 +23,8 @@
   S('Brevet blanc 2027', 'Mock brevet 2027', 'Brevet de prueba 2027', 'Probe-Brevet 2027', 'Brevet di prova 2027', 'Brevet simulado 2027');
   S('Maths anticipées blanc · spécialité', 'Mock early maths exam · with specialty', 'Matemáticas anticipadas de prueba · con especialidad', 'Probeprüfung vorgezogene Mathematik · mit Schwerpunktfach', 'Matematica anticipata di prova · con specialità', 'Matemática antecipada simulada · com especialidade');
   S('Maths anticipées blanc · sans spécialité', 'Mock early maths exam · without specialty', 'Matemáticas anticipadas de prueba · sin especialidad', 'Probeprüfung vorgezogene Mathematik · ohne Schwerpunktfach', 'Matematica anticipata di prova · senza specialità', 'Matemática antecipada simulada · sem especialidade');
+  S('Brevet blanc de décembre · maths', 'December mock brevet · maths', 'Brevet de prueba de diciembre · matemáticas', 'Dezember-Probe-Brevet · Mathematik', 'Brevet di prova di dicembre · matematica', 'Brevet simulado de dezembro · matemática');   // v13.73
+  S('Mathématiques · brevet blanc de décembre', 'Mathematics · December mock brevet', 'Matemáticas · brevet de prueba de diciembre', 'Mathematik · Dezember-Probe-Brevet', 'Matematica · brevet di prova di dicembre', 'Matemática · brevet simulado de dezembro');
   S('Bac de français blanc', 'Mock French bac', 'Bac de francés de prueba', 'Probe-Bac Französisch', 'Bac di francese di prova', 'Bac de francês simulado');
   spe('mathématiques', 'mathematics', 'matemáticas', 'Mathematik', 'matematica', 'matemática');
   spe('physique-chimie', 'physics-chemistry', 'física y química', 'Physik-Chemie', 'fisica-chimica', 'física e química');

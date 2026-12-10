@@ -110,4 +110,44 @@
     ['Décris avec les quatre composantes : corps, espace, temps, énergie.', 'Cite le chorégraphe, l’œuvre et la date.', 'Termine par l’intention ou l’émotion produite.'],
     ['Confondre chorégraphe et danseur.', 'Confondre canon et unisson.', 'Juger « beau / pas beau » sans décrire.'],
     'Plumo a dansé un solo d’improvisation. Il a surtout tourné la tête à 270 degrés. 🦉');
+  // ═════════ v13.72 : spécialités de 1re et de terminale (js/mat-arts-spe.js) ═════════
+  f(['ap-spe'], 'Arts plastiques de spécialité : représentation, matérialité, présentation',
+    ['Trois questionnements : la représentation (ressemblance, abstraction, image), la matérialité (matériaux, supports, gestes), la présentation de l’œuvre (lieu, accrochage, public).', 'Monochrome et abstraction : Malevitch (« Carré noir », 1915), Klein (IKB).', 'Matière porteuse de sens : Beuys (feutre, graisse), Niki de Saint Phalle (« Tirs »), Pollock (dripping).', 'Présentation : cartel, accrochage, white cube, œuvre in situ (Buren, Palais-Royal, 1986).', 'Processus et performance : œuvre en train de se faire, Abramović (« The Artist Is Present », 2010).', 'Valeur de l’art : Cattelan (« Comedian », 2019) prolonge la question posée par le ready-made.', 'Au bac : carnet de recherches et oral qui relient pratique, analyse et références.'],
+    'Analyser une installation in situ de Daniel Buren pour l’oral.',
+    ['Décrire : lieu, dimensions, matériaux, couleurs (bandes de 8,7 cm).', 'Relier au questionnement : présentation de l’œuvre et rapport au lieu.', 'Comparer avec une œuvre montrée dans un white cube.', 'Conclure : l’œuvre transforme la perception du lieu, et le lieu fait l’œuvre.'],
+    ['Toujours nommer le questionnement mobilisé.', 'Citer artiste, titre, date et matériaux.', 'Relier chaque référence à sa propre pratique.'],
+    ['Décrire sans analyser.', 'Confondre matérialité et prix de l’œuvre.', 'Oublier le rôle du spectateur et du lieu.'],
+    'Plumo a présenté une plume collée au mur avec du scotch. Il attend toujours un acheteur. 🪶');
+
+  f(['mu-spe'], 'Musique de spécialité : XXe siècle, écriture et analyse',
+    ['Rupture avec la tonalité : Schoenberg et le dodécaphonisme (série de douze sons).', 'Nouveaux sons : musique concrète puis acousmatique, électronique (Kraftwerk), sampling, IRCAM (1977).', 'Répétition et temps : minimalisme (Steve Reich), silence de Cage (« 4’33” », 1952).', 'Écriture tonale : modulation, cadence parfaite (V-I), tutti et solo, leitmotiv chez Wagner.', 'Rythme : polyrythmie, rythmes irréguliers du « Sacre du printemps » (Stravinsky, 1913).', 'Musiques actuelles : reggae, chanson (couplet-refrain), Piaf, hip-hop.', 'Analyse à l’écoute : forme, instrumentation, style, contexte, intention.'],
+    'Commenter un extrait de « Music for 18 Musicians » de Steve Reich.',
+    ['Repérer les motifs courts répétés.', 'Noter les décalages progressifs et les entrées d’instruments.', 'Nommer le courant : minimalisme américain des années 1970.', 'Conclure sur l’effet : une transe lente, où le changement se perçoit peu à peu.'],
+    ['Écouter plusieurs fois, en notant une seule chose par écoute.', 'Utiliser le vocabulaire précis : timbre, tempo, nuance, forme.', 'Situer l’œuvre dans son époque.'],
+    ['Confondre tonalité et tempo.', 'Dire « c’est joli » sans décrire.', 'Oublier que le silence et le bruit peuvent être musicaux.'],
+    'Plumo a joué « 4’33” » en entier. Ses voisins l’ont applaudi : pour une fois, il n’a pas chanté. 🎵');
+
+  f(['hda-spe'], 'Histoire des arts de spécialité : patrimoine, musées, photographie et design',
+    ['Patrimoine : UNESCO (convention de 1972), monuments historiques (Mérimée, loi de 1913), patrimoine immatériel.', 'Restauration : Viollet-le-Duc au XIXe siècle ; aujourd’hui intervention minimale, réversible, documentée (charte de Venise, 1964).', 'Musées : conservateur, commissaire d’exposition, recherche de provenance ; Louvre Abu Dhabi (2017).', 'Restitutions : débat sur les objets acquis pendant la colonisation (trésor d’Abomey restitué au Bénin en 2021).', 'Photographie : Niépce (1826-1827), Cartier-Bresson et l’instant décisif, Dorothea Lange.', 'Design et arts décoratifs : Bauhaus (1919), Art déco (1925).', 'Architecture contemporaine : Zaha Hadid, première femme prix Pritzker (2004).'],
+    'Présenter un objet du Bauhaus à l’oral.',
+    ['Identifier : nom, date, créateur, matériaux.', 'Expliquer le lien entre forme et fonction.', 'Situer : école fondée par Gropius en 1919, fermée en 1933.', 'Montrer l’héritage dans les objets d’aujourd’hui.'],
+    ['Distinguer œuvre, objet, monument et patrimoine immatériel.', 'Nommer les métiers et les institutions.', 'Toujours interroger la provenance et le contexte.'],
+    ['Confondre conservateur et restaurateur.', 'Oublier la date et le lieu de création.', 'Réduire le patrimoine aux seuls monuments.'],
+    'Plumo a demandé que son nid soit classé monument historique. Le dossier est à l’étude depuis trois printemps. 🏛️');
+
+  f(['cine-spe'], 'Cinéma-audiovisuel de spécialité : courants et métiers',
+    ['Courants : expressionnisme allemand (1920), cinéma soviétique et montage (Eisenstein), néoréalisme italien, film noir, Nouvelle Vague.', 'Cinéastes du monde : Kurosawa, Satyajit Ray, Bong Joon-ho (« Parasite », Palme d’or 2019).', 'Langage : profondeur de champ (« Citizen Kane »), plan subjectif, mise en abyme, raccords et faux raccords.', 'Technique : 24 images par seconde, animation en volume.', 'Métiers : réalisateur, chef opérateur, chef monteur, scénariste, producteur.', 'Économie : blockbusters, cinéma d’auteur, soutien du CNC.', 'Analyser une séquence : cadre, mouvement, lumière, son, montage, sens.'],
+    'Analyser la scène de l’escalier d’Odessa (« Le Cuirassé Potemkine », 1925).',
+    ['Découper la séquence en plans.', 'Repérer le rythme du montage et les contrastes (soldats, foule, landau).', 'Expliquer l’effet : l’émotion naît du montage des attractions.', 'Relier au contexte : cinéma soviétique de propagande des années 1920.'],
+    ['Toujours partir de ce que l’on voit et entend.', 'Nommer précisément plans et mouvements.', 'Relier la forme au sens et au contexte.'],
+    ['Raconter l’histoire au lieu d’analyser la mise en scène.', 'Confondre réalisateur et producteur.', 'Oublier le son.'],
+    'Plumo a tourné son premier film en plan-séquence. Il a oublié d’enlever le cache de l’objectif. 🎬');
+
+  f(['theatre-spe'], 'Théâtre de spécialité : histoire et métiers',
+    ['Antiquité : théâtre grec en plein air (Épidaure), chœur dans l’orchestra.', 'Moyen Âge : mystères sur le parvis ; Renaissance : théâtre à l’italienne ; Shakespeare au Globe.', 'XIXe siècle : drame romantique (préface de « Cromwell », bataille d’Hernani), vaudeville (Feydeau), réalisme (Ibsen).', 'XXe siècle : théâtre de l’absurde (Ionesco, Beckett), Peter Brook et l’espace vide, écriture de plateau.', 'Théâtres du monde : nô japonais, Fringe d’Édimbourg.', 'Métiers : metteur en scène, dramaturge, régisseur, scénographe, comédien.', 'Répétitions : italienne, filage, générale, première.'],
+    'Présenter un projet de mise en scène d’une scène de « Cyrano de Bergerac ».',
+    ['Lire la scène et repérer les enjeux des personnages.', 'Choisir un espace et une scénographie.', 'Proposer des choix de jeu, de lumière et de son.', 'Justifier chaque choix par le sens de la scène.'],
+    ['Tenir un carnet de bord toute l’année.', 'Relier pratique et analyse de spectacles vus.', 'Employer le vocabulaire de la scène.'],
+    ['Confondre metteur en scène et régisseur.', 'Oublier le public et l’espace.', 'Résumer la pièce au lieu de parler de scène.'],
+    'Plumo a fait une italienne si rapide qu’il a fini la pièce avant le lever du rideau. 🎭');
 })();

@@ -179,4 +179,52 @@
     ['Mesurer plusieurs périodes pour réduire l’incertitude.', 'Penser à l’aller-retour pour un écho.', 'Distinguer la célérité de l’onde et la vitesse des particules du milieu.'],
     ['Croire que l’onde emporte la matière.', 'Oublier de diviser par deux pour un écho.', 'Confondre fréquence et amplitude.'],
     'Plumo a crié dans la montagne pour mesurer la célérité du son. L’écho lui a répondu, avec deux secondes de réflexion. ⛰️');
+  // v13.68 : fiches des six chapitres d’approfondissement de terminale (js/mat-physique-spe-tle-plus.js).
+  f('pct-satellites', 'Satellites, planètes et lois de Kepler',
+    ['Gravitation : F = G × M × m / r², avec G ≈ 6,67 × 10⁻¹¹ N·m²·kg⁻² ; champ g = G × M / r².', 'Mouvement circulaire uniforme : accélération normale a = v² / r, dirigée vers le centre (repère de Frenet).', 'Satellite en orbite circulaire : v = √(G × M / r) et T = 2π × r / v.', 'Lois de Kepler : orbites elliptiques, loi des aires, T² / r³ = 4π² / (G × M).', 'Repères : station spatiale à environ 400 km (90 min), GPS à environ 20 000 km, géostationnaire à environ 36 000 km (24 h).'],
+    'Un satellite orbite à r = 7,0 × 10⁶ m du centre de la Terre (M = 6,0 × 10²⁴ kg). Vitesse et période ?',
+    ['v = √(G × M / r) = √(6,67 × 10⁻¹¹ × 6,0 × 10²⁴ / 7,0 × 10⁶).', 'v ≈ √(5,7 × 10⁷) ≈ 7,6 × 10³ m/s.', 'T = 2π × r / v = 2π × 7,0 × 10⁶ / 7,6 × 10³.', 'T ≈ 5,8 × 10³ s, soit environ 1 h 37.'],
+    ['Travailler dans le référentiel géocentrique.', 'Écrire la deuxième loi de Newton puis projeter sur la normale.', 'Vérifier les ordres de grandeur avec les repères connus.'],
+    ['Confondre altitude et rayon de l’orbite (r = R(Terre) + h).', 'Croire qu’il n’y a plus de pesanteur dans la station spatiale.', 'Oublier la racine carrée dans l’expression de v.'],
+    'Plumo a voulu se mettre en orbite géostationnaire. Il est resté au-dessus du même point… parce qu’il n’avait pas décollé. 🛰️');
+
+  f('pct-circuits', 'Condensateur, circuit RC et capteurs',
+    ['q = C × u et i = dq/dt = C × du/dt ; la capacité C s’exprime en farads.', 'Charge sous la tension E : R × C × du/dt + u = E, solution u(t) = E × (1 − e^(−t/τ)).', 'Constante de temps τ = R × C : 63 % de la charge à t = τ, charge pratiquement complète à 5τ.', 'Décharge : u(t) = E × e^(−t/τ) ; énergie stockée E = ½ × C × U².', 'Capteurs : une grandeur physique (lumière, température, pression, contact) modifie une résistance ou une capacité.'],
+    'R = 4,7 kΩ et C = 220 µF. Au bout de combien de temps le condensateur est-il pratiquement chargé ?',
+    ['τ = R × C = 4,7 × 10³ × 220 × 10⁻⁶.', 'τ ≈ 1,0 s.', 'Charge pratiquement complète : 5τ ≈ 5 s.', 'À t = τ ≈ 1 s, la tension vaut déjà 63 % de E.'],
+    ['Convertir kΩ et µF avant de calculer τ.', 'Lire τ sur la courbe à 63 % ou avec la tangente à l’origine.', 'Vérifier que la solution respecte la condition initiale u(0).'],
+    ['Croire qu’un condensateur est chargé à t = τ.', 'Oublier le carré dans l’énergie stockée.', 'Penser que la tension peut sauter brutalement.'],
+    'Plumo a chargé son condensateur pendant 5τ. Puis il a attendu encore, au cas où. Le condensateur, lui, avait fini depuis longtemps. 🔋');
+
+  f('pct-fluides', 'Fluides : poussée d’Archimède et écoulements',
+    ['Poussée d’Archimède : F = ρ(fluide) × V(immergé) × g, verticale vers le haut.', 'Un objet plein flotte si sa masse volumique est inférieure à celle du fluide.', 'Débit volumique Q = S × v ; il se conserve pour un fluide incompressible : S₁ × v₁ = S₂ × v₂.', 'Relation de Bernoulli : P + ½ρv² + ρgz se conserve le long d’une ligne de courant (fluide parfait, écoulement permanent).', 'Effet Venturi : là où le fluide accélère, la pression baisse.'],
+    'Un tuyau passe d’un diamètre de 2,0 cm à 1,0 cm ; l’eau entre à 1,5 m/s. Vitesse à la sortie ?',
+    ['Les sections sont proportionnelles au carré du diamètre : S₁ / S₂ = (2,0 / 1,0)² = 4.', 'Conservation du débit : v₂ = v₁ × S₁ / S₂.', 'v₂ = 1,5 × 4 = 6,0 m/s.', 'L’eau accélère : sa pression baisse (effet Venturi).'],
+    ['Faire un bilan des forces avant d’appliquer la poussée d’Archimède.', 'Utiliser la conservation du débit avant Bernoulli.', 'Vérifier les hypothèses : fluide incompressible, écoulement permanent.'],
+    ['Utiliser la masse volumique de l’objet au lieu de celle du fluide.', 'Oublier que la section dépend du carré du rayon.', 'Croire que la pression augmente là où le fluide va plus vite.'],
+    'Plumo a voulu vérifier la poussée d’Archimède dans son bain. Il a surtout vérifié le débordement de la baignoire. 🛁');
+
+  f('pct-electrochimie', 'Piles, électrolyse et stockage de l’énergie',
+    ['Anode : oxydation ; cathode : réduction (dans une pile comme dans un électrolyseur).', 'Pile : conversion spontanée d’énergie chimique en énergie électrique ; électrolyseur : réaction forcée par l’énergie électrique.', 'Charge débitée : Q = I × Δt = n(e⁻) × F, avec F ≈ 96 500 C/mol ; 1 Ah = 3 600 C.', 'Électrolyse de l’eau : 2 H₂O → 2 H₂ + O₂ ; pile à combustible : H₂ + O₂ donnent électricité et eau.', 'Enjeux : stockage des énergies renouvelables, accumulateurs lithium-ion, recyclage, corrosion et anodes sacrificielles.'],
+    'Une électrolyse dépose du cuivre (Cu²⁺ + 2 e⁻ → Cu) avec I = 2,0 A pendant 30 min. Masse de cuivre (M = 63,5 g/mol) ?',
+    ['Q = I × Δt = 2,0 × 1 800 = 3 600 C.', 'n(e⁻) = Q / F = 3 600 / 96 500 ≈ 3,7 × 10⁻² mol.', 'n(Cu) = n(e⁻) / 2 ≈ 1,9 × 10⁻² mol.', 'm = n × M ≈ 1,9 × 10⁻² × 63,5 ≈ 1,2 g.'],
+    ['Écrire les demi-équations à chaque électrode.', 'Convertir la durée en secondes.', 'Relier électrons et espèces avec les coefficients des demi-équations.'],
+    ['Inverser anode et cathode.', 'Oublier le facteur 2 pour les ions Cu²⁺.', 'Confondre capacité (Ah) et énergie (Wh).'],
+    'Plumo a voulu recharger sa pile jetable. Elle a refusé : elle n’était pas un accumulateur, elle tenait à le rappeler. 🔋');
+
+  f('pct-nucleaire', 'Radioactivité et réactions nucléaires',
+    ['Noyau ᴬ_Z X : Z protons, A nucléons, N = A − Z neutrons ; isotopes : même Z, A différent.', 'Désintégrations : α (noyau d’hélium), β⁻ (électron), β⁺ (positon), émission γ ; lois de Soddy : conservation de A et de Z.', 'Décroissance : N(t) = N₀ × e^(−λt), t½ = ln 2 / λ ; activité en becquerels (Bq).', 'Énergie : E = Δm × c² ; fission (uranium 235, centrales) et fusion (étoiles, projet ITER).', 'Radioprotection : distance, temps, écran ; le sievert mesure l’effet biologique.'],
+    'Un échantillon d’iode 131 (t½ = 8 jours) a une activité de 1 600 Bq. Activité au bout de 32 jours ?',
+    ['32 jours = 4 demi-vies.', 'À chaque demi-vie, l’activité est divisée par 2.', '1 600 / 2⁴ = 1 600 / 16.', 'Activité : 100 Bq.'],
+    ['Écrire l’équation de la réaction et vérifier A et Z.', 'Compter les demi-vies quand la durée en est un multiple.', 'Sinon, utiliser N(t) = N₀ × e^(−λt) avec λ = ln 2 / t½.'],
+    ['Croire que la masse se conserve exactement.', 'Penser qu’après deux demi-vies il ne reste rien.', 'Confondre becquerel (activité) et sievert (effet biologique).'],
+    'Plumo a attendu une demi-vie pour finir ses devoirs. Il lui en reste la moitié. Puis la moitié de la moitié. Il espère finir un jour. ⏳');
+
+  f('pct-photon', 'Lumière et photon : effet photoélectrique, LED, laser',
+    ['Énergie d’un photon : E = h × ν = h × c / λ ; 1 eV ≈ 1,6 × 10⁻¹⁹ J ; E (eV) ≈ 1 240 / λ (nm).', 'Effet photoélectrique : un photon arrache un électron si h × ν ≥ W (travail d’extraction) ; Ec max = h × ν − W.', 'L’intensité change le nombre d’électrons éjectés, pas leur énergie maximale : preuve du modèle du photon (Einstein, 1905).', 'Cellule photovoltaïque et photodiode : absorption de photons dans un semi-conducteur ; LED : émission de photons.', 'Laser : lumière monochromatique, directive et cohérente.'],
+    'Un métal a un travail d’extraction W = 2,3 eV. Une lumière de 400 nm l’éclaire. Y a-t-il effet photoélectrique ? Ec max ?',
+    ['E(photon) ≈ 1 240 / 400 = 3,1 eV.', '3,1 eV > 2,3 eV : l’effet photoélectrique a lieu.', 'Ec max = 3,1 − 2,3 = 0,8 eV.', 'En joules : 0,8 × 1,6 × 10⁻¹⁹ ≈ 1,3 × 10⁻¹⁹ J.'],
+    ['Convertir les énergies dans la même unité (eV ou J).', 'Comparer l’énergie d’un photon au travail d’extraction.', 'Relier chaque dispositif (LED, photodiode, panneau) à absorption ou émission.'],
+    ['Croire qu’une lumière plus intense donne des électrons plus rapides.', 'Oublier que E diminue quand λ augmente.', 'Confondre LED (émission) et cellule photovoltaïque (absorption).'],
+    'Plumo a braqué une lampe rouge très puissante sur une plaque de métal. Aucun électron n’est sorti. Ils attendaient des photons plus énergiques. 💡');
 })();

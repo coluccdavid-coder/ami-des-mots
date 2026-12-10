@@ -218,4 +218,40 @@
     ['Lis le sujet en soulignant les mots clés et la consigne.', 'Exploite les documents en citant les chiffres avec leur source.', 'Garde 10 minutes pour relire l’orthographe.'],
     ['Réciter le cours sans répondre à la question.', 'Paraphraser les documents sans les expliquer.', 'Oublier l’introduction ou la conclusion.'],
     'Plumo a rédigé un AEI : Affirmation « j’ai sommeil », Explication « c’est le jour », Illustration « zzz ». 🪶');
+  // v13.70 : fiches des trois questionnements de terminale ajoutés (js/mat-ses-tle-plus.js).
+  f(['ses-t-crises'], 'Comment expliquer les crises financières et réguler le système financier ?',
+    ['Une bulle spéculative est une hausse du prix d’un actif très au-dessus de sa valeur fondamentale ; son éclatement provoque un krach.',
+     'Exemples : krach de 1929, crise des subprimes de 2007-2008 (faillite de Lehman Brothers le 15 septembre 2008).',
+     'Paniques bancaires, faillites, effets de richesse négatifs, contraction du crédit et défauts de paiement transmettent la crise à l’économie réelle.',
+     'Effet de levier et aléa moral (« trop grandes pour faire faillite ») accroissent les risques.',
+     'Régulation : banque centrale prêteuse en dernier ressort, supervision (BCE depuis 2014), ratios de solvabilité (Bâle III), garantie des dépôts jusqu’à 100 000 €.'],
+    'Une banque a 5 milliards d’euros de fonds propres et 100 milliards d’actifs. Ses actifs perdent 6 % de leur valeur. Que se passe-t-il ?',
+    ['Perte : 6 % × 100 = 6 milliards d’euros.', 'Elle dépasse les 5 milliards de fonds propres.', 'La banque devient insolvable : c’est le danger d’un effet de levier élevé (ici 20).', 'D’où l’intérêt d’un ratio de solvabilité qui impose plus de fonds propres.'],
+    ['Relier chaque mécanisme (bulle, panique, contraction du crédit) à un exemple daté.', 'Distinguer la cause d’une crise et ses canaux de transmission.', 'Présenter chaque outil de régulation avec le risque qu’il combat.'],
+    ['Confondre crise financière et récession, qui en est souvent la conséquence.', 'Croire que la garantie des dépôts couvre aussi les actions.', 'Oublier l’aléa moral créé par les sauvetages publics.'],
+    'Plumo a acheté une plume à 1 €, revendue 2 €, rachetée 4 €… Le jour où personne n’en a voulu à 8 €, il a découvert l’éclatement de la bulle. 🪶');
+
+  f(['ses-t-ecole'], 'Quelle est l’action de l’École sur les destins individuels et sur la société ?',
+    ['Massification : forte hausse de la durée des études depuis les années 1960 ; objectif de 80 % d’une génération au niveau du bac (1985).',
+     'Démocratisation quantitative (tous les milieux étudient plus longtemps) ou ségrégative (P. Merle : filières différentes selon l’origine sociale).',
+     'Reproduction : le capital culturel hérité avantage les enfants des milieux favorisés (Bourdieu et Passeron).',
+     'Choix rationnels : à résultats égaux, les familles font des calculs coûts-avantages différents selon leur milieu (Boudon).',
+     'Le diplôme protège du chômage, mais l’inflation des diplômes peut entraîner un déclassement ; filles et garçons s’orientent encore différemment.'],
+    'Un document indique que 70 % des enfants de cadres et 30 % des enfants d’ouvriers obtiennent un diplôme du supérieur. Comment l’exploiter ?',
+    ['Lecture : sur 100 enfants de cadres, 70 obtiennent un diplôme du supérieur.', 'Comparaison : 70 ÷ 30 ≈ 2,3 ; les enfants de cadres y parviennent environ 2,3 fois plus souvent.', 'Explication : capital culturel (Bourdieu), stratégies d’orientation (Boudon), ressources économiques.', 'Conclusion : l’égalité des chances n’est pas réalisée, malgré la massification.'],
+    ['Distinguer massification et démocratisation.', 'Confronter les explications de Bourdieu et de Boudon.', 'Utiliser des données chiffrées par origine sociale et par sexe.'],
+    ['Dire que l’école est seule responsable des inégalités : la famille joue aussi.', 'Confondre égalité des chances et égalité des résultats.', 'Oublier que le diplôme reste une protection contre le chômage.'],
+    'Plumo voulait un diplôme de vol. On lui a demandé s’il avait le capital culturel. Il a répondu qu’il avait surtout du capital plumes. 🎓');
+
+  f(['ses-t-justice'], 'Quelles inégalités sont compatibles avec les différentes conceptions de la justice sociale ?',
+    ['Mesures : rapport interdécile D9/D1, courbe de Lorenz, coefficient de Gini (0 = égalité, 1 = inégalité maximale), part des 1 % les plus riches.',
+     'Les inégalités de patrimoine sont plus fortes que celles de revenus ; elles se cumulent et se transmettent.',
+     'Conceptions : utilitarisme (maximiser le bien-être total), libertarisme (Nozick, État minimal), égalitarisme libéral (Rawls, principe de différence), égalitarisme strict.',
+     'Égalité des droits, égalité des chances, égalité des situations.',
+     'Action publique : fiscalité progressive, redistribution (assurance, assistance, universalité), services collectifs, lutte contre les discriminations ; débats sur son efficacité, son financement et sa légitimité.'],
+    'Dans un pays, le seuil du 9e décile vaut 50 000 € et celui du 1er décile 12 500 €. Calcule et interprète D9/D1.',
+    ['D9/D1 = 50 000 ÷ 12 500 = 4.', 'Les 10 % les plus aisés gagnent au moins 50 000 €, les 10 % les plus modestes au plus 12 500 €.', 'Le seuil des plus aisés est 4 fois plus élevé que celui des plus modestes.', 'Une baisse de ce rapport traduirait une réduction des écarts.'],
+    ['Toujours donner l’unité et le sens d’un indicateur d’inégalité.', 'Associer chaque conception de la justice à un auteur et à une politique.', 'Présenter les arguments favorables et défavorables à la redistribution.'],
+    ['Confondre moyenne et médiane.', 'Penser que toute inégalité est injuste pour toutes les conceptions.', 'Confondre assurance (cotisations) et assistance (besoin).'],
+    'Plumo a voulu partager un gâteau selon Rawls. Il s’est mis à la place du plus petit oiseau, et a coupé de très grosses parts pour tout le monde. 🍰');
 })();

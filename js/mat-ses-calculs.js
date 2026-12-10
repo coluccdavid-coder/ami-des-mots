@@ -241,6 +241,7 @@
   // v13.7 : les chapitres sans calculs reprennent la série de leur thème.
   const AUSSI = { 'ses-1re':'ses1-calculs-marche', 'ses-p-marches':'ses1-calculs-marche', 'ses1-marche-concurrentiel':'ses1-calculs-marche', 'ses1-marches-imparfaits':'ses1-calculs-marche', 'ses1-defaillances':'ses1-calculs-marche', 'ses1-risques-entreprise':'ses1-calculs-marche',
     'ses-p-financement':'ses1-monnaie', 'ses1-financement':'ses1-monnaie', 'ses-tle':'ses-t-croissance', 'ses-t-europe':'ses-t-commerce', 'ses-t-travail':'ses-t-chomage', 'ses-t-structure':'ses-t-mobilite', 'ses-t-environnement':'env',
+    'ses-t-crises':'ses1-monnaie', 'ses-t-ecole':'ses-t-mobilite', 'ses-t-justice':'ses-t-mobilite',   // v13.70 : crises financières (monnaie, intérêts) ; École et justice sociale (tables de mobilité, rapports interdéciles)
     'ses-p-socialisation':'socio', 'ses1-socialisation':'socio', 'ses1-liens-deviance':'socio', 'ses-p-opinion':'socio', 'ses1-opinion-vote':'socio', 'ses-t-engagement':'socio', 'ses1-methode-ec':'socio' };
   for(const [cid, set] of Object.entries(AUSSI)) if(T[set] && !T[cid]) T[cid] = T[set];
   T['cours-ses'] = [].concat(...['ses1-calculs-marche', 'ses1-monnaie', 'socio', 'ses-t-croissance', 'ses-t-chomage', 'ses-t-mobilite', 'env'].map(k => T[k] || []));

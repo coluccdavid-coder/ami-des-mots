@@ -5,6 +5,76 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.73 — 🎒 brevet blanc de décembre et Thalès en 4e, comme en vrai
+
+D’après de vrais documents de collège : un brevet blanc de maths (décembre 2026) et sa correction, un cours de 4e sur Thalès avec ses applications, et le texte du brevet blanc de français.
+
+- **Maths 4e** (`js/maths-4e-thales.js`) : nouveau chapitre « Théorème de Thalès », que l’appli ne proposait qu’en 3e. Il compte 10 types d’exercices, correspondant aux quatre compétences du cours (4.a à 4.d) :
+  - écrire l’égalité, savoir ce qu’il faut savoir (« On sait que… ») ;
+  - calculer un côté du petit ou du grand triangle, ou le côté parallèle ;
+  - donner une valeur exacte puis arrondie (l’application 1 du cours : BD = 28/3 ≈ 9,3 cm) ;
+  - la configuration papillon (l’application 2 : EA = 1,6 cm) ;
+  - la réciproque (droites parallèles) et la contraposée (droites non parallèles) ;
+  - le segment restant (MB = AB − AM).
+
+  Les erreurs classiques ont chacune leur vanne en 6 langues ; une fiche reprend la rédaction de la classe (`js/cours-fiches-college.js`).
+- **Brevet blanc de maths de décembre** (`js/epreuves-blanc-decembre.js`) : un sujet jumeau, dans les examens blancs de 3e, aux nombres changés.
+  - Automatismes : priorités avec des relatifs, fractions, écriture scientifique, puissances (pièges −3² et (−3)²), Pythagore, périmètres.
+  - Problèmes : quadrilatère, Pythagore et sa réciproque, droites parallèles ; programme de calcul ; médailles olympiques (données réelles, Paris 2024) ; fractions d’une quantité.
+  - Programme de calcul : il revient à 10x², donc un résultat de 640 vient de 8 **ou de −8**. La correction du sujet n’en donnait qu’un ; l’appli accepte les deux et le fait remarquer. L’exercice Scratch reste sur papier.
+- **Français 3e** (`js/mat-francais-brevet-blanc.js`) : « Le Lion et le Moucheron » de La Fontaine (1668), le texte du brevet blanc. 20 questions : genre, vocabulaire, champ lexical de la guerre, personnification, antithèse, anaphore, gradation, alexandrin, subjonctif, les deux morales. Une fiche « Étudier une fable au brevet ». Questions traduites en anglais et en espagnol, le texte restant en français (`js/mat-francais-brevet-blanc-trad.js`) ; titres du brevet blanc traduits dans les 5 langues (`js/textes-examens.js`).
+- Nouveaux tests v13.73 (maths et brevet blanc).
+
+## Version 13.72 — 🎨 Arts de spécialité (1re et terminale)
+
+- `js/mat-arts-spe.js` : jusqu’ici, chaque enseignement artistique n’avait qu’un chapitre pour toute la durée du lycée. Cinq d’entre eux gagnent un deuxième chapitre, plus approfondi, réservé à la spécialité de 1re et de terminale (20 questions expliquées chacun) :
+  - arts plastiques : les trois questionnements du programme, représentation, matérialité et présentation de l’œuvre (Malevitch, Beuys, Buren, Abramović…) ;
+  - musique : XXe siècle, écriture et analyse (dodécaphonisme, minimalisme, Cage, IRCAM, électro, cadences, leitmotiv…) ;
+  - histoire des arts : patrimoine, musées, restitutions, photographie et design ;
+  - cinéma-audiovisuel : grands courants du cinéma mondial et métiers du film ;
+  - théâtre : histoire du théâtre, de la Grèce antique à l’écriture de plateau, et métiers de la scène.
+- Une fiche de cours par chapitre (`js/cours-fiches-arts.js`).
+- Questions traduites dans les 5 langues, comme le reste des arts (`js/mat-trad-<langue>-arts-spe.js`, chargés à la demande). Tests v10.37, v8.7 et `tests/paquet.test.js` mis à jour (460 questions d’arts par langue en allemand, italien et portugais ; 110 fichiers à la demande) ; nouveau test v13.72.
+- `outils/peremption.js` : la fiche d’histoire des arts de spécialité est notée comme faits historiques (restitution de 2021).
+
+## Version 13.71 — 🔬 Enseignement scientifique de 1re étoffé
+
+- `js/mat-ens-sci-1re-plus.js` : cinq sous-thèmes du programme de 1re, qui partageaient jusqu’ici un chapitre avec un autre, ont maintenant le leur, avec 20 questions expliquées chacun :
+  - une structure complexe, la cellule vivante (théorie cellulaire, organites, molécules organiques, rapport surface/volume) ;
+  - le bilan radiatif terrestre (albédo, effet de serre, rétroactions, forçage, aérosols) ;
+  - la photosynthèse (stomates, amidon, expérience de Ruben et Kamen, production primaire, énergie solaire fossile) ;
+  - la forme de la Terre (Aristote, Ératosthène, triangulation, mètre, aplatissement, latitude et longitude, GPS) ;
+  - entendre la musique (oreille, cochlée, cortex auditif, risques auditifs, durées d’exposition).
+- Une fiche de cours par chapitre (`js/cours-fiches-ens-sci.js`).
+- Calculs générés en 6 langues : chaque chapitre reprend la série du chapitre dont il est issu.
+- Noms des chapitres traduits dans les 5 langues.
+- Tests v11.1 mis à jour (14 chapitres en 1re, 520 questions) ; nouveau test v13.71.
+
+## Version 13.70 — 📊 SES de terminale étoffées
+
+- `js/mat-ses-tle-plus.js` : trois questionnements du programme de terminale qui n’avaient pas leur chapitre, 20 questions expliquées chacun :
+  - comment expliquer les crises financières et réguler le système financier (bulles, krachs, paniques bancaires, subprimes, effet de levier, aléa moral, prêteur en dernier ressort, ratios de fonds propres, union bancaire) ;
+  - l’action de l’École sur les destins individuels et sur la société (massification, démocratisation quantitative et ségrégative, Bourdieu et Passeron, Boudon, inflation des diplômes, déclassement, éducation prioritaire) ;
+  - inégalités et justice sociale (D9/D1, Gini, Lorenz, patrimoine, utilitarisme, libertarisme, Rawls, égalité des chances, redistribution, logiques d’assurance, d’assistance et universelle).
+- Une fiche de cours par chapitre (`js/cours-fiches-ses.js`).
+- Calculs générés en 6 langues : les crises financières reprennent la série monnaie et financement ; l’École et la justice sociale reprennent la série des tables de mobilité et des rapports interdéciles (`js/mat-ses-calculs.js`).
+- Questions traduites dans les 5 langues, comme le reste des SES (`js/mat-trad-<langue>-ses-tle-plus.js`, chargés à la demande).
+- Tests v10.56, v10.29, v8.7 et `tests/paquet.test.js` mis à jour (30 chapitres de SES en allemand, 16 en italien et en portugais, 108 fichiers à la demande) ; nouveau test v13.70.
+
+## Version 13.69 — 💻 NSI rangée par rubriques, ← de l’Espace parents, 🛠️ admin plus propre
+
+- **NSI** (`js/mat-nsi-ordre.js`) : les 25 chapitres sont rangés par rubriques du programme officiel, les mêmes en 1re et en terminale. Les rubriques : histoire de l’informatique ; données et structures de données ; données en tables et bases de données ; web et interactions homme-machine ; architectures, systèmes et réseaux ; langages et programmation ; algorithmique ; cybersécurité ; révisions générales. Cela remplace la longue colonne « Première » (11 chapitres) et les colonnes « Terminale » et « Informatique ». Dans chaque rubrique, les chapitres de 1re viennent avant ceux de terminale. Aucun chapitre n’est retiré, et les noms des rubriques sont traduits dans les 5 langues.
+- **Espace parents** (`js/jeu.js`) : la flèche ← ramène là d’où l’on vient (accueil, coin anglais ou matières). Avant, elle menait toujours au coin anglais.
+- **Admin serveur** (`serveur-php/admin/index.php`) : le titre « Veille des programmes et annales », son explication et ses propositions (ou « Rien à valider ») restent ensemble dans la colonne de gauche. L’atelier IA est à droite.
+- Nouveau test v13.69.
+
+## Version 13.68 — 🔬 Enseignement scientifique et ⚗️ physique-chimie de terminale étoffés
+
+- `js/mat-ens-sci-tle-plus.js` : cinq sous-thèmes du programme de terminale qui n’avaient pas leur propre chapitre — les atouts de l’électricité ; l’optimisation du transport de l’électricité (graphes, loi des nœuds, pertes) ; les choix énergétiques et leurs impacts sur les sociétés ; l’évolution comme grille de lecture du monde ; l’intelligence artificielle. « Le futur des énergies » passe de 1 à 4 chapitres, comme dans le programme. 20 questions et une fiche par chapitre (`js/cours-fiches-ens-sci.js`).
+- `js/mat-physique-spe-tle-plus.js` : six chapitres d’approfondissement en physique-chimie de terminale — satellites et lois de Kepler ; fluides (Archimède, débit, Bernoulli) ; condensateur, circuit RC et capteurs ; lumière et photon ; piles, électrolyse et stockage ; radioactivité et réactions nucléaires. La spécialité passe à 28 chapitres (560 questions). Une fiche par chapitre (`js/cours-fiches-physique-spe.js`).
+- Questions en français, noms des chapitres traduits dans les 5 langues. Test v10.75 mis à jour ; nouveau test v13.68.
+- Les cinq chapitres d’enseignement scientifique ont aussi leurs 10 types de calculs générés, dans les 6 langues (`js/mat-ens-sci-tle-calculs.js`) : loi des nœuds, part des pertes en ligne, partage entraînement/test, taux d’erreurs, faux positifs, malades détectés, distance entre deux points, électricité d’un entraînement, nombre de poids d’une couche, images par seconde, en plus des calculs déjà présents sur l’électricité, les choix énergétiques et l’évolution. Un piège du calcul d’effet Joule qui pouvait tomber sur la bonne réponse est corrigé.
+
 ## Version 13.67 — 💻 NSI de 1re étoffée et 📖 leçon pour tous les chapitres
 
 - `js/mat-nsi-premiere-plus.js` : cinq chapitres de plus en NSI de 1re (20 questions chacun) — histoire de l’informatique ; réseaux (couches, adresses IP et masques, routeurs, TCP et UDP, bit alterné) ; systèmes d’exploitation et ligne de commande ; traitement de données en tables ; mise au point des programmes (spécification, assertions, erreurs, tests). Une fiche de cours avec du code commenté pour chacun (`js/cours-fiches-nsi.js`), noms traduits.

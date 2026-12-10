@@ -37,7 +37,8 @@ const VERIFIES = [
   ['Modèles démographiques et intelligence artificielle', 2026, 'fiche relue'],
   ['Identifier, protéger, valoriser le patrimoine', 9999, 'faits historiques'],
   ['Mémoire(s) : écrire l’histoire', 9999, 'faits historiques'],
-  ['CM2 : la construction européenne', 2026, '27 États membres depuis 2020']
+  ['CM2 : la construction européenne', 2026, '27 États membres depuis 2020'],
+  ['Histoire des arts de spécialité', 9999, 'faits historiques (restitution du trésor d’Abomey en 2021, prix Pritzker 2004)']
 ];
 const verifie = texte => { const v = VERIFIES.find(x => texte.startsWith(x[0])); return v ? v[1] : 0; };
 

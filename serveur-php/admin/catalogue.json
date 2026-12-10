@@ -575,6 +575,13 @@
     ]
    ],
    [
+    "fr3-lion-moucheron",
+    "3e · brevet blanc : « Le Lion et le Moucheron » (La Fontaine)",
+    [
+     "3e"
+    ]
+   ],
+   [
     "lectures-liberte",
     "1re · lectures cursives : défendre la liberté (Halimi, « Noire », Thoreau) et présenter une œuvre",
     [
@@ -4371,6 +4378,27 @@
     [
      "1re"
     ]
+   ],
+   [
+    "ses-t-crises",
+    "Tle : comment expliquer les crises financières et réguler le système financier ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-ecole",
+    "Tle : quelle est l’action de l’École sur les destins individuels et sur la société ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-justice",
+    "Tle : quelles inégalités sont compatibles avec les conceptions de la justice sociale ?",
+    [
+     "Tle"
+    ]
    ]
   ],
   "hggsp": [
@@ -4661,17 +4689,34 @@
   ],
   "nsi": [
    [
-    "nsi-1re",
-    "Données, Python, réseaux, SQL",
+    "cours-nsi",
+    "NSI 1re-Tle : données, algorithmes, réseaux, bases de données, structures, programmation",
     [
      "1re",
      "Tle"
     ]
    ],
    [
-    "nsi-tle",
-    "Structures de données et algorithmes",
+    "nsi-p-histoire",
+    "1re · Histoire de l’informatique : machines, langages, réseaux, figures clés",
     [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-donnees",
+    "1re · Représentation des données : binaire, hexadécimal, entiers, flottants, booléens, texte",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-construits",
+    "1re · Types construits et données en tables (tuples, listes, dictionnaires, CSV)",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -4704,9 +4749,49 @@
     ]
    ],
    [
+    "nsi-p-tables",
+    "1re · Traitement de données en tables : CSV, sélection, tri, fusion",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "nsi-t-bdd",
     "Tle · Bases de données : modèle relationnel et SQL",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-web",
+    "1re · Interactions homme-machine sur le web (HTML, CSS, JavaScript, HTTP, formulaires)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-archi",
+    "1re · Architectures matérielles, réseaux et systèmes d’exploitation",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-reseaux",
+    "1re · Réseaux : couches, adresses IP, routeurs, TCP et UDP, bit alterné",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-systemes",
+    "1re · Systèmes d’exploitation : arborescence, commandes, droits, processus",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -4725,9 +4810,33 @@
     ]
    ],
    [
+    "nsi-p-python",
+    "1re · Langages et programmation en Python : constructions, spécification, tests",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-mise-au-point",
+    "1re · Mise au point des programmes : spécification, assertions, erreurs, tests",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "nsi-t-langages",
     "Tle · Langages et programmation : récursivité, calculabilité, paradigmes, tests",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi-p-algo",
+    "1re · Algorithmique : recherches, tris, gloutons, k plus proches voisins",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -4754,98 +4863,17 @@
     ]
    ],
    [
-    "nsi-p-donnees",
-    "1re · Représentation des données : binaire, hexadécimal, entiers, flottants, booléens, texte",
+    "nsi-1re",
+    "Données, Python, réseaux, SQL",
     [
      "1re",
      "Tle"
     ]
    ],
    [
-    "nsi-p-construits",
-    "1re · Types construits et données en tables (tuples, listes, dictionnaires, CSV)",
+    "nsi-tle",
+    "Structures de données et algorithmes",
     [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-web",
-    "1re · Interactions homme-machine sur le web (HTML, CSS, JavaScript, HTTP, formulaires)",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-archi",
-    "1re · Architectures matérielles, réseaux et systèmes d’exploitation",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-python",
-    "1re · Langages et programmation en Python : constructions, spécification, tests",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-algo",
-    "1re · Algorithmique : recherches, tris, gloutons, k plus proches voisins",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-histoire",
-    "1re · Histoire de l’informatique : machines, langages, réseaux, figures clés",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-reseaux",
-    "1re · Réseaux : couches, adresses IP, routeurs, TCP et UDP, bit alterné",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-systemes",
-    "1re · Systèmes d’exploitation : arborescence, commandes, droits, processus",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-tables",
-    "1re · Traitement de données en tables : CSV, sélection, tri, fusion",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "nsi-p-mise-au-point",
-    "1re · Mise au point des programmes : spécification, assertions, erreurs, tests",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "cours-nsi",
-    "NSI 1re-Tle : données, algorithmes, réseaux, bases de données, structures, programmation",
-    [
-     "1re",
      "Tle"
     ]
    ]
@@ -6023,6 +6051,46 @@
     "Lycée · Danse : composantes du mouvement, histoire, chorégraphes",
     [
      "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ap-spe",
+    "Spécialité · Arts plastiques : représentation, matérialité, présentation de l’œuvre",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "mu-spe",
+    "Spécialité · Musique : XXe siècle, écriture, analyse et musiques actuelles",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hda-spe",
+    "Spécialité · Histoire des arts : patrimoine, musées, photographie et design",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cine-spe",
+    "Spécialité · Cinéma-audiovisuel : courants du cinéma mondial et métiers du film",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "theatre-spe",
+    "Spécialité · Théâtre : histoire du théâtre et métiers de la scène",
+    [
      "1re",
      "Tle"
     ]
@@ -7827,6 +7895,48 @@
     ]
    ],
    [
+    "pct-satellites",
+    "Tle · satellites et planètes : gravitation, mouvement circulaire, lois de Kepler",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-fluides",
+    "Tle · fluides : poussée d’Archimède, débit, relation de Bernoulli, effet Venturi",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-circuits",
+    "Tle · condensateur, circuit RC et capteurs",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-photon",
+    "Tle · lumière et photon : effet photoélectrique, photovoltaïque, LED, laser",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-electrochimie",
+    "Tle · piles, électrolyse et stockage de l’énergie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-nucleaire",
+    "Tle · radioactivité et réactions nucléaires : désintégrations, demi-vie, fission, fusion",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "pc-methode",
     "Méthode : incertitudes, chiffres significatifs, ECE, Python",
     [
@@ -8338,8 +8448,78 @@
     ]
    ],
    [
+    "est-atouts-elec",
+    "Tle · Les atouts de l’électricité : conversions, stockage, chaînes énergétiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-transport-elec",
+    "Tle · Optimisation du transport de l’électricité : graphes, pertes, réseau",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-choix-societes",
+    "Tle · Choix énergétiques et impacts sur les sociétés",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-grille-evolution",
+    "Tle · L’évolution comme grille de lecture du monde",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-ia",
+    "Tle · L’intelligence artificielle : apprentissage, données, enjeux",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "es1-frise-echelles",
     "1re · L’âge de la Terre : frise, échelles et ordres de grandeur",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-cellule",
+    "1re · Une structure complexe : la cellule vivante",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-bilan-radiatif",
+    "1re · Le bilan radiatif terrestre : albédo, effet de serre, rétroactions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-photosynthese",
+    "1re · Une conversion biologique de l’énergie solaire : la photosynthèse",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-forme-terre",
+    "1re · La forme de la Terre : d’Ératosthène au GPS",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-entendre",
+    "1re · Entendre la musique : l’oreille, le cerveau et les risques",
     [
      "1re"
     ]
