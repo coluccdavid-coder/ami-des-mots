@@ -5,6 +5,25 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.96 — français de CE1 et de CE2 étoffé : chapitres ciblés à l’infini
+
+- 39 chapitres ciblés de français, une notion par chapitre, questions à l’infini (js/mat-francais-ce-cibles.js), sur le modèle des chapitres ciblés de CM. Ils réutilisent les générateurs du français de CM, réglés sur le niveau le plus simple :
+  - CE1 (14) : présent des verbes en -er, présent d’être, avoir, aller, faire…, futur ; sujet, verbe conjugué, types de phrases, nature des mots ; accord de l’adjectif, homophones a / à, et / est, son / sont ; ordre alphabétique, synonymes et contraires, familles de mots ;
+  - CE2 (25) : présent (-er, comme finir, irréguliers), futur, imparfait, passé composé ; sujet, types de phrases, nature des mots, pronoms ; accords sujet-verbe et adjectif, pluriel et féminin des noms, m devant m, b, p ; homophones a, et, son, on, ou, ces ; synonymes, familles, préfixes, ordre alphabétique.
+- Chaque chapitre reprend la fiche de cours de la notion ; noms traduits dans les 5 langues ; consignes en anglais et en espagnol comme au CM.
+- Les chapitres de 20 questions du CE restent là ; un chapitre ciblé au petit vivier est complété par son chapitre d’origine.
+- Test v13.96.
+
+## Version 13.95 — anglais de CE1 et de CE2
+
+- L’anglais s’ouvre au CE1 et au CE2 (js/mat-anglais-ce.js) : 5 petits chapitres à l’infini, avec les mots les plus simples, en réutilisant les générateurs de l’anglais de CM :
+  - les couleurs et les animaux ; la famille et le corps ; l’école et le goûter ;
+  - les nombres jusqu’à 31 et les jours de la semaine ;
+  - saluer, se présenter, parler en classe.
+- Consignes, vannes et explications en français, espagnol, allemand, italien et portugais ; l’anglais à apprendre reste entre « ».
+- Fiches de cours : js/cours-fiches-anglais-ce.js (5).
+- Test v13.95.
+
 ## Version 13.94 — classes de CE1 et de CE2 : maths, français et « Questionner le monde »
 
 - Deux nouvelles classes avant le CM1, CE1 et CE2 (js/niveaux-primaire.js pour les matières, js/maths-primaire-ce.js pour le coin maths) ; une matière n’affiche ces onglets que si elle a des chapitres de CE.
