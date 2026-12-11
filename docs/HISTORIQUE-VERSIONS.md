@@ -5,6 +5,48 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.92 — histoire de 1re (Europe 1814-1848) et valeurs des temps, d’après des documents de classe
+
+- Deux chapitres ajoutés à partir de documents de classe transmis par un parent (questions rédigées pour l’appli, sans reprise des documents), dans js/mat-europe-verbes.js :
+  - histoire de 1re, « L’Europe entre restauration et révolution, de 1814 à 1848 » : abdication et Waterloo (1815), congrès de Vienne et Metternich, Sainte-Alliance, Restauration, libéralisme et nationalisme, indépendances grecque et belge, Trois Glorieuses, printemps des peuples, Deuxième République et abolition de l’esclavage, répression ; méthode de la question problématisée ;
+  - français du collège (5e-3e), « Les valeurs des temps et l’analyse du verbe » : imparfait (description, habitude, arrière-plan), passé simple, présents d’énonciation, de vérité générale et de narration, plus-que-parfait, futur, conditionnel, groupes, infinitif ou participe passé, analyse complète d’un verbe.
+- 20 questions expliquées chacun, une fiche de cours chacun (js/cours-fiches-europe-verbes.js), traductions dans les 5 langues (js/mat-trad-<langue>-europe-verbes.js, à la demande).
+- Test v13.92 ; fichiers italiens et portugais à la demande : 142.
+
+## Version 13.91 — spécialité EPPCS (sport)
+
+- Quatre chapitres ajoutés à la matière EPS (js/mat-eppcs.js), d’après le programme de l’arrêté du 2 juin 2021 : les métiers du sport et le corps humain (1re), la pratique physique et la santé (1re), la technologie des activités physiques, sportives et artistiques (1re et Tle), les enjeux de la pratique physique dans le monde contemporain (Tle) ; 20 questions expliquées chacun.
+- Une fiche de cours par chapitre (js/cours-fiches-eppcs.js) ; carte « EPPCS » dans le bloc des spécialités, texte traduit.
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-eppcs.js, chargées à la demande).
+- Test v13.91 ; fichiers italiens et portugais à la demande : 140.
+
+## Version 13.90 — STL : nouvelle matière de la voie technologique
+
+- Nouvelle matière « STL » (js/mat-stl.js), d’après les programmes de 2019, 4 chapitres de 20 questions expliquées : biochimie-biologie de 1re (biomolécules, cellule, métabolisme, information génétique) ; biotechnologies de 1re (sécurité, microbiologie, mesures au laboratoire) ; sciences physiques et chimiques en laboratoire (SPCL : solutions, dosages, ondes, capteurs) ; biochimie-biologie-biotechnologies de terminale (immunologie, génie génétique, enzymes, bioproduction).
+- Une fiche de cours par chapitre (js/cours-fiches-stl.js) ; carte « STL » dans le bloc des spécialités, texte traduit.
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-stl.js, chargées à la demande).
+- Test v13.90 ; fichiers italiens et portugais à la demande : 138.
+
+## Version 13.89 — STI2D : nouvelle matière de la voie technologique
+
+- Nouvelle matière « STI2D » (js/mat-sti2d.js), d’après le programme du BO spécial n° 1 du 22 janvier 2019, 4 chapitres de 20 questions expliquées : innovation technologique (IT, 1re : besoin, cahier des charges, prototypage, FabLab, capteurs et actionneurs) ; ingénierie et développement durable (I2D, 1re : matière-énergie-information, analyse du cycle de vie, rendement, chaînes de puissance et d’information) ; 2I2D, tronc commun de terminale (réseaux intelligents, asservissement, mécanique, photovoltaïque, simulation) ; les quatre enseignements spécifiques AC, EE, ITEC, SIN.
+- Une fiche de cours par chapitre (js/cours-fiches-sti2d.js) ; carte « STI2D » dans le bloc des spécialités, texte traduit.
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-sti2d.js, chargées à la demande).
+- Test v13.89 ; fichiers italiens et portugais à la demande : 136.
+
+## Version 13.88 — page admin sans trous
+
+- La page d’administration du serveur (serveur-php/admin/index.php) utilisait une grille à deux colonnes : chaque rangée prenait la hauteur du bloc le plus haut, ce qui laissait de grands vides (par exemple sous la veille, à gauche). Les blocs sont maintenant rangés en deux colonnes « de journal » (CSS columns) : chacun se place sous le précédent, sans trou ; un bloc n’est jamais coupé entre deux colonnes. Sous 1280 px, une seule colonne, comme avant.
+- Tests v13.61 et v13.69 mis à jour.
+
+## Version 13.87 — STMG de terminale
+
+- 4 nouveaux chapitres de terminale dans la matière STMG (js/mat-stmg-tle.js), d’après le programme du BO du 25 juillet 2019, 20 questions expliquées chacun : management, sciences de gestion et numérique (enseignement commun : production, acteurs, société, numérique) ; droit (contrat, responsabilité, travail salarié, entreprendre) ; économie (intervention de l’État, emploi et chômage, commerce international, croissance et développement durable) ; mercatique (enseignement spécifique : offre, distribution, communication).
+- Une fiche de cours par chapitre (js/cours-fiches-stmg-tle.js).
+- La carte « STMG » du bloc des spécialités couvre désormais la 1re et la terminale.
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-stmg-tle.js, chargées à la demande).
+- Test v13.87 ; fichiers italiens et portugais à la demande : 134.
+
 ## Version 13.86 — STMG de 1re : nouvelle matière de la voie technologique
 
 - La voie technologique STMG n’avait que des sujets de bac rédigés, aucune banque de questions. Nouvelle matière « STMG » (js/mat-stmg.js), classe de 1re, un chapitre par enseignement de spécialité du programme (BO du 22 janvier 2019), 20 questions expliquées chacun : management (organisations, diagnostic SWOT et PESTEL, choix stratégiques) ; sciences de gestion et numérique (valeur ajoutée, bilan, seuil de rentabilité, données, RGPD, PGI) ; droit (règle de droit, litiges et preuve, personnes, patrimoine, propriété) ; économie (agents, PIB, revenus, financement, concurrence).

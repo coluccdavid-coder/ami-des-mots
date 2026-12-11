@@ -645,6 +645,15 @@
     ]
    ],
    [
+    "valeurs-temps",
+    "Les valeurs des temps et l’analyse du verbe",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "cm1-classes-mots",
     "CM1 : les classes de mots (nom, verbe, adjectif, déterminant, pronom…)",
     [
@@ -1510,6 +1519,13 @@
     "Géographie 6e : le monde habité",
     [
      "6e"
+    ]
+   ],
+   [
+    "h1re-europe-1814-1848",
+    "1re · L’Europe entre restauration et révolution, de 1814 à 1848",
+    [
+     "1re"
     ]
    ],
    [
@@ -5211,6 +5227,94 @@
     [
      "1re"
     ]
+   ],
+   [
+    "stmg-msgn-tle",
+    "MSGN Tle : production, acteurs et société (enseignement commun)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-droit-tle",
+    "Droit Tle : contrat, responsabilité, travail salarié, entreprendre",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-eco-tle",
+    "Économie Tle : État, emploi, commerce international, croissance durable",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-mercatique-tle",
+    "Mercatique Tle : offre, distribution, communication (enseignement spécifique)",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "sti2d": [
+   [
+    "sti2d-it-1re",
+    "IT 1re : innovation technologique, projet et prototypage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-i2d-1re",
+    "I2D 1re : matière, énergie, information et développement durable",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-2i2d-tle",
+    "2I2D Tle : énergie, mécanique, réseaux, simulation (tronc commun)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-specifiques-tle",
+    "2I2D Tle : les quatre enseignements spécifiques (AC, EE, ITEC, SIN)",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "stl": [
+   [
+    "stl-bb-1re",
+    "Biochimie-biologie 1re : biomolécules, cellule, métabolisme, information génétique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-biotech-1re",
+    "Biotechnologies 1re : sécurité, microbiologie, mesures au laboratoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-spcl-1re",
+    "SPCL : chimie des solutions, analyses, ondes et capteurs",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-bbb-tle",
+    "Biochimie-biologie-biotechnologies Tle : immunologie, génie génétique, enzymes, bioproduction",
+    [
+     "Tle"
+    ]
    ]
   ],
   "svt-spe": [
@@ -6532,6 +6636,35 @@
      "3e",
      "2nde",
      "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eppcs-metiers-corps",
+    "Spécialité EPPCS 1re : les métiers du sport et le corps humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "eppcs-sante",
+    "Spécialité EPPCS 1re : la pratique physique et la santé",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "eppcs-technologie",
+    "Spécialité EPPCS 1re-Tle : la technologie des activités physiques, sportives et artistiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eppcs-enjeux",
+    "Spécialité EPPCS Tle : les enjeux de la pratique physique dans le monde contemporain",
+    [
      "Tle"
     ]
    ],

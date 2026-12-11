@@ -29,6 +29,7 @@ const VERIFIES = [
   ['Combien de places l’X a-t-elle offertes aux candidats français au concours 2025', 9999, 'question datée sur le concours 2025 (431 places, livret officiel)'],
   ['Depuis quand l’Université Paris-Saclay existe-t-elle', 2026, 'Shanghai 2026 : 13e, toujours dans le top 20'],
   ['À quoi sert l’assurance emprunteur', 2026, 'loi Lemoine (2022) toujours en vigueur'],
+  ['Droit de terminale : contrat, responsabilité', 2026, 'loi du 14 février 2022 sur l’entrepreneur individuel (patrimoines séparés) toujours en vigueur'],   // v13.87
   ['Le present perfect', 9999, 'exemple de grammaire'], ['L’essentiel de l’anglais en 4e', 9999, 'exemple de grammaire'],
   ['Construction européenne, ONU et mondialisation', 2026, '193 États membres de l’ONU'],
   ['Géographie 5e : population, ressources', 2026, 'toujours plus de 8 milliards'],
