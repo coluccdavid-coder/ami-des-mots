@@ -4154,8 +4154,11 @@
       ['matiere', 'llcer-anglais', '📖', 'LLCER anglais (spécialité 1re, Tle)', 'Littérature, films, traduction, synthèse, œuvres du programme', !!M.trouver('llcer-anglais')],
       ['matiere', 'llcer-espagnol', '💃', 'LLCER espagnol (spécialité 1re, Tle)', 'Exils, mémoire, Quichotte, réalisme magique, synthèse et traduction', !!M.trouver('llcer-espagnol')],
       ['matiere', 'llcer-allemand', '🏰', 'LLCER allemand (spécialité 1re, Tle)', 'Contes, mémoire du mur, mythes du Rhin, synthèse et traduction', !!M.trouver('llcer-allemand')],
+      ['matiere', 'eps', '🏅', 'EPPCS : sport (spécialité 1re, Tle)', 'Corps humain, santé, biomécanique, olympisme, enjeux du sport', !!M.trouver('eps') && M.trouver('eps').chapitres.some(c => c.id === 'eppcs-sante')],   // v13.91
       ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')],
-      ['matiere', 'stmg', '💼', 'STMG (1re) : management, gestion, droit, économie', 'Organisations, stratégie, valeur ajoutée, règle de droit, marchés : le bac techno de la gestion', !!M.trouver('stmg')]].filter(x => x[5]);   // v13.86
+      ['matiere', 'stmg', '💼', 'STMG (1re, Tle) : management, gestion, droit, économie', 'Organisations, stratégie, valeur ajoutée, contrats, emploi, mercatique : le bac techno de la gestion', !!M.trouver('stmg')],
+      ['matiere', 'sti2d', '🔧', 'STI2D (1re, Tle) : industrie, énergie, développement durable', 'Matière, énergie, information, prototypage, AC, EE, ITEC, SIN : le bac techno de l’ingénierie', !!M.trouver('sti2d')],
+      ['matiere', 'stl', '🧫', 'STL (1re, Tle) : biologie, biotechnologies, physique-chimie de laboratoire', 'Biomolécules, microbiologie, titrages, immunologie, génie génétique : le bac techno du laboratoire', !!M.trouver('stl')]].filter(x => x[5]);   // v13.86, v13.87 : + terminale ; v13.89 : STI2D ; v13.90 : STL
     if(!l.length) return '';
     const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
     return '<section class="domaine specialites" id="specialites"><h3>' + TXT('🎓 Spécialités du lycée (1re, Tle)') + '</h3><p class="petit">' + TXT('Toutes tes spécialités au même endroit : choisis-en une, ou passe un bac blanc avec tes deux spécialités.') + '</p>' +

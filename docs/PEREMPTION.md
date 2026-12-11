@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **429** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **73**.
+- Éléments datés : **436** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **74**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -25,11 +25,12 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 - `fiche hggsp/hg-t-connaissance` : L’enjeu de la connaissance (thème 6, évaluable en 2027) Société de la connaissance : la production et la diffusion des savoirs sont au cœur de l’économie et du pouvoir. Circulation des savoirs : imprimerie (vers 1450)…
 - `fiche hggsp/hggspt-patrimoine-plus` : Identifier, protéger, valoriser le patrimoine Naissance de la protection en France : Mérimée (1834), Viollet-le-Duc, loi de 1913 sur les monuments historiques. Échelle mondiale : campagne d’Abou Simbel, convention de …
 
-## 2022 — faits volatils (6)
+## 2022 — faits volatils (7)
 
 - `histoire/th-geo #77` : Combien d’êtres humains vivent sur Terre aujourd’hui, environ ? — un peu plus de 8 milliards — Le cap des 8 milliards a été franchi en novembre 2022 selon l’ONU.
 - `histoire/cours-g6 #3` : Combien d’êtres humains vivent sur Terre aujourd’hui, environ ? — un peu plus de 8 milliards — Le cap des 8 milliards a été franchi en novembre 2022 selon l’ONU.
 - `banque/credit #9` : À quoi sert l’assurance emprunteur ? — à rembourser tout ou partie du crédit en cas de décès, d’invalidité ou d’incapacité — Depuis la loi Lemoine (2022), on peut en changer à tout moment.
+- `fiche stmg/stmg-droit-tle` : Droit de terminale : contrat, responsabilité, travail, entreprendre Un contrat valable suppose le consentement (sans erreur, dol ou contrainte), la capacité et un contenu licite et certain ; le consommateur est protég…
 - `fiche histoire/cours-g5` : Géographie 5e : population, ressources, changement global La population mondiale dépasse 8 milliards d’habitants (2022) ; sa croissance ralentit mais reste forte en Afrique. Le développement est inégal : on le mesure …
 - `fiche grandes-ecoles/ge-paris-cite` : L’Université Paris Cité Créée par le décret du 20 mars 2019 (fusion de Paris Descartes, Paris Diderot et intégration de l’IPGP), en fonctionnement depuis le 1er janvier 2020. Nom officiel « Université Paris Cité » dep…
 - `fiche llcer-espagnol/lles1-memoire` : Mémoire(s) : écrire l’histoire, écrire son histoire Guerre civile de 1936 à 1939, puis dictature de Franco jusqu’à sa mort en 1975 ; Transition et Constitution de 1978. Loi d’amnistie de 1977, loi de mémoire historiqu…
