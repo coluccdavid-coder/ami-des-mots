@@ -638,6 +638,13 @@
     ]
    ],
    [
+    "ce1-lecture-vocabulaire",
+    "CE1 : lire, comprendre et enrichir son vocabulaire",
+    [
+     "CE1"
+    ]
+   ],
+   [
     "lectures-liberte",
     "1re · lectures cursives : défendre la liberté (Halimi, « Noire », Thoreau) et présenter une œuvre",
     [
@@ -710,6 +717,20 @@
     ]
    ],
    [
+    "ce1-conjugaison",
+    "CE1 : être, avoir et les verbes en -er au présent, au futur et à l’imparfait",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce2-conjugaison",
+    "CE2 : passé composé, imparfait, futur et verbes irréguliers",
+    [
+     "CE2"
+    ]
+   ],
+   [
     "cm2-participe",
     "CM2 : le participe passé — avec être, avec avoir, COD placé avant",
     [
@@ -724,10 +745,31 @@
     ]
    ],
    [
+    "ce1-grammaire",
+    "CE1 : la phrase, le nom, le verbe, les sons et les lettres",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce2-grammaire",
+    "CE2 : sujet, verbe, accords, pronoms et compléments",
+    [
+     "CE2"
+    ]
+   ],
+   [
     "cm2-homophones",
     "CM2 : les homophones (c’est/s’est, leur/leurs, quel/qu’elle, peu/peut, la/l’a/là, ce/se)",
     [
      "CM2"
+    ]
+   ],
+   [
+    "ce2-homophones",
+    "CE2 : homophones (a/à, et/est, son/sont, on/ont) et vocabulaire",
+    [
+     "CE2"
     ]
    ],
    [
@@ -1599,6 +1641,14 @@
     ]
    ],
    [
+    "qlm-temps-espace",
+    "CE1-CE2 · Questionner le monde : se repérer dans le temps et l’espace",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
     "cm2-histoire",
     "CM2 : de la République à l’Union européenne — école, industrie, guerres mondiales",
     [
@@ -2158,6 +2208,14 @@
     ]
    ],
    [
+    "qlm-vivant",
+    "CE1-CE2 · Questionner le monde : le vivant, le corps et la santé",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
     "cm-vivant",
     "CM : le vivant — classer, se nourrir, se développer, se reproduire",
     [
@@ -2495,6 +2553,14 @@
     "2nde · Signaux électriques et capteurs (lois des circuits, loi d’Ohm)",
     [
      "2nde"
+    ]
+   ],
+   [
+    "qlm-matiere",
+    "CE1-CE2 · Questionner le monde : la matière, l’électricité et les objets",
+    [
+     "CE1",
+     "CE2"
     ]
    ],
    [
@@ -9702,8 +9768,24 @@
     ]
    ],
    [
+    "info-donnees",
+    "Bases de données et langage SQL",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "info-attaques",
     "Cybersécurité : reconnaître les attaques et s’en protéger",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-crypto",
+    "Cryptographie, mots de passe et protection des données (RGPD)",
     [
      "Tle",
      "Sup"
@@ -9728,6 +9810,14 @@
     ]
    ],
    [
+    "ens-systeme",
+    "Le système éducatif : laïcité, acteurs, élèves à besoins particuliers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ens-evaluer",
     "Évaluer et faire apprendre : types d’évaluation, taxonomie de Bloom",
     [
@@ -9738,6 +9828,14 @@
    [
     "ens-moyennes",
     "Moyennes, coefficients et taux de réussite",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-classe",
+    "Gérer la classe et faire apprendre : différenciation, explicitation, inclusion",
     [
      "Tle",
      "Sup"
