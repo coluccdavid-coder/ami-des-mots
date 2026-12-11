@@ -224,3 +224,14 @@ CREATE TABLE IF NOT EXISTS ami_atelier (
   fait DATETIME NULL,
   KEY statut (statut)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v13.74 : 📄 documents d'une classe (cours, contrôle, corrigé) déposés avec une demande de l'Atelier IA. Effacés après le traitement.
+CREATE TABLE IF NOT EXISTS ami_atelier_doc (
+  id INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  atelier_id INT NOT NULL,
+  mime VARCHAR(40) NOT NULL,
+  nom VARCHAR(120) NOT NULL DEFAULT '',
+  donnees MEDIUMBLOB NOT NULL,
+  cree DATETIME NOT NULL,
+  KEY atelier (atelier_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

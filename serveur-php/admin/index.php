@@ -35,7 +35,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   if ($a === 'sortir') { session_destroy(); header('Location: ./'); exit; }
   if ($a === 'offre') { enregistrer_offre($db, $_POST); header('Location: ./?ok=offre'); exit; }
   // v12.28 : 🧪 Atelier IA — une demande de chapitre, ou le traitement immédiat de la plus ancienne en attente.
-  if ($a === 'atelier') { try { $msgAtelier = atelier_demander($db, $_POST); } catch (Throwable $x) { $msgAtelier = '⚠️ Table ami_atelier absente : relance schema.sql.'; } }
+  if ($a === 'atelier') { try { $msgAtelier = atelier_demander($db, $_POST, $_FILES['docs'] ?? null); } catch (Throwable $x) { $msgAtelier = '⚠️ Table ami_atelier absente : relance schema.sql.'; } }
   if ($a === 'atelier-lancer') { set_time_limit(1800); ignore_user_abort(true); try { $msgAtelier = implode(' · ', atelier_traiter($db, 1)); } catch (Throwable $x) { $msgAtelier = '⚠️ Table ami_atelier absente : relance schema.sql.'; } }
   // v6.0 : offrir l'accès Plus à quelqu'un (durée ou à vie), ou le retirer.
   if ($a === 'offrir') { $co = strtoupper(trim((string) ($_POST['code'] ?? ''))); $duree = (string) ($_POST['duree'] ?? '1'); $note = mb_substr(trim(preg_replace('/[<>]/', '', (string) ($_POST['note'] ?? ''))), 0, 40);
@@ -321,10 +321,12 @@ function section_atelier(PDO $db, string $j, callable $e, string $msg): string {
   $h = '<section id="atelier"><h2>🧪 Atelier IA : enrichir une matière</h2><p class="petit">L’IA cherche sur le web (sources citées), puis rédige une leçon complète et des questions. '
     . 'Le chapitre arrive plus bas, « à valider » : rien n’est publié sans ton clic. Coût : une demande ≈ un long appel Claude (réglages atelier_* dans config-ami.php).</p>'
     . ($msg !== '' ? '<p><strong>' . $e($msg) . '</strong></p>' : '')
-    . '<form method="post"><input type="hidden" name="jeton" value="' . $j . '"><input type="hidden" name="action" value="atelier">' . $o
+    . '<form method="post" enctype="multipart/form-data"><input type="hidden" name="jeton" value="' . $j . '"><input type="hidden" name="action" value="atelier">' . $o
     . '<p><label>Matière <input name="matiere" list="atelier-mats" required pattern="[a-z][a-z0-9-]{0,30}" placeholder="mathematicien"></label> <label>Niveau ' . $cl . '</label> '
     . '<label>Questions <select name="nb"><option>20</option><option selected>30</option><option>40</option></select></label> <label><input type="checkbox" name="web" value="1" checked> recherche web</label></p>'
-    . '<p><label>Sujet du chapitre<br><textarea name="sujet" rows="2" cols="70" maxlength="300" required placeholder="Ex. : algèbre linéaire — valeurs propres, diagonalisation, théorème spectral"></textarea></label></p>'
+    . '<p><label>Sujet du chapitre<br><textarea name="sujet" rows="2" cols="70" maxlength="300" placeholder="Ex. : algèbre linéaire — valeurs propres, diagonalisation, théorème spectral"></textarea></label></p>'
+    . '<p><label>📄 Ou d’après les documents de la classe (cours, contrôle, sujet et corrigé : PDF ou photos, ' . ATELIER_DOC_MAX . ' au plus)<br><input type="file" name="docs[]" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label><br>'
+    . '<span class="petit">L’IA fabrique un entraînement « comme en vrai » : questions jumelles aux nombres changés, leçon reprenant le cours, erreurs de corrigé signalées. Les noms d’élèves et d’établissement ne sont pas repris ; les fichiers sont effacés après le traitement. Avec des documents, le sujet peut rester vide.</span></p>'
     . '<p><button>➕ Demander ce chapitre</button></p></form>'
     . '<form method="post"><input type="hidden" name="jeton" value="' . $j . '"><button name="action" value="atelier-lancer">▶️ Lancer maintenant (1 demande)</button> <span class="petit">ou tâche planifiée : <code>php atelier.php</code></span></form>';
   try { $l = $db->query('SELECT * FROM ami_atelier ORDER BY id DESC LIMIT 15')->fetchAll(); }
@@ -359,6 +361,8 @@ foreach ($l as $v) {
     foreach ($p['epreuves'] as $x) $veille .= '<li>' . $e($x['nom']) . ' · ' . $e($x['duree']) . ' · ' . $e($x['notation']) . ' — ' . $e($x['format']) . '</li>';
     $veille .= '</ul>' . ($p['changements'] ? '<p><strong>Ce qui change :</strong> ' . $e(implode(' ; ', $p['changements'])) . '</p>' : ''); }
   elseif ($so === 'questions') { $veille .= '<p><strong>' . $e($p['nom']) . '</strong> — ' . count($p['questions']) . ' questions. Vérifie chaque bonne réponse avant de publier.</p>';
+    if (!empty($p['comme_en_vrai'])) $veille .= '<p class="petit">📄 Fabriqué d’après les documents d’une classe (effacés depuis).</p>';
+    if (!empty($p['remarques'])) $veille .= '<p><strong>⚠️ Remarques de l’IA sur les documents :</strong></p><ul>' . implode('', array_map(fn($x) => '<li>' . $e($x) . '</li>', $p['remarques'])) . '</ul>';
     if (!empty($p['fiche'])) { $fi = $p['fiche']; $veille .= '<details><summary>📚 Leçon : ' . $e($fi['titre']) . '</summary><ul>' . implode('', array_map(fn($x) => '<li>' . $e($x) . '</li>', $fi['essentiel'])) . '</ul><p><em>' . $e($fi['exemple']['enonce']) . '</em></p><ol>' . implode('', array_map(fn($x) => '<li>' . $e($x) . '</li>', $fi['exemple']['etapes'])) . '</ol><p><strong>Méthode :</strong> ' . $e(implode(' ; ', $fi['methode'])) . '</p><p><strong>Pièges :</strong> ' . $e(implode(' ; ', $fi['pieges'])) . '</p></details>'; }
     if (!empty($p['sources'])) $veille .= '<p class="petit">Sources : ' . implode(' · ', array_map(fn($s) => '<a href="' . $e($s['url']) . '" rel="noopener noreferrer" target="_blank">' . $e($s['titre']) . '</a>', $p['sources'])) . '</p>';
     $veille .= '<ol>';

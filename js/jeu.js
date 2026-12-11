@@ -4129,6 +4129,8 @@
         c('matiere', 'svt', '🧬', TXT('SVT'), TXT('Le vivant, le corps humain, la Terre, la génétique')) +
         c('matiere', 'physique', '⚗️', TXT('Physique-chimie'), TXT('Matière, électricité, vitesse, énergie')) +
         (M.trouver('ens-sci') ? c('matiere', 'ens-sci', '🔬', TXT('Enseignement scientifique (1re, Tle)'), TXT('Matière, Soleil, Terre, son et musique, climat, énergies, vivant')) : '') +
+        (M.trouver('snt') && (!fc || fc === '2nde') ? c('matiere', 'snt', '💻', TXT('SNT : sciences numériques (2nde)'), TXT('Internet, Web, réseaux sociaux, données, GPS, objets connectés, photo')) : '') +   // v13.80
+        (M.trouver('ses') && fc === '2nde' ? c('matiere', 'ses', '📈', TXT('SES (2nde)'), TXT('Richesses, prix, socialisation, vie politique, diplôme et emploi')) : '') +   // v13.80 : en seconde, les SES sont un enseignement commun
         (M.trouver('techno') ? c('matiere', 'techno', '⚙️', TXT('Technologie (CM1 → 3e)'), TXT('Objets techniques, matériaux, énergie, programmation, réseaux')) : '') +
         (M.trouver('arts') ? c('matiere', 'arts', '🎨', TXT('Arts plastiques, musique, histoire des arts'), TXT('Couleurs, mouvements, instruments, grandes œuvres pour l’oral du brevet')) : '') +
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
@@ -4152,7 +4154,8 @@
       ['matiere', 'llcer-anglais', '📖', 'LLCER anglais (spécialité 1re, Tle)', 'Littérature, films, traduction, synthèse, œuvres du programme', !!M.trouver('llcer-anglais')],
       ['matiere', 'llcer-espagnol', '💃', 'LLCER espagnol (spécialité 1re, Tle)', 'Exils, mémoire, Quichotte, réalisme magique, synthèse et traduction', !!M.trouver('llcer-espagnol')],
       ['matiere', 'llcer-allemand', '🏰', 'LLCER allemand (spécialité 1re, Tle)', 'Contes, mémoire du mur, mythes du Rhin, synthèse et traduction', !!M.trouver('llcer-allemand')],
-      ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')]].filter(x => x[5]);
+      ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')],
+      ['matiere', 'stmg', '💼', 'STMG (1re) : management, gestion, droit, économie', 'Organisations, stratégie, valeur ajoutée, règle de droit, marchés : le bac techno de la gestion', !!M.trouver('stmg')]].filter(x => x[5]);   // v13.86
     if(!l.length) return '';
     const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
     return '<section class="domaine specialites" id="specialites"><h3>' + TXT('🎓 Spécialités du lycée (1re, Tle)') + '</h3><p class="petit">' + TXT('Toutes tes spécialités au même endroit : choisis-en une, ou passe un bac blanc avec tes deux spécialités.') + '</p>' +

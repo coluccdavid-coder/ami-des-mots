@@ -13,9 +13,11 @@
   // Rapport p/q irréductible (1 ≤ p < q ≤ 6).
   const rapport = r => { let p, q; do { q = E(r, 2, 6); p = E(r, 1, q - 1); } while(pg(p, q) !== 1); return [p, q]; };
   const fig = (lettres, inconnue, papillon) => fg(() => papillon
-    ? { t:'geo', alt:'', pts:{ [lettres[0]]:[-1.4, 2], [lettres[1]]:[0, 1], [lettres[2]]:[2.4, -0.4], [lettres[3]]:[-0.2, 2], [lettres[4]]:[-1, -0.6] },
+    ? { t:'geo', alt:'', pts:{ [lettres[0]]:[-1.2, 0.6], [lettres[1]]:[0, 0], [lettres[2]]:[2.4, -1.2], [lettres[3]]:[0.3, 0.6], [lettres[4]]:[-0.6, -1.2] }   /* v13.74 : B au croisement de (ER) et (AP) */,
         poly:[], seg:[[lettres[0], lettres[2], ''], [lettres[3], lettres[4], ''], [lettres[0], lettres[3], inconnue === 'petit' ? '?' : ''], [lettres[4], lettres[2], '']], par:[[lettres[0], lettres[3]], [lettres[4], lettres[2]]] }
-    : { t:'geo', alt:'', pts:{ A:[0, 4], B:[-2.2, 0], C:[2.6, 0], M:[-1.1, 2], N:[1.3, 2] }, poly:[['A', 'B', 'C']], seg:[['M', 'N', inconnue === 'MN' ? '?' : '']], par:[['M', 'N'], ['B', 'C']] });
+    : inconnue === 'BD' ? { t:'geo', alt:'', pts:{ B:[2.6, 0], E:[-1, 0], D:[-0.4, 3], C:[1.6, 1], F:[1.4, 0] }, poly:[['B', 'D', 'E']], seg:[['C', 'F', ''], ['B', 'D', '?']], par:[['C', 'F'], ['D', 'E']] }
+    : { t:'geo', alt:'', pts:{ A:[0, 4], B:[-2.2, 0], C:[2.6, 0], M:[-1.1, 2], N:[1.3, 2] }, poly:[['A', 'B', 'C']],
+        seg:[['M', 'N', inconnue === 'MN' ? '?' : '']].concat({ AN:[['A', 'N', '?']], AB:[['A', 'B', '?']], MB:[['M', 'B', '?']] }[inconnue] || []), par:[['M', 'N'], ['B', 'C']] });   // v13.74 : l’inconnue marquée « ? »
   const t = M.tx({
     hyp:['(MN) // (BC), M ∈ [AB] et N ∈ [AC].', '(MN) ∥ (BC), M on [AB] and N on [AC].', '(MN) // (BC), M ∈ [AB] y N ∈ [AC].', '(MN) ∥ (BC), M ∈ [AB] und N ∈ [AC].', '(MN) // (BC), M ∈ [AB] e N ∈ [AC].', '(MN) // (BC), M ∈ [AB] e N ∈ [AC].'],
     calc:[' Calcule {x}.', ' Work out {x}.', ' Calcula {x}.', ' Berechne {x}.', ' Calcola {x}.', ' Calcula {x}.'],
@@ -72,7 +74,7 @@
     r => { let a, c, e; do { a = E(r, 2, 9); c = E(r, 2, 7); e = c + E(r, 1, 6); } while((a * e) % c === 0);
       const x = a * e / c, bon = fr(a * e, c) + ' ≈ ' + nb(r1(x)) + ' cm';
       return Q(t('appQ', { a, c, e }), bon, sans([[fr(a * c, e) + ' ≈ ' + nb(r1(a * c / e)) + ' cm', 'thales-inverse'], [fr(a * e, c) + ' ≈ ' + nb(Math.floor(x * 10) / 10 === r1(x) ? r1(x) + 0.1 : Math.floor(x * 10) / 10) + ' cm', 'thales-arrondi'], [nb(a + e - c) + ' cm', 'thales-difference']], bon),
-        t('appE', { a, c, e, x:fr(a * e, c), r:nb(r1(x)) })); },
+        t('appE', { a, c, e, x:fr(a * e, c), r:nb(r1(x)) }), fig('', 'BD')); },
     // 5. Papillon (application 2 du cours : EA = 1,6 cm)
     r => { const b = C(r, [2, 4, 5, 8, 10]), a = E(r, 1, b - 1), c = E(r, 2, 9), x = a * c / b;
       return Q(t('papQ', { a, b, c }), nb(x) + ' cm', sans([[nb(b * c / a) + ' cm', 'thales-inverse'], [nb(c - (b - a)) + ' cm', 'thales-difference'], [nb(a * b / c) + ' cm', 'thales-rapport']], nb(x) + ' cm'),
@@ -96,7 +98,7 @@
     // 10. Segment restant (MB = AB − AM)
     r => { const [p, q] = rapport(r), s = E(r, 1, 4), u = E(r, 1, 3), b = q * s, m = p * s, c = q * u, n = p * u, x = b - m;
       return Q(t('restQ', { b, c, n }), nb(x) + ' cm', sans([[nb(m) + ' cm', 'thales-oubli'], [nb(b * c / n - b) + ' cm', 'thales-inverse'], [nb(b - n) + ' cm', 'thales-difference']], nb(x) + ' cm'),
-        t('restE', { b, c, n, m:nb(m), r:nb(x) })); }
+        t('restE', { b, c, n, m:nb(m), r:nb(x) }), fig('', 'MB')); }
   ];
   // 11e exercice : les conditions d’application (la rédaction « On sait que… »). Il remplace le coefficient de réduction,
   // qui reste disponible dans le chapitre de 3e : on garde 10 types, comme tout le programme de 4e.
