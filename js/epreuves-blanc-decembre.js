@@ -3,7 +3,7 @@
 // questions, nombres changés : priorités avec des relatifs, fractions, écriture scientifique, puissances (pièges −3² et (−3)²),
 // Pythagore et sa réciproque, périmètres ; problèmes : quadrilatère et droites parallèles, programme de calcul (avec ses deux
 // nombres de départ possibles !), statistiques des médailles olympiques, fractions d’une quantité.
-// L’exercice Scratch du sujet (figures à reconnaître) reste à faire sur papier : il n’est pas noté ici.
+// v13.74 : l’exercice Scratch est jouable aussi (programmes décrits, figure dessinée).
 (function(){
   'use strict';
   const E = window.EPREUVES; if(!E || !E.EPREUVES || !E.outils) return;
@@ -105,10 +105,34 @@
       ] };
   }
 
+  // Scratch : un triangle équilatéral et un carré identiques, tracés par trois programmes (exercice 2 du sujet).
+  // Le lutin part vers la droite ; « tourner ↺ » = vers la gauche. Le carré a le MÊME côté que le triangle, ce que montrent les figures.
+  function exoScratch(r){
+    const L = un(r, [60, 80, 100, 120]), h = L * Math.sqrt(3) / 2, k = 2 / L;
+    const P = (x, y) => [Math.round(x * k * 1000) / 1000, Math.round(y * k * 1000) / 1000];
+    const prog = (n, l6) => 'Programme ' + n + ' : répéter 3 fois (avancer de ' + L + ' pas ; tourner ↺ de 120 degrés) ; ' + l6 + ' ; répéter 4 fois (avancer de ? pas ; tourner ↺ de 90 degrés).';
+    const figB = { t:'geo', alt:'', pts:{ A:P(0, 0), B:P(L, 0), C:P(L / 2, h), D:P(L / 2, 0), E:P(3 * L / 2, 0), F:P(3 * L / 2, L), G:P(L / 2, L) }, poly:[['A', 'B', 'C'], ['D', 'E', 'F', 'G']], seg:[], cache:['A', 'B', 'C', 'D', 'E', 'F', 'G'] };
+    const desc = [['Programme 1', 'le carré commence au MILIEU de la base du triangle', 'avancer de ' + (L / 2)], ['Programme 2', 'le carré commence au bout de la base du triangle, sans le toucher ailleurs', 'avancer de ' + L], ['Programme 3', 'le carré est collé contre un côté oblique du triangle', 'tourner ↺ de 60 degrés']];
+    const [pn, d, l6] = un(r, desc), autres = desc.filter(x => x[0] !== pn).map(x => x[0]);
+    const q3 = Q('Sur la figure, le carré a des côtés de même longueur que ceux du triangle. Quelle valeur manque à la ligne « avancer de ? pas » ?', String(L),
+      [[String(L / 2), 'Le ' + (L / 2) + ' de la ligne 6 sert seulement à déplacer le lutin jusqu’au milieu de la base : ce n’est pas le côté du carré.'], ['90', '90, c’est l’angle dont le lutin tourne, pas la longueur du côté.'], ['4', '4, c’est le nombre de côtés (de répétitions), pas leur longueur.']],
+      'Triangle et carré sont identiques sur les trois figures : le carré a pour côté celui du triangle, ' + L + ' pas.');
+    q3.figure = figB;
+    return { titre:'Programmation (Scratch)', pts:2, contexte:prog(1, 'avancer de ' + (L / 2) + ' pas') + '\n' + prog(2, 'avancer de ' + L + ' pas') + '\n' + prog(3, 'tourner ↺ de 60 degrés') + '\nLes trois figures sont faites de triangles et de carrés identiques.',
+      questions:[
+        Q('Quelle est la nature du triangle tracé par « répéter 3 fois (avancer de ' + L + ' ; tourner de 120°) » ?', 'un triangle équilatéral', [['un triangle rectangle', 'Aucun angle droit : le lutin tourne de 120°, pas de 90°.'], ['un triangle isocèle non équilatéral', 'Les trois côtés mesurent ' + L + ' pas : il est même équilatéral.'], ['un triangle quelconque', 'Trois côtés égaux, ce n’est pas quelconque du tout.']],
+          'Trois côtés de ' + L + ' pas et un virage de 120° (angle extérieur) à chaque sommet : angles intérieurs de 60°, triangle équilatéral.'),
+        Q('Quelle est la nature du quadrilatère tracé par « répéter 4 fois (avancer de ? ; tourner de 90°) » ?', 'un carré', [['un rectangle non carré', 'Les quatre côtés valent tous la même longueur « ? » : c’est un carré.'], ['un losange non carré', 'Les virages de 90° donnent quatre angles droits.'], ['un trapèze', 'Quatre côtés égaux et quatre angles droits : c’est un carré.']],
+          'Quatre côtés de même longueur et quatre angles droits : un carré.'),
+        q3,
+        Q('Quel programme trace la figure où ' + d + ' ?', pn, [[autres[0], 'Regarde la ligne 6 : c’est elle qui place le carré par rapport au triangle.'], [autres[1], 'Regarde la ligne 6 : c’est elle qui place le carré par rapport au triangle.'], ['aucun des trois', 'Chaque figure correspond à un programme : regarde la ligne 6.']],
+          'Ligne 6 du ' + pn + ' : « ' + l6 + ' ». ' + (pn === 'Programme 3' ? 'Le lutin pivote de 60° et longe le côté du triangle.' : pn === 'Programme 1' ? 'Le lutin s’arrête au milieu de la base avant de tracer le carré.' : 'Le lutin va au bout de la base avant de tracer le carré.'))
+      ] };
+  }
+
   E.EPREUVES['dnb-maths-dec'] = { titre:'Mathématiques · brevet blanc de décembre', matiere:'maths', duree:'2 h (20 min sans calculatrice + 1 h 40)',
-    officiel:'Jumeau d’un vrai brevet blanc de collège (décembre 2026) : automatismes 6 pts sans calculatrice · problèmes : Pythagore et parallèles, programme de calcul, statistiques, fractions. L’exercice Scratch (figures) se fait sur papier.',
-    faire:r => [{ titre:'Automatismes', pts:6, contexte:'', questions:AUTO.slice().sort(() => r() - 0.5).slice(0, 7).map(g => g(r)) }, exoQuadri(r), exoProgCarre(r), exoMedailles(r), exoSortie(r)],
-    nonNote:'Exercice Scratch (2 points) : reconnaître triangles équilatéraux et carrés tracés par trois programmes, et trouver la valeur manquante. À faire sur papier.' };
+    officiel:'Jumeau d’un vrai brevet blanc de collège (décembre 2026) : automatismes 6 pts sans calculatrice · problèmes 14 pts : Pythagore et parallèles, Scratch, programme de calcul, statistiques, fractions.',
+    faire:r => [{ titre:'Automatismes', pts:6, contexte:'', questions:AUTO.slice().sort(() => r() - 0.5).slice(0, 7).map(g => g(r)) }, exoQuadri(r), exoScratch(r), exoProgCarre(r), exoMedailles(r), exoSortie(r)] };
   E.BLANCS['brevet-maths-dec'] = { titre:'Brevet blanc de décembre · maths', ic:'🧮', niveau:'3e', epreuves:[['dnb-maths-dec', 1]] };
-  E._test = Object.assign(E._test || {}, { AUTO_DEC:AUTO, exoQuadri, exoProgCarre, exoMedailles, exoSortie });
+  E._test = Object.assign(E._test || {}, { AUTO_DEC:AUTO, exoQuadri, exoScratch, exoProgCarre, exoMedailles, exoSortie });
 })();

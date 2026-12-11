@@ -582,6 +582,62 @@
     ]
    ],
    [
+    "fr2-poesie",
+    "2nde · la poésie du Moyen Âge au XVIIIe siècle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-idees-presse",
+    "2nde · la littérature d’idées et la presse du XIXe au XXIe siècle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-roman",
+    "2nde · le roman et le récit du XVIIIe au XXIe siècle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-theatre",
+    "2nde · le théâtre du XVIIe au XXIe siècle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr6-monstre",
+    "6e · le monstre, aux limites de l’humain",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-aventure",
+    "6e · récits d’aventures",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-creation",
+    "6e · récits de création et création poétique",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-ruses",
+    "6e · résister au plus fort : ruses, mensonges et masques",
+    [
+     "6e"
+    ]
+   ],
+   [
     "lectures-liberte",
     "1re · lectures cursives : défendre la liberté (Halimi, « Noire », Thoreau) et présenter une œuvre",
     [
@@ -1377,6 +1433,83 @@
     "1re · géographie : croquis, schéma et oral — Lyon et le quartier de la Confluence",
     [
      "1re"
+    ]
+   ],
+   [
+    "h2-mediterranee",
+    "Histoire 2nde : la Méditerranée antique et médiévale, ses empreintes",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "h2-nouveau-monde",
+    "Histoire 2nde : XVe-XVIe siècles, un nouveau rapport au monde",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "h2-etat-moderne",
+    "Histoire 2nde : l’État à l’époque moderne, France et Angleterre",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "h2-xviie-xviiie",
+    "Histoire 2nde : dynamiques et ruptures des sociétés aux XVIIe et XVIIIe siècles",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "g2-environnements",
+    "Géographie 2nde : sociétés et environnements, des équilibres fragiles",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "g2-mondialisation-mers",
+    "Géographie 2nde : territoires dans la mondialisation, mers et océans",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "g2-mobilites",
+    "Géographie 2nde : des mobilités généralisées",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "g6-metropole",
+    "Géographie 6e : habiter une métropole",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "g6-faible-densite",
+    "Géographie 6e : habiter un espace de faible densité",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "g6-littoraux",
+    "Géographie 6e : habiter les littoraux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "g6-monde-habite",
+    "Géographie 6e : le monde habité",
+    [
+     "6e"
     ]
    ],
    [
@@ -2269,6 +2402,34 @@
     [
      "4e",
      "3e"
+    ]
+   ],
+   [
+    "t6-objets",
+    "Sciences et technologie 6e : objets techniques, besoins et évolution",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "t6-materiaux",
+    "Sciences et technologie 6e : les matériaux et leurs propriétés",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "t6-energie",
+    "Sciences et technologie 6e : énergie et mouvements dans les objets",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "t6-numerique",
+    "Sciences et technologie 6e : programmation, informatique et réseaux",
+    [
+     "6e"
     ]
    ],
    [
@@ -4399,6 +4560,41 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "ses-s-richesses",
+    "2nde · comment crée-t-on des richesses et comment les mesure-t-on ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-s-prix",
+    "2nde · comment se forment les prix sur un marché ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-s-socialisation",
+    "2nde · comment devenons-nous des acteurs sociaux ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-s-politique",
+    "2nde · comment s’organise la vie politique ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-s-diplome",
+    "2nde · quelles relations entre le diplôme, l’emploi et le salaire ?",
+    [
+     "2nde"
+    ]
    ]
   ],
   "hggsp": [
@@ -4984,6 +5180,36 @@
     "STSS Tle : démarche de projet et méthode de l’épreuve",
     [
      "Tle"
+    ]
+   ]
+  ],
+  "stmg": [
+   [
+    "stmg-mana-1re",
+    "Management 1re : organisations, diagnostic et choix stratégiques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-sgn-1re",
+    "Sciences de gestion et numérique 1re : acteurs, information, valeur, temps et risque",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-droit-1re",
+    "Droit 1re : règle de droit, litiges, personnes et droits",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-eco-1re",
+    "Économie 1re : agents, richesse, revenus, financement, concurrence",
+    [
+     "1re"
     ]
    ]
   ],
@@ -6519,6 +6745,21 @@
     "LCA lycée · Auteurs et œuvres grecs et latins",
     [
      "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lca2-objets",
+    "LCA 2nde · L’homme et l’animal, l’homme et le divin, soi-même et l’autre, voyager en Méditerranée",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "lca1-objets",
+    "LCA 1re-Tle · Justice des dieux et des hommes, amours, cité et utopies, la Méditerranée des échanges",
+    [
      "1re",
      "Tle"
     ]
@@ -8525,6 +8766,57 @@
     ]
    ]
   ],
+  "snt": [
+   [
+    "snt-internet",
+    "Internet",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-web",
+    "Le Web",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-reseaux-sociaux",
+    "Les réseaux sociaux",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-donnees",
+    "Les données structurées et leur traitement",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-localisation",
+    "Localisation, cartographie et mobilité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-embarque",
+    "Informatique embarquée et objets connectés",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-photo",
+    "La photographie numérique",
+    [
+     "2nde"
+    ]
+   ]
+  ],
   "llcer-espagnol": [
    [
     "lles1-voyages",
@@ -8541,8 +8833,22 @@
     ]
    ],
    [
+    "lles1-litterature",
+    "1re · la littérature en espagnol : du Cid au boom, poètes, générations et exils",
+    [
+     "1re"
+    ]
+   ],
+   [
     "lles1-diversite",
     "1re · diversité du monde hispanophone : al-Andalus, langues, métissages, variétés de l’espagnol",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-arts",
+    "1re · les arts du monde hispanique : peinture, muralisme, architecture, musiques et danses",
     [
      "1re"
     ]
@@ -8601,8 +8907,22 @@
     ]
    ],
    [
+    "llal1-arts",
+    "1re · les arts de l’espace germanophone : peinture, cinéma, musique, danse, art contemporain",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llal1-memoire",
     "1re · mémoire : nazisme, RDA, mur de Berlin, lieux et œuvres de mémoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llal1-litterature",
+    "1re · la littérature de langue allemande : du Minnesang aux Nobel, œuvres et mémoire",
     [
      "1re"
     ]

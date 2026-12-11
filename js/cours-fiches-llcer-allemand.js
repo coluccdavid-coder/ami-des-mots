@@ -61,4 +61,19 @@
     ['Problématiser avant de rédiger.', 'Croiser les documents dans chaque partie.', 'Garder dix minutes pour relire cas, genres et place du verbe.'],
     ['Paraphraser les documents un par un.', 'Oublier l’inversion sujet-verbe après un connecteur en tête de phrase.', 'Traduire mot à mot.'],
     'Plumo a mis tous ses verbes à la fin de sa synthèse, même dans les titres. Le correcteur a apprécié l’effort, pas le résultat. 📜');
+  // v13.77 : deux chapitres de plus en 1re (js/mat-llcer-allemand-1re-plus.js).
+  f('llal1-arts', 'Les arts de l’espace germanophone',
+    ['Renaissance : Dürer à Nuremberg, Cranach et ses portraits de Luther ; musique : Bach à Leipzig, Mozart, Schubert et le lied, Wagner à Bayreuth.', 'Expressionnisme : Die Brücke (Dresde, 1905), le Blaue Reiter, Schiele à Vienne ; cinéma : Nosferatu (1922), Metropolis (1927).', 'Années 1920 : Nouvelle Objectivité d’Otto Dix, Käthe Kollwitz, le Bauhaus de Gropius, Klee et Kandinsky.', 'Après 1945 : Beuys, Richter, Kiefer ; Pina Bausch et le Tanztheater ; Kraftwerk et la musique électronique.', 'Berlin, ville d’art : Les Ailes du désir de Wenders (1987), le Reichstag emballé par Christo et Jeanne-Claude (1995).'],
+    'Décrire « Der Wanderer über dem Nebelmeer » de Friedrich ou une œuvre de Kollwitz à l’oral, en allemand.',
+    ['Présenter : « Das Bild stammt von … und wurde … gemalt. »', 'Décrire : « Im Vordergrund sieht man …, im Hintergrund … », couleurs, lumière, regard.', 'Interpréter : « Das Bild stellt … dar » ; relier à l’axe « Les imaginaires » ou à la mémoire.'],
+    ['Nommer l’artiste, l’œuvre, la date et le mouvement.', 'Décrire avant d’interpréter, du premier plan à l’arrière-plan.', 'Employer des verbes précis : darstellen, zeigen, symbolisieren, wirken.'],
+    ['Confondre Die Brücke (Dresde, 1905) et le Blaue Reiter (Munich, 1911).', 'Oublier la particule séparable : « Das Bild stellt eine Stadt dar », pas « darstellt » en principale.', 'Réduire l’art allemand au romantisme : penser aussi au XXe siècle et à l’art contemporain.'],
+    'Plumo a voulu se faire emballer comme le Reichstag. Il a fini en papillote, très fier, mais incapable de voler. 🎁');
+  f('llal1-litterature', 'La littérature de langue allemande',
+    ['Moyen Âge : le Minnesang de Walther von der Vogelweide ; XVIIe siècle : Simplicissimus de Grimmelshausen.', 'Sturm und Drang puis classicisme de Weimar : Werther de Goethe (1774), Die Räuber de Schiller (1781).', 'XIXe siècle : Kleist, Büchner (Woyzeck), Fontane (Effi Briest) ; vers 1900 : Rilke, Thomas Mann, Kafka.', 'Guerres et mémoire : Remarque (1929), autodafés de 1933, Celan (Todesfuge), le Journal d’Anne Frank, le Groupe 47.', 'Prix Nobel : Thomas Mann (1929), Böll (1972), Grass (1999), Jelinek (2004), Herta Müller (2009) ; jeunesse : Kästner, Herrndorf (Tschick).'],
+    'Présenter « Im Westen nichts Neues » dans un dossier sur la mémoire.',
+    ['Situer : Remarque, 1929, un ancien soldat de 1914 à 1918.', 'Résumer : Paul Bäumer et ses camarades, une génération perdue.', 'Relier à la mémoire : le livre est brûlé en 1933, puis devient un classique contre la guerre.'],
+    ['Situer l’auteur dans son siècle et son mouvement littéraire.', 'Citer un passage court et l’expliquer en allemand.', 'Donner son avis : « meiner Meinung nach … », « ich finde, dass … ».'],
+    ['Confondre Sturm und Drang (années 1770) et romantisme (vers 1800).', 'Croire que Kafka écrivait en tchèque : il écrivait en allemand, à Prague.', 'Oublier les auteurs autrichiens et suisses : la littérature de langue allemande dépasse l’Allemagne.'],
+    'Plumo a lu « Tschick » et voulu partir en Lada. Il a fini sur un vélo d’appartement : le paysage était moins varié. 🚲');
 })();

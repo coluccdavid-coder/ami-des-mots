@@ -61,4 +61,19 @@
     ['Problématiser avant de rédiger.', 'Croiser les documents dans chaque partie.', 'Garder dix minutes pour relire accords, accents et conjugaisons.'],
     ['Paraphraser les documents un par un.', 'Dépasser largement la longueur demandée.', 'Traduire mot à mot.'],
     'Plumo a rendu une synthèse de 5 000 mots. Le correcteur a demandé une synthèse de la synthèse. 📜');
+  // v13.76 : deux chapitres de plus en 1re (js/mat-llcer-espagnol-1re-plus.js).
+  f('lles1-arts', 'Les arts du monde hispanique',
+    ['Siècle d’or : le Greco à Tolède, Velázquez (Las Meninas, 1656), Murillo et Zurbarán.', 'Goya dénonce la guerre (El tres de mayo, 1814) ; Picasso peint Guernica (1937), exposée au Reina Sofía depuis 1992.', 'Mexique : muralisme de Rivera, Orozco et Siqueiros après la révolution de 1910 ; Frida Kahlo et ses autoportraits.', 'Surréalisme et métissages : Dalí, Miró, Remedios Varo, Wifredo Lam ; Botero et ses volumes en Colombie.', 'Patrimoine : l’Escorial, l’Alhambra, Machu Picchu ; musiques et danses : flamenco (UNESCO 2010), son cubain, mariachi (UNESCO 2011).'],
+    'Présenter « El tres de mayo de 1808 » de Goya à l’oral, en espagnol.',
+    ['Situer : Goya, 1814, après l’occupation napoléonienne de Madrid.', 'Décrire avec « en primer plano », « en el centro », « al fondo » : les soldats sans visage, la lanterne, l’homme en chemise blanche.', 'Interpréter : une dénonciation de la violence de la guerre, reprise plus tard par Picasso.'],
+    ['Nommer l’artiste, l’œuvre, la date et le lieu de conservation.', 'Décrire avant d’interpréter : plans, couleurs, lumière, regard.', 'Relier l’œuvre à la thématique : diversité, identité, mémoire ou engagement.'],
+    ['Confondre le Prado (Velázquez, Goya) et le Reina Sofía (Guernica, art moderne).', 'Écrire « el Greco » comme un nom espagnol : c’est un surnom, « le Grec ».', 'Oublier l’article en espagnol : « el cuadro representa », pas « cuadro representa ».'],
+    'Plumo a voulu poser pour Botero. Il est ressorti du tableau deux fois plus rond, mais très fier de son ventre. 🎨');
+  f('lles1-litterature', 'La littérature en espagnol, du Cid au boom',
+    ['Moyen Âge : le Cantar de mio Cid ; Jorge Manrique et ses Coplas (vers 1476).', 'Siècle d’or : Cervantes, Lope de Vega, Góngora et Quevedo ; au Mexique, Sor Juana Inés de la Cruz.', 'XIXe siècle : Bécquer (Rimas), puis Rubén Darío et le modernisme qui circule entre l’Amérique et l’Europe.', 'XXe siècle : génération de 98 (Unamuno, Machado), génération de 27 (Lorca), exils après 1939.', 'Amérique latine : Neruda, le boom (Cortázar, García Márquez, Vargas Llosa), Galeano, Allende.'],
+    'Commenter les vers de Machado : « Caminante, no hay camino, / se hace camino al andar ».',
+    ['Situer : Antonio Machado, Campos de Castilla (1912), génération de 98.', 'Expliquer l’image : le chemin n’existe pas d’avance, il naît des pas du marcheur.', 'Élargir : Machado mourra en exil à Collioure en 1939 ; ses vers parlent aussi de ceux qui partent.'],
+    ['Situer l’auteur dans son siècle et son mouvement.', 'Citer un vers ou une phrase précise, puis l’expliquer.', 'Relier le texte à l’axe : circulation des idées, exil, identité.'],
+    ['Confondre la génération de 98 et celle de 27.', 'Croire que le boom est espagnol : c’est un phénomène latino-américain des années 1960.', 'Citer sans expliquer : chaque citation doit servir l’argument.'],
+    'Plumo a lu « Rayuela » dans le désordre. Puis dans l’ordre. Puis dans le désordre. Il dit que c’était le même roman, mais en mieux. 📚');
 })();

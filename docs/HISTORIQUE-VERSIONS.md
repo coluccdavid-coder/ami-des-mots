@@ -5,6 +5,128 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.86 — STMG de 1re : nouvelle matière de la voie technologique
+
+- La voie technologique STMG n’avait que des sujets de bac rédigés, aucune banque de questions. Nouvelle matière « STMG » (js/mat-stmg.js), classe de 1re, un chapitre par enseignement de spécialité du programme (BO du 22 janvier 2019), 20 questions expliquées chacun : management (organisations, diagnostic SWOT et PESTEL, choix stratégiques) ; sciences de gestion et numérique (valeur ajoutée, bilan, seuil de rentabilité, données, RGPD, PGI) ; droit (règle de droit, litiges et preuve, personnes, patrimoine, propriété) ; économie (agents, PIB, revenus, financement, concurrence).
+- Une fiche de cours par chapitre (js/cours-fiches-stmg.js).
+- Carte « STMG » dans le bloc des spécialités du lycée, à côté de la ST2S, avec son texte traduit.
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-stmg.js, chargées à la demande) ; nom de la matière, domaines et chapitres nommés en 5 langues.
+- Test v13.86 ; fichiers italiens et portugais à la demande : 132.
+
+## Version 13.85 — géographie de 6e étoffée
+
+- La géographie de 6e était mince. 4 nouveaux chapitres (js/mat-geo-6e-plus.js), un par thème du programme, 20 questions expliquées chacun : habiter une métropole ; habiter un espace de faible densité ; habiter les littoraux ; le monde habité.
+- Chiffres datés et sourcés : agglomération la plus peuplée en 2025 selon l’ONU (Jakarta, près de 42 millions) ; 45 % de l’humanité dans des villes en 2025 (20 % en 1950) selon la même source.
+- Une fiche de cours par chapitre (js/cours-fiches-geo-6e-plus.js).
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-geo-6e-plus.js, chargées à la demande).
+- Test v13.85 ; fichiers italiens et portugais à la demande : 130.
+
+## Version 13.84 — sciences et technologie de 6e : les objets techniques
+
+- La 6e n’avait aucun chapitre sur les objets techniques. Depuis la rentrée 2023, la technologie n’est plus une discipline à part en 6e : le programme de sciences et technologie du 22 juin 2023 reprend ces notions en physique-chimie et en SVT, avec une rubrique « Programmation d’objets techniques ». 4 nouveaux chapitres, rangés en physique-chimie de 6e (js/mat-techno-6e.js), 20 questions expliquées chacun : objets techniques, besoins et évolution ; matériaux et propriétés ; énergie et mouvements ; programmation (Scratch), informatique et réseaux. La matière « Technologie » reste masquée en 6e dans « Ma classe » (test v6.33).
+- Une fiche de cours par chapitre (js/cours-fiches-techno-6e.js).
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-techno-6e.js, chargées à la demande) ; domaine « Sciences et technologie (6e) » nommé en 5 langues.
+- Test v13.84 ; fichiers italiens et portugais à la demande : 128.
+
+## Version 13.83 — français de 6e étoffé
+
+- 4 nouveaux chapitres de français de 6e (js/mat-francais-6e-plus.js), un par entrée du programme, 20 questions expliquées chacun : le monstre, aux limites de l’humain ; récits d’aventures ; récits de création et création poétique ; résister au plus fort (ruses, mensonges et masques).
+- Une fiche de cours par chapitre (js/cours-fiches-francais-6e-plus.js).
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-francais-6e-plus.js, chargées à la demande) ; titres d’œuvres et citations en français, entre guillemets.
+- Test v13.83 ; fichiers italiens et portugais à la demande : 126.
+
+## Version 13.82 — français de seconde étoffé
+
+- 4 nouveaux chapitres de français de 2nde (js/mat-francais-2nde-plus.js), un par objet d’étude du programme, 20 questions expliquées chacun : la poésie du Moyen Âge au XVIIIe siècle ; la littérature d’idées et la presse du XIXe au XXIe siècle ; le roman et le récit du XVIIIe au XXIe siècle ; le théâtre du XVIIe au XXIe siècle.
+- Une fiche de cours par chapitre (js/cours-fiches-francais-2nde-plus.js).
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-francais-2nde-plus.js, chargées à la demande) ; les titres d’œuvres et les citations restent en français, entre guillemets ; domaine « Lire les textes » ajouté en allemand.
+- Test v13.82 ; fichiers italiens et portugais à la demande : 124.
+
+## Version 13.81 — histoire-géographie de seconde étoffée
+
+- 7 nouveaux chapitres d’histoire-géographie de 2nde (js/mat-histoire-2nde-plus.js), un par thème du programme, 20 questions expliquées chacun : la Méditerranée antique et médiévale ; XVe-XVIe siècles, un nouveau rapport au monde ; l’État à l’époque moderne (France, Angleterre) ; dynamiques et ruptures des XVIIe-XVIIIe siècles ; sociétés et environnements ; territoires dans la mondialisation (mers et océans) ; des mobilités généralisées.
+- Une fiche de cours par chapitre (js/cours-fiches-histoire-2nde-plus.js).
+- Traductions complètes en anglais, espagnol, allemand, italien et portugais (js/mat-trad-<langue>-histoire-2nde-plus.js, chargées à la demande) ; noms des chapitres en 5 langues.
+- Test v13.81 ; fichiers italiens et portugais à la demande : 122.
+
+## Version 13.80 — SNT (sciences numériques et technologie) en seconde
+
+- 💻 Nouvelle matière « SNT », enseignement commun de seconde, absent jusqu’ici (js/mat-snt.js). Sept chapitres, un par thème du programme, 20 questions expliquées chacun, avec des calculs (débit, poids d’une image, temps du signal GPS, échelle d’une carte) :
+  - Internet (paquets, IP, TCP, DNS, routeurs, câbles sous-marins, impact écologique) ;
+  - le Web (HTML, CSS, URL, HTTP/HTTPS, moteurs de recherche, cookies, droit d’auteur, fiabilité des sources) ;
+  - les réseaux sociaux (graphes, degré, distance, diamètre, petit monde, modèle économique, bulles de filtres, cyberharcèlement et 3018) ;
+  - les données structurées (tables, CSV, métadonnées, open data, tri et filtre, RGPD, CNIL) ;
+  - localisation, cartographie et mobilité (GPS, Galileo, trilatération, latitude et longitude, échelles, Dijkstra) ;
+  - informatique embarquée et objets connectés (capteurs, actionneurs, IHM, micro:bit, sécurité) ;
+  - la photographie numérique (pixels, définition, résolution, RVB, poids, JPEG et PNG, capteur, HDR, EXIF).
+- Une fiche par thème (js/cours-fiches-snt.js), avec un exemple travaillé.
+- Traductions en anglais, espagnol, allemand, italien et portugais, chargées à la demande (js/mat-trad-<langue>-snt.js).
+- Écran des matières : cartes « SNT » (en seconde ou sans classe choisie) et « SES (2nde) » (en seconde), traduites dans les 5 langues.
+- Tests : v8.7 et paquet (120 fichiers à la demande en italien et portugais), nouveau test v13.80.
+
+## Version 13.79 — SES de seconde
+
+- 📈 La seconde avait déjà la physique, les SVT, l’histoire et les langues, mais pas les SES, enseignement commun de tous les élèves de 2nde. Cinq chapitres, un par questionnement du programme (js/mat-ses-2nde.js), 20 questions expliquées chacun, au niveau de la seconde et avec des calculs simples :
+  - comment crée-t-on des richesses et comment les mesure-t-on ? (production marchande ou non, valeur ajoutée, PIB, productivité, limites du PIB) ;
+  - comment se forment les prix sur un marché ? (offre, demande, équilibre, chocs, taxe, subvention, prix plancher et plafond) ;
+  - comment devenons-nous des acteurs sociaux ? (socialisation primaire et secondaire, normes, valeurs, rôles, instances, méthodes du sociologue) ;
+  - comment s’organise la vie politique ? (séparation des pouvoirs, Ve République, modes de scrutin, partis et groupes d’intérêt) ;
+  - quelles relations entre le diplôme, l’emploi et le salaire ? (capital humain, signal, chômage selon le diplôme, déclassement, taux de chômage).
+- Une fiche par chapitre (js/cours-fiches-ses-2nde.js), avec un exemple travaillé.
+- Les cinq chapitres mêlent aussi des calculs tirés au hasard (js/mat-ses-calculs.js) : croissance pour les richesses, marché pour les prix, sociologie pour la socialisation et la vie politique, chômage pour le diplôme.
+- Traductions en anglais, espagnol, allemand, italien et portugais, chargées à la demande (js/mat-trad-<langue>-ses-2nde.js).
+- Italien (grandes écoles) : « École nationale des ponts et chaussées » devient « École des Ponts ParisTech », pour ne plus laisser de mots français courants dans la traduction.
+- Tests : v10.56 (35 chapitres de SES, 700 questions traduites en allemand), v8.7 et paquet (118 fichiers à la demande en italien et portugais), nouveau test v13.79.
+
+## Version 13.78 — Latin et grec au lycée étoffés
+
+- 🏛️ Deux chapitres de plus, construits sur les objets d’étude du programme (js/mat-lca-lycee-plus.js), 20 questions expliquées chacun :
+  - **2nde** — l’homme et l’animal (Phèdre, Lycaon, Arachné, Actéon, Pline l’Ancien), l’homme et le divin (haruspices, auspices, Vestales, Panthéon), soi-même et l’autre (barbaros, xenia, Philémon et Baucis, l’exil d’Ovide), voyager en Méditerranée (Pythéas, Hannon, colonnes d’Hercule) ;
+  - **1re-Tle** — justice des dieux et des hommes (Némésis, hybris, Tantale, Sisyphe, Douze Tables, procès de Socrate, Catilinaires, Aréopage), amours (Didon, Pyrame et Thisbé, Psyché, Héro et Léandre, Art d’aimer), cité et utopies (Atlantide, Lycurgue, Utopie de Thomas More), Méditerranée des échanges (Massalia, Hannibal, Alexandrie).
+- Une fiche par chapitre (js/cours-fiches-lca-lycee-plus.js), avec un exemple travaillé (Phèdre et La Fontaine ; l’ouverture de la première Catilinaire).
+- Traductions en anglais, espagnol, allemand, italien et portugais, chargées à la demande (js/mat-trad-<langue>-lca-lycee-plus.js).
+- Tests : v10.36 (420 questions de latin-grec traduites par langue), v8.7 et paquet (116 fichiers à la demande en italien et portugais), nouveau test v13.78.
+
+## Version 13.77 — LLCER allemand de 1re étoffée
+
+- 🇩🇪 Deux chapitres de plus en 1re (js/mat-llcer-allemand-1re-plus.js), 20 questions expliquées chacun :
+  - **Les arts de l’espace germanophone** (Les imaginaires) : Dürer, Cranach, Bach, Mozart, Schubert, Wagner, Die Brücke, Schiele, Otto Dix, Käthe Kollwitz, Klee, Nosferatu, Marlene Dietrich, Wenders, Pina Bausch, Kraftwerk, Beuys, le Reichstag emballé, Hundertwasser, « das Bild stellt … dar » ;
+  - **La littérature de langue allemande** (Représentations et expressions de la mémoire) : Minnesang, Simplicissimus, Werther, Die Räuber, Weimar, Kleist, Büchner, Fontane, Rilke, Thomas Mann, Kafka, Remarque, Kästner, Celan, Anne Frank, Groupe 47, Böll, Herta Müller, Tschick, « meiner Meinung nach ».
+- Une fiche de révision par chapitre (js/cours-fiches-llcer-allemand.js).
+- Traductions en anglais, espagnol, allemand, italien et portugais, chargées à la demande (js/mat-trad-<langue>-llcer-de-1re-plus.js).
+- Tests : v11.8 (10 chapitres à banque, 6 en 1re), v8.7 et paquet (114 fichiers à la demande en italien et portugais), nouveau test v13.77.
+
+## Version 13.76 — LLCER espagnol de 1re étoffée
+
+- 🇪🇸 Deux chapitres de plus en 1re (js/mat-llcer-espagnol-1re-plus.js), 20 questions expliquées chacun :
+  - **Les arts du monde hispanique** (diversité du monde hispanophone) : Velázquez, le Greco, Goya, Guernica, Sorolla, Miró, Botero, le muralisme mexicain, Frida Kahlo, Wifredo Lam, Remedios Varo, l’Escorial, Machu Picchu, flamenco, son cubain, mariachi, le Prado, le vocabulaire pour décrire une image ;
+  - **La littérature en espagnol, du Cid au boom** (circulation des hommes et des idées) : Cantar de mio Cid, Manrique, Sor Juana, Góngora et Quevedo, Lope de Vega, Bécquer, Rubén Darío, générations de 98 et de 27, Machado, Lorca, Neruda, Laforet, Cortázar, Galeano, Allende, l’exil de 1939, exprimer son avis.
+- Une fiche de révision par chapitre (js/cours-fiches-llcer-espagnol.js).
+- Traductions en anglais, espagnol, allemand, italien et portugais, chargées à la demande (js/mat-trad-<langue>-llcer-es-1re-plus.js).
+- Tests : v11.7 (10 chapitres à banque, 6 en 1re), v8.7 et paquet (112 fichiers à la demande en italien et portugais), nouveau test v13.76.
+
+## Version 13.75 — 📊 SES : vrais calculs pour les crises financières et la justice sociale
+
+- `js/mat-ses-calculs.js` : les deux chapitres de terminale ajoutés en v13.70 reprenaient jusqu’ici les séries « monnaie » et « mobilité ». Ils ont maintenant leurs propres calculs, générés en 6 langues avec corrections recalculées et erreurs vannées.
+  - **Crises financières** : rentabilité des fonds propres avec effet de levier, fonds propres restants après une baisse des actifs, levier, ratio de fonds propres, surévaluation d’une bulle, krach d’un indice, part d’un dépôt non couverte par la garantie, effet de richesse sur la consommation, plus le taux d’intérêt réel et les intérêts d’un crédit.
+  - **Justice sociale** : impôt progressif par tranche, taux moyen et taux marginal, seuil de pauvreté à 60 % de la médiane, taux de pauvreté, revenu disponible, effet de la redistribution sur D9/D1, part des 10 % les plus aisés, revenu médian, rapport interdécile.
+- L’École garde les tables de mobilité, qui lui conviennent.
+- Nouveau test v13.75.
+
+## Version 13.74 — 📄 l’Atelier IA lit les documents de la classe, 🧩 Scratch jouable au brevet blanc
+
+- **Atelier IA du coin admin** (`serveur-php/atelier-lib.php`, `serveur-php/admin/index.php`) : on peut déposer jusqu’à 5 documents d’une classe (cours, contrôle, sujet et corrigé, en PDF ou en photo). L’IA en tire un entraînement « comme en vrai » :
+  - questions jumelles aux nombres changés, leçon qui reprend le cours et la rédaction de la classe ;
+  - les erreurs ou oublis d’un corrigé sont signalés dans « Remarques de l’IA », affichées avec le chapitre à valider ;
+  - les noms d’élèves, de professeurs et d’établissement ne sont pas repris ; les fichiers sont reconnus par leur contenu (pas par leur nom) et effacés de la base dès l’appel terminé ;
+  - rien n’est publié sans le clic « Publier ».
+
+  Nouvelle table `ami_atelier_doc` (relancer `schema.sql`), réglage `atelier_doc_mo` (8 Mo par défaut).
+- **Brevet blanc de décembre** : l’exercice Scratch, qui restait sur papier, est jouable. Les trois programmes sont décrits et la figure est dessinée. On y trouve la nature du triangle et du quadrilatère, la valeur manquante et le programme qui correspond à une figure. Le sujet compte maintenant 20 points, comme le vrai. Les épreuves peuvent désormais afficher une figure par question (`js/epreuves.js`).
+- **Valeur manquante du programme Scratch** : sur les figures du sujet, le carré a le même côté que le triangle (100 pas). La correction fournie donnait 50, c’est-à-dire le déplacement de la ligne 6 ; c’est le piège que l’appli explique.
+- **Thalès en 4e** : chaque calcul de longueur a sa figure, avec l’inconnue marquée « ? ». La figure de la configuration papillon est corrigée : B est bien au croisement de (ER) et (AP).
+- Nouveau test v13.74.
+
 ## Version 13.73 — 🎒 brevet blanc de décembre et Thalès en 4e, comme en vrai
 
 D’après de vrais documents de collège : un brevet blanc de maths (décembre 2026) et sa correction, un cours de 4e sur Thalès avec ses applications, et le texte du brevet blanc de français.

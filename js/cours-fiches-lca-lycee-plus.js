@@ -1,0 +1,21 @@
+// Ami des mots — v13.78 : fiches de cours des deux chapitres de latin et de grec ajoutés au lycée (js/mat-lca-lycee-plus.js).
+(function(){
+  'use strict';
+  const C = window.AMI_COURS; if(!C || !C.ajouter) return;
+  const f = (id, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter('lca/' + id, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
+
+  f('lca2-objets', 'Les objets d’étude de seconde',
+    ['L’homme et l’animal : fables de Phèdre, métamorphoses d’Ovide (Lycaon, Arachné, Actéon), Histoire naturelle de Pline l’Ancien, animaux symboles des dieux (aigle de Jupiter, paon de Junon, chouette de Minerve).', 'L’homme et le divin : divination (haruspices, augures et auspices), Vestales et feu sacré, temples comme le Panthéon d’Hadrien.', 'Soi-même et l’autre : le « barbare » (celui qui ne parle pas grec), la xenia ou hospitalité sacrée, Philémon et Baucis, l’exil d’Ovide à Tomes.', 'Méditerranée : voyager, explorer, découvrir : Pythéas vers Thulé, le périple d’Hannon, les colonnes d’Hercule au bout du monde connu.', 'Beaucoup de mots français en gardent la trace : lycanthrope, arachnide, auspices, barbare, xénophobe.'],
+    'Comparer « Le Loup et l’Agneau » de Phèdre et celui de La Fontaine.',
+    ['Situer : Phèdre, affranchi d’Auguste, écrit en vers latins au Ier siècle ; La Fontaine publie ses Fables en 1668.', 'Repérer le schéma commun : un fort, un faible, un faux procès, la loi du plus fort.', 'Relever les différences : la morale placée au début chez La Fontaine, le ton plus sec chez Phèdre.', 'Conclure : l’animal sert à parler des hommes et du pouvoir, hier comme aujourd’hui.'],
+    ['Situer chaque texte : auteur, époque, genre.', 'Relier le texte à l’objet d’étude et à une question : que dit-il de l’homme ?', 'Chercher un prolongement moderne : réécriture, mot français, œuvre d’art.'],
+    ['Confondre Phèdre le fabuliste latin et Phèdre, l’héroïne tragique de Racine.', 'Croire que « barbare » voulait d’abord dire « cruel » : il désignait celui qui ne parle pas grec.', 'Prendre les métamorphoses pour de simples contes : elles disent quelque chose du rapport entre les dieux et les hommes.'],
+    'Plumo a voulu défier Minerve au tissage. Elle l’a laissé gagner : il ne sait toujours pas si c’était une faveur ou une leçon. 🧶');
+  f('lca1-objets', 'Les objets d’étude de première et de terminale',
+    ['Justice des dieux : Némésis punit l’hybris ; aux Enfers, Tantale, Sisyphe et les Danaïdes subissent des châtiments éternels ; Midas reçoit des oreilles d’âne.', 'Justice des hommes : la loi des Douze Tables (vers 450 av. J.-C.), l’Aréopage d’Athènes, le procès de Socrate (399 av. J.-C.), les Catilinaires de Cicéron (63 av. J.-C.).', 'Amour, amours : Didon et Énée (Énéide IV), Pyrame et Thisbé, Psyché et Cupidon chez Apulée, Héro et Léandre, l’Art d’aimer d’Ovide.', 'La cité entre réalités et utopies : Lycurgue et Sparte, l’Atlantide de Platon, l’Utopie de Thomas More (1516), « le lieu de nulle part ».', 'La Méditerranée des échanges : Massalia fondée par les Phocéens, Hannibal et les guerres puniques, la bibliothèque d’Alexandrie.'],
+    'Expliquer l’ouverture de la première Catilinaire : « Quousque tandem abutere, Catilina, patientia nostra ? »',
+    ['Situer : Cicéron, consul en 63 av. J.-C., parle devant le Sénat réuni au temple de Jupiter Stator.', 'Traduire : « Jusqu’à quand enfin, Catilina, abuseras-tu de notre patience ? »', 'Analyser : l’interrogation rhétorique, l’apostrophe directe, le futur qui menace.', 'Relier à l’objet d’étude : la parole comme arme de la justice des hommes contre un complot.'],
+    ['Traduire d’abord, puis interpréter à partir du texte latin ou grec.', 'Situer le texte dans son contexte historique et dans l’objet d’étude.', 'Confronter avec une œuvre moderne : réécriture, tableau, film, débat actuel.'],
+    ['Confondre Hannibal, le général, et Hannon, le navigateur.', 'Croire que l’utopie est un lieu réel : c’est une cité imaginaire qui sert à critiquer le monde.', 'Réduire la justice antique à la vengeance : la cité invente des tribunaux et des lois écrites.'],
+    'Plumo a lu le supplice de Tantale juste avant le goûter. Il a mangé deux fois plus vite, par solidarité. 🍇');
+})();

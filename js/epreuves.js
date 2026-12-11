@@ -572,7 +572,7 @@
     exos.forEach((ex, k) => { const n = ex.questions.length, pts = ex.pts / n, auto = ex.titre === 'Automatismes'; if(!auto) num++;
       ex.questions.forEach((q, i) => l.push({ id:'epr:' + matiere + ':' + k + ':' + i, chap:'epreuve', matiere, lang:'fr', pts,
         consigne:(auto ? 'Partie 1 · Automatismes' : 'Exercice ' + num + ' · ' + ex.titre) + ' — question ' + (i + 1) + '/' + n + ' (' + nb(pts) + ' pt)',
-        contexte:ex.contexte, enonce:q.q, bon:q.bon, faux:q.faux.map(([en, vanne]) => ({ en, vanne })), regle:q.regle })); });
+        contexte:ex.contexte, enonce:q.q, bon:q.bon, faux:q.faux.map(([en, vanne]) => ({ en, vanne })), regle:q.regle, ...(q.figure ? { figure:q.figure } : {}) })); });   // v13.74 : figure éventuelle (js/figures.js)
     return l;
   }
   function construire(id, graine){

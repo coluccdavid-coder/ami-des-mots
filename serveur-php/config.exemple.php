@@ -89,6 +89,7 @@ return [
   'atelier_par_passage' => 2,                       // demandes traitées à chaque lancement de php atelier.php
   'atelier_recherches' => 8,                        // recherches web au plus par chapitre
   'atelier_outil_web' => 'web_search_20250305',     // outil de recherche web de l'API Claude
+  'atelier_doc_mo' => 8,                            // v13.74 : taille maximale d'un document déposé (PDF ou photo), en Mo ; vérifier aussi upload_max_filesize, post_max_size (PHP) et max_allowed_packet (MySQL)
   // v6.75 : publication sans validation pour certaines sortes de la veille (vide = tout passe par le coin admin).
   // Possibles : 'programme', 'annales', 'epreuve', 'diplome'. Les nouvelles QUESTIONS demandent toujours la validation d'un adulte.
   // v10.94 : l'enseignement supérieur (système 'sp' : grandes écoles, accès aux études de santé) passe TOUJOURS par le coin admin.
