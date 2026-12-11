@@ -1159,6 +1159,286 @@
     ]
    ],
    [
+    "ce1-x-present-er",
+    "CE1 : le présent des verbes en -er",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-present-irr",
+    "CE1 : le présent d’être, avoir, aller, faire, dire, venir…",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-futur",
+    "CE1 : le futur",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-sujet",
+    "CE1 : trouver le sujet du verbe",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-verbe",
+    "CE1 : trouver le verbe conjugué",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-types",
+    "CE1 : les types de phrases",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-nature",
+    "CE1 : nom, verbe, adjectif : la nature des mots",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-accord-adjectif",
+    "CE1 : accorder l’adjectif (genre et nombre)",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-h-a",
+    "CE1 : homophones a / à",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-h-et",
+    "CE1 : homophones et / est",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-h-son",
+    "CE1 : homophones son / sont",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-alpha",
+    "CE1 : l’ordre alphabétique et le dictionnaire",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-synonymes",
+    "CE1 : synonymes et contraires",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-familles",
+    "CE1 : les familles de mots",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce2-x-present-er",
+    "CE2 : le présent des verbes en -er",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-present-ir",
+    "CE2 : le présent des verbes comme finir",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-present-irr",
+    "CE2 : le présent d’être, avoir, aller, faire, dire, venir…",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-futur",
+    "CE2 : le futur",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-imparfait",
+    "CE2 : l’imparfait",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-passe-compose",
+    "CE2 : le passé composé",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-sujet",
+    "CE2 : trouver le sujet du verbe",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-verbe",
+    "CE2 : trouver le verbe conjugué",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-types",
+    "CE2 : les types de phrases",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-nature",
+    "CE2 : nom, verbe, adjectif : la nature des mots",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-pronoms",
+    "CE2 : les pronoms personnels",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-accord-sujet-verbe",
+    "CE2 : accorder le verbe avec son sujet",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-accord-adjectif",
+    "CE2 : accorder l’adjectif (genre et nombre)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-pluriels",
+    "CE2 : le pluriel des noms",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-feminin",
+    "CE2 : le féminin des noms",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-mbp",
+    "CE2 : m devant m, b, p",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-a",
+    "CE2 : homophones a / à",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-et",
+    "CE2 : homophones et / est",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-son",
+    "CE2 : homophones son / sont",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-on",
+    "CE2 : homophones on / ont",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-ou",
+    "CE2 : homophones ou / où",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-h-ces",
+    "CE2 : homophones ces / ses / c’est",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-synonymes",
+    "CE2 : synonymes et contraires",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-familles",
+    "CE2 : les familles de mots",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-prefixes",
+    "CE2 : les préfixes du contraire (in-, im-, dé-…)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-alpha",
+    "CE2 : l’ordre alphabétique et le dictionnaire",
+    [
+     "CE2"
+    ]
+   ],
+   [
     "cm-x-lecture",
     "CM : lire et comprendre un texte",
     [
@@ -3908,6 +4188,46 @@
     [
      "CM1",
      "CM2"
+    ]
+   ],
+   [
+    "ce-en-couleurs-animaux",
+    "CE : les couleurs et les animaux",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-famille-corps",
+    "CE : la famille et le corps",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-ecole-nourriture",
+    "CE : l’école et le goûter",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-nombres-jours",
+    "CE : les nombres jusqu’à 31 et les jours de la semaine",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-saluer",
+    "CE : saluer, se présenter, parler en classe",
+    [
+     "CE1",
+     "CE2"
     ]
    ]
   ],
