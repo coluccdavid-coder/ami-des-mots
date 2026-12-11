@@ -5,6 +5,28 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 13.94 — classes de CE1 et de CE2 : maths, français et « Questionner le monde »
+
+- Deux nouvelles classes avant le CM1, CE1 et CE2 (js/niveaux-primaire.js pour les matières, js/maths-primaire-ce.js pour le coin maths) ; une matière n’affiche ces onglets que si elle a des chapitres de CE.
+- Maths (js/maths-primaire-ce.js), 8 chapitres à l’infini par classe, correction calculée, explication pas à pas, vannes des erreurs classiques déjà traduites, 6 langues :
+  - CE1 : nombres jusqu’à 1 000, addition et soustraction, calcul mental (compléments, doubles, moitiés, + 9), découverte de la multiplication (tables de 2, 3, 4, 5, 10), mesures (mètres, euros, heures), problèmes, géométrie, tableaux et graphiques ;
+  - CE2 : nombres jusqu’à 10 000, opérations posées, multiplication (toutes les tables, × 10, × 100, posée), premières divisions (partage, reste), moitié, tiers, quart et conversions, problèmes, géométrie, tableaux et graphiques.
+- Français (js/mat-francais-ce.js et js/mat-ce-plus.js), 4 chapitres de 20 questions par classe : la phrase, le nom, le verbe, sons et lettres ; être, avoir et verbes en -er ; lire, comprendre et vocabulaire (CE1) ; sujet, accords, pronoms, compléments ; homophones et vocabulaire ; passé composé, imparfait, futur et verbes irréguliers (CE2).
+- « Questionner le monde » (js/mat-ce-plus.js), 3 chapitres de 20 questions pour le CE1 et le CE2 : le vivant, le corps et la santé (SVT) ; la matière, l’électricité et les objets (physique-chimie) ; se repérer dans le temps et l’espace (histoire-géographie).
+- Traductions dans les 5 langues, à la demande (js/mat-trad-<langue>-francais-ce.js et js/mat-trad-<langue>-ce-plus.js).
+- Fiches de cours : js/cours-fiches-maths-ce.js (16), js/cours-fiches-francais-ce.js (4) et js/cours-fiches-ce-plus.js (5).
+- Test v13.94 ; tests des niveaux de maths (11 boutons, 5 chapitres au moins en CE) et de la v13.12 mis à jour (CE1 et CE2 devant le CM1) ; fichiers italiens et portugais à la demande : 148.
+
+## Version 13.93 — parcours du supérieur étoffés : enseignant et informatique
+
+- « Devenir enseignant » passe de 4 à 6 chapitres et « Informatique et cybersécurité » de 5 à 7 (js/mat-sup-enseignant-info.js), chacun de 20 questions expliquées, niveaux Tle et Sup :
+  - gérer la classe et faire apprendre (différenciation, Vygotski et Bruner, enseignement explicite, charge cognitive, rétroaction, école inclusive) ;
+  - le système éducatif (lois de 1905, 1882 et 2004, instruction obligatoire dès 3 ans, acteurs et collectivités, PAI, PAP, PPS, PPRE, RASED, instances) ;
+  - bases de données et SQL (clés, SELECT, WHERE, ORDER BY, JOIN, COUNT, INSERT, DELETE, ACID, index, NoSQL, JSON, CSV, sauvegarde 3-2-1) ;
+  - cryptographie et protection des données (symétrique et asymétrique, hachage salé, signature, HTTPS, César, Enigma, mots de passe, double authentification, RGPD, CNIL, ANSSI).
+- Les nouveaux chapitres se rangent à côté de ceux du même domaine. Une fiche de cours par chapitre (js/cours-fiches-sup-enseignant-info.js), traductions dans les 5 langues (js/mat-trad-<langue>-sup-enseignant-info.js, à la demande).
+- Test v13.93 ; tests v13.45 et v13.47 recentrés sur les chapitres « à l’infini » ; fichiers italiens et portugais à la demande : 144.
+
 ## Version 13.92 — histoire de 1re (Europe 1814-1848) et valeurs des temps, d’après des documents de classe
 
 - Deux chapitres ajoutés à partir de documents de classe transmis par un parent (questions rédigées pour l’appli, sans reprise des documents), dans js/mat-europe-verbes.js :
