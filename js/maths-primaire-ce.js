@@ -82,6 +82,13 @@
     kgE:T6('1 kg = 1 000 g, donc {k} kg = {k} × 1 000 = {r} g.', '1 kg = 1,000 g, so {k} kg = {k} × 1,000 = {r} g.', '1 kg = 1000 g, así que {k} kg = {k} × 1000 = {r} g.', '1 kg = 1000 g, also {k} kg = {k} × 1000 = {r} g.', '1 kg = 1000 g, quindi {k} kg = {k} × 1000 = {r} g.', '1 kg = 1000 g, logo {k} kg = {k} × 1000 = {r} g.'),
     minQ:T6('Combien de minutes y a-t-il dans {h} h {m} min ?', 'How many minutes are there in {h} h {m} min?', '¿Cuántos minutos hay en {h} h {m} min?', 'Wie viele Minuten sind {h} h {m} min?', 'Quanti minuti ci sono in {h} h {m} min?', 'Quantos minutos há em {h} h {m} min?'),
     minE:T6('1 h = 60 min, donc {h} h = {h60} min, et {h60} + {m} = {r} min.', '1 h = 60 min, so {h} h = {h60} min, and {h60} + {m} = {r} min.', '1 h = 60 min, así que {h} h = {h60} min, y {h60} + {m} = {r} min.', '1 h = 60 min, also {h} h = {h60} min und {h60} + {m} = {r} min.', '1 h = 60 min, quindi {h} h = {h60} min, e {h60} + {m} = {r} min.', '1 h = 60 min, logo {h} h = {h60} min, e {h60} + {m} = {r} min.'),
+    // v14.00 : conversions composées (plus de variété dans les chapitres ciblés)
+    mcm2Q:T6('Combien de centimètres y a-t-il dans {m} m {c} cm ?', 'How many centimetres are there in {m} m {c} cm?', '¿Cuántos centímetros hay en {m} m {c} cm?', 'Wie viele Zentimeter sind {m} m {c} cm?', 'Quanti centimetri ci sono in {m} m {c} cm?', 'Quantos centímetros há em {m} m {c} cm?'),
+    mcm2E:T6('1 m = 100 cm, donc {m} m = {m00} cm, et {m00} + {c} = {r} cm.', '1 m = 100 cm, so {m} m = {m00} cm, and {m00} + {c} = {r} cm.', '1 m = 100 cm, así que {m} m = {m00} cm, y {m00} + {c} = {r} cm.', '1 m = 100 cm, also {m} m = {m00} cm und {m00} + {c} = {r} cm.', '1 m = 100 cm, quindi {m} m = {m00} cm, e {m00} + {c} = {r} cm.', '1 m = 100 cm, logo {m} m = {m00} cm, e {m00} + {c} = {r} cm.'),
+    km2Q:T6('Combien de mètres y a-t-il dans {k} km {m} m ?', 'How many metres are there in {k} km {m} m?', '¿Cuántos metros hay en {k} km {m} m?', 'Wie viele Meter sind {k} km {m} m?', 'Quanti metri ci sono in {k} km {m} m?', 'Quantos metros há em {k} km {m} m?'),
+    km2E:T6('1 km = 1 000 m, donc {k} km = {k000} m, et {k000} + {m} = {r} m.', '1 km = 1,000 m, so {k} km = {k000} m, and {k000} + {m} = {r} m.', '1 km = 1000 m, así que {k} km = {k000} m, y {k000} + {m} = {r} m.', '1 km = 1000 m, also {k} km = {k000} m und {k000} + {m} = {r} m.', '1 km = 1000 m, quindi {k} km = {k000} m, e {k000} + {m} = {r} m.', '1 km = 1000 m, logo {k} km = {k000} m, e {k000} + {m} = {r} m.'),
+    kg2Q:T6('Combien de grammes y a-t-il dans {k} kg {g} g ?', 'How many grams are there in {k} kg {g} g?', '¿Cuántos gramos hay en {k} kg {g} g?', 'Wie viele Gramm sind {k} kg {g} g?', 'Quanti grammi ci sono in {k} kg {g} g?', 'Quantos gramas há em {k} kg {g} g?'),
+    kg2E:T6('1 kg = 1 000 g, donc {k} kg = {k000} g, et {k000} + {g} = {r} g.', '1 kg = 1,000 g, so {k} kg = {k000} g, and {k000} + {g} = {r} g.', '1 kg = 1000 g, así que {k} kg = {k000} g, y {k000} + {g} = {r} g.', '1 kg = 1000 g, also {k} kg = {k000} g und {k000} + {g} = {r} g.', '1 kg = 1000 g, quindi {k} kg = {k000} g, e {k000} + {g} = {r} g.', '1 kg = 1000 g, logo {k} kg = {k000} g, e {k000} + {g} = {r} g.'),
     // Fractions
     fracQ:T6('Combien vaut {f} de {n} ?', 'What is {f} of {n}?', '¿Cuánto es {f} de {n}?', 'Wie viel ist {f} von {n}?', 'Quanto vale {f} di {n}?', 'Quanto vale {f} de {n}?'),
     fracN:T6('la moitié|le tiers|le quart', 'half|a third|a quarter', 'la mitad|un tercio|un cuarto', 'die Hälfte|ein Drittel|ein Viertel', 'la metà|un terzo|un quarto', 'a metade|um terço|um quarto'),
@@ -102,7 +109,8 @@
       const g = Math.max(...v);
       return Q(t('grandQ'), nb(g), uniq(nb(g), v.filter(x => x !== g).map(x => [nb(x), 'cm-comparer'])), t('grandE', { g:nb(g) })); },
     () => {
-      const base = max > 1000 ? E(r, 1, 9) * 1000 + 999 - (E(r, 0, 1) ? 900 : 0) : E(r, 1, 8) * 100 + 99 - (E(r, 0, 1) ? 90 : 0), s = base + 1;
+      // v14.00 : plus de variété — passer la centaine (ou le millier), ou simplement la dizaine.
+      const base = r() < .5 ? (max > 1000 ? E(r, 1, 9) * 1000 + 999 - (E(r, 0, 1) ? 900 : 0) : E(r, 1, 8) * 100 + 99 - (E(r, 0, 1) ? 90 : 0)) : E(r, max / 100 + 1, max / 10 - 2) * 10 + 9, s = base + 1;
       return Q(t('suivQ', { n:nb(base) }), nb(s), uniq(nb(s), [[nb(base + 10), 'cm-suivant'], [nb(base - 1), 'cm-suivant'], [nb(base - 9 + 100 > s ? base + 100 : base + 11), 'cm-suivant']]), t('suivE', { n:nb(base), s:nb(s) })); }])();
   G['CE1-nombres'] = nombres('CE1-nombres', 1000);
   G['CE2-nombres'] = nombres('CE2-nombres', 10000);
@@ -122,8 +130,9 @@
   G['CE2-addsous'] = addsous('CE2-addsous', 120, 5999, 45, 2999);
 
   G['CE1-calcul-mental'] = r => CS('CE1-calcul-mental', r, [() => {
-      const m = C(r, [10, 100]), n = m === 10 ? E(r, 1, 9) : E(r, 1, 9) * 10, x = m - n;
-      return Q(t('complQ', { n, m }), String(x), uniq(String(x), [[String(x + (m === 10 ? 1 : 10)), 'cm-complement'], [String(m + n), 'cm-operation'], [String(Math.abs(x - (m === 10 ? 1 : 10))), 'cm-complement']]), t('complE', { n, m, r:x })); },
+      // v14.00 : compléments à 10, 20, 50 et 100 (dizaines entières ou non), pour plus de variété.
+      const m = C(r, [10, 20, 50, 100]), n = m === 100 ? (r() < .5 ? E(r, 1, 9) * 10 : E(r, 11, 89)) : E(r, 1, m - 1), x = m - n, d = m <= 20 || n % 10 ? 1 : 10;
+      return Q(t('complQ', { n, m }), String(x), uniq(String(x), [[String(x + d), 'cm-complement'], [String(m + n), 'cm-operation'], [String(Math.abs(x - d)), 'cm-complement'], [String(x + 10), 'cm-complement']]), t('complE', { n, m, r:x })); },
     () => {
       const n = E(r, 6, 49);
       return Q(t('doubleQ', { n }), String(2 * n), uniq(String(2 * n), [[String(n + 2), 'cm-double'], [String(2 * n + 10), 'cm-double'], [String(Math.floor(n / 2) || 1), 'cm-double']]), t('doubleE', { n, r:2 * n })); },
@@ -164,6 +173,8 @@
 
   G['CE1-mesures'] = r => CS('CE1-mesures', r, [() => {
       const m = E(r, 2, 9), x = m * 100;
+      if(r() < .6){ const c = E(r, 5, 95), y = x + c;
+        return Q(t('mcm2Q', { m, c }), nb(y), uniq(nb(y), [[nb(m + c), 'cm-operation'], [nb(m * 10 + c), 'cm-conversion'], [nb(m * 1000 + c), 'cm-conversion']]), t('mcm2E', { m, c, m00:x, r:nb(y) })); }
       return Q(t('mcmQ', { m }), nb(x), uniq(nb(x), [[nb(m * 10), 'cm-conversion'], [nb(m * 1000), 'cm-conversion'], [String(m + 100), 'cm-operation']]), t('mcmE', { m, r:nb(x) })); },
     () => {
       const b = C(r, [10, 20, 50]), p = E(r, 2, b - 1), x = b - p;
@@ -177,9 +188,13 @@
       return Q(t('fracQ', { f:FR(i), n }), String(x), uniq(String(x), [[String(n * d), 'cm-fraction-quantite'], [String(n - d), 'cm-fraction-quantite'], [String(x + 1), 'cm-calcul']]), t('fracE', { f:FR(i).replace(/^./, c => c.toUpperCase()), n, d, r:x })); },
     () => {
       const k = E(r, 2, 9), x = k * 1000;
+      if(r() < .6){ const m = E(r, 1, 19) * 50, y = x + m;
+        return Q(t('km2Q', { k, m }), nb(y), uniq(nb(y), [[nb(k * 100 + m), 'cm-conversion'], [nb(k + m), 'cm-operation'], [nb(k * 10000 + m), 'cm-conversion']]), t('km2E', { k, m, k000:nb(x), r:nb(y) })); }
       return Q(t('kmQ', { k }), nb(x), uniq(nb(x), [[nb(k * 100), 'cm-conversion'], [nb(k * 10), 'cm-conversion'], [nb(k * 10000), 'cm-conversion']]), t('kmE', { k, r:nb(x) })); },
     () => {
       const k = E(r, 2, 9), x = k * 1000;
+      if(r() < .6){ const g = E(r, 1, 19) * 50, y = x + g;
+        return Q(t('kg2Q', { k, g }), nb(y), uniq(nb(y), [[nb(k * 100 + g), 'cm-conversion'], [nb(k + g), 'cm-operation'], [nb(k * 10000 + g), 'cm-conversion']]), t('kg2E', { k, g, k000:nb(x), r:nb(y) })); }
       return Q(t('kgQ', { k }), nb(x), uniq(nb(x), [[nb(k * 100), 'cm-conversion'], [nb(k * 10), 'cm-conversion'], [String(k + 1000), 'cm-operation']]), t('kgE', { k, r:nb(x) })); },
     () => {
       const h = E(r, 1, 3), m = E(r, 5, 55), x = 60 * h + m;
@@ -229,8 +244,8 @@
     () => {
       const v = C(r, vals), k = E(r, 2, 9);
       return Q(TC('barQ', { v, k }), nb(k * v), uniq(nb(k * v), [[nb(k), 'cm-echelle'], [nb(k + v), 'cm-echelle'], [nb(k * v + v), 'cm-echelle']]), TC('barE', { k, v, r:nb(k * v) })); }])();
-  G['CE1-donnees'] = donnees('CE1-donnees', 3, 25, [1, 2]);
-  G['CE2-donnees'] = donnees('CE2-donnees', 10, 90, [2, 5, 10]);
+  G['CE1-donnees'] = donnees('CE1-donnees', 3, 25, [1, 2, 5, 10]);   // v14.04 : plus de variété
+  G['CE2-donnees'] = donnees('CE2-donnees', 10, 90, [2, 4, 5, 10]);
 
   // Géométrie : énoncé, bonne réponse, pièges, explication, en 6 langues.
   const GEO = {

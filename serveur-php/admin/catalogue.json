@@ -1257,6 +1257,27 @@
     ]
    ],
    [
+    "ce1-x-comprehension",
+    "CE1 : comprendre un petit texte (qui, où, quand…)",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-ponctuation",
+    "CE1 : la ponctuation et les majuscules",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "ce1-x-lettres",
+    "CE1 : c ou ç, g ou ge, s ou ss",
+    [
+     "CE1"
+    ]
+   ],
+   [
     "ce2-x-present-er",
     "CE2 : le présent des verbes en -er",
     [
@@ -1427,6 +1448,27 @@
    [
     "ce2-x-prefixes",
     "CE2 : les préfixes du contraire (in-, im-, dé-…)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-comprehension",
+    "CE2 : comprendre un petit texte (qui, où, quand…)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-ponctuation",
+    "CE2 : la ponctuation et les majuscules",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce2-x-lettres",
+    "CE2 : c ou ç, g ou ge, s ou ss",
     [
      "CE2"
     ]
@@ -1923,6 +1965,22 @@
    [
     "qlm-temps-espace",
     "CE1-CE2 · Questionner le monde : se repérer dans le temps et l’espace",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "qlm-calendrier",
+    "CE : le calendrier — jours, mois, saisons, durées",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "qlm-espace",
+    "CE : se repérer dans l’espace — points cardinaux, cartes, fleuves, paysages",
     [
      "CE1",
      "CE2"
@@ -2496,6 +2554,22 @@
     ]
    ],
    [
+    "qlm-animaux",
+    "CE : les animaux — que mangent-ils ? comment naissent-ils ?",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "qlm-corps",
+    "CE : le corps humain et la santé — organes, sens, dents, hygiène, sommeil",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
     "cm-vivant",
     "CM : le vivant — classer, se nourrir, se développer, se reproduire",
     [
@@ -2838,6 +2912,14 @@
    [
     "qlm-matiere",
     "CE1-CE2 · Questionner le monde : la matière, l’électricité et les objets",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "qlm-materiaux",
+    "CE : les objets et les matériaux — aimant, courant, flotter, états de l’eau",
     [
      "CE1",
      "CE2"
@@ -4225,6 +4307,61 @@
    [
     "ce-en-saluer",
     "CE : saluer, se présenter, parler en classe",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-vetements-meteo",
+    "CE : les vêtements et la météo",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-maison-actions",
+    "CE : la maison et les actions",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-decrire",
+    "CE : décrire (grand, petit, content…) et les couleurs",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-mois",
+    "CE : les mois de l’année",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-animaux",
+    "CE : les animaux de la ferme, de la maison et du zoo",
+    [
+     "CE1",
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-nombres-100",
+    "CE2 : les nombres jusqu’à 100",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "ce-en-petites-phrases",
+    "CE : petites phrases (I’ve got, I like, Can I have…, It’s…, There is…)",
     [
      "CE1",
      "CE2"
@@ -9688,6 +9825,202 @@
     [
      "Sup"
     ]
+   ],
+   [
+    "pointe-immunotherapie",
+    "Immunothérapies du cancer : points de contrôle, CAR-T, TIL, bispécifiques",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-ciblees",
+    "Thérapies ciblées et médecine de précision",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-arnm-vaccins",
+    "ARN messager et vaccins contre le cancer",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-diagnostic",
+    "Diagnostic de demain : biopsie liquide, IA, génome",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-genome",
+    "Édition du génome et thérapie génique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-frontieres",
+    "Frontières de la médecine : xénogreffe, optogénétique, neurotechnologies",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-nobel",
+    "Grands chercheurs et prix Nobel de médecine",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-recherche",
+    "Faire de la recherche : essais cliniques, thèses, publications",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-myelome",
+    "Le myélome multiple : de la MGUS aux CAR-T",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-ggt",
+    "Gamma-GT élevées sans alcool : foie, métabolisme et recherche",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-biologie-cancer",
+    "Biologie du cancer : épigénétique, métabolisme, génome",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-cancers-enfant",
+    "Cancers de l’enfant et de l’adolescent",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-coeur-metabolisme",
+    "Cœur et métabolisme : TAVI, GLP-1, PCSK9, diabète",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-infections",
+    "Infections de demain et antibiorésistance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-neurosciences",
+    "Neurosciences et neurologie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-imagerie",
+    "Imagerie et radiothérapie de demain",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-greffes",
+    "Greffes et transplantation",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-hematologie",
+    "Hématologie de pointe : hémophilie, drépanocytose, leucémies",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-sante-publique",
+    "Santé publique et épidémiologie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-ia-donnees",
+    "Intelligence artificielle et données de santé",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-pharmacologie",
+    "Pharmacologie de pointe et douleur",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-sante-femmes",
+    "Santé des femmes et reproduction",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-pneumologie",
+    "Pneumologie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-gastro-hepato",
+    "Gastro-entérologie et hépatologie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-immuno-dermato",
+    "Immunologie, auto-immunité et dermatologie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-maladies-rares",
+    "Maladies rares et génétique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-nephrologie",
+    "Néphrologie et urologie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-sante-environnement",
+    "Santé environnementale et climat",
+    [
+     "Sup"
+    ]
    ]
   ],
   "scientifique": [
@@ -9909,6 +10242,76 @@
    [
     "metier-2026",
     "Le métier en 2026 : nouveau référentiel, rôle propre, spécialisations",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-loi-2025",
+    "Le nouveau métier : loi de 2025, consultation, pratique avancée",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-sciences",
+    "Sciences infirmières : théoriciennes et recherche",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-techniques",
+    "Techniques et sécurité des soins de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-onco",
+    "Soins en cancérologie et hématologie : CAR-T, myélome, soins palliatifs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-rea-urgences",
+    "Réanimation et urgences : sepsis, arrêt cardiaque, triage",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-pediatrie-psy",
+    "Pédiatrie, néonatologie et santé mentale",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-geriatrie",
+    "Gériatrie et grand âge : prévention de la dépendance",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-numerique-prevention",
+    "Santé numérique et prévention",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-plaies",
+    "Plaies et cicatrisation : escarres, pied diabétique, brûlures",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-addicto-handicap",
+    "Addictologie, réduction des risques et handicap",
     [
      "Sup"
     ]
