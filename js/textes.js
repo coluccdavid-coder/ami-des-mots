@@ -7,7 +7,7 @@ window.LANGUES_APPRENDRE = {
 };
 window.TEXTES = {
 fr:{
-  accroche:"Toutes les matières, du CM1 au bac, avec un hibou qui te vanne.",
+  accroche:"Toutes les matières, du CE1 au bac, avec un hibou qui te vanne.",
   je_parle:"Je parle", j_apprends:"J'apprends", jouer:"Jouer", plumes:"plumes",
   serie:n => n > 1 ? `${n} jours de suite` : `1 jour`, objectif:"Objectif du jour : une partie", objectif_fait:"Objectif du jour atteint ✓",
   th_animaux:"Animaux", th_manger:"À table", th_maison:"La maison", th_habits:"Habits", th_nature:"Nature", th_ville:"En ville", th_musique:"Musique et fête", th_atelier:"Atelier et sciences",
@@ -24,7 +24,7 @@ fr:{
   effacer_progres:"Effacer mes progrès", confirmer:"Touchez encore pour confirmer"
 },
 en:{
-  accroche:"Every subject, from Year 5 to the final exams, with an owl who teases you.",
+  accroche:"Every subject, from Year 3 to the final exams, with an owl who teases you.",
   je_parle:"I speak", j_apprends:"I'm learning", jouer:"Play", plumes:"feathers",
   serie:n => n > 1 ? `${n} days in a row` : `1 day`, objectif:"Today's goal: one game", objectif_fait:"Today's goal reached ✓",
   th_animaux:"Animals", th_manger:"At the table", th_maison:"The house", th_habits:"Clothes", th_nature:"Nature", th_ville:"In town", th_musique:"Music and fun", th_atelier:"Workshop and science",

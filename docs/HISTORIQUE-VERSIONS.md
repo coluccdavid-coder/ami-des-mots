@@ -5,6 +5,129 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.11 — médecine et infirmier de pointe, quatrième lot
+
+- Médecine clinique (domaine « Recherche et médecine de pointe ») : 6 nouveaux chapitres de 20 questions (120) : pneumologie (NELSON, biothérapies de l’asthme et de la BPCO, sotatercept, fibrose, radon), gastro-entérologie et hépatologie (microbiote fécal, MICI et anti-IL-23, hépatite delta, cancers colorectaux du sujet jeune), immunologie et dermatologie (CAR-T dans le lupus à Erlangen, dupilumab, psoriasis, mélanome, JAK), maladies rares et génétique (lonafarnib, vutrisiran, Duchenne, séquençage néonatal, filières), néphrologie et urologie (Kolff, CKD-EPI 2021, gliflozines, Berger, polykystose), santé environnementale (canicule 2003, particules fines, chlordécone, PFAS, perturbateurs endocriniens, zoonoses).
+- Études d’infirmier : 2 nouveaux chapitres (40 questions) : plaies et cicatrisation (milieu humide, escarres, IPS et compression, pied diabétique, pression négative, brûlures) ; addictologie, réduction des risques et handicap (naloxone, haltes soins addictions, AUDIT, repères alcool, loi de 2005, communication alternative).
+- 8 fiches de cours (js/cours-fiches-pointe-4.js) ; noms des chapitres en 6 langues ; contenu éducatif, sans posologie.
+- Test v14.11 ; comptages : médecine clinique 55 chapitres et 1 160 questions, infirmier 30 chapitres.
+
+## Version 14.10 — médecine et infirmier de pointe, troisième lot
+
+- Médecine clinique (domaine « Recherche et médecine de pointe ») : 6 nouveaux chapitres de 20 questions (120) : greffes et transplantation (1954, ciclosporine, consentement présumé, greffes de visage et d’utérus, perfusion normothermique), hématologie de pointe (émicizumab, fitusiran, drépanocytose, révuménib, BTK, greffes haplo-identiques), santé publique et épidémiologie (Snow, Doll et Hill, Framingham, cohortes françaises, gradient social, pharmacovigilance), IA et données de santé (AlphaFold, AI Act, RGPD, biais, cybersécurité), pharmacologie et douleur (suzétrigine, DPD, CYP2D6, biosimilaires, déprescription), santé des femmes et reproduction (endométriose, FIV et ICSI, DPNI, prééclampsie, HPV, droits).
+- Études d’infirmier : 2 nouveaux chapitres (40 questions) : gériatrie et grand âge (ICOPE, chutes, MNA, AGGIR, aidants, bientraitance) ; santé numérique et prévention (Mon espace santé, télésoin, INS, MSSanté, hameçonnage, service sanitaire, santé scolaire et au travail).
+- 8 fiches de cours (js/cours-fiches-pointe-3.js) ; noms des chapitres en 6 langues ; contenu éducatif, sans posologie.
+- Test v14.10 ; comptages : médecine clinique 49 chapitres et 1 040 questions, infirmier 28 chapitres.
+
+## Version 14.09 — médecine et infirmier de pointe, deuxième lot
+
+- Médecine clinique (domaine « Recherche et médecine de pointe ») : 6 nouveaux chapitres de 20 questions (120) : biologie du cancer (épigénétique, effet Warburg, IDH et vorasidénib, p53, télomérase, hématopoïèse clonale, prévention et CIRC), cancers de l’enfant et de l’adolescent (LAL et blinatumomab, rétinoblastome, dordaviprone, fertilité, suivi à long terme), cœur et métabolisme (TAVI, stents, GLP-1 et essai SELECT, PCSK9, gliflozines, boucle fermée), infections et antibiorésistance (GRAM, gépotidacine, antibiotiques découverts par IA, paludisme, Wolbachia, nirsévimab), neurosciences (AMT-130, tofersen, alpha-synucléine, interfaces cerveau-machine, AVC), imagerie et radiothérapie (IRM Iseult 11,7 T, comptage photonique, TEP corps entier, IRM-linac, ALARA).
+- Études d’infirmier : 2 nouveaux chapitres (40 questions) : réanimation et urgences (Sepsis-3, qSOFA, PROSEVA, CAM-ICU, RASS, ABCDEF, chaîne de survie, triage FRENCH) ; pédiatrie, néonatologie et santé mentale (méthode kangourou, NIDCAP, EVENDOL, loi de 2022 sur l’isolement et la contention, PSSM, pair-aidance, 3114).
+- 8 fiches de cours (js/cours-fiches-pointe-2.js) ; noms des chapitres en 6 langues ; contenu éducatif, sans posologie.
+- Test v14.09 ; comptages : médecine clinique 43 chapitres et 920 questions, infirmier 26 chapitres.
+
+## Version 14.08 — médecine et infirmier de pointe, myélome, gamma-GT ; accueil « du CE1 au bac »
+
+- Médecine clinique : domaine « Recherche et médecine de pointe », 10 chapitres de 20 questions (200) : immunothérapies (points de contrôle, CAR-T, TIL, TCR-T, bispécifiques, Treg), thérapies ciblées (RAS, ADC, radioligands, PARP), ARNm et vaccins anticancer (INTerpath-001), diagnostic de demain (biopsie liquide, NHS-Galleri, IA MASAI), édition du génome (CRISPR, éditeurs de base, bébé KJ), frontières (xénogreffe, optogénétique, neurotechnologies), grands chercheurs et Nobel (jusqu’à 2026), faire de la recherche (essais, thèses, publications), myélome multiple (MGUS, AQUILA, CAR-T anti-BCMA, bispécifiques, MRD), gamma-GT élevées sans alcool (MASLD, médicaments, cholestase, PNPLA3, FIB-4).
+- Études d’infirmier : domaine « Infirmier de pointe et recherche », 4 chapitres de 20 questions (80) : loi n° 2025-581 et décret n° 2025-1306, pratique avancée ; sciences infirmières et recherche (théoriciennes, Aiken, RN4CAST, PHRIP) ; techniques et sécurité (NEWS2, SBAR, PICC, bundles) ; cancérologie et hématologie (CAR-T, score ICE, myélome, soins palliatifs).
+- 14 fiches de cours (js/cours-fiches-pointe.js) ; noms des chapitres en 6 langues ; contenu éducatif, sans posologie.
+- Accueil et écrans : « du CE1 au bac » (au lieu de CM1), programme « France · CE1 → bac », traductions alignées.
+- Test v14.08 ; comptages médecine clinique (37 chapitres, 800 questions) et infirmier (24 chapitres) mis à jour.
+
+## Version 14.07 — corps humain et santé à l’infini, français de CE en 5 langues, démarrage plus léger, PayPal prêt
+
+- « Questionner le monde » : le corps humain et la santé à l’infini (js/mat-qlm-gen-3.js, fiche dans js/cours-fiches-qlm-gen.js), CE1 et CE2, 6 langues — rôle des organes, les 5 sens, les dents (incisives, canines, molaires ; 20 dents de lait), se brosser les dents, se laver les mains, le sommeil (environ 10 heures à 7-8 ans).
+- Français de CE : les consignes, explications et vannes des chapitres ciblés (js/mat-francais-ce-gen*.js) sont aussi en allemand, en italien et en portugais (144 textes, plus les astuces des homophones) ; les exemples français restent entre « ».
+- Démarrage plus léger : 12 fichiers de traduction (anglais, espagnol, allemand ; dont les gros « niveaux 2026 ») ne se chargent plus au démarrage mais seulement quand on choisit la langue (js/charge-langues.js) — environ 1,8 Mo de moins pour tout le monde ; outils/verifier-langues-a-la-demande.js : 0 différence dans les 5 langues.
+- Dons : PayPal accepté (lien paypal.me/… ou paypal.com/donate/…), en plus de Liberapay, Ko-fi, Tipeee et HelloAsso ; toujours éteint tant qu’aucun lien n’est donné.
+- Test v14.07 ; tests v12.78 (liens PayPal) et v10.20 (160 fiches de sciences) mis à jour.
+
+## Version 14.06 — CE : petites phrases d’anglais, pronoms et « m devant m, b, p »
+
+- Anglais de CE : nouveau chapitre à l’infini « petites phrases » (js/mat-anglais-ce-2.js, fiche dans js/cours-fiches-anglais-ce.js), CE1 et CE2 : « I’ve got a… », « I like… / I don’t like… », « Can I have…, please? », « It’s sunny / raining… » et, au CE2, « There is / There are… ». Consigne dans la langue de l’enfant (5 langues) ; pièges tirés des erreurs des débutants (« I am a dog », « I likes », « There is ten… », « a » oublié).
+- Français de CE : les deux derniers chapitres ciblés qui utilisaient les générateurs du CM ont maintenant les leurs (js/mat-francais-ce-gen-5.js), en français, anglais et espagnol :
+  - les pronoms personnels (remplacer un groupe entre crochets : il, elle, ils, elles, nous avec « moi », vous avec « toi ») ;
+  - « m » devant m, b, p (28 mots, avec « n » partout ailleurs).
+- Tous les chapitres ciblés de français du CE ont désormais des générateurs propres au CE.
+- Test v14.06.
+
+## Version 14.05 — 💛 don : bien visible de tous, avec une porte réservée aux adultes
+
+- Demande du créateur : le bouton « 💛 Soutenir Ami des mots (don) » est visible de tous — grand bandeau en haut de l’accueil, bouton sur la table des matières et sur l’écran « Plus » (js/mod-dons.js).
+- Ces boutons ne contiennent aucun lien. Un clic ouvre une fenêtre :
+  - avertissement : le bouton mène vers un site de paiement, en dehors d’Ami des mots ; seul un adulte peut faire un don ;
+  - « Êtes-vous majeur (18 ans ou plus) ? » — « Non » invite l’enfant à appeler un adulte ;
+  - « Oui » demande l’année de naissance (18 ans ou plus ; elle n’est jamais enregistrée) ;
+  - seulement ensuite, le lien vers la plateforme de dons, dans un nouvel onglet, sans référent.
+- L’Espace parents garde sa carte avec le lien direct. Toujours éteint tant que DONS:false et DONS_LIEN vide ; seulement sur le site web (pas dans l’appli Android/iOS) ; plateformes connues en https seulement ; un don ne débloque rien.
+- Textes en 6 langues ; tests v12.78 et v13.61 bis mis à jour.
+
+## Version 14.04 — CE : géométrie à l’infini, tableaux et graphiques, se repérer dans l’espace
+
+- Géométrie de CE à l’infini (js/maths-ce-geo.js, fiches js/cours-fiches-maths-ce-geo.js), 6 langues, 6 chapitres :
+  - CE1 : les figures (côtés, sommets, angles droits, total de côtés) ; se repérer sur un quadrillage ;
+  - CE2 : les polygones du triangle à l’octogone ; les solides (faces, sommets, arêtes ; gommettes sur les faces de cubes) ; se déplacer sur un quadrillage ; la symétrie des lettres majuscules.
+- 6 chapitres ciblés de tableaux et graphiques (js/maths-ce-chapitres.js) : faire le total, combien de plus, lire un diagramme en barres (CE1 et CE2), avec plus de variété (graduations de 1, 2, 5, 10 au CE1 ; 2, 4, 5, 10 au CE2).
+- « Questionner le monde » : se repérer dans l’espace à l’infini (js/mat-qlm-gen-2.js), 6 langues — points cardinaux (opposé, quart de tour, demi-tour), lever et coucher du soleil, le nord sur les cartes, les grands fleuves de France (CE2), reconnaître un paysage.
+- Test v14.04.
+
+## Version 14.03 — français de CE : lecture, ponctuation et lettres à l’infini
+
+- Nouveau js/mat-francais-ce-gen-4.js, en français, en anglais et en espagnol, et 6 chapitres ciblés de plus (3 par classe) avec leurs fiches (js/cours-fiches-francais-ce-plus.js) :
+  - comprendre un petit texte inventé à la demande (qui ? où ? quand ? avec qui ? et, au CE2, pourquoi ?) — la réponse est toujours écrite dans le texte ;
+  - la ponctuation (point, point d’interrogation, point d’exclamation) et les majuscules (début de phrase, prénoms, villes, fleuves, montagnes) ;
+  - c ou ç, g ou ge, s ou ss (avec « sc » de piscine et « gu » de bague).
+- Français de CE : 17 chapitres ciblés en CE1, 29 en CE2.
+- « Questionner le monde » à l’infini (v14.02) traduit aussi en allemand, en italien et en portugais (test v6.12-v6.13).
+- Test v14.03 ; test v13.96 mis à jour.
+
+## Version 14.02 — anglais et « Questionner le monde » de CE : 9 chapitres de plus
+
+- Anglais de CE (js/mat-anglais-ce.js), 6 chapitres de plus avec leurs fiches : les vêtements et la météo, la maison et les actions, décrire (grand, petit, content…) et les couleurs, les mois de l’année, les animaux (CE1 et CE2) ; les nombres jusqu’à 100 (CE2).
+- « Questionner le monde » à l’infini (js/mat-qlm-gen.js, fiches js/cours-fiches-qlm-gen.js), CE1 et CE2, dans les 6 langues :
+  - le calendrier (histoire-géographie) : jour ou mois d’avant et d’après, saison d’un mois, jours dans des semaines, mois dans des années ;
+  - les animaux (SVT) : herbivore, carnivore ou omnivore ; né d’un œuf ou du ventre de sa mère — uniquement des animaux au régime sans débat ;
+  - les objets et les matériaux (physique-chimie) : aimant (le fer et l’acier, pas l’aluminium ni le cuivre), courant électrique (conducteurs et isolants), flotter ou couler, états de l’eau selon la température.
+- Tests v14.02 (deux tests : réponses du calendrier, des animaux et des matériaux vérifiées) ; test v10.20 : 159 fiches de sciences.
+
+## Version 14.01 — encore plus de maths de CE
+
+- 6 nouveaux chapitres à l’infini (js/maths-ce-plus-2.js) avec leurs fiches (js/cours-fiches-maths-ce-plus-2.js), en 6 langues :
+  - CE1 : compter la monnaie (billets et pièces) ; les suites de nombres (de 2, 3, 4, 5, 10 ou 100, en avançant ou en reculant) ; le calcul en ligne (ajouter ou enlever des dizaines, passer la dizaine) ;
+  - CE2 : le calcul mental (× 10, × 100, compléments à 1 000, doubles et moitiés de grands nombres) ; les longueurs (ligne brisée, tour d’un carré et d’un rectangle) ; les contenances (L, dL, cL, nombre de verres).
+- Lire l’heure (v14.00) : l’explication de l’heure pile n’utilise plus de guillemets français dans les autres langues (test v6.6).
+- Test v14.01 (toutes les réponses recalculées sur 300 tirages par chapitre, 5 langues).
+
+## Version 14.00 — maths de CE1 et de CE2 : 46 chapitres de plus
+
+- 33 chapitres ciblés de maths de CE (js/maths-ce-chapitres.js), un type d’exercice par chapitre, comme au CM : chiffre d’un rang, décomposer, comparer, nombre suivant, addition, soustraction, problèmes, compléments, doubles, moitiés, ajouter 9, addition répétée, boîtes de crayons, mètres et centimètres, monnaie, durées (CE1) ; tables mélangées, ×10 et ×100, multiplication posée, partager, reste, fractions d’une quantité, kilomètres, kilogrammes, heures et minutes (CE2). Chacun reprend la fiche de son chapitre d’origine.
+- 13 nouveaux chapitres (js/maths-ce-plus.js) avec leurs fiches (js/cours-fiches-maths-ce-plus.js) :
+  - une table de multiplication par chapitre : 2, 3, 4, 5 et 10 au CE1 ; 6, 7, 8 et 9 au CE2 (calcul, facteur manquant, suite, problème) ;
+  - lire l’heure : heures pile et demies (CE1) ; quarts, minutes de 5 en 5 et heure d’arrivée (CE2) ;
+  - pair ou impair, comparer avec <, > ou = (CE1) ; encadrer entre deux dizaines ou deux centaines (CE2) ;
+  - 4 nouvelles erreurs classiques avec leurs vannes, en 6 langues : aiguilles échangées, chiffre du cadran lu comme des minutes, pair-impair, signe retourné.
+- Plus de variété dans les chapitres de CE : nombre suivant (passer la dizaine), compléments à 10, 20, 50 et 100, conversions composées (3 m 45 cm, 2 km 350 m, 4 kg 200 g).
+- Test v14.00 (tables, heures, pair-impair, comparaisons et encadrements recalculés sur 300 tirages ; au moins 20 questions différentes par chapitre) ; test v13.94 mis à jour.
+
+## Version 13.99 — conjugaison et accords de CE : des générateurs propres au CE1 et au CE2
+
+- Nouveau js/mat-francais-ce-gen-3.js, en français, en anglais et en espagnol :
+  - conjugaison au présent, au futur, à l’imparfait et au passé composé : verbes en -er du quotidien, verbes comme « finir » (CE2), être, avoir, aller, faire, dire, venir (CE1), plus pouvoir, vouloir, voir, prendre (CE2) ;
+  - pièges : une autre personne, un autre temps, l’infinitif, les formes fautives fréquentes (« allent », « faisez », « allerai »…), le mauvais auxiliaire et l’oubli de l’accord du participe avec « être » ;
+  - accord sujet-verbe, accord de l’adjectif (genre et nombre), pluriel des noms (-s, -x, -aux, noms invariables, les 7 noms en -ou), féminin des noms (-e, consonne doublée, -ère, -euse, -trice, -esse, mots différents) ; les pièges du féminin ne sont jamais de vrais mots.
+- Tous les chapitres ciblés de français du CE ont maintenant leurs propres générateurs, sauf les pronoms et « m devant m, b, p » (générateurs du CM, déjà simples).
+- Test v13.99 (tables de conjugaison, auxiliaires et accords vérifiés sur des centaines de questions).
+
+## Version 13.98 — vocabulaire de CE : des générateurs propres au CE1 et au CE2
+
+- Nouveau js/mat-francais-ce-gen-2.js, en français, en anglais et en espagnol :
+  - synonymes et contraires (25 mots du quotidien ; le piège principal est toujours le contraire pour un synonyme, et l’inverse) ;
+  - familles de mots (20 familles ; pièges : des mots qui commencent pareil sans être de la famille, comme « jaune » pour « jardin ») ;
+  - préfixes du contraire (24 mots : im-, in-, il-, dé-, dés-, mal-, mé- ; les mots qui existent, comme « malpoli », ne sont jamais des pièges) ;
+  - ordre alphabétique (première lettre au CE1, et au CE2 aussi la deuxième lettre quand la première est la même).
+- Les chapitres ciblés de vocabulaire de CE n’utilisent plus les générateurs du CM ; tous les chapitres ciblés de CE sauf la conjugaison et les accords ont désormais leurs propres générateurs.
+- Test v13.98 (ordre alphabétique et préfixes vérifiés sur des centaines de questions).
+
 ## Version 13.97 — français de CE : des générateurs propres au CE1 et au CE2
 
 - Nouveau js/mat-francais-ce-gen.js : des phrases simples construites à la demande (sujets, verbes en -er au présent, compléments du quotidien), en français, en anglais et en espagnol, pour :

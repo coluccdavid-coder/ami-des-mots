@@ -20,7 +20,8 @@ window.CONFIG_JEU = Object.assign({
   GEOGEBRA:true,
   GEOGEBRA_LICENCE:false,
   // v12.78 : « 💛 Soutenir Ami des mots » (don facultatif), prévu mais éteint. Pour l’allumer : DONS:true et DONS_LIEN:'https://liberapay.com/…'
-  // (ou ko-fi.com, tipeee.com, helloasso.com). Le lien n’apparaît que dans l’Espace parents, sur le site web (pas dans l’appli Android/iOS).
+  // (ou ko-fi.com, tipeee.com, helloasso.com, paypal.me/…). v14.05 : bouton visible de tous (accueil, matières, Plus) ; un clic avertit, demande si l’on est
+  // majeur et l’année de naissance, puis seulement donne le lien. Lien direct dans l’Espace parents. Site web seulement (pas dans l’appli Android/iOS).
   DONS:false,
   DONS_LIEN:'',
   SERVEUR:'https://ami-des-mots.fr/serveur/',
