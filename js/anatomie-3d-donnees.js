@@ -3407,6 +3407,405 @@ window.ANATOMIE = {
 "focus": [],
 "note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
 "mid": "infirmier"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-orga",
+"nom": "BPH 1re : organisation de l’être humain, appareil locomoteur et motricité",
+"sys": [
+"skeletal",
+"muscular"
+],
+"focus": [
+"skull",
+"sternum",
+"femur-left",
+"femur-right",
+"hip-bone-left",
+"hip-bone-right",
+"lumbar-vertebrae",
+"spinal-cord"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-nutrition",
+"nom": "BPH 1re : appareil digestif et nutrition",
+"sys": [
+"skeletal",
+"digestive"
+],
+"focus": [
+"esophagus",
+"stomach",
+"liver",
+"gallbladder",
+"pancreas",
+"small-intestine",
+"large-intestine"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-cardio",
+"nom": "BPH 1re : appareil cardio-vasculaire et circulation",
+"sys": [
+"skeletal",
+"cardiovascular"
+],
+"focus": [
+"heart",
+"aorta",
+"coronary-arteries",
+"superior-vena-cava",
+"inferior-vena-cava",
+"pulmonary-arteries"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-respi",
+"nom": "BPH 1re : appareil respiratoire et échanges gazeux",
+"sys": [
+"skeletal",
+"respiratory"
+],
+"focus": [
+"trachea",
+"bronchi",
+"lung-left",
+"lung-right",
+"diaphragm",
+"larynx",
+"pharynx"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-vocab",
+"nom": "BPH 1re : vocabulaire médical (racines, préfixes, suffixes)",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"heart",
+"lung-left",
+"lung-right",
+"liver",
+"stomach",
+"brain"
+],
+"note": "Chaque organe montré porte une racine du vocabulaire médical : cardi-, pneum-, hépat-, gastr-, encéphal-…",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-cellule",
+"nom": "BPH 1re : cellules, tissus et molécules du vivant",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre porte surtout sur des notions sociales, chimiques ou cellulaires : la vue d’ensemble du corps sert de repère.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-explo",
+"nom": "BPH 1re : techniques d’exploration et de diagnostic",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"heart",
+"lung-left",
+"lung-right",
+"brain",
+"skull"
+],
+"note": "Radiographie, scanner, IRM, échographie, électrocardiogramme : repère ici les organes explorés.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-bph-patho",
+"nom": "BPH 1re : grandes pathologies et prévention",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"heart",
+"lung-left",
+"lung-right",
+"pancreas",
+"brain",
+"liver"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-milieu",
+"nom": "CBPH Tle : milieu intérieur, homéostasie et diabètes",
+"sys": [
+"skeletal",
+"digestive",
+"cardiovascular",
+"other"
+],
+"focus": [
+"pancreas",
+"liver",
+"adrenal-gland-left",
+"adrenal-gland-right",
+"aorta"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-immuno",
+"nom": "CBPH Tle : système immunitaire, grippe, vaccination, antibiorésistance",
+"sys": [
+"skeletal",
+"other",
+"respiratory"
+],
+"focus": [
+"thymus",
+"spleen",
+"lung-left",
+"lung-right"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-repro",
+"nom": "CBPH Tle : appareil reproducteur et transmission de la vie",
+"sys": [
+"skeletal",
+"other"
+],
+"focus": [
+"hip-bone-left",
+"hip-bone-right",
+"sacrum",
+"pituitary-gland"
+],
+"note": "Les organes reproducteurs ne sont pas tous détaillés dans ce modèle : le bassin et l’hypophyse servent de repères.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-genes",
+"nom": "CBPH Tle : gènes, mutations et cancer",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre porte surtout sur des notions sociales, chimiques ou cellulaires : la vue d’ensemble du corps sert de repère.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-cbph-rein",
+"nom": "CBPH Tle : rein, appareil urinaire et équilibre hydrique",
+"sys": [
+"skeletal",
+"cardiovascular",
+"other"
+],
+"focus": [
+"aorta",
+"inferior-vena-cava",
+"arteries-of-abdomen",
+"veins-of-abdomen",
+"adrenal-gland-left",
+"adrenal-gland-right"
+],
+"note": "Les reins sont situés juste sous les glandes surrénales, de part et d’autre de l’aorte et de la veine cave inférieure.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-cbph-nerf",
+"nom": "CBPH Tle : système nerveux, hormones et régulations",
+"sys": [
+"skeletal",
+"nervous",
+"other"
+],
+"focus": [
+"brain",
+"cerebellum",
+"brainstem",
+"spinal-cord",
+"pituitary-gland",
+"thyroid",
+"adrenal-gland-left",
+"adrenal-gland-right"
+],
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-chimie",
+"nom": "CBPH Tle (chimie) : prévenir, analyser, faire des choix responsables",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre porte surtout sur des notions sociales, chimiques ou cellulaires : la vue d’ensemble du corps sert de repère.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-chimie-acidobase",
+"nom": "CBPH Tle (chimie) : acides, bases, pH et solutions tampons",
+"sys": [
+"skeletal",
+"digestive",
+"respiratory"
+],
+"focus": [
+"stomach",
+"lung-left",
+"lung-right"
+],
+"note": "L’estomac (milieu très acide) et les poumons (élimination du CO₂) participent à l’équilibre acido-basique.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-chimie-orga",
+"nom": "CBPH Tle (chimie) : molécules organiques, médicaments et biomolécules",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"liver",
+"stomach",
+"small-intestine"
+],
+"note": "Le foie transforme de nombreux médicaments ; l’intestin grêle absorbe les nutriments.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-pcs",
+"nom": "Physique-chimie pour la santé (1re) : solutions, dilutions, doses, pH",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre porte surtout sur des notions sociales, chimiques ou cellulaires : la vue d’ensemble du corps sert de repère.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-pcs-securite",
+"nom": "PCS 1re : prévenir et sécuriser (sons, rayonnements, électricité, chimie)",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"skin",
+"eye-left",
+"eye-right"
+],
+"note": "La peau et les yeux sont les premiers exposés aux rayonnements et aux produits chimiques.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-pcs-diagnostic",
+"nom": "PCS 1re : analyser et diagnostiquer (ondes, imagerie, signaux, dosages)",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"heart",
+"brain",
+"skull",
+"lung-left",
+"lung-right"
+],
+"note": "Échographie, radiographie, ECG et EEG : repère les organes étudiés par ces techniques.",
+"mid": "st2s"
+},
+{
+"m": "ST2S",
+"id": "st2s-pcs-choix",
+"nom": "PCS 1re : faire des choix autonomes et responsables (énergie, aliments, environnement)",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"stomach",
+"small-intestine",
+"large-intestine"
+],
+"mid": "st2s"
 }
 ],
 "maladies": [

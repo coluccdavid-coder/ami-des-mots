@@ -5,6 +5,34 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.24 — corps humain 3D encore plus réaliste
+
+- Tissus vivants (option cochée par défaut, désactivable) :
+  - réseau de vaisseaux sur le foie, l’estomac, les intestins, la rate et les autres organes ;
+  - artères coronaires et graisse à la base du cœur ;
+  - fibres des muscles, os ivoire et poreux, sillons et petits vaisseaux du cerveau, lobules des poumons, grain de la peau.
+- Reflets humides irréguliers et léger éclat sous la surface des tissus, selon leur nature.
+- Couleurs plus justes : cœur plus sombre, cerveau moins blanc, poumons plus vivants, os ivoire.
+- L’organe choisi n’est plus délavé par la surbrillance verte.
+- Lumière de contour chaude qui détache la silhouette ; étalonnage cinéma (contraste, couleurs, vignettage doux) qui garde la transparence.
+- Test v14.24.
+
+## Version 14.23 — ST2S à 40 questions dans chacun des 30 chapitres
+
+- ST2S : +664 questions expliquées (de 20 à 26 de plus par chapitre) ; les 30 chapitres comptent maintenant au moins 40 questions.
+- Biologie et physiopathologie humaines : organisation, nutrition, cardio, respiration, vocabulaire, cellule, explorations, pathologies, milieu intérieur, immunité, reproduction, gènes, rein, système nerveux.
+- Physique-chimie pour la santé : solutions et dilutions, sécurité (son, UV, rayons X, électricité, pictogrammes), ondes et diagnostic (échographie, ECG, spectrophotométrie, IRM), choix de consommation, acides et bases, chimie organique et médicaments.
+- STSS : santé et bien-être, protection sociale, politiques de santé et sociales, démarche de projet, méthodologie et statistiques, inégalités sociales de santé, acteurs, publics vulnérables.
+- Traductions conservées : les 15 chapitres déjà traduits gardent leurs questions traduites (nouveau champ nTrad) ; dans une autre langue, les séries tirent seulement parmi les questions traduites, sans mélange avec les ajouts en français.
+- Test v14.23 : 40 questions minimum par chapitre, questions distinctes, explications d'au moins 80 caractères, vannes acceptées, séries traduites sans ajout français.
+
+## Version 14.22 — STD2A et STHR à 40 questions par chapitre, atlas 3D relié à la ST2S
+
+- STD2A : +260 questions expliquées (20 de plus dans chacun des 13 chapitres), soit 520 questions.
+- STHR : +240 questions expliquées (20 de plus dans chacun des 12 chapitres), soit 480 questions.
+- ST2S : bouton « 🫀 Atlas anatomique 3D » sur l'écran de la matière, et 🫀 sur les 17 chapitres liés au corps humain (BPH, CBPH, chimie et PCS liés aux organes) ; les chapitres sociaux n'en ont pas. 21 chapitres ST2S décrits dans l'atlas (organes mis en avant ou note).
+- Tests : les contrôles « exactement 20 questions » deviennent « au moins 20 questions », pour permettre l'enrichissement. Test v14.22.
+
 ## Version 14.21 — nouveau métier : prototypiste en aéronautique, de la 3e à l'après-bac
 
 - Nouvelle matière « Prototypiste en aéronautique » : 10 chapitres, 200 questions expliquées, une fiche de cours par chapitre.
