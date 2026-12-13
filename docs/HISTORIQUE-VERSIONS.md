@@ -5,6 +5,27 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.14 — STI2D complétée (1re et Tle)
+
+- 16 nouveaux chapitres de STI2D, 20 questions chacun (320 questions) : en 1re, design et SysML, matériaux, énergie, électricité et électronique, information et réseaux, mécanique, algorithmique et programmation, physique-chimie et mathématiques ; en Tle, AC, EE, ITEC et SIN approfondis, structures et résistance des matériaux, commande et asservissement, développement durable et normes, physique-chimie et mathématiques.
+- La STI2D passe de 4 à 20 chapitres (400 questions). Une fiche de cours par nouveau chapitre (js/cours-fiches-sti2d-complet.js).
+- Questions en français (`frSeul:true`), noms des chapitres traduits en 5 langues. Le test v13.89 ne vérifie l’ordre des niveaux que sur ses quatre chapitres d’origine.
+- Nouveau test v14.14.
+
+## Version 14.13 — ST2S complétée (1re et Tle)
+
+- 15 nouveaux chapitres de ST2S, 20 questions chacun (300 questions) : vocabulaire médical ; cellules, tissus et molécules ; techniques d’exploration ; grandes pathologies et prévention ; rein et équilibre hydrique ; système nerveux et hormones ; physique-chimie pour la santé (prévenir et sécuriser, analyser et diagnostiquer, choix autonomes et responsables) ; chimie de Tle (acides, bases, tampons ; molécules organiques et médicaments) ; STSS (méthodologie, déterminants et inégalités, institutions et acteurs, publics vulnérables).
+- Une fiche de cours par chapitre (js/cours-fiches-st2s-complet.js).
+- Questions en français ; noms des chapitres traduits en 5 langues. Les chapitres portent `frSeul:true`, et le test v10.17 (traductions ST2S) ne vérifie plus que les chapitres traduits : changement de portée documenté ici.
+- Nouveau test v14.13.
+
+## Version 14.12 — médecine et infirmier de pointe, cinquième lot
+
+- Médecine clinique (domaine « Recherche et médecine de pointe ») : 6 nouveaux chapitres de 20 questions (120) : ophtalmologie (implant rétinien PRIMA, anti-VEGF, thérapie génique RPE65, myopie de l’enfant, glaucome), ORL et audition (thérapie génique OTOF, implant cochléaire de Djourno et Eyriès, audition et démence, HPV), psychiatrie (Cobenfy, chlorpromazine, lithium, clozapine, intervention précoce, TCC et EMDR), endocrinologie (insuline, insuline hebdomadaire, obésité, thyroïde, surrénales, hypophyse), chirurgie (éther, cœlioscopie de Mouret, chirurgie fœtale, chirurgie éveillée, RAAC), médecine d’urgence et de catastrophe (SAMU, régulation, gestes qui sauvent, triage, ORSAN, ECPR).
+- Études d’infirmier : 2 nouveaux chapitres (40 questions) : bloc opératoire et anesthésie (consultation préanesthésique, ASA, SSPI, Aldrete, hypothermie, NVPO, IADE et IBODE) ; éthique et droits des patients (loi de 2002, consentement, personne de confiance, secret, Beauchamp et Childress, ONIAM, CDU).
+- 8 fiches de cours (js/cours-fiches-pointe-5.js) ; noms des chapitres en 6 langues ; contenu éducatif, sans posologie.
+- Test v14.12 ; comptages : médecine clinique 61 chapitres et 1 280 questions, infirmier 32 chapitres.
+
 ## Version 14.11 — médecine et infirmier de pointe, quatrième lot
 
 - Médecine clinique (domaine « Recherche et médecine de pointe ») : 6 nouveaux chapitres de 20 questions (120) : pneumologie (NELSON, biothérapies de l’asthme et de la BPCO, sotatercept, fibrose, radon), gastro-entérologie et hépatologie (microbiote fécal, MICI et anti-IL-23, hépatite delta, cancers colorectaux du sujet jeune), immunologie et dermatologie (CAR-T dans le lupus à Erlangen, dupilumab, psoriasis, mélanome, JAK), maladies rares et génétique (lonafarnib, vutrisiran, Duchenne, séquençage néonatal, filières), néphrologie et urologie (Kolff, CKD-EPI 2021, gliflozines, Berger, polykystose), santé environnementale (canicule 2003, particules fines, chlordécone, PFAS, perturbateurs endocriniens, zoonoses).

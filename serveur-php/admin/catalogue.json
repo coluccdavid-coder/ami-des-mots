@@ -5720,6 +5720,120 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "st2s-bph-vocab",
+    "BPH 1re : vocabulaire médical (racines, préfixes, suffixes)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-bph-cellule",
+    "BPH 1re : cellules, tissus et molécules du vivant",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "st2s-bph-explo",
+    "BPH 1re : techniques d’exploration et de diagnostic",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-bph-patho",
+    "BPH 1re : grandes pathologies et prévention",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-cbph-rein",
+    "CBPH Tle : rein, appareil urinaire et équilibre hydrique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-cbph-nerf",
+    "CBPH Tle : système nerveux, hormones et régulations",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-pcs-securite",
+    "PCS 1re : prévenir et sécuriser (sons, rayonnements, électricité, chimie)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-pcs-diagnostic",
+    "PCS 1re : analyser et diagnostiquer (ondes, imagerie, signaux, dosages)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-pcs-choix",
+    "PCS 1re : faire des choix autonomes et responsables (énergie, aliments, environnement)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-chimie-acidobase",
+    "CBPH Tle (chimie) : acides, bases, pH et solutions tampons",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-chimie-orga",
+    "CBPH Tle (chimie) : molécules organiques, médicaments et biomolécules",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-stss-methodo",
+    "STSS : méthodologie — démarche d’étude, enquête et statistiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-stss-inegalites",
+    "STSS 1re : déterminants de santé et inégalités sociales",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-stss-acteurs",
+    "STSS : institutions, acteurs et professionnels du sanitaire et social",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "st2s-stss-publics",
+    "STSS Tle : publics vulnérables — handicap, dépendance, précarité, enfance",
+    [
+     "Tle"
+    ]
    ]
   ],
   "stmg": [
@@ -5805,6 +5919,121 @@
    [
     "sti2d-specifiques-tle",
     "2I2D Tle : les quatre enseignements spécifiques (AC, EE, ITEC, SIN)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-design-1re",
+    "IT 1re : design, créativité, SysML et prototypage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-materiaux-1re",
+    "I2D 1re : matériaux — familles, propriétés et choix",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-energie-1re",
+    "I2D 1re : énergie — formes, chaînes de puissance et rendements",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-elec-1re",
+    "I2D 1re : électricité et électronique — lois, composants, protection",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-info-1re",
+    "I2D 1re : information — codage, capteurs et réseaux",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-meca-1re",
+    "I2D 1re : mécanique — liaisons, transmissions et efforts",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d-prog-1re",
+    "IT et I2D 1re : algorithmique et programmation (Python, Arduino)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-pcm-1re",
+    "Physique-chimie et maths 1re : matière, énergie, ondes, fonctions",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-ac-tle",
+    "2I2D Tle AC : architecture et construction — structure, confort, énergie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-ee-tle",
+    "2I2D Tle EE : énergies et environnement — production, conversion, réseaux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-itec-tle",
+    "2I2D Tle ITEC : innovation technologique et éco-conception — conception, fabrication",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-sin-tle",
+    "2I2D Tle SIN : systèmes d’information et numérique — logique, réseaux, web, cybersécurité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-structures-tle",
+    "2I2D Tle : structures et résistance des matériaux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-asservissement-tle",
+    "2I2D Tle : commande, régulation et asservissement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-durable-tle",
+    "2I2D Tle : développement durable, normes et économie circulaire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d-pcm-tle",
+    "Physique-chimie et maths Tle : énergie, électricité, chimie, analyse",
     [
      "Tle"
     ]
@@ -10021,6 +10250,48 @@
     [
      "Sup"
     ]
+   ],
+   [
+    "pointe-ophtalmologie",
+    "Ophtalmologie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-orl-audition",
+    "ORL et audition",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-psychiatrie",
+    "Psychiatrie de pointe",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-endocrinologie",
+    "Endocrinologie : hormones, thyroïde, diabète",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-chirurgie",
+    "Chirurgie de pointe et grandes premières",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "pointe-urgences",
+    "Médecine d’urgence et de catastrophe",
+    [
+     "Sup"
+    ]
    ]
   ],
   "scientifique": [
@@ -10312,6 +10583,20 @@
    [
     "inf-pointe-addicto-handicap",
     "Addictologie, réduction des risques et handicap",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-bloc-anesthesie",
+    "Bloc opératoire et anesthésie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-pointe-ethique-droits",
+    "Éthique et droits des patients",
     [
      "Sup"
     ]

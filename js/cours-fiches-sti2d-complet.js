@@ -1,0 +1,198 @@
+// Ami des mots — v14.14 : fiches de cours des seize chapitres STI2D ajoutés (js/mat-sti2d-complet.js, js/mat-sti2d-complet-2.js).
+(function(){
+  'use strict';
+  const C = window.AMI_COURS; if(!C || !C.ajouter) return;
+  const s = (id, titre, essentiel, enonce, etapes, methode, pieges, vanne) => C.ajouter('sti2d/' + id, { titre, essentiel, exemple:{ enonce, etapes }, methode, pieges, vanne });
+
+  s('sti2d-design-1re', 'Design, créativité, SysML et prototypage',
+    ['Démarche de projet : besoin, recherche de solutions, conception, prototype, validation, avec des revues de projet.',
+     'Créativité : croquis, carte mentale, remue-méninges, design thinking centré sur l’utilisateur (persona).',
+     'SysML : diagrammes des exigences, de cas d’utilisation, de blocs, d’états et de séquence.',
+     'CAO : esquisse contrainte, volume, assemblage, nomenclature ; prototypage additif (impression 3D) ou soustractif (découpe, fraisage).',
+     'Choix argumenté par matrice de décision ; protection de l’innovation (brevet, dessin et modèle, marque).'],
+    'Choisir entre trois solutions pour un support de téléphone.',
+    ['Lister les critères du cahier des charges (stabilité, coût, masse, esthétique).', 'Pondérer chaque critère.', 'Noter chaque solution et calculer la note pondérée.', 'Prototyper la meilleure solution puis la tester.'],
+    ['Partir du besoin, pas de la solution.', 'Justifier chaque choix par un critère.', 'Comparer performances attendues, simulées et mesurées.'],
+    ['Choisir la solution la plus jolie sans critère.', 'Confondre diagramme de blocs et diagramme d’états.', 'Oublier les fonctions contraintes.'],
+    'Plumo a fait un brainstorming tout seul : il a eu une idée, l’a jugée géniale, et a clos la réunion. 💡');
+
+  s('sti2d-materiaux-1re', 'Matériaux : familles, propriétés et choix',
+    ['Familles : métaux et alliages, polymères, céramiques et verres, composites, matériaux naturels et biosourcés.',
+     'Propriétés : masse volumique (ρ = m / V), module d’Young (rigidité), limite élastique, ductilité, conductivités électrique et thermique.',
+     'Essai de traction : domaine élastique (loi de Hooke), domaine plastique, rupture.',
+     'Mise en forme : fonderie, usinage, injection, impression 3D, pliage, soudage.',
+     'Critères environnementaux : énergie grise, recyclabilité, part biosourcée.'],
+    'Choisir un matériau pour un cadre de vélo léger et rigide.',
+    ['Identifier les critères : rigidité, masse, coût, recyclage.', 'Comparer acier, aluminium, titane et composite carbone.', 'Calculer les masses pour un même volume ou une même rigidité.', 'Argumenter le choix en citant les compromis.'],
+    ['Lister les propriétés exigées.', 'Comparer avec une base de données ou un graphique.', 'Vérifier mise en forme, coût et fin de vie.'],
+    ['Confondre rigidité et résistance.', 'Oublier l’énergie grise.', 'Confondre thermoplastique et thermodurcissable.'],
+    'Plumo est un matériau composite : une couche de sommeil, une couche de goûter, le tout très résistant aux devoirs. 🛌');
+
+  s('sti2d-energie-1re', 'Énergie : formes, chaînes de puissance et rendements',
+    ['Chaîne de puissance : alimenter, distribuer, convertir, transmettre ; chaîne d’information : acquérir, traiter, communiquer.',
+     'E = P × t ; puissances : électrique P = U × I, mécanique P = C × ω ou P = F × v.',
+     'Rendement η = P utile / P absorbée ; les rendements en série se multiplient.',
+     'Stockage : batterie (Wh = V × Ah), barrage, volant d’inertie, ballon d’eau chaude.',
+     'Bilan : énergie absorbée = utile + pertes ; diagramme de Sankey.'],
+    'Un moteur (η = 0,85) entraîne un réducteur (η = 0,9). Le moteur absorbe 500 W. Quelle puissance en sortie ?',
+    ['Rendement global : 0,85 × 0,9 = 0,765.', 'P sortie = 0,765 × 500.', 'P sortie ≈ 383 W.', 'Les pertes valent environ 117 W, surtout dissipés en chaleur.'],
+    ['Identifier les blocs de la chaîne.', 'Écrire les formules avec unités.', 'Vérifier que le rendement reste inférieur à 1.'],
+    ['Additionner les rendements.', 'Oublier de convertir tr/min en rad/s.', 'Confondre puissance (W) et énergie (J, Wh).'],
+    'Plumo a un rendement de 100 % : il ne produit rien, mais il ne perd rien non plus. ⚖️');
+
+  s('sti2d-elec-1re', 'Électricité et électronique : lois, composants, protection',
+    ['Loi d’Ohm U = R × I ; loi des nœuds ; loi des mailles.',
+     'Résistances : en série elles s’additionnent ; en dérivation 1/Req = 1/R1 + 1/R2.',
+     'Puissance P = U × I ; effet Joule P = R × I².',
+     'Composants : diode et LED (avec résistance de limitation), condensateur, transistor en commutation, commande MLI.',
+     'Protection : fusible, disjoncteur, différentiel 30 mA, prise de terre ; réseau 230 V, 50 Hz.'],
+    'Calculer la résistance pour une LED (2 V, 20 mA) alimentée en 5 V.',
+    ['Tension aux bornes de la résistance : 5 − 2 = 3 V.', 'R = U / I = 3 / 0,02.', 'R = 150 Ω.', 'Choisir la valeur normalisée la plus proche au-dessus.'],
+    ['Faire un schéma avec les sens des tensions et courants.', 'Appliquer les lois une par une.', 'Vérifier les unités et les calibres de mesure.'],
+    ['Brancher un ampèremètre en dérivation.', 'Oublier la résistance série d’une LED.', 'Mesurer une résistance sur un circuit alimenté.'],
+    'Plumo a une résistance infinie… aux réveils du matin. Le courant ne passe pas avant 10 heures. ⏰');
+
+  s('sti2d-info-1re', 'Information : codage, capteurs et réseaux',
+    ['Binaire, hexadécimal ; n bits codent 2ⁿ valeurs ; un octet = 8 bits.',
+     'Signal analogique et numérique ; conversion analogique-numérique (résolution, échantillonnage, Shannon).',
+     'Capteurs : TOR, analogiques, numériques ; sensibilité, étendue de mesure.',
+     'Réseaux : adresse IP et masque, adresse MAC, commutateur, routeur, modèle en couches.',
+     'Objets connectés : Bluetooth, Wi-Fi, LoRaWAN, MQTT ; chiffrement et cybersécurité.'],
+    'Un CAN 10 bits sur 0-5 V lit la valeur 512. Quelle est la tension ?',
+    ['Nombre de valeurs : 2¹⁰ = 1 024.', 'Résolution : 5 / 1 024 ≈ 4,9 mV.', 'Tension ≈ 512 × 5 / 1 024.', 'Résultat : environ 2,5 V.'],
+    ['Identifier la nature du signal.', 'Calculer la résolution.', 'Situer l’information dans la chaîne acquérir-traiter-communiquer.'],
+    ['Confondre bits et valeurs.', 'Confondre routeur et commutateur.', 'Oublier la sécurité des objets connectés.'],
+    'Plumo code tout en binaire : 1 quand il a faim, 1 quand il a sommeil. Le 0 n’a pas encore été observé. 🔢');
+
+  s('sti2d-meca-1re', 'Mécanique : liaisons, transmissions et efforts',
+    ['Un solide libre a 6 degrés de liberté ; les liaisons en suppriment (pivot, glissière, hélicoïdale, rotule, encastrement).',
+     'Schéma cinématique à partir des classes d’équivalence.',
+     'Transmissions : engrenages (r = Z menante / Z menée), poulies-courroie, vis-écrou, bielle-manivelle.',
+     'La puissance se conserve au rendement près : si la vitesse baisse, le couple augmente.',
+     'Statique (ΣF = 0, ΣM = 0) et dynamique (ΣF = m × a) ; moment M = F × d.'],
+    'Un moteur à 3 000 tr/min entraîne un pignon de 15 dents qui engrène sur une roue de 45 dents. Vitesse de la roue ?',
+    ['r = 15 / 45 = 1/3.', 'N roue = 3 000 × 1/3.', 'N roue = 1 000 tr/min.', 'Le couple est multiplié par 3 (au rendement près).'],
+    ['Repérer les classes d’équivalence.', 'Identifier chaque liaison et ses mouvements.', 'Calculer vitesses et couples à chaque étage.'],
+    ['Inverser le rapport de réduction.', 'Oublier que le couple augmente quand la vitesse baisse.', 'Confondre force et moment.'],
+    'Plumo est une liaison encastrement avec son canapé : zéro degré de liberté le dimanche. 🛋️');
+
+  s('sti2d-prog-1re', 'Algorithmique et programmation (Python, Arduino)',
+    ['Algorithme : suite finie d’instructions ; algorigramme (losange = décision).',
+     'Variables, conditions (si… alors… sinon), boucles for et while, fonctions.',
+     'Arduino : setup() une fois, loop() en boucle ; digitalWrite, digitalRead, analogRead (0-1 023).',
+     'Python : affectation « = », comparaison « == », listes indexées à partir de 0.',
+     'Tester par petits morceaux, commenter, déboguer.'],
+    'Allumer un ventilateur si la température dépasse 25 °C.',
+    ['Lire le capteur avec analogRead.', 'Convertir la valeur en degrés.', 'Si température > 25, mettre la sortie du ventilateur à l’état haut, sinon à l’état bas.', 'Répéter dans loop() et tester avec plusieurs températures.'],
+    ['Écrire l’algorithme avant le code.', 'Choisir le bon type de boucle.', 'Tester des cas dont on connaît le résultat.'],
+    ['Confondre « = » et « == ».', 'Créer une boucle infinie sans le vouloir.', 'Oublier de convertir la valeur brute du capteur.'],
+    'Plumo a écrit sa première boucle while : tant que le goûter n’est pas fini, continuer. Le programme tourne encore. 🍪');
+
+  s('sti2d-pcm-1re', 'Physique-chimie et maths 1re : matière, énergie, ondes, fonctions',
+    ['Mole et masse molaire : n = m / M ; combustion complète : CO₂ + H₂O ; pouvoir calorifique.',
+     'Hydrogène : électrolyse et pile à combustible.',
+     'Ondes : λ = c / f ; lumière à 3 × 10⁸ m/s ; décibels ; fibre optique (réflexion totale).',
+     'Pression p = F / S ; transferts thermiques ; Q = m × c × Δθ ; résistance thermique.',
+     'Maths : dérivée (vitesse), exponentielle (décharge), complexes, logarithme (décibels).'],
+    'Quelle énergie faut-il pour chauffer 200 L d’eau de 15 °C à 55 °C ?',
+    ['Masse : 200 kg.', 'Δθ = 40 °C.', 'Q = 200 × 4 180 × 40 = 33 440 000 J.', 'Soit environ 9,3 kWh.'],
+    ['Écrire la relation littérale.', 'Convertir dans les unités du SI.', 'Contrôler l’ordre de grandeur.'],
+    ['Additionner des décibels.', 'Oublier la conversion L → kg pour l’eau.', 'Confondre période et fréquence.'],
+    'Plumo a mesuré son niveau sonore au réveil : 0 dB. Puis il a vu le petit-déjeuner : 90 dB. 🔊');
+
+  s('sti2d-ac-tle', 'AC : architecture et construction',
+    ['Structure : fondations, murs ou poteaux, poutres, planchers ; descente de charges.',
+     'Béton renforcé d’acier : le béton travaille en compression, l’acier en traction.',
+     'Thermique : coefficient U, ponts thermiques, ventilation double flux, confort d’été.',
+     'Réglementation : RE2020 (énergie, carbone, confort d’été), accessibilité, permis de construire, DPE.',
+     'Outils : maquette BIM, plan de masse, étude de sol, matériaux biosourcés.'],
+    'Réduire l’impact carbone d’une maison neuve.',
+    ['Choisir une structure bois et des isolants biosourcés.', 'Soigner l’isolation et supprimer les ponts thermiques.', 'Installer une pompe à chaleur et une ventilation double flux.', 'Vérifier les indicateurs de la RE2020.'],
+    ['Partir du programme et du site.', 'Vérifier structure, confort et énergie.', 'Évaluer l’impact sur le cycle de vie.'],
+    ['Oublier les charges d’exploitation.', 'Confondre gros œuvre et second œuvre.', 'Négliger le confort d’été.'],
+    'Plumo a construit une maison passive : il y est très passif. 🏠');
+
+  s('sti2d-ee-tle', 'EE : énergies et environnement',
+    ['Production : nucléaire, hydraulique, éolien (puissance ∝ v³), photovoltaïque (Wc), géothermie.',
+     'Conversion : transformateur, onduleur (continu → alternatif), redresseur, hacheur.',
+     'Transport sous haute tension pour limiter les pertes Joule.',
+     'Pompe à chaleur : COP = chaleur fournie / électricité consommée.',
+     'Réseau : intermittence, stockage (STEP, batteries), effacement, compteurs communicants, contenu carbone.'],
+    'Comparer un radiateur électrique et une pompe à chaleur (COP 3,5) pour 7 000 kWh de chaleur.',
+    ['Radiateur : 7 000 kWh électriques.', 'Pompe à chaleur : 7 000 / 3,5 = 2 000 kWh.', 'Économie : 5 000 kWh.', 'Prendre en compte le coût d’installation et le contenu carbone.'],
+    ['Tracer la chaîne d’énergie.', 'Calculer rendements ou COP.', 'Comparer les impacts environnementaux.'],
+    ['Croire qu’un COP supérieur à 1 viole la conservation de l’énergie.', 'Confondre onduleur et redresseur.', 'Oublier l’intermittence.'],
+    'Plumo fonctionne à l’énergie solaire : il ne se lève que quand le soleil est déjà haut. ☀️');
+
+  s('sti2d-itec-tle', 'ITEC : innovation technologique et éco-conception',
+    ['Cotation fonctionnelle, tolérances, ajustements avec jeu ou serrés, chaînes de cotes.',
+     'Procédés : injection, tournage, fraisage, soudage, impression 3D ; CAO, FAO, commande numérique.',
+     'Simulation par éléments finis, coefficient de sécurité, optimisation topologique.',
+     'Éco-conception : économie circulaire, réparabilité, démontage, matériaux limités et marqués.',
+     'Maintenance préventive et prédictive ; jumeau numérique.'],
+    'Rendre un petit appareil plus facile à réparer.',
+    ['Remplacer les collages par des vis standard.', 'Rendre la batterie accessible.', 'Limiter le nombre de matériaux.', 'Fournir notice et pièces détachées.'],
+    ['Relier fonction, forme, matériau et procédé.', 'Vérifier la tenue mécanique par simulation.', 'Évaluer le cycle de vie.'],
+    ['Choisir un procédé de grande série pour trois pièces.', 'Oublier les tolérances.', 'Négliger la fin de vie.'],
+    'Plumo a un indice de réparabilité de 10 sur 10 : un goûter suffit à le remettre en état. 🔧');
+
+  s('sti2d-sin-tle', 'SIN : systèmes d’information et numérique',
+    ['Logique combinatoire (ET, OU, NON) et séquentielle (mémoire, états).',
+     'Réseaux : client-serveur, HTTP et HTTPS, requêtes GET et POST, adresse MAC, trames.',
+     'Données : JSON, bases de données et SQL, cloud.',
+     'Traitement du signal : filtres passe-bas et passe-haut.',
+     'Cybersécurité (pare-feu, double authentification) et sobriété numérique.'],
+    'Concevoir une station météo connectée.',
+    ['Acquérir température et humidité avec des capteurs.', 'Traiter et formater les mesures en JSON.', 'Envoyer les données en HTTPS vers un serveur.', 'Afficher un tableau de bord sécurisé.'],
+    ['Décrire la chaîne d’information complète.', 'Choisir protocoles et formats.', 'Prévoir la sécurité dès la conception.'],
+    ['Confondre adresse IP et adresse MAC.', 'Envoyer des données sensibles sans chiffrement.', 'Oublier l’impact énergétique du numérique.'],
+    'Plumo a activé la double authentification sur son goûter : il faut le mot de passe et un câlin. 🔐');
+
+  s('sti2d-structures-tle', 'Structures et résistance des matériaux',
+    ['Contrainte σ = N / S (en MPa) ; allongement relatif ε = ΔL / L ; loi de Hooke σ = E × ε.',
+     'Sollicitations : traction, compression, cisaillement, torsion, flexion.',
+     'Flexion : contraintes maximales loin de l’axe neutre ; profilés en I ; flèche limitée.',
+     'Flambement des éléments élancés comprimés ; fatigue sous efforts répétés.',
+     'Dimensionnement : σ ≤ Re / s (coefficient de sécurité).'],
+    'Une barre d’acier (Re = 240 MPa, s = 2) supporte 30 000 N. Quelle section minimale ?',
+    ['σ admissible = 240 / 2 = 120 MPa.', 'S = N / σ = 30 000 / 120.', 'S = 250 mm².', 'Choisir une section normalisée au moins égale.'],
+    ['Identifier la sollicitation.', 'Calculer la contrainte et la comparer à l’admissible.', 'Contrôler l’ordre de grandeur.'],
+    ['Oublier de convertir les unités (N/mm² = MPa).', 'Négliger le flambement.', 'Confondre contrainte et effort.'],
+    'Plumo résiste à toutes les sollicitations, sauf à celle de ranger sa chambre : rupture immédiate. 🏗️');
+
+  s('sti2d-asservissement-tle', 'Commande, régulation et asservissement',
+    ['Boucle ouverte et boucle fermée (consigne, mesure, écart, correcteur, actionneur, capteur).',
+     'Performances : précision (erreur statique), rapidité (temps de réponse à 5 %), stabilité (dépassement).',
+     'Correcteur PID : proportionnel, intégral (annule l’erreur statique), dérivé (anticipe).',
+     'Régulation (consigne constante, perturbations) et suivi de consigne.',
+     'Exemples : thermostat, régulateur de vitesse, drone, robot suiveur de ligne.'],
+    'Analyser la réponse d’un chauffage à une consigne de 20 °C.',
+    ['Mesurer la valeur finale atteinte et l’erreur statique.', 'Relever le dépassement maximal.', 'Mesurer le temps de réponse à 5 %.', 'Ajuster le correcteur et comparer.'],
+    ['Dessiner le schéma-bloc.', 'Identifier consigne, perturbations et mesure.', 'Évaluer les trois performances.'],
+    ['Croire qu’un gain toujours plus fort est meilleur.', 'Oublier le capteur dans la boucle.', 'Confondre régulation et suivi de consigne.'],
+    'Plumo est asservi au goûter : écart nul à 16 heures, sinon correction immédiate. 🍪');
+
+  s('sti2d-durable-tle', 'Développement durable, normes et économie circulaire',
+    ['Trois piliers : environnemental, social, économique ; rapport Brundtland (1987).',
+     'Analyse du cycle de vie, transfert d’impact, analyse multicritère.',
+     'Réglementation : marquage CE, DEEE et REP, loi AGEC (2020), indice de réparabilité, étiquette énergie, normes ISO.',
+     'Efficacité et sobriété énergétiques ; durée d’usage ; reconditionné.',
+     'Métaux critiques (lithium, cobalt, terres rares) et recyclage.'],
+    'Comparer deux téléphones pour leur impact environnemental.',
+    ['Rassembler les données d’ACV de fabrication et d’usage.', 'Comparer indice de réparabilité et durée de mise à jour.', 'Considérer l’option reconditionnée.', 'Conclure en rapportant l’impact à la durée d’usage.'],
+    ['Considérer tout le cycle de vie.', 'Comparer avec plusieurs indicateurs.', 'Repérer les transferts d’impact.'],
+    ['Ne regarder que la consommation électrique.', 'Confondre efficacité et sobriété.', 'Jeter un appareil électrique avec les ordures ménagères.'],
+    'Plumo pratique la sobriété : il économise ses efforts depuis des années. 🌱');
+
+  s('sti2d-pcm-tle', 'Physique-chimie et maths Tle : énergie, électricité, chimie, analyse',
+    ['Énergie cinétique ½ m v², potentielle m g h, conservation de l’énergie mécanique.',
+     'Régime sinusoïdal : impédance, puissance active P = U I cos φ, période et fréquence.',
+     'Oxydoréduction : piles, batteries lithium-ion, corrosion ; induction et force de Laplace.',
+     'Maths : dérivées, intégrales (énergie = aire sous la puissance), ln et exponentielle, complexes.',
+     'Mesure : écart type, incertitude, expression d’un résultat avec unité.'],
+    'Une voiture de 1 200 kg passe de 0 à 25 m/s. Quelle énergie cinétique acquiert-elle ?',
+    ['Ec = ½ × 1 200 × 25².', 'Ec = 600 × 625.', 'Ec = 375 000 J.', 'Soit environ 0,1 kWh (hors pertes).'],
+    ['Écrire la formule et les unités.', 'Calculer avec soin les puissances.', 'Comparer à un ordre de grandeur connu.'],
+    ['Oublier le carré de la vitesse.', 'Oublier le facteur cos φ.', 'Donner un résultat sans incertitude ni unité.'],
+    'Plumo a une énergie potentielle énorme. L’énergie cinétique, en revanche, reste à démontrer. 🦉');
+})();
