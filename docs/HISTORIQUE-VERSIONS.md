@@ -5,6 +5,30 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.21 — nouveau métier : prototypiste en aéronautique, de la 3e à l'après-bac
+
+- Nouvelle matière « Prototypiste en aéronautique » : 10 chapitres, 200 questions expliquées, une fiche de cours par chapitre.
+- Dès la 3e : découvrir le métier (qualités, BIA, stage, bacs pro, BTS CPRP, BUT GMP, CQPM, alternance) et comment vole un avion.
+- Au lycée : lire les plans (cotes, tolérances, GPS, CAO et FAO), métrologie et contrôle non destructif, prototypes et essais.
+- Après le bac : matériaux aéronautiques, usinage et fabrication additive, composites, assemblage et ajustage, qualité et sécurité (EN 9100, traçabilité, FOD).
+- Cartes dans « Plus loin que le programme » (de la 3e à l'après-bac) et dans « Après le bac » ; noms traduits en 6 langues (questions en français). Test v14.21.
+
+## Version 14.20 — STD2A et STHR créées, atlas 3D plus net et plus vivant
+
+- Nouvelle matière STD2A (design et arts appliqués) : 13 chapitres et 260 questions expliquées. En 1re : culture design, dessin et perspective, couleur, typographie et identité visuelle, matériaux et éco-conception, outils et langages numériques, physique-chimie. En Tle : analyse et méthodes, démarche de projet, design d'espace, produit et service, mode, textile et métiers d'art, design graphique. Une fiche de cours par chapitre.
+- Nouvelle matière STHR (hôtellerie et restauration) : 12 chapitres et 240 questions expliquées. En 1re : économie-gestion hôtelière, techniques culinaires, service et bar, hébergement, ESAE, hygiène et HACCP. En Tle : coûts et rentabilité, mercatique, ressources humaines et droit, gastronomie, boissons et consommation responsable, nutrition et restauration durable. Une fiche de cours par chapitre.
+- Cartes STD2A et STHR dans les spécialités du lycée, noms traduits en 6 langues (questions en français).
+- Atlas 3D : anticrénelage SMAA en haute qualité, air visible dans la trachée et les bronches au rythme de la respiration, cœur qui s'illumine à chaque contraction, poumons qui se colorent à l'inspiration, impulsions de flux plus lumineuses.
+- Tests v14.20, v14.20.1, v14.20.2.
+
+## Version 14.19 — atlas 3D : corps vivant et rendu proche de la 4K
+
+- Nouvel onglet « 🫁 Corps vivant » : les poumons se gonflent et le diaphragme descend à l'inspiration, le cœur bat (contraction des oreillettes, systole, diastole affichées en direct), le sang circule au rythme cardiaque (artères en rouge, veines en bleu).
+- Options : influx nerveux (impulsions partant de la moelle), digestion (vagues de péristaltisme), ralenti ×0,3 ; rythmes Sommeil, Repos, Marche, Effort intense (fréquences cardiaque et respiratoire).
+- Rendu « Ultra, proche de la 4K » : résolution interne de 3840 px de large, ombres 4096 px.
+- Bouton « 📷 Enregistrer une image 4K » : image PNG de 3840 × 2160 avec le fond de l'atlas.
+- Animation pédagogique simplifiée, amplitudes exagérées, signalée comme telle. Test v14.19.
+
 ## Version 14.18 — atlas 3D lisible sur téléphone
 
 - Sur petit écran, le panneau devient une barre compacte : onglets et listes défilent à l'horizontale, les options (systèmes, transparence, outils, crédits) se replient derrière « ⚙️ Options et systèmes ».

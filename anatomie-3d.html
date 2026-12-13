@@ -75,7 +75,7 @@ input[type=range]{width:100%}
   <button class="btn" id="options" aria-expanded="false">⚙️ Options et systèmes</button>
   <div class="onglets">
     <button data-mode="explorer" class="actif">Explorer</button><button data-mode="atelier">🔬 Sortir un organe</button><button data-mode="organes">Organes</button><button data-mode="chapitres">Chapitres</button><button data-mode="maladies">Maladies</button><button data-mode="quiz">Quiz</button>
-    <button data-mode="perfuser">Perfuser</button><button data-mode="pouls">Pouls</button><button data-mode="coeur">Cœur</button><button data-mode="injection">Injection</button><button data-mode="gestes">Gestes</button>
+    <button data-mode="perfuser">Perfuser</button><button data-mode="pouls">Pouls</button><button data-mode="coeur">Cœur</button><button data-mode="vivant">🫁 Corps vivant</button><button data-mode="injection">Injection</button><button data-mode="gestes">Gestes</button>
   </div>
   <div id="texte-mode" class="note" style="margin-top:8px"></div>
   <div id="legende"></div>
@@ -93,6 +93,16 @@ input[type=range]{width:100%}
   <div id="bloc-gestes" style="display:none;margin-top:8px"><button class="btn" data-g="catheter">💉 Pose de cathéter au pli du coude</button><button class="btn" data-g="im">💉 Injection IM dans le deltoïde</button><button class="btn" data-g="vl">💉 Injection IM, vaste latéral</button></div>
   <div id="bloc-quiz" style="display:none"><div id="quiz-q"></div><div id="quiz-r"></div><div><button class="btn" id="quiz-suiv">Question suivante</button> <span id="quiz-score" class="note"></span></div></div>
   <div id="bloc-coeur" style="display:none;margin-top:6px"><button class="btn" id="bat">⏸ Arrêter le battement</button> <button class="btn" id="coro">Artères coronaires</button></div>
+  <div id="bloc-vivant" style="display:none;margin-top:6px">
+    <div style="display:flex;gap:6px;align-items:center"><span class="note">Rythme</span><select id="viv-rythme" style="flex:1;padding:5px;border-radius:8px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"><option value="55|12">Sommeil</option><option value="70|15" selected>Repos</option><option value="100|20">Marche</option><option value="140|30">Effort intense</option></select></div>
+    <div id="viv-etat" class="note" style="margin:6px 0;font-variant-numeric:tabular-nums"></div>
+    <label class="sys"><input type="checkbox" id="viv-resp" checked> 🫁 Respiration (poumons, diaphragme)</label>
+    <label class="sys"><input type="checkbox" id="viv-bat" checked> 🫀 Battements du cœur</label>
+    <label class="sys"><input type="checkbox" id="viv-sang" checked> 🩸 Flux sanguin</label>
+    <label class="sys"><input type="checkbox" id="viv-nerf"> ⚡ Influx nerveux</label>
+    <label class="sys"><input type="checkbox" id="viv-dig"> 🍽️ Digestion (péristaltisme)</label>
+    <label class="sys"><input type="checkbox" id="viv-lent"> 🐢 Ralenti (×0,3)</label>
+  </div>
   <div class="avert" id="avert" style="display:none"></div>
 <div class="opt">
   <h2>Systèmes</h2><div id="systemes"></div>
@@ -104,6 +114,8 @@ input[type=range]{width:100%}
   <input type="range" id="coupe-pos" min="0" max="1000" value="500" disabled>
   <h2>Vue</h2><button class="btn" id="face">Face</button> <button class="btn" id="dos">Dos</button> <button class="btn" id="profil">Profil</button> <button class="btn" id="reinit">Recentrer</button>
   <label class="sys" style="margin-top:6px"><input type="checkbox" id="hq" checked> Rendu haute qualité (ombres de contact)</label>
+  <label class="sys"><input type="checkbox" id="ultra"> Ultra, proche de la 4K (ordinateur puissant)</label>
+  <button class="btn" id="capture" style="margin-top:4px">📷 Enregistrer une image 4K</button>
   <p class="note">Glisser pour tourner, molette ou pincer pour zoomer, clic droit (ou deux doigts) pour déplacer. Touche une structure ou un repère pour l’explication.</p>
   <div id="credits" class="note">Atlas réservé aux parties Médecine et Infirmier d’Ami des mots. Modèles : <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), d’après BodyParts3D (DBCLS, CC BY-SA 2.1 JP), adaptés (structures regroupées, simplifiés). Licence des modèles : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (texte et provenance : <a href="assets/anatomie/LICENSE.md" target="_blank">assets/anatomie/LICENSE.md</a>) ; elle s’applique aux modèles seulement, pas à l’application. Repères cliniques placés automatiquement et approximatifs. Démo pédagogique : ne remplace ni la formation, ni les protocoles, ni un professionnel de santé.</div>
 </div>

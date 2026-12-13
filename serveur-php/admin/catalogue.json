@@ -10872,6 +10872,282 @@
     ]
    ]
   ],
+  "std2a": [
+   [
+    "std2a-culture-1re",
+    "Design et métiers d’art 1re : histoire et culture du design",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-arts-1re",
+    "Design et métiers d’art 1re : dessin, perspective et composition",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-couleur-1re",
+    "Design et métiers d’art 1re : la couleur, de la lumière à l’impression",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-typo-1re",
+    "Design et métiers d’art 1re : typographie, graphisme et identité visuelle",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-materiaux-1re",
+    "Design et métiers d’art 1re : matériaux, procédés et éco-conception",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-numerique-1re",
+    "Outils et langages numériques 1re : images, web, 3D et fabrication",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-pc-1re",
+    "Physique-chimie STD2A 1re : lumière, couleur et matériaux",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-analyse-tle",
+    "Analyse et méthodes en design Tle : analyser, questionner, argumenter",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-demarche-tle",
+    "Conception et création Tle : la démarche de projet, de la demande au prototype",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-espace-tle",
+    "Conception et création Tle : design d’espace, architecture et scénographie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-produit-tle",
+    "Conception et création Tle : design de produit et de service, usages et durabilité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-mode-tle",
+    "Conception et création Tle : mode, textile et métiers d’art",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-graphisme-tle",
+    "Conception et création Tle : design graphique et communication visuelle",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "sthr": [
+   [
+    "sthr-egh-1re",
+    "Économie-gestion hôtelière 1re : entreprises, marchés et clientèles",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-cuisine-1re",
+    "STC-S 1re : techniques culinaires — tailles, fonds, sauces, cuissons",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-service-1re",
+    "STC-S 1re : service en salle, accueil, bar et boissons chaudes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-hebergement-1re",
+    "STC-S 1re : hébergement — réception, étages, indicateurs",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-esae-1re",
+    "ESAE 1re : nutriments, micro-organismes et environnement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-hygiene-1re",
+    "STC-S et ESAE 1re : hygiène, HACCP et sécurité au travail",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-gestion-tle",
+    "Économie-gestion hôtelière Tle : coûts, prix, rentabilité et pilotage",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-mercatique-tle",
+    "Économie-gestion hôtelière Tle : mercatique, distribution et e-réputation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-rh-tle",
+    "Économie-gestion hôtelière Tle : ressources humaines et droit du travail",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-gastronomie-tle",
+    "STC-S Tle : gastronomie, patrimoine et création culinaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-boissons-tle",
+    "STC-S Tle : boissons, sommellerie et consommation responsable",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-nutrition-tle",
+    "ESAE Tle : nutrition, régimes et restauration durable",
+    [
+     "Tle"
+    ]
+   ]
+  ],
+  "prototypiste-aero": [
+   [
+    "proto-decouverte",
+    "Découvrir le métier dès le collège : rôle, qualités, formations",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-vol",
+    "Comment vole un avion : forces, gouvernes, structure",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-plans",
+    "Lire les plans : cotes, tolérances, CAO et FAO",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-materiaux",
+    "Matériaux aéronautiques : aluminium, titane, composites",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-usinage",
+    "Usinage et fabrication additive",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-composites",
+    "Composites : drapage, cuisson, défauts et sécurité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-assemblage",
+    "Assemblage et ajustage : rivets, fixations, collage",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-metrologie",
+    "Métrologie et contrôle : mesurer, vérifier, détecter",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-qualite",
+    "Qualité et sécurité aéronautiques : EN 9100, traçabilité, FOD",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-essais",
+    "Prototypes et essais : de la maquette à la certification",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ]
+  ],
   "ingenieur": [
    [
     "ing-prepas",
