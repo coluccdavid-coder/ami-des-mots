@@ -14,7 +14,9 @@
 (function(){
   'use strict';
   // v14.17 : matières reliées à l’atlas anatomique 3D (anatomie-3d.html).
-  const ATLAS_3D = new Set(['medecine', 'medecine-clinique', 'infirmier']);
+  const ATLAS_3D = new Set(['medecine', 'medecine-clinique', 'infirmier', 'st2s']);
+  // v14.22 : en ST2S, le 🫀 n’apparaît que sur les chapitres du corps humain (BPH, CBPH, PCS liés aux organes), pas sur les chapitres sociaux.
+  const ATLAS_CHAP = { st2s:new Set(['st2s-bph-orga', 'st2s-bph-nutrition', 'st2s-bph-cardio', 'st2s-bph-respi', 'st2s-bph-vocab', 'st2s-bph-explo', 'st2s-bph-patho', 'st2s-milieu', 'st2s-immuno', 'st2s-repro', 'st2s-cbph-rein', 'st2s-cbph-nerf', 'st2s-chimie-acidobase', 'st2s-chimie-orga', 'st2s-pcs-securite', 'st2s-pcs-diagnostic', 'st2s-pcs-choix']) };
 
   // ── Réglages du produit ───────────────────────────────────────────
   const CONFIG = window.CONFIG_JEU = Object.assign({
@@ -4239,7 +4241,7 @@
     const ex = m.examens && m.examens[e.niveau];
     // v5.83 : la référence du programme officiel du niveau, avec le lien vers éduscol.
     const O = window.EPREUVES && EPREUVES.OFFICIEL, ref = O && ({ CM1:'cycle 3', CM2:'cycle 3', '6e':'cycle 3', '5e':'cycle 4', '4e':'cycle 4', '3e':'cycle 4', '2nde':'Lycée', '1re':'Lycée', 'Tle':'Lycée' })[e.niveau], pr = O && ref ? O.programmes.find(p => p[0].includes(ref)) || null : null;   // v13.26 : par titre (la liste s’est allongée)
-    const atlasChap = (mid, c) => ATLAS_3D.has(mid) ? '<button class="chap-lecon chap-atlas" data-a="atlas-3d" data-v="' + mid + '|' + c.id + '" title="' + esc(TXT('🫀 Voir en 3D')) + '" aria-label="' + esc(TXT('🫀 Voir en 3D')) + '">🫀</button>' : '';
+    const atlasChap = (mid, c) => ATLAS_3D.has(mid) && (!ATLAS_CHAP[mid] || ATLAS_CHAP[mid].has(c.id)) ? '<button class="chap-lecon chap-atlas" data-a="atlas-3d" data-v="' + mid + '|' + c.id + '" title="' + esc(TXT('🫀 Voir en 3D')) + '" aria-label="' + esc(TXT('🫀 Voir en 3D')) + '">🫀</button>' : '';
     poser(barre('matieres') + '<main class="coin-anglais coin-maths matiere-ecran"><h2>' + m.ic + ' ' + esc(M.nom(m)) + '</h2>' +
       (pr ? '<p class="petit ref-programme">📜 Programme officiel (' + esc(pr[0]) + ') : ' + esc(pr[2]) + ' · <a href="' + esc(pr[1]) + TXT('" target="_blank" rel="noopener">voir sur éduscol</a></p>') : '') +
       '<div class="onglets-niveaux" role="tablist">' + niveaux.map(n => { const vide = !M.chapitres(id, n).length;

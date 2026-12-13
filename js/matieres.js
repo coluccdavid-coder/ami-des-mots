@@ -22,7 +22,10 @@
   // de sa matière d'origine (ch.src) : 'svt/svt-p-mitose' reste valable dans la matière « svt-spe ».
   const cleQ = (m, ch) => (ch.src || m.id) + '/' + ch.id;
   const trad = (m, ch, i) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return t && i != null && t[i] ? t[i] : null; };
-  const banqueTraduite = (m, ch) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return !!(t && ch.banque && t.length === ch.banque.length); };
+  // v14.23 : un chapitre enrichi en français seulement garde ses traductions : ch.nTrad = nombre de premières questions traduites.
+  // Dans une autre langue, on tire alors seulement parmi ces questions-là (jamais de mélange avec les ajouts français).
+  const banqueTraduite = (m, ch) => { const d = D(); const t = d && d.q && d.q[cleQ(m, ch)]; return !!(t && ch.banque && (t.length === ch.banque.length || (ch.nTrad > 0 && t.length === ch.nTrad))); };
+  const limiteLangue = (tr, ch, pool) => tr && ch.nTrad > 0 && ch.banque && ch.nTrad < ch.banque.length ? (pool || ch.banque.map((_, i) => i)).filter(i => i < ch.nTrad) : pool;
   // v6.12 : un générateur peut savoir parler d'autres langues (ch.genLangues = ['en', 'es', …]).
   const genTraduit = ch => !!(ch.gen && ch.genLangues && ch.genLangues.includes(LANGUE()));
   // v13.1 : un chapitre dont le générateur parle la langue est « traduit » même si sa banque écrite ne l'est pas encore :
@@ -104,7 +107,7 @@
       // Dans une autre langue : seulement ce qui est traduit (générateur et/ou banque), sinon tout en français.
       const tr = traduit(m, ch), genOk = ch.gen && (!tr || genTraduit(ch)), bqOk = ch.banque && ch.banque.length && (!tr || banqueTraduite(m, ch));
       if(genOk && (!bqOk || r() < .6)) x = ch.gen(r, niveau, tr ? LANGUE() : 'fr');
-      else if(bqOk){ const pool = indicesNiveau(ch, niveau); if(pool && !pool.length) continue; idx = pool ? pool[Math.floor(r() * pool.length)] : Math.floor(r() * ch.banque.length); x = ch.banque[idx]; }
+      else if(bqOk){ const pool = limiteLangue(tr, ch, indicesNiveau(ch, niveau)); if(pool && !pool.length) continue; idx = pool ? pool[Math.floor(r() * pool.length)] : Math.floor(r() * ch.banque.length); x = ch.banque[idx]; }
       if(!x) continue;
       const q = enQuestion(m, ch, x, ton, r, idx); if(vus.has(q.enonce + '|' + q.bon) || !q.faux.length) continue;
       vus.add(q.enonce + '|' + q.bon); out.push(q);
@@ -139,7 +142,7 @@
       // v13.1 : une tranche de banque non traduite est remplacée par le générateur traduit du chapitre.
       const tr = traduit(m, ch), bqOk = ch.banque && ch.banque.length && (!tr || banqueTraduite(m, ch)), genOk = (!p.idx || (tr && !bqOk)) && ch.gen && (!tr || genTraduit(ch));
       if(genOk && (!bqOk || r() < .6)) x = ch.gen(r, niveau, tr ? LANGUE() : 'fr');
-      else if(bqOk){ const nv = indicesNiveau(ch, niveau), pool = (p.idx || ch.banque.map((_, i) => i)).filter(i => !nv || nv.includes(i)); if(!pool.length) continue; idx = pool[Math.floor(r() * pool.length)]; x = ch.banque[idx]; }
+      else if(bqOk){ const nv = indicesNiveau(ch, niveau), pool = limiteLangue(tr, ch, (p.idx || ch.banque.map((_, i) => i)).filter(i => !nv || nv.includes(i))); if(!pool.length) continue; idx = pool[Math.floor(r() * pool.length)]; x = ch.banque[idx]; }
       if(!x) continue;
       const q = enQuestion(m, ch, x, ton, r, idx); if(vus.has(q.enonce + '|' + q.bon) || !q.faux.length) continue;
       vus.add(q.enonce + '|' + q.bon); out.push(q);

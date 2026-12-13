@@ -10,6 +10,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
@@ -28,7 +29,7 @@ const base = n => n.replace(/-(left|right)$/,'').replace(/(of-)(left|right)-/,'$
 
 
 // ---------- shaders : micro-relief de surface et circulation sanguine ----------
-const U = { uTemps:{value:0}, uFlux:{value:0}, uCoeur:{value:new THREE.Vector3()}, uFluxT:{value:0}, uNerf:{value:0}, uMoelle:{value:new THREE.Vector3()}, uDigest:{value:0}, uAir:{value:0}, uAirT:{value:0} };
+const U = { uTemps:{value:0}, uFlux:{value:0}, uCoeur:{value:new THREE.Vector3()}, uFluxT:{value:0}, uNerf:{value:0}, uMoelle:{value:new THREE.Vector3()}, uDigest:{value:0}, uAir:{value:0}, uAirT:{value:0}, uTissu:{value:1} };
 const BRUIT = `
 float h3(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float bruit(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
@@ -38,13 +39,42 @@ function ameliorer(mat, o){
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vMonde;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vMonde = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    let f = 'varying vec3 vMonde;\nuniform float uTemps; uniform float uFlux; uniform vec3 uCoeur; uniform float uFluxT; uniform float uNerf; uniform vec3 uMoelle; uniform float uDigest; uniform float uAir; uniform float uAirT;\n' + BRUIT + '\n' + sh.fragmentShader;
+    let f = 'varying vec3 vMonde;\nuniform float uTemps; uniform float uFlux; uniform vec3 uCoeur; uniform float uFluxT; uniform float uNerf; uniform vec3 uMoelle; uniform float uDigest; uniform float uAir; uniform float uAirT; uniform float uTissu;\n' + BRUIT + '\n' + sh.fragmentShader;
     if(o.k){ f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       { vec3 q = vMonde * ${o.f.toFixed(1)}; q.y *= ${(o.sy||1).toFixed(3)};
         float hh = ${o.k.toFixed(5)} * (bruit(q) * 0.65 + bruit(q * 2.7) * 0.35);
         vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
         float det = dot(sx, r1) * faceDirection; vec3 g = sign(det) * (dFdx(hh) * r1 + dFdy(hh) * r2);
         normal = normalize(abs(det) * normal - g); }`); }
+    if(o.t){ const T = o.t;   // v14.24 : tissu vivant — vaisseaux, fibres, pores, sillons, en couleur ; brillance humide irrégulière
+      f = f.replace('#include <color_fragment>', `#include <color_fragment>
+      if(gl_FrontFacing && uTissu > 0.5){ vec3 q = vMonde * ${(o.f||300).toFixed(1)};
+        ${T==='organe' ? `float r1 = 1.0 - abs(bruit(q * 0.22) * 2.0 - 1.0), r2 = 1.0 - abs(bruit(q * 0.55 + 7.3) * 2.0 - 1.0);
+          float r3 = 1.0 - abs(bruit(q * 1.3 + 2.1) * 2.0 - 1.0);
+          float vx = max(max(smoothstep(0.90, 0.985, r1), smoothstep(0.925, 0.99, r2) * 0.75), smoothstep(0.95, 0.995, r3) * 0.45);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.42, 0.20, 0.32), vx * 0.9);
+          diffuseColor.rgb *= 0.93 + 0.14 * bruit(q * 0.08);` : ''}
+        ${T==='coeur' ? `float g1 = 1.0 - abs(bruit(q * 0.16) * 2.0 - 1.0), g2 = 1.0 - abs(bruit(q * 0.45 + 5.7) * 2.0 - 1.0);
+          float gras = smoothstep(0.66, 0.86, bruit(q * 0.09 + 1.7)) * smoothstep(-0.02, 0.06, vMonde.y - uCoeur.y); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.84, 0.68, 0.42), gras * 0.4);
+          float cor = max(smoothstep(0.975, 0.996, g1), smoothstep(0.965, 0.995, g2) * 0.7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.30, 0.05, 0.07), cor * 0.85);
+          diffuseColor.rgb *= 0.92 + 0.14 * bruit(q * 0.6);` : ''}
+        ${T==='poumon' ? `float lb = 1.0 - abs(bruit(q * 0.3) * 2.0 - 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.72, 0.55, 0.6), smoothstep(0.9, 0.99, lb) * 0.6);
+          diffuseColor.rgb *= 0.9 + 0.16 * bruit(q * 0.7); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.42, 0.36, 0.40), smoothstep(0.86, 0.97, bruit(q * 1.6 + 9.0)) * 0.3);` : ''}
+        ${T==='muscle' ? `vec3 qf = q; qf.y *= 0.08; float fib = bruit(qf * 1.6) * 0.6 + bruit(qf * 4.1) * 0.4;
+          diffuseColor.rgb *= 0.78 + 0.38 * fib;` : ''}
+        ${T==='os' ? `float po = smoothstep(0.70, 0.9, bruit(q * 0.9)) * 0.6 + smoothstep(0.75, 0.95, bruit(q * 2.2)) * 0.4; diffuseColor.rgb *= 1.0 - po * 0.22;
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.86, 0.76, 0.58), smoothstep(0.3, 0.8, bruit(q * 0.05)) * 0.6);` : ''}
+        ${T==='cerveau' ? `float su = 1.0 - abs(bruit(q * 0.35) * 2.0 - 1.0); diffuseColor.rgb *= 1.0 - smoothstep(0.80, 0.99, su) * 0.55; diffuseColor.rgb *= 0.9 + 0.12 * bruit(q * 0.9);
+          float vc = 1.0 - abs(bruit(q * 0.12 + 3.1) * 2.0 - 1.0); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.55, 0.12, 0.14), smoothstep(0.975, 0.997, vc) * 0.7);` : ''}
+        ${T==='peau' ? `diffuseColor.rgb *= 0.95 + 0.08 * bruit(q * 0.03) + 0.04 * bruit(q * 1.3);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.05, 0.88, 0.86), smoothstep(0.6, 0.9, bruit(q * 0.015)) * 0.25);` : ''}
+      }`);
+      f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      if(uTissu > 0.5){ roughnessFactor = clamp(roughnessFactor * (${T==='os'||T==='peau' ? '0.85 + 0.35' : '0.55 + 0.75'} * bruit(vMonde * ${(T==='peau'?90:140).toFixed(1)})), 0.08, 1.0); }`);
+      f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(uTissu > 0.5 && gl_FrontFacing){ float ndv = clamp(dot(normal, normalize(vViewPosition)), 0.0, 1.0);
+        float bord = pow(1.0 - ndv, 2.2);
+        totalEmissiveRadiance += vec3(${T==='os' ? '0.55, 0.45, 0.30' : T==='peau' ? '0.85, 0.30, 0.22' : T==='cerveau' ? '0.70, 0.35, 0.35' : '0.75, 0.12, 0.10'}) * bord * ${T==='os' ? '0.06' : T==='muscle' || T==='peau' ? '0.07' : '0.16'} * diffuseColor.rgb * 3.0; }`); }
     f = f.replace('#include <color_fragment>', `#include <color_fragment>
       if(!gl_FrontFacing){ diffuseColor.rgb = ${o.inter ? `vec3(${o.inter.map(x=>x.toFixed(3)).join(',')})` : 'diffuseColor.rgb * 0.62 + vec3(0.10, 0.015, 0.02)'}; }`);
     if(o.flux){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
@@ -73,6 +103,8 @@ function materiau(sys, nom){ const m = materiau0(sys, nom); const sansRelief = /
   if(sys==='nervous' && /nerve|roots|plexus|trunk/.test(nom)) o.nerf = 1;
   if(nom==='trachea' || nom==='bronchi') o.air = 1;
   if(sys==='digestive' && /intestin|colon|stomach|oesoph|esoph|duoden|rect/.test(nom)) o.digest = 1;
+  if(!sansRelief){ o.t = sys==='integumentary' ? 'peau' : sys==='muscular' ? (/tendon/.test(nom) ? '' : 'muscle') : sys==='skeletal' ? (/teeth|cartilage|discs/.test(nom) ? '' : 'os')
+    : nom==='heart' ? 'coeur' : (nom==='brain' || nom==='cerebellum') ? 'cerveau' : /lung/.test(nom) ? 'poumon' : /eye|trachea|bronchi|spinal|nerve/.test(nom) ? '' : 'organe'; if(!o.t) delete o.t; else if(!o.f) o.f = 300; }
   return ameliorer(m, o); }
 function materiau0(sys, nom){
   const P = (o)=>new THREE.MeshPhysicalMaterial(Object.assign({roughness:0.55, metalness:0}, o));
@@ -81,16 +113,16 @@ function materiau0(sys, nom){
     return P({color:0x93282a, roughness:0.42, clearcoat:0.45, clearcoatRoughness:0.35, sheen:0.4, sheenColor:new THREE.Color(0xff6060)}); }
   if(sys==='skeletal'){ if(/cartilage|discs/.test(nom)) return P({color:0xc9dde3, roughness:0.35, clearcoat:0.6, transmission:0});
     if(/teeth/.test(nom)) return P({color:0xf4f1e6, roughness:0.2, clearcoat:0.8});
-    return P({color:0xe6d8b8, roughness:0.68, clearcoat:0.08}); }
-  if(sys==='cardiovascular'){ if(nom==='heart') return P({color:0x8e1c1f, roughness:0.38, clearcoat:0.6, clearcoatRoughness:0.25, sheen:0.5, sheenColor:new THREE.Color(0xff5050)});
+    return P({color:0xdcc9a3, roughness:0.68, clearcoat:0.08}); }
+  if(sys==='cardiovascular'){ if(nom==='heart') return P({color:0x7a1517, roughness:0.38, clearcoat:0.6, clearcoatRoughness:0.25, sheen:0.25, sheenColor:new THREE.Color(0xff5050)});
     if(nom==='pulmonary-arteries') return P({color:0x3a5fb0, roughness:0.35, clearcoat:0.6});
     if(nom==='pulmonary-veins') return P({color:0xb5121d, roughness:0.32, clearcoat:0.7});
     if(/vein|vena|portal/.test(nom)) return P({color:0x2c4f9c, roughness:0.35, clearcoat:0.6});
     return P({color:0xb5121d, roughness:0.32, clearcoat:0.7}); }
-  if(sys==='nervous'){ const cb={brain:0xd7aaa4, cerebellum:0xc89a98, 'cerebrum-deep-structures':0x8e7488, brainstem:0xe6d2bd}[nom]; if(cb) return P({color:cb, roughness:0.5, clearcoat:0.45, sheen:0.4, sheenColor:new THREE.Color(0xffd8d8)});
+  if(sys==='nervous'){ const cb={brain:0xbd8a82, cerebellum:0xb0807c, 'cerebrum-deep-structures':0x8e7488, brainstem:0xe6d2bd}[nom]; if(cb) return P({color:cb, roughness:0.5, clearcoat:0.45, sheen:0.4, sheenColor:new THREE.Color(0xffd8d8)});
     if(nom==='spinal-cord') return P({color:0xf2e2c6, roughness:0.45, clearcoat:0.4});
     return P({color:0xf1d064, roughness:0.4, clearcoat:0.4}); }
-  if(sys==='respiratory'){ if(/lung/.test(nom)) return P({color:0xd88d96, roughness:0.6, sheen:0.8, sheenColor:new THREE.Color(0xffc0c8)});
+  if(sys==='respiratory'){ if(/lung/.test(nom)) return P({color:0xc4707c, roughness:0.55, sheen:0.35, sheenColor:new THREE.Color(0xffb0b8), clearcoat:0.25, clearcoatRoughness:0.4});
     if(nom==='diaphragm') return P({color:0x9a3030, roughness:0.45, clearcoat:0.4});
     return P({color:0xe9d6cf, roughness:0.45, clearcoat:0.4}); }
   if(sys==='digestive'){ const c={liver:0x6e2219, gallbladder:0x4c7a3b, pancreas:0xe1b07f, stomach:0xd28f78, 'small-intestine':0xd6907f, 'large-intestine':0xc98a72, esophagus:0xc77a70, tongue:0xc8606a, pharynx:0xc27470, 'salivary-glands':0xd6a184}[nom]||0xc97a62;
@@ -111,6 +143,7 @@ const cle=new THREE.DirectionalLight(0xfff2e6,2.2); cle.position.set(1.6,3.2,2.6
 Object.assign(cle.shadow.camera,{left:-1.2,right:1.2,top:2.4,bottom:-0.2,near:0.5,far:8}); cle.shadow.bias=-0.0004; cle.shadow.normalBias=0.02; scene.add(cle);
 const contre=new THREE.DirectionalLight(0x9ec2ff,1.1); contre.position.set(-2.2,2,-2.6); scene.add(contre);
 scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a2018,0.35));
+const liseré=new THREE.DirectionalLight(0xffd2b0,1.3); liseré.position.set(0.4,2.4,-3.2); scene.add(liseré);   // v14.24 : liseré chaud qui détache la silhouette
 const sol=new THREE.Mesh(new THREE.CircleGeometry(1.6,64), new THREE.ShadowMaterial({opacity:0.35})); sol.rotation.x=-Math.PI/2; sol.receiveShadow=true; sol.visible=false; scene.add(sol);   // v14.20 : sol masqué (l’occlusion le noircissait sur le fond de scène)
 const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
 const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
@@ -118,9 +151,17 @@ const composeur=new EffectComposer(rendu); composeur.addPass(new RenderPass(scen
 const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao);
 composeur.addPass(new SMAAPass(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio()));   // anticrénelage après les effets
 composeur.addPass(new OutputPass());
+// v14.24 : étalonnage cinéma — léger contraste, couleurs plus riches, vignettage doux (l’alpha est conservé)
+const etal=new ShaderPass({ uniforms:{ tDiffuse:{value:null}, uForce:{value:1} }, vertexShader:'varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; uniform float uForce; varying vec2 vUv;
+  void main(){ vec4 c=texture2D(tDiffuse,vUv); vec3 x=c.rgb; float l=dot(x,vec3(0.299,0.587,0.114));
+    x=mix(vec3(l),x,1.0+0.06*uForce); x=mix(x,x*x*(3.0-2.0*x),0.18*uForce);
+    float v=smoothstep(0.95,0.25,length(vUv-0.5)*1.25); x*=mix(1.0,0.82+0.18*v,uForce); gl_FragColor=vec4(x,c.a); }` });
+composeur.addPass(etal);
 let hq=!matchMedia('(max-width:700px)').matches; document.getElementById('hq').checked=hq; rendu.shadowMap.enabled=hq; if(!hq) rendu.setPixelRatio(Math.min(devicePixelRatio,1.5));   // téléphone : rendu allégé par défaut
 document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; if(!hq) document.getElementById('ultra').checked=false; majRatio(); scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
 function ombres(t){ if(cle.shadow.mapSize.x===t) return; cle.shadow.mapSize.set(t,t); if(cle.shadow.map){ cle.shadow.map.dispose(); cle.shadow.map=null; } }
+document.getElementById('tissu').onchange=e=>{ U.uTissu.value=e.target.checked?1:0; };
 document.getElementById('ultra').onchange=e=>{ if(e.target.checked && !hq){ const h=document.getElementById('hq'); h.checked=true; h.onchange({target:h}); } ombres(e.target.checked?4096:2048); rendu.toneMappingExposure=rendu.toneMappingExposure; majRatio(); };
 let fondCap=null; function fondCapture(){ if(fondCap) return fondCap; const c=document.createElement('canvas'); c.width=1024; c.height=576; const x=c.getContext('2d'), g=x.createRadialGradient(512,202,0,512,202,620);
   g.addColorStop(0,'#24304f'); g.addColorStop(0.55,'#111829'); g.addColorStop(1,'#090d18'); x.fillStyle=g; x.fillRect(0,0,1024,576); fondCap=new THREE.CanvasTexture(c); fondCap.colorSpace=THREE.SRGBColorSpace; return fondCap; }
@@ -309,7 +350,7 @@ document.getElementById('face').onclick=()=>vue(0); document.getElementById('dos
 
 // ---------- isoler des structures ----------
 function isoler(noms, fantome=0.07){ const set=new Set(noms.filter(n=>parNom[n]));
-  meshes.forEach(o=>{ if(o===peauMesh) return; if(set.has(o.name)){ o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x2ed3a3); o.material.emissiveIntensity=0.12; } else { o.material.emissive=new THREE.Color(0); if(o.userData.sys==='skeletal' || fantome>0.1){ o.visible=true; opac(o,o.userData.sys==='skeletal'?Math.min(fantome,0.06):fantome); } else o.visible=false; } });
+  meshes.forEach(o=>{ if(o===peauMesh) return; if(set.has(o.name)){ o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x2ed3a3); o.material.emissiveIntensity=0.035; } else { o.material.emissive=new THREE.Color(0); if(o.userData.sys==='skeletal' || fantome>0.1){ o.visible=true; opac(o,o.userData.sys==='skeletal'?Math.min(fantome,0.06):fantome); } else o.visible=false; } });
   if(!set.size) return; const b=new THREE.Box3(); set.forEach(n=>b.expandByObject(parNom[n])); const c=b.getCenter(new THREE.Vector3()), t=b.getSize(new THREE.Vector3()).length();
   const dir=cam.position.clone().sub(ctl.target); dir.y=0; if(dir.length()<1e-3) dir.set(0,0,1); dir.normalize().multiplyScalar(Math.max(t*2.3,0.35)); allerA(c, c.clone().add(dir).add(new THREE.Vector3(0,t*0.25,0))); }
 const blocOrg=document.getElementById('bloc-organes');
