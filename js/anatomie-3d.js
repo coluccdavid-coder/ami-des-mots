@@ -1,0 +1,446 @@
+// Ami des mots — v14.17 : atlas anatomique 3D des parties Médecine et Infirmier (page anatomie-3d.html).
+// Three.js local (vendor/), modèles assets/anatomie/*.glb (Z-Anatomy, CC BY-SA 4.0). Contenus pédagogiques, sans posologie.
+import * as THREE from 'three';
+const D = window.ANATOMIE;
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+
+const SYS = {
+  integumentary:{nom:'Peau', coul:0xd9a184}, muscular:{nom:'Muscles', coul:0x9c2e28}, skeletal:{nom:'Squelette', coul:0xe8dcc0},
+  cardiovascular:{nom:'Cœur et vaisseaux', coul:0xb3121e}, nervous:{nom:'Système nerveux', coul:0xf0cf5e},
+  respiratory:{nom:'Appareil respiratoire', coul:0xd98a96}, digestive:{nom:'Appareil digestif', coul:0xc97a62}, other:{nom:'Autres organes (glandes, yeux, rate)', coul:0x8a3040}
+};
+const FR = D.noms;
+const INFO = D.infos;
+function nomFr(n){ let cote=null, b=n; let m=n.match(/^(.*)-(left|right)$/); if(m){ b=m[1]; cote=m[2]; }
+  m=b.match(/^(.*of-)(left|right)-(.*)$/); if(m){ b=m[1]+'X-'+m[3]; cote=m[2]; }
+  const e=FR[b]; if(!e) return n; const [lib, genre]=e; let adj = cote==='left' ? 'gauche' : (genre[0]==='f' ? 'droite' : 'droit'); if(genre.endsWith('p')) adj+='s';
+  if(!cote) return lib.replace(' {X}',''); return lib.includes('{X}') ? lib.replace('{X}', adj) : lib+' '+adj; }
+const base = n => n.replace(/-(left|right)$/,'').replace(/(of-)(left|right)-/,'$1X-');
+
+
+// ---------- shaders : micro-relief de surface et circulation sanguine ----------
+const U = { uTemps:{value:0}, uFlux:{value:0}, uCoeur:{value:new THREE.Vector3()} };
+const BRUIT = `
+float h3(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
+float bruit(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
+  return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+             mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }`;
+function ameliorer(mat, o){
+  mat.onBeforeCompile = sh => {
+    Object.assign(sh.uniforms, U);
+    sh.vertexShader = 'varying vec3 vMonde;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vMonde = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    let f = 'varying vec3 vMonde;\nuniform float uTemps; uniform float uFlux; uniform vec3 uCoeur;\n' + BRUIT + '\n' + sh.fragmentShader;
+    if(o.k){ f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 q = vMonde * ${o.f.toFixed(1)}; q.y *= ${(o.sy||1).toFixed(3)};
+        float hh = ${o.k.toFixed(5)} * (bruit(q) * 0.65 + bruit(q * 2.7) * 0.35);
+        vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition); vec3 r1 = cross(sy, normal), r2 = cross(normal, sx);
+        float det = dot(sx, r1) * faceDirection; vec3 g = sign(det) * (dFdx(hh) * r1 + dFdy(hh) * r2);
+        normal = normalize(abs(det) * normal - g); }`); }
+    f = f.replace('#include <color_fragment>', `#include <color_fragment>
+      if(!gl_FrontFacing){ diffuseColor.rgb = ${o.inter ? `vec3(${o.inter.map(x=>x.toFixed(3)).join(',')})` : 'diffuseColor.rgb * 0.62 + vec3(0.10, 0.015, 0.02)'}; }`);
+    if(o.flux){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(uFlux > 0.5){ float d = distance(vMonde, uCoeur); float w = pow(0.5 + 0.5 * sin(d * 28.0 ${o.flux > 0 ? '-' : '+'} uTemps * 6.0), 10.0);
+        totalEmissiveRadiance += ${o.flux > 0 ? 'vec3(1.0, 0.25, 0.2)' : 'vec3(0.35, 0.55, 1.0)'} * w * 0.9; }`); }
+    sh.fragmentShader = f;
+  };
+  mat.customProgramCacheKey = () => JSON.stringify(o);
+  return mat;
+}
+
+// ---------- matériaux réalistes par tissu ----------
+function materiau(sys, nom){ const m = materiau0(sys, nom); const sansRelief = /vein|vena|portal|arter|aorta|nerve|trunk|roots/.test(nom);
+  const o = sys==='integumentary' ? {f:420, k:0.0009} : sys==='muscular' ? (/tendon/.test(nom)?{f:300,k:0.0006,sy:0.2}:{f:520, k:0.0016, sy:0.12}) : sys==='skeletal' ? {f:260, k:0.0011} : sansRelief ? {} : {f:300, k:0.0007};
+  if(nom==='brain' || nom==='cerebellum') o.inter=[0.86,0.80,0.72];
+  if(sys==='cardiovascular' && nom!=='heart') o.flux = /vein|vena|portal/.test(nom) ? -1 : 1;
+  return ameliorer(m, o); }
+function materiau0(sys, nom){
+  const P = (o)=>new THREE.MeshPhysicalMaterial(Object.assign({roughness:0.55, metalness:0}, o));
+  if(sys==='integumentary') return P({color:0xd39b7c, roughness:0.48, sheen:0.6, sheenRoughness:0.6, sheenColor:new THREE.Color(0xff9a8a), clearcoat:0.06, clearcoatRoughness:0.6});
+  if(sys==='muscular'){ if(/tendon/.test(nom)) return P({color:0xe7dcc8, roughness:0.4, clearcoat:0.5});
+    return P({color:0x93282a, roughness:0.42, clearcoat:0.45, clearcoatRoughness:0.35, sheen:0.4, sheenColor:new THREE.Color(0xff6060)}); }
+  if(sys==='skeletal'){ if(/cartilage|discs/.test(nom)) return P({color:0xc9dde3, roughness:0.35, clearcoat:0.6, transmission:0});
+    if(/teeth/.test(nom)) return P({color:0xf4f1e6, roughness:0.2, clearcoat:0.8});
+    return P({color:0xe6d8b8, roughness:0.68, clearcoat:0.08}); }
+  if(sys==='cardiovascular'){ if(nom==='heart') return P({color:0x8e1c1f, roughness:0.38, clearcoat:0.6, clearcoatRoughness:0.25, sheen:0.5, sheenColor:new THREE.Color(0xff5050)});
+    if(nom==='pulmonary-arteries') return P({color:0x3a5fb0, roughness:0.35, clearcoat:0.6});
+    if(nom==='pulmonary-veins') return P({color:0xb5121d, roughness:0.32, clearcoat:0.7});
+    if(/vein|vena|portal/.test(nom)) return P({color:0x2c4f9c, roughness:0.35, clearcoat:0.6});
+    return P({color:0xb5121d, roughness:0.32, clearcoat:0.7}); }
+  if(sys==='nervous'){ const cb={brain:0xd7aaa4, cerebellum:0xc89a98, 'cerebrum-deep-structures':0x8e7488, brainstem:0xe6d2bd}[nom]; if(cb) return P({color:cb, roughness:0.5, clearcoat:0.45, sheen:0.4, sheenColor:new THREE.Color(0xffd8d8)});
+    if(nom==='spinal-cord') return P({color:0xf2e2c6, roughness:0.45, clearcoat:0.4});
+    return P({color:0xf1d064, roughness:0.4, clearcoat:0.4}); }
+  if(sys==='respiratory'){ if(/lung/.test(nom)) return P({color:0xd88d96, roughness:0.6, sheen:0.8, sheenColor:new THREE.Color(0xffc0c8)});
+    if(nom==='diaphragm') return P({color:0x9a3030, roughness:0.45, clearcoat:0.4});
+    return P({color:0xe9d6cf, roughness:0.45, clearcoat:0.4}); }
+  if(sys==='digestive'){ const c={liver:0x6e2219, gallbladder:0x4c7a3b, pancreas:0xe1b07f, stomach:0xd28f78, 'small-intestine':0xd6907f, 'large-intestine':0xc98a72, esophagus:0xc77a70, tongue:0xc8606a, pharynx:0xc27470, 'salivary-glands':0xd6a184}[nom]||0xc97a62;
+    return P({color:c, roughness:0.42, clearcoat:0.55, clearcoatRoughness:0.3}); }
+  const c={spleen:0x5c1828, thyroid:0x9c3537, thymus:0xd9b49a, 'pituitary-gland':0xc98a80, 'pineal-gland':0xc98a80}[nom.replace(/-(left|right)$/,'')]||(/eye/.test(nom)?0xf3f1ea:/adrenal/.test(nom)?0xd9a03c:0x9a4050);
+  return P({color:c, roughness:/eye/.test(nom)?0.15:0.45, clearcoat:0.6});
+}
+
+// ---------- scène ----------
+const el=document.getElementById('scene');
+const rendu=new THREE.WebGLRenderer({antialias:true, alpha:true}); rendu.setPixelRatio(Math.min(devicePixelRatio,2)); rendu.setSize(innerWidth,innerHeight);
+rendu.outputColorSpace=THREE.SRGBColorSpace; rendu.toneMapping=THREE.ACESFilmicToneMapping; rendu.toneMappingExposure=1.05;
+rendu.shadowMap.enabled=true; rendu.shadowMap.type=THREE.PCFSoftShadowMap; el.appendChild(rendu.domElement);
+const etiquettes=new CSS2DRenderer(); etiquettes.setSize(innerWidth,innerHeight); Object.assign(etiquettes.domElement.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:2}); document.body.appendChild(etiquettes.domElement);
+const scene=new THREE.Scene();
+const pmrem=new THREE.PMREMGenerator(rendu); scene.environment=pmrem.fromScene(new RoomEnvironment(rendu),0.04).texture; scene.environmentIntensity=0.85;
+const cle=new THREE.DirectionalLight(0xfff2e6,2.2); cle.position.set(1.6,3.2,2.6); cle.castShadow=true; cle.shadow.mapSize.set(2048,2048);
+Object.assign(cle.shadow.camera,{left:-1.2,right:1.2,top:2.4,bottom:-0.2,near:0.5,far:8}); cle.shadow.bias=-0.0004; cle.shadow.normalBias=0.02; scene.add(cle);
+const contre=new THREE.DirectionalLight(0x9ec2ff,1.1); contre.position.set(-2.2,2,-2.6); scene.add(contre);
+scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a2018,0.35));
+const sol=new THREE.Mesh(new THREE.CircleGeometry(1.6,64), new THREE.ShadowMaterial({opacity:0.35})); sol.rotation.x=-Math.PI/2; sol.receiveShadow=true; scene.add(sol);
+const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
+const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
+const composeur=new EffectComposer(rendu); composeur.addPass(new RenderPass(scene,cam));
+const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao); composeur.addPass(new OutputPass());
+let hq=true; document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
+addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); etiquettes.setSize(innerWidth,innerHeight); });
+
+// animation douce de caméra
+let anim=null;
+function allerA(cible, pos, duree=900){ anim={t0:performance.now(), d:duree, c0:ctl.target.clone(), p0:cam.position.clone(), c1:cible.clone(), p1:pos.clone()}; }
+function vue(az, dist=3.7, cible=new THREE.Vector3(0,0.95,0), haut=1.2){ allerA(cible, new THREE.Vector3(cible.x+Math.sin(az)*dist, haut, cible.z+Math.cos(az)*dist)); }
+function placer(az, dist=3.7){ ctl.target.set(0,0.95,0); cam.position.set(Math.sin(az)*dist,1.2,Math.cos(az)*dist); ctl.update(); }
+placer(0.3);
+
+// ---------- chargement ----------
+const groupes={}, meshes=[], parNom={};
+const chargeur=new GLTFLoader(); chargeur.setMeshoptDecoder(MeshoptDecoder);
+let nCharges=0; const txtCharge=document.querySelector('#chargement .note');
+await Promise.all(Object.keys(SYS).map(s => fetch('assets/anatomie/'+s+'.glb').then(r=>{ if(!r.ok) throw new Error(s); return r.arrayBuffer(); }).then(buf => new Promise((ok,ko)=>{
+  chargeur.parse(buf, '', g=>{
+    g.scene.traverse(o=>{ if(o.isMesh){ if(!o.name) o.name=o.parent.name; o.material=materiau(s,o.name); o.castShadow=true; o.receiveShadow=true;
+      o.userData={sys:s}; meshes.push(o); parNom[o.name]=o; }});
+    groupes[s]=g.scene; scene.add(g.scene); nCharges++; if(txtCharge) txtCharge.textContent=nCharges+' / 8 systèmes chargés'; ok(); }, ko); }))));
+scene.updateMatrixWorld(true);
+document.getElementById('chargement').remove();
+
+// côté gauche du sujet : signe de x
+const gaucheX = Math.sign(new THREE.Box3().setFromObject(parNom['clavicle-left']).getCenter(new THREE.Vector3()).x) || 1;
+const peauMesh=parNom['skin'];
+function boite(n){ return new THREE.Box3().setFromObject(parNom[n]); }
+function centre(n){ return boite(n).getCenter(new THREE.Vector3()); }
+// extrémité d'un os long : centroïde des sommets proches du haut ou du bas
+function bout(n, haut){ const o=parNom[n], g=o.geometry, p=g.attributes.position, v=new THREE.Vector3(), b=boite(n), lim=haut? b.max.y-(b.max.y-b.min.y)*0.06 : b.min.y+(b.max.y-b.min.y)*0.06;
+  const s=new THREE.Vector3(); let k=0; for(let i=0;i<p.count;i+=3){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if(haut? v.y>lim : v.y<lim){ s.add(v); k++; } } return k? s.divideScalar(k) : b.getCenter(new THREE.Vector3()); }
+function aHauteur(n, frac){ const o=parNom[n], p=o.geometry.attributes.position, v=new THREE.Vector3(), b=boite(n), y=b.min.y+(b.max.y-b.min.y)*frac, e=(b.max.y-b.min.y)*0.04;
+  const s=new THREE.Vector3(); let k=0; for(let i=0;i<p.count;i+=2){ v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld); if(Math.abs(v.y-y)<e){ s.add(v); k++; } } return k? s.divideScalar(k) : b.getCenter(new THREE.Vector3()); }
+// projette un point interne sur la peau, en venant de la direction donnée
+const rayP=new THREE.Raycaster();
+function surPeau(pt, dir){ const d=dir.clone().normalize(); rayP.set(pt.clone().add(d.clone().multiplyScalar(0.5)), d.clone().negate());
+  const h=rayP.intersectObject(peauMesh,false); if(!h.length) return pt.clone(); let best=h[0]; for(const x of h) if(x.point.distanceTo(pt)<best.point.distanceTo(pt)) best=x; return best.point.clone().add(d.multiplyScalar(0.002)); }
+const AV=new THREE.Vector3(0,0,1), AR=new THREE.Vector3(0,0,-1);
+const lat=(cote)=>new THREE.Vector3(cote==='left'?gaucheX:-gaucheX,0,0);
+
+// ---------- repères cliniques ----------
+function R(cote){ return cote==='left'?'gauche':'droit'; }
+function calculRepères(){
+  const L={perfuser:[], pouls:[], coeur:[], injection:[]};
+  for(const c of ['left','right']){
+    const hum=bout('humerus-'+c,false), rad0=bout('radius-'+c,false), radM=aHauteur('radius-'+c,0.5), ulnM=aHauteur('ulna-'+c,0.5), main=centre('bones-of-'+c+'-hand');
+    const coude=hum.clone().add(new THREE.Vector3(0,-0.015,0));
+    L.perfuser.push({pos:surPeau(coude,AV), nom:'Veine médiane du coude ('+R(c)+')', coul:'#4f8cff', cle:'mediane'});
+    L.perfuser.push({pos:surPeau(radM.clone().add(lat(c).multiplyScalar(0.008)), AV.clone().add(lat(c).multiplyScalar(0.6))), nom:'Veine céphalique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'cephalique'});
+    L.perfuser.push({pos:surPeau(ulnM, AV.clone().add(lat(c).multiplyScalar(-0.6))), nom:'Veine basilique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'basilique'});
+    L.perfuser.push({pos:surPeau(main, AR), nom:'Veines du dos de la main ('+R(c)+')', coul:'#4f8cff', cle:'main'});
+    L.pouls.push({pos:surPeau(rad0.clone().add(new THREE.Vector3(0,0.025,0)), AV), nom:'Pouls radial ('+R(c)+')', coul:'#ff5a6a', cle:'radial'});
+    L.pouls.push({pos:surPeau(hum.clone().add(lat(c).multiplyScalar(-0.02)).add(new THREE.Vector3(0,0.01,0)), AV.clone().add(lat(c).multiplyScalar(-0.4))), nom:'Pouls huméral, pli du coude ('+R(c)+')', coul:'#ff5a6a', cle:'humeral'});
+    L.pouls.push({pos:surPeau(bout('femur-'+c,true).add(new THREE.Vector3(0,-0.03,0)).add(lat(c).multiplyScalar(-0.03)), AV), nom:'Pouls fémoral ('+R(c)+')', coul:'#ff5a6a', cle:'femoral'});
+    L.pouls.push({pos:surPeau(bout('femur-'+c,false).add(new THREE.Vector3(0,0.02,0)), AR), nom:'Pouls poplité ('+R(c)+')', coul:'#ff5a6a', cle:'poplite'});
+    const pied=boite('bones-of-'+c+'-foot'), dp=new THREE.Vector3((pied.min.x+pied.max.x)/2, pied.max.y, pied.min.z+(pied.max.z-pied.min.z)*0.6);
+    L.pouls.push({pos:surPeau(dp, new THREE.Vector3(0,1,0.35)), nom:'Pouls pédieux ('+R(c)+')', coul:'#ff5a6a', cle:'pedieux'});
+    L.pouls.push({pos:surPeau(bout('tibia-'+c,false).add(new THREE.Vector3(0,0.01,-0.015)), AR.clone().add(lat(c).multiplyScalar(-0.8))), nom:'Pouls tibial postérieur ('+R(c)+')', coul:'#ff5a6a', cle:'tibial'});
+    const lar=centre('larynx'); L.pouls.push({pos:surPeau(lar.clone().add(lat(c).multiplyScalar(0.03)), AV.clone().add(lat(c).multiplyScalar(0.5))), nom:'Pouls carotidien ('+R(c)+')', coul:'#ff5a6a', cle:'carotidien'});
+    L.injection.push({pos:surPeau(aHauteur('deltoid-'+c,0.62), lat(c).add(new THREE.Vector3(0,0,0.15))), nom:'Deltoïde ('+R(c)+')', coul:'#2ed3a3', cle:'deltoide'});
+    const hb=boite('hip-bone-'+c); L.injection.push({pos:surPeau(new THREE.Vector3(c==='left'?hb.max.x*0+ (gaucheX>0?hb.max.x:hb.min.x) : (gaucheX>0?hb.min.x:hb.max.x), hb.min.y+(hb.max.y-hb.min.y)*0.72, (hb.min.z+hb.max.z)/2), lat(c)), nom:'Ventro-glutéal, moyen fessier ('+R(c)+')', coul:'#2ed3a3', cle:'ventrogluteal'});
+    const fm=aHauteur('femur-'+c,0.5); L.injection.push({pos:surPeau(fm, lat(c).add(new THREE.Vector3(0,0,0.25))), nom:'Vaste latéral, cuisse ('+R(c)+')', coul:'#2ed3a3', cle:'vastelateral'});
+  }
+  const st=boite('sternum'), h=st.max.y-st.min.y, cx=(st.min.x+st.max.x)/2, z=st.max.z, w=(st.max.x-st.min.x)/2+0.012;
+  const midClav=centre('clavicle-left').x;
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx-gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:'Foyer aortique', coul:'#ffb84d', cle:'aortique'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:'Foyer pulmonaire', coul:'#ffb84d', cle:'pulmonaire'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w*0.6, st.min.y+h*0.12, z-0.01), AV), nom:'Foyer tricuspide', coul:'#ffb84d', cle:'tricuspide'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(midClav, st.min.y+h*0.05, z-0.03), AV), nom:'Foyer mitral (pointe)', coul:'#ffb84d', cle:'mitral'});
+  return L;
+}
+const REPERES=calculRepères();
+const FICHES = D.fiches;
+const objRep=[];
+function viderRepères(){ for(const o of objRep){ o.parent.remove(o); o.element.remove(); } objRep.length=0; }
+function poserRepères(liste){ viderRepères(); for(const r of liste){ const d=document.createElement('div'); d.className='repere'; d.style.color=r.coul; d.innerHTML=`<span class="pt"></span><span class="lb">${r.nom}</span>`;
+  d.addEventListener('pointerup',e=>{ e.stopPropagation(); ficheRepère(r); }); const o=new CSS2DObject(d); o.position.copy(r.pos); scene.add(o); objRep.push(o); } }
+const info=document.getElementById('info');
+function ficheRepère(r){ const f=FICHES[r.cle]||{}; info.style.display='block';
+  info.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">🔍 Zoomer</button> <button class="btn" id="fe">Fermer</button>`;
+  document.getElementById('zr').onclick=()=>{ const n=r.pos.clone(), dir=cam.position.clone().sub(ctl.target).normalize(); allerA(n, n.clone().add(dir.multiplyScalar(0.55))); };
+  document.getElementById('fe').onclick=()=>info.style.display='none'; }
+
+// ---------- systèmes, peau ----------
+const blocSys=document.getElementById('systemes');
+for(const [s,v] of Object.entries(SYS)){ const lab=document.createElement('label'); lab.className='sys'; lab.innerHTML=`<input type="checkbox" data-s="${s}" checked> <i style="background:#${v.coul.toString(16).padStart(6,'0')}"></i> ${v.nom}`; blocSys.appendChild(lab); }
+const curseurPeau=document.getElementById('peau');
+function appliquer(){ const peauOn=blocSys.querySelector('[data-s="integumentary"]').checked, opaque=peauOn && curseurPeau.value>=95;
+  for(const s in groupes){ const c=blocSys.querySelector(`[data-s="${s}"]`).checked; groupes[s].visible = s==='integumentary' ? c : (c && !opaque); } }
+blocSys.addEventListener('change',e=>{ if(e.target.dataset.s){ appliquer(); if(typeof majEtiquettes==='function') majEtiquettes(); } });
+function montrer(liste){ for(const s in groupes) blocSys.querySelector(`[data-s="${s}"]`).checked=liste.includes(s); appliquer(); }
+function opac(o, op){ o.material.transparent=op<1; o.material.opacity=op; o.material.depthWrite=op>=1; o.castShadow=op>=0.5; o.material.needsUpdate=true; }
+function peau(op){ curseurPeau.value=Math.round(op*100); opac(peauMesh,op); appliquer(); }
+curseurPeau.addEventListener('input',()=>peau(curseurPeau.value/100));
+function transparent(s, op){ groupes[s].traverse(o=>{ if(o.isMesh) opac(o,op); }); }
+
+// ---------- sélection ----------
+const ray=new THREE.Raycaster(), souris=new THREE.Vector2(); let selection=null, depart=null;
+function surligner(o, coul=0x2ed3a3, k=0.45){ if(selection&&selection!==o) eteindre(selection); selection=o; o.material.emissive=new THREE.Color(coul); o.material.emissiveIntensity=o===peauMesh?0.2:k; }
+function eteindre(o){ o.material.emissive=new THREE.Color(0); }
+function afficher(o){ if(o.userData.clone){ info.style.display='block'; info.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${INFO[base(o.name)]?`<p>${INFO[base(o.name)]}</p>`:''}`; return; } const i=INFO[base(o.name)]; info.style.display='block';
+  info.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${i?`<p>${i}</p>`:''}<button class="btn" id="zr">🔍 Zoomer dessus</button> <button class="btn" id="fe">Fermer</button>`;
+  document.getElementById('zr').onclick=()=>cadrer(o); document.getElementById('fe').onclick=()=>{ info.style.display='none'; if(selection){ eteindre(selection); selection=null; } }; }
+function pointe(ev){ const r=rendu.domElement.getBoundingClientRect(); souris.set((ev.clientX-r.left)/r.width*2-1, -(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(souris,cam);
+  const cibles=meshes.filter(m=>{ let p=m; while(p){ if(!p.visible) return false; p=p.parent; } return !(m.material.transparent && m.material.opacity<0.6); });
+  const h=ray.intersectObjects(atelier? atelier.g.children.filter(o=>o.isMesh) : cibles,false).find(x=>!atelier || planAt.distanceToPoint(x.point)>=-1e-4); return h&&h.object; }
+rendu.domElement.addEventListener('pointerdown',e=>depart=[e.clientX,e.clientY]);
+rendu.domElement.addEventListener('pointerup',e=>{ if(!depart||Math.hypot(e.clientX-depart[0],e.clientY-depart[1])>6) return; const o=pointe(e); if(!o) return; if(mode==='quiz') return repondre(o); surligner(o); afficher(o); });
+function cadrer(o, f=2.2){ const b=new THREE.Box3().setFromObject(o), c=b.getCenter(new THREE.Vector3()), t=b.getSize(new THREE.Vector3()).length(); const dir=cam.position.clone().sub(ctl.target).normalize(); allerA(c, c.clone().add(dir.multiplyScalar(Math.max(t*f,0.3)))); }
+
+// ---------- modes ----------
+let mode='explorer', bat=false;
+const coeurMesh=parNom['heart']; let coeur;
+{ const c=new THREE.Box3().setFromObject(coeurMesh).getCenter(new THREE.Vector3()); const pv=new THREE.Group(); coeurMesh.parent.add(pv); pv.position.copy(coeurMesh.parent.worldToLocal(c.clone())); pv.attach(coeurMesh); coeur=pv; }
+const coeurBase=coeur.scale.clone(); U.uCoeur.value.copy(new THREE.Box3().setFromObject(coeurMesh).getCenter(new THREE.Vector3()));
+const MODES = D.modes;
+const MALADIES = D.maladies;
+const ORGANES = D.organes;
+const CHAPITRES = D.chapitres;
+const legende=document.getElementById('legende'), avert=document.getElementById('avert');
+function choisirMode(m){
+  mode=m; document.querySelectorAll('.onglets button').forEach(b=>b.classList.toggle('actif',b.dataset.mode===m));
+  const M=MODES[m]; document.getElementById('texte-mode').textContent=M.txt; avert.style.display=M.avert?'block':'none'; avert.textContent=M.avert||'';
+  document.getElementById('bloc-quiz').style.display=m==='quiz'?'block':'none'; document.getElementById('bloc-organes').style.display=m==='organes'?'flex':'none'; document.getElementById('bloc-chap').style.display=m==='chapitres'?'block':'none'; document.getElementById('bloc-maladies').style.display=m==='maladies'?'flex':'none'; document.getElementById('bloc-gestes').style.display=m==='gestes'?'block':'none'; document.getElementById('bloc-atelier').style.display=m==='atelier'?'block':'none'; arreterGeste(); retirerMaladie(); fermerAtelier(); document.getElementById('bloc-coeur').style.display=m==='coeur'?'block':'none';
+  info.style.display='none'; if(selection){ eteindre(selection); selection=null; }
+  meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; }); bat=false; coeur.scale.copy(coeurBase); viderRepères(); legende.innerHTML='';
+  if(m==='explorer'){ montrer(['integumentary','skeletal','cardiovascular','nervous','respiratory','digestive','other']); peau(0.3); vue(0.3); }
+  if(m==='perfuser'){ montrer(['integumentary','skeletal','cardiovascular']); peau(0.55); transparent('skeletal',0.5); poserRepères(REPERES.perfuser);
+    const bras=centre('radius-left'); allerA(bras.clone().add(new THREE.Vector3(0,0.12,0)), bras.clone().add(new THREE.Vector3(gaucheX*0.55,0.35,1.25))); }
+  if(m==='pouls'){ montrer(['integumentary','skeletal','cardiovascular']); peau(0.5); transparent('skeletal',0.45); poserRepères(REPERES.pouls); vue(0.15,3.9); }
+  if(m==='coeur'){ montrer(['integumentary','skeletal','cardiovascular','respiratory']); peau(0.15); transparent('skeletal',0.35); transparent('respiratory',0.22);
+    bat=true; document.getElementById('bat').textContent='⏸ Arrêter le battement'; poserRepères(REPERES.coeur); const c=centre('heart'); allerA(c.clone().add(new THREE.Vector3(0,0.03,0)), c.clone().add(new THREE.Vector3(0.18,0.1,0.9))); }
+  if(m==='injection'){ montrer(['integumentary','muscular','skeletal']); peau(0.3); poserRepères(REPERES.injection); vue(0.9,3.4);
+    for(const n of ['deltoid-left','deltoid-right','gluteus-medius-left','gluteus-medius-right','quadriceps-femoris-left','quadriceps-femoris-right']){ const o=parNom[n]; o.material.emissive=new THREE.Color(0x1fd09a); o.material.emissiveIntensity=0.35; }
+    for(const n of ['gluteus-maximus-left','gluteus-maximus-right']){ const o=parNom[n]; o.material.emissive=new THREE.Color(0x802020); o.material.emissiveIntensity=0.25; } }
+  if(m==='organes'){ montrer(Object.keys(SYS).filter(s=>s!=='integumentary'&&s!=='muscular')); vue(0.3); organe(ORGANES[0][0]); }
+  if(m==='atelier'){ sortir('coeur'); }
+  if(m==='maladies'){ maladie(0); }
+  if(m==='gestes'){ geste('catheter'); }
+  if(m==='chapitres'){ chapitre(+document.getElementById('chap').value||0); }
+  if(m==='quiz'){ montrer(['skeletal','cardiovascular','respiratory','digestive','nervous','other']); vue(0); score=[0,0]; question(); }
+  setTimeout(majEtiquettes,50);
+  if(M.leg) for(const [c,t] of M.leg){ const d=document.createElement('div'); d.innerHTML=`<i style="background:${c}"></i><span>${t}</span>`; legende.appendChild(d); }
+}
+document.querySelectorAll('.onglets button').forEach(b=>b.onclick=()=>choisirMode(b.dataset.mode));
+document.getElementById('bat').onclick=e=>{ bat=!bat; e.target.textContent=bat?'⏸ Arrêter le battement':'▶ Faire battre'; if(!bat) coeur.scale.copy(coeurBase); };
+document.getElementById('coro').onclick=()=>{ const c=parNom['coronary-arteries']; surligner(c,0x2ed3a3,0.7); afficher(c); };
+document.getElementById('face').onclick=()=>vue(0); document.getElementById('dos').onclick=()=>vue(Math.PI); document.getElementById('profil').onclick=()=>vue(Math.PI/2); document.getElementById('reinit').onclick=()=>choisirMode(mode);
+
+
+// ---------- isoler des structures ----------
+function isoler(noms, fantome=0.07){ const set=new Set(noms.filter(n=>parNom[n]));
+  meshes.forEach(o=>{ if(o===peauMesh) return; if(set.has(o.name)){ o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x2ed3a3); o.material.emissiveIntensity=0.12; } else { o.material.emissive=new THREE.Color(0); if(o.userData.sys==='skeletal' || fantome>0.1){ o.visible=true; opac(o,o.userData.sys==='skeletal'?Math.min(fantome,0.06):fantome); } else o.visible=false; } });
+  if(!set.size) return; const b=new THREE.Box3(); set.forEach(n=>b.expandByObject(parNom[n])); const c=b.getCenter(new THREE.Vector3()), t=b.getSize(new THREE.Vector3()).length();
+  const dir=cam.position.clone().sub(ctl.target); dir.y=0; if(dir.length()<1e-3) dir.set(0,0,1); dir.normalize().multiplyScalar(Math.max(t*2.3,0.35)); allerA(c, c.clone().add(dir).add(new THREE.Vector3(0,t*0.25,0))); }
+const blocOrg=document.getElementById('bloc-organes');
+for(const [n,lib] of ORGANES){ const b=document.createElement('button'); b.className='btn'; b.textContent=lib; b.dataset.o=n; b.onclick=()=>organe(n); blocOrg.appendChild(b); }
+function organe(n){ blocOrg.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.o===n)); const [,lib,f]=ORGANES.find(x=>x[0]===n);
+  peau(n==='skin'?1:0); if(n==='skin'){ meshes.forEach(o=>{ if(o!==peauMesh) opac(o,1); }); cadrer(peauMesh,0.9); } else { groupes.integumentary.visible=false; isoler(n.startsWith('adrenal')?['adrenal-gland-left','adrenal-gland-right']:n.startsWith('eye')?['eye-left','eye-right']:[n]); }
+  info.style.display='block'; info.innerHTML=`<b class="nom">${lib}</b><span class="sys">${SYS[parNom[n].userData.sys].nom}</span><h2>Rôle</h2><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Examens</h2><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Maladies fréquentes</h2><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">Tourne autour de l’organe pour le voir sous toutes ses faces. Le modèle montre sa forme extérieure, pas sa structure interne.</p>`; majEtiquettes(); }
+const selChap=document.getElementById('chap'); { let g=null, cur=null; CHAPITRES.forEach((c,i)=>{ if(c.m!==cur){ g=document.createElement('optgroup'); g.label=c.m; selChap.appendChild(g); cur=c.m; } const op=document.createElement('option'); op.value=i; op.textContent=c.nom; g.appendChild(op); }); }
+selChap.onchange=()=>chapitre(+selChap.value);
+const NOM_MODES={perfuser:'💉 Perfuser',pouls:'❤️ Pouls',coeur:'🫀 Cœur',injection:'💉 Injection IM'};
+selChap.value=String(Math.max(0,CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nom))));
+function chapitre(i){ const c=CHAPITRES[i]; montrer(c.sys); peau(c.sys.includes('integumentary')?0.35:0); viderRepères();
+  if(c.focus.length) isoler(c.focus, 0.12); else vue(0.3);
+  const liste=c.focus.filter(n=>parNom[n]).map(n=>`<li><a href="#" data-z="${n}" style="color:#9fe8d2">${nomFr(n)}</a></li>`).join('');
+  info.style.display='block'; info.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>Structures concernées</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>Gestes associés</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
+  info.querySelectorAll('[data-z]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const o=parNom[a.dataset.z]; surligner(o,0x2ed3a3,0.6); cadrer(o,2.5); });
+  info.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choisirMode(b.dataset.m)); majEtiquettes(); }
+
+
+// ---------- étiquettes ----------
+const ETIQ=[...new Set([...ORGANES.map(o=>o[0]),'eye-right','lung-right','skull','sternum','ribs-left','femur-left','femur-right','humerus-left','humerus-right','hip-bone-left','hip-bone-right','scapula-left','clavicle-right','tibia-left','spleen','kidney-left'])].filter(n=>parNom[n] && n!=='skin');
+const objEtiq=[];
+function majEtiquettes(){ for(const o of objEtiq){ o.parent.remove(o); o.element.remove(); } objEtiq.length=0; if(!document.getElementById('etiq').checked) return;
+  for(const n of ETIQ){ const m=parNom[n]; let p=m, vis=true; while(p){ if(!p.visible){ vis=false; break; } p=p.parent; } if(!vis || (m.material.transparent && m.material.opacity<0.3)) continue;
+    const d=document.createElement('div'); d.className='repere'; d.style.color='#e8eefc'; d.innerHTML=`<span class="pt" style="width:8px;height:8px;inset:3px;border-width:1px"></span><span class="lb" style="font-size:11px">${nomFr(n)}</span>`;
+    const o=new CSS2DObject(d); o.position.copy(new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3())); scene.add(o); objEtiq.push(o); } }
+document.getElementById('etiq').onchange=majEtiquettes;
+document.getElementById('flux').onchange=e=>{ U.uFlux.value=e.target.checked?1:0; };
+
+// ---------- coupes ----------
+rendu.localClippingEnabled=true;
+const plan=new THREE.Plane(new THREE.Vector3(0,-1,0),1); const selCoupe=document.getElementById('coupe'), posCoupe=document.getElementById('coupe-pos');
+const corpsBoite=new THREE.Box3().setFromObject(peauMesh);
+function majCoupe(){ const a=selCoupe.value; posCoupe.disabled=!a; const k=posCoupe.value/1000;
+  if(a==='h'){ plan.normal.set(0,-1,0); plan.constant=corpsBoite.min.y+(corpsBoite.max.y-corpsBoite.min.y)*k; }
+  if(a==='f'){ plan.normal.set(0,0,-1); plan.constant=corpsBoite.min.z+(corpsBoite.max.z-corpsBoite.min.z)*k; }
+  if(a==='s'){ plan.normal.set(-1,0,0); plan.constant=corpsBoite.min.x+(corpsBoite.max.x-corpsBoite.min.x)*k; }
+  meshes.forEach(o=>{ o.material.clippingPlanes = a ? [plan] : null; o.material.clipShadows=true; o.material.side = a ? THREE.DoubleSide : THREE.FrontSide; o.material.needsUpdate=true; }); }
+selCoupe.onchange=()=>{ if(selCoupe.value==='h') posCoupe.value=720; else posCoupe.value=500; majCoupe(); if(selCoupe.value==='h') allerA(new THREE.Vector3(0,1.25,0), new THREE.Vector3(0.6,2.6,1.4)); };
+posCoupe.oninput=majCoupe;
+
+// ---------- maladies : teinte d’une zone par couleurs de sommets ----------
+const teintes=[];
+function zone(n, centre, rayon, coul){ const m=parNom[n], g=m.geometry, p=g.attributes.position, v=new THREE.Vector3(), c0=m.material.color.clone(), c1=new THREE.Color(coul), cc=new THREE.Color();
+  const col=new Float32Array(p.count*3); for(let i=0;i<p.count;i++){ v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld); const d=centre? v.distanceTo(centre) : 0;
+    const w=centre? Math.max(0,Math.min(1,(rayon-d)/(rayon*0.45))) : 1; cc.copy(c0).lerp(c1,w); col[i*3]=cc.r; col[i*3+1]=cc.g; col[i*3+2]=cc.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(col,3)); m.userData.c0=c0; m.material.color.set(0xffffff); m.material.vertexColors=true; m.material.needsUpdate=true; teintes.push(m); }
+const ajouts=[];
+function retirerMaladie(){ for(const m of teintes){ m.geometry.deleteAttribute('color'); m.material.vertexColors=false; m.material.color.copy(m.userData.c0); m.material.needsUpdate=true; } teintes.length=0;
+  for(const o of ajouts) o.parent.remove(o); ajouts.length=0; meshes.forEach(o=>{ if(o.userData.s0){ o.scale.copy(o.userData.s0); o.position.copy(o.userData.p0); delete o.userData.s0; } }); }
+function grossir(n, k){ const m=parNom[n], c=new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3()), cl=m.parent.worldToLocal(c.clone()); m.userData.s0=m.scale.clone(); m.userData.p0=m.position.clone();
+  m.scale.multiplyScalar(k); m.position.sub(cl).multiplyScalar(k).add(cl); m.position.copy(m.userData.p0.clone().sub(cl).multiplyScalar(k).add(cl)); }
+function extreme(n, f){ const m=parNom[n], p=m.geometry.attributes.position, v=new THREE.Vector3(); let best=null, bv=-1e9; for(let i=0;i<p.count;i+=2){ v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld); const s=f(v); if(s>bv){ bv=s; best=v.clone(); } } return best; }
+function caillou(pos, r, coul){ const o=new THREE.Mesh(new THREE.IcosahedronGeometry(r,1), new THREE.MeshPhysicalMaterial({color:coul, roughness:0.35, clearcoat:0.6})); o.position.copy(pos); scene.add(o); ajouts.push(o); return o; }
+const G=()=>gaucheX;
+const EFFETS={
+  infarctus:()=>{ const apex=extreme('heart', v=>G()*v.x*1.0 - v.y*1.2 + v.z*0.8); zone('heart', apex, 0.045, 0x3a0d10); zone('coronary-arteries', apex, 0.06, 0x111111); },
+  avc:()=>{ const c=centre('brain'); const p=extreme('brain', v=>G()*v.x - Math.abs(v.y-c.y)*2); zone('brain', p, 0.05, 0x5a1020); },
+  pneumonie:()=>{ const b=boite('lung-right'); zone('lung-right', new THREE.Vector3((b.min.x+b.max.x)/2, b.min.y+(b.max.y-b.min.y)*0.18, (b.min.z+b.max.z)/2), 0.08, 0xf2f0e8); },
+  embolie:()=>{ zone('pulmonary-arteries', null, 0, 0x2a0a40); const b=boite('lung-left'); zone('lung-left', new THREE.Vector3((b.min.x+b.max.x)/2, b.min.y+(b.max.y-b.min.y)*0.25, b.min.z+(b.max.z-b.min.z)*0.3), 0.07, 0x4a1020); },
+  cirrhose:()=>{ zone('liver', null, 0, 0x6e4a1c); },
+  steatose:()=>{ zone('liver', null, 0, 0xc49a3e); },
+  calculs:()=>{ const c=centre('gallbladder'); opac(parNom['gallbladder'],0.45); [[0,0,0],[0.007,0.006,0.002],[-0.006,0.004,-0.003]].forEach(d=>caillou(c.clone().add(new THREE.Vector3(...d)), 0.0055, 0xe8c040)); },
+  appendicite:()=>{ const p=extreme('large-intestine', v=>-G()*v.x*1.2 - v.y*1.5); zone('large-intestine', p, 0.035, 0xc81818); },
+  ulcere:()=>{ const c=centre('stomach'); zone('stomach', extreme('stomach', v=>-v.distanceTo(c.clone().add(new THREE.Vector3(-G()*0.02,0.01,0.03)))), 0.015, 0x701010); },
+  femur:()=>{ const t=bout('femur-left', true); const p=t.clone().add(new THREE.Vector3(-G()*0.025,-0.03,0)); zone('femur-left', p, 0.03, 0xd01010); zone('hip-bone-left', p, 0.02, 0xd01010); },
+  anevrisme:()=>{ const b=boite('aorta'); const p=new THREE.Vector3((b.min.x+b.max.x)/2, b.min.y+(b.max.y-b.min.y)*0.12, (b.min.z+b.max.z)/2); zone('aorta', p, 0.05, 0xff3030);
+    const a=extreme('aorta', v=>-v.distanceTo(p)); const s=caillou(a, 0.022, 0xb5121d); s.material.transparent=true; s.material.opacity=0.85; },
+  goitre:()=>{ grossir('thyroid', 1.7); zone('thyroid', null, 0, 0xc0484a); },
+  splenomegalie:()=>{ grossir('spleen', 1.6); },
+};
+const blocMal=document.getElementById('bloc-maladies');
+MALADIES.forEach((m,i)=>{ const b=document.createElement('button'); b.className='btn'; b.textContent=m.nom; b.onclick=()=>maladie(i); blocMal.appendChild(b); });
+function maladie(i){ const M=MALADIES[i]; retirerMaladie(); blocMal.querySelectorAll('.btn').forEach((b,j)=>b.classList.toggle('actif',i===j));
+  meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; }); montrer(M.sys); peau(M.sys.includes('integumentary')?0.3:0);
+  if(M.trans) for(const [sname,op] of M.trans) transparent(sname,op);
+  EFFETS[M.id](); if(M.focus) isoler(M.focus, 0.18);
+  info.style.display='block'; info.innerHTML=`<span class="sys">Maladie</span><b class="nom">${M.nom}</b><p>${M.txt}</p>${M.signes?`<h2>Signes d’alerte</h2><ul>${M.signes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${M.soins?`<h2>Prise en charge et surveillance</h2><ul>${M.soins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="note">${M.rendu}</p>`; majEtiquettes(); }
+
+// ---------- gestes animés ----------
+let gesteAnim=null; const objGeste=[];
+function aiguille(longueur, coulEmbase){ const g=new THREE.Group();
+  const met=new THREE.MeshPhysicalMaterial({color:0xd8dde4, metalness:1, roughness:0.18});
+  const tige=new THREE.Mesh(new THREE.CylinderGeometry(0.0006,0.0006,longueur,12), met); tige.position.y=longueur/2; g.add(tige);
+  const pointe=new THREE.Mesh(new THREE.ConeGeometry(0.0006,0.003,12), met); pointe.position.y=-0.0015; pointe.rotation.x=Math.PI; g.add(pointe);
+  const emb=new THREE.Mesh(new THREE.CylinderGeometry(0.0035,0.0028,0.02,20), new THREE.MeshPhysicalMaterial({color:coulEmbase, roughness:0.3, transmission:0.3, transparent:true, opacity:0.95})); emb.position.y=longueur+0.01; g.add(emb);
+  return g; }
+function arreterGeste(){ gesteAnim=null; for(const o of objGeste) o.parent.remove(o); objGeste.length=0; }
+function surPeauN(pt, dir){ const d=dir.clone().normalize(); rayP.set(pt.clone().add(d.clone().multiplyScalar(0.5)), d.clone().negate()); const h=rayP.intersectObject(peauMesh,false); if(!h.length) return null;
+  let best=h[0]; for(const x of h) if(x.point.distanceTo(pt)<best.point.distanceTo(pt)) best=x; const n=best.face.normal.clone().transformDirection(peauMesh.matrixWorld); if(n.dot(d)<0) n.negate(); return {p:best.point.clone(), n}; }
+const TXT_GESTES = D.gestes;
+function geste(g){ arreterGeste(); document.querySelectorAll('#bloc-gestes .btn').forEach(b=>b.classList.toggle('actif',b.dataset.g===g));
+  meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; });
+  let cible, dirAxe, angle, profondeur, coul, camDir;
+  if(g==='catheter'){ montrer(['integumentary','skeletal','cardiovascular','muscular']); peau(0.35); transparent('muscular',0.25); transparent('skeletal',0.6);
+    const c='left', coude=bout('humerus-'+c,false).add(new THREE.Vector3(0,-0.015,0)), s=surPeauN(coude, AV);
+    cible=s; const poignet=bout('radius-'+c,false); dirAxe=coude.clone().sub(poignet).normalize(); angle=THREE.MathUtils.degToRad(25); profondeur=0.006; coul=0xf28cc0; camDir=new THREE.Vector3(G()*0.9,0.25,0.6); }
+  else { montrer(['integumentary','skeletal','muscular']); peau(0.25);
+    if(g==='im'){ const c='left'; cible=surPeauN(aHauteur('deltoid-'+c,0.62), lat(c).add(new THREE.Vector3(0,0,0.15))); camDir=new THREE.Vector3(G()*1,0.2,0.45); }
+    else { const c='left'; cible=surPeauN(aHauteur('femur-'+c,0.5), lat(c).add(new THREE.Vector3(0,0,0.25))); camDir=new THREE.Vector3(G()*1,0.15,0.5); }
+    angle=Math.PI/2; profondeur=0.025; coul=0x3fa0ff; for(const n of (g==='im'?['deltoid-left']:['quadriceps-femoris-left'])) opac(parNom[n],0.45); }
+  if(!cible){ return; }
+  const n=cible.n; let dirAig;
+  if(angle===Math.PI/2) dirAig=n.clone().negate();
+  else { const t=dirAxe.clone().sub(n.clone().multiplyScalar(dirAxe.dot(n))).normalize(); dirAig=t.clone().multiplyScalar(Math.cos(angle)).sub(n.clone().multiplyScalar(Math.sin(angle))).normalize(); }
+  const L=angle===Math.PI/2?0.038:0.032, a=aiguille(L, coul); a.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0), dirAig); scene.add(a); objGeste.push(a);
+  const depart=cible.p.clone().sub(dirAig.clone().multiplyScalar(0.03)), fin=cible.p.clone().add(dirAig.clone().multiplyScalar(profondeur));
+  gesteAnim={t0:performance.now(), depart, fin, a};
+  const d=document.createElement('div'); d.className='repere'; d.style.color='#ffd166'; d.innerHTML=`<span class="pt"></span><span class="lb">${TXT_GESTES[g].etiquette}</span>`; const lab=new CSS2DObject(d); lab.position.copy(cible.p); scene.add(lab); objGeste.push(lab);
+  if(g!=='catheter'){ const perp=n.clone().cross(new THREE.Vector3(0,1,0)); if(perp.z<0) perp.negate(); camDir=perp.normalize().multiplyScalar(0.9).add(n.clone().multiplyScalar(0.45)).add(new THREE.Vector3(0,0.15,0)); }
+  allerA(cible.p, cible.p.clone().add(camDir.normalize().multiplyScalar(g==='catheter'?0.42:0.3)));
+  const T=TXT_GESTES[g]; info.style.display='block'; info.innerHTML=`<span class="sys">Geste de soin (animation pédagogique)</span><b class="nom">${T.nom}</b><ul>${T.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T.note}</p>`; }
+document.querySelectorAll('#bloc-gestes .btn').forEach(b=>b.onclick=()=>geste(b.dataset.g));
+
+
+// ---------- atelier : sortir un organe du corps ----------
+const ATELIER={
+  coeur:{nom:'Cœur', noms:['heart','coronary-arteries','cardiac-veins'], txt:'Coupé de face, le cœur montre ses quatre cavités : oreillettes en haut, ventricules en bas, séparés par les valves. La paroi du ventricule gauche est la plus épaisse : c’est lui qui envoie le sang dans tout le corps. Fais défiler la coupe pour voir les valves, les cordages et les piliers.'},
+  poumons:{nom:'Poumons', noms:['lung-left','lung-right','trachea','bronchi','pulmonary-arteries','pulmonary-veins'], txt:'La trachée se divise en deux bronches souches, qui se ramifient dans chaque poumon. Les artères pulmonaires (en bleu : ce sont des artères, mais elles portent du sang pauvre en dioxygène) et les veines pulmonaires (en rouge, sang riche en dioxygène) suivent cet arbre jusqu’aux alvéoles. Coupe les poumons pour voir l’arbre bronchique à l’intérieur.'},
+  cerveau:{nom:'Encéphale', noms:['brain','cerebellum','brainstem','cerebrum-deep-structures','arteries-of-brain','pituitary-gland','pineal-gland'], txt:'L’encéphale comprend le cerveau (deux hémisphères plissés de circonvolutions), le cervelet à l’arrière et le tronc cérébral qui le relie à la moelle. En coupe, on voit le cortex replié et les structures profondes (noyaux gris), ainsi que les artères qui l’irriguent.'},
+  foie:{nom:'Foie et vésicule', noms:['liver','gallbladder'], txt:'Le foie reçoit le sang de l’intestin par la veine porte, chargé des nutriments absorbés, pour les transformer et les stocker. Ses deux lobes principaux (droit, volumineux, et gauche) sont bien visibles. La vésicule biliaire, sous le foie, stocke la bile.'},
+  estomac:{nom:'Estomac et œsophage', noms:['stomach','esophagus'], txt:'L’œsophage débouche dans l’estomac par le cardia ; l’estomac se vide dans le duodénum par le pylore. Coupé, il montre sa poche creuse où les aliments sont brassés.'},
+  pancreas:{nom:'Pancréas et rate', noms:['pancreas','spleen'], txt:'Le pancréas, couché derrière l’estomac, fabrique le suc pancréatique et l’insuline. La rate, à son extrémité gauche, filtre le sang.'},
+  intestins:{nom:'Intestins', noms:['small-intestine','large-intestine'], txt:'L’intestin grêle, très long, est replié en anses au centre de l’abdomen ; le côlon l’encadre comme un cadre. Coupe-les pour voir leur lumière creuse.'},
+  cou:{nom:'Larynx, thyroïde, trachée', noms:['larynx','thyroid','trachea','pharynx'], txt:'Le larynx, qui contient les cordes vocales, surmonte la trachée ; la thyroïde, en forme de papillon, l’entoure en avant.'},
+  oeil:{nom:'Œil et ses muscles', noms:['eye-left','extraocular-muscles-left'], txt:'Le globe oculaire est mis en mouvement par six muscles. Coupé, il montre sa cavité.'},
+  crane:{nom:'Crâne', noms:['skull','mandible','upper-teeth','lower-teeth'], txt:'Le crâne protège l’encéphale ; la mandibule est le seul os mobile de la tête. Coupe-le pour voir la boîte crânienne et les sinus.'},
+  bassin:{nom:'Bassin', noms:['hip-bone-left','hip-bone-right','sacrum','coccyx'], txt:'Les deux os coxaux, le sacrum et le coccyx forment le bassin, qui transmet le poids du tronc aux jambes et protège les organes du petit bassin.'},
+  genou:{nom:'Fémur, rotule et tibia', noms:['femur-left','patella-left','tibia-left','fibula-left'], txt:'Le fémur, l’os le plus long du corps, s’articule avec le tibia au genou ; la rotule glisse en avant. Coupe-les pour voir l’intérieur des os.'},
+};
+const blocAt=document.getElementById('liste-atelier');
+for(const [k,v] of Object.entries(ATELIER)){ const b=document.createElement('button'); b.className='btn'; b.textContent=v.nom; b.dataset.a=k; b.onclick=()=>sortir(k); blocAt.appendChild(b); }
+let atelier=null; const planAt=new THREE.Plane(); const SCENE_C=new THREE.Vector3(0,1.05,0.15);
+function fermerAtelier(){ if(!atelier) return; scene.remove(atelier.g); atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier=null; ctl.autoRotate=false; for(const s in groupes) groupes[s].visible=true; appliquer(); }
+function sortir(k){ fermerAtelier(); const A=ATELIER[k]; blocAt.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.a===k));
+  info.style.display='none'; viderRepères(); meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; o.material.clippingPlanes=null; o.material.side=THREE.FrontSide; });
+  const g=new THREE.Group(), src=A.noms.filter(n=>parNom[n]); const b=new THREE.Box3(); src.forEach(n=>b.expandByObject(parNom[n])); const c=b.getCenter(new THREE.Vector3()), taille=b.getSize(new THREE.Vector3()).length();
+  for(const n of src){ const m=parNom[n], cl=new THREE.Mesh(m.geometry, materiau(m.userData.sys, n)); cl.name=n; cl.userData={sys:m.userData.sys, clone:true};
+    m.matrixWorld.decompose(cl.position, cl.quaternion, cl.scale); cl.position.sub(c); cl.castShadow=true; cl.receiveShadow=true; cl.material.side=THREE.DoubleSide; cl.material.clippingPlanes=[planAt]; cl.material.clipShadows=true; g.add(cl); }
+  g.position.copy(c); scene.add(g);
+  const echelle=Math.min(6, 0.42/taille); atelier={g, k, t0:performance.now(), de:c.clone(), vers:SCENE_C.clone(), echelle, taille, labels:[]};
+  // le corps s’efface
+  setTimeout(()=>{ if(atelier && atelier.g===g) for(const s in groupes) groupes[s].visible=false; }, 450);
+  const d=0.42*1.9; allerA(SCENE_C, SCENE_C.clone().add(new THREE.Vector3(0.25*d,0.12*d,d)), 1300);
+  majCoupeAt(); poserLabelsAt();
+  info.style.display='block'; info.innerHTML=`<span class="sys">Organe sorti du corps (agrandi ×${echelle.toFixed(1)})</span><b class="nom">${A.nom}</b><p>${A.txt}</p><p class="note">Tourne autour avec la souris ou le doigt, zoome, et fais défiler la coupe pour explorer l’intérieur. Touche une partie pour son nom.</p>`; }
+function majCoupeAt(){ if(!atelier) return; const a=document.getElementById('at-axe').value, k=document.getElementById('at-pos').value/1000;
+  const b=new THREE.Box3().setFromObject(atelier.g); if(!a){ planAt.set(new THREE.Vector3(0,-1,0), 1e3); return; }
+  if(a==='f'){ planAt.normal.set(0,0,-1); planAt.constant=b.min.z+(b.max.z-b.min.z)*k; }
+  if(a==='s'){ planAt.normal.set(-1,0,0); planAt.constant=b.min.x+(b.max.x-b.min.x)*k; }
+  if(a==='h'){ planAt.normal.set(0,-1,0); planAt.constant=b.min.y+(b.max.y-b.min.y)*k; } }
+document.getElementById('at-axe').onchange=()=>{ majCoupeAt(); poserLabelsAt(); }; document.getElementById('at-pos').oninput=majCoupeAt;
+document.getElementById('at-tour').onchange=e=>{ ctl.autoRotate=e.target.checked; ctl.autoRotateSpeed=1.6; };
+document.getElementById('at-etiq').onchange=()=>poserLabelsAt();
+document.getElementById('at-retour').onclick=()=>{ if(!atelier) return; atelier.retour=performance.now(); };
+// repères des cavités du cœur (approximatifs, placés par quadrants de la boîte englobante, vue de face)
+function poserLabelsAt(){ if(!atelier) return; atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier.labels=[];
+  if(atelier.k!=='coeur' || !document.getElementById('at-etiq').checked) return;
+  const h=atelier.g.children.find(o=>o.name==='heart'), b=new THREE.Box3().setFromObject(h); const L=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const sx=b.max.x-b.min.x, sy=b.max.y-b.min.y, gx=gaucheX; const mx=(b.min.x+b.max.x)/2, z=(b.min.z+b.max.z)/2;
+  const pts=[['Oreillette droite', L(mx-gx*sx*0.28, b.min.y+sy*0.62, z)],['Ventricule droit', L(mx-gx*sx*0.1, b.min.y+sy*0.3, z)],['Oreillette gauche', L(mx+gx*sx*0.12, b.min.y+sy*0.7, z)],['Ventricule gauche', L(mx+gx*sx*0.25, b.min.y+sy*0.28, z)]];
+  for(const [t,p] of pts){ const d=document.createElement('div'); d.className='repere'; d.style.color='#ffd166'; d.innerHTML=`<span class="pt" style="width:10px;height:10px;inset:2px"></span><span class="lb">${t}</span>`;
+    const o=new CSS2DObject(d); atelier.g.worldToLocal(p); o.position.copy(p); atelier.g.add(o); atelier.labels.push(o); } }
+function animerAtelier(){ if(!atelier) return; const A=atelier;
+  if(A.retour){ const k=Math.min(1,(performance.now()-A.retour)/900), e=k*k*(3-2*k); A.g.position.lerpVectors(A.vers, A.de, e); A.g.scale.setScalar(A.echelle+(1-A.echelle)*e); if(k>=0.5) for(const s in groupes) groupes[s].visible=true; if(k>=1){ fermerAtelier(); choisirMode('organes'); } return; }
+  const k=Math.min(1,(performance.now()-A.t0)/1300), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; A.g.position.lerpVectors(A.de, A.vers, e); A.g.scale.setScalar(1+(A.echelle-1)*e); majCoupeAt(); }
+
+// ---------- quiz ----------
+let attendu=null, score=[0,0]; const repQuiz=document.getElementById('quiz-r');
+function question(){ const vis=meshes.filter(o=>groupes[o.userData.sys].visible && o.userData.sys!=='integumentary' && FR[base(o.name)] && !/nerves|veins-of|arteries-of|sympathetic|nerve-roots|cardiac-veins/.test(o.name));
+  attendu=vis[Math.floor(Math.random()*vis.length)]; document.getElementById('quiz-q').textContent='Touche : '+nomFr(attendu.name); repQuiz.textContent=''; majScore(); }
+function majScore(){ document.getElementById('quiz-score').textContent=`Score : ${score[0]} / ${score[1]}`; }
+function repondre(o){ if(!attendu) return; score[1]++;
+  if(o===attendu){ score[0]++; repQuiz.innerHTML='<span class="ok">Bravo, c’est bien ça ! ✅</span>'; surligner(o); setTimeout(question,1200); }
+  else { repQuiz.innerHTML=`<span class="ko">Tu as touché : ${nomFr(o.name)}. La bonne réponse est en vert.</span>`; surligner(attendu); cadrer(attendu,4); attendu=null; } majScore(); }
+document.getElementById('quiz-suiv').onclick=question;
+
+{ const q=new URLSearchParams(location.search), chap=q.get('chap'), mid=q.get('m');
+  let i=chap ? CHAPITRES.findIndex(c=>c.id===chap) : -1; if(i<0 && mid) i=CHAPITRES.findIndex(c=>c.mid===mid);
+  if(i>=0){ document.getElementById('chap').value=String(i); placer(0.3); anim=null; choisirMode('chapitres'); }
+  else { choisirMode('explorer'); placer(0.3); anim=null; } }
+const horloge=new THREE.Clock();
+rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(); U.uTemps.value=t;
+  if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/anim.d), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ctl.target.lerpVectors(anim.c0,anim.c1,e); cam.position.lerpVectors(anim.p0,anim.p1,e); if(k>=1) anim=null; }
+  if(bat){ const ph=(t*1.2)%1, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.06:(ph<0.35?Math.sin((ph-0.15)/0.2*Math.PI)*0.03:0); coeur.scale.setScalar(coeurBase.x*(1+k)); }
+  if(gesteAnim){ const k=((performance.now()-gesteAnim.t0)/2600)%2.2, e=Math.min(1,k), ee=e<0.5?2*e*e:1-Math.pow(-2*e+2,2)/2; gesteAnim.a.position.lerpVectors(gesteAnim.depart, gesteAnim.fin, ee); }
+  animerAtelier();
+  ctl.update(); if(hq) composeur.render(); else rendu.render(scene,cam); etiquettes.render(scene,cam); });
+window.__pret=true;

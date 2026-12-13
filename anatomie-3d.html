@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1RkuOKYlCLaXova92cwjAggvNsoscp/c4ZI4DMO7ziw='; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c111f">
+<link rel="icon" href="img/icone.svg">
+<title>Ami des mots — Atlas anatomique 3D (Médecine et Infirmier)</title>
+<!-- v14.17 : atlas 3D. Code : js/anatomie-3d.js ; textes : js/anatomie-3d-donnees.js ; modèles : assets/anatomie (CC BY-SA 4.0). -->
+<style>
+:root{--fond:#0c111f;--bord:#2c3657;--texte:#eef1fb;--doux:#a9b2cf;--accent:#2ed3a3;--alerte:#ff7a7a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 35%,#24304f 0%,#111829 55%,#090d18 100%)}
+#panneau{position:fixed;top:12px;left:12px;width:330px;max-height:calc(100% - 24px);overflow:auto;background:rgba(20,26,46,.93);backdrop-filter:blur(6px);border:1px solid var(--bord);border-radius:14px;padding:14px;z-index:3}
+h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.onglets{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.onglets button{font-size:12.5px;padding:7px 2px}
+.onglets button,.btn{background:#242d4a;color:var(--texte);border:1px solid var(--bord);border-radius:9px;padding:7px 4px;cursor:pointer;font:inherit;font-size:13px}
+.onglets button.actif{background:var(--accent);color:#06281f;border-color:var(--accent);font-weight:700}
+.btn{padding:6px 10px;margin:2px 0}.btn:hover,.onglets button:hover{filter:brightness(1.15)}
+label.sys{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer}
+label.sys i{width:12px;height:12px;border-radius:3px;display:inline-block}
+input[type=range]{width:100%}
+#info{position:fixed;right:12px;bottom:12px;width:360px;max-width:calc(100% - 24px);max-height:60%;overflow:auto;background:rgba(20,26,46,.95);border:1px solid var(--bord);border-radius:14px;padding:14px;display:none;z-index:3}
+#info b.nom{font-size:18px;display:block}#info .sys{color:var(--doux);font-size:13px}#info ul{padding-left:18px;margin:6px 0}
+#chargement{position:fixed;inset:0;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center;font-size:18px;background:var(--fond);z-index:9}
+.note{color:var(--doux);font-size:12.5px}
+#quiz-q{font-size:17px;font-weight:700;margin:6px 0}.ok{color:var(--accent)}.ko{color:var(--alerte)}
+#credits{font-size:11px;margin-top:10px;border-top:1px solid var(--bord);padding-top:8px}#credits a{color:var(--doux)}
+.repere{position:relative;width:14px;height:14px;cursor:pointer;pointer-events:auto}
+.repere .pt{position:absolute;inset:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 3px rgba(0,0,0,.35),0 0 12px currentColor;background:currentColor}
+.repere .lb{position:absolute;left:20px;top:50%;transform:translateY(-50%);background:rgba(10,14,26,.82);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:12px;padding:2px 7px;border-radius:7px;white-space:nowrap}
+.repere:hover .lb{background:#000}
+#legende{margin-top:8px}#legende div{display:flex;gap:6px;align-items:flex-start;margin:4px 0;font-size:13px;cursor:pointer}#legende i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:4px}
+#bloc-maladies{display:flex;flex-wrap:wrap;gap:4px}#bloc-maladies .btn{font-size:12.5px;padding:5px 8px;margin:0}#bloc-maladies .btn.actif{background:#ff8a7a;color:#2a0a06}
+#liste-atelier .btn{font-size:12.5px;padding:5px 8px;margin:0}#liste-atelier .btn.actif{background:#8b6cff;color:#fff}
+#bloc-organes{display:flex;flex-wrap:wrap;gap:4px}#bloc-organes .btn{font-size:12.5px;padding:5px 8px;margin:0}#bloc-organes .btn.actif{background:var(--accent);color:#06281f}
+.avert{background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.35);border-radius:9px;padding:7px 9px;font-size:12px;color:#ffe2b0;margin-top:8px}
+@media (max-width:700px){#panneau{width:calc(100% - 24px);max-height:44%}#info{bottom:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script src="js/anatomie-3d-donnees.js"></script>
+<script type="module" src="js/anatomie-3d.js"></script>
+</head><body>
+<div id="chargement"><div>Chargement du corps humain en 3D…</div><div class="note">environ 6 Mo, quelques secondes</div></div>
+<div id="scene"></div>
+<div id="panneau">
+  <a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a>
+  <h1>🩺 Atlas anatomique 3D</h1>
+  <div class="onglets">
+    <button data-mode="explorer" class="actif">Explorer</button><button data-mode="atelier">🔬 Sortir un organe</button><button data-mode="organes">Organes</button><button data-mode="chapitres">Chapitres</button><button data-mode="maladies">Maladies</button><button data-mode="quiz">Quiz</button>
+    <button data-mode="perfuser">Perfuser</button><button data-mode="pouls">Pouls</button><button data-mode="coeur">Cœur</button><button data-mode="injection">Injection</button><button data-mode="gestes">Gestes</button>
+  </div>
+  <div id="texte-mode" class="note" style="margin-top:8px"></div>
+  <div id="legende"></div>
+  <div id="bloc-organes" style="display:none;margin-top:8px"></div>
+  <div id="bloc-chap" style="display:none;margin-top:8px"><select id="chap" style="width:100%;padding:7px;border-radius:9px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"></select></div>
+  <div id="bloc-atelier" style="display:none;margin-top:8px">
+    <div id="liste-atelier" style="display:flex;flex-wrap:wrap;gap:4px"></div>
+    <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="note">Couper</span><select id="at-axe" style="flex:1;padding:5px;border-radius:8px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"><option value="">sans coupe</option><option value="f" selected>de face</option><option value="s">de profil</option><option value="h">horizontale</option></select></div>
+    <input type="range" id="at-pos" min="0" max="1000" value="500">
+    <label class="sys"><input type="checkbox" id="at-tour"> Rotation automatique</label>
+    <label class="sys"><input type="checkbox" id="at-etiq" checked> Repères à l’intérieur (cœur)</label>
+    <button class="btn" id="at-retour">↩ Remettre dans le corps</button>
+  </div>
+  <div id="bloc-maladies" style="display:none;margin-top:8px"></div>
+  <div id="bloc-gestes" style="display:none;margin-top:8px"><button class="btn" data-g="catheter">💉 Pose de cathéter au pli du coude</button><button class="btn" data-g="im">💉 Injection IM dans le deltoïde</button><button class="btn" data-g="vl">💉 Injection IM, vaste latéral</button></div>
+  <div id="bloc-quiz" style="display:none"><div id="quiz-q"></div><div id="quiz-r"></div><div><button class="btn" id="quiz-suiv">Question suivante</button> <span id="quiz-score" class="note"></span></div></div>
+  <div id="bloc-coeur" style="display:none;margin-top:6px"><button class="btn" id="bat">⏸ Arrêter le battement</button> <button class="btn" id="coro">Artères coronaires</button></div>
+  <div class="avert" id="avert" style="display:none"></div>
+  <h2>Systèmes</h2><div id="systemes"></div>
+  <h2>Transparence de la peau</h2><input type="range" id="peau" min="0" max="100" value="30">
+  <h2>Outils</h2>
+  <label class="sys"><input type="checkbox" id="etiq"> Étiquettes des organes et des os</label>
+  <label class="sys"><input type="checkbox" id="flux"> Circulation du sang (artères → / veines ←)</label>
+  <div style="display:flex;gap:6px;align-items:center;margin-top:4px"><span class="note">Coupe</span><select id="coupe" style="flex:1;padding:5px;border-radius:8px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"><option value="">aucune</option><option value="h">horizontale (axiale)</option><option value="f">de face (frontale)</option><option value="s">de profil (sagittale)</option></select></div>
+  <input type="range" id="coupe-pos" min="0" max="1000" value="500" disabled>
+  <h2>Vue</h2><button class="btn" id="face">Face</button> <button class="btn" id="dos">Dos</button> <button class="btn" id="profil">Profil</button> <button class="btn" id="reinit">Recentrer</button>
+  <label class="sys" style="margin-top:6px"><input type="checkbox" id="hq" checked> Rendu haute qualité (ombres de contact)</label>
+  <p class="note">Glisser pour tourner, molette ou pincer pour zoomer, clic droit (ou deux doigts) pour déplacer. Touche une structure ou un repère pour l’explication.</p>
+  <div id="credits" class="note">Atlas réservé aux parties Médecine et Infirmier d’Ami des mots. Modèles : <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), d’après BodyParts3D (DBCLS, CC BY-SA 2.1 JP), adaptés (structures regroupées, simplifiés). Licence des modèles : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (texte et provenance : <a href="assets/anatomie/LICENSE.md" target="_blank">assets/anatomie/LICENSE.md</a>) ; elle s’applique aux modèles seulement, pas à l’application. Repères cliniques placés automatiquement et approximatifs. Démo pédagogique : ne remplace ni la formation, ni les protocoles, ni un professionnel de santé.</div>
+</div>
+<div id="info"></div>
+</body></html>

@@ -5,6 +5,15 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.17 — Atlas anatomique 3D (Médecine et Infirmier)
+
+- Nouvelle page anatomie-3d.html : corps humain en 3D réaliste (8 systèmes, environ 250 structures nommées en français), à partir des modèles Z-Anatomy / BodyParts3D sous licence CC BY-SA 4.0 (assets/anatomie, attribution et provenance dans assets/anatomie/LICENSE.md ; la licence ne couvre que les modèles).
+- Modes : Explorer, Sortir un organe (cœur, poumons, encéphale… agrandis, coupés pour voir l’intérieur : cavités et valves du cœur, arbre bronchique, plis du cerveau), Organes (fiches), Chapitres (les 117 chapitres de Médecine, Médecine clinique et Infirmier reliés à leur vue 3D), Maladies (13), Quiz, Perfuser, Pouls, Cœur (foyers d’auscultation), Injection IM, Gestes animés (cathéter, injections) ; coupes du corps, circulation, étiquettes.
+- Accès depuis les matières Médecine, Médecine clinique et Infirmier : bouton « 🫀 Atlas anatomique 3D » et un bouton 🫀 à côté de chaque chapitre, qui ouvre directement la bonne vue.
+- Three.js local (vendor/, trois modules ajoutés : OrbitControls, RoomEnvironment, CSS2DRenderer) : aucune dépendance en ligne. Les modèles (environ 5 Mo) ne sont gardés pour le hors-ligne qu’une fois l’atlas ouvert.
+- Contenus pédagogiques, repères approximatifs signalés, aucune posologie.
+- Nouveau test v14.17.
+
 ## Version 14.16 — STL complétée (1re et Tle)
 
 - 12 nouveaux chapitres de STL, 20 questions chacun (240 questions) : en 1re, biochimie (biomolécules, enzymes, ADN, métabolisme), cellules et micro-organismes, microbiologie (asepsie, cultures, dénombrement, sécurité), mesure au laboratoire (solutions, dilutions, incertitudes, qualité), SPCL chimie et SPCL physique ; en Tle, immunologie, génie génétique et PCR, enzymologie, bioproduction et qualité, SPCL chimie et physique de terminale.
