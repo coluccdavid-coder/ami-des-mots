@@ -103,7 +103,8 @@ const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
 const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
 const composeur=new EffectComposer(rendu); composeur.addPass(new RenderPass(scene,cam));
 const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao); composeur.addPass(new OutputPass());
-let hq=true; document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
+let hq=!matchMedia('(max-width:700px)').matches; document.getElementById('hq').checked=hq; rendu.shadowMap.enabled=hq; if(!hq) rendu.setPixelRatio(Math.min(devicePixelRatio,1.5));   // téléphone : rendu allégé par défaut
+document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
 addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); etiquettes.setSize(innerWidth,innerHeight); });
 
 // animation douce de caméra
@@ -179,9 +180,15 @@ const objRep=[];
 function viderRepères(){ for(const o of objRep){ o.parent.remove(o); o.element.remove(); } objRep.length=0; }
 function poserRepères(liste){ viderRepères(); for(const r of liste){ const d=document.createElement('div'); d.className='repere'; d.style.color=r.coul; d.innerHTML=`<span class="pt"></span><span class="lb">${r.nom}</span>`;
   d.addEventListener('pointerup',e=>{ e.stopPropagation(); ficheRepère(r); }); const o=new CSS2DObject(d); o.position.copy(r.pos); scene.add(o); objRep.push(o); } }
-const info=document.getElementById('info');
+const info=document.getElementById('info'), infoCorps=document.getElementById('info-corps');
+document.getElementById('info-x').onclick=()=>{ info.style.display='none'; if(selection){ eteindre(selection); selection=null; } };
+document.getElementById('info-plier').onclick=()=>{ info.classList.toggle('plie'); document.getElementById('info-plier').textContent=info.classList.contains('plie')?'▴':'▾'; };
+new MutationObserver(()=>{ info.classList.remove('plie'); document.getElementById('info-plier').textContent='▾'; }).observe(infoCorps,{childList:true});
+const MOBILE=matchMedia('(max-width:700px)').matches, panneau=document.getElementById('panneau');
+if(MOBILE) panneau.classList.add('replie');
+document.getElementById('options').onclick=e=>{ const r=panneau.classList.toggle('replie'); e.target.setAttribute('aria-expanded', String(!r)); e.target.textContent=r?'⚙️ Options et systèmes':'✕ Fermer les options'; };
 function ficheRepère(r){ const f=FICHES[r.cle]||{}; info.style.display='block';
-  info.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">🔍 Zoomer</button> <button class="btn" id="fe">Fermer</button>`;
+  infoCorps.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">🔍 Zoomer</button> <button class="btn" id="fe">Fermer</button>`;
   document.getElementById('zr').onclick=()=>{ const n=r.pos.clone(), dir=cam.position.clone().sub(ctl.target).normalize(); allerA(n, n.clone().add(dir.multiplyScalar(0.55))); };
   document.getElementById('fe').onclick=()=>info.style.display='none'; }
 
@@ -202,8 +209,8 @@ function transparent(s, op){ groupes[s].traverse(o=>{ if(o.isMesh) opac(o,op); }
 const ray=new THREE.Raycaster(), souris=new THREE.Vector2(); let selection=null, depart=null;
 function surligner(o, coul=0x2ed3a3, k=0.45){ if(selection&&selection!==o) eteindre(selection); selection=o; o.material.emissive=new THREE.Color(coul); o.material.emissiveIntensity=o===peauMesh?0.2:k; }
 function eteindre(o){ o.material.emissive=new THREE.Color(0); }
-function afficher(o){ if(o.userData.clone){ info.style.display='block'; info.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${INFO[base(o.name)]?`<p>${INFO[base(o.name)]}</p>`:''}`; return; } const i=INFO[base(o.name)]; info.style.display='block';
-  info.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${i?`<p>${i}</p>`:''}<button class="btn" id="zr">🔍 Zoomer dessus</button> <button class="btn" id="fe">Fermer</button>`;
+function afficher(o){ if(o.userData.clone){ info.style.display='block'; infoCorps.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${INFO[base(o.name)]?`<p>${INFO[base(o.name)]}</p>`:''}`; return; } const i=INFO[base(o.name)]; info.style.display='block';
+  infoCorps.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${i?`<p>${i}</p>`:''}<button class="btn" id="zr">🔍 Zoomer dessus</button> <button class="btn" id="fe">Fermer</button>`;
   document.getElementById('zr').onclick=()=>cadrer(o); document.getElementById('fe').onclick=()=>{ info.style.display='none'; if(selection){ eteindre(selection); selection=null; } }; }
 function pointe(ev){ const r=rendu.domElement.getBoundingClientRect(); souris.set((ev.clientX-r.left)/r.width*2-1, -(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(souris,cam);
   const cibles=meshes.filter(m=>{ let p=m; while(p){ if(!p.visible) return false; p=p.parent; } return !(m.material.transparent && m.material.opacity<0.6); });
@@ -259,9 +266,9 @@ function isoler(noms, fantome=0.07){ const set=new Set(noms.filter(n=>parNom[n])
   const dir=cam.position.clone().sub(ctl.target); dir.y=0; if(dir.length()<1e-3) dir.set(0,0,1); dir.normalize().multiplyScalar(Math.max(t*2.3,0.35)); allerA(c, c.clone().add(dir).add(new THREE.Vector3(0,t*0.25,0))); }
 const blocOrg=document.getElementById('bloc-organes');
 for(const [n,lib] of ORGANES){ const b=document.createElement('button'); b.className='btn'; b.textContent=lib; b.dataset.o=n; b.onclick=()=>organe(n); blocOrg.appendChild(b); }
-function organe(n){ blocOrg.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.o===n)); const [,lib,f]=ORGANES.find(x=>x[0]===n);
+function organe(n){ blocOrg.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.o===n)); const [,lib,f]=ORGANES.find(x=>x[0]===n); if(selCoupe.value){ selCoupe.value=''; majCoupe(); }
   peau(n==='skin'?1:0); if(n==='skin'){ meshes.forEach(o=>{ if(o!==peauMesh) opac(o,1); }); cadrer(peauMesh,0.9); } else { groupes.integumentary.visible=false; isoler(n.startsWith('adrenal')?['adrenal-gland-left','adrenal-gland-right']:n.startsWith('eye')?['eye-left','eye-right']:[n]); }
-  info.style.display='block'; info.innerHTML=`<b class="nom">${lib}</b><span class="sys">${SYS[parNom[n].userData.sys].nom}</span><h2>Rôle</h2><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Examens</h2><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Maladies fréquentes</h2><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">Tourne autour de l’organe pour le voir sous toutes ses faces. Le modèle montre sa forme extérieure, pas sa structure interne.</p>`; majEtiquettes(); }
+  info.style.display='block'; infoCorps.innerHTML=`<b class="nom">${lib}</b><span class="sys">${SYS[parNom[n].userData.sys].nom}</span><h2>Rôle</h2><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Examens</h2><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Maladies fréquentes</h2><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">Tourne autour de l’organe pour le voir sous toutes ses faces. Le modèle montre sa forme extérieure, pas sa structure interne.</p>`; majEtiquettes(); }
 const selChap=document.getElementById('chap'); { let g=null, cur=null; CHAPITRES.forEach((c,i)=>{ if(c.m!==cur){ g=document.createElement('optgroup'); g.label=c.m; selChap.appendChild(g); cur=c.m; } const op=document.createElement('option'); op.value=i; op.textContent=c.nom; g.appendChild(op); }); }
 selChap.onchange=()=>chapitre(+selChap.value);
 const NOM_MODES={perfuser:'💉 Perfuser',pouls:'❤️ Pouls',coeur:'🫀 Cœur',injection:'💉 Injection IM'};
@@ -269,7 +276,7 @@ selChap.value=String(Math.max(0,CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nom
 function chapitre(i){ const c=CHAPITRES[i]; montrer(c.sys); peau(c.sys.includes('integumentary')?0.35:0); viderRepères();
   if(c.focus.length) isoler(c.focus, 0.12); else vue(0.3);
   const liste=c.focus.filter(n=>parNom[n]).map(n=>`<li><a href="#" data-z="${n}" style="color:#9fe8d2">${nomFr(n)}</a></li>`).join('');
-  info.style.display='block'; info.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>Structures concernées</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>Gestes associés</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>Structures concernées</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>Gestes associés</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
   info.querySelectorAll('[data-z]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const o=parNom[a.dataset.z]; surligner(o,0x2ed3a3,0.6); cadrer(o,2.5); });
   info.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choisirMode(b.dataset.m)); majEtiquettes(); }
 
@@ -277,7 +284,7 @@ function chapitre(i){ const c=CHAPITRES[i]; montrer(c.sys); peau(c.sys.includes(
 // ---------- étiquettes ----------
 const ETIQ=[...new Set([...ORGANES.map(o=>o[0]),'eye-right','lung-right','skull','sternum','ribs-left','femur-left','femur-right','humerus-left','humerus-right','hip-bone-left','hip-bone-right','scapula-left','clavicle-right','tibia-left','spleen','kidney-left'])].filter(n=>parNom[n] && n!=='skin');
 const objEtiq=[];
-function majEtiquettes(){ for(const o of objEtiq){ o.parent.remove(o); o.element.remove(); } objEtiq.length=0; if(!document.getElementById('etiq').checked) return;
+function majEtiquettes(){ for(const o of objEtiq){ o.parent.remove(o); o.element.remove(); } objEtiq.length=0; if(atelier || !document.getElementById('etiq').checked) return;
   for(const n of ETIQ){ const m=parNom[n]; let p=m, vis=true; while(p){ if(!p.visible){ vis=false; break; } p=p.parent; } if(!vis || (m.material.transparent && m.material.opacity<0.3)) continue;
     const d=document.createElement('div'); d.className='repere'; d.style.color='#e8eefc'; d.innerHTML=`<span class="pt" style="width:8px;height:8px;inset:3px;border-width:1px"></span><span class="lb" style="font-size:11px">${nomFr(n)}</span>`;
     const o=new CSS2DObject(d); o.position.copy(new THREE.Box3().setFromObject(m).getCenter(new THREE.Vector3())); scene.add(o); objEtiq.push(o); } }
@@ -332,7 +339,7 @@ function maladie(i){ const M=MALADIES[i]; retirerMaladie(); blocMal.querySelecto
   meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; }); montrer(M.sys); peau(M.sys.includes('integumentary')?0.3:0);
   if(M.trans) for(const [sname,op] of M.trans) transparent(sname,op);
   EFFETS[M.id](); if(M.focus) isoler(M.focus, 0.18);
-  info.style.display='block'; info.innerHTML=`<span class="sys">Maladie</span><b class="nom">${M.nom}</b><p>${M.txt}</p>${M.signes?`<h2>Signes d’alerte</h2><ul>${M.signes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${M.soins?`<h2>Prise en charge et surveillance</h2><ul>${M.soins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="note">${M.rendu}</p>`; majEtiquettes(); }
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Maladie</span><b class="nom">${M.nom}</b><p>${M.txt}</p>${M.signes?`<h2>Signes d’alerte</h2><ul>${M.signes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${M.soins?`<h2>Prise en charge et surveillance</h2><ul>${M.soins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="note">${M.rendu}</p>`; majEtiquettes(); }
 
 // ---------- gestes animés ----------
 let gesteAnim=null; const objGeste=[];
@@ -366,7 +373,7 @@ function geste(g){ arreterGeste(); document.querySelectorAll('#bloc-gestes .btn'
   const d=document.createElement('div'); d.className='repere'; d.style.color='#ffd166'; d.innerHTML=`<span class="pt"></span><span class="lb">${TXT_GESTES[g].etiquette}</span>`; const lab=new CSS2DObject(d); lab.position.copy(cible.p); scene.add(lab); objGeste.push(lab);
   if(g!=='catheter'){ const perp=n.clone().cross(new THREE.Vector3(0,1,0)); if(perp.z<0) perp.negate(); camDir=perp.normalize().multiplyScalar(0.9).add(n.clone().multiplyScalar(0.45)).add(new THREE.Vector3(0,0.15,0)); }
   allerA(cible.p, cible.p.clone().add(camDir.normalize().multiplyScalar(g==='catheter'?0.42:0.3)));
-  const T=TXT_GESTES[g]; info.style.display='block'; info.innerHTML=`<span class="sys">Geste de soin (animation pédagogique)</span><b class="nom">${T.nom}</b><ul>${T.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T.note}</p>`; }
+  const T=TXT_GESTES[g]; info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Geste de soin (animation pédagogique)</span><b class="nom">${T.nom}</b><ul>${T.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T.note}</p>`; }
 document.querySelectorAll('#bloc-gestes .btn').forEach(b=>b.onclick=()=>geste(b.dataset.g));
 
 
@@ -388,7 +395,7 @@ const ATELIER={
 const blocAt=document.getElementById('liste-atelier');
 for(const [k,v] of Object.entries(ATELIER)){ const b=document.createElement('button'); b.className='btn'; b.textContent=v.nom; b.dataset.a=k; b.onclick=()=>sortir(k); blocAt.appendChild(b); }
 let atelier=null; const planAt=new THREE.Plane(); const SCENE_C=new THREE.Vector3(0,1.05,0.15);
-function fermerAtelier(){ if(!atelier) return; scene.remove(atelier.g); atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier=null; ctl.autoRotate=false; for(const s in groupes) groupes[s].visible=true; appliquer(); }
+function fermerAtelier(){ if(!atelier) return; scene.remove(atelier.g); atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier=null; ctl.autoRotate=false; for(const s in groupes) groupes[s].visible=true; appliquer(); majEtiquettes(); }
 function sortir(k){ fermerAtelier(); const A=ATELIER[k]; blocAt.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.a===k));
   info.style.display='none'; viderRepères(); meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; o.material.clippingPlanes=null; o.material.side=THREE.FrontSide; });
   const g=new THREE.Group(), src=A.noms.filter(n=>parNom[n]); const b=new THREE.Box3(); src.forEach(n=>b.expandByObject(parNom[n])); const c=b.getCenter(new THREE.Vector3()), taille=b.getSize(new THREE.Vector3()).length();
@@ -397,10 +404,10 @@ function sortir(k){ fermerAtelier(); const A=ATELIER[k]; blocAt.querySelectorAll
   g.position.copy(c); scene.add(g);
   const echelle=Math.min(6, 0.42/taille); atelier={g, k, t0:performance.now(), de:c.clone(), vers:SCENE_C.clone(), echelle, taille, labels:[]};
   // le corps s’efface
-  setTimeout(()=>{ if(atelier && atelier.g===g) for(const s in groupes) groupes[s].visible=false; }, 450);
+  majEtiquettes(); setTimeout(()=>{ if(atelier && atelier.g===g) for(const s in groupes) groupes[s].visible=false; }, 450);
   const d=0.42*1.9; allerA(SCENE_C, SCENE_C.clone().add(new THREE.Vector3(0.25*d,0.12*d,d)), 1300);
   majCoupeAt(); poserLabelsAt();
-  info.style.display='block'; info.innerHTML=`<span class="sys">Organe sorti du corps (agrandi ×${echelle.toFixed(1)})</span><b class="nom">${A.nom}</b><p>${A.txt}</p><p class="note">Tourne autour avec la souris ou le doigt, zoome, et fais défiler la coupe pour explorer l’intérieur. Touche une partie pour son nom.</p>`; }
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Organe sorti du corps (agrandi ×${echelle.toFixed(1)})</span><b class="nom">${A.nom}</b><p>${A.txt}</p><p class="note">Tourne autour avec la souris ou le doigt, zoome, et fais défiler la coupe pour explorer l’intérieur. Touche une partie pour son nom.</p>`; }
 function majCoupeAt(){ if(!atelier) return; const a=document.getElementById('at-axe').value, k=document.getElementById('at-pos').value/1000;
   const b=new THREE.Box3().setFromObject(atelier.g); if(!a){ planAt.set(new THREE.Vector3(0,-1,0), 1e3); return; }
   if(a==='f'){ planAt.normal.set(0,0,-1); planAt.constant=b.min.z+(b.max.z-b.min.z)*k; }
@@ -433,11 +440,20 @@ function repondre(o){ if(!attendu) return; score[1]++;
 document.getElementById('quiz-suiv').onclick=question;
 
 { const q=new URLSearchParams(location.search), chap=q.get('chap'), mid=q.get('m');
-  let i=chap ? CHAPITRES.findIndex(c=>c.id===chap) : -1; if(i<0 && mid) i=CHAPITRES.findIndex(c=>c.mid===mid);
+  let i=chap ? CHAPITRES.findIndex(c=>c.id===chap) : -1; if(i<0 && mid){ i=CHAPITRES.findIndex(c=>c.mid===mid && c.focus.length); if(i<0) i=CHAPITRES.findIndex(c=>c.mid===mid); }
   if(i>=0){ document.getElementById('chap').value=String(i); placer(0.3); anim=null; choisirMode('chapitres'); }
   else { choisirMode('explorer'); placer(0.3); anim=null; } }
 const horloge=new THREE.Clock();
-rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(); U.uTemps.value=t;
+// ---------- zoom 0 à 100 % ----------
+const zVal=document.getElementById('zoom-val'), zPct=document.getElementById('zoom-pct'); let zTouche=false;
+const zLog=()=>[Math.log(ctl.maxDistance), Math.log(ctl.minDistance)];
+function pctDe(d){ const [a,b]=zLog(); return Math.max(0,Math.min(100,Math.round(100*(a-Math.log(d))/(a-b)))); }
+function zoomA(p){ p=Math.max(0,Math.min(100,p)); const [a,b]=zLog(), d=Math.exp(a-(a-b)*p/100); anim=null;
+  const dir=cam.position.clone().sub(ctl.target); if(dir.length()<1e-6) dir.set(0,0,1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value=String(p); zPct.textContent=p+' %'; }
+zVal.addEventListener('input',()=>zoomA(+zVal.value)); zVal.addEventListener('pointerdown',()=>zTouche=true); addEventListener('pointerup',()=>zTouche=false);
+document.getElementById('zoom-plus').onclick=()=>zoomA(+zVal.value+10); document.getElementById('zoom-moins').onclick=()=>zoomA(+zVal.value-10);
+function majZoom(){ if(zTouche) return; const p=pctDe(cam.position.distanceTo(ctl.target)); if(String(p)!==zVal.value){ zVal.value=String(p); zPct.textContent=p+' %'; } }
+rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(); U.uTemps.value=t; majZoom();
   if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/anim.d), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ctl.target.lerpVectors(anim.c0,anim.c1,e); cam.position.lerpVectors(anim.p0,anim.p1,e); if(k>=1) anim=null; }
   if(bat){ const ph=(t*1.2)%1, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.06:(ph<0.35?Math.sin((ph-0.15)/0.2*Math.PI)*0.03:0); coeur.scale.setScalar(coeurBase.x*(1+k)); }
   if(gesteAnim){ const k=((performance.now()-gesteAnim.t0)/2600)%2.2, e=Math.min(1,k), ee=e<0.5?2*e*e:1-Math.pow(-2*e+2,2)/2; gesteAnim.a.position.lerpVectors(gesteAnim.depart, gesteAnim.fin, ee); }

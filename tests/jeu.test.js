@@ -4906,6 +4906,32 @@ await test('v14.17 : atlas anatomique 3D intégré aux parties Médecine et Infi
     const n = d.querySelectorAll('.chap-atlas').length, nc = d.querySelectorAll('[data-a="matiere-chap"]').length;
     if(oui) assert.ok(n > 0 && n === nc, mid + ' : un bouton 3D par chapitre (' + n + '/' + nc + ')'); else assert.strictEqual(n, 0); }
 });
+await test('v14.18 : atlas 3D lisible sur téléphone — options repliables, fiche pliable et fermable, chapitre de départ avec structures, zoom 0 à 100 %, organe sorti sans étiquettes parasites', async () => {
+  const fs = require('fs');
+  const h = fs.readFileSync('anatomie-3d.html','utf8'), js = fs.readFileSync('js/anatomie-3d.js','utf8');
+  assert.match(h, /@media \(max-width:700px\)/, 'bloc CSS mobile');
+  assert.match(h, /id="options"/, 'bouton Options');
+  assert.match(h, /#panneau\.replie \.opt\{display:none/, 'options masquées quand replié');
+  assert.match(h, /class="opt"/, 'enveloppe .opt');
+  assert.equal((h.match(/<div\b/g)||[]).length, (h.match(/<\/div>/g)||[]).length, 'balises div équilibrées');
+  assert.match(h, /id="info-plier"/); assert.match(h, /id="info-x"/); assert.match(h, /id="info-corps"/);
+  assert.ok(!/[^.]\binfo\.innerHTML\s*=/.test(js), 'tout passe par infoCorps');
+  assert.ok((js.match(/infoCorps\.innerHTML\s*=/g)||[]).length >= 8);
+  assert.match(js, /if\(MOBILE\) panneau\.classList\.add\('replie'\)/, 'options repliées par défaut sur téléphone');
+  assert.match(js, /class="btn retour"|retour/, 'lien retour');
+  const D = {}; new Function('window', fs.readFileSync('js/anatomie-3d-donnees.js','utf8'))(D);
+  for (const m of ['medecine','medecine-clinique','infirmier']) {
+    const c = D.ANATOMIE.chapitres.find(x => x.mid === m && x.focus && x.focus.length);
+    assert.ok(c, 'un chapitre avec structures pour ' + m);
+  }
+  assert.match(js, /focus/, '?m= choisit un chapitre avec structures');
+  assert.match(h, /id="zoom-val"[^>]*min="0"[^>]*max="100"/, 'curseur de zoom 0 à 100 %');
+  assert.match(h, /id="zoom-plus"/); assert.match(h, /id="zoom-moins"/); assert.match(h, /id="zoom-pct"/);
+  assert.match(js, /function zoomA\(p\)/); assert.match(js, /majZoom\(\)/, 'le curseur suit la molette et le pincement');
+  assert.match(js, /if\(atelier \|\| !document\.getElementById\('etiq'\)\.checked\) return;/, 'pas d’étiquettes du corps autour de l’organe sorti');
+  assert.match(js, /if\(selCoupe\.value\)\{ selCoupe\.value=''; majCoupe\(\); \}/, 'un organe choisi est montré entier');
+});
+
 
 await test('v14.16 : STL complétée — 12 chapitres de plus (biochimie, cellule, microbiologie, mesure, SPCL chimie et physique ; immunologie, génie génétique, enzymologie, bioproduction, SPCL de Tle), 240 questions, fiches, noms traduits', async () => {
   const w = page(), M = w.MATIERES, m = M.trouver('stl'), F = w.AMI_COURS;

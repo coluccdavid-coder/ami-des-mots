@@ -5,6 +5,17 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.18 — atlas 3D lisible sur téléphone
+
+- Sur petit écran, le panneau devient une barre compacte : onglets et listes défilent à l'horizontale, les options (systèmes, transparence, outils, crédits) se replient derrière « ⚙️ Options et systèmes ».
+- La fiche d'information se plie (▾) ou se ferme (✕), limitée à un tiers de l'écran ; elle se rouvre d'elle-même au prochain contenu.
+- Rendu allégé par défaut sur téléphone (ombres et occlusion coupées, résolution plafonnée) pour rester fluide.
+- Curseur de zoom de 0 à 100 % sur le côté de la vue 3D, avec boutons + et −, qui suit aussi la molette et le pincement.
+- Organe sorti du corps : les étiquettes des autres organes ne flottent plus autour de lui.
+- En mode Organes, une coupe du corps restée active est retirée pour montrer l'organe entier.
+- Depuis une matière, l'atlas ouvre le premier chapitre qui a des structures à montrer, au lieu d'un chapitre général vide.
+- Test v14.18.
+
 ## Version 14.17 — Atlas anatomique 3D (Médecine et Infirmier)
 
 - Nouvelle page anatomie-3d.html : corps humain en 3D réaliste (8 systèmes, environ 250 structures nommées en français), à partir des modèles Z-Anatomy / BodyParts3D sous licence CC BY-SA 4.0 (assets/anatomie, attribution et provenance dans assets/anatomie/LICENSE.md ; la licence ne couvre que les modèles).
