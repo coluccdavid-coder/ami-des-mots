@@ -5892,6 +5892,92 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "stmg-mana-plus-1re",
+    "Management 1re (2) : finalités, décision, stratégie et performance",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-sgn-plus-1re",
+    "SGN 1re (2) : valeur ajoutée, données, coûts et rentabilité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-droit-plus-1re",
+    "Droit 1re (2) : sources, juridictions, personnes, propriété et preuve",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-eco-plus-1re",
+    "Économie 1re (2) : marchés, monnaie, financement, revenus et défaillances",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stmg-calculs-1re",
+    "STMG 1re : calculs commerciaux et de gestion (TVA, marges, pourcentages, indices)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-numerique-1re",
+    "STMG 1re : numérique et système d’information (données, RGPD, cybersécurité)",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-gf-tle",
+    "Gestion et finance Tle : bilan, résultat, trésorerie, financement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-rhc-tle",
+    "Ressources humaines et communication Tle : emploi, motivation, dialogue, communication",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-sio-tle",
+    "Systèmes d’information de gestion Tle : données, SQL, sécurité, applications",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-strategie-tle",
+    "Management Tle : stratégies, gouvernance, entrepreneuriat et performance globale",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-droit-plus-tle",
+    "Droit Tle (2) : contrats, consommateur, travail, sociétés",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stmg-eco-plus-tle",
+    "Économie Tle (2) : État, emploi, mondialisation, croissance et développement durable",
+    [
+     "Tle"
+    ]
    ]
   ],
   "sti2d": [
@@ -6064,6 +6150,92 @@
    [
     "stl-bbb-tle",
     "Biochimie-biologie-biotechnologies Tle : immunologie, génie génétique, enzymes, bioproduction",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-biochimie-1re",
+    "Biochimie-biologie 1re (2) : biomolécules, enzymes, ADN et métabolisme",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-cellule-1re",
+    "Biochimie-biologie 1re : cellules, micro-organismes et microscopie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-microbio-1re",
+    "Biotechnologies 1re : microbiologie — asepsie, cultures, dénombrement, sécurité",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "stl-mesure-1re",
+    "Biotechnologies 1re : mesure au laboratoire — solutions, dilutions, incertitudes, qualité",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-chimie-1re",
+    "SPCL 1re (2) : chimie — réactions, titrages, chromatographie, sécurité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-spcl-physique-1re",
+    "SPCL 1re (3) : physique — ondes, optique, capteurs, fluides, thermique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-immuno-tle",
+    "Biochimie-biologie-biotechnologies Tle : immunologie et immunodiagnostic",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-genie-genetique-tle",
+    "Biochimie-biologie-biotechnologies Tle : génie génétique, PCR et biologie moléculaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-enzymo-tle",
+    "Biochimie-biologie-biotechnologies Tle : enzymologie et cinétique enzymatique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-bioproduction-tle",
+    "Biochimie-biologie-biotechnologies Tle : bioproduction, procédés et qualité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-chimie-tle",
+    "SPCL Tle : chimie — synthèse organique, analyse spectrale, équilibres, électrochimie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-physique-tle",
+    "SPCL Tle : physique — mécanique, fluides, ondes, thermodynamique, capteurs",
     [
      "Tle"
     ]

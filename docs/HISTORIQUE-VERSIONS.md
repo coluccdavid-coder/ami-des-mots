@@ -5,6 +5,20 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.16 — STL complétée (1re et Tle)
+
+- 12 nouveaux chapitres de STL, 20 questions chacun (240 questions) : en 1re, biochimie (biomolécules, enzymes, ADN, métabolisme), cellules et micro-organismes, microbiologie (asepsie, cultures, dénombrement, sécurité), mesure au laboratoire (solutions, dilutions, incertitudes, qualité), SPCL chimie et SPCL physique ; en Tle, immunologie, génie génétique et PCR, enzymologie, bioproduction et qualité, SPCL chimie et physique de terminale.
+- La STL passe de 4 à 16 chapitres (320 questions). Une fiche de cours par nouveau chapitre (js/cours-fiches-stl-complet.js).
+- Questions en français (`frSeul:true`), noms des chapitres traduits en 5 langues. Le test v13.90 ne vérifie l’ordre des niveaux que sur ses quatre chapitres d’origine.
+- Nouveau test v14.16.
+
+## Version 14.15 — STMG complétée (1re et Tle)
+
+- 12 nouveaux chapitres de STMG, 20 questions chacun (240 questions) : en 1re, management, sciences de gestion et numérique, droit et économie approfondis, calculs commerciaux et de gestion, numérique et système d’information ; en Tle, les trois enseignements spécifiques qui manquaient (gestion et finance, ressources humaines et communication, systèmes d’information de gestion), management stratégique, droit et économie approfondis.
+- La STMG passe de 8 à 20 chapitres (400 questions). Une fiche de cours par nouveau chapitre (js/cours-fiches-stmg-complet.js).
+- Questions en français (`frSeul:true`), noms des chapitres traduits en 5 langues. Le test v13.87 ne compte plus que les chapitres de 1re d’origine.
+- Nouveau test v14.15.
+
 ## Version 14.14 — STI2D complétée (1re et Tle)
 
 - 16 nouveaux chapitres de STI2D, 20 questions chacun (320 questions) : en 1re, design et SysML, matériaux, énergie, électricité et électronique, information et réseaux, mécanique, algorithmique et programmation, physique-chimie et mathématiques ; en Tle, AC, EE, ITEC et SIN approfondis, structures et résistance des matériaux, commande et asservissement, développement durable et normes, physique-chimie et mathématiques.
