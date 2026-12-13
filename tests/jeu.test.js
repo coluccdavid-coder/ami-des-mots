@@ -4871,6 +4871,42 @@ await test('v13.82 : 📚 français de seconde — un chapitre par objet d’ét
       const s = Ml.serie('francais', id, '2nde', 8, 5, 'taquin'); assert.ok(s.length && s.every(q => q.lang === L), 'série ' + L + ' ' + id); } }
 });
 
+await test('v14.17 : atlas anatomique 3D intégré aux parties Médecine et Infirmier — page locale hors CDN, modèles CC BY-SA crédités, 117 chapitres reliés, boutons dans les trois matières', async () => {
+  const crypto = require('crypto');
+  const html = lire('anatomie-3d.html'), js = lire('js/anatomie-3d.js');
+  assert.ok(!/cdn\.jsdelivr|unpkg|cdnjs/.test(html + js), 'aucune dépendance en ligne : three.js est local');
+  const imap = html.match(/<script type="importmap">([\s\S]*?)<\/script>/)[1];
+  assert.match(imap, /\.\/vendor\/three\.module\.js/); assert.match(imap, /\.\/vendor\/jsm\//);
+  const h = 'sha256-' + crypto.createHash('sha256').update(imap).digest('base64'); assert.ok(html.includes("'" + h + "'"), 'empreinte CSP de l’importmap');
+  assert.match(html, /'wasm-unsafe-eval'/); assert.match(html, /src="js\/anatomie-3d-donnees\.js"/); assert.match(html, /type="module" src="js\/anatomie-3d\.js"/);
+  for(const f of (js.match(/from '(three\/addons\/[^']+)'/g) || []).map(x => x.slice(6, -1).replace('three/addons/', 'vendor/jsm/'))) assert.ok(fs.existsSync(path.join(ICI, f)), f);
+  assert.match(html, /Z-Anatomy/); assert.match(html, /CC BY-SA 4\.0/); assert.match(html, /assets\/anatomie\/LICENSE\.md/); assert.match(html, /index\.html/);
+  const lic = lire('assets/anatomie/LICENSE.md'); assert.match(lic, /CC BY-SA 4\.0/); assert.match(lic, /BodyParts3D/);
+  const SYS = ['integumentary', 'muscular', 'skeletal', 'cardiovascular', 'nervous', 'respiratory', 'digestive', 'other'], noeuds = new Set();
+  for(const s of SYS){ const b = fs.readFileSync(path.join(ICI, 'assets/anatomie/' + s + '.glb')); assert.strictEqual(b.toString('ascii', 0, 4), 'glTF', s); const l = b.readUInt32LE(12); JSON.parse(b.toString('utf8', 20, 20 + l)).nodes.forEach(n => noeuds.add(n.name)); }
+  assert.ok(noeuds.size >= 240, 'structures nommées : ' + noeuds.size);
+  const vm = require('vm'), ctx = { window:{} }; vm.runInNewContext(lire('js/anatomie-3d-donnees.js'), ctx); const D = ctx.window.ANATOMIE;
+  for(const k of ['noms', 'infos', 'fiches', 'modes', 'organes', 'chapitres', 'maladies', 'gestes']) assert.ok(D[k], k);
+  const base = n => n.replace(/-(left|right)$/, '').replace(/(of-)(left|right)-/, '$1X-');
+  for(const n of noeuds) assert.ok(D.noms[base(n)], 'nom français : ' + n);
+  for(const c of D.chapitres) for(const n of c.focus) assert.ok(noeuds.has(n), c.id + ' → ' + n);
+  for(const m of D.maladies) for(const n of (m.focus || [])) assert.ok(noeuds.has(n), m.id + ' → ' + n);
+  for(const [n] of D.organes) assert.ok(noeuds.has(n), 'organe ' + n);
+  for(const g of js.match(/noms:\[[^\]]+\]/g)) for(const n of g.match(/'([^']+)'/g).map(x => x.slice(1, -1))) assert.ok(noeuds.has(n), 'atelier ' + n);
+  assert.ok(D.modes.atelier && D.modes.maladies && D.modes.gestes && D.modes.perfuser && D.modes.pouls);
+  const w = page('fr'), M = w.MATIERES;
+  for(const mid of ['medecine', 'medecine-clinique', 'infirmier']){ const ids = M.trouver(mid).chapitres.map(c => c.id);
+    for(const id of ids) assert.ok(D.chapitres.some(c => c.id === id && c.mid === mid), 'chapitre relié à l’atlas : ' + mid + '/' + id); }
+  assert.ok(!/\b\d+\s?(mg|mL\/h|UI)\b/.test(JSON.stringify(D.fiches) + JSON.stringify(D.gestes)), 'aucune posologie');
+  const sw = lire('sw.js'); for(const f of ['anatomie-3d.html', 'js/anatomie-3d.js', 'js/anatomie-3d-donnees.js', 'assets/anatomie/heart.glb'.replace('heart', 'cardiovascular'), 'vendor/jsm/controls/OrbitControls.js']) assert.ok(sw.includes('"' + f + '"'), 'sw ' + f);
+  assert.ok(sw.indexOf('"assets/anatomie/cardiovascular.glb"') > sw.indexOf('const LOURDS'), 'modèles gardés seulement à l’ouverture');
+  for(const [mid, oui] of [['infirmier', true], ['medecine', true], ['medecine-clinique', true], ['stl', false]]){
+    bouton(w, 'matiere', mid); const d = w.document;
+    assert.strictEqual(!!d.querySelector('[data-a="atlas-3d"][data-v="' + mid + '"]'), oui, 'bouton Atlas 3D : ' + mid);
+    const n = d.querySelectorAll('.chap-atlas').length, nc = d.querySelectorAll('[data-a="matiere-chap"]').length;
+    if(oui) assert.ok(n > 0 && n === nc, mid + ' : un bouton 3D par chapitre (' + n + '/' + nc + ')'); else assert.strictEqual(n, 0); }
+});
+
 await test('v14.16 : STL complétée — 12 chapitres de plus (biochimie, cellule, microbiologie, mesure, SPCL chimie et physique ; immunologie, génie génétique, enzymologie, bioproduction, SPCL de Tle), 240 questions, fiches, noms traduits', async () => {
   const w = page(), M = w.MATIERES, m = M.trouver('stl'), F = w.AMI_COURS;
   const ids = w.AMI_STL_COMPLET.chapitres.concat(w.AMI_STL_COMPLET_2.chapitres);

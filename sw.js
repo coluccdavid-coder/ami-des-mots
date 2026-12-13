@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-f0171ad7f1';
+const CACHE = 'amidesmots-ecfca36ec3';
 const FICHIERS = [
  "./",
  "index.html",
@@ -1291,12 +1291,19 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 11 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 16 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
  "vendor/jsxgraph/jsxgraphcore.js",
  "vendor/jsxgraph/jsxgraph.css",
+ "anatomie-3d.html",
+ "js/anatomie-3d.js",
+ "js/anatomie-3d-donnees.js",
+ "vendor/jsm/controls/OrbitControls.js",
+ "vendor/jsm/environments/RoomEnvironment.js",
+ "vendor/jsm/renderers/CSS2DRenderer.js",
+ "assets/anatomie/LICENSE.md",
  "mots-city.html",
  "js/mots-city.js",
  "vendor/three.module.js",
@@ -1357,7 +1364,15 @@ const LOURDS = [
  "assets/3d/q/q-witch.glb",
  "assets/3d/q/q-wizard.glb",
  "assets/3d/q/q-worker_female.glb",
- "assets/3d/q/q-worker_male.glb"
+ "assets/3d/q/q-worker_male.glb",
+ "assets/anatomie/cardiovascular.glb",
+ "assets/anatomie/digestive.glb",
+ "assets/anatomie/integumentary.glb",
+ "assets/anatomie/muscular.glb",
+ "assets/anatomie/nervous.glb",
+ "assets/anatomie/other.glb",
+ "assets/anatomie/respiratory.glb",
+ "assets/anatomie/skeletal.glb"
 ];
 // v10.9 : cache:'reload' — les fichiers de la nouvelle version sont pris sur le serveur, jamais dans le cache HTTP du navigateur
 // (sinon, sur un hébergement qui garde les fichiers quelques minutes, d'anciens fichiers pouvaient entrer dans la nouvelle version).

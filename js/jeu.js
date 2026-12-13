@@ -13,6 +13,8 @@
 // =====================================================================
 (function(){
   'use strict';
+  // v14.17 : matières reliées à l’atlas anatomique 3D (anatomie-3d.html).
+  const ATLAS_3D = new Set(['medecine', 'medecine-clinique', 'infirmier']);
 
   // ── Réglages du produit ───────────────────────────────────────────
   const CONFIG = window.CONFIG_JEU = Object.assign({
@@ -265,7 +267,7 @@
     tournoi:['tournoi', 'tournoi-go', 'tournoi-go-memes', 'potes', 'potes-go', 'potes-joue', 'potes-revanche', 'potes-trash'], 'defi-pote':['defi-pote', 'defi-pote-go'],
     salon:['salon', 'salon-creer', 'salon-rejoindre', 'salon-public', 'salon-entrer-public'],
     trompe:['trompe'], oreilles:['oreilles'], vraifaux:['vraifaux'], avent:['avent'], betisier:['betisier'], maison:['maison'],
-    maths:['maths', 'maths-chap', 'maths-melange', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'officiel', 'ma-classe', 'matieres-tout'],
+    maths:['maths', 'maths-chap', 'maths-melange', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'officiel', 'ma-classe', 'matieres-tout', 'atlas-3d'],
     // v12.0 : examens blancs, annales et concours blancs ; niveaux experts (au-delà du bac, entrée par « matiere » : voir EXPERTS).
     examens:['maths-examen', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'examen-reel', 'examen-rendre', 'examen-sujet'], experts:[],
     village3d:['accueil-3d'], motscity:[]
@@ -4233,18 +4235,20 @@
     const ex = m.examens && m.examens[e.niveau];
     // v5.83 : la référence du programme officiel du niveau, avec le lien vers éduscol.
     const O = window.EPREUVES && EPREUVES.OFFICIEL, ref = O && ({ CM1:'cycle 3', CM2:'cycle 3', '6e':'cycle 3', '5e':'cycle 4', '4e':'cycle 4', '3e':'cycle 4', '2nde':'Lycée', '1re':'Lycée', 'Tle':'Lycée' })[e.niveau], pr = O && ref ? O.programmes.find(p => p[0].includes(ref)) || null : null;   // v13.26 : par titre (la liste s’est allongée)
+    const atlasChap = (mid, c) => ATLAS_3D.has(mid) ? '<button class="chap-lecon chap-atlas" data-a="atlas-3d" data-v="' + mid + '|' + c.id + '" title="' + esc(TXT('🫀 Voir en 3D')) + '" aria-label="' + esc(TXT('🫀 Voir en 3D')) + '">🫀</button>' : '';
     poser(barre('matieres') + '<main class="coin-anglais coin-maths matiere-ecran"><h2>' + m.ic + ' ' + esc(M.nom(m)) + '</h2>' +
       (pr ? '<p class="petit ref-programme">📜 Programme officiel (' + esc(pr[0]) + ') : ' + esc(pr[2]) + ' · <a href="' + esc(pr[1]) + TXT('" target="_blank" rel="noopener">voir sur éduscol</a></p>') : '') +
       '<div class="onglets-niveaux" role="tablist">' + niveaux.map(n => { const vide = !M.chapitres(id, n).length;
         return '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + (vide ? ' vide' : '') + '" data-a="matiere-niveau" data-v="' + id + '|' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
+        (ATLAS_3D.has(id) ? '<button class="moyen" data-a="atlas-3d" data-v="' + id + '">' + TXT('🫀 Atlas anatomique 3D') + '</button>' : '') +   // v14.17
         (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + (lycee ? '' : cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '')) +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
         '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d, e.niveau)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
           d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c, e.niveau)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + (c.gen ? ' <span class="infini" title="∞" aria-label="∞">♾️</span>' : '') + '</em></button>';
             // v6.54 : 📖 « Je n'ai pas compris la leçon » à côté de chaque chapitre qui a des questions écrites ;
             // v13.67 : aussi à côté des chapitres à questions générées (∞), qui ont tous une fiche de cours.
-            return MODULES.actions['lecon-chap'] && (Array.isArray(c.banque) || c.gen) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button></div>' : btn; }).join('') + '</div></section>').join('') + '</div>' +
+            return MODULES.actions['lecon-chap'] && (Array.isArray(c.banque) || c.gen) ? '<div class="chap-ligne">' + btn + '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button>' + atlasChap(id, c) + '</div>' : (ATLAS_3D.has(id) ? '<div class="chap-ligne">' + btn + atlasChap(id, c) + '</div>' : btn); }).join('') + '</div></section>').join('') + '</div>' +
           (lycee ? '<h3 class="outils-matiere">' + TXT('🧰 Pour aller plus loin') + '</h3>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') : '')   // v10.76 : en spécialité, les chapitres d'abord
         : TXT('<p class="pieges-intro">🛠️ Cette matière arrive bientôt pour la ') + esc(e.niveau) + TXT('. Choisis un autre niveau.</p>')) +
       '</main>', 'matieres');
@@ -4746,6 +4750,7 @@
       case 'maths-ton-matiere': { const [id, k] = String(v).split('|'); if(TONS_PROF.some(x => x[0] === k)){ etatMaths().ton = k; garder(); } return matiereAccueil(id); }
       case 'lecon-chap': return matieresAccueil();   // v6.54 : réponse normale dans js/mod-lecon.js (repli si le module manque)
       case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch, etatMatieres().niveau)) : matieresAccueil(); }
+      case 'atlas-3d': { const [m3, c3] = String(v || '').split('|'); location.href = 'anatomie-3d.html?' + (c3 ? 'chap=' + encodeURIComponent(c3) : 'm=' + encodeURIComponent(m3)); return; }   // v14.17 : atlas anatomique 3D (Médecine, Infirmier)
       case 'matiere-melange': { const m = window.MATIERES && MATIERES.trouver(v); return m ? matiereSerie(v, 'melange', SERIE_N, m.ic + ' ' + MATIERES.nom(m) + ' · ' + etatMatieres().niveau) : matieresAccueil(); }
       case 'matiere-examen': { const m = window.MATIERES && MATIERES.trouver(v), e = etatMatieres(), t = m && m.examens && m.examens[e.niveau]; if(!t) return matiereAccueil(v);
         return matiereSerie(v, 'examen', 20, '📝 ' + t, z => { const note = noteSur20(z); etatMatieres().notes[v + '-' + e.niveau] = note; garder(); finMatiere(z, '📝 ' + t, v, note); }); }
