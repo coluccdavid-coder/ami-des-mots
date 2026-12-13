@@ -34,7 +34,34 @@ input[type=range]{width:100%}
 #liste-atelier .btn{font-size:12.5px;padding:5px 8px;margin:0}#liste-atelier .btn.actif{background:#8b6cff;color:#fff}
 #bloc-organes{display:flex;flex-wrap:wrap;gap:4px}#bloc-organes .btn{font-size:12.5px;padding:5px 8px;margin:0}#bloc-organes .btn.actif{background:var(--accent);color:#06281f}
 .avert{background:rgba(255,190,80,.12);border:1px solid rgba(255,190,80,.35);border-radius:9px;padding:7px 9px;font-size:12px;color:#ffe2b0;margin-top:8px}
-@media (max-width:700px){#panneau{width:calc(100% - 24px);max-height:44%}#info{bottom:12px}}
+.info-barre{position:sticky;top:-14px;float:right;display:flex;gap:4px;margin:-6px -6px 0 6px}.info-b{width:30px;height:30px;border-radius:8px;border:1px solid var(--bord);background:#242d4a;color:#fff;cursor:pointer;font-size:14px}
+#info.plie #info-corps{max-height:3.2em;overflow:hidden}#info.plie{max-height:none}
+#options{display:none}
+#zoom{position:fixed;right:16px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid var(--bord);border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
+#zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
+#zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bord);background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#zoom button:active{background:#2ed3a3;color:#0b1020}
+#zoom input{writing-mode:vertical-lr;direction:rtl;width:28px;height:200px;margin:2px 0;accent-color:#2ed3a3;cursor:pointer}
+#zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
+@media (max-width:700px){
+  #zoom{top:auto;bottom:calc(36vh + 18px);right:6px;padding:6px 4px;gap:4px}
+  #zoom input{height:84px}
+  #zoom button{width:30px;height:30px;font-size:18px}
+  #zoom .zt{display:none}
+  #panneau{top:6px;left:6px;right:6px;width:auto;max-height:calc(100% - 12px);padding:8px 8px 6px;border-radius:12px}
+  #panneau h1,#texte-mode,#legende{display:none}
+  #panneau .retour{padding:5px 9px;font-size:12.5px;margin:0 6px 6px 0!important}
+  #options{display:inline-block;padding:5px 9px;font-size:12.5px}
+  .onglets{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;padding-bottom:2px}.onglets::-webkit-scrollbar{display:none}
+  .onglets button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:13px}
+  #bloc-organes,#bloc-maladies,#liste-atelier{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  #bloc-organes .btn,#bloc-maladies .btn,#liste-atelier .btn{flex:0 0 auto;white-space:nowrap}
+  #bloc-gestes{display:flex;overflow-x:auto;gap:4px}#bloc-gestes .btn{flex:0 0 auto;white-space:nowrap}
+  #panneau.replie .opt{display:none!important}
+  #info{left:6px;right:6px;width:auto;bottom:6px;max-height:36vh;padding:10px 12px;font-size:14px}
+  #info b.nom{font-size:16px}
+  .repere .lb{font-size:11px;padding:1px 5px}
+}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/anatomie-3d-donnees.js"></script>
@@ -43,8 +70,9 @@ input[type=range]{width:100%}
 <div id="chargement"><div>Chargement du corps humain en 3D…</div><div class="note">environ 6 Mo, quelques secondes</div></div>
 <div id="scene"></div>
 <div id="panneau">
-  <a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a>
+  <a href="index.html" class="btn retour" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a>
   <h1>🩺 Atlas anatomique 3D</h1>
+  <button class="btn" id="options" aria-expanded="false">⚙️ Options et systèmes</button>
   <div class="onglets">
     <button data-mode="explorer" class="actif">Explorer</button><button data-mode="atelier">🔬 Sortir un organe</button><button data-mode="organes">Organes</button><button data-mode="chapitres">Chapitres</button><button data-mode="maladies">Maladies</button><button data-mode="quiz">Quiz</button>
     <button data-mode="perfuser">Perfuser</button><button data-mode="pouls">Pouls</button><button data-mode="coeur">Cœur</button><button data-mode="injection">Injection</button><button data-mode="gestes">Gestes</button>
@@ -66,6 +94,7 @@ input[type=range]{width:100%}
   <div id="bloc-quiz" style="display:none"><div id="quiz-q"></div><div id="quiz-r"></div><div><button class="btn" id="quiz-suiv">Question suivante</button> <span id="quiz-score" class="note"></span></div></div>
   <div id="bloc-coeur" style="display:none;margin-top:6px"><button class="btn" id="bat">⏸ Arrêter le battement</button> <button class="btn" id="coro">Artères coronaires</button></div>
   <div class="avert" id="avert" style="display:none"></div>
+<div class="opt">
   <h2>Systèmes</h2><div id="systemes"></div>
   <h2>Transparence de la peau</h2><input type="range" id="peau" min="0" max="100" value="30">
   <h2>Outils</h2>
@@ -78,5 +107,7 @@ input[type=range]{width:100%}
   <p class="note">Glisser pour tourner, molette ou pincer pour zoomer, clic droit (ou deux doigts) pour déplacer. Touche une structure ou un repère pour l’explication.</p>
   <div id="credits" class="note">Atlas réservé aux parties Médecine et Infirmier d’Ami des mots. Modèles : <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), d’après BodyParts3D (DBCLS, CC BY-SA 2.1 JP), adaptés (structures regroupées, simplifiés). Licence des modèles : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (texte et provenance : <a href="assets/anatomie/LICENSE.md" target="_blank">assets/anatomie/LICENSE.md</a>) ; elle s’applique aux modèles seulement, pas à l’application. Repères cliniques placés automatiquement et approximatifs. Démo pédagogique : ne remplace ni la formation, ni les protocoles, ni un professionnel de santé.</div>
 </div>
-<div id="info"></div>
+</div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
+<div id="info"><div class="info-barre"><button class="info-b" id="info-plier" title="Réduire ou agrandir" aria-label="Réduire ou agrandir">▾</button><button class="info-b" id="info-x" title="Fermer" aria-label="Fermer">✕</button></div><div id="info-corps"></div></div>
 </body></html>
