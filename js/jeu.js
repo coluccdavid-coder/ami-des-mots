@@ -4113,6 +4113,7 @@
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
+        (M.trouver('prototypiste-aero') ? cs('matiere', 'prototypiste-aero', '🛩️', TXT('Métier : prototypiste en aéronautique'), TXT('Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac')) : '') +   // v14.21
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CE1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
       (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
@@ -4160,7 +4161,9 @@
       ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')],
       ['matiere', 'stmg', '💼', 'STMG (1re, Tle) : management, gestion, droit, économie', 'Organisations, stratégie, valeur ajoutée, contrats, emploi, mercatique : le bac techno de la gestion', !!M.trouver('stmg')],
       ['matiere', 'sti2d', '🔧', 'STI2D (1re, Tle) : industrie, énergie, développement durable', 'Matière, énergie, information, prototypage, AC, EE, ITEC, SIN : le bac techno de l’ingénierie', !!M.trouver('sti2d')],
-      ['matiere', 'stl', '🧫', 'STL (1re, Tle) : biologie, biotechnologies, physique-chimie de laboratoire', 'Biomolécules, microbiologie, titrages, immunologie, génie génétique : le bac techno du laboratoire', !!M.trouver('stl')]].filter(x => x[5]);   // v13.86, v13.87 : + terminale ; v13.89 : STI2D ; v13.90 : STL
+      ['matiere', 'stl', '🧫', 'STL (1re, Tle) : biologie, biotechnologies, physique-chimie de laboratoire', 'Biomolécules, microbiologie, titrages, immunologie, génie génétique : le bac techno du laboratoire', !!M.trouver('stl')],
+      ['matiere', 'std2a', '🎨', 'STD2A (1re, Tle) : design et métiers d’art', 'Culture design, couleur, typographie, matériaux, numérique, espace, produit, mode, graphisme : le bac techno des créatifs', !!M.trouver('std2a')],
+      ['matiere', 'sthr', '🍽️', 'STHR (1re, Tle) : hôtellerie et restauration', 'Cuisine, service, hébergement, hygiène, gestion, mercatique, gastronomie : le bac techno de l’hôtellerie', !!M.trouver('sthr')]].filter(x => x[5]);   // v13.86, v13.87 : + terminale ; v13.89 : STI2D ; v13.90 : STL
     if(!l.length) return '';
     const E = window.EPREUVES, bac = E && E.SPES && (!fc || fc === 'Tle' || fc === '1re') ? k('bac-tle', '', '🎓', TXT('Bac blanc de spécialités'), TXT('Choisis tes 2 spécialités : épreuves de terminale, coefficients officiels')) : '';
     return '<section class="domaine specialites" id="specialites"><h3>' + TXT('🎓 Spécialités du lycée (1re, Tle)') + '</h3><p class="petit">' + TXT('Toutes tes spécialités au même endroit : choisis-en une, ou passe un bac blanc avec tes deux spécialités.') + '</p>' +
@@ -4174,6 +4177,7 @@
     const l = [['defis', '🚀', 'Défis : un niveau au-dessus', 'Maths, logique, sciences, culture scientifique, français, histoire-géo : un cran au-dessus de ta classe', fc !== 'Sup'],
       ['decouvertes', '🏆', 'Grandes découvertes', 'Les plus grands théorèmes, découvertes et énigmes encore ouvertes, dans toutes les sciences', lycee],
       ['aerospatial', '✈️', 'Aéronautique et spatial', 'Voler, lancer, explorer : forces du vol, orbites, lanceurs, histoire, métiers', lycee],
+      ['prototypiste-aero', '🛩️', 'Métier : prototypiste en aéronautique', 'Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac', !fc || ['3e', '2nde', '1re', 'Tle', 'Sup'].includes(fc)],   // v14.21
       ['culture', '🎨', 'Culture générale', 'Arts, musique, inventions, économie et grandes idées, un chapitre par classe', fc !== 'Sup']].filter(x => x[4] && M.trouver(x[0]));   // v13.63 : culture générale
     if(!l.length) return '';
     return '<section class="domaine plus-loin" id="plus-loin"><h3>' + TXT('🌟 Plus loin que le programme') + '</h3>' +

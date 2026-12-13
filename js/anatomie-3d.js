@@ -10,6 +10,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 
 const SYS = {
@@ -27,7 +28,7 @@ const base = n => n.replace(/-(left|right)$/,'').replace(/(of-)(left|right)-/,'$
 
 
 // ---------- shaders : micro-relief de surface et circulation sanguine ----------
-const U = { uTemps:{value:0}, uFlux:{value:0}, uCoeur:{value:new THREE.Vector3()} };
+const U = { uTemps:{value:0}, uFlux:{value:0}, uCoeur:{value:new THREE.Vector3()}, uFluxT:{value:0}, uNerf:{value:0}, uMoelle:{value:new THREE.Vector3()}, uDigest:{value:0}, uAir:{value:0}, uAirT:{value:0} };
 const BRUIT = `
 float h3(vec3 p){ p=fract(p*0.3183099+0.1); p*=17.0; return fract(p.x*p.y*p.z*(p.x+p.y+p.z)); }
 float bruit(vec3 x){ vec3 i=floor(x), f=fract(x); f=f*f*(3.0-2.0*f);
@@ -37,7 +38,7 @@ function ameliorer(mat, o){
   mat.onBeforeCompile = sh => {
     Object.assign(sh.uniforms, U);
     sh.vertexShader = 'varying vec3 vMonde;\n' + sh.vertexShader.replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\n vMonde = (modelMatrix * vec4(transformed, 1.0)).xyz;');
-    let f = 'varying vec3 vMonde;\nuniform float uTemps; uniform float uFlux; uniform vec3 uCoeur;\n' + BRUIT + '\n' + sh.fragmentShader;
+    let f = 'varying vec3 vMonde;\nuniform float uTemps; uniform float uFlux; uniform vec3 uCoeur; uniform float uFluxT; uniform float uNerf; uniform vec3 uMoelle; uniform float uDigest; uniform float uAir; uniform float uAirT;\n' + BRUIT + '\n' + sh.fragmentShader;
     if(o.k){ f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
       { vec3 q = vMonde * ${o.f.toFixed(1)}; q.y *= ${(o.sy||1).toFixed(3)};
         float hh = ${o.k.toFixed(5)} * (bruit(q) * 0.65 + bruit(q * 2.7) * 0.35);
@@ -47,8 +48,17 @@ function ameliorer(mat, o){
     f = f.replace('#include <color_fragment>', `#include <color_fragment>
       if(!gl_FrontFacing){ diffuseColor.rgb = ${o.inter ? `vec3(${o.inter.map(x=>x.toFixed(3)).join(',')})` : 'diffuseColor.rgb * 0.62 + vec3(0.10, 0.015, 0.02)'}; }`);
     if(o.flux){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      if(uFlux > 0.5){ float d = distance(vMonde, uCoeur); float w = pow(0.5 + 0.5 * sin(d * 28.0 ${o.flux > 0 ? '-' : '+'} uTemps * 6.0), 10.0);
-        totalEmissiveRadiance += ${o.flux > 0 ? 'vec3(1.0, 0.25, 0.2)' : 'vec3(0.35, 0.55, 1.0)'} * w * 0.9; }`); }
+      if(uFlux > 0.5){ float d = distance(vMonde, uCoeur); float w = pow(0.5 + 0.5 * sin(d * 28.0 ${o.flux > 0 ? '-' : '+'} uFluxT), 10.0);
+        totalEmissiveRadiance += ${o.flux > 0 ? 'vec3(1.0, 0.25, 0.2)' : 'vec3(0.35, 0.55, 1.0)'} * w * 2.4; }`); }
+    if(o.nerf){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(uNerf > 0.5){ float d = length(vMonde.xz - uMoelle.xz) + abs(vMonde.y - uMoelle.y) * 0.15; float w = pow(0.5 + 0.5 * sin(d * 45.0 - uTemps * 9.0), 14.0);
+        totalEmissiveRadiance += vec3(1.0, 0.85, 0.3) * w * 2.6; }`); }
+    if(o.air){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(uAir > 0.01){ float w = pow(0.5 + 0.5 * sin(vMonde.y * 55.0 + uAirT), 9.0);
+        totalEmissiveRadiance += vec3(0.45, 0.85, 1.0) * w * uAir * 2.2; }`); }
+    if(o.digest){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if(uDigest > 0.5){ float w = pow(0.5 + 0.5 * sin(vMonde.y * 70.0 + vMonde.x * 25.0 - uTemps * 2.2), 8.0);
+        totalEmissiveRadiance += vec3(0.95, 0.45, 0.15) * w * 1.2; }`); }
     sh.fragmentShader = f;
   };
   mat.customProgramCacheKey = () => JSON.stringify(o);
@@ -60,6 +70,9 @@ function materiau(sys, nom){ const m = materiau0(sys, nom); const sansRelief = /
   const o = sys==='integumentary' ? {f:420, k:0.0009} : sys==='muscular' ? (/tendon/.test(nom)?{f:300,k:0.0006,sy:0.2}:{f:520, k:0.0016, sy:0.12}) : sys==='skeletal' ? {f:260, k:0.0011} : sansRelief ? {} : {f:300, k:0.0007};
   if(nom==='brain' || nom==='cerebellum') o.inter=[0.86,0.80,0.72];
   if(sys==='cardiovascular' && nom!=='heart') o.flux = /vein|vena|portal/.test(nom) ? -1 : 1;
+  if(sys==='nervous' && /nerve|roots|plexus|trunk/.test(nom)) o.nerf = 1;
+  if(nom==='trachea' || nom==='bronchi') o.air = 1;
+  if(sys==='digestive' && /intestin|colon|stomach|oesoph|esoph|duoden|rect/.test(nom)) o.digest = 1;
   return ameliorer(m, o); }
 function materiau0(sys, nom){
   const P = (o)=>new THREE.MeshPhysicalMaterial(Object.assign({roughness:0.55, metalness:0}, o));
@@ -98,14 +111,27 @@ const cle=new THREE.DirectionalLight(0xfff2e6,2.2); cle.position.set(1.6,3.2,2.6
 Object.assign(cle.shadow.camera,{left:-1.2,right:1.2,top:2.4,bottom:-0.2,near:0.5,far:8}); cle.shadow.bias=-0.0004; cle.shadow.normalBias=0.02; scene.add(cle);
 const contre=new THREE.DirectionalLight(0x9ec2ff,1.1); contre.position.set(-2.2,2,-2.6); scene.add(contre);
 scene.add(new THREE.HemisphereLight(0xdfe8ff,0x2a2018,0.35));
-const sol=new THREE.Mesh(new THREE.CircleGeometry(1.6,64), new THREE.ShadowMaterial({opacity:0.35})); sol.rotation.x=-Math.PI/2; sol.receiveShadow=true; scene.add(sol);
+const sol=new THREE.Mesh(new THREE.CircleGeometry(1.6,64), new THREE.ShadowMaterial({opacity:0.35})); sol.rotation.x=-Math.PI/2; sol.receiveShadow=true; sol.visible=false; scene.add(sol);   // v14.20 : sol masqué (l’occlusion le noircissait sur le fond de scène)
 const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
 const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
 const composeur=new EffectComposer(rendu); composeur.addPass(new RenderPass(scene,cam));
-const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao); composeur.addPass(new OutputPass());
+const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao);
+composeur.addPass(new SMAAPass(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio()));   // anticrénelage après les effets
+composeur.addPass(new OutputPass());
 let hq=!matchMedia('(max-width:700px)').matches; document.getElementById('hq').checked=hq; rendu.shadowMap.enabled=hq; if(!hq) rendu.setPixelRatio(Math.min(devicePixelRatio,1.5));   // téléphone : rendu allégé par défaut
-document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
-addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); etiquettes.setSize(innerWidth,innerHeight); });
+document.getElementById('hq').onchange=e=>{ hq=e.target.checked; rendu.shadowMap.enabled=hq; if(!hq) document.getElementById('ultra').checked=false; majRatio(); scene.traverse(o=>{ if(o.material) o.material.needsUpdate=true; }); };
+function ombres(t){ if(cle.shadow.mapSize.x===t) return; cle.shadow.mapSize.set(t,t); if(cle.shadow.map){ cle.shadow.map.dispose(); cle.shadow.map=null; } }
+document.getElementById('ultra').onchange=e=>{ if(e.target.checked && !hq){ const h=document.getElementById('hq'); h.checked=true; h.onchange({target:h}); } ombres(e.target.checked?4096:2048); rendu.toneMappingExposure=rendu.toneMappingExposure; majRatio(); };
+let fondCap=null; function fondCapture(){ if(fondCap) return fondCap; const c=document.createElement('canvas'); c.width=1024; c.height=576; const x=c.getContext('2d'), g=x.createRadialGradient(512,202,0,512,202,620);
+  g.addColorStop(0,'#24304f'); g.addColorStop(0.55,'#111829'); g.addColorStop(1,'#090d18'); x.fillStyle=g; x.fillRect(0,0,1024,576); fondCap=new THREE.CanvasTexture(c); fondCap.colorSpace=THREE.SRGBColorSpace; return fondCap; }
+document.getElementById('capture').onclick=()=>{ const W=3840, H=2160, r0=rendu.getPixelRatio(), a0=cam.aspect; ombres(4096); scene.background=fondCapture(); 
+  rendu.setPixelRatio(1); composeur.setPixelRatio(1); rendu.setSize(W,H,false); composeur.setSize(W,H); cam.aspect=W/H; cam.updateProjectionMatrix();
+  if(hq) composeur.render(); else rendu.render(scene,cam);
+  rendu.domElement.toBlob(b=>{ if(!b) return; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='atlas-anatomique-4k.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }, 'image/png');
+  scene.background=null; cam.aspect=a0; cam.updateProjectionMatrix(); if(!document.getElementById('ultra').checked) ombres(2048); rendu.setPixelRatio(r0); composeur.setPixelRatio(r0); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); };
+function ratio(){ return document.getElementById('ultra').checked ? Math.min(3, Math.max(devicePixelRatio, 3840/innerWidth)) : (hq ? Math.min(devicePixelRatio,2) : Math.min(devicePixelRatio,1.5)); }
+function majRatio(){ const r=ratio(); rendu.setPixelRatio(r); composeur.setPixelRatio(r); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); }
+addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); majRatio(); etiquettes.setSize(innerWidth,innerHeight); });
 
 // animation douce de caméra
 let anim=null;
@@ -224,6 +250,27 @@ let mode='explorer', bat=false;
 const coeurMesh=parNom['heart']; let coeur;
 { const c=new THREE.Box3().setFromObject(coeurMesh).getCenter(new THREE.Vector3()); const pv=new THREE.Group(); coeurMesh.parent.add(pv); pv.position.copy(coeurMesh.parent.worldToLocal(c.clone())); pv.attach(coeurMesh); coeur=pv; }
 const coeurBase=coeur.scale.clone(); U.uCoeur.value.copy(new THREE.Box3().setFromObject(coeurMesh).getCenter(new THREE.Vector3()));
+if(parNom['spinal-cord']) U.uMoelle.value.copy(new THREE.Box3().setFromObject(parNom['spinal-cord']).getCenter(new THREE.Vector3()));
+// pivots de respiration : les poumons se gonflent depuis l’apex, le diaphragme descend
+function pivot(n, haut){ const m=parNom[n]; if(!m) return null; const b=new THREE.Box3().setFromObject(m), c=b.getCenter(new THREE.Vector3()); if(haut) c.y=b.max.y;
+  const pv=new THREE.Group(); m.parent.add(pv); pv.position.copy(m.parent.worldToLocal(c.clone())); pv.attach(m); pv.userData={p0:pv.position.clone(), s0:pv.scale.clone()}; return pv; }
+const RESP=['lung-left','lung-right','bronchi'].map(n=>pivot(n,true)).filter(Boolean), DIAPH=pivot('diaphragm',true);
+const V={on:false, bpm:70, rpm:15, pr:0, pc:0};
+function lueurs0(){ U.uAir.value=0; for(const n of ['lung-left','lung-right','heart']){ const o=parNom[n]; if(o){ o.material.emissive=new THREE.Color(0); o.material.emissiveIntensity=1; delete o.userData.lv; } } }
+function repos(){ for(const pv of [...RESP, DIAPH].filter(Boolean)){ pv.position.copy(pv.userData.p0); pv.scale.copy(pv.userData.s0); } lueurs0(); }
+function vivantPas(dt){ const lent=document.getElementById('viv-lent').checked?0.3:1; dt*=lent; const etat=[];
+  V.pr=(V.pr+dt*V.rpm/60)%1; V.pc=(V.pc+dt*V.bpm/60)%1;
+  if(document.getElementById('viv-resp').checked){ const ph=V.pr, b=ph<0.4 ? 0.5-0.5*Math.cos(ph/0.4*Math.PI) : 0.5+0.5*Math.cos((ph-0.4)/0.6*Math.PI);
+    for(const pv of RESP){ const s=pv.userData.s0; pv.scale.set(s.x*(1+0.045*b), s.y*(1+0.085*b), s.z*(1+0.06*b)); }
+    if(DIAPH){ DIAPH.position.copy(DIAPH.userData.p0); DIAPH.position.y-=0.022*b; const s=DIAPH.userData.s0; DIAPH.scale.set(s.x, s.y*(1-0.18*b), s.z); }
+    U.uAir.value=0.9; U.uAirT.value += (ph<0.4 ? 1 : -0.67) * dt * 9;
+    for(const n of ['lung-left','lung-right']){ const o=parNom[n]; if(o){ if(!o.userData.lv){ o.material.emissive=new THREE.Color(0x7fc8ff); o.userData.lv=1; } o.material.emissiveIntensity=0.02+0.07*b; } }
+    etat.push(ph<0.4?'🫁 Inspiration : le diaphragme se contracte et descend, l’air entre':'🫁 Expiration : le diaphragme se relâche et remonte, l’air sort'); } else repos();
+  if(document.getElementById('viv-bat').checked){ const ph=V.pc, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.03:(ph<0.45?-Math.sin((ph-0.15)/0.3*Math.PI)*0.07:0); coeur.scale.setScalar(coeurBase.x*(1+k)); { const h=parNom['heart']; if(!h.userData.lv){ h.material.emissive=new THREE.Color(0xff2a2a); h.userData.lv=1; } h.material.emissiveIntensity=Math.max(0,-k)*3.2+Math.max(0,k)*2; }
+    etat.push(ph<0.15?'🫀 Les oreillettes se contractent':(ph<0.45?'🫀 Systole : les ventricules se contractent et éjectent le sang':'🫀 Diastole : le cœur se relâche et se remplit')); } else coeur.scale.copy(coeurBase);
+  U.uFlux.value=document.getElementById('viv-sang').checked?1:0; U.uNerf.value=document.getElementById('viv-nerf').checked?1:0; U.uDigest.value=document.getElementById('viv-dig').checked?1:0;
+  const txt=`${V.bpm} battements/min · ${V.rpm} respirations/min${lent<1?' · ralenti':''}<br>`+etat.join('<br>'); const el=document.getElementById('viv-etat'); if(el.innerHTML!==txt) el.innerHTML=txt; }
+document.getElementById('viv-rythme').onchange=e=>{ const [b,r]=e.target.value.split('|').map(Number); V.bpm=b; V.rpm=r; };
 const MODES = D.modes;
 const MALADIES = D.maladies;
 const ORGANES = D.organes;
@@ -232,7 +279,7 @@ const legende=document.getElementById('legende'), avert=document.getElementById(
 function choisirMode(m){
   mode=m; document.querySelectorAll('.onglets button').forEach(b=>b.classList.toggle('actif',b.dataset.mode===m));
   const M=MODES[m]; document.getElementById('texte-mode').textContent=M.txt; avert.style.display=M.avert?'block':'none'; avert.textContent=M.avert||'';
-  document.getElementById('bloc-quiz').style.display=m==='quiz'?'block':'none'; document.getElementById('bloc-organes').style.display=m==='organes'?'flex':'none'; document.getElementById('bloc-chap').style.display=m==='chapitres'?'block':'none'; document.getElementById('bloc-maladies').style.display=m==='maladies'?'flex':'none'; document.getElementById('bloc-gestes').style.display=m==='gestes'?'block':'none'; document.getElementById('bloc-atelier').style.display=m==='atelier'?'block':'none'; arreterGeste(); retirerMaladie(); fermerAtelier(); document.getElementById('bloc-coeur').style.display=m==='coeur'?'block':'none';
+  document.getElementById('bloc-quiz').style.display=m==='quiz'?'block':'none'; document.getElementById('bloc-organes').style.display=m==='organes'?'flex':'none'; document.getElementById('bloc-chap').style.display=m==='chapitres'?'block':'none'; document.getElementById('bloc-maladies').style.display=m==='maladies'?'flex':'none'; document.getElementById('bloc-vivant').style.display=m==='vivant'?'block':'none'; if(V.on){ V.on=false; repos(); U.uFlux.value=document.getElementById('flux').checked?1:0; U.uNerf.value=0; U.uDigest.value=0; } document.getElementById('bloc-gestes').style.display=m==='gestes'?'block':'none'; document.getElementById('bloc-atelier').style.display=m==='atelier'?'block':'none'; arreterGeste(); retirerMaladie(); fermerAtelier(); document.getElementById('bloc-coeur').style.display=m==='coeur'?'block':'none';
   info.style.display='none'; if(selection){ eteindre(selection); selection=null; }
   meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; }); bat=false; coeur.scale.copy(coeurBase); viderRepères(); legende.innerHTML='';
   if(m==='explorer'){ montrer(['integumentary','skeletal','cardiovascular','nervous','respiratory','digestive','other']); peau(0.3); vue(0.3); }
@@ -246,6 +293,7 @@ function choisirMode(m){
     for(const n of ['gluteus-maximus-left','gluteus-maximus-right']){ const o=parNom[n]; o.material.emissive=new THREE.Color(0x802020); o.material.emissiveIntensity=0.25; } }
   if(m==='organes'){ montrer(Object.keys(SYS).filter(s=>s!=='integumentary'&&s!=='muscular')); vue(0.3); organe(ORGANES[0][0]); }
   if(m==='atelier'){ sortir('coeur'); }
+  if(m==='vivant'){ montrer(['skeletal','cardiovascular','respiratory','digestive','nervous']); peau(0); transparent('skeletal',0.18); { const dm=parNom['diaphragm']; if(dm && dm.userData.sys==='muscular'){ groupes.muscular.visible=true; groupes.muscular.traverse(o=>{ if(o.isMesh) o.visible=(o===dm); }); } } V.on=true; const c=centre('heart'); allerA(c.clone().add(new THREE.Vector3(0,-0.06,0)), c.clone().add(new THREE.Vector3(0.35,0.12,1.25)), 1100); }
   if(m==='maladies'){ maladie(0); }
   if(m==='gestes'){ geste('catheter'); }
   if(m==='chapitres'){ chapitre(+document.getElementById('chap').value||0); }
@@ -453,7 +501,7 @@ function zoomA(p){ p=Math.max(0,Math.min(100,p)); const [a,b]=zLog(), d=Math.exp
 zVal.addEventListener('input',()=>zoomA(+zVal.value)); zVal.addEventListener('pointerdown',()=>zTouche=true); addEventListener('pointerup',()=>zTouche=false);
 document.getElementById('zoom-plus').onclick=()=>zoomA(+zVal.value+10); document.getElementById('zoom-moins').onclick=()=>zoomA(+zVal.value-10);
 function majZoom(){ if(zTouche) return; const p=pctDe(cam.position.distanceTo(ctl.target)); if(String(p)!==zVal.value){ zVal.value=String(p); zPct.textContent=p+' %'; } }
-rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(); U.uTemps.value=t; majZoom();
+let tPrec=0; rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(), dt=Math.min(0.1,t-tPrec); tPrec=t; U.uTemps.value=t; U.uFluxT.value+=dt*6*(V.on?V.bpm/72*(document.getElementById('viv-lent').checked?0.3:1):1); majZoom(); if(V.on) vivantPas(dt);
   if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/anim.d), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ctl.target.lerpVectors(anim.c0,anim.c1,e); cam.position.lerpVectors(anim.p0,anim.p1,e); if(k>=1) anim=null; }
   if(bat){ const ph=(t*1.2)%1, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.06:(ph<0.35?Math.sin((ph-0.15)/0.2*Math.PI)*0.03:0); coeur.scale.setScalar(coeurBase.x*(1+k)); }
   if(gesteAnim){ const k=((performance.now()-gesteAnim.t0)/2600)%2.2, e=Math.min(1,k), ee=e<0.5?2*e*e:1-Math.pow(-2*e+2,2)/2; gesteAnim.a.position.lerpVectors(gesteAnim.depart, gesteAnim.fin, ee); }

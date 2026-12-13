@@ -857,6 +857,10 @@ window.ANATOMIE = {
 "atelier": {
 "txt": "Choisis un organe : il sort du corps, s’agrandit et se place devant toi. Tourne autour, zoome et coupe-le pour voir l’intérieur (cavités du cœur, arbre bronchique, plis du cerveau…)."
 },
+"vivant": {
+"txt": "Le corps en fonctionnement : les poumons se gonflent quand le diaphragme descend, le cœur bat, le sang circule (artères en rouge, veines en bleu), l’influx nerveux part de la moelle et l’intestin se contracte par vagues. Change le rythme pour comparer repos et effort.",
+"avert": "Animation pédagogique simplifiée : amplitudes exagérées pour être visibles."
+},
 "maladies": {
 "txt": "Choisis une maladie : l’organe atteint s’affiche, la zone touchée est colorée, avec les signes d’alerte et la prise en charge."
 },
