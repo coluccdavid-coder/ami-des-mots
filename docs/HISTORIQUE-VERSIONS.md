@@ -5,6 +5,53 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.27 — atelier 3D : hélicoptère et avion à hydrogène ; chapitre hélicoptères
+
+- Atelier du prototypiste en 3D : deux nouveaux modèles génériques construits en code.
+  - Hélicoptère biturbine (11 pièces) : pales à double flèche, tête de rotor, plateau cyclique, boîte de transmission, turbomoteurs, rotor de queue caréné à pales espacées irrégulièrement, stabilisateurs, train ; rotors animés.
+  - Avion régional à hydrogène (7 pièces) : réservoir cryogénique visible à travers le fuselage, piles à combustible, radiateurs, quatre moteurs électriques et hélices.
+- Prototypiste en aéronautique : chapitre « Hélicoptères et voilures tournantes » (25 questions et fiche) : rotor et commandes, autorotation, effet de sol, pale reculante, Cornu (1907), Sikorsky (1939), Alouette II, Fenestron (1968), H160, Racer (premier vol le 25 avril 2024), record du X3 (472 km/h en 2013).
+- Faits vérifiés : Airbus Helicopters, EASA (CS-29, 30 minutes après une perte de lubrification), ONERA.
+- Tests : v14.27.
+
+## Version 14.26 — les grands d’hier et d’aujourd’hui ; nouveautés 2026 ; univers 3D ; atelier du prototypiste 3D
+
+- Les grands et les nouveautés, avec des faits vérifiés et sourcés (8 chapitres de 25 questions, 6 fiches de cours) :
+  - Soins infirmiers : grandes figures (Nightingale, Henderson, Seacole, Peplau, Watson…) et profession après la loi du 27 juin 2025 et le décret du 24 décembre 2025 (11 domaines).
+  - Aéronautique : grands concepteurs et prototypistes (Wright, Blériot, Dassault, Johnson et les Skunk Works, Ziegler…).
+  - Espace : pionniers (Tsiolkovski, Goddard, Korolev, von Braun, Gagarine, Tereshkova, Armstrong, Chrétien, Haigneré) et actualités 2026 (Artemis II, mission εpsilon de Sophie Adenot, Ariane 6 A64).
+  - Médecine : recherche 2026 (xénogreffe, interfaces cerveau-machine, cœur artificiel, thérapies cellulaires).
+- Système solaire et univers en 3D (univers-3d.html), hors ligne, sans image ni bibliothèque externe :
+  - 5 échelles : système solaire, voisinage du Soleil, Voie lactée, Groupe local, univers observable ;
+  - 9 astres (avec Pluton), lunes, ceintures d’astéroïdes et de Kuiper, anneaux de Saturne, Soleil animé ;
+  - clic pour voler jusqu’à un astre et lire sa fiche, curseur du temps, distances réelles ;
+  - bouton « 🪐 Système solaire et Univers 3D » en astronomie, astrophysicien, NASA, aérospatial, physique et découvertes.
+- Atelier du prototypiste en 3D (atelier-aero-3d.html), modèles génériques construits en code :
+  - avion de ligne (23 pièces : tronçons, caisson central, voilure, becs, volets, empennages, mâts, nacelles, trains…) ;
+  - turboréacteur double flux en demi-coupe, avec flux froid et flux chaud animés (19 injecteurs comme sur le LEAP) ;
+  - moteur Open Fan (hélice non carénée, redresseur, réducteur) avec la giration de l’air redressée par le stator ;
+  - lanceur spatial (coiffe, satellite, étages, moteur, propulseurs d’appoint) ;
+  - vue éclatée de 0 à 100 %, couleurs des matériaux (composite carbone, titane, superalliage, CMC…), fiche de chaque pièce : rôle, matériau, fabrication, geste du prototypiste ;
+  - bouton « 🛠️ Atelier du prototypiste 3D » en prototypiste aéronautique, aérospatial, NASA, astrophysicien et découvertes.
+- Tests : v14.26 (contenus, univers 3D, atelier 3D).
+
+## Version 14.25 — prototypiste en aéronautique très poussé ; ST2S « santé et social »
+
+- Prototypiste en aéronautique : 8 chapitres « pointe », de 25 questions chacun, avec leurs fiches de cours.
+  - Fabrication additive métal (LPBF, EBM, DED, WAAM, injecteur LEAP, CIC, qualification).
+  - Composites thermoplastiques (PEEK, PEKK, soudage par induction, ultrasons et résistance, Gulfstream G650, H160, Wing of Tomorrow).
+  - Usine numérique (PLM, MBSE, éléments finis, CFD, jumeau et fil numériques, cobots, IA supervisée).
+  - Propulsion de demain (Open Fan RISE, S1MA, banc de Villaroche, SAF et ReFuelEU, hydrogène ZEROe, hybride LEIA).
+  - Démonstrateurs (X-59, X-66 en pause, Wing of Tomorrow sur A321neo, eVTOL non certifiés fin 2026, Clean Aviation, CORAC).
+  - Laboratoires des grands (ONERA, NASA, DLR, TRL, souffleries, laminarité, foudre, fatigue).
+  - Aérostructures avancées (aluminium-lithium, formage superplastique, grenaillage, buy-to-fly, assemblage robotisé).
+  - Éco-conception et fin de vie (ACV, recyclage des composites, REACH, sobriété de l’atelier).
+- Les 10 chapitres de base passent de 20 à 40 questions (+200).
+- Faits datés et sourcés : Airbus, Safran et CFM, NASA, EASA et Commission européenne.
+- ST2S : la matière s’appelle « ST2S (santé et social) », car elle ne mène pas qu’au métier d’infirmier.
+  - Nouveau chapitre « Après la ST2S » (25 questions et une fiche) : paramédical, social, BTS SP3S et ESF, BUT Carrières sociales, DE, licences, d’après l’Onisep.
+- Test v14.25.
+
 ## Version 14.24 — corps humain 3D encore plus réaliste
 
 - Tissus vivants (option cochée par défaut, désactivable) :

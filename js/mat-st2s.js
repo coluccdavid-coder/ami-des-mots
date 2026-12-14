@@ -155,7 +155,7 @@
     Q('Quelle est la formule de la quantité de matière à partir d’une concentration molaire ?', 'n = C × V', 'n = C ÷ V', 'Non : il faut multiplier. ✖️', 'n = m × M', 'La bonne formule avec la masse est n = m ÷ M. 🔁', 'n = V ÷ C', 'Non. ➗', 'C en mol/L, V en L, n en mol. Exemple : 0,2 L à 0,5 mol/L → n = 0,1 mol.')
   ];
 
-  M.ajouter({ id:'st2s', nom:'ST2S (santé-social, vers infirmier·ère)', ic:'🩺', examens:{ 'Tle':'Bac blanc ST2S (CBPH et STSS)' }, chapitres:[
+  M.ajouter({ id:'st2s', nom:'ST2S (santé et social)', ic:'🩺', examens:{ 'Tle':'Bac blanc ST2S (CBPH et STSS)' }, chapitres:[
     ch('st2s-bph-orga', 'BPH 1re : organisation de l’être humain, appareil locomoteur et motricité', 'Biologie et physiopathologie humaines', ['1re'], ORGA),
     ch('st2s-bph-nutrition', 'BPH 1re : appareil digestif et nutrition', 'Biologie et physiopathologie humaines', ['1re'], NUTRI),
     ch('st2s-bph-cardio', 'BPH 1re : appareil cardio-vasculaire et circulation', 'Biologie et physiopathologie humaines', ['1re'], CARDIO),

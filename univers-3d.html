@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1RkuOKYlCLaXova92cwjAggvNsoscp/c4ZI4DMO7ziw='; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="img/icone.svg">
+<title>Ami des mots — Système solaire et Univers en 3D</title>
+<!-- v14.26 : système solaire et univers en 3D, sans image externe (textures générées). Code : js/univers-3d.js ; données : js/univers-3d-donnees.js. -->
+<style>
+:root{--fond:#04060d;--bord:#2c3657;--texte:#eef1fb;--doux:#a9b2cf;--accent:#ffcf5a}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;background:#000}
+#panneau{position:fixed;top:12px;left:12px;width:330px;max-height:calc(100% - 24px);overflow:auto;background:rgba(14,18,34,.92);backdrop-filter:blur(6px);border:1px solid var(--bord);border-radius:14px;padding:14px;z-index:3}
+h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.niveaux{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.niveaux button,.btn{background:#1d2542;color:var(--texte);border:1px solid var(--bord);border-radius:9px;padding:7px 6px;cursor:pointer;font:inherit;font-size:13px}
+.niveaux button.actif,.btn.actif{background:var(--accent);color:#2a1d00;border-color:var(--accent);font-weight:700}
+.btn:hover,.niveaux button:hover{filter:brightness(1.15)}
+.astres{display:flex;flex-wrap:wrap;gap:4px}.astres .btn{padding:5px 8px;font-size:12.5px}
+label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;font-size:14px}
+input[type=range]{width:100%}
+.note{font-size:12.5px;color:var(--doux)}
+#info{position:fixed;right:12px;bottom:12px;width:370px;max-width:calc(100% - 24px);max-height:62%;overflow:auto;background:rgba(14,18,34,.95);border:1px solid var(--bord);border-radius:14px;padding:14px;display:none;z-index:3}
+#info b.nom{font-size:19px;display:block}#info .type{color:var(--doux);font-size:13px}
+#info table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}#info td{padding:3px 4px;border-bottom:1px solid #222a45}#info td:first-child{color:var(--doux)}
+#info ul{margin:6px 0 0 18px;padding:0}#info li{margin:3px 0}
+#fermer{float:right;background:none;border:none;color:var(--doux);font-size:20px;cursor:pointer}
+.etiq{color:#fff;font-size:12px;padding:2px 6px;border-radius:6px;background:rgba(0,0,0,.45);white-space:nowrap;pointer-events:auto;cursor:pointer;user-select:none}
+.etiq.petite{font-size:10.5px;opacity:.85}
+#chargement{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--fond);z-index:10}
+#date{position:fixed;left:50%;transform:translateX(-50%);top:12px;background:rgba(14,18,34,.85);border:1px solid var(--bord);border-radius:10px;padding:4px 12px;font-variant-numeric:tabular-nums;z-index:3;font-size:14px}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{bottom:auto;top:52px;max-height:42vh}#panneau.replie>*:not(.toujours){display:none}#date{top:8px}}
+#plier{display:none}@media (max-width:700px){#plier{display:inline-block}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script src="js/univers-3d-donnees.js"></script>
+<script type="module" src="js/univers-3d.js"></script>
+</head><body>
+<div id="chargement"><div>Préparation du système solaire en 3D…</div><div class="note">textures générées sur ton appareil, quelques secondes</div></div>
+<div id="scene"></div>
+<div id="date">—</div>
+<div id="panneau">
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <button class="btn" id="plier">▾ Options</button></div>
+  <h1 class="toujours">🪐 Système solaire et Univers en 3D</h1>
+  <h2>Échelle</h2>
+  <div class="niveaux" id="niveaux">
+    <button data-n="solaire" class="actif">☀️ Système solaire</button>
+    <button data-n="voisinage">✨ Étoiles voisines</button>
+    <button data-n="galaxie">🌌 Voie lactée</button>
+    <button data-n="groupe">🌀 Groupe local</button>
+    <button data-n="univers" style="grid-column:span 2">🕸️ Univers observable</button>
+  </div>
+  <p class="note" id="niv-note"></p>
+  <div id="bloc-solaire">
+    <h2>Astres</h2>
+    <div class="astres" id="astres"></div>
+    <h2>Temps</h2>
+    <label class="opt"><input type="checkbox" id="pause"> Pause</label>
+    <input type="range" id="vitesse" min="0" max="100" value="45" aria-label="Vitesse du temps">
+    <div class="note" id="vit-txt"></div>
+    <h2>Affichage</h2>
+    <label class="opt"><input type="checkbox" id="orbites" checked> Orbites</label>
+    <label class="opt"><input type="checkbox" id="noms" checked> Noms</label>
+    <label class="opt"><input type="checkbox" id="lunes" checked> Lunes principales</label>
+    <label class="opt"><input type="checkbox" id="ceinture" checked> Ceinture d’astéroïdes et de Kuiper</label>
+    <label class="opt"><input type="checkbox" id="reel"> Distances à l’échelle réelle</label>
+    <p class="note">Par défaut, les distances sont resserrées pour tout voir. À l’échelle réelle, les planètes deviennent de minuscules points : l’espace est surtout du vide !</p>
+  </div>
+  <h2>Comprendre</h2>
+  <div id="faits" class="note"></div>
+</div>
+<div id="info"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
+</body></html>

@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-8a5ab26a37';
+const CACHE = 'amidesmots-fc93763f1b';
 const FICHIERS = [
  "./",
  "index.html",
@@ -119,6 +119,8 @@ const FICHIERS = [
  "js/cours-fiches-std2a.js",
  "js/cours-fiches-sthr.js",
  "js/cours-fiches-prototypiste-aero.js",
+ "js/cours-fiches-prototypiste-aero-3.js",
+ "js/cours-fiches-grands-pointe.js",
  "js/cours-fiches-medecine-expert.js",
  "js/cours-fiches-scientifique.js",
  "js/cours-fiches-scientifique-2.js",
@@ -773,6 +775,7 @@ const FICHIERS = [
  "js/mat-st2s-plus.js",
  "js/mat-st2s-plus-2.js",
  "js/mat-st2s-plus-3.js",
+ "js/mat-st2s-apres.js",
  "js/mat-sti2d-complet.js",
  "js/mat-sti2d-complet-2.js",
  "js/mat-stmg-complet.js",
@@ -787,6 +790,11 @@ const FICHIERS = [
  "js/mat-sthr-plus.js",
  "js/mat-prototypiste-aero.js",
  "js/mat-prototypiste-aero-2.js",
+ "js/mat-prototypiste-aero-3.js",
+ "js/mat-prototypiste-aero-plus.js",
+ "js/mat-grands-infirmier.js",
+ "js/mat-grands-pointe.js",
+ "js/mat-proto-helico.js",
  "js/mat-sciences-cm-trad.js",
  "js/mat-sciences-cm.js",
  "js/mat-histoire-cm-trad.js",
@@ -863,6 +871,12 @@ const FICHIERS = [
  "js/labo-programmes.js",
  "js/labo-3d.js",
  "css/labo-maths.css",
+ "univers-3d.html",
+ "js/univers-3d.js",
+ "js/univers-3d-donnees.js",
+ "atelier-aero-3d.html",
+ "js/atelier-aero-3d.js",
+ "js/atelier-aero-3d-donnees.js",
  "js/metiers.js",
  "js/quetes.js",
  "js/pieges.js",

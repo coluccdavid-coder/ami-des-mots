@@ -5834,6 +5834,14 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "st2s-apres",
+    "Après la ST2S : métiers du paramédical et du social, études",
+    [
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "stmg": [
@@ -8881,6 +8889,28 @@
     ]
    ],
    [
+    "ast-pionniers",
+    "Les pionniers de l’espace : Tsiolkovski, Goddard, Korolev, von Braun, Gagarine, Terechkova, Apollo, Chrétien, Haigneré, Pesquet",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ast-actualites-2026",
+    "Espace, missions récentes : Ariane 6 et Ariane 64, Artemis II, mission εpsilon de Sophie Adenot",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "soleil-heliophysique",
     "Le Soleil et la météo de l’espace",
     [
@@ -10464,6 +10494,14 @@
     [
      "Sup"
     ]
+   ],
+   [
+    "pointe-recherche-2026",
+    "Médecine, recherches en cours : xénogreffes, dons d’organes, interfaces cerveau-machine, cœur artificiel, médecine spatiale",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "scientifique": [
@@ -10770,6 +10808,22 @@
     "inf-pointe-ethique-droits",
     "Éthique et droits des patients",
     [
+     "Sup"
+    ]
+   ],
+   [
+    "inf-grandes-figures",
+    "Les grandes figures des soins infirmiers : Nightingale, Seacole, Henderson, Chaptal, Orem, Peplau, Watson, Saunders",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inf-profession-2026",
+    "La profession infirmière depuis la réforme : loi de 2025, décret de décembre 2025, consultation, diagnostic, prescription",
+    [
+     "Tle",
      "Sup"
     ]
    ]
@@ -11141,6 +11195,101 @@
     "proto-essais",
     "Prototypes et essais : de la maquette à la certification",
     [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-additive",
+    "Fabrication additive métal : procédés, post-traitements, qualification",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-thermoplastiques",
+    "Composites thermoplastiques : PEEK, PEKK, soudage, consolidation in situ",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-numerique",
+    "Usine numérique : PLM, simulation, jumeau numérique, cobots, IA",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-propulsion",
+    "Propulsion de demain : Open Fan RISE, carburants durables, hydrogène, hybride",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-demonstrateurs",
+    "Démonstrateurs et avions X : X-59, Wing of Tomorrow, X-66, eVTOL",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-recherche",
+    "Les laboratoires des grands : ONERA, NASA, DLR, souffleries, TRL",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-aerostructures",
+    "Aérostructures avancées : aluminium-lithium, formage, grenaillage, assemblage robotisé",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-durable",
+    "Éco-conception et fin de vie : ACV, recyclage, REACH, sobriété",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-grands",
+    "Les grands de l’aéronautique : Ader, Wright, Blériot, Lindbergh, Boucher, Auriol, Dassault, Kelly Johnson, Ziegler",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-helico",
+    "Hélicoptères et voilures tournantes : rotor, commandes, Fenestron, H160, Racer",
+    [
+     "3e",
      "2nde",
      "1re",
      "Tle",

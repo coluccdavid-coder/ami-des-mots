@@ -133,7 +133,7 @@
   // Noms de la matière, des chapitres et des domaines dans les langues de l'interface : [en, es, de, it, pt].
   // Les questions restent en français (série française) ; les sigles officiels (ST2S, BPH, CBPH, STSS) sont gardés.
   const NOMS = {
-    nom:['ST2S (health and social care, towards nursing)', 'ST2S (salud y social, hacia enfermería)', 'ST2S (Gesundheit und Soziales, Richtung Pflege)', 'ST2S (sanità e sociale, verso infermieristica)', 'ST2S (saúde e social, rumo à enfermagem)'],
+    nom:['ST2S (health and social care)', 'ST2S (salud y social)', 'ST2S (Gesundheit und Soziales)', 'ST2S (sanità e sociale)', 'ST2S (saúde e social)'],
     dom:{ 'Biologie et physiopathologie humaines':['Human biology and pathophysiology (BPH)', 'Biología y fisiopatología humanas (BPH)', 'Humanbiologie und Pathophysiologie (BPH)', 'Biologia e fisiopatologia umane (BPH)', 'Biologia e fisiopatologia humanas (BPH)'],
       'Sciences et techniques sanitaires et sociales':['Health and social sciences and techniques (STSS)', 'Ciencias y técnicas sanitarias y sociales (STSS)', 'Gesundheits- und Sozialwissenschaften (STSS)', 'Scienze e tecniche sanitarie e sociali (STSS)', 'Ciências e técnicas sanitárias e sociais (STSS)'],
       'Physique-chimie pour la santé':['Physics and chemistry for health', 'Física y química para la salud', 'Physik und Chemie für die Gesundheit', 'Fisica e chimica per la salute', 'Física e química para a saúde'],
