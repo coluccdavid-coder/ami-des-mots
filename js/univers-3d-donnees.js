@@ -93,3 +93,57 @@ window.UNIVERS3D = {
     univers:['Les galaxies se regroupent en amas et en filaments : c’est la toile cosmique.', 'Le fond diffus cosmologique est la plus ancienne lumière observable, émise environ 380 000 ans après le Big Bang.', 'Les télescopes James Webb et Euclid explorent les galaxies lointaines et la structure de l’univers.']
   }
 };
+
+// v14.39 : l’intérieur des astres, du centre vers la surface. r = rayon extérieur de la couche, en fraction du rayon de l’astre.
+// Valeurs arrondies issues des modèles publiés (sismologie terrestre, InSight pour Mars, MESSENGER pour Mercure, Juno pour Jupiter,
+// sismologie des anneaux de Cassini pour Saturne) ; pour Vénus, Uranus, Neptune et Pluton, ce sont des modèles encore discutés.
+window.UNIVERS3D.interieurs = {
+  soleil:{ estime:false, couches:[
+    { nom:'Noyau', r:0.25, coul:[1, 0.95, 0.6], etat:'Plasma très dense, environ 15 millions de °C', compo:'Hydrogène et hélium', txt:'C’est la centrale du Soleil : la fusion de l’hydrogène en hélium y produit toute son énergie.' },
+    { nom:'Zone radiative', r:0.7, coul:[1, 0.72, 0.25], etat:'Plasma', compo:'Hydrogène et hélium', txt:'L’énergie y avance par rayonnement, absorbée et réémise un nombre immense de fois : elle met des dizaines de milliers d’années à la traverser.' },
+    { nom:'Zone convective', r:1, coul:[1, 0.5, 0.12], etat:'Plasma qui bouillonne', compo:'Hydrogène et hélium', txt:'Le plasma chaud monte, se refroidit en surface puis redescend, comme l’eau d’une casserole : on voit ces cellules sous forme de granulation.' } ] },
+  mercure:{ estime:false, couches:[
+    { nom:'Noyau interne solide', r:0.41, coul:[0.85, 0.85, 0.82], etat:'Solide', compo:'Fer et nickel', txt:'D’après les mesures de la sonde MESSENGER, une graine solide d’environ 2 000 km de diamètre occupe le centre.' },
+    { nom:'Noyau externe liquide', r:0.83, coul:[0.95, 0.62, 0.2], etat:'Liquide', compo:'Fer, nickel, un peu de soufre', txt:'Le noyau métallique atteint environ 85 % du rayon : Mercure est presque un boulet de fer. Les mouvements du métal liquide créent un faible champ magnétique.' },
+    { nom:'Manteau', r:0.985, coul:[0.62, 0.42, 0.3], etat:'Solide', compo:'Roches silicatées', txt:'Un manteau rocheux mince, d’environ 400 km d’épaisseur.' },
+    { nom:'Croûte', r:1, coul:[0.55, 0.53, 0.5], etat:'Solide', compo:'Roches volcaniques', txt:'Une croûte criblée de cratères, épaisse de quelques dizaines de kilomètres.' } ] },
+  venus:{ estime:true, couches:[
+    { nom:'Noyau', r:0.5, coul:[0.95, 0.62, 0.2], etat:'Probablement en partie liquide', compo:'Fer et nickel', txt:'Vénus a une taille proche de la Terre, on lui prête donc un noyau métallique d’environ 3 000 km de rayon ; aucune mesure sismique ne l’a encore confirmé.' },
+    { nom:'Manteau', r:0.995, coul:[0.75, 0.38, 0.2], etat:'Solide, très chaud', compo:'Roches silicatées', txt:'Un manteau rocheux qui alimente un volcanisme abondant.' },
+    { nom:'Croûte', r:1, coul:[0.85, 0.7, 0.45], etat:'Solide', compo:'Basalte', txt:'Une croûte volcanique d’une trentaine de kilomètres, cachée sous une épaisse atmosphère de dioxyde de carbone.' } ] },
+  terre:{ estime:false, couches:[
+    { nom:'Graine (noyau interne)', r:0.19, coul:[1, 0.92, 0.55], etat:'Solide, plus de 5 000 °C', compo:'Fer et nickel', txt:'Rayon d’environ 1 220 km. Malgré une température proche de celle de la surface du Soleil, l’énorme pression la garde solide.' },
+    { nom:'Noyau externe', r:0.546, coul:[1, 0.6, 0.15], etat:'Liquide', compo:'Fer, nickel et éléments légers', txt:'De 2 900 à 5 150 km de profondeur. Les courants de ce métal liquide fabriquent le champ magnétique qui protège la Terre du vent solaire.' },
+    { nom:'Manteau', r:0.995, coul:[0.85, 0.32, 0.15], etat:'Solide, mais il se déforme très lentement', compo:'Péridotite (silicates de fer et de magnésium)', txt:'Jusqu’à 2 900 km de profondeur. Il bouge de quelques centimètres par an : c’est le moteur de la tectonique des plaques.' },
+    { nom:'Croûte', r:1, coul:[0.45, 0.6, 0.35], etat:'Solide', compo:'Granite (continents) et basalte (océans)', txt:'De 5 à 10 km sous les océans et environ 35 km sous les continents, jusqu’à 70 km sous les grandes montagnes : une pellicule à l’échelle de la planète.' } ] },
+  lune:{ estime:false, couches:[
+    { nom:'Noyau', r:0.2, coul:[1, 0.7, 0.25], etat:'Petite graine solide entourée de métal liquide', compo:'Fer', txt:'Un noyau d’environ 350 km de rayon, déduit des séismes enregistrés par les sismomètres des missions Apollo.' },
+    { nom:'Manteau', r:0.98, coul:[0.6, 0.5, 0.42], etat:'Solide', compo:'Roches silicatées', txt:'Le manteau a fourni les laves sombres des « mers » lunaires.' },
+    { nom:'Croûte', r:1, coul:[0.78, 0.78, 0.76], etat:'Solide', compo:'Anorthosite (roche claire)', txt:'Une croûte claire, épaisse de 30 à 50 km environ, plus épaisse sur la face cachée.' } ] },
+  mars:{ estime:false, couches:[
+    { nom:'Noyau', r:0.49, coul:[1, 0.6, 0.2], etat:'Liquide', compo:'Fer et nickel avec soufre, carbone, oxygène, hydrogène', txt:'Les séismes enregistrés par InSight donnent un noyau liquide d’environ 1 650 à 1 830 km de rayon selon les études.' },
+    { nom:'Couche de silicates fondus', r:0.54, coul:[0.95, 0.35, 0.15], etat:'Liquide', compo:'Roches fondues (magma)', txt:'Découverte en 2023 grâce à InSight : une couche de roche fondue d’environ 150 km enveloppe le noyau.' },
+    { nom:'Manteau', r:0.985, coul:[0.7, 0.35, 0.2], etat:'Solide', compo:'Roches silicatées riches en fer', txt:'Il a nourri les plus grands volcans du système solaire, comme Olympus Mons.' },
+    { nom:'Croûte', r:1, coul:[0.78, 0.4, 0.24], etat:'Solide', compo:'Basalte, couvert de poussière d’oxyde de fer', txt:'Épaisse de quelques dizaines de kilomètres ; c’est l’oxyde de fer de la poussière qui rend Mars rouge.' } ] },
+  jupiter:{ estime:true, couches:[
+    { nom:'Noyau dilué', r:0.4, coul:[0.75, 0.55, 0.4], etat:'Fluide très dense', compo:'Roches et glaces mêlées à l’hydrogène', txt:'La sonde Juno a montré que le cœur de Jupiter n’est pas une boule nette : il est « dilué » et s’étend sur 30 à 50 % du rayon selon les modèles.' },
+    { nom:'Hydrogène métallique', r:0.83, coul:[0.6, 0.62, 0.7], etat:'Liquide conducteur', compo:'Hydrogène et hélium', txt:'Sous une pression énorme, l’hydrogène conduit l’électricité comme un métal : il produit le champ magnétique géant de Jupiter.' },
+    { nom:'Hydrogène moléculaire', r:0.99, coul:[0.85, 0.75, 0.6], etat:'Gaz devenant liquide en profondeur', compo:'Hydrogène et hélium', txt:'Il n’y a pas de surface solide : le gaz devient progressivement un fluide de plus en plus dense.' },
+    { nom:'Atmosphère et nuages', r:1, coul:[0.95, 0.85, 0.7], etat:'Gaz', compo:'Hydrogène, hélium, ammoniac, eau', txt:'Les bandes colorées et la Grande Tache rouge ne sont que la couche visible, épaisse de quelques dizaines de kilomètres.' } ] },
+  saturne:{ estime:true, couches:[
+    { nom:'Noyau diffus', r:0.6, coul:[0.72, 0.6, 0.45], etat:'Fluide, mélange progressif', compo:'Glaces, roches, hydrogène et hélium (environ 17 masses terrestres de glaces et roches)', txt:'Les ondes dans les anneaux, mesurées par Cassini, montrent un cœur diffus qui s’étend jusqu’à environ 60 % du rayon.' },
+    { nom:'Hydrogène liquide', r:0.99, coul:[0.85, 0.78, 0.6], etat:'Liquide, métallique tout en bas', compo:'Hydrogène et hélium', txt:'Comme pour Jupiter, l’hydrogène devient conducteur en profondeur et crée le champ magnétique.' },
+    { nom:'Atmosphère', r:1, coul:[0.95, 0.88, 0.68], etat:'Gaz', compo:'Hydrogène, hélium, ammoniac', txt:'Saturne est si peu dense qu’elle flotterait dans une baignoire assez grande.' } ] },
+  uranus:{ estime:true, couches:[
+    { nom:'Noyau rocheux', r:0.2, coul:[0.6, 0.5, 0.42], etat:'Solide ou très dense', compo:'Roches et fer', txt:'Un petit noyau, d’après les modèles : aucune sonde n’a mesuré directement l’intérieur.' },
+    { nom:'Manteau de « glaces »', r:0.75, coul:[0.35, 0.65, 0.75], etat:'Fluide chaud et dense', compo:'Eau, ammoniac et méthane', txt:'Les planétologues parlent de glaces par la composition, mais il s’agit d’un fluide chaud sous très haute pression.' },
+    { nom:'Enveloppe gazeuse', r:1, coul:[0.6, 0.85, 0.9], etat:'Gaz', compo:'Hydrogène, hélium, méthane', txt:'Le méthane absorbe le rouge : c’est ce qui donne à Uranus sa couleur bleu-vert.' } ] },
+  neptune:{ estime:true, couches:[
+    { nom:'Noyau rocheux', r:0.25, coul:[0.6, 0.5, 0.42], etat:'Solide ou très dense', compo:'Roches et fer', txt:'Comme pour Uranus, c’est un modèle : seule Voyager 2 a survolé Neptune, en 1989.' },
+    { nom:'Manteau de « glaces »', r:0.8, coul:[0.2, 0.4, 0.8], etat:'Fluide chaud et dense', compo:'Eau, ammoniac et méthane', txt:'Ce fluide conducteur produit un champ magnétique très incliné.' },
+    { nom:'Enveloppe gazeuse', r:1, coul:[0.35, 0.55, 0.95], etat:'Gaz', compo:'Hydrogène, hélium, méthane', txt:'On y mesure les vents les plus rapides du système solaire.' } ] },
+  pluton:{ estime:true, couches:[
+    { nom:'Noyau rocheux', r:0.72, coul:[0.6, 0.5, 0.42], etat:'Solide', compo:'Roches', txt:'D’après sa densité mesurée par New Horizons, Pluton est composée pour environ deux tiers de roche.' },
+    { nom:'Manteau de glace d’eau', r:0.97, coul:[0.7, 0.85, 0.95], etat:'Solide, peut-être avec un océan liquide', compo:'Glace d’eau', txt:'Plusieurs indices font penser qu’un océan d’eau liquide pourrait exister sous la glace : c’est encore discuté.' },
+    { nom:'Croûte de glaces', r:1, coul:[0.92, 0.88, 0.82], etat:'Solide', compo:'Glaces d’azote, de méthane et de monoxyde de carbone', txt:'Le grand « cœur » clair de Pluton est une plaine de glace d’azote.' } ] }
+};

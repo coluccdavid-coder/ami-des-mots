@@ -87,9 +87,9 @@ input[type=range]{width:100%}
   <div id="bloc-atelier" style="display:none;margin-top:8px">
     <div id="liste-atelier" style="display:flex;flex-wrap:wrap;gap:4px"></div>
     <div style="display:flex;gap:6px;align-items:center;margin-top:8px"><span class="note">Couper</span><select id="at-axe" style="flex:1;padding:5px;border-radius:8px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"><option value="">sans coupe</option><option value="f" selected>de face</option><option value="s">de profil</option><option value="h">horizontale</option></select></div>
-    <input type="range" id="at-pos" min="0" max="1000" value="500">
+    <div style="display:flex;gap:6px;align-items:center"><input type="range" id="at-pos" min="0" max="1000" value="500" style="flex:1"><span id="at-pct" class="note" style="min-width:38px;text-align:right">50 %</span></div>
     <label class="sys"><input type="checkbox" id="at-tour"> Rotation automatique</label>
-    <label class="sys"><input type="checkbox" id="at-etiq" checked> Repères à l’intérieur (cœur)</label>
+    <label class="sys"><input type="checkbox" id="at-etiq" checked> Noms des parties et repères</label>
     <button class="btn" id="at-retour">↩ Remettre dans le corps</button>
   </div>
   <div id="bloc-maladies" style="display:none;margin-top:8px"></div>
@@ -114,7 +114,7 @@ input[type=range]{width:100%}
   <label class="sys"><input type="checkbox" id="etiq"> Étiquettes des organes et des os</label>
   <label class="sys"><input type="checkbox" id="flux"> Circulation du sang (artères → / veines ←)</label>
   <div style="display:flex;gap:6px;align-items:center;margin-top:4px"><span class="note">Coupe</span><select id="coupe" style="flex:1;padding:5px;border-radius:8px;background:#242d4a;color:#eef1fb;border:1px solid #2c3657;font:inherit;font-size:13px"><option value="">aucune</option><option value="h">horizontale (axiale)</option><option value="f">de face (frontale)</option><option value="s">de profil (sagittale)</option></select></div>
-  <input type="range" id="coupe-pos" min="0" max="1000" value="500" disabled>
+  <div style="display:flex;gap:6px;align-items:center"><input type="range" id="coupe-pos" min="0" max="1000" value="500" disabled style="flex:1"><span id="coupe-pct" class="note" style="min-width:38px;text-align:right">—</span></div>
   <h2>Vue</h2><button class="btn" id="face">Face</button> <button class="btn" id="dos">Dos</button> <button class="btn" id="profil">Profil</button> <button class="btn" id="reinit">Recentrer</button>
   <label class="sys" style="margin-top:6px"><input type="checkbox" id="hq" checked> Rendu haute qualité (ombres de contact)</label>
   <label class="sys"><input type="checkbox" id="ultra"> Ultra, proche de la 4K (ordinateur puissant)</label>

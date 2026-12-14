@@ -213,7 +213,7 @@ window.ATELIER3D = {
     },
     rover: {
       nom:'Rover martien', icone:'🔴',
-      intro:'Un rover martien générique à six roues, inspiré de Curiosity et Perseverance (ce n’est pas un modèle réel). Lance l’animation : il roule, son mât tourne et son bras se déplie.',
+      intro:'Le rover Perseverance, d’après le modèle 3D publié par la NASA (NASA 3D Resources ; la NASA ne soutient ni ne parraine cette application), découpé en pièces pour la vue éclatée. Sans connexion, une version simplifiée s’affiche. Lance l’animation : il roule et le petit hélicoptère Ingenuity décolle.',
       faits:[
         'Perseverance s’est posé dans le cratère Jezero le 18 février 2021.',
         'Son générateur nucléaire (MMRTG) transforme la chaleur du plutonium 238 en environ 110 watts d’électricité, et sa chaleur garde les instruments à bonne température.',
