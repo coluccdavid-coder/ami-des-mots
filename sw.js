@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-fc93763f1b';
+const CACHE = 'amidesmots-c1ab5d80c0';
 const FICHIERS = [
  "./",
  "index.html",
@@ -795,6 +795,9 @@ const FICHIERS = [
  "js/mat-grands-infirmier.js",
  "js/mat-grands-pointe.js",
  "js/mat-proto-helico.js",
+ "js/mat-spatial-3d.js",
+ "js/mat-prototypiste-aero-4.js",
+ "js/mat-prototypiste-aero-5.js",
  "js/mat-sciences-cm-trad.js",
  "js/mat-sciences-cm.js",
  "js/mat-histoire-cm-trad.js",
@@ -847,6 +850,9 @@ const FICHIERS = [
  "js/mat-geologue-plus.js",
  "js/mat-decouvertes.js",
  "js/mat-aerospatial.js",
+ "js/mat-aerospatial-plus.js",
+ "js/mat-aerospatial-plus-2.js",
+ "js/mat-niveaux-ouverts.js",
  "js/mat-mathematicien-infini.js",
  "js/mat-defis-niveau.js",
  "js/mat-psychologie.js",
@@ -1328,6 +1334,7 @@ const LOURDS = [
  "anatomie-3d.html",
  "js/anatomie-3d.js",
  "js/anatomie-3d-donnees.js",
+ "js/anatomie-3d-trous.js",
  "vendor/jsm/controls/OrbitControls.js",
  "vendor/jsm/environments/RoomEnvironment.js",
  "vendor/jsm/renderers/CSS2DRenderer.js",

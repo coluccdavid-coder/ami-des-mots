@@ -8911,6 +8911,17 @@
     ]
    ],
    [
+    "ast-ciel-3d",
+    "Le ciel en 3D : planètes naines, comètes, nébuleuses, superamas",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "soleil-heliophysique",
     "Le Soleil et la météo de l’espace",
     [
@@ -11295,6 +11306,138 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "proto-spatial",
+    "Spatial : satellites, stations, capsules, rovers et réutilisation",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-cotation",
+    "Cotation, tolérances et lecture avancée des plans",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-cfao",
+    "CAO, FAO et programmation des machines à commande numérique",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-chaudronnerie",
+    "Chaudronnerie et formage des tôles",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-soudage",
+    "Soudage, brasage, collage et fixations",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-traitements",
+    "Traitements thermiques et traitements de surface",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-calculs",
+    "Calculs d’atelier : vitesses, conversions, masses, trigonométrie",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-cablage",
+    "Électricité, câblage et capteurs",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-hydraulique",
+    "Hydraulique, pneumatique et freins",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-securite",
+    "Sécurité, organisation et amélioration continue en atelier",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-maintenance",
+    "Maintenance, réparation et révision (MRO)",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-parcours",
+    "Formations, parcours et entreprises : devenir prototypiste",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "ingenieur": [
@@ -11583,6 +11726,50 @@
     ]
    ],
    [
+    "aero-aerodynamique",
+    "Aérodynamique : portance, décrochage, traînée, Mach",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-moteurs",
+    "Moteurs d’avion : hélice, turboréacteur, double flux, essais",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-pilotage",
+    "Pilotage : axes, instruments, radio, contrôle aérien",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-meteo-navigation",
+    "Météo et navigation : atmosphère, givrage, GPS, routes",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-orbites",
     "Orbites et satellites : tours par jour, signaux radio, Kepler",
     [
@@ -11603,6 +11790,72 @@
     ]
    ],
    [
+    "esp-fusees",
+    "Fusées et lanceurs : principe, étages, Ariane, réutilisation",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "esp-satellites",
+    "Satellites : orbites, navigation, observation, débris",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "esp-exploration",
+    "Exploration : Lune, Mars, comètes, planètes lointaines",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "esp-astronautes",
+    "Astronautes : vie à bord, entraînement, grandes figures",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-structures",
+    "Structures et matériaux : aluminium, titane, composites, fatigue",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-controle",
+    "Certification, maintenance et qualité : la sécurité avant tout",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-histoire",
     "De la montgolfière à Mars : histoire de l’aviation et de l’espace",
     [
@@ -11616,6 +11869,28 @@
     "aero-metiers",
     "Les métiers de l’aéronautique et du spatial",
     [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-premieres",
+    "Les grandes premières de l’air et de l’espace",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-futur",
+    "L’air et l’espace de demain : carburants durables, hydrogène, IA, lune",
+    [
+     "3e",
      "2nde",
      "1re",
      "Tle",
