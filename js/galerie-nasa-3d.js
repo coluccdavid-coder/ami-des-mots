@@ -35,9 +35,9 @@ const chargeur = new GLTFLoader(); chargeur.setMeshoptDecoder(MeshoptDecoder);
 const cacheGLB = {}; let objet = null, cle = null, demande = 0;
 function poserObjet(){ const b = new THREE.Box3().setFromObject(objet), c = b.getCenter(new THREE.Vector3());
   objet.position.x -= c.x; objet.position.z -= c.z; objet.position.y += espace ? -c.y + TAILLE * 0.35 : -b.min.y + 0.02; }
-function charger(k){ const d = G.modeles[k]; if(!d) return; const n = ++demande; cle = k; $('attente').style.display = '';
+function charger(k, cache = false){ const d = G.modeles[k]; if(!d) return; const n = ++demande; cle = k; $('attente').style.display = ''; if(!cache) quiz.actif = false;
   const e = espaceChoisi ?? FAMILLE_ESPACE.has(d.famille); if(e !== espace){ espace = e; $('espace').checked = e; ambiance(); }
-  document.querySelectorAll('#familles .btn').forEach(b => b.classList.toggle('actif', b.dataset.m === k)); fiche(k);
+  document.querySelectorAll('#familles .btn').forEach(b => b.classList.toggle('actif', !cache && b.dataset.m === k)); if(cache) questionQuiz(); else fiche(k);
   const fini = gltf => { if(n !== demande) return; $('attente').style.display = 'none'; if(objet) scene.remove(objet);
     objet = gltf.scene.clone(true); objet.traverse(o => { if(o.isMesh){ o.castShadow = o.receiveShadow = true; if(o.material) o.material.side = THREE.DoubleSide; } });
     const b = new THREE.Box3().setFromObject(objet), s = b.getSize(new THREE.Vector3()), m = Math.max(s.x, s.y, s.z) || 1; objet.scale.multiplyScalar(TAILLE / m);
@@ -46,10 +46,22 @@ function charger(k){ const d = G.modeles[k]; if(!d) return; const n = ++demande;
     window.__pret = true; };
   if(cacheGLB[k]) return fini(cacheGLB[k]);
   chargeur.load('assets/nasa/' + d.fichier + '.glb', g => { cacheGLB[k] = g; fini(g); }, undefined, () => { if(n !== demande) return; $('attente').textContent = 'Ce modèle n’a pas pu être chargé. Vérifie ta connexion.'; window.__pret = true; });
-  try{ history.replaceState(null, '', '?m=' + k); }catch(e){} }
+  if(!cache) try{ history.replaceState(null, '', '?m=' + k); }catch(e){} }
 function fiche(k){ const d = G.modeles[k], f = G.familles.find(x => x[0] === d.famille);
   $('info').innerHTML = '<b class="nom">' + d.nom + '</b><span class="type">' + f[1] + (d.annee !== '—' ? ' · ' + d.annee : '') + '</span><p>' + d.intro + '</p><ul>' + d.faits.map(x => '<li>' + x + '</li>').join('') + '</ul>'
     + '<div class="metier">🛠️ ' + d.metier + '</div><p class="credit">' + G.credit + '</p>'; }
+
+// ---------- quiz « reconnais l’engin » (v14.34) ----------
+const quiz = { actif:false, score:0, total:0, rep:false, avant:null };
+const melange = t => { for(let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; };
+function lancerQuiz(){ quiz.actif = true; quiz.score = 0; quiz.total = 0; suivante(); }
+function suivante(){ const ks = Object.keys(G.modeles).filter(k => k !== quiz.avant); const k = ks[Math.floor(Math.random() * ks.length)]; quiz.avant = k; quiz.rep = false; quiz.actif = true; charger(k, true); }
+function questionQuiz(){ const d = G.modeles[cle], autres = melange(Object.keys(G.modeles).filter(k => k !== cle)), meme = autres.filter(k => G.modeles[k].famille === d.famille), choix = melange([cle, ...[...meme, ...autres.filter(k => !meme.includes(k))].slice(0, 3)]);
+  $('info').innerHTML = '<b class="nom">🎯 Quel est cet engin ?</b><span class="type">Score : ' + quiz.score + ' / ' + quiz.total + '</span><p class="note">Tourne autour du modèle et observe ses détails avant de choisir.</p><div class="liste" id="choix">' + choix.map(k => '<button class="btn" data-k="' + k + '">' + G.modeles[k].nom + '</button>').join('') + '</div>';
+  $('choix').onclick = e => { const b = e.target.closest('button'); if(!b || quiz.rep) return; quiz.rep = true; quiz.total++; const bon = b.dataset.k === cle; if(bon) quiz.score++;
+    $('choix').querySelectorAll('button').forEach(x => { x.disabled = true; if(x.dataset.k === cle) x.classList.add('actif'); });
+    fiche(cle); $('info').insertAdjacentHTML('afterbegin', '<p style="margin:0 0 6px;font-weight:700">' + (bon ? '✅ Bravo, c’est bien ça !' : '🤔 Presque ! C’était : ' + G.modeles[cle].nom + '.') + ' Score : ' + quiz.score + ' / ' + quiz.total + '</p><div class="liste" style="margin-bottom:8px"><button class="btn actif" id="q-suite">Engin suivant ➜</button><button class="btn" id="q-stop">Arrêter le quiz</button></div>');
+    $('q-suite').onclick = suivante; $('q-stop').onclick = () => { quiz.actif = false; charger(cle); }; }; }
 
 // ---------- panneau ----------
 { let h = ''; for(const [id, nom] of G.familles){ const ks = Object.keys(G.modeles).filter(k => G.modeles[k].famille === id); if(!ks.length) continue;
@@ -58,6 +70,7 @@ function fiche(k){ const d = G.modeles[k], f = G.familles.find(x => x[0] === d.f
 $('espace').addEventListener('change', e => { espace = espaceChoisi = e.target.checked; ambiance(); });
 $('tourne').addEventListener('change', e => { ctl.autoRotate = e.target.checked; });
 $('plier').onclick = () => $('panneau').classList.toggle('replie');
+$('quiz').onclick = lancerQuiz;
 rendu.domElement.addEventListener('pointerdown', () => { if(ctl.autoRotate){ ctl.autoRotate = false; $('tourne').checked = false; } });
 
 // ---------- zoom de 0 à 100 % (comme l’atlas du corps humain) ----------
@@ -65,10 +78,15 @@ const zVal = $('zoom-val'), zPct = $('zoom-pct'); let zTouche = false;
 const zLog = () => [Math.log(ctl.maxDistance), Math.log(ctl.minDistance)];
 function pctDe(d){ const [a, b] = zLog(); return Math.max(0, Math.min(100, Math.round(100 * (a - Math.log(d)) / (a - b)))); }
 function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d = Math.exp(a - (a - b) * p / 100);
-  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(p); zPct.textContent = p + ' %'; }
+  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; }
 zVal.addEventListener('input', () => zoomA(+zVal.value)); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
 $('zoom-plus').onclick = () => zoomA(+zVal.value + 10); $('zoom-moins').onclick = () => zoomA(+zVal.value - 10);
-function majZoom(){ if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(p); zPct.textContent = p + ' %'; } }
+function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; } }
+// v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
+let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
+addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.preventDefault(); e.stopImmediatePropagation();
+  const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, pas = Math.max(-4, Math.min(4, d * 0.04));
+  zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false });
 
 // sur grand écran, le modèle est décalé vers la gauche pour ne pas être caché par la fiche
 function cadrer(){ cam.aspect = innerWidth / innerHeight; if(!mobile && innerWidth > 900) cam.setViewOffset(innerWidth, innerHeight, Math.round(innerWidth * 0.035), 0, innerWidth, innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }

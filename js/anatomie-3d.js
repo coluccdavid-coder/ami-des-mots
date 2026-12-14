@@ -561,10 +561,15 @@ const zVal=document.getElementById('zoom-val'), zPct=document.getElementById('zo
 const zLog=()=>[Math.log(ctl.maxDistance), Math.log(ctl.minDistance)];
 function pctDe(d){ const [a,b]=zLog(); return Math.max(0,Math.min(100,Math.round(100*(a-Math.log(d))/(a-b)))); }
 function zoomA(p){ p=Math.max(0,Math.min(100,p)); const [a,b]=zLog(), d=Math.exp(a-(a-b)*p/100); anim=null;
-  const dir=cam.position.clone().sub(ctl.target); if(dir.length()<1e-6) dir.set(0,0,1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value=String(p); zPct.textContent=p+' %'; }
+  const dir=cam.position.clone().sub(ctl.target); if(dir.length()<1e-6) dir.set(0,0,1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value=String(Math.round(p)); zPct.textContent=Math.round(p)+' %'; }
 zVal.addEventListener('input',()=>zoomA(+zVal.value)); zVal.addEventListener('pointerdown',()=>zTouche=true); addEventListener('pointerup',()=>zTouche=false);
 document.getElementById('zoom-plus').onclick=()=>zoomA(+zVal.value+10); document.getElementById('zoom-moins').onclick=()=>zoomA(+zVal.value-10);
-function majZoom(){ if(zTouche) return; const p=pctDe(cam.position.distanceTo(ctl.target)); if(String(p)!==zVal.value){ zVal.value=String(p); zPct.textContent=p+' %'; } }
+function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p=pctDe(cam.position.distanceTo(ctl.target)); if(String(p)!==zVal.value){ zVal.value=String(Math.round(p)); zPct.textContent=Math.round(p)+' %'; } }
+// v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
+let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
+addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.preventDefault(); e.stopImmediatePropagation();
+  const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, pas = Math.max(-4, Math.min(4, d * 0.04));
+  zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false });
 let tPrec=0; rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(), dt=Math.min(0.1,t-tPrec); tPrec=t; U.uTemps.value=t; U.uFluxT.value+=dt*6*(V.on?V.bpm/72*(document.getElementById('viv-lent').checked?0.3:1):1); majZoom(); if(V.on) vivantPas(dt);
   if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/anim.d), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ctl.target.lerpVectors(anim.c0,anim.c1,e); cam.position.lerpVectors(anim.p0,anim.p1,e); if(k>=1) anim=null; }
   if(bat){ const ph=(t*1.2)%1, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.06:(ph<0.35?Math.sin((ph-0.15)/0.2*Math.PI)*0.03:0); coeur.scale.setScalar(coeurBase.x*(1+k)); }

@@ -123,7 +123,13 @@ const AVEC_PANNEAUX = new Set(['blanc', 'gris', 'bleu', 'metal', 'satin']);
 let animT = 0, animEnCours = false;
 let modele = null, cle = 'avion', ecl = 0, eclVise = 0, modeMat = false, rotation = true, flux = true, choisi = null, noms = false, coupe = false;
 let examen = null, coupeEx = 0, volCam = null; const PLANEX = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), boiteEx = new THREE.Box3();   // v14.29 : examen d’une pièce
-const PLAN = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), COUPABLE = new Set(['radome', 'poste', 'fus_av', 'fus_c', 'fus_ar', 'cone', 'hublots']);   // v14.28 : vue en coupe de l’avion
+const PLAN = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0), COUPABLE = {   // v14.28 : vue en coupe de l’avion ; v14.34 : aussi l’hélicoptère, l’avion à hydrogène et la capsule
+  avion:new Set(['radome', 'poste', 'fus_av', 'fus_c', 'fus_ar', 'cone', 'hublots']), helico:new Set(['cellule', 'verriere', 'poutre']), hydrogene:new Set(['fus_hy']), capsule:new Set(['cabine_c', 'esm']) };
+// v14.34 : sièges en instances (cabines vues en écorché)
+const SIEGE = mergeGeometries([new THREE.BoxGeometry(0.46, 0.12, 0.44).translate(0, 0.42, 0), new THREE.BoxGeometry(0.09, 0.7, 0.44).translate(-0.22, 0.8, 0), new THREE.BoxGeometry(0.4, 0.36, 0.06).translate(0, 0.18, 0)]);
+function sieges(M, id, xs, zs, y, dir, livree = 'siege'){ const im = new THREE.InstancedMesh(SIEGE, physique(LIVREE[livree]), xs.length * zs.length), o = new THREE.Object3D(); let k = 0;
+  for(const x of xs) for(const z of zs){ o.position.set(x, y, z); o.updateMatrix(); im.setMatrixAt(k++, o.matrix); }
+  im.userData = { piece:id, livree, mat:'alu', base:new THREE.Vector3(), dir:new THREE.Vector3(...dir) }; (M.pieces[id] ||= []).push(im); M.groupe.add(im); }
 function nouveau(){ return { groupe:new THREE.Group(), pieces:{}, tournants:[], fluxPts:null, maj:null }; }
 function poser(M, id, geo, livree, mat, dir = [0, 0, 0], pos = null, rot = null){
   const m = new THREE.Mesh(geo, physique(LIVREE[livree])); m.userData = { piece:id, livree, mat, base:new THREE.Vector3(), dir:new THREE.Vector3(...dir) };
@@ -372,6 +378,11 @@ function helico(){ const M = nouveau(), Y = 1.75;
     for(const [x, z, r] of [[-0.6, 0.95, 0.3], [-0.6, -0.95, 0.3], [2.1, 0, 0.22]]){ const j = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, Y - 0.35, 10), physique(LIVREE.metal)); j.position.set(x, (Y - 0.35) / 2 + r, z); j.userData = { livree:'metal', mat:'acier' }; g.add(j);
       const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.18, 24), physique(LIVREE.pneu)); w.rotation.x = Math.PI / 2; w.position.set(x, r, z); w.userData = { livree:'pneu', mat:'acier' }; g.add(w); }
     poserGroupe(M, 'train_h', g, 'acier', [0, -1.6, 0]); }
+  // v14.34 : intérieur visible en écorché — plancher, sièges des pilotes et des passagers, planche de bord, arbre de transmission arrière
+  poser(M, 'cellule', new THREE.BoxGeometry(4.4, 0.08, 1.7), 'moquette', 'alu', [0, 0, 0], [0.5, Y - 0.8, 0]);
+  sieges(M, 'cellule', [1.95], [-0.42, 0.42], Y - 0.76, [0, 0, 0], 'grisFonce'); sieges(M, 'cellule', [0.55, -0.45], [-0.48, 0, 0.48], Y - 0.76, [0, 0, 0]);
+  poser(M, 'cellule', new THREE.BoxGeometry(0.35, 0.42, 1.3), 'noir', 'alu', [0, 0, 0], [2.62, Y - 0.25, 0]);
+  poser(M, 'poutre', new THREE.CylinderGeometry(0.05, 0.05, 5.2, 10).rotateZ(Math.PI / 2 + 0.06), 'metal', 'acier', [-2.6, 0, 0], [-4.9, Y + 0.22 - 0.29, 0]);
   M.groupe.position.y = 1.6; M.cam = [11, 8, 15]; M.cible = [-1.5, 3.6, 0]; M.ombre = 13; M.dist = 60;
   return M; }
 
@@ -397,6 +408,10 @@ function hydrogene(){ const M = nouveau(), R = 1.5, Y = 3.2;
   { const g = new THREE.Group(); for(const [x, z, r] of [[-1.5, 1.2, 0.5], [-1.5, -1.2, 0.5], [13.5, 0, 0.35]]){ const j = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, Y - R * 0.5, 10), physique(LIVREE.metal)); j.position.set(x, (Y - R * 0.5) / 2 + 0.2, z); j.userData = { livree:'metal', mat:'acier' }; g.add(j);
       const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.3, 24), physique(LIVREE.pneu)); w.rotation.x = Math.PI / 2; w.position.set(x, r, z); w.userData = { livree:'pneu', mat:'acier' }; g.add(w); }
     poserGroupe(M, 'fus_hy', g, 'acier', [0, -1.5, 0]); }
+  // v14.34 : cabine visible en écorché — plancher, 4 sièges de front, poste de pilotage
+  poser(M, 'fus_hy', new THREE.BoxGeometry(14, 0.1, 2.7), 'moquette', 'alu', [2.5, 0, 0], [5.4, Y - 0.6, 0]);
+  { const xs = []; for(let x = -1.2; x < 11.8; x += 0.86) xs.push(x); sieges(M, 'fus_hy', xs, [-0.95, -0.48, 0.48, 0.95], Y - 0.55, [2.5, 0, 0]); }
+  sieges(M, 'fus_hy', [14.3], [-0.4, 0.4], Y - 0.55, [2.5, 0, 0], 'grisFonce'); poser(M, 'fus_hy', new THREE.BoxGeometry(0.4, 0.5, 1.4), 'noir', 'alu', [2.5, 0, 0], [15.1, Y - 0.05, 0]);
   M.groupe.position.y = 0; M.cam = [26, 15, 32]; M.cible = [0, 3.5, 0]; M.ombre = 34; M.dist = 120;
   return M; }
 
@@ -506,6 +521,11 @@ function capsule(){ const M = nouveau();
     const kP = t > 0.36 && t < 0.78 ? Math.sin((t - 0.36) / 0.42 * Math.PI) : 0; plasma.visible = kP > 0.02; plasma.scale.set(1, 4 + 10 * kP, 1); plasma.material.uniforms.a.value = kP;
     for(const o of M.pieces.bouclier) o.material.emissive && o.material.emissive.setRGB(1.0 * kP, 0.35 * kP, 0.05 * kP);
     chutes.visible = t > 0.8; chutes.scale.setScalar(Math.max(0.01, kC)); M.suivi = 6 * kC; } };
+  // v14.34 : écorché — quatre couchettes d’équipage et planche de bord dans la capsule ; réservoirs sphériques dans le module de service
+  for(let i = 0; i < 4; i++) poser(M, 'cabine_c', new THREE.BoxGeometry(0.5, 0.16, 1.7), 'siege', 'alu', [0, 0, 0], [-0.86 + i * 0.57, 3.85, -0.15]);
+  poser(M, 'cabine_c', new THREE.BoxGeometry(2.3, 0.6, 0.12).rotateX(-0.6), 'noir', 'alu', [0, 0, 0], [0, 4.7, -1.05]);
+  for(const [x, z] of [[0.95, 0.95], [-0.95, 0.95], [0.95, -0.95], [-0.95, -0.95]]) poser(M, 'esm', new THREE.SphereGeometry(0.6, 24, 16), 'metal', 'titane', [0, -2.5, 0], [x, 1.35, z]);
+  poser(M, 'esm', new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8), 'cable', 'alu', [0, -2.5, 0], [0, 1.4, -1.5]);
   M.groupe.position.y = 3; M.cam = [18, 14, 28]; M.cible = [0, 8, 0]; M.ombre = 12; M.dist = 90;
   return M; }
 
@@ -614,7 +634,7 @@ function appliquer(){ if(!modele) return;
     let m = modeMat && mat ? matDe(mat) : ud._liv; if(id && id === choisi){ m = m.clone(); m.emissive = new THREE.Color(0x3d7bff); m.emissiveIntensity = 0.35; }
     if(examen && id !== examen){ m = m.clone(); m.transparent = true; m.opacity = 0.07; m.depthWrite = false; }
     else if(examen && id === examen && coupeEx > 0){ if(m === ud._liv || Object.values(matCache).includes(m)) m = m.clone(); m.clippingPlanes = [PLANEX]; m.side = THREE.DoubleSide; }
-    if(coupe && cle === 'avion' && COUPABLE.has(id)){ if(m === ud._liv || Object.values(matCache).includes(m)) m = m.clone(); m.clippingPlanes = [PLAN]; m.side = THREE.DoubleSide; }
+    if(coupe && COUPABLE[cle] && COUPABLE[cle].has(id)){ if(m === ud._liv || Object.values(matCache).includes(m)) m = m.clone(); m.clippingPlanes = [PLAN]; m.side = THREE.DoubleSide; }
     if(o.material !== m){ if(o.material !== ud._liv && !Object.values(matCache).includes(o.material)) o.material.dispose(); o.material = m; } });
   legende(); }
 function trouverPiece(o){ let p = o; while(p && p !== modele.groupe){ if(p.userData && p.userData.piece) return p.userData.piece; p = p.parent; } return null; }
@@ -634,7 +654,7 @@ function charger(k){ if(modele){ scene.remove(modele.groupe); modele.groupe.trav
   modele.groupe.updateMatrixWorld(true);
   { const t = new THREE.Vector3(...modele.cible), e = modele.ombre * 1.25, sc = sol.shadow.camera; sol.target.position.copy(t); sol.position.copy(t).add(new THREE.Vector3(0.35, 0.75, 0.75).multiplyScalar(modele.dist * 0.6));
     sc.left = sc.bottom = -e; sc.right = sc.top = e; sc.near = 0.1; sc.far = modele.dist * 1.5; sc.updateProjectionMatrix(); sol.shadow.normalBias = modele.dist / 500; sol.shadow.bias = -0.0008; }
-  $('bloc-coupe').style.display = k === 'avion' ? '' : 'none'; if(ao) ao.updateGtaoMaterial({ radius:modele.dist / 120, distanceExponent:1.5, thickness:modele.dist / 200, scale:1 });
+  $('bloc-coupe').style.display = COUPABLE[k] ? '' : 'none'; if(ao) ao.updateGtaoMaterial({ radius:modele.dist / 120, distanceExponent:1.5, thickness:modele.dist / 200, scale:1 });
   quitterExamen(true);
   animEnCours = false; $('bloc-anim').style.display = modele.anim ? '' : 'none'; if(modele.anim){ $('anim').textContent = modele.anim.nom; animT = modele.anim.depart; modele.anim.f(animT, false); }
   studio = studioChoisi ?? (STUDIO_DEFAUT.has(k) && !modele.sol); ambiance();
@@ -671,10 +691,15 @@ const zVal = $('zoom-val'), zPct = $('zoom-pct'); let zTouche = false;
 const zLog = () => [Math.log(ctl.maxDistance), Math.log(ctl.minDistance)];
 function pctDe(d){ const [a, b] = zLog(); return Math.max(0, Math.min(100, Math.round(100 * (a - Math.log(d)) / (a - b)))); }
 function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d = Math.exp(a - (a - b) * p / 100); volCam = null;
-  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(p); zPct.textContent = p + ' %'; }
+  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; }
 zVal.addEventListener('input', () => zoomA(+zVal.value)); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
 $('zoom-plus').onclick = () => zoomA(+zVal.value + 10); $('zoom-moins').onclick = () => zoomA(+zVal.value - 10);
-function majZoom(){ if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(p); zPct.textContent = p + ' %'; } }
+function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; } }
+// v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
+let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
+addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.preventDefault(); e.stopImmediatePropagation();
+  const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, pas = Math.max(-4, Math.min(4, d * 0.04));
+  zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false });
 $('coupe-ex').addEventListener('input', e => { const avant = coupeEx; coupeEx = +e.target.value; $('coupe-ex-txt').textContent = coupeEx + ' %'; majCoupeEx(); if((avant > 0) !== (coupeEx > 0)) appliquer(); });
 $('quitter-ex').onclick = () => quitterExamen(false);
 const ray = new THREE.Raycaster(), souris = new THREE.Vector2(); let appui = null;
