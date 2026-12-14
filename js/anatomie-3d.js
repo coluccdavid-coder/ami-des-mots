@@ -183,12 +183,35 @@ placer(0.3);
 
 // ---------- chargement ----------
 const groupes={}, meshes=[], parNom={};
+// v14.28 : bouche les trous des maillages (bords ouverts : estomac, cœur, poumons, yeux…) avec des couvercles calculés hors ligne
+function boucher(o){ const T=(window.ANATOMIE_TROUS||{})[o.name]; if(!T) return; const g=o.geometry, n0=g.attributes.position.count, K=3;
+  let ajout=0, tri=0; for(const b of T){ ajout+=b.length*(K+1)+1; tri+=b.length*(2*K+1); }
+  const GET=['getX','getY','getZ','getW'], neuf={};
+  for(const k in g.attributes){ const a=g.attributes[k], t=a.itemSize, arr=new Float32Array((n0+ajout)*t); for(let i=0;i<n0;i++) for(let c=0;c<t;c++) arr[i*t+c]=a[GET[c]](i); neuf[k]={arr,t}; }   // attributs souvent entrelacés et quantifiés : copie en flottants
+  const old=g.index ? Array.from(g.index.array) : Array.from({length:n0},(_, i)=>i), idx=new Uint32Array(old.length+tri*3); idx.set(old); let ni=old.length, nv=n0;
+  const pos=neuf.position.arr, nor=neuf.normal&&neuf.normal.arr, v=new THREE.Vector3(), w=new THREE.Vector3(), N=new THREE.Vector3(), C=new THREE.Vector3();
+  const copie=(src,dst)=>{ for(const k in neuf){ const {arr,t}=neuf[k]; for(let c=0;c<t;c++) arr[dst*t+c]=arr[src*t+c]; } };
+  const capS=[];
+  for(const b of T){ N.set(0,0,0); C.set(0,0,0); const L=b.length;
+    for(let i=0;i<L;i++){ v.fromArray(pos,b[i]*3); w.fromArray(pos,b[(i+1)%L]*3); N.x+=(v.y-w.y)*(v.z+w.z); N.y+=(v.z-w.z)*(v.x+w.x); N.z+=(v.x-w.x)*(v.y+w.y); C.add(v); }
+    C.divideScalar(L); N.normalize().negate(); let r=0; for(const q of b){ v.fromArray(pos,q*3); r+=v.distanceTo(C); } r/=L; const h=r*0.28;   // couvercle légèrement bombé
+    const anneau=[]; for(let k=0;k<=K;k++){ const f=1-k/(K+1), z=h*(1-f*f), rg=[];
+      for(let i=0;i<L;i++){ copie(b[i],nv); v.fromArray(pos,b[i]*3); v.sub(C).multiplyScalar(f).add(C).addScaledVector(N,z); v.toArray(pos,nv*3); rg.push(nv); capS.push(nv); nv++; } anneau.push(rg); }
+    copie(b[0],nv); v.copy(C).addScaledVector(N,h); v.toArray(pos,nv*3); const c=nv++; capS.push(c);
+    for(let k=0;k<K;k++) for(let i=0;i<L;i++){ const j=(i+1)%L, u=anneau[k][i], vv=anneau[k][j], u2=anneau[k+1][i], v2=anneau[k+1][j];
+      idx[ni++]=vv; idx[ni++]=u; idx[ni++]=u2; idx[ni++]=vv; idx[ni++]=u2; idx[ni++]=v2; }
+    for(let i=0;i<L;i++){ idx[ni++]=anneau[K][(i+1)%L]; idx[ni++]=anneau[K][i]; idx[ni++]=c; } }
+  if(nor){ for(const q of capS) nor[q*3]=nor[q*3+1]=nor[q*3+2]=0; const a=new THREE.Vector3(), bb=new THREE.Vector3(), cc=new THREE.Vector3(), f=new THREE.Vector3(), cap=new Set(capS);
+    for(let t=old.length;t<ni;t+=3){ a.fromArray(pos,idx[t]*3); bb.fromArray(pos,idx[t+1]*3); cc.fromArray(pos,idx[t+2]*3); f.subVectors(cc,bb).cross(a.sub(bb));
+      for(let e=0;e<3;e++){ const q=idx[t+e]; if(cap.has(q)){ nor[q*3]+=f.x; nor[q*3+1]+=f.y; nor[q*3+2]+=f.z; } } }
+    for(const q of capS){ v.fromArray(nor,q*3).normalize(); v.toArray(nor,q*3); } }
+  for(const k in neuf) g.setAttribute(k,new THREE.BufferAttribute(neuf[k].arr,neuf[k].t)); g.setIndex(new THREE.BufferAttribute(idx,1)); g.computeBoundingBox(); g.computeBoundingSphere(); }
 const chargeur=new GLTFLoader(); chargeur.setMeshoptDecoder(MeshoptDecoder);
 let nCharges=0; const txtCharge=document.querySelector('#chargement .note');
 await Promise.all(Object.keys(SYS).map(s => fetch('assets/anatomie/'+s+'.glb').then(r=>{ if(!r.ok) throw new Error(s); return r.arrayBuffer(); }).then(buf => new Promise((ok,ko)=>{
   chargeur.parse(buf, '', g=>{
     g.scene.traverse(o=>{ if(o.isMesh){ if(!o.name) o.name=o.parent.name; o.material=materiau(s,o.name); o.castShadow=true; o.receiveShadow=true;
-      o.userData={sys:s}; meshes.push(o); parNom[o.name]=o; }});
+      o.userData={sys:s}; boucher(o); meshes.push(o); parNom[o.name]=o; }});
     groupes[s]=g.scene; scene.add(g.scene); nCharges++; if(txtCharge) txtCharge.textContent=nCharges+' / 8 systèmes chargés'; ok(); }, ko); }))));
 scene.updateMatrixWorld(true);
 document.getElementById('chargement').remove();

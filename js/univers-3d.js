@@ -92,6 +92,7 @@ const soleil = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48), soleilMat);
 SOL.add(halo('rgba(255,240,200,0.9)', 'rgba(255,170,60,0.35)', 16)); SOL.add(halo('rgba(255,200,120,0.25)', 'rgba(255,120,40,0.08)', 40));
 const lSoleil = label('Soleil', false, () => choisir(soleil)); lSoleil.position.set(0, 3.2, 0); soleil.add(lSoleil);
 const astres = [soleil], planetes = [], orbites = new THREE.Group(), lunes = []; SOL.add(orbites);
+const J0 = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5;   // v14.28 : jours depuis J2000, pour placer les planètes à la date affichée
 D.planetes.forEach(p => {
   const pivot = new THREE.Group(); SOL.add(pivot);
   const corps = new THREE.Group(); corps.rotation.z = THREE.MathUtils.degToRad(p.incl > 90 ? 180 - p.incl : p.incl) * (p.incl > 90 ? -1 : 1); pivot.add(corps);
@@ -111,7 +112,7 @@ D.planetes.forEach(p => {
     const an = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, side:THREE.DoubleSide, depthWrite:false, roughness:1 }));
     an.rotation.x = Math.PI / 2; corps.add(an); }
   const lab = label(p.nom, p.naine, () => choisir(m)); lab.position.set(0, r + 0.5, 0); m.add(lab); m.userData.label = lab;
-  const pl = { p, pivot, corps, m, r, phase:rnd() * Math.PI * 2 }; planetes.push(pl);
+  const pl = { p, pivot, corps, m, r, phase:p.l0 != null ? THREE.MathUtils.degToRad(p.l0) + 2 * Math.PI * J0 / p.rev : rnd() * Math.PI * 2 }; planetes.push(pl);
   const pts = []; for(let i = 0; i <= 256; i++){ const a = i / 256 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a))); }
   const orb = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:p.naine ? 0x6b5c4a : 0x3d5a8a, transparent:true, opacity:0.55 })); orb.userData.a = p.d; orbites.add(orb);
 });
@@ -127,6 +128,26 @@ function ceinture(n, a1, a2, ep, coul, taille){ const g = new THREE.BufferGeomet
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ color:coul, size:taille, sizeAttenuation:true, transparent:true, opacity:0.8, depthWrite:false }));
   pts.userData = { aa, ph }; return pts; }
 const ceintures = [ceinture(mobile ? 1500 : 3500, 2.2, 3.3, 0.5, 0x9a8f80, 0.07), ceinture(mobile ? 1500 : 3500, 30, 50, 3, 0x7f8aa0, 0.12)]; ceintures.forEach(c => SOL.add(c));
+// v14.28 : comète de Halley — orbite de Kepler (excentricité 0,967), chevelure et queues tournées à l’opposé du Soleil
+const C = D.comete, cometeM = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshStandardMaterial({ color:0x8a847c, roughness:1 })); cometeM.userData = { astre:C }; SOL.add(cometeM); astres.push(cometeM);
+const coma = halo('rgba(200,235,255,0.9)', 'rgba(120,180,255,0.15)', 1); cometeM.add(coma);
+function queue(c1, c2){ const g = new THREE.ConeGeometry(0.5, 1, 32, 1, true); g.translate(0, -0.5, 0); g.rotateX(-Math.PI / 2);
+  return new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending, uniforms:{ c:{ value:new THREE.Color(c1) }, a:{ value:0 } },
+    vertexShader:'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader:'uniform vec3 c; uniform float a; varying vec2 vU; void main(){ gl_FragColor = vec4(c * a * pow(vU.y, 2.2) * 0.9, 1.0); }' })); }
+const queueIons = queue(0x7fb8ff), queuePoussiere = queue(0xffe2a8); SOL.add(queueIons); SOL.add(queuePoussiere);
+const lComete = label('☄️ Halley', true, () => choisir(cometeM)); lComete.position.set(0, 0.5, 0); cometeM.add(lComete);
+const orbComete = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color:0x6fa8c8, transparent:true, opacity:0.45 })); SOL.add(orbComete); let orbReel = null;
+const OMEGA = THREE.MathUtils.degToRad(111), sens = C.retrograde ? -1 : 1, T0 = Date.UTC(1986, 1, 9);
+function surOrbite(nu, r){ const a = OMEGA + sens * nu, d = distance(r); return new THREE.Vector3(Math.cos(a) * d, 0, -Math.sin(a) * d); }
+function placerComete(dateMs){ if(orbReel !== reel){ orbReel = reel; const pts = []; for(let i = 0; i <= 400; i++){ const E = i / 400 * Math.PI * 2, r = C.a * (1 - C.e * Math.cos(E)), nu = 2 * Math.atan2(Math.sqrt(1 + C.e) * Math.sin(E / 2), Math.sqrt(1 - C.e) * Math.cos(E / 2)); pts.push(surOrbite(nu, r)); }
+    orbComete.geometry.dispose(); orbComete.geometry = new THREE.BufferGeometry().setFromPoints(pts); }
+  const M = 2 * Math.PI * (((dateMs - T0) / 864e5 / (C.periode * 365.25)) % 1); let E = M; for(let k = 0; k < 30; k++) E -= (E - C.e * Math.sin(E) - M) / (1 - C.e * Math.cos(E));
+  const r = C.a * (1 - C.e * Math.cos(E)), nu = 2 * Math.atan2(Math.sqrt(1 + C.e) * Math.sin(E / 2), Math.sqrt(1 - C.e) * Math.cos(E / 2)), p = surOrbite(nu, r);
+  cometeM.position.copy(p); const act = Math.min(1, 1.2 / (r * r)), L = 2 + 22 * act; coma.scale.setScalar(0.4 + 3.5 * act); cometeM.userData.r = r;
+  const loin = p.clone().add(p.clone().normalize());
+  for(const [q, w, dev] of [[queueIons, 0.35, 0], [queuePoussiere, 0.7, 0.18]]){ q.position.copy(p); const t = loin.clone(); if(dev) t.add(new THREE.Vector3(-p.z, 0, p.x).normalize().multiplyScalar(dev * sens)); q.lookAt(t);
+    q.scale.set(w * (0.3 + act), w * (0.3 + act), L * (dev ? 0.7 : 1)); q.material.uniforms.a.value = act; q.visible = act > 0.01; } }
 function placerCeintures(){ for(const c of ceintures){ const { aa, ph } = c.userData, pos = c.geometry.attributes.position; for(let i = 0; i < aa.length; i++){ const d = distance(aa[i]), a = ph[i] + jours * 2 * Math.PI / (365.25 * Math.pow(aa[i], 1.5));
   pos.array[i * 3] = Math.cos(a) * d; pos.array[i * 3 + 2] = Math.sin(a) * d; } pos.needsUpdate = true; } }
 
@@ -139,7 +160,7 @@ const VOIS = new THREE.Group(), GAL = new THREE.Group(), GRP = new THREE.Group()
     s.position.copy(pos); VOIS.add(s); const astre = { nom, type:'Étoile — ' + type, tab:[['Distance', String(al).replace('.', ',') + ' années-lumière'], ['Temps de la lumière', 'environ ' + String(al).replace('.', ',') + ' ans']], faits:[fait] };
     const lb = label(nom + ' · ' + String(al).replace('.', ',') + ' al', true, () => fiche(astre)); lb.position.set(0, 0.8, 0); s.add(lb);
     const ligne = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), pos]), new THREE.LineBasicMaterial({ color:0x334466, transparent:true, opacity:0.5 })); VOIS.add(ligne); });
-  const g = new THREE.Group(); for(const rr of [5, 10, 15, 20, 25]){ const pts = []; for(let i = 0; i <= 128; i++){ const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * rr, 0, Math.sin(a) * rr)); }
+  const g = new THREE.Group(); for(const rr of [5, 10, 20, 30, 40]){ const pts = []; for(let i = 0; i <= 128; i++){ const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * rr, 0, Math.sin(a) * rr)); }
     g.add(new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:0x26324f }))); const lb = label(rr + ' al', true); lb.position.set(rr, 0, 0); g.add(lb); } VOIS.add(g); }
 // Voie lactée : spirale barrée de particules (unités : milliers d’années-lumière)
 function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
@@ -152,7 +173,13 @@ function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ con
   return new THREE.Points(g, new THREE.PointsMaterial({ size:taille, vertexColors:true, transparent:true, opacity:opa, depthWrite:false, blending:THREE.AdditiveBlending })); }
 { const vl = galaxie(mobile ? 40000 : 120000, 50, 4, [[1, 0.85, 0.6], [0.55, 0.7, 1]], 1.2); GAL.add(vl); GAL.add(halo('rgba(255,230,180,0.9)', 'rgba(255,190,120,0.25)', 22));
   const ici = halo('rgba(120,255,200,1)', 'rgba(60,220,160,0.4)', 2.5); ici.position.set(26, 0, 0); GAL.add(ici); const li = label('☀️ Soleil, à environ 26 000 al du centre', false); li.position.set(0, 1.5, 0); ici.add(li);
-  const lc = label('Centre : trou noir Sagittarius A*', true); lc.position.set(0, 3, 0); GAL.add(lc); }
+  const bh = D.galaxie.find(o => o.centre), trou = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), new THREE.MeshBasicMaterial({ color:0x000000, depthTest:false })); trou.renderOrder = 12; GAL.add(trou);
+  { const ri = 0.7, re = 2.6, g = new THREE.RingGeometry(ri, re, 128, 1), uv = g.attributes.uv, pos = g.attributes.position; for(let i = 0; i < uv.count; i++){ const v = new THREE.Vector3().fromBufferAttribute(pos, i); uv.setXY(i, (v.length() - ri) / (re - ri), 0.5); }
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 4; const gc = cv.getContext('2d'), gr = gc.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, 'rgba(255,250,220,1)'); gr.addColorStop(0.25, 'rgba(255,170,60,0.9)'); gr.addColorStop(1, 'rgba(255,60,0,0)'); gc.fillStyle = gr; gc.fillRect(0, 0, 256, 4);
+    const disque = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, side:THREE.DoubleSide, depthWrite:false, depthTest:false, blending:THREE.AdditiveBlending })); disque.rotation.x = 1.25; disque.renderOrder = 11; GAL.add(disque); GAL.userData.disque = disque; }
+  const lc = label('⚫ Sagittarius A* (taille exagérée)', true, () => fiche(bh)); lc.position.set(0, 3, 0); GAL.add(lc);
+  for(const o of D.galaxie.filter(x => !x.centre)){ const dv = new THREE.Vector3(...o.dir).normalize().multiplyScalar(o.d), h = halo('rgba(' + o.coul + ',0.95)', 'rgba(' + o.coul + ',0.18)', 2.2); h.position.set(26, 0, 0).add(dv); GAL.add(h);
+    const l = label(o.nom, true, () => fiche(o)); l.position.set(0, 1.2, 0); h.add(l); } }
 // Groupe local (unités : dizaines de milliers d’années-lumière)
 { const vl = galaxie(mobile ? 12000 : 30000, 6, 4, [[1, 0.85, 0.6], [0.55, 0.7, 1]], 0.2, 0.9, 0.55); GRP.add(vl); GRP.add(halo('rgba(255,235,200,1)', 'rgba(255,200,140,0.35)', 18)); const l1 = label('Voie lactée', false); l1.position.set(0, 10, 0); GRP.add(l1);
   const and = galaxie(mobile ? 15000 : 40000, 11, 2, [[1, 0.88, 0.7], [0.7, 0.75, 1]], 0.4, 0.9, 0.55); and.position.set(250, 20, -10); and.rotation.set(1.2, 0.3, 0.2); GRP.add(and);
@@ -172,15 +199,20 @@ function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ con
   noeuds.forEach(v => { const h = halo('rgba(255,225,210,0.45)', 'rgba(180,130,255,0.08)', 26); h.position.copy(v); UNI.add(h); });
   const sphere = new THREE.Mesh(new THREE.SphereGeometry(700, 48, 32), new THREE.MeshBasicMaterial({ color:0x6b4aa8, wireframe:true, transparent:true, opacity:0.06 })); UNI.add(sphere);
   const lb = label('Limite de l’univers observable (fond diffus cosmologique)', true); lb.position.set(0, 710, 0); UNI.add(lb);
-  const ici = label('📍 Nous sommes ici (Groupe local)', false); ici.position.set(0, 0, 0); UNI.add(ici); }
+  const ici = label('📍 Nous sommes ici (Groupe local)', false); ici.position.set(0, 0, 0); UNI.add(ici);
+  const lan = new THREE.Mesh(new THREE.SphereGeometry(40, 32, 20), new THREE.MeshBasicMaterial({ color:0x4ad0a0, wireframe:true, transparent:true, opacity:0.12 })); UNI.add(lan);   // v14.28 (taille exagérée)
+  const ll = label('Laniakea, notre superamas (identifié en 2014, environ 500 millions al)', true); ll.position.set(0, 75, 0); UNI.add(ll);
+  const vi = label('Amas de la Vierge · environ 54 millions al', true); vi.position.set(30, -36, 8); UNI.add(vi);
+  const jw = label('🔭 Galaxies les plus lointaines vues par James Webb : lumière partie moins de 300 millions d’années après le Big Bang', true); jw.position.set(480, -470, 0); UNI.add(jw); }
 
 // ---------- interface ----------
 const $ = id => document.getElementById(id);
 const blocAstres = $('astres'); [D.soleil].concat(D.planetes).forEach((a, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = a.nom; b.onclick = () => choisir(astres[i]); blocAstres.appendChild(b); });
+{ const b = document.createElement('button'); b.className = 'btn'; b.textContent = '☄️ Halley'; b.onclick = () => choisir(cometeM); blocAstres.appendChild(b); }
 function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML = '<b class="nom">' + a.nom + '</b><span class="type">' + a.type + '</span><table>' + (a.tab || []).map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('') + '</table><ul>' + (a.faits || []).map(f => '<li>' + f + '</li>').join('') + '</ul>'; }
 $('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; };
 let suivi = null, vol = null;
-function choisir(m){ fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m.geometry.parameters.radius || 1;
+function choisir(m){ fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
   vol = { t0:performance.now(), d:1200, c0:ctl.target.clone(), p0:cam.position.clone(), r }; }
 const raycast = new THREE.Raycaster(), souris = new THREE.Vector2(); let bas = null;
 rendu.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; });
@@ -204,21 +236,33 @@ const vitesse = () => { const v = +$('vitesse').value; return v === 0 ? 0 : Math
 const txtVit = () => { const j = vitesse(); $('vit-txt').textContent = j < 1 ? '1 seconde = ' + Math.round(j * 24 * 10) / 10 + ' h' : j < 60 ? '1 seconde = ' + Math.round(j * 10) / 10 + ' jours' : '1 seconde = ' + Math.round(j / 30.4) + ' mois'; };
 $('vitesse').oninput = txtVit; txtVit();
 
+// ---------- zoom de 0 à 100 % (comme l’atlas du corps humain) — v14.29 ----------
+const zVal = $('zoom-val'), zPct = $('zoom-pct'); let zTouche = false;
+const zLog = () => [Math.log(ctl.maxDistance), Math.log(Math.max(0.05, ctl.minDistance))];
+function pctDe(d){ const [a, b] = zLog(); return Math.max(0, Math.min(100, Math.round(100 * (a - Math.log(d)) / (a - b)))); }
+function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d = Math.exp(a - (a - b) * p / 100); vol = null;
+  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(p); zPct.textContent = p + ' %'; }
+zVal.addEventListener('input', () => zoomA(+zVal.value)); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
+$('zoom-plus').onclick = () => zoomA(+zVal.value + 10); $('zoom-moins').onclick = () => zoomA(+zVal.value - 10);
+function majZoom(){ if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(p); zPct.textContent = p + ' %'; } }
+
 // ---------- animation ----------
 let jours = 0; const debut = new Date(); const horloge = new THREE.Clock();
 function placer(){ planetes.forEach(pl => { const a = pl.phase + jours * 2 * Math.PI / pl.p.rev, d = distance(pl.p.d); pl.pivot.position.set(Math.cos(a) * d, 0, -Math.sin(a) * d);
     pl.m.rotation.y = jours * 24 / pl.p.rot * 2 * Math.PI; if(pl.m.userData.nuages) pl.m.userData.nuages.rotation.y = jours * 0.3; });
   orbites.children.forEach(o => o.scale.setScalar(distance(o.userData.a)));
   lunes.forEach(x => x.piv.rotation.y = jours * 2 * Math.PI / x.l.rev);
-  placerCeintures(); }
+  placerCeintures(); placerComete(debut.getTime() + jours * 864e5); }
 rendu.setAnimationLoop(() => { const dt = Math.min(0.1, horloge.getDelta()); if(!$('pause').checked) jours += dt * vitesse(); soleilMat.uniforms.t.value += dt;
   if(niveau === 'solaire'){ placer(); const dt2 = new Date(debut.getTime() + jours * 864e5); $('date').textContent = '📅 ' + dt2.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
-  else { $('date').textContent = { voisinage:'Échelle : années-lumière', galaxie:'Échelle : milliers d’années-lumière', groupe:'Échelle : millions d’années-lumière', univers:'Échelle : milliards d’années-lumière' }[niveau]; GAL.rotation.y += dt * 0.01; GRP.children[0].rotation.y += dt * 0.02; }
+  else { $('date').textContent = { voisinage:'Échelle : années-lumière', galaxie:'Échelle : milliers d’années-lumière', groupe:'Échelle : millions d’années-lumière', univers:'Échelle : milliards d’années-lumière' }[niveau]; GAL.rotation.y += dt * 0.01; if(GAL.userData.disque) GAL.userData.disque.rotation.z += dt * 0.6; GRP.children[0].rotation.y += dt * 0.02; }
   if(suivi){ const p = suivi.getWorldPosition(new THREE.Vector3()), r = vol ? vol.r : 1;
     if(vol){ const k = Math.min(1, (performance.now() - vol.t0) / vol.d), e = k * k * (3 - 2 * k), dest = p.clone().add(new THREE.Vector3(r * 3.2, r * 3.4, r * 4.4));
       ctl.target.lerpVectors(vol.c0, p, e); cam.position.lerpVectors(vol.p0, dest, e); if(k >= 1) vol = null; }
     else { const delta = p.clone().sub(ctl.target); ctl.target.add(delta); cam.position.add(delta); } }
-  ctl.update(); rendu.render(scene, cam); etiq.render(scene, cam); });
+  ctl.update(); majZoom(); rendu.render(scene, cam); etiq.render(scene, cam); });
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); });
-const q = new URLSearchParams(location.search); changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); }
+const q = new URLSearchParams(location.search); if(q.get('date')){ const t = Date.parse(q.get('date')); if(!isNaN(t)) jours = (t - debut.getTime()) / 864e5; }
+if(q.get('astre') === 'halley'){ $('pause').checked = true; }
+changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); else if(q.get('astre') === 'halley') choisir(cometeM); }
 $('chargement').remove(); window.__pret = true;

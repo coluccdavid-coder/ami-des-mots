@@ -5,6 +5,34 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.29 — aéronautique et spatial beaucoup plus loin, 3D partout où c’est possible
+
+- **Prototypiste en aéronautique : 32 sujets** (21 → 32) : cotation et tolérances, CFAO, chaudronnerie, soudage, traitements de surface, calculs d’atelier, câblage, hydraulique, sécurité, maintenance, parcours. 25 questions et une fiche par sujet.
+- **Aéronautique et spatial : 18 chapitres** (6 → 18), rangés en cinq domaines : Voler, Espace, Ingénierie et fabrication, Histoire et métiers, Nouveautés et futur.
+- **Astrophysicien** : un chapitre « le ciel en 3D » ; le bouton d’atelier en double est retiré (il reste en prototypiste et en aéronautique-spatial).
+- **Niveaux ouverts** : astrophysicien, prototypiste et aéronautique-spatial montrent tous leurs chapitres de la 3e au Sup.
+- **Atelier 3D** : 11 modèles (+ satellite, station spatiale, capsule et module de service, rover martien avec Ingenuity, lanceur réutilisable) et des animations (séquence de vol, déploiement, retour sur Terre).
+- **Atelier 3D, comme l’atlas du corps humain** : barre de zoom 0–100 % sur le côté ; « 🔍 Examiner la pièce » sort la pièce de l’ensemble, rend le reste transparent et la coupe de 0 à 100 %.
+- **Rendu plus réel** : occlusion ambiante (GTAO), anticrénelage SMAA et rivets des panneaux en relief (ordinateur).
+- **Univers 3D** : même barre de zoom 0–100 %.
+- **La 3D reliée aux chapitres** : un bouton 🧊 sur chaque chapitre d’astro, de la NASA, d’astrophysicien, de prototypiste et d’aéronautique-spatial, plus des chapitres d’espace en SVT, physique, géophysique et HGGSP. Il ouvre le bon modèle, souvent directement sur la pièce examinée. Un 🫀 sur les chapitres du corps humain en SVT, EPS, NASA, STL, enseignement scientifique, défis, anglais et master ouvre le chapitre de l’atlas correspondant (145 liens vérifiés).
+
+## Version 14.28 — la 3D à l’extrême : trous bouchés, atelier fermé et détaillé, univers complété
+
+- Atlas anatomique 3D : les bords ouverts des modèles sont bouchés par des couvercles légèrement bombés, calculés hors ligne (js/anatomie-3d-trous.js) : le grand trou de l’estomac, le cœur, les poumons, le foie, l’intestin grêle, les yeux, le crâne, des vaisseaux, des nerfs et des muscles (58 maillages).
+- Atelier du prototypiste 3D :
+  - cloisons qui ferment chaque tronçon de fuselage (plus de tube vide en vue éclatée) ;
+  - faces de coupe pleines et hachurées sur le turboréacteur et l’Open Fan, comme un écorché technique ;
+  - vue en coupe de l’avion : plancher, sièges, coffres à bagages, office, poste de pilotage, soute et conteneurs (nouvelles fiches « Cabine » et « Soute ») ;
+  - ombres portées réelles sur ordinateur ; mât profilé pour l’Open Fan.
+- Univers 3D :
+  - planètes placées à leur position de la date affichée ;
+  - planètes naines Cérès et Éris ; lunes Déimos, Encelade et Charon ;
+  - comète de Halley sur son orbite de Kepler, avec chevelure et deux queues à l’opposé du Soleil (passage de 2061 visible en avançant le temps) ;
+  - Voie lactée : trou noir Sagittarius A* et son disque, nébuleuses d’Orion, de l’Aigle et du Crabe, amas Oméga du Centaure ;
+  - étoiles voisines : Proxima b et TRAPPIST-1 ; univers : Laniakea, amas de la Vierge, galaxies les plus lointaines vues par James Webb.
+- Tests : v14.28.
+
 ## Version 14.27 — atelier 3D : hélicoptère et avion à hydrogène ; chapitre hélicoptères
 
 - Atelier du prototypiste en 3D : deux nouveaux modèles génériques construits en code.

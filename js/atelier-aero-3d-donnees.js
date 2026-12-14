@@ -45,6 +45,8 @@ window.ATELIER3D = {
         nacelle:  { nom:'Nacelles et inverseurs', role:'Carénage du moteur ; l’inverseur renvoie l’air vers l’avant pour freiner.', mat:'cfrp', procede:'Composite et panneaux acoustiques nid d’abeille percés de milliers de micro-trous.', geste:'Mesures de bruit sur banc et réglage de l’ouverture des capots.', savais:'Les panneaux acoustiques « piègent » une partie du bruit de la soufflante.' },
         moteur:   { nom:'Turboréacteurs', role:'Ils produisent la poussée (ouvre le modèle « Turboréacteur » pour l’intérieur).', mat:'titane', procede:'Assemblage de milliers de pièces ; injecteurs imprimés en 3D sur les moteurs récents.', geste:'Essais au banc : ingestion d’eau, de grêle, d’oiseaux, perte d’aube.', savais:'Un moteur LEAP contient 19 injecteurs de carburant imprimés en 3D.' },
         train_p:  { nom:'Train principal', role:'Encaisse l’atterrissage et porte l’avion au sol.', mat:'acier', procede:'Forgeage d’acier à très haute résistance et de titane, usinage, traitement thermique, grenaillage.', geste:'Essai de chute (drop test) : on lâche le train lesté comme un atterrissage dur.', savais:'Les freins sont en carbone : ils supportent des températures très élevées lors d’un freinage d’urgence.' },
+        cabine:   { nom:'Cabine et plancher', role:'Plancher, sièges, coffres à bagages et office : l’aménagement des passagers.', mat:'alu', procede:'Poutres de plancher en aluminium ou en composite, panneaux sandwich nid d’abeille, sièges en alliage léger.', geste:'Essais d’évacuation et essais dynamiques des sièges (16 g).', savais:'La certification impose de pouvoir évacuer l’avion en 90 secondes avec la moitié des sorties utilisables.' },
+        soute:    { nom:'Soute et conteneurs', role:'Sous le plancher : bagages et fret rangés dans des conteneurs standard.', mat:'alu', procede:'Conteneurs en aluminium ou en composite, rouleaux et verrous au plancher de soute.', geste:'Essais de chargement et de détection de fumée.', savais:'Les soutes sont surveillées par des détecteurs de fumée et la plupart ont un système d’extinction.' },
         train_a:  { nom:'Train avant', role:'Oriente l’avion au roulage.', mat:'acier', procede:'Jambe forgée et usinée, amortisseur oléopneumatique.', geste:'Essais de rétraction et d’orientation au banc.', savais:'L’amortisseur contient de l’huile et de l’azote sous pression.' }
       }
     },
@@ -93,7 +95,7 @@ window.ATELIER3D = {
     },
     lanceur: {
       nom:'Lanceur spatial', icone:'🚀',
-      intro:'Un lanceur générique à deux étages et deux propulseurs d’appoint (ce n’est pas un modèle réel). Écarte la coiffe et les étages pour voir le satellite et les moteurs.',
+      intro:'Un lanceur générique à deux étages et deux propulseurs d’appoint (ce n’est pas un modèle réel). Écarte la coiffe et les étages pour voir le satellite, ou lance la séquence de vol : décollage, largage des propulseurs, de la coiffe, séparation des étages.',
       faits:[
         'Ariane 6 a fait son premier vol le 9 juillet 2024 ; sa version à quatre propulseurs (Ariane 64) a volé pour la première fois le 12 février 2026.',
         'L’hydrogène liquide est stocké vers −253 °C et l’oxygène liquide vers −183 °C.',
@@ -151,6 +153,100 @@ window.ATELIER3D = {
         aile_hy:  { nom:'Voilure', role:'Grande aile qui porte les nacelles électriques.', mat:'cfrp', procede:'Revêtements composites, longerons.', geste:'Essais de flexion et d’aéroélasticité.', savais:'Plusieurs moteurs répartis permettent de mieux souffler sur l’aile.' },
         radiateurs:{ nom:'Radiateurs et refroidissement', role:'Évacuent la chaleur des piles.', mat:'alu', procede:'Échangeurs en aluminium brasé, prises d’air.', geste:'Essais en soufflerie chaude.', savais:'Évacuer la chaleur est l’un des grands défis de l’avion à hydrogène.' },
         emp_hy:   { nom:'Empennage', role:'Stabilité et contrôle.', mat:'cfrp', procede:'Caissons composites.', geste:'Essais de fatigue.', savais:'Le centrage change peu car l’hydrogène consommé pèse peu.' }
+      }
+    },
+    satellite: {
+      nom:'Satellite de télécommunications', icone:'🛰️',
+      intro:'Un satellite géostationnaire générique (ce n’est pas un modèle réel). Lance l’animation : comme en orbite, les panneaux solaires et les réflecteurs d’antenne se déploient puis les propulseurs électriques s’allument.',
+      faits:[
+        'Un satellite géostationnaire tourne à 35 786 km d’altitude en 23 h 56 min : il paraît immobile dans le ciel.',
+        'Beaucoup de satellites récents rejoignent leur orbite avec une propulsion électrique : du xénon ionisé, éjecté très vite par un champ électrique.',
+        'Tout est replié sous la coiffe au décollage : le déploiement en orbite est un moment critique, répété de nombreuses fois au sol.',
+        'Au sol, on teste le satellite en vibrations, en vide thermique et en compatibilité électromagnétique avant le lancement.'
+      ],
+      pieces: {
+        corps_s:   { nom:'Plateforme', role:'Structure, électronique, réservoirs, contrôle d’attitude : le « bus » qui fait vivre le satellite.', mat:'cfrp', procede:'Tube central et panneaux sandwich carbone et nid d’abeille, couverture isolante multicouche.', geste:'Intégration en salle blanche, mesures de masse et de centrage.', savais:'La feuille dorée est une isolation multicouche : de nombreuses couches très fines séparées par du vide.' },
+        panneaux_s:{ nom:'Ailes solaires', role:'Produisent l’électricité ; elles s’orientent vers le Soleil.', mat:'cfrp', procede:'Panneaux carbone recouverts de cellules à plusieurs jonctions, charnières à ressorts.', geste:'Essais de déploiement au sol sur des supports qui compensent la pesanteur.', savais:'Pendant les éclipses, des batteries prennent le relais.' },
+        reflecteurs:{ nom:'Réflecteurs d’antenne', role:'Concentrent les ondes vers la zone de la Terre à couvrir.', mat:'cfrp', procede:'Coques en carbone très stables à la chaleur, surface mesurée au dixième de millimètre.', geste:'Mesures d’antenne en chambre anéchoïque.', savais:'Le carbone se dilate très peu : l’antenne garde sa forme entre le jour et la nuit.' },
+        propulsion_e:{ nom:'Propulseurs électriques', role:'Font monter le satellite vers son orbite puis le maintiennent à sa place.', mat:'titane', procede:'Propulseurs à effet Hall et réservoir de xénon sous haute pression.', geste:'Essais d’endurance de milliers d’heures en caisson à vide.', savais:'La poussée est minuscule, mais elle dure très longtemps et consomme peu.' },
+        radiateurs_s:{ nom:'Radiateurs', role:'Évacuent dans l’espace la chaleur de l’électronique.', mat:'alu', procede:'Panneaux couverts de petits miroirs (OSR) qui renvoient la lumière du Soleil.', geste:'Essais en vide thermique de plusieurs semaines.', savais:'Dans le vide, la chaleur ne part que par rayonnement.' },
+        capteurs:  { nom:'Senseurs stellaires', role:'Repèrent les étoiles pour connaître l’orientation exacte du satellite.', mat:'alu', procede:'Petites caméras avec pare-soleil.', geste:'Alignement optique au micron près.', savais:'Ils reconnaissent des constellations comme un navigateur d’autrefois.' }
+      }
+    },
+    station: {
+      nom:'Station spatiale', icone:'🛸',
+      intro:'Une station spatiale générique en orbite basse, inspirée de la Station spatiale internationale (ce n’est pas un modèle réel). Ses grandes ailes solaires suivent le Soleil.',
+      faits:[
+        'La Station spatiale internationale est assemblée depuis 1998 ; elle tourne vers 400 km d’altitude et fait le tour de la Terre en environ 90 minutes.',
+        'Sa poutre principale mesure environ 109 m : à peu près la longueur d’un terrain de football.',
+        'Le laboratoire européen Columbus y est installé depuis 2008.',
+        'Les astronautes voient environ 16 levers de Soleil par jour.'
+      ],
+      pieces: {
+        modules:   { nom:'Modules habitables', role:'Lieux de vie et de travail pressurisés, reliés par des nœuds.', mat:'alu', procede:'Cylindres en aluminium usinés et soudés, bouclier anti-météorites.', geste:'Essais de pression et de fuite.', savais:'Une couche extérieure espacée de la coque fragmente les micrométéorites.' },
+        laboratoire:{ nom:'Laboratoire européen', role:'Expériences en microgravité : biologie, physique, matériaux.', mat:'alu', procede:'Module cylindrique équipé de baies d’expériences standard.', geste:'Intégration des baies et essais fonctionnels.', savais:'Le laboratoire européen Columbus a été construit sous la responsabilité d’Airbus (alors EADS Astrium).' },
+        poutre:    { nom:'Poutre principale', role:'Colonne vertébrale qui porte les ailes solaires et les radiateurs.', mat:'alu', procede:'Treillis de tubes et de nœuds, assemblé en orbite tronçon par tronçon.', geste:'Essais d’assemblage avec des gabarits identiques à ceux de l’orbite.', savais:'Chaque tronçon est arrivé dans la soute d’une navette ou d’un lanceur.' },
+        ailes_st:  { nom:'Ailes solaires', role:'Fournissent l’électricité de la station.', mat:'cfrp', procede:'Couvertures souples de cellules dépliées sur un mât extensible ; ailes plus récentes enroulées.', geste:'Essais de déploiement et de rotation.', savais:'Elles tournent pour suivre le Soleil pendant chaque orbite.' },
+        radiateurs_st:{ nom:'Radiateurs', role:'Évacuent la chaleur grâce à un fluide qui circule dans des panneaux.', mat:'alu', procede:'Panneaux déployables traversés de tubes d’ammoniac.', geste:'Essais de fuite et de circulation.', savais:'Les radiateurs sont blancs pour mieux renvoyer la lumière du Soleil.' },
+        bras:      { nom:'Bras robotique', role:'Déplace des modules, capture des cargos, aide les sorties extravéhiculaires.', mat:'cfrp', procede:'Segments en composite et articulations motorisées.', geste:'Essais d’articulations et logiciels de commande.', savais:'Il peut « marcher » d’un point d’accroche à l’autre le long de la station.' },
+        vaisseau:  { nom:'Vaisseau amarré', role:'Transporte l’équipage ou le ravitaillement.', mat:'alu', procede:'Capsule pressurisée et module de service.', geste:'Essais d’amarrage automatique.', savais:'L’amarrage se fait souvent automatiquement, sous la surveillance de l’équipage.' }
+      }
+    },
+    capsule: {
+      nom:'Capsule et module de service', icone:'🌙',
+      intro:'Une capsule habitée générique avec son module de service européen, inspirée d’Orion (ce n’est pas un modèle réel). Lance l’animation : séparation, retournement, rentrée dans l’atmosphère puis parachutes.',
+      faits:[
+        'Le module de service européen d’Orion est construit par Airbus à Brême pour l’ESA ; il fournit propulsion, électricité, eau et air à l’équipage.',
+        'Il compte 33 moteurs : un moteur principal, 8 moteurs auxiliaires et 24 petits propulseurs d’orientation.',
+        'Ses quatre ailes solaires de 7 m, chacune faite de trois panneaux, ont une envergure de 19 m et produisent environ 11 kW.',
+        'Le moteur principal du premier vol était un moteur de manœuvre orbitale ayant déjà volé sur la navette spatiale.'
+      ],
+      pieces: {
+        cabine_c:  { nom:'Module d’équipage', role:'Capsule pressurisée qui transporte jusqu’à quatre astronautes et revient sur Terre.', mat:'alu', procede:'Structure en aluminium-lithium, panneaux de protection thermique sur les flancs.', geste:'Essais de pression, de chute dans l’eau et d’évacuation.', savais:'Sa forme conique est stable pendant la rentrée, bouclier en avant.' },
+        bouclier:  { nom:'Bouclier thermique', role:'Protège la capsule de la chaleur de la rentrée atmosphérique.', mat:'cmc', procede:'Matériau ablatif qui se consume lentement en emportant la chaleur.', geste:'Essais en soufflerie à plasma et inspection après chaque vol.', savais:'L’air comprimé devant le bouclier devient un plasma brûlant : la capsule freine de dizaines de milliers de km/h.' },
+        tour:      { nom:'Tour de sauvetage', role:'Arrache la capsule du lanceur en cas de problème au décollage.', mat:'cfrp', procede:'Moteurs à poudre très puissants et carénage.', geste:'Essais d’abandon en vol.', savais:'Elle est larguée peu après le décollage quand tout se passe bien.' },
+        esm:       { nom:'Module de service européen', role:'Propulsion, électricité, eau, oxygène et azote pour l’équipage.', mat:'alu', procede:'Plus de 20 000 pièces et environ 12 km de câbles ; protection en Kevlar contre les micrométéorites.', geste:'Essais de vibrations et de déploiement des ailes.', savais:'L’ESA a commandé plusieurs modules à Airbus pour les missions Artemis.' },
+        ailes_c:   { nom:'Ailes solaires', role:'Quatre ailes de 7 m qui suivent le Soleil sur deux axes.', mat:'cfrp', procede:'Trois panneaux par aile, 15 000 cellules solaires au total.', geste:'Essais de déploiement dans une grande chambre à vide de la NASA.', savais:'Elles produisent de quoi alimenter deux foyers.' },
+        moteur_c:  { nom:'Moteur principal', role:'Grandes manœuvres : départ vers la Lune, retour vers la Terre.', mat:'nickel', procede:'Moteur à ergols stockables, monté sur cardan.', geste:'Essais à feu et de pivotement.', savais:'Huit moteurs auxiliaires peuvent le remplacer en cas de panne.' },
+        parachutes:{ nom:'Parachutes', role:'Ralentissent la capsule avant l’amerrissage.', mat:'acier', procede:'Voilures en tissu technique, suspentes et réducteurs de déploiement.', geste:'Largages d’essai depuis des avions.', savais:'Plusieurs parachutes s’ouvrent l’un après l’autre pour freiner sans à-coup.' }
+      }
+    },
+    rover: {
+      nom:'Rover martien', icone:'🔴',
+      intro:'Un rover martien générique à six roues, inspiré de Curiosity et Perseverance (ce n’est pas un modèle réel). Lance l’animation : il roule, son mât tourne et son bras se déplie.',
+      faits:[
+        'Perseverance s’est posé dans le cratère Jezero le 18 février 2021.',
+        'Son générateur nucléaire (MMRTG) transforme la chaleur du plutonium 238 en environ 110 watts d’électricité, et sa chaleur garde les instruments à bonne température.',
+        'L’hélicoptère Ingenuity a réalisé 72 vols sur Mars entre 2021 et 2024, alors que 5 étaient prévus.',
+        'La suspension « rocker-bogie » permet de franchir des obstacles aussi gros qu’une roue.'
+      ],
+      pieces: {
+        chassis:   { nom:'Châssis et caisson chaud', role:'Abrite l’ordinateur, les batteries et les instruments, au chaud.', mat:'alu', procede:'Caisson en aluminium et isolants, alimenté en chaleur par le générateur.', geste:'Essais en caisson martien (froid, basse pression, poussière).', savais:'Les nuits martiennes peuvent descendre bien en dessous de −70 °C.' },
+        roues:     { nom:'Roues', role:'Six roues motorisées ; les quatre roues des coins sont orientables.', mat:'alu', procede:'Roues en aluminium usinées, rayons en titane courbés pour amortir.', geste:'Essais de roulage sur des roches pointues.', savais:'Les roues de Perseverance mesurent environ 52,5 cm de diamètre et ont été renforcées après l’usure de celles de Curiosity.' },
+        suspension:{ nom:'Suspension rocker-bogie', role:'Garde les six roues au sol sur un terrain accidenté, sans ressorts.', mat:'titane', procede:'Balanciers en titane reliés par un différentiel.', geste:'Essais de franchissement d’obstacles.', savais:'Le rover peut passer sur des obstacles ou dans des creux aussi grands qu’une roue.' },
+        mat_r:     { nom:'Mât et caméras', role:'Yeux du rover : navigation, panoramas, analyse des roches à distance par laser.', mat:'alu', procede:'Mât orientable, tête optique, instrument laser franco-américain SuperCam.', geste:'Étalonnage des caméras et du laser.', savais:'SuperCam, en partie construit en France, vaporise un petit point de roche pour en lire la composition.' },
+        bras_r:    { nom:'Bras robotique', role:'Pose les instruments sur les roches et fore des échantillons.', mat:'titane', procede:'Bras à cinq articulations et tourelle d’outils.', geste:'Essais de précision et de forage.', savais:'Perseverance a mis de côté des échantillons pour un futur retour sur Terre.' },
+        mmrtg:     { nom:'Générateur nucléaire (MMRTG)', role:'Fournit électricité et chaleur jour et nuit.', mat:'alu', procede:'Thermocouples qui transforment la chaleur du plutonium 238 en électricité ; ailettes de refroidissement.', geste:'Essais de sûreté et d’intégration très encadrés.', savais:'Il ne dépend pas de la poussière ni des saisons, contrairement aux panneaux solaires.' },
+        ingenuity: { nom:'Hélicoptère Ingenuity', role:'Petit hélicoptère éclaireur : premier vol motorisé et contrôlé sur une autre planète.', mat:'cfrp', procede:'Deux rotors coaxiaux contrarotatifs de 1,2 m, panneau solaire qui recharge des batteries.', geste:'Essais en chambre à vide remplie d’un gaz aussi peu dense que l’atmosphère martienne.', savais:'Premier vol le 19 avril 2021 ; prévu pour 5 vols, il en a fait 72, jusqu’en janvier 2024.' },
+        antenne_r: { nom:'Antennes', role:'Communiquent avec la Terre directement ou par des satellites en orbite de Mars.', mat:'alu', procede:'Antenne à grand gain orientable et antenne UHF.', geste:'Essais de liaison radio.', savais:'Selon la position des planètes, un message met entre 4 et 24 minutes environ pour arriver.' }
+      }
+    },
+    reutilisable: {
+      nom:'Lanceur réutilisable', icone:'🛬',
+      intro:'Un lanceur réutilisable générique dont le premier étage revient se poser (ce n’est pas un modèle réel). Lance l’animation : retour, grilles déployées, rallumage du moteur, sortie des pieds et atterrissage.',
+      faits:[
+        'Le 21 décembre 2015, un premier étage de Falcon 9 s’est posé à Cap Canaveral : une première pour un lanceur orbital.',
+        'Le premier atterrissage sur une barge en mer a suivi en avril 2016 ; un étage déjà posé a revolé en mars 2017.',
+        'Pour se poser, l’étage utilise quatre grilles de pilotage et déploie quatre pieds au dernier moment.',
+        'L’Europe prépare la réutilisation avec le moteur Prometheus (méthane-oxygène) et le démonstrateur Themis.'
+      ],
+      pieces: {
+        etage1:    { nom:'Premier étage', role:'Donne l’essentiel de la poussée puis revient se poser.', mat:'alli', procede:'Réservoirs en aluminium-lithium soudés par friction-malaxage.', geste:'Inspection et remise en état entre deux vols.', savais:'Réutiliser l’étage, c’est garder la partie la plus chère du lanceur.' },
+        moteurs_r: { nom:'Moteurs', role:'Plusieurs moteurs en grappe ; certains se rallument pour freiner.', mat:'nickel', procede:'Moteurs à kérosène ou méthane, pièces imprimées en 3D.', geste:'Essais de rallumage et d’endurance.', savais:'Le moteur se rallume pour freiner l’étage avant la rentrée et pour l’atterrissage.' },
+        grilles:   { nom:'Grilles de pilotage', role:'Dirigent l’étage pendant la descente dans l’atmosphère.', mat:'titane', procede:'Grilles en titane qui résistent à la chaleur de la rentrée.', geste:'Essais en soufflerie et en vol.', savais:'Elles restent repliées pendant la montée et s’ouvrent au retour.' },
+        pieds:     { nom:'Pieds d’atterrissage', role:'Se déploient juste avant le contact avec le sol.', mat:'cfrp', procede:'Jambes en composite carbone et amortisseurs.', geste:'Essais de chute et de déploiement.', savais:'Pendant la montée, ils sont rabattus le long de l’étage.' },
+        etage2:    { nom:'Deuxième étage', role:'Termine la mise en orbite de la charge utile.', mat:'alli', procede:'Réservoirs et moteur adapté au vide, à grande tuyère.', geste:'Essais de rallumage dans le vide.', savais:'Il est le plus souvent perdu après la mission.' },
+        coiffe_r:  { nom:'Coiffe', role:'Protège les satellites ; ses moitiés peuvent être récupérées.', mat:'cfrp', procede:'Sandwich composite, parachutes de récupération sur certains lanceurs.', geste:'Essais de séparation.', savais:'Récupérer la coiffe économise aussi beaucoup d’argent.' }
       }
     }
   }
