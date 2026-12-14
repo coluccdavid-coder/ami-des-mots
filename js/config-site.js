@@ -29,3 +29,7 @@ window.CONFIG_JEU = Object.assign({
   LIEN_PAIEMENT:'',
   LIEN_GESTION:''
 }, window.CONFIG_JEU || {});
+// v14.44 : le même site s’ouvre avec ou sans « www ». On appelle alors le serveur sur l’adresse exacte de la page :
+// sinon le navigateur bloque l’appel (CORS) et rien ne marche (compteur de visites, programmes, abonnement, IA).
+(function(c){ try{ if(!c.SERVEUR || !/^https?:$/.test(location.protocol)) return; const u = new URL(c.SERVEUR), sans = h => h.replace(/^www\./, '');
+  if(u.host !== location.host && sans(u.hostname) === sans(location.hostname)) c.SERVEUR = location.origin + u.pathname; }catch(e){} })(window.CONFIG_JEU);

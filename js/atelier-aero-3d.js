@@ -566,7 +566,7 @@ function capsule(){ const M = nouveau();
     poserGroupe(M, 'ailes_c', g, 'cfrp', [0, -2.5, 0]); ailes.push(g); }
   poser(M, 'bouclier', revol([[3.0, 2.48], [3.18, 2.2], [3.28, 1.4], [3.32, 0.01]], 48).rotateZ(Math.PI / 2), 'ablatif', 'cmc', [0, -0.8, 0]);
   poser(M, 'cabine_c', revol([[3.25, 2.5], [3.5, 2.48], [6.2, 1.0], [6.5, 0.9], [6.7, 0.01]], 48).rotateZ(Math.PI / 2), 'metal', 'alu', [0, 0, 0]);
-  { const pts = []; for(let x = 4.4; x <= 5.4; x += 0.25) pts.push([x, 2.5 - (x - 3.5) * 0.556 + 0.02]); poser(M, 'cabine_c', revol(pts, 24, Math.PI * 0.42, 0.16).rotateZ(Math.PI / 2), 'vitre', 'acryl', [0, 0, 0]); }
+  // v14.43 : l’ancienne bande vitrée est remplacée par quatre vrais hublots (plus bas)
   { const g = new THREE.Group(); g.position.y = 6.6; const tige = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.25, 3.2, 16), physique(LIVREE.blanc)); tige.position.y = 1.6; tige.userData = { livree:'blanc', mat:'cfrp' }; g.add(tige);
     const nez = new THREE.Mesh(revol([[0, 0.45], [1.6, 0.45], [2.6, 0.05]], 24).rotateZ(Math.PI / 2), physique(LIVREE.blanc)); nez.position.y = 3.2; nez.userData = { livree:'blanc', mat:'cfrp' }; g.add(nez);
     for(let k = 0; k < 4; k++){ const t = new THREE.Mesh(revol([[0, 0.08], [-0.35, 0.18]], 12).rotateZ(Math.PI / 2), physique(LIVREE.grisFonce)); const a = k * Math.PI / 2; t.position.set(Math.cos(a) * 0.45, 3.4, Math.sin(a) * 0.45); t.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6); t.userData = { livree:'grisFonce', mat:'cfrp' }; g.add(t); }
@@ -591,6 +591,22 @@ function capsule(){ const M = nouveau();
   poser(M, 'cabine_c', new THREE.BoxGeometry(2.3, 0.6, 0.12).rotateX(-0.6), 'noir', 'alu', [0, 0, 0], [0, 4.7, -1.05]);
   for(const [x, z] of [[0.95, 0.95], [-0.95, 0.95], [0.95, -0.95], [-0.95, -0.95]]) poser(M, 'esm', new THREE.SphereGeometry(0.6, 24, 16), 'metal', 'titane', [0, -2.5, 0], [x, 1.35, z]);
   poser(M, 'esm', new THREE.CylinderGeometry(0.05, 0.05, 2.6, 8), 'cable', 'alu', [0, -2.5, 0], [0, 1.4, -1.5]);
+  // v14.43 : capsule plus détaillée — adaptateur, radiateurs, propulseurs, sas d’amarrage, hublots, tuiles et propulseurs d’attitude
+  poser(M, 'esm', revol([[2.8, 2.05], [3.0, 2.42]], 48).rotateZ(Math.PI / 2), 'or', 'alu', [0, -2.5, 0]);   // adaptateur du module d’équipage, couverture thermique dorée
+  for(let k = 0; k < 6; k++){ const a = k / 6 * Math.PI * 2 + 0.26; poser(M, 'esm', new THREE.BoxGeometry(0.05, 1.9, 1.5), 'blanc', 'alu', [0, -2.5, 0], [Math.cos(a) * 2.04, 1.45, Math.sin(a) * 2.04], [0, -a, 0]); }   // radiateurs
+  for(let k = 0; k < 8; k++){ const a = k / 8 * Math.PI * 2 + Math.PI / 8, b = new THREE.Group(); b.position.set(Math.cos(a) * 1.55, -0.05, Math.sin(a) * 1.55);
+    const t = new THREE.Mesh(revol([[0, 0.07], [-0.32, 0.16]], 16).rotateZ(Math.PI / 2), physique(LIVREE.chaud)); t.userData = { livree:'chaud', mat:'nickel' }; b.add(t); poserGroupe(M, 'moteur_c', b, 'nickel', [0, -4.5, 0]); }   // 8 propulseurs auxiliaires
+  for(let k = 0; k < 4; k++){ const a = k * Math.PI / 2 + Math.PI / 4, b = new THREE.Group(); b.position.set(Math.cos(a) * 2.05, 2.3, Math.sin(a) * 2.05); b.rotation.y = -a;
+    const bloc = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.45, 0.5), physique(LIVREE.gris)); bloc.userData = { livree:'gris', mat:'alu' }; b.add(bloc);
+    for(const [y, z] of [[0.12, 0.15], [0.12, -0.15], [-0.12, 0.15], [-0.12, -0.15]]){ const n = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.06, 0.14, 10).rotateZ(Math.PI / 2), physique(LIVREE.grisFonce)); n.position.set(0.18, y, z); n.userData = { livree:'grisFonce', mat:'nickel' }; b.add(n); }
+    poserGroupe(M, 'esm', b, 'alu', [0, -2.5, 0]); }   // blocs de propulseurs d’attitude
+  for(const g of ailes) for(let i = 0; i < 3; i++){ const c = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.05, 0.05), physique(LIVREE.metal)); c.position.set(3.7 + i * 2.15, 0.03, 0); c.userData = { livree:'metal', mat:'cfrp' }; g.add(c); }   // longerons des ailes
+  poser(M, 'cabine_c', new THREE.CylinderGeometry(0.62, 0.7, 0.45, 32), 'gris', 'alu', [0, 0, 0], [0, 6.85, 0]);   // sas d’amarrage
+  poser(M, 'cabine_c', new THREE.TorusGeometry(0.66, 0.06, 10, 32).rotateX(Math.PI / 2), 'metal', 'alu', [0, 0, 0], [0, 7.08, 0]);
+  for(let k = 0; k < 4; k++){ const a = Math.PI * 0.55 + (k - 1.5) * 0.32, y = 4.95, r = 2.5 - (y - 3.5) * 0.556 + 0.02;   // quatre hublots
+    const h = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 20).rotateX(Math.PI / 2), physique(LIVREE.vitre)); h.position.set(Math.cos(a) * r, y, Math.sin(a) * r); h.lookAt(Math.cos(a) * 9, y + 3.4, Math.sin(a) * 9); h.userData = { livree:'vitre', mat:'acryl' }; M.groupe.add(h); (M.pieces.cabine_c ||= []).push(h); h.userData.piece = 'cabine_c'; h.userData.base = h.position.clone(); h.userData.dir = new THREE.Vector3(); }
+  for(let k = 0; k < 6; k++){ const a = k / 6 * Math.PI * 2, y = 5.9, r = 2.5 - (y - 3.5) * 0.556 + 0.03, p = poser(M, 'cabine_c', new THREE.BoxGeometry(0.22, 0.22, 0.08), 'noir', 'alu', [0, 0, 0], [Math.cos(a) * r, y, Math.sin(a) * r]); p.lookAt(Math.cos(a) * 9, y + 3.6, Math.sin(a) * 9); p.userData.base.copy(p.position); }   // propulseurs d’attitude de la capsule
+  for(let j = 0; j < 7; j++){ const y = 3.7 + j * 0.42, r = 2.5 - (y - 3.5) * 0.556 + 0.012; if(r < 1.1) break; poser(M, 'cabine_c', new THREE.TorusGeometry(r, 0.012, 6, 96).rotateX(Math.PI / 2), 'grisFonce', 'alu', [0, 0, 0], [0, y, 0]); }   // joints entre rangées de tuiles
   M.groupe.position.y = 3; M.cam = [18, 14, 28]; M.cible = [0, 8, 0]; M.ombre = 12; M.dist = 90;
   return M; }
 

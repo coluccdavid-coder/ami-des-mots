@@ -331,6 +331,6 @@ rendu.setAnimationLoop(() => { const dt = Math.min(0.1, horloge.getDelta()); if(
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); });
 const q = new URLSearchParams(location.search); if(q.get('date')){ const t = Date.parse(q.get('date')); if(!isNaN(t)) jours = (t - debut.getTime()) / 864e5; }
 if(q.get('astre') === 'halley'){ $('pause').checked = true; }
-changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); else if(q.get('astre') === 'halley') choisir(cometeM); }
+changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); else if(q.get('astre') === 'halley') choisir(cometeM); else if(q.get('astre') === 'soleil') choisir(soleil); }   // v14.40 : le Soleil aussi
 if(q.get('interieur') === '1' && suivi){ ouvrirInterieur(suivi); fiche(suivi.userData.astre); }   // v14.39 : lien direct vers la vue en coupe
 $('chargement').remove(); window.__pret = true;

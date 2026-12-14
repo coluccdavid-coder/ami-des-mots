@@ -5,6 +5,31 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.44 — site avec ou sans « www » : le serveur répond à nouveau
+
+- **Panne corrigée** : ouvert sur https://www.ami-des-mots.fr, le jeu appelait le serveur sur https://ami-des-mots.fr ; le navigateur bloquait ces appels (CORS, erreur 403) : plus de compteur de visites, de programmes, d’abonnement ni d’IA. Le jeu appelle désormais le serveur sur l’adresse exacte de la page, et le serveur accepte l’adresse avec ou sans « www ».
+
+## Version 14.43 — atlas réparé (corps de nouveau visible) et capsule plus détaillée
+
+- **Atlas du corps humain réparé** : depuis la 14.38, un commentaire mal placé avait supprimé la passe de rendu principale, et le corps n’apparaissait plus. Corrigé, avec un test pour que cela ne revienne pas.
+- **Capsule et module de service** : quatre vrais hublots, sas d’amarrage au sommet, rangées de tuiles visibles sur la coque, propulseurs d’attitude sur la capsule ; adaptateur doré, radiateurs, huit propulseurs auxiliaires et quatre blocs de propulseurs d’attitude sur le module de service ; longerons sur les ailes solaires.
+
+## Version 14.42 — astrophysique : 60 sujets atteints
+
+- **24 chapitres de plus, de 20 questions chacun, avec fiche** : détecter les exoplanètes ; les trous noirs ; naines blanches, étoiles à neutrons et nébuleuses planétaires ; le Big Bang et les premiers instants ; types de galaxies et collisions ; amas de galaxies et toile cosmique ; Mercure et Vénus ; la Terre vue de l’espace ; le spectre électromagnétique ; le télescope Hubble ; rayons cosmiques et neutrinos ; observer avec des jumelles ou un télescope ; étoiles variables et doubles ; mécanique céleste ; formation du système solaire ; atmosphères des planètes ; le ciel des cultures du monde ; données et intelligence artificielle ; missions à venir ; astrochimie ; ordres de grandeur ; conquête spatiale ; grandes questions ouvertes ; étoiles voisines du Soleil.
+- **60 sujets en astrophysique** (11 avant la 14.40), chacun avec son bouton 🧊 vers la 3D.
+
+## Version 14.41 — astrophysique : 12 sujets de plus (36 au total, objectif 60)
+
+- **12 chapitres de 20 questions, avec fiche** : naissance des étoiles et nébuleuses ; supernovæ et origine des éléments ; la Voie lactée ; mesurer les distances dans l’Univers ; ondes gravitationnelles (LIGO, Virgo, LISA) ; la recherche de la vie ; l’Europe spatiale (ESA, CNES, Ariane) ; la vie des astronautes ; orbites et mécanique spatiale ; matière noire et énergie sombre ; temps et calendriers ; devenir astrophysicien.
+- Chaque chapitre a son bouton 🧊 vers la 3D (galaxie, univers, galerie NASA, lanceur de l’atelier).
+
+## Version 14.40 — astrophysique : 13 nouveaux sujets (24 au total, objectif 60)
+
+- **13 chapitres de 20 questions, avec fiche** : intérieur des planètes et des étoiles ; le Soleil ; la Lune (phases, marées, éclipses) ; Mars et son exploration ; Jupiter, Saturne et leurs lunes ; Uranus, Neptune, Pluton et la ceinture de Kuiper ; comètes, astéroïdes et météorites ; grands astronomes de l’Antiquité à Newton ; grands astrophysiciens des XXe et XXIe siècles ; observer le ciel à l’œil nu ; les grands télescopes au sol ; le télescope James-Webb ; la radioastronomie.
+- **Chaque chapitre a son bouton 🧊** vers la 3D : vue en coupe de la Terre ou du Soleil, planète concernée, galerie NASA (Perseverance, Hubble, James-Webb).
+- Questions en français ; les chapitres déjà traduits le restent.
+
 ## Version 14.39 — intérieur des planètes, vrai Perseverance dans l’atelier, lanceurs couchés, étiquettes lisibles
 
 - **Système solaire** : bouton « 🔎 Voir l’intérieur » sur le Soleil, les planètes, la Lune et Pluton : l’astre s’ouvre en coupe (un quart retiré, tourné vers toi), chaque couche est colorée et nommée sur la tranche, et la fiche explique du centre vers la surface l’état, la composition et le rôle de chaque couche (noyau de Mars mesuré par InSight, cœur diffus de Saturne, noyau dilué de Jupiter…). Les intérieurs connus seulement par des modèles sont signalés.

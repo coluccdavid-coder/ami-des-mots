@@ -90,7 +90,7 @@ function ameliorer(mat, o){
     if(o.digest){ f = f.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
       if(uDigest > 0.5){ float w = pow(0.5 + 0.5 * sin(vMonde.y * 70.0 + vMonde.x * 25.0 - uTemps * 2.2), 8.0);
         totalEmissiveRadiance += vec3(0.95, 0.45, 0.15) * w * 1.2; }`); }
-    f = f.replace('#include <opaque_fragment>', 'if(!gl_FrontFacing) outgoingLight = diffuseColor.rgb * 0.9;   // v14.37 : la coupe apparaît comme une tranche pleine, pas comme une coquille vide\n#include <opaque_fragment>');
+    f = f.replace('#include <opaque_fragment>', 'if(!gl_FrontFacing) outgoingLight = diffuseColor.rgb * 0.9;\n#include <opaque_fragment>');   // v14.37 : la coupe apparaît comme une tranche pleine (commentaire hors du shader : pas d’accents en GLSL)
     sh.fragmentShader = f;
   };
   mat.customProgramCacheKey = () => JSON.stringify(o);
@@ -150,7 +150,8 @@ const liseré=new THREE.DirectionalLight(0xffd2b0,1.3); liseré.position.set(0.4
 const sol=new THREE.Mesh(new THREE.CircleGeometry(1.6,64), new THREE.ShadowMaterial({opacity:0.35})); sol.rotation.x=-Math.PI/2; sol.receiveShadow=true; sol.visible=false; scene.add(sol);   // v14.20 : sol masqué (l’occlusion le noircissait sur le fond de scène)
 const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
 const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
-const composeur=new EffectComposer(rendu, new THREE.WebGLRenderTarget(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio(), {type:THREE.HalfFloatType, samples:4}));   // v14.38 : MSAA ×4, contours nets composeur.addPass(new RenderPass(scene,cam));
+const composeur=new EffectComposer(rendu, new THREE.WebGLRenderTarget(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio(), {type:THREE.HalfFloatType, samples:4}));   // v14.38 : MSAA ×4, contours nets
+composeur.addPass(new RenderPass(scene,cam));
 const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao);
 composeur.addPass(new SMAAPass(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio()));   // anticrénelage après les effets
 composeur.addPass(new OutputPass());
