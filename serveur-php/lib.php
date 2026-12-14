@@ -80,13 +80,15 @@ function ami_maintenant(): string { return gmdate('Y-m-d H:i:s'); }
 function ami_ms(): int { return (int) floor(microtime(true) * 1000); }
 
 // CORS : seulement les origines listées (le site, l'appli Android).
+// v14.44 : « https://www.exemple.fr » et « https://exemple.fr » désignent le même site.
+function ami_sans_www(string $o): string { return (string) preg_replace('#^(https?://)www\.#i', '$1', strtolower($o)); }
 function ami_cors(string $methodes): void {
   $origines = ami_config()['origines'] ?? [];
   $o = $_SERVER['HTTP_ORIGIN'] ?? '';
   header('Vary: Origin');
   header('Cache-Control: no-store');
   if (in_array('*', $origines, true)) header('Access-Control-Allow-Origin: *');
-  elseif ($o !== '' && in_array($o, $origines, true)) header('Access-Control-Allow-Origin: ' . $o);
+  elseif ($o !== '' && (in_array($o, $origines, true) || in_array(ami_sans_www($o), array_map('ami_sans_www', $origines), true))) header('Access-Control-Allow-Origin: ' . $o);   // v14.44 : avec ou sans « www », c’est le même site
   elseif ($o !== '') ami_json(['erreur' => 'origine_interdite'], 403);
   header('Access-Control-Allow-Methods: ' . $methodes . ', OPTIONS');
   header('Access-Control-Allow-Headers: content-type, x-ami-appareil');

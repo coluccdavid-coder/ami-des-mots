@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **689** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **77**.
+- Éléments datés : **753** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **79**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -131,4 +131,9 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 ## 2028 — faits volatils (1)
 
 - `fiche lca/lca-programme-lycee` : LCA et LLCA au lycée : objets d’étude, programme limitatif, épreuves Seconde (option) : L’homme et l’animal ; L’homme et le divin ; Soi-même et l’autre ; Méditerranée : voyager, explorer, découvrir (obligatoire). Prem…
+
+## 2030 — faits volatils (2)
+
+- `astro/astro-astronautes #9` : Pourquoi la station spatiale doit-elle relever régulièrement son orbite ? — parce que les traces d’atmosphère à 400 km la freinent et la font lentement descendre — Des vaisseaux amarrés allument leurs moteurs pour la …
+- `astro/astro-hubble #10` : Que reste-t-il à faire pour la fin de vie de Hubble ? — prévoir une rentrée contrôlée ou une remontée d’orbite, car son orbite baisse lentement — Sans intervention, il devrait retomber dans l’atmosphère dans les année…
 
