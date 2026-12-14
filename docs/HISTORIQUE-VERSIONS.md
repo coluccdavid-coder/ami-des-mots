@@ -5,6 +5,29 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.32 — galerie spatiale en 3D avec de vrais modèles de la NASA
+
+- **Nouvelle page `galerie-nasa-3d.html`** : 14 modèles 3D publiés par la NASA (dépôt public NASA 3D Resources) — ISS, Hubble, James-Webb, Perseverance, Ingenuity, Opportunity, Saturn V, navette spatiale, module lunaire Apollo, Voyager, Juno, Cassini-Huygens, sonde solaire Parker, astronaute.
+- Modèles compressés (meshopt + textures WebP), 8,5 Mo au total, chargés seulement à l’ouverture de la galerie (cache hors ligne ensuite).
+- Pour chaque engin : fiche en français (dates vérifiées), encadré « métier » pour le prototypage, crédit NASA et mention que la NASA ne soutient pas l’application ; aucun logo NASA dans l’interface.
+- Studio clair ou fond étoilé (par défaut pour les stations, télescopes et sondes), rotation automatique, même barre de zoom 0–100 %.
+- Liens : boutons « 🛰️ Galerie NASA » dans l’univers et l’atelier ; 🧊 des chapitres reliés aux bons engins (NASA, astro, astrophysicien, aéronautique et spatial).
+- Crédits détaillés dans `assets/nasa/LISEZMOI.md`.
+
+## Version 14.31 — 3D : zoom fiable partout, atlas stable, ambiance studio et avion écorché
+
+- **Barre de zoom 0–100 %** (atlas, atelier, univers) : barre horizontale tournée de 90°, qui fonctionne de la même façon dans tous les navigateurs ; elle ne saute plus directement à 0 % ou 100 %.
+- **Atlas, mode « vivant »** : chaque ligne d’état (inspiration, expiration, systole, diastole…) a une hauteur fixe ; le panneau ne bouge plus.
+- **Atelier, ambiance « studio clair »** : fond dégradé clair, sol clair, ombres réelles calculées une seule fois par image ; activée par défaut sur tous les modèles sauf le rover (case à cocher pour revenir à l’atelier sombre).
+- **Avion de ligne** : livrée gris-bleu satinée ; vue en coupe en écorché avec cadres de fuselage, poutres de plancher, gaines de climatisation, faisceaux électriques, tuyauteries et baie avionique.
+- **Correction** : le sol et l’ombre douce ne scintillent plus.
+
+## Version 14.30 — prototypiste en aéronautique : 46 sujets
+
+- **14 nouveaux chapitres de 25 questions**, chacun avec sa fiche de cours : avionique et capteurs, trains d’atterrissage, commandes de vol, carburant et carburants durables, nacelles et inverseurs, peinture et finitions, outillages et gabarits, métrologie 3D, réparations composites, lean et amélioration continue, gestion de projet prototype, anglais technique, normes et réglementation, cybersécurité industrielle.
+- **Prototypiste** : 32 → 46 sujets (350 questions de plus), de la 3e au Sup.
+- **🧊 Voir en 3D** sur chaque nouveau chapitre ; il ouvre la pièce correspondante en examen (poste de pilotage, train, ailerons, caisson de voilure, nacelle, tronçons).
+
 ## Version 14.29 — aéronautique et spatial beaucoup plus loin, 3D partout où c’est possible
 
 - **Prototypiste en aéronautique : 32 sujets** (21 → 32) : cotation et tolérances, CFAO, chaudronnerie, soudage, traitements de surface, calculs d’atelier, câblage, hydraulique, sécurité, maintenance, parcours. 25 questions et une fiche par sujet.

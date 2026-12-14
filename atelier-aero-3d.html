@@ -29,10 +29,11 @@ input[type=range]{width:100%}
 #zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
 #zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bord);background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
 #zoom button:active{background:var(--accent);color:#04263a}
-#zoom input{writing-mode:vertical-lr;direction:rtl;width:28px;height:200px;margin:2px 0;accent-color:var(--accent);cursor:pointer}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--accent);cursor:pointer;touch-action:none}   /* v14.31 : barre tournée, identique dans tous les navigateurs */
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 #info{right:76px}
-@media (max-width:700px){#zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom input{height:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}#info{right:12px}}
+@media (max-width:700px){#zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}#info{right:12px}}
 #bloc-examen{border:1px solid var(--accent);border-radius:10px;padding:8px;margin:8px 0;background:rgba(94,194,255,.08)}
 #fermer{float:right;background:none;border:none;color:var(--doux);font-size:20px;cursor:pointer}
 .etiq{color:#fff;font-size:11.5px;padding:2px 6px;border-radius:6px;background:rgba(8,12,22,.6);white-space:nowrap;pointer-events:auto;cursor:pointer;user-select:none}
@@ -47,7 +48,7 @@ input[type=range]{width:100%}
 <div id="chargement">Préparation de l’atelier en 3D…</div>
 <div id="scene"></div>
 <div id="panneau">
-  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <button class="btn" id="plier">▾ Options</button></div>
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <a href="galerie-nasa-3d.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">🛰️ Galerie NASA</a> <button class="btn" id="plier">▾ Options</button></div>
   <h1 class="toujours">🛠️ Atelier du prototypiste en 3D</h1>
   <h2>Modèle</h2>
   <div class="grille2" id="modeles">
@@ -70,13 +71,14 @@ input[type=range]{width:100%}
   <label class="opt"><input type="checkbox" id="noms"> Noms des pièces (sinon : survole une pièce)</label>
   <label class="opt"><input type="checkbox" id="mats"> Couleurs des matériaux</label>
   <div id="legende"></div>
+  <label class="opt"><input type="checkbox" id="studio" checked> ☀️ Studio clair (fond clair, ombre douce)</label>
   <label class="opt"><input type="checkbox" id="rot" checked> Pièces tournantes en mouvement</label>
   <div id="bloc-examen" style="display:none"><b>🔍 Examen : <span id="ex-nom"></span></b>
     <p class="note" style="margin:4px 0">La pièce sort de l’ensemble ; le reste devient transparent. Tourne autour, zoome, et coupe-la pour voir l’intérieur.</p>
     <h2 style="margin-top:6px">Coupe <span id="coupe-ex-txt">0 %</span></h2><input type="range" id="coupe-ex" min="0" max="100" value="0" aria-label="Coupe de la pièce de 0 à 100 %">
     <button class="btn" id="quitter-ex" style="width:100%;margin-top:6px">↩ Revenir à l’ensemble</button></div>
   <div id="bloc-anim" style="display:none;margin:6px 0"><button class="btn" id="anim" style="width:100%;font-weight:700">▶ Animation</button></div>
-  <div id="bloc-coupe"><label class="opt"><input type="checkbox" id="coupe"> Vue en coupe : cabine, sièges, soute</label></div>
+  <div id="bloc-coupe"><label class="opt"><input type="checkbox" id="coupe"> Vue en coupe (écorché) : cadres, cabine, systèmes, soute</label></div>
   <div id="bloc-flux"><label class="opt"><input type="checkbox" id="flux" checked> Flux d’air</label></div>
   <h2>Pièces</h2>
   <div class="pieces" id="pieces"></div>
@@ -85,6 +87,6 @@ input[type=range]{width:100%}
   <p class="note">Modèles génériques construits pour apprendre : ce ne sont pas des plans réels.</p>
 </div>
 <div id="survol"></div>
-<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <div id="info"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
 </body></html>

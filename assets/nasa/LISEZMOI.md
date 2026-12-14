@@ -1,0 +1,27 @@
+# Modèles 3D de la galerie spatiale
+
+Source : NASA, dépôt public « NASA 3D Resources » — https://github.com/nasa/NASA-3D-Resources
+
+Les fichiers ont été convertis (géométrie compressée meshopt, textures WebP de 1024 px au plus) ;
+le modèle de l’ISS a perdu sept petits objets isolés, éloignés de la station. Aucune autre modification.
+
+Selon les règles d’utilisation des médias de la NASA, ces contenus ne sont en général pas soumis au droit d’auteur aux États-Unis ;
+la NASA doit être citée comme source, ses logos et insignes restent protégés et rien ne doit laisser croire que la NASA soutient l’application.
+Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaque fiche que la NASA ne soutient ni ne parraine l’application.
+
+| Fichier | Modèle d’origine |
+|---|---|
+| iss.glb | International Space Station (ISS) (B) |
+| hubble.glb | Hubble Space Telescope (A) |
+| jwst.glb | James Webb Space Telescope (A) |
+| perseverance.glb | Mars 2020 Perseverance Rover |
+| ingenuity.glb | Ingenuity Mars Helicopter |
+| opportunity.glb | Mars Exploration Rover - Opportunity (MER-B) |
+| saturn-v.glb | Saturn V |
+| navette.glb | Space Shuttle (A) |
+| module-lunaire.glb | Apollo Lunar Module |
+| voyager.glb | Voyager Probe (A) |
+| juno.glb | Juno (A) |
+| cassini.glb | Cassini-Huygens (A) |
+| parker.glb | Parker Solar Probe |
+| astronaute.glb | Astronaut |

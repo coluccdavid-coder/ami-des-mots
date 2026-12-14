@@ -11438,6 +11438,160 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "proto-avionique",
+    "Avionique, capteurs et instruments de bord",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-trains",
+    "Trains d’atterrissage, roues et freins",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-commandes",
+    "Commandes de vol et gouvernes",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-carburant",
+    "Carburant, réservoirs et carburants durables",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-nacelles",
+    "Nacelles, mâts et inverseurs de poussée",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-peinture",
+    "Peinture, revêtements et finitions",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-outillages",
+    "Outillages, gabarits et moules",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-metro3d",
+    "Métrologie 3D : laser tracker, scanners et tomographie",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-rep-composites",
+    "Réparations composites",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-lean",
+    "Lean, amélioration continue et performance industrielle",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-projet",
+    "Gestion de projet prototype",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-anglais",
+    "Anglais technique de l’atelier",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-normes",
+    "Normes, réglementation et lecture des exigences",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "proto-cyber",
+    "Cybersécurité industrielle et confidentialité",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "ingenieur": [

@@ -41,11 +41,12 @@ input[type=range]{width:100%}
 #zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
 #zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bord);background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
 #zoom button:active{background:#2ed3a3;color:#0b1020}
-#zoom input{writing-mode:vertical-lr;direction:rtl;width:28px;height:200px;margin:2px 0;accent-color:#2ed3a3;cursor:pointer}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#2ed3a3;cursor:pointer;touch-action:none}   /* v14.31 : barre tournée, identique dans tous les navigateurs */
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 @media (max-width:700px){
   #zoom{top:auto;bottom:calc(36vh + 18px);right:6px;padding:6px 4px;gap:4px}
-  #zoom input{height:84px}
+  #zoom .zr{height:84px}#zoom input{width:84px}
   #zoom button{width:30px;height:30px;font-size:18px}
   #zoom .zt{display:none}
   #panneau{top:6px;left:6px;right:6px;width:auto;max-height:calc(100% - 12px);padding:8px 8px 6px;border-radius:12px}
@@ -62,6 +63,7 @@ input[type=range]{width:100%}
   #info b.nom{font-size:16px}
   .repere .lb{font-size:11px;padding:1px 5px}
 }
+#viv-etat .vl1{min-height:1.4em}#viv-etat .vl{height:2.8em;line-height:1.4;overflow:hidden}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/anatomie-3d-donnees.js"></script>
@@ -122,6 +124,6 @@ input[type=range]{width:100%}
   <div id="credits" class="note">Atlas réservé aux parties Médecine et Infirmier d’Ami des mots. Modèles : <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0), d’après BodyParts3D (DBCLS, CC BY-SA 2.1 JP), adaptés (structures regroupées, simplifiés). Licence des modèles : <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a> (texte et provenance : <a href="assets/anatomie/LICENSE.md" target="_blank">assets/anatomie/LICENSE.md</a>) ; elle s’applique aux modèles seulement, pas à l’application. Repères cliniques placés automatiquement et approximatifs. Démo pédagogique : ne remplace ni la formation, ni les protocoles, ni un professionnel de santé.</div>
 </div>
 </div>
-<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <div id="info"><div class="info-barre"><button class="info-b" id="info-plier" title="Réduire ou agrandir" aria-label="Réduire ou agrandir">▾</button><button class="info-b" id="info-x" title="Fermer" aria-label="Fermer">✕</button></div><div id="info-corps"></div></div>
 </body></html>
