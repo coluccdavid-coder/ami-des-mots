@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1RkuOKYlCLaXova92cwjAggvNsoscp/c4ZI4DMO7ziw='; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e1222">
+<link rel="icon" href="img/icone.svg">
+<title>Ami des mots — Galerie spatiale 3D (modèles NASA)</title>
+<!-- v14.32 : vrais modèles 3D de la NASA (dépôt public NASA 3D Resources), compressés. Code : js/galerie-nasa-3d.js ; textes : js/galerie-nasa-3d-donnees.js ; modèles : assets/nasa/. -->
+<style>
+:root{--fond:#0e1222;--bord:#2c3657;--texte:#eef1fb;--doux:#a9b2cf;--accent:#5ec2ff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+#panneau{position:fixed;top:12px;left:12px;width:320px;max-height:calc(100% - 24px);overflow:auto;background:rgba(14,18,34,.93);backdrop-filter:blur(6px);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;z-index:3}
+h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.liste{display:flex;flex-wrap:wrap;gap:4px}
+.btn{background:#1d2542;color:var(--texte);border:1px solid var(--bord);border-radius:9px;padding:6px 8px;cursor:pointer;font:inherit;font-size:13px}
+.btn.actif{background:var(--accent);color:#04263a;border-color:var(--accent);font-weight:700}.btn:hover{filter:brightness(1.15)}
+label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;font-size:14px}
+.note{font-size:12.5px;color:var(--doux)}
+#info{position:fixed;right:76px;bottom:12px;width:350px;max-width:calc(100% - 24px);max-height:64%;overflow:auto;background:rgba(14,18,34,.95);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;z-index:3}
+#info b.nom{font-size:19px;display:block}#info .type{color:var(--doux);font-size:13px}#info ul{margin:6px 0 0 18px;padding:0}#info li{margin:3px 0}
+#info .metier{margin-top:8px;padding:8px;border-radius:9px;background:rgba(94,194,255,.1);font-size:13.5px}
+#info .credit{font-size:11px;color:var(--doux);margin:8px 0 0}
+#attente{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(14,18,34,.9);border:1px solid var(--bord);border-radius:12px;padding:10px 16px;z-index:4;display:none}
+#chargement{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fond);z-index:10}
+#zoom{position:fixed;right:16px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid #2f3a56;border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
+#zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
+#zoom button{width:34px;height:34px;border-radius:10px;border:1px solid #2f3a56;background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--accent);cursor:pointer;touch-action:none}
+#zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
+#plier{display:none}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{right:12px;bottom:auto;top:12px;max-height:40vh;width:auto;left:12px}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}
+  #zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script src="js/galerie-nasa-3d-donnees.js"></script>
+<script type="module" src="js/galerie-nasa-3d.js"></script>
+</head><body>
+<div id="chargement">Chargement de la galerie spatiale…</div>
+<div id="scene"></div>
+<div id="panneau">
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <a href="univers-3d.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">🪐 Univers</a> <button class="btn" id="plier">▾ Options</button></div>
+  <h1>🛰️ Galerie spatiale en 3D</h1>
+  <p class="note" style="margin:0">De vrais modèles 3D publiés par la NASA : tourne autour, zoome, et lis l’histoire de chaque engin.</p>
+  <div id="familles"></div>
+  <h2>Affichage</h2>
+  <label class="opt"><input type="checkbox" id="espace"> 🌌 Fond étoilé (sinon studio clair)</label>
+  <label class="opt"><input type="checkbox" id="tourne" checked> 🔄 Rotation automatique</label>
+</div>
+<div id="info"></div>
+<div id="attente">Chargement du modèle…</div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
+</body></html>

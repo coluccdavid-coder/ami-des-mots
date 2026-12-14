@@ -34,10 +34,11 @@ input[type=range]{width:100%}
 #zoom{position:fixed;right:16px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid #2f3a56;border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
 #zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
 #zoom button{width:34px;height:34px;border-radius:10px;border:1px solid #2f3a56;background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
-#zoom input{writing-mode:vertical-lr;direction:rtl;width:28px;height:200px;margin:2px 0;accent-color:#ffc94a;cursor:pointer}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#ffc94a;cursor:pointer;touch-action:none}   /* v14.31 : barre tournée, identique dans tous les navigateurs */
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 @media (min-width:701px){#info{right:76px}}
-@media (max-width:700px){#zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom input{height:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
+@media (max-width:700px){#zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/univers-3d-donnees.js"></script>
@@ -47,7 +48,7 @@ input[type=range]{width:100%}
 <div id="scene"></div>
 <div id="date">—</div>
 <div id="panneau">
-  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <button class="btn" id="plier">▾ Options</button></div>
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <a href="galerie-nasa-3d.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">🛰️ Galerie NASA</a> <button class="btn" id="plier">▾ Options</button></div>
   <h1 class="toujours">🪐 Système solaire et Univers en 3D</h1>
   <h2>Échelle</h2>
   <div class="niveaux" id="niveaux">
@@ -76,6 +77,6 @@ input[type=range]{width:100%}
   <h2>Comprendre</h2>
   <div id="faits" class="note"></div>
 </div>
-<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <div id="info"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
 </body></html>

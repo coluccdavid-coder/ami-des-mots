@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-c1ab5d80c0';
+const CACHE = 'amidesmots-30faa07ee6';
 const FICHIERS = [
  "./",
  "index.html",
@@ -798,6 +798,8 @@ const FICHIERS = [
  "js/mat-spatial-3d.js",
  "js/mat-prototypiste-aero-4.js",
  "js/mat-prototypiste-aero-5.js",
+ "js/mat-prototypiste-aero-6.js",
+ "js/mat-prototypiste-aero-7.js",
  "js/mat-sciences-cm-trad.js",
  "js/mat-sciences-cm.js",
  "js/mat-histoire-cm-trad.js",
@@ -883,6 +885,9 @@ const FICHIERS = [
  "atelier-aero-3d.html",
  "js/atelier-aero-3d.js",
  "js/atelier-aero-3d-donnees.js",
+ "galerie-nasa-3d.html",
+ "js/galerie-nasa-3d.js",
+ "js/galerie-nasa-3d-donnees.js",
  "js/metiers.js",
  "js/quetes.js",
  "js/pieges.js",
@@ -1325,7 +1330,7 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 16 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 25 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
@@ -1407,7 +1412,21 @@ const LOURDS = [
  "assets/anatomie/nervous.glb",
  "assets/anatomie/other.glb",
  "assets/anatomie/respiratory.glb",
- "assets/anatomie/skeletal.glb"
+ "assets/anatomie/skeletal.glb",
+ "assets/nasa/astronaute.glb",
+ "assets/nasa/cassini.glb",
+ "assets/nasa/hubble.glb",
+ "assets/nasa/ingenuity.glb",
+ "assets/nasa/iss.glb",
+ "assets/nasa/juno.glb",
+ "assets/nasa/jwst.glb",
+ "assets/nasa/module-lunaire.glb",
+ "assets/nasa/navette.glb",
+ "assets/nasa/opportunity.glb",
+ "assets/nasa/parker.glb",
+ "assets/nasa/perseverance.glb",
+ "assets/nasa/saturn-v.glb",
+ "assets/nasa/voyager.glb"
 ];
 // v10.9 : cache:'reload' — les fichiers de la nouvelle version sont pris sur le serveur, jamais dans le cache HTTP du navigateur
 // (sinon, sur un hébergement qui garde les fichiers quelques minutes, d'anciens fichiers pouvaient entrer dans la nouvelle version).

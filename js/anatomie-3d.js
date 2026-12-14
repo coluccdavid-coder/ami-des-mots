@@ -333,7 +333,7 @@ function vivantPas(dt){ const lent=document.getElementById('viv-lent').checked?0
   if(document.getElementById('viv-bat').checked){ const ph=V.pc, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.03:(ph<0.45?-Math.sin((ph-0.15)/0.3*Math.PI)*0.07:0); coeur.scale.setScalar(coeurBase.x*(1+k)); { const h=parNom['heart']; if(!h.userData.lv){ h.material.emissive=new THREE.Color(0xff2a2a); h.userData.lv=1; } h.material.emissiveIntensity=Math.max(0,-k)*3.2+Math.max(0,k)*2; }
     etat.push(ph<0.15?'🫀 Les oreillettes se contractent':(ph<0.45?'🫀 Systole : les ventricules se contractent et éjectent le sang':'🫀 Diastole : le cœur se relâche et se remplit')); } else coeur.scale.copy(coeurBase);
   U.uFlux.value=document.getElementById('viv-sang').checked?1:0; U.uNerf.value=document.getElementById('viv-nerf').checked?1:0; U.uDigest.value=document.getElementById('viv-dig').checked?1:0;
-  const txt=`${V.bpm} battements/min · ${V.rpm} respirations/min${lent<1?' · ralenti':''}<br>`+etat.join('<br>'); const el=document.getElementById('viv-etat'); if(el.innerHTML!==txt) el.innerHTML=txt; }
+  const txt=`<div class="vl1">${V.bpm} battements/min · ${V.rpm} respirations/min${lent<1?' · ralenti':''}</div>`+etat.map(e=>'<div class="vl">'+e+'</div>').join('');   /* v14.31 : chaque ligne a une hauteur fixe, le panneau ne saute plus */ const el=document.getElementById('viv-etat'); if(el.innerHTML!==txt) el.innerHTML=txt; }
 document.getElementById('viv-rythme').onchange=e=>{ const [b,r]=e.target.value.split('|').map(Number); V.bpm=b; V.rpm=r; };
 const MODES = D.modes;
 const MALADIES = D.maladies;
