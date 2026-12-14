@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.34 — écorchés de trois modèles de plus et quiz de la galerie spatiale
+
+- **Atelier, vue en coupe (écorché)** étendue à l’hélicoptère (plancher, sièges des pilotes et passagers, planche de bord, arbre de transmission arrière), à l’avion à hydrogène (cabine de 4 sièges de front, poste de pilotage) et à la capsule (couchettes d’équipage, planche de bord, réservoirs sphériques du module de service).
+- **Galerie spatiale : quiz « 🎯 reconnais l’engin »** — un engin tiré au hasard, quatre propositions, la fiche s’affiche après la réponse, score de la partie ; la réponse n’est révélée ni dans la liste ni dans l’adresse de la page.
+
+## Version 14.33 — prototypiste : 60 sujets ; galerie spatiale : 22 engins
+
+- **14 nouveaux chapitres de prototypiste** (46 → 60), 25 questions et une fiche chacun : robotique d’atelier, contrôle non destructif avancé, essais en vol, intégration cabine, drones, structures de satellites, maquettes et souffleries, pièces moteur, électrification, matériaux du futur, ergonomie et santé au travail, environnement et recyclage, entreprises de la filière, CV et entretiens.
+- **🧊 Voir en 3D** sur chacun (atelier ou galerie NASA).
+- **Molette de la souris maîtrisée** (atlas, atelier, univers, galerie) : chaque cran avance d’environ 4 %, en douceur ; un pavé tactile ou une molette libre ne fait plus sauter le zoom de 0 à 100 %.
+- **Galerie spatiale : 8 engins de plus** (14 → 22) : télescope Kepler, stations Mir et Skylab, atterrisseurs Viking et InSight, capsule Gemini, sondes Dawn et Rosetta, avec leurs fiches en français.
+
 ## Version 14.32 — galerie spatiale en 3D avec de vrais modèles de la NASA
 
 - **Nouvelle page `galerie-nasa-3d.html`** : 14 modèles 3D publiés par la NASA (dépôt public NASA 3D Resources) — ISS, Hubble, James-Webb, Perseverance, Ingenuity, Opportunity, Saturn V, navette spatiale, module lunaire Apollo, Voyager, Juno, Cassini-Huygens, sonde solaire Parker, astronaute.

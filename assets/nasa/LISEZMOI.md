@@ -25,3 +25,11 @@ Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaq
 | cassini.glb | Cassini-Huygens (A) |
 | parker.glb | Parker Solar Probe |
 | astronaute.glb | Astronaut |
+| kepler.glb | Kepler (A) |
+| mir.glb | Mir |
+| skylab.glb | Skylab |
+| viking.glb | Viking Lander |
+| insight.glb | InSight Cruise Lander (panels deployed) — textures réduites à 512 px |
+| gemini.glb | Gemini |
+| dawn.glb | Dawn |
+| rosetta.glb | Rosetta |
