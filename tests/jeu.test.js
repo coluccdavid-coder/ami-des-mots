@@ -4929,7 +4929,7 @@ await test('v14.18 : atlas 3D lisible sur téléphone — options repliables, fi
   assert.match(h, /id="zoom-val"[^>]*min="0"[^>]*max="100"/, 'curseur de zoom 0 à 100 %');
   assert.match(h, /id="zoom-plus"/); assert.match(h, /id="zoom-moins"/); assert.match(h, /id="zoom-pct"/);
   assert.match(js, /function zoomA\(p\)/); assert.match(js, /majZoom\(\)/, 'le curseur suit la molette et le pincement');
-  assert.match(js, /if\(atelier \|\| !document\.getElementById\('etiq'\)\.checked\) return;/, 'pas d’étiquettes du corps autour de l’organe sorti');
+  assert.match(js, /if\(atelier\)\{ poserLabelsAt\(\); return; \} if\(!document\.getElementById\('etiq'\)\.checked\) return;/, 'pas d’étiquettes du corps autour de l’organe sorti (seulement celles de l’organe, v14.37)');
   assert.match(js, /if\(selCoupe\.value\)\{ selCoupe\.value=''; majCoupe\(\); \}/, 'un organe choisi est montré entier');
 });
 await test('v14.19 : atlas 3D — corps vivant (respiration, battements, flux sanguin, influx nerveux, digestion) et rendu ultra proche de la 4K', async () => {
@@ -4953,6 +4953,59 @@ await test('v14.19 : atlas 3D — corps vivant (respiration, battements, flux sa
   assert.equal((h.match(/<div\b/g)||[]).length, (h.match(/<\/div>/g)||[]).length, 'balises div équilibrées');
   assert.ok(!/\b(mg|ml|µg|UI)\s*\/\s*(kg|h|jour)/i.test(D.ANATOMIE.modes.vivant.txt), 'pas de posologie');
 });
+await test('v14.39 : intérieur des planètes en coupe (couches, composition, explication), vrai Perseverance découpé en pièces dans l’atelier, lanceurs couchables à l’horizontale', async () => {
+  const fs = require('fs'), U = lire('js/univers-3d.js'); const W = {}; new Function('window', lire('js/univers-3d-donnees.js'))(W); const I = W.UNIVERS3D.interieurs;
+  for(const k of ['soleil','mercure','venus','terre','lune','mars','jupiter','saturne','uranus','neptune','pluton']){ assert.ok(I[k], k); let p = 0;
+    for(const c of I[k].couches){ assert.ok(c.r > p && c.r <= 1, k + ' ordre des couches'); p = c.r; for(const ch of ['nom','etat','compo','txt']) assert.ok(c[ch] && c[ch].length > 2, k + ' ' + ch); assert.equal(c.coul.length, 3); }
+    assert.equal(p, 1, k + ' la dernière couche touche la surface'); assert.equal(typeof I[k].estime, 'boolean'); }
+  assert.equal(I.terre.couches[0].r, 0.19, 'graine de 1 220 km'); assert.match(I.mars.couches[1].txt, /InSight/); assert.match(I.saturne.couches[0].txt, /60 %/);
+  for(const f of ['function ouvrirInterieur(m)', 'function fermerInterieur()', 'function orienterCoupe()', "Math.PI / 2, Math.PI * 1.5", '🔎 Voir l’intérieur', 'Du centre vers la surface', "q.get('interieur') === '1'", 'orienterCoupe();']) assert.ok(U.includes(f), f);
+  const A = lire('js/atelier-aero-3d.js'), DA = lire('js/atelier-aero-3d-donnees.js'), H = lire('atelier-aero-3d.html');
+  const st = fs.statSync('assets/nasa/perseverance-pieces.glb').size; assert.ok(st > 800000 && st < 3000000);
+  const bin = fs.readFileSync('assets/nasa/perseverance-pieces.glb').toString('latin1'); for(const n of ['chassis','roue0','roue5','suspension','mat_r','bras_r','mmrtg','antenne_r']) assert.ok(bin.includes('"' + n + '"'), 'pièce ' + n);
+  for(const f of ['function chargerRoverNasa(M)', "assets/nasa/perseverance-pieces.glb", 'chargerRoverNasa(M);', 'if(M.nasa){ for(const r of M.nasa.roues)', 'setMeshoptDecoder(MeshoptDecoder)', "() => {}); }"]) assert.ok(A.includes(f), f);
+  assert.match(DA, /Le rover Perseverance, d’après le modèle 3D publié par la NASA/); assert.match(DA, /ne soutient ni ne parraine/);
+  assert.match(H, /id="couche"/); for(const f of ["const HAUTS = new Set(['lanceur', 'reutilisable', 'capsule'])", 'function coucher(oui)', 'G.rotation.z = -Math.PI / 2', "coucher(false); animT = 0;"]) assert.ok(A.includes(f), f);
+});
+
+await test('v14.38 : vraies cartes des planètes, vrai rover Opportunity de la NASA, contours nets (MSAA) dans l’atelier et l’atlas', async () => {
+  const fs = require('fs'), U = lire('js/univers-3d.js'), H = lire('univers-3d.html');
+  for(const p of ['terre','mars','jupiter','saturne','neptune','pluton']){ const f = 'assets/planetes/' + p + '.jpg'; assert.ok(fs.existsSync(f), f); const st = fs.statSync(f).size; assert.ok(st > 20000 && st < 600000, f + ' taille'); }
+  for(const f of ['const CARTES = {', 'function carteReelle(m, p)', 'function villesReelles(img)', 'carteReelle(m, p);   // v14.38', '() => {});   // hors ligne']) assert.ok(U.includes(f), f);
+  assert.match(H, /Natural Earth II \(domaine public/); assert.match(H, /La NASA ne soutient ni ne parraine/);
+  const o = fs.statSync('assets/nasa/opportunity.glb').size; assert.ok(o > 500000 && o < 1500000, 'Opportunity détaillé et compressé');
+  assert.match(lire('assets/nasa/LISEZMOI.md'), /Spirit and Opportunity/);
+  assert.match(lire('js/atelier-aero-3d.js'), /new EffectComposer\(rendu, new THREE\.WebGLRenderTarget\([^\n]*samples:4/);
+  assert.match(lire('js/anatomie-3d.js'), /new EffectComposer\(rendu, new THREE\.WebGLRenderTarget\([^\n]*samples:4/);
+});
+
+await test('v14.37 : quiz de l’atlas — la bonne réponse est rendue visible (les autres structures deviennent transparentes) et nommée', async () => {
+  const A = lire('js/anatomie-3d.js');
+  for(const f of ['function reveler(o)', 'function lever()', 'opac(m,0.1)', 'reveler(attendu); cadrer(attendu,4)', 'function choisirMode(m){ lever();', 'lever(); if(selection) eteindre(selection); attendu=']) assert.ok(A.includes(f), f);
+  assert.match(A, /La bonne réponse, \$\{nomFr\(attendu\.name\)\}, brille en vert/);
+
+  // étiquettes sur l’organe sorti du corps, repères détaillés, coupes pleines
+  for(const f of ['const REPERES_AT={', 'if(atelier){ poserLabelsAt(); return; }', "'Lobe frontal'", "'Lobe droit du foie'", 'o.inter=[0.80,0.70,0.66]', 'o.inter=[0.46,0.13,0.11]', "if(!gl_FrontFacing) outgoingLight = diffuseColor.rgb * 0.9;", 'float lob = ']) assert.ok(A.includes(f), f);
+  for(const k of ['cerveau','poumons','foie','estomac','crane','bassin','genou','oeil','pancreas']) assert.match(A, new RegExp('\\n  '+k+':\\['), 'repères '+k);
+  assert.match(lire('anatomie-3d.html'), /Noms des parties et repères/);
+});
+
+await test('v14.36 : univers plus réaliste (anneaux de Saturne détaillés, lumières des villes côté nuit, atmosphères, relief) ; pourcentage des coupes de l’atlas', async () => {
+  const U = lire('js/univers-3d.js');
+  for(const f of ['villes:() =>', 'function atmosphere(', 'uSoleilVue', "smoothstep(0.05, -0.25, dot(normal, normalize(uSoleil + vViewPosition)))", "p.id === 'venus'", "p.id === 'mars'", 'bumpMap = m.material.map', 'R0 < 1.53', 'R0 < 1.95', 'R0 < 2.03', 'Math.abs(R0 - 2.214) < 0.006']) assert.ok(U.includes(f), f);
+  const A = lire('js/anatomie-3d.js'), H = lire('anatomie-3d.html'); assert.match(H, /id="coupe-pct"/); assert.match(H, /id="at-pct"/); assert.match(A, /coupe-pct'\)\.textContent/); assert.match(A, /at-pct'\)\.textContent/);
+});
+
+await test('v14.35 : atelier 3D plus réaliste — textures générées (métal brossé, carbone, pneus), portes, feux et écrans de l’avion, animations d’atterrissage, de décollage et de démarrage', async () => {
+  const J = lire('js/atelier-aero-3d.js');
+  for(const f of ['const BROSSE', 'const TISSAGE', 'const SCULPTURES', 'roughnessMap:BROSSE', 'bumpMap:SCULPTURES', 'map:TISSAGE']) assert.ok(J.includes(f), f);
+  for(const f of ['const PORTES', "'joint'", 'im.count = k', 'function feu(', "'beacon'", "'flash'", 'M.clignote', "ecran('pfd')".replace("ecran('pfd')", "['pfd', 0.62]")]) assert.ok(J.includes(f), f);
+  assert.match(J, /feu\('aile', \[xl, yl, zl\], 0x29ff6a/, 'feu vert à droite'); assert.match(J, /feu\('aile', \[xl, yl, -zl\], 0xff3030/, 'feu rouge à gauche');
+  for(const n of ['▶ Approche et atterrissage', '▶ Décollage et vol stationnaire', '▶ Démarrage du moteur']) assert.ok(J.includes(n), n);
+  assert.match(J, /dt \* r\.v \* \(modele\.vRot \?\? 1\)/); assert.match(J, /if\(modele\.clignote\) modele\.clignote/);
+  assert.match(J, /if\(!ferme && pts\[0\]\[0\] > pts\[pts\.length - 1\]\[0\]\) pts = pts\.slice\(\)\.reverse\(\)/, 'faces tournées vers l’extérieur');
+});
+
 await test('v14.34 : écorché de l’hélicoptère, de l’avion à hydrogène et de la capsule ; quiz « reconnais l’engin » dans la galerie spatiale', async () => {
   const J = lire('js/atelier-aero-3d.js'), H = lire('atelier-aero-3d.html');
   for(const k of ['avion', 'helico', 'hydrogene', 'capsule']) assert.match(J, new RegExp(k + ':new Set\\('), 'coupe : ' + k);
@@ -5051,7 +5104,7 @@ await test('v14.29 : aéronautique et spatial poussés plus loin — 5 modèles 
   for(const id of ['zoom-val', 'zoom-plus', 'zoom-moins', 'zoom-pct', 'bloc-examen', 'coupe-ex', 'quitter-ex']) assert.ok(html.includes('id="' + id + '"'), id);
   for(const f of ['function majZoom(', 'function zoomA(', 'function examiner(', 'function quitterExamen(', 'function majCoupeEx(', 'Examiner la pièce']) assert.ok(js.includes(f), f);
   assert.ok(js.includes('GTAOPass') && js.includes('function texPanneaux('));
-  const U = lire('univers-3d.html'), UJ = lire('js/univers-3d.js'); assert.ok(U.includes('id="zoom-val"') && UJ.includes('function majZoom(') && UJ.includes('majZoom(); rendu.render'));
+  const U = lire('univers-3d.html'), UJ = lire('js/univers-3d.js'); assert.ok(U.includes('id="zoom-val"') && UJ.includes('function majZoom(') && /majZoom\(\);[^\n]*rendu\.render/.test(UJ))   /* v14.36 : position du Soleil mise à jour entre les deux */;
   // chaque chapitre relié à sa 3D
   const jeu = lire('js/jeu.js'), V = JSON.parse(jeu.match(/const VUE_3D = (\{.*\});/)[1]), L = JSON.parse(jeu.match(/const ATLAS_LIEN = (\{.*\});/)[1]);
   assert.match(jeu, /ATELIER_3D = new Set\(\['prototypiste-aero', 'aerospatial'\]\)/);

@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-842ffe60c4';
+const CACHE = 'amidesmots-f8a183a127';
 const FICHIERS = [
  "./",
  "index.html",
@@ -1332,7 +1332,7 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 29 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 31 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
@@ -1431,6 +1431,7 @@ const LOURDS = [
  "assets/nasa/navette.glb",
  "assets/nasa/opportunity.glb",
  "assets/nasa/parker.glb",
+ "assets/nasa/perseverance-pieces.glb",
  "assets/nasa/perseverance.glb",
  "assets/nasa/rosetta.glb",
  "assets/nasa/saturn-v.glb",

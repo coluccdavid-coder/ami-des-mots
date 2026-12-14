@@ -34,6 +34,8 @@ const GEN = {
     const h = n - 0.04, sec = fbm(x * 4 + 7, y * 4, z * 4) * 0.5 + 0.5, des = Math.abs(lat) < 0.5 && sec > 0.55;
     const base = des ? mix([0.72, 0.6, 0.38], [0.85, 0.74, 0.5], sec) : mix([0.2, 0.42, 0.16], [0.36, 0.5, 0.24], sec);
     return h > 0.28 ? mix(base, [0.5, 0.46, 0.42], Math.min(1, (h - 0.28) * 4)) : base; },
+  villes:() => (x, y, z, lat) => { const n = fbm(x * 1.6, y * 1.6, z * 1.6, 6); if(n < 0.06 || Math.abs(lat) > 1.1) return [0, 0, 0];   // v14.35 : lumières des villes (côté nuit)
+    const v = fbm(x * 18 + 5, y * 18, z * 18, 3) * 0.5 + 0.5, w = fbm(x * 60, y * 60, z * 60, 2) * 0.5 + 0.5, k = v > 0.62 && w > 0.55 ? Math.min(1, (v - 0.62) * 6) * (0.5 + w) : 0; return [k, k * 0.78, k * 0.45]; },
   nuagesTerre:() => (x, y, z) => { const n = fbm(x * 3 + 3, y * 5, z * 3, 6); const a = Math.max(0, Math.min(1, (n - 0.02) * 3)); return [a, a, a]; },
   mars:() => (x, y, z, lat) => { if(Math.abs(lat) > 1.32) return [0.92, 0.9, 0.88]; const n = fbm(x * 2.5, y * 2.5, z * 2.5) * 0.5 + 0.5, s = fbm(x * 8, y * 8, z * 8) * 0.5 + 0.5;
     return mix([0.55, 0.22, 0.12], [0.85, 0.5, 0.3], n * 0.8 + s * 0.2); },
@@ -48,6 +50,26 @@ function texPlanete(p){ const c = p.coul;
   switch(p.tex){ case 'crateres': return texture(GEN.crateres(c)); case 'nuages': return texture(GEN.nuages(c)); case 'terre': return texture(GEN.terre()); case 'mars': return texture(GEN.mars());
     case 'bandes': return texture(GEN.bandes(c, [[0.62, 0.47, 0.34], [0.93, 0.86, 0.74], [0.78, 0.33, 0.22]])); case 'bandes-pales': return texture(GEN.bandes(c, [[0.78, 0.68, 0.48], [0.96, 0.9, 0.72]]));
     case 'bandes-bleues': return texture(GEN.bandes(c, [[0.16, 0.3, 0.75], [0.35, 0.55, 0.95]])); case 'pluton': return texture(GEN.pluton()); default: return texture(GEN.lisse(c)); } }
+
+// v14.38 : vraies cartes des planètes (Terre : Natural Earth II, domaine public, tuiles de CesiumJS ; autres : NASA 3D Resources).
+// La texture calculée s'affiche tout de suite et sert de secours hors ligne ; la carte réelle la remplace dès qu'elle est chargée.
+const CARTES = { terre:'terre', mars:'mars', jupiter:'jupiter', saturne:'saturne', neptune:'neptune', pluton:'pluton' };
+function villesReelles(img){ const w = TW, h = TH, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(img, 0, 0, w, h);
+  const im = g.getImageData(0, 0, w, h), d = im.data;
+  for(let j = 0; j < h; j++){ const lat = (0.5 - j / h) * Math.PI, cl = Math.cos(lat), y = Math.sin(lat);
+    for(let i = 0; i < w; i++){ const k = (j * w + i) * 4, r = d[k] / 255, gg = d[k + 1] / 255, b = d[k + 2] / 255;
+      const terre = !(b > r * 1.12 && b > gg * 0.92) && (r + gg + b) / 3 < 0.78 && Math.abs(lat) < 1.15;   // ni océan, ni glace
+      let v = 0; if(terre){ const lon = i / w * Math.PI * 2, x = cl * Math.cos(lon), z = cl * Math.sin(lon); const n = fbm(x * 18 + 5, y * 18, z * 18, 3) * 0.5 + 0.5, m = fbm(x * 60, y * 60, z * 60, 2) * 0.5 + 0.5;
+        const vert = gg > r * 0.95 ? 1 : 0.35;   // moins de lumières dans les déserts
+        v = n > 0.6 && m > 0.5 ? Math.min(1, (n - 0.6) * 5) * (0.5 + m) * vert : 0; }
+      d[k] = v * 255; d[k + 1] = v * 0.78 * 255; d[k + 2] = v * 0.45 * 255; d[k + 3] = 255; } }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function carteReelle(m, p){ const f = CARTES[p.id]; if(!f) return;
+  new THREE.TextureLoader().load('assets/planetes/' + f + '.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ancien = m.material.map;
+    m.material.map = t; if(m.material.bumpMap === ancien){ m.material.bumpMap = t; m.material.bumpScale = p.id === 'terre' ? 0.25 : 1.2; }
+    if(p.id === 'terre'){ const e = m.material.emissiveMap; m.material.emissiveMap = villesReelles(t.image); if(e) e.dispose(); }
+    m.material.needsUpdate = true; ancien.dispose(); m.userData.carte = f; }, undefined, () => {});   // hors ligne : on garde la texture calculée
+}
 
 // ---------- scène ----------
 const el = document.getElementById('scene');
@@ -92,7 +114,12 @@ const soleil = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48), soleilMat);
 SOL.add(halo('rgba(255,240,200,0.9)', 'rgba(255,170,60,0.35)', 16)); SOL.add(halo('rgba(255,200,120,0.25)', 'rgba(255,120,40,0.08)', 40));
 const lSoleil = label('Soleil', false, () => choisir(soleil)); lSoleil.position.set(0, 3.2, 0); soleil.add(lSoleil);
 const astres = [soleil], planetes = [], orbites = new THREE.Group(), lunes = []; SOL.add(orbites);
-const J0 = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5;   // v14.28 : jours depuis J2000, pour placer les planètes à la date affichée
+const J0 = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5;
+// v14.35 : halo d’atmosphère réutilisable (Terre, Vénus, Mars) et position du Soleil vue par la caméra (lumières de la face nuit)
+const uSoleilVue = { value:new THREE.Vector3() };
+function atmosphere(r, c, k){ return new THREE.Mesh(new THREE.SphereGeometry(r * 1.08, 48, 32), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.BackSide, blending:THREE.AdditiveBlending,
+  vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+  fragmentShader:'varying vec3 vN; varying vec3 vV; void main(){ float k = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(' + c.map(x => x.toFixed(2)).join(', ') + ', 1.0) * k * ' + k.toFixed(2) + '; }' })); }   // v14.28 : jours depuis J2000, pour placer les planètes à la date affichée
 D.planetes.forEach(p => {
   const pivot = new THREE.Group(); SOL.add(pivot);
   const corps = new THREE.Group(); corps.rotation.z = THREE.MathUtils.degToRad(p.incl > 90 ? 180 - p.incl : p.incl) * (p.incl > 90 ? -1 : 1); pivot.add(corps);
@@ -101,14 +128,25 @@ D.planetes.forEach(p => {
   m.userData = { astre:p }; corps.add(m); astres.push(m);
   if(p.tex === 'terre'){ const nu = new THREE.Mesh(new THREE.SphereGeometry(r * 1.015, 64, 48), new THREE.MeshStandardMaterial({ alphaMap:texture(GEN.nuagesTerre()), color:0xffffff, transparent:true, depthWrite:false, roughness:1 }));
     m.add(nu); m.userData.nuages = nu;
-    const atmo = new THREE.Mesh(new THREE.SphereGeometry(r * 1.08, 48, 32), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.BackSide, blending:THREE.AdditiveBlending,
-      vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-      fragmentShader:'varying vec3 vN; varying vec3 vV; void main(){ float k = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(0.35, 0.6, 1.0, 1.0) * k * 1.4; }' })); m.add(atmo); }
+    m.add(atmosphere(r, [0.35, 0.6, 1.0], 1.4));
+    // v14.35 : lumières des villes, visibles seulement du côté nuit
+    m.material.emissiveMap = texture(GEN.villes()); m.material.emissive = new THREE.Color(0xffc477); m.material.emissiveIntensity = 1.2;
+    m.material.onBeforeCompile = sh => { sh.uniforms.uSoleil = uSoleilVue; sh.fragmentShader = 'uniform vec3 uSoleil;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>',
+      '#include <emissivemap_fragment>\n totalEmissiveRadiance *= smoothstep(0.05, -0.25, dot(normal, normalize(uSoleil + vViewPosition)));'); }; }
+  if(p.id === 'venus') m.add(atmosphere(r, [1.0, 0.85, 0.55], 1.1)); if(p.id === 'mars') m.add(atmosphere(r, [1.0, 0.6, 0.45], 0.7));
+  if(['crateres', 'mars', 'pluton', 'terre'].includes(p.tex)){ m.material.bumpMap = m.material.map; m.material.bumpScale = p.tex === 'terre' ? 0.6 : 2.2; }   // v14.35 : relief des surfaces rocheuses
+  carteReelle(m, p);   // v14.38
   if(p.anneaux || p.anneauxFins){ const ri = r * 1.25, re = r * (p.anneaux ? 2.3 : 1.7), g = new THREE.RingGeometry(ri, re, 128, 1);
     const uv = g.attributes.uv, pos = g.attributes.position; for(let i = 0; i < uv.count; i++){ const v = new THREE.Vector3().fromBufferAttribute(pos, i); uv.setXY(i, (v.length() - ri) / (re - ri), 0.5); }
-    const cv = document.createElement('canvas'); cv.width = 512; cv.height = 4; const gc = cv.getContext('2d');
-    for(let i = 0; i < 512; i++){ const t = i / 512; let a = p.anneaux ? (0.35 + 0.55 * (bruit(t * 40, 0.3, 0.7) * 0.5 + 0.5)) : 0.25; if(p.anneaux && t > 0.58 && t < 0.63) a = 0.05;   // division de Cassini
-      const c = p.anneaux ? [225, 205, 165] : [170, 200, 210]; gc.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a})`; gc.fillRect(i, 0, 1, 4); }
+    const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 4; const gc = cv.getContext('2d');
+    for(let i = 0; i < 1024; i++){ const t = i / 1024, R0 = 1.25 + t * 1.05, fin = bruit(t * 160, 0.3, 0.7) * 0.5 + 0.5; let a, c;   // v14.35 : anneaux C, B, A, division de Cassini et division d’Encke
+      if(!p.anneaux){ a = 0.25; c = [170, 200, 210]; }
+      else if(R0 < 1.53){ a = 0.12 + 0.12 * fin; c = [150, 140, 125]; }
+      else if(R0 < 1.95){ a = 0.72 + 0.25 * fin; c = [232, 214, 176]; }
+      else if(R0 < 2.03){ a = 0.04; c = [120, 110, 95]; }
+      else if(R0 < 2.27){ a = Math.abs(R0 - 2.214) < 0.006 ? 0.05 : 0.48 + 0.18 * fin; c = [212, 196, 160]; }
+      else { a = Math.max(0, 0.3 - (R0 - 2.27) * 8); c = [200, 186, 155]; }
+      gc.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`; gc.fillRect(i, 0, 1, 4); }
     const an = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, side:THREE.DoubleSide, depthWrite:false, roughness:1 }));
     an.rotation.x = Math.PI / 2; corps.add(an); }
   const lab = label(p.nom, p.naine, () => choisir(m)); lab.position.set(0, r + 0.5, 0); m.add(lab); m.userData.label = lab;
@@ -118,7 +156,7 @@ D.planetes.forEach(p => {
 });
 // lunes principales (distances lunaires exagérées pour être visibles)
 D.lunes.forEach(l => { const hote = planetes.find(x => x.p.id === l.de); if(!hote) return; const piv = new THREE.Group(); hote.corps.add(piv);
-  const r = Math.max(0.05, echelleRayon(l.r) * 0.9), mm = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), new THREE.MeshStandardMaterial({ map:texture(GEN.crateres(l.coul)), roughness:1 }));
+  const r = Math.max(0.05, echelleRayon(l.r) * 0.9), mm = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 24), (() => { const t = texture(GEN.crateres(l.coul)); return new THREE.MeshStandardMaterial({ map:t, bumpMap:t, bumpScale:2, roughness:1 }); })());
   const rang = D.lunes.filter(x => x.de === l.de).indexOf(l); mm.position.x = hote.r * 1.8 + 0.35 + rang * 0.42 + Math.log10(l.a / 1e5 + 1) * 0.6; piv.add(mm);
   mm.userData = { astre:{ nom:l.nom, type:'Lune de ' + hote.p.nom, tab:[['Rayon', String(l.r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Distance à sa planète', String(l.a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Révolution', String(Math.abs(l.rev)).replace('.', ',') + ' jours' + (l.rev < 0 ? ', sens rétrograde' : '')]], faits:[l.fait] } };
   const lb = label(l.nom, true, () => choisir(mm)); lb.position.set(0, r + 0.25, 0); mm.add(lb); astres.push(mm); lunes.push({ l, piv, mm, lb }); });
@@ -209,10 +247,34 @@ function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ con
 const $ = id => document.getElementById(id);
 const blocAstres = $('astres'); [D.soleil].concat(D.planetes).forEach((a, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = a.nom; b.onclick = () => choisir(astres[i]); blocAstres.appendChild(b); });
 { const b = document.createElement('button'); b.className = 'btn'; b.textContent = '☄️ Halley'; b.onclick = () => choisir(cometeM); blocAstres.appendChild(b); }
-function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML = '<b class="nom">' + a.nom + '</b><span class="type">' + a.type + '</span><table>' + (a.tab || []).map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('') + '</table><ul>' + (a.faits || []).map(f => '<li>' + f + '</li>').join('') + '</ul>'; }
-$('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; };
+// v14.39 : voir l’intérieur d’un astre — vue en coupe (un quart retiré), couches colorées, composition et explication
+const cleInt = a => a === D.soleil ? 'soleil' : a.id || (a.nom === 'Lune' ? 'lune' : null);
+let coupeAstre = null;   // { m, g }
+function fermerInterieur(){ if(!coupeAstre) return; coupeAstre.m.material.visible = true; coupeAstre.m.children.forEach(c => { if(c.userData.cache) c.visible = true; });
+  coupeAstre.g.traverse(o => { if(o.isCSS2DObject) o.element.remove(); }); coupeAstre.g.parent.remove(coupeAstre.g); coupeAstre.g.traverse(o => { if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); }); coupeAstre = null; }
+function ouvrirInterieur(m){ fermerInterieur(); const I = D.interieurs[cleInt(m.userData.astre)]; if(!I) return;
+  const R = m.geometry.parameters.radius || 1, g = new THREE.Group(); let r0 = 0;
+  I.couches.forEach((c, i) => { const ext = i === I.couches.length - 1, rv = R * Math.max(c.r, r0 + 0.025);   // une couche très fine reste visible
+    const col = new THREE.Color(...c.coul).convertSRGBToLinear();
+    if(ext){ const peau = m === soleil ? m.material.clone() : new THREE.MeshStandardMaterial({ map:m.material.map, roughness:0.85 });   // la surface garde son vrai visage
+      g.add(new THREE.Mesh(new THREE.SphereGeometry(rv, 64, 40, Math.PI / 2, Math.PI * 1.5), peau)); }
+    const face = new THREE.MeshBasicMaterial({ color:col, side:THREE.DoubleSide });   // la tranche : couleurs franches, sans reflets
+    const ri = R * r0, f1 = new THREE.Mesh(new THREE.RingGeometry(ri, rv, 96, 1, Math.PI / 2, Math.PI), face), f2 = f1.clone(); f2.rotation.y = Math.PI / 2; g.add(f1, f2);
+    const mid = (ri + rv) / 2, lb = label(c.nom, true); lb.position.set(-mid * 0.7071, mid * 0.7071, 0.001); g.add(lb);   // nom de la couche sur la tranche
+    r0 = rv / R; });
+  m.material.visible = false; m.children.forEach(c => { if(c.visible && !c.isCSS2DObject){ c.userData.cache = true; c.visible = false; } });
+  m.add(g); coupeAstre = { m, g, I }; orienterCoupe(); }
+function orienterCoupe(){ if(!coupeAstre) return; const { m, g } = coupeAstre; const loc = m.worldToLocal(cam.position.clone()); g.rotation.y = Math.atan2(loc.x, loc.z) + Math.PI / 4; }   // le quart ouvert regarde la caméra
+function blocInterieur(a){ const I = D.interieurs[cleInt(a)]; if(!I) return '';
+  return '<button class="btn" id="int-btn" style="width:100%;margin:6px 0;font-weight:700">' + (coupeAstre && coupeAstre.m.userData.astre === a ? '↩ Refermer' : '🔎 Voir l’intérieur') + '</button><div id="int-liste"></div>'; }
+function listeInterieur(a){ const I = D.interieurs[cleInt(a)], el = $('int-liste'); if(!I || !el) return;
+  el.innerHTML = coupeAstre ? '<b>Du centre vers la surface</b>' + I.couches.map(c => '<div class="couche"><span class="pastille" style="background:rgb(' + c.coul.map(x => Math.round(x * 255)).join(',') + ')"></span><b>' + c.nom + '</b><div class="type">' + c.etat + ' · ' + c.compo + '</div><p>' + c.txt + '</p></div>').join('') +
+    (I.estime ? '<p class="type">⚠️ Intérieur connu surtout par des modèles : proportions approximatives.</p>' : '<p class="type">Proportions des couches respectées (la croûte est un peu grossie pour rester visible).</p>') : ''; }
+function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML = '<b class="nom">' + a.nom + '</b><span class="type">' + a.type + '</span>' + blocInterieur(a) + '<table>' + (a.tab || []).map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('') + '</table><ul>' + (a.faits || []).map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  listeInterieur(a); const b = $('int-btn'); if(b) b.onclick = () => { const m = astres.find(x => x.userData.astre === a); if(coupeAstre && coupeAstre.m === m) fermerInterieur(); else if(m) ouvrirInterieur(m); fiche(a); }; }
+$('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; fermerInterieur(); };
 let suivi = null, vol = null;
-function choisir(m){ fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
+function choisir(m){ if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
   vol = { t0:performance.now(), d:1200, c0:ctl.target.clone(), p0:cam.position.clone(), r }; }
 const raycast = new THREE.Raycaster(), souris = new THREE.Vector2(); let bas = null;
 rendu.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; });
@@ -265,9 +327,10 @@ rendu.setAnimationLoop(() => { const dt = Math.min(0.1, horloge.getDelta()); if(
     if(vol){ const k = Math.min(1, (performance.now() - vol.t0) / vol.d), e = k * k * (3 - 2 * k), dest = p.clone().add(new THREE.Vector3(r * 3.2, r * 3.4, r * 4.4));
       ctl.target.lerpVectors(vol.c0, p, e); cam.position.lerpVectors(vol.p0, dest, e); if(k >= 1) vol = null; }
     else { const delta = p.clone().sub(ctl.target); ctl.target.add(delta); cam.position.add(delta); } }
-  ctl.update(); majZoom(); rendu.render(scene, cam); etiq.render(scene, cam); });
+  ctl.update(); majZoom(); cam.updateMatrixWorld(); orienterCoupe(); uSoleilVue.value.setFromMatrixPosition(soleil.matrixWorld).applyMatrix4(cam.matrixWorldInverse); rendu.render(scene, cam); etiq.render(scene, cam); });
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); });
 const q = new URLSearchParams(location.search); if(q.get('date')){ const t = Date.parse(q.get('date')); if(!isNaN(t)) jours = (t - debut.getTime()) / 864e5; }
 if(q.get('astre') === 'halley'){ $('pause').checked = true; }
 changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); else if(q.get('astre') === 'halley') choisir(cometeM); }
+if(q.get('interieur') === '1' && suivi){ ouvrirInterieur(suivi); fiche(suivi.userData.astre); }   // v14.39 : lien direct vers la vue en coupe
 $('chargement').remove(); window.__pret = true;

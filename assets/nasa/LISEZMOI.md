@@ -16,7 +16,7 @@ Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaq
 | jwst.glb | James Webb Space Telescope (A) |
 | perseverance.glb | Mars 2020 Perseverance Rover |
 | ingenuity.glb | Ingenuity Mars Helicopter |
-| opportunity.glb | Mars Exploration Rover - Opportunity (MER-B) |
+| opportunity.glb | Mars Exploration Rover - Spirit and Opportunity (fichier .blend converti en GLB avec Blender, rover déployé ; v14.38) |
 | saturn-v.glb | Saturn V |
 | navette.glb | Space Shuttle (A) |
 | module-lunaire.glb | Apollo Lunar Module |
@@ -33,3 +33,11 @@ Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaq
 | gemini.glb | Gemini |
 | dawn.glb | Dawn |
 | rosetta.glb | Rosetta |
+
+
+## Cartes des planètes (v14.38, dossier assets/planetes)
+
+- terre.jpg : Natural Earth II (domaine public, naturalearthdata.com), assemblée à partir des tuiles livrées avec CesiumJS (paquet npm @cesium/engine, licence Apache 2.0).
+- mars.jpg, jupiter.jpg, saturne.jpg, neptune.jpg, pluton.jpg : NASA 3D Resources, dossier « Images and Textures ».
+
+La NASA ne soutient ni ne parraine cette application.

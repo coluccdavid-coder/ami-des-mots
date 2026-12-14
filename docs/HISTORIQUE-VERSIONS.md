@@ -5,6 +5,40 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.39 — intérieur des planètes, vrai Perseverance dans l’atelier, lanceurs couchés, étiquettes lisibles
+
+- **Système solaire** : bouton « 🔎 Voir l’intérieur » sur le Soleil, les planètes, la Lune et Pluton : l’astre s’ouvre en coupe (un quart retiré, tourné vers toi), chaque couche est colorée et nommée sur la tranche, et la fiche explique du centre vers la surface l’état, la composition et le rôle de chaque couche (noyau de Mars mesuré par InSight, cœur diffus de Saturne, noyau dilué de Jupiter…). Les intérieurs connus seulement par des modèles sont signalés.
+- **Atelier — rover martien** : le vrai Perseverance publié par la NASA, découpé en pièces (châssis, six roues, suspension, mât, bras, générateur MMRTG, antennes) pour la vue éclatée ; les roues tournent pendant l’animation. Hors ligne, la version simplifiée reste.
+- **Atelier — engins hauts** : bouton « ↔ Coucher à l’horizontale » pour le lanceur, le lanceur réutilisable et la capsule : on les voit en entier, de gauche à droite.
+- **Atelier — noms des pièces** : les étiquettes qui se chevauchaient sont décalées automatiquement.
+
+## Version 14.38 — vraies cartes des planètes, vrai rover Opportunity, 3D plus nette
+
+- **Système solaire** : la Terre utilise une vraie carte (Natural Earth II, domaine public) avec ses vrais continents ; Mars, Jupiter, Saturne, Neptune et Pluton utilisent les cartes publiées par la NASA. Les lumières des villes ne s’allument plus que sur les terres. Hors ligne, la texture calculée reste affichée.
+- **Galerie spatiale** : le rover Opportunity est remplacé par le modèle NASA détaillé (panneaux solaires, mât, bras, roues texturés), rover déployé.
+- **Atelier et atlas** : anticrénelage matériel (MSAA ×4) dans les effets d’image : contours nets, hublots et arêtes sans escaliers.
+
+## Version 14.37 — atlas : bonne réponse visible, étiquettes sur l’organe sorti, coupes pleines
+
+- Après une erreur, la structure demandée brille en vert **et toutes les autres deviennent transparentes** : on la voit même cachée (thymus derrière le sternum, organes profonds). Son nom est rappelé dans le message ; tout redevient normal à la question suivante ou en changeant de mode.
+- **Organe sorti du corps** : la case « Noms des parties et repères » affiche maintenant des étiquettes sur chaque partie, plus des repères détaillés : lobes et sillons du cerveau, lobes des poumons, lobes du foie, parties de l’estomac, os du crâne, bassin, fémur et tibia, œil, pancréas.
+- **Coupes pleines** : la tranche coupée d’un organe montre un tissu plein et légèrement grainé au lieu d’une coquille vide (foie, rate, rein, cerveau aux teintes plus naturelles).
+
+## Version 14.36 — univers plus réaliste et coupes de l’atlas chiffrées
+
+- **Saturne** : anneaux fidèles — anneau C pâle, anneau B brillant, division de Cassini, anneau A et division d’Encke.
+- **Terre** : lumières des villes, visibles seulement sur la face nuit.
+- **Atmosphères** : halo autour de Vénus et de Mars, en plus de la Terre.
+- **Relief** : surfaces de Mercure, des lunes, de Mars, de Pluton et de la Terre en relief.
+- **Atlas du corps humain** : le pourcentage de la coupe (0 à 100 %) s’affiche à côté des barres de coupe du corps et de l’organe sorti.
+
+## Version 14.35 — atelier 3D plus réaliste et animé
+
+- **Matières** générées dans le code : métal brossé (moteurs, trains, titane), tissage carbone en mode « couleurs des matériaux », sculptures des pneus, vitres plus brillantes.
+- **Correction de fond** : les formes de révolution décrites de l’arrière vers l’avant (cellule de l’hélicoptère, fuselage de l’avion à hydrogène, corps des moteurs…) avaient leurs faces tournées vers l’intérieur ; elles sont maintenant correctement éclairées et pleines.
+- **Avion de ligne** : portes et issues au-dessus de l’aile avec joints, antennes, sondes Pitot, feux de navigation (rouge à gauche, vert à droite), feux à éclats, feux anticollision clignotants, phare, écrans du poste allumés.
+- **Animations** : « Approche et atterrissage » (volets, sortie du train, toucher, inverseurs de poussée), « Décollage et vol stationnaire » de l’hélicoptère, « Démarrage du moteur » du turboréacteur (rotation qui accélère, chambre qui s’allume, flux d’air).
+
 ## Version 14.34 — écorchés de trois modèles de plus et quiz de la galerie spatiale
 
 - **Atelier, vue en coupe (écorché)** étendue à l’hélicoptère (plancher, sièges des pilotes et passagers, planche de bord, arbre de transmission arrière), à l’avion à hydrogène (cabine de 4 sièges de front, poste de pilotage) et à la capsule (couchettes d’équipage, planche de bord, réservoirs sphériques du module de service).
