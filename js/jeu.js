@@ -15,6 +15,8 @@
   'use strict';
   // v14.17 : matières reliées à l’atlas anatomique 3D (anatomie-3d.html).
   const ATLAS_3D = new Set(['medecine', 'medecine-clinique', 'infirmier', 'st2s']);
+  const UNIVERS_3D = new Set(['astro', 'astrophysicien', 'nasa', 'aerospatial', 'physique', 'decouvertes']);   // v14.26 : système solaire et univers en 3D
+  const ATELIER_3D = new Set(['prototypiste-aero', 'aerospatial', 'nasa', 'astrophysicien', 'decouvertes']);   // v14.26 : atelier du prototypiste en 3D (avion, moteurs, lanceur)
   // v14.22 : en ST2S, le 🫀 n’apparaît que sur les chapitres du corps humain (BPH, CBPH, PCS liés aux organes), pas sur les chapitres sociaux.
   const ATLAS_CHAP = { st2s:new Set(['st2s-bph-orga', 'st2s-bph-nutrition', 'st2s-bph-cardio', 'st2s-bph-respi', 'st2s-bph-vocab', 'st2s-bph-explo', 'st2s-bph-patho', 'st2s-milieu', 'st2s-immuno', 'st2s-repro', 'st2s-cbph-rein', 'st2s-cbph-nerf', 'st2s-chimie-acidobase', 'st2s-chimie-orga', 'st2s-pcs-securite', 'st2s-pcs-diagnostic', 'st2s-pcs-choix']) };
 
@@ -4160,7 +4162,7 @@
       ['matiere', 'llcer-espagnol', '💃', 'LLCER espagnol (spécialité 1re, Tle)', 'Exils, mémoire, Quichotte, réalisme magique, synthèse et traduction', !!M.trouver('llcer-espagnol')],
       ['matiere', 'llcer-allemand', '🏰', 'LLCER allemand (spécialité 1re, Tle)', 'Contes, mémoire du mur, mythes du Rhin, synthèse et traduction', !!M.trouver('llcer-allemand')],
       ['matiere', 'eps', '🏅', 'EPPCS : sport (spécialité 1re, Tle)', 'Corps humain, santé, biomécanique, olympisme, enjeux du sport', !!M.trouver('eps') && M.trouver('eps').chapitres.some(c => c.id === 'eppcs-sante')],   // v13.91
-      ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé-social, vers infirmier·ère', 'Biologie et physiopathologie, chimie, STSS : le bac techno de la santé', !!M.trouver('st2s')],
+      ['matiere', 'st2s', '🩺', 'ST2S (1re, Tle) : santé et social', 'Biologie, chimie, STSS : vers le paramédical, le social et leurs métiers', !!M.trouver('st2s')],
       ['matiere', 'stmg', '💼', 'STMG (1re, Tle) : management, gestion, droit, économie', 'Organisations, stratégie, valeur ajoutée, contrats, emploi, mercatique : le bac techno de la gestion', !!M.trouver('stmg')],
       ['matiere', 'sti2d', '🔧', 'STI2D (1re, Tle) : industrie, énergie, développement durable', 'Matière, énergie, information, prototypage, AC, EE, ITEC, SIN : le bac techno de l’ingénierie', !!M.trouver('sti2d')],
       ['matiere', 'stl', '🧫', 'STL (1re, Tle) : biologie, biotechnologies, physique-chimie de laboratoire', 'Biomolécules, microbiologie, titrages, immunologie, génie génétique : le bac techno du laboratoire', !!M.trouver('stl')],
@@ -4249,6 +4251,8 @@
       TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
       (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
         (ATLAS_3D.has(id) ? '<button class="moyen" data-a="atlas-3d" data-v="' + id + '">' + TXT('🫀 Atlas anatomique 3D') + '</button>' : '') +   // v14.17
+        (UNIVERS_3D.has(id) ? '<button class="moyen" data-a="univers-3d" data-v="' + id + '">' + TXT('🪐 Système solaire et Univers 3D') + '</button>' : '') +   // v14.26
+        (ATELIER_3D.has(id) ? '<button class="moyen" data-a="atelier-3d" data-v="' + id + '">' + TXT('🛠️ Atelier du prototypiste 3D') + '</button>' : '') +   // v14.26
         (ex ? '<button class="moyen" data-a="matiere-examen" data-v="' + id + '">📝 ' + esc(ex) + (e.notes[id + '-' + e.niveau] != null ? ' (' + String(e.notes[id + '-' + e.niveau]).replace('.', ',') + '/20)' : '') + '</button>' : '') + '</div>' + (lycee ? '' : cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '')) +   // v6.95 : les cartes de la matière côte à côte, dans une seule grille
         '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.nomDom(m, d.d, e.niveau)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' +
           d.l.map(c => { const btn = '<button class="chap" data-a="matiere-chap" data-v="' + id + '|' + c.id + '"><span>' + esc(M.nomChap(m, c, e.niveau)) + (base.ui !== 'fr' && !M.traduit(m, c) ? ' <small class="pas-traduit" title="' + esc(progTx('pasTraduit')) + '">🇫🇷</small>' : '') + '</span><em>' + (etoiles(c.id) || '▶ ' + nbSerie(c, e.niveau)) + (c.gen ? ' <span class="infini" title="∞" aria-label="∞">♾️</span>' : '') + '</em></button>';
@@ -4756,6 +4760,8 @@
       case 'maths-ton-matiere': { const [id, k] = String(v).split('|'); if(TONS_PROF.some(x => x[0] === k)){ etatMaths().ton = k; garder(); } return matiereAccueil(id); }
       case 'lecon-chap': return matieresAccueil();   // v6.54 : réponse normale dans js/mod-lecon.js (repli si le module manque)
       case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch, etatMatieres().niveau)) : matieresAccueil(); }
+      case 'univers-3d': location.href = 'univers-3d.html'; return;   // v14.26
+      case 'atelier-3d': location.href = 'atelier-aero-3d.html' + (v === 'prototypiste-aero' ? '' : '?m=lanceur'); return;   // v14.26
       case 'atlas-3d': { const [m3, c3] = String(v || '').split('|'); location.href = 'anatomie-3d.html?' + (c3 ? 'chap=' + encodeURIComponent(c3) : 'm=' + encodeURIComponent(m3)); return; }   // v14.17 : atlas anatomique 3D (Médecine, Infirmier)
       case 'matiere-melange': { const m = window.MATIERES && MATIERES.trouver(v); return m ? matiereSerie(v, 'melange', SERIE_N, m.ic + ' ' + MATIERES.nom(m) + ' · ' + etatMatieres().niveau) : matieresAccueil(); }
       case 'matiere-examen': { const m = window.MATIERES && MATIERES.trouver(v), e = etatMatieres(), t = m && m.examens && m.examens[e.niveau]; if(!t) return matiereAccueil(v);

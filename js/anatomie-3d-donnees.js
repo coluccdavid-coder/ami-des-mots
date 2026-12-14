@@ -2314,6 +2314,22 @@ window.ANATOMIE = {
 },
 {
 "m": "Médecine clinique",
+"id": "pointe-recherche-2026",
+"nom": "Médecine, recherches en cours : xénogreffes, dons d’organes, interfaces cerveau-machine, cœur artificiel, médecine spatiale",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
 "id": "pointe-myelome",
 "nom": "Le myélome multiple : de la MGUS aux CAR-T",
 "sys": [
@@ -3197,6 +3213,38 @@ window.ANATOMIE = {
 "m": "Infirmier",
 "id": "inf-pointe-loi-2025",
 "nom": "Le nouveau métier : loi de 2025, consultation, pratique avancée",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "infirmier"
+},
+{
+"m": "Infirmier",
+"id": "inf-grandes-figures",
+"nom": "Les grandes figures des soins infirmiers : Nightingale, Seacole, Henderson, Chaptal, Orem, Peplau, Watson, Saunders",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "infirmier"
+},
+{
+"m": "Infirmier",
+"id": "inf-profession-2026",
+"nom": "La profession infirmière depuis la réforme : loi de 2025, décret de décembre 2025, consultation, diagnostic, prescription",
 "sys": [
 "skeletal",
 "cardiovascular",

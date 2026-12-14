@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1RkuOKYlCLaXova92cwjAggvNsoscp/c4ZI4DMO7ziw='; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="img/icone.svg">
+<title>Ami des mots — Atelier du prototypiste en 3D</title>
+<!-- v14.26 et v14.27 : atelier du prototypiste en 3D (avion de ligne, turboréacteur en coupe, Open Fan, lanceur, hélicoptère, avion à hydrogène), modèles génériques construits en code. Code : js/atelier-aero-3d.js ; données : js/atelier-aero-3d-donnees.js. -->
+<style>
+:root{--fond:#10141c;--bord:#2f3a56;--texte:#eef1fb;--doux:#a9b2cf;--accent:#5ec2ff}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+#panneau{position:fixed;top:12px;left:12px;width:330px;max-height:calc(100% - 24px);overflow:auto;background:rgba(16,21,36,.93);backdrop-filter:blur(6px);border:1px solid var(--bord);border-radius:14px;padding:14px;z-index:3}
+h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.btn,.grille2 button{background:#1d2542;color:var(--texte);border:1px solid var(--bord);border-radius:9px;padding:7px 6px;cursor:pointer;font:inherit;font-size:13px}
+.btn.actif,.grille2 button.actif{background:var(--accent);color:#04263a;border-color:var(--accent);font-weight:700}
+.btn:hover,.grille2 button:hover{filter:brightness(1.15)}
+.pieces{display:flex;flex-wrap:wrap;gap:4px}.pieces .btn{padding:5px 8px;font-size:12.5px}
+label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;font-size:14px}
+input[type=range]{width:100%}
+.note{font-size:12.5px;color:var(--doux)}.note ul{margin:4px 0 0 16px;padding:0}.note li{margin:3px 0}
+.leg{display:flex;align-items:center;gap:6px;font-size:12.5px;margin:2px 0}.leg span,.pastille{display:inline-block;width:12px;height:12px;border-radius:3px;border:1px solid #fff4;margin-right:4px;vertical-align:-1px}
+#info{position:fixed;right:12px;bottom:12px;width:390px;max-width:calc(100% - 24px);max-height:66%;overflow:auto;background:rgba(16,21,36,.96);border:1px solid var(--bord);border-radius:14px;padding:14px;display:none;z-index:3}
+#info b.nom{font-size:19px;display:block}#info .type{color:var(--doux);font-size:13px}
+#info table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px}#info td{padding:4px;border-bottom:1px solid #26304d;vertical-align:top}#info td:first-child{color:var(--doux);width:34%}
+#survol{position:fixed;display:none;z-index:4;pointer-events:none;background:rgba(8,12,22,.85);border:1px solid var(--bord);border-radius:7px;padding:3px 8px;font-size:13px}
+#fermer{float:right;background:none;border:none;color:var(--doux);font-size:20px;cursor:pointer}
+.etiq{color:#fff;font-size:11.5px;padding:2px 6px;border-radius:6px;background:rgba(8,12,22,.6);white-space:nowrap;pointer-events:auto;cursor:pointer;user-select:none}
+#chargement{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fond);z-index:10}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:40vh;top:auto;bottom:12px}#info{bottom:auto;top:12px;max-height:44vh}#panneau.replie>*:not(.toujours){display:none}.etiq{font-size:10px}}
+#plier{display:none}@media (max-width:700px){#plier{display:inline-block}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script src="js/atelier-aero-3d-donnees.js"></script>
+<script type="module" src="js/atelier-aero-3d.js"></script>
+</head><body>
+<div id="chargement">Préparation de l’atelier en 3D…</div>
+<div id="scene"></div>
+<div id="panneau">
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <button class="btn" id="plier">▾ Options</button></div>
+  <h1 class="toujours">🛠️ Atelier du prototypiste en 3D</h1>
+  <h2>Modèle</h2>
+  <div class="grille2" id="modeles">
+    <button data-m="avion">✈️ Avion de ligne</button>
+    <button data-m="turbofan">🌀 Turboréacteur</button>
+    <button data-m="openfan">🔆 Open Fan</button>
+    <button data-m="lanceur">🚀 Lanceur spatial</button>
+    <button data-m="helico">🚁 Hélicoptère</button>
+    <button data-m="hydrogene">💧 Avion à hydrogène</button>
+  </div>
+  <p class="note" id="intro"></p>
+  <h2>Vue éclatée <span id="ecl-txt">0 %</span></h2>
+  <input type="range" id="eclate" min="0" max="100" value="0" aria-label="Vue éclatée">
+  <h2>Affichage</h2>
+  <label class="opt"><input type="checkbox" id="noms"> Noms des pièces (sinon : survole une pièce)</label>
+  <label class="opt"><input type="checkbox" id="mats"> Couleurs des matériaux</label>
+  <div id="legende"></div>
+  <label class="opt"><input type="checkbox" id="rot" checked> Pièces tournantes en mouvement</label>
+  <div id="bloc-flux"><label class="opt"><input type="checkbox" id="flux" checked> Flux d’air</label></div>
+  <h2>Pièces</h2>
+  <div class="pieces" id="pieces"></div>
+  <h2>Comprendre</h2>
+  <div id="faits" class="note"></div>
+  <p class="note">Modèles génériques construits pour apprendre : ce ne sont pas des plans réels.</p>
+</div>
+<div id="survol"></div>
+<div id="info"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
+</body></html>
