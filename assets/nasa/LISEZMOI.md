@@ -12,6 +12,7 @@ Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaq
 | Fichier | Modèle d’origine |
 |---|---|
 | iss.glb | International Space Station (ISS) (B) |
+| iss-pieces.glb | International Space Station (ISS) (B), découpé en six pièces (modules, laboratoires, poutre, ailes solaires, radiateurs, vaisseau amarré) et compressé (meshopt, WebP) pour l’atelier ; v14.45 |
 | hubble.glb | Hubble Space Telescope (A) |
 | jwst.glb | James Webb Space Telescope (A) |
 | perseverance.glb | Mars 2020 Perseverance Rover |

@@ -9,6 +9,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
+import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative, occlusion à mi-définition
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
@@ -152,7 +153,7 @@ const cam=new THREE.PerspectiveCamera(30,innerWidth/innerHeight,0.01,30);
 const ctl=new OrbitControls(cam, rendu.domElement); ctl.enableDamping=true; ctl.dampingFactor=0.08; ctl.minDistance=0.15; ctl.maxDistance=7;
 const composeur=new EffectComposer(rendu, new THREE.WebGLRenderTarget(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio(), {type:THREE.HalfFloatType, samples:4}));   // v14.38 : MSAA ×4, contours nets
 composeur.addPass(new RenderPass(scene,cam));
-const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; composeur.addPass(ao);
+const ao=new GTAOPass(scene,cam,innerWidth,innerHeight); ao.updateGtaoMaterial({radius:0.06, distanceExponent:1.5, thickness:1, scale:1}); ao.blendIntensity=0.9; aoDemiDefinition(ao); composeur.addPass(ao);
 composeur.addPass(new SMAAPass(innerWidth*rendu.getPixelRatio(), innerHeight*rendu.getPixelRatio()));   // anticrénelage après les effets
 composeur.addPass(new OutputPass());
 // v14.24 : étalonnage cinéma — léger contraste, couleurs plus riches, vignettage doux (l’alpha est conservé)
@@ -174,7 +175,9 @@ document.getElementById('capture').onclick=()=>{ const W=3840, H=2160, r0=rendu.
   if(hq) composeur.render(); else rendu.render(scene,cam);
   rendu.domElement.toBlob(b=>{ if(!b) return; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='atlas-anatomique-4k.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }, 'image/png');
   scene.background=null; cam.aspect=a0; cam.updateProjectionMatrix(); if(!document.getElementById('ultra').checked) ombres(2048); rendu.setPixelRatio(r0); composeur.setPixelRatio(r0); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); };
-function ratio(){ return document.getElementById('ultra').checked ? Math.min(3, Math.max(devicePixelRatio, 3840/innerWidth)) : (hq ? Math.min(devicePixelRatio,2) : Math.min(devicePixelRatio,1.5)); }
+function ratio(){ return document.getElementById('ultra').checked ? Math.min(3, Math.max(devicePixelRatio, 3840/innerWidth)) : Math.min(autoR, hq ? Math.min(devicePixelRatio,2) : Math.min(devicePixelRatio,1.5)); }
+// v14.46 : qualité adaptative — si l’appareil peine, la définition baisse d’un cran ; au plus bas, l’occlusion ambiante s’éteint (sauf « ultra » et capture 4K)
+let autoR=Infinity; const qa=qualiteAuto({ max:rendu.getPixelRatio(), min:matchMedia('(max-width:700px)').matches?0.75:1, lire:()=>rendu.getPixelRatio(), ecrire:r=>{ autoR=r; majRatio(); }, actif:()=>!document.getElementById('ultra').checked, surBas:()=>{ ao.enabled=false; } });
 function majRatio(){ const r=ratio(); rendu.setPixelRatio(r); composeur.setPixelRatio(r); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); }
 addEventListener('resize',()=>{ cam.aspect=innerWidth/innerHeight; cam.updateProjectionMatrix(); majRatio(); etiquettes.setSize(innerWidth,innerHeight); });
 
@@ -237,6 +240,23 @@ function surPeau(pt, dir){ const d=dir.clone().normalize(); rayP.set(pt.clone().
 const AV=new THREE.Vector3(0,0,1), AR=new THREE.Vector3(0,0,-1);
 const lat=(cote)=>new THREE.Vector3(cote==='left'?gaucheX:-gaucheX,0,0);
 
+// v14.46 : vraie veine superficielle du pli du coude — on cherche, dans le maillage des veines du membre supérieur, le point le plus
+// en avant (sous la peau) au niveau du pli, puis la direction locale de la veine (axe principal des points voisins, orienté vers l’épaule)
+const veineCoude={};
+function pointVeineCoude(c){ if(veineCoude[c]) return veineCoude[c];
+  const coude=bout('humerus-'+c,false).add(new THREE.Vector3(0,-0.015,0)), poignet=bout('radius-'+c,false), axe=coude.clone().sub(poignet).normalize(), o=parNom['veins-of-'+c+'-upper-limb'];
+  let res={p:coude, d:axe, trouve:false};
+  if(o){ o.updateMatrixWorld(true); const P=o.geometry.attributes.position, v=new THREE.Vector3(), pts=[];
+    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld); if(v.distanceTo(coude)<0.06) pts.push(v.clone()); }
+    let best=null, sc=-1e9; for(const p of pts){ const d=p.clone().sub(coude), x=d.dot(axe), r=d.clone().sub(axe.clone().multiplyScalar(x)).sub(AV.clone().multiplyScalar(d.dot(AV))).length(), k=d.dot(AV)-0.8*Math.abs(x)-0.5*r; if(k>sc){ sc=k; best=p; } }
+    if(best){ const vois=pts.filter(p=>p.distanceTo(best)<0.018 && p.clone().sub(best).dot(AV)>-0.006);
+      if(vois.length>=6){ const m=new THREE.Vector3(); vois.forEach(p=>m.add(p)); m.divideScalar(vois.length);
+        let d=axe.clone(); for(let it=0;it<12;it++){ const n=new THREE.Vector3(); for(const p of vois){ const q=p.clone().sub(m); n.add(q.multiplyScalar(q.dot(d))); } if(n.lengthSq()<1e-12) break; d=n.normalize(); }
+        if(d.dot(axe)<0) d.negate(); if(Math.abs(d.dot(axe))<0.35) d=axe.clone();   // veine trop transversale : on garde l’axe du bras
+        const coeur=new THREE.Vector3(); let nb=0; for(const p of pts) if(p.clone().sub(best).sub(d.clone().multiplyScalar(p.clone().sub(best).dot(d))).length()<0.006 && Math.abs(p.clone().sub(best).dot(d))<0.004){ coeur.add(p); nb++; }   // centre du tube de la veine
+        res={p:nb>=4 ? coeur.divideScalar(nb) : best, d, trouve:true}; } } }
+  return veineCoude[c]=res; }
+
 // ---------- repères cliniques ----------
 function R(cote){ return cote==='left'?'gauche':'droit'; }
 function calculRepères(){
@@ -244,7 +264,7 @@ function calculRepères(){
   for(const c of ['left','right']){
     const hum=bout('humerus-'+c,false), rad0=bout('radius-'+c,false), radM=aHauteur('radius-'+c,0.5), ulnM=aHauteur('ulna-'+c,0.5), main=centre('bones-of-'+c+'-hand');
     const coude=hum.clone().add(new THREE.Vector3(0,-0.015,0));
-    L.perfuser.push({pos:surPeau(coude,AV), nom:'Veine médiane du coude ('+R(c)+')', coul:'#4f8cff', cle:'mediane'});
+    L.perfuser.push({pos:surPeau(pointVeineCoude(c).p,AV), nom:'Veine médiane du coude ('+R(c)+')', coul:'#4f8cff', cle:'mediane'});
     L.perfuser.push({pos:surPeau(radM.clone().add(lat(c).multiplyScalar(0.008)), AV.clone().add(lat(c).multiplyScalar(0.6))), nom:'Veine céphalique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'cephalique'});
     L.perfuser.push({pos:surPeau(ulnM, AV.clone().add(lat(c).multiplyScalar(-0.6))), nom:'Veine basilique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'basilique'});
     L.perfuser.push({pos:surPeau(main, AR), nom:'Veines du dos de la main ('+R(c)+')', coul:'#4f8cff', cle:'main'});
@@ -473,8 +493,9 @@ function geste(g){ arreterGeste(); document.querySelectorAll('#bloc-gestes .btn'
   meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; });
   let cible, dirAxe, angle, profondeur, coul, camDir;
   if(g==='catheter'){ montrer(['integumentary','skeletal','cardiovascular','muscular']); peau(0.35); transparent('muscular',0.25); transparent('skeletal',0.6);
-    const c='left', coude=bout('humerus-'+c,false).add(new THREE.Vector3(0,-0.015,0)), s=surPeauN(coude, AV);
-    cible=s; const poignet=bout('radius-'+c,false); dirAxe=coude.clone().sub(poignet).normalize(); angle=THREE.MathUtils.degToRad(25); profondeur=0.006; coul=0xf28cc0; camDir=new THREE.Vector3(G()*0.9,0.25,0.6); }
+    const c='left', V=pointVeineCoude(c), s=surPeauN(V.p, AV);   // v14.46 : ponction au-dessus de la vraie veine, aiguille dans l’axe de la veine
+    cible=s; dirAxe=V.d.clone(); angle=THREE.MathUtils.degToRad(25);
+    profondeur=s ? Math.min(0.016, Math.max(0.004, s.p.distanceTo(V.p)/Math.sin(angle))) : 0.006; coul=0xf28cc0; camDir=new THREE.Vector3(G()*0.9,0.25,0.6); }
   else { montrer(['integumentary','skeletal','muscular']); peau(0.25);
     if(g==='im'){ const c='left'; cible=surPeauN(aHauteur('deltoid-'+c,0.62), lat(c).add(new THREE.Vector3(0,0,0.15))); camDir=new THREE.Vector3(G()*1,0.2,0.45); }
     else { const c='left'; cible=surPeauN(aHauteur('femur-'+c,0.5), lat(c).add(new THREE.Vector3(0,0,0.25))); camDir=new THREE.Vector3(G()*1,0.15,0.5); }
@@ -487,8 +508,9 @@ function geste(g){ arreterGeste(); document.querySelectorAll('#bloc-gestes .btn'
   const depart=cible.p.clone().sub(dirAig.clone().multiplyScalar(0.03)), fin=cible.p.clone().add(dirAig.clone().multiplyScalar(profondeur));
   gesteAnim={t0:performance.now(), depart, fin, a};
   const d=document.createElement('div'); d.className='repere'; d.style.color='#ffd166'; d.innerHTML=`<span class="pt"></span><span class="lb">${TXT_GESTES[g].etiquette}</span>`; const lab=new CSS2DObject(d); lab.position.copy(cible.p); scene.add(lab); objGeste.push(lab);
+  if(g==='catheter'){ const perp=n.clone().cross(dirAxe).normalize(); if(perp.dot(AV)<0) perp.negate(); camDir=AV.clone().add(perp.multiplyScalar(0.12)).add(new THREE.Vector3(0,0.05,0)); }   // dans l’axe de projection du point sur la peau : le repère tombe pile sur la veine   // v14.46 : vue de face sur le pli du coude, légèrement de biais pour voir l’angle de l’aiguille
   if(g!=='catheter'){ const perp=n.clone().cross(new THREE.Vector3(0,1,0)); if(perp.z<0) perp.negate(); camDir=perp.normalize().multiplyScalar(0.9).add(n.clone().multiplyScalar(0.45)).add(new THREE.Vector3(0,0.15,0)); }
-  allerA(cible.p, cible.p.clone().add(camDir.normalize().multiplyScalar(g==='catheter'?0.42:0.3)));
+  allerA(cible.p, cible.p.clone().add(camDir.normalize().multiplyScalar(g==='catheter'?0.3:0.3)));
   const T=TXT_GESTES[g]; info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Geste de soin (animation pédagogique)</span><b class="nom">${T.nom}</b><ul>${T.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T.note}</p>`; }
 document.querySelectorAll('#bloc-gestes .btn').forEach(b=>b.onclick=()=>geste(b.dataset.g));
 
@@ -581,7 +603,7 @@ document.getElementById('quiz-suiv').onclick=question;
 { const q=new URLSearchParams(location.search), chap=q.get('chap'), mid=q.get('m');
   let i=chap ? CHAPITRES.findIndex(c=>c.id===chap) : -1; if(i<0 && mid){ i=CHAPITRES.findIndex(c=>c.mid===mid && c.focus.length); if(i<0) i=CHAPITRES.findIndex(c=>c.mid===mid); }
   if(i>=0){ document.getElementById('chap').value=String(i); placer(0.3); anim=null; choisirMode('chapitres'); }
-  else { choisirMode('explorer'); placer(0.3); anim=null; } }
+  else { const md=q.get('mode'); if(md && md!=='explorer' && document.querySelector('.onglets button[data-mode="'+md+'"]')){ placer(0.3); anim=null; choisirMode(md); } else { choisirMode('explorer'); placer(0.3); anim=null; } } }   // v14.46 : ?mode=gestes (liens directs)
 const horloge=new THREE.Clock();
 // ---------- zoom 0 à 100 % ----------
 const zVal=document.getElementById('zoom-val'), zPct=document.getElementById('zoom-pct'); let zTouche=false;
@@ -597,7 +619,7 @@ let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0,
 addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.preventDefault(); e.stopImmediatePropagation();
   const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, pas = Math.max(-4, Math.min(4, d * 0.04));
   zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false });
-let tPrec=0; rendu.setAnimationLoop(()=>{ const t=horloge.getElapsedTime(), dt=Math.min(0.1,t-tPrec); tPrec=t; U.uTemps.value=t; U.uFluxT.value+=dt*6*(V.on?V.bpm/72*(document.getElementById('viv-lent').checked?0.3:1):1); majZoom(); if(V.on) vivantPas(dt);
+let tPrec=0; rendu.setAnimationLoop(()=>{ qa.tic(); const t=horloge.getElapsedTime(), dt=Math.min(0.1,t-tPrec); tPrec=t; U.uTemps.value=t; U.uFluxT.value+=dt*6*(V.on?V.bpm/72*(document.getElementById('viv-lent').checked?0.3:1):1); majZoom(); if(V.on) vivantPas(dt);
   if(anim){ const k=Math.min(1,(performance.now()-anim.t0)/anim.d), e=k<0.5?2*k*k:1-Math.pow(-2*k+2,2)/2; ctl.target.lerpVectors(anim.c0,anim.c1,e); cam.position.lerpVectors(anim.p0,anim.p1,e); if(k>=1) anim=null; }
   if(bat){ const ph=(t*1.2)%1, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.06:(ph<0.35?Math.sin((ph-0.15)/0.2*Math.PI)*0.03:0); coeur.scale.setScalar(coeurBase.x*(1+k)); }
   if(gesteAnim){ const k=((performance.now()-gesteAnim.t0)/2600)%2.2, e=Math.min(1,k), ee=e<0.5?2*e*e:1-Math.pow(-2*e+2,2)/2; gesteAnim.a.position.lerpVectors(gesteAnim.depart, gesteAnim.fin, ee); }

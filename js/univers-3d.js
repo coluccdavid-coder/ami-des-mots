@@ -3,6 +3,7 @@
 // univers observable (toile cosmique). Clic sur un astre : vol de caméra et fiche.
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 const D = window.UNIVERS3D;
 
@@ -320,7 +321,9 @@ function placer(){ planetes.forEach(pl => { const a = pl.phase + jours * 2 * Mat
   orbites.children.forEach(o => o.scale.setScalar(distance(o.userData.a)));
   lunes.forEach(x => x.piv.rotation.y = jours * 2 * Math.PI / x.l.rev);
   placerCeintures(); placerComete(debut.getTime() + jours * 864e5); }
-rendu.setAnimationLoop(() => { const dt = Math.min(0.1, horloge.getDelta()); if(!$('pause').checked) jours += dt * vitesse(); soleilMat.uniforms.t.value += dt;
+// v14.46 : qualité adaptative — si l’appareil peine, la définition de rendu baisse d’un cran, puis remonte quand tout redevient fluide
+const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
+rendu.setAnimationLoop(() => { qa.tic(); const dt = Math.min(0.1, horloge.getDelta()); if(!$('pause').checked) jours += dt * vitesse(); soleilMat.uniforms.t.value += dt;
   if(niveau === 'solaire'){ placer(); const dt2 = new Date(debut.getTime() + jours * 864e5); $('date').textContent = '📅 ' + dt2.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
   else { $('date').textContent = { voisinage:'Échelle : années-lumière', galaxie:'Échelle : milliers d’années-lumière', groupe:'Échelle : millions d’années-lumière', univers:'Échelle : milliards d’années-lumière' }[niveau]; GAL.rotation.y += dt * 0.01; if(GAL.userData.disque) GAL.userData.disque.rotation.z += dt * 0.6; GRP.children[0].rotation.y += dt * 0.02; }
   if(suivi){ const p = suivi.getWorldPosition(new THREE.Vector3()), r = vol ? vol.r : 1;

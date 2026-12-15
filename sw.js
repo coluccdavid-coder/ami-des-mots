@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-25cb603a09';
+const CACHE = 'amidesmots-8e7c79c1df';
 const FICHIERS = [
  "./",
  "index.html",
@@ -891,6 +891,7 @@ const FICHIERS = [
  "atelier-aero-3d.html",
  "js/atelier-aero-3d.js",
  "js/atelier-aero-3d-donnees.js",
+ "js/perf-3d.js",
  "galerie-nasa-3d.html",
  "js/galerie-nasa-3d.js",
  "js/galerie-nasa-3d-donnees.js",
@@ -1336,7 +1337,7 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 31 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 37 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
@@ -1426,6 +1427,7 @@ const LOURDS = [
  "assets/nasa/hubble.glb",
  "assets/nasa/ingenuity.glb",
  "assets/nasa/insight.glb",
+ "assets/nasa/iss-pieces.glb",
  "assets/nasa/iss.glb",
  "assets/nasa/juno.glb",
  "assets/nasa/jwst.glb",
@@ -1441,7 +1443,74 @@ const LOURDS = [
  "assets/nasa/saturn-v.glb",
  "assets/nasa/skylab.glb",
  "assets/nasa/viking.glb",
- "assets/nasa/voyager.glb"
+ "assets/nasa/voyager.glb",
+ "assets/vinish/air-ambulance.glb",
+ "assets/vinish/airliner.glb",
+ "assets/vinish/biplane.glb",
+ "assets/vinish/coaxial-helicopter.glb",
+ "assets/vinish/executive-helicopter.glb",
+ "assets/vinish/firefighting-helicopter.glb",
+ "assets/vinish/helicopter-leger.glb",
+ "assets/vinish/hot-air-balloon.glb",
+ "assets/vinish/light-plane.glb",
+ "assets/vinish/news-helicopter.glb",
+ "assets/vinish/police-helicopter.glb",
+ "assets/vinish/quadcopter-drone.glb",
+ "assets/vinish/sea-rescue-helicopter.glb",
+ "assets/vinish/sky-crane-helicopter.glb",
+ "assets/vinish/tandem-rotor-helicopter.glb",
+ "assets/vinish/training-helicopter.glb",
+ "assets/vinish/utility-helicopter.glb",
+ "assets/spaceradar/aehf.glb",
+ "assets/spaceradar/ajisai.glb",
+ "assets/spaceradar/alos-2.glb",
+ "assets/spaceradar/alos-4.glb",
+ "assets/spaceradar/amazonia-1.glb",
+ "assets/spaceradar/ao-7.glb",
+ "assets/spaceradar/astrosat.glb",
+ "assets/spaceradar/beidou-3-igso.glb",
+ "assets/spaceradar/beidou-3-meo.glb",
+ "assets/spaceradar/bepicolombo-mio.glb",
+ "assets/spaceradar/bepicolombo-mpo.glb",
+ "assets/spaceradar/biomass.glb",
+ "assets/spaceradar/blacksky-gen2.glb",
+ "assets/spaceradar/blok-dm.glb",
+ "assets/spaceradar/breezem-core.glb",
+ "assets/spaceradar/bus-a2100ax.glb",
+ "assets/spaceradar/bus-boeing-702.glb",
+ "assets/spaceradar/bus-boeing-702sp.glb",
+ "assets/spaceradar/bus-dfh-4.glb",
+ "assets/spaceradar/bus-eurostar-e3000.glb",
+ "assets/spaceradar/bus-geostar-2.glb",
+ "assets/spaceradar/bus-i-2k.glb",
+ "assets/spaceradar/bus-i-3k.glb",
+ "assets/spaceradar/bus-spacebus-4000b.glb",
+ "assets/spaceradar/capella-acadia.glb",
+ "assets/spaceradar/cartosat-2.glb",
+ "assets/spaceradar/cbers-4.glb",
+ "assets/spaceradar/cbers-4a.glb",
+ "assets/spaceradar/cheops.glb",
+ "assets/spaceradar/cosmo-skymed.glb",
+ "assets/spaceradar/cryosat-2.glb",
+ "assets/spaceradar/cses.glb",
+ "assets/spaceradar/csg.glb",
+ "assets/spaceradar/cubesat-12u-wings.glb",
+ "assets/spaceradar/cubesat-12u.glb",
+ "assets/spaceradar/cubesat-1u.glb",
+ "assets/spaceradar/cubesat-2u.glb",
+ "assets/spaceradar/cubesat-3u-wings.glb",
+ "assets/spaceradar/cubesat-3u.glb",
+ "assets/spaceradar/cubesat-6u.glb",
+ "assets/spaceradar/cz2c-stage2.glb",
+ "assets/spaceradar/cz2d-stage2.glb",
+ "assets/spaceradar/cz4-stage3.glb",
+ "assets/spaceradar/fregat.glb",
+ "assets/spaceradar/hubble-sts31.glb",
+ "assets/spaceradar/hubble.glb",
+ "assets/spaceradar/mars-2020-cruise.glb",
+ "assets/spaceradar/solar-orbiter.glb",
+ "assets/spaceradar/tsyklon3-stage3.glb",
+ "assets/spaceradar/zenit2-stage2.glb"
 ];
 // v10.9 : cache:'reload' — les fichiers de la nouvelle version sont pris sur le serveur, jamais dans le cache HTTP du navigateur
 // (sinon, sur un hébergement qui garde les fichiers quelques minutes, d'anciens fichiers pouvaient entrer dans la nouvelle version).

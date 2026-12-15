@@ -5,6 +5,37 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.48 — galerie 3D : 50 satellites, sondes, plateformes et étages (Space Radar)
+
+- Galerie 3D : 50 modèles de Space Radar (spaceradar.ai), reconstitués à partir de dimensions publiées et offerts sous licence MIT ou CC BY 4.0 au choix ; Ami des mots retient CC BY 4.0. Trois nouvelles familles : satellites autour de la Terre (ALOS-2 et 4, Amazonia-1, Biomass, BlackSky, Capella, Cartosat-2, CBERS-4 et 4A, COSMO-SkyMed et sa seconde génération, CryoSat-2, Zhangheng-1, BeiDou-3, AEHF, AMSAT-OSCAR 7, Ajisai), plateformes de satellites et CubeSats (Boeing 702 et 702SP, A2100, Eurostar E3000, Spacebus 4000, DFH-4, GEOStar-2, I-2K, I-3K, CubeSats 1U à 12U), étages supérieurs (Fregat, Briz-M, Bloc DM, Longue Marche 2C, 2D et 4, Tsyklon-3, Zenit-2). Télescopes et sondes ajoutés aux familles existantes : CHEOPS, AstroSat, Hubble après 2009 et au largage de 1990, BepiColombo (MPO et Mio), Solar Orbiter, Mars 2020 en croisière.
+- Fiche en français pour chacun, crédit « Space Radar (spaceradar.ai), CC BY 4.0 » propre à chaque modèle, liste des crédits dans `assets/spaceradar/LISEZMOI.md`. Un fichier sans ligne dans le registre de crédits de Space Radar (bepicolombo-mio1) n’est pas repris.
+- Correction d’un défaut de la v14.47 : un commentaire avait avalé la ligne qui bascule le fond ; les engins spatiaux s’affichaient en studio au lieu du fond étoilé. Un test vérifie désormais qu’aucun commentaire récent n’avale de code.
+- Test v14.48.
+
+## Version 14.47 — galerie 3D : hélicoptères et avions réels (vinish.dev), studio sombre
+
+- Galerie 3D (ex-« galerie spatiale ») : 17 modèles de vinish.dev sous licence CC BY 4.0 — 12 hélicoptères (école, reportage, police, sanitaire, rotors en tandem, transport, rotors coaxiaux, grue, sauvetage en mer, bombardier d’eau, affaires, léger) et 5 aéronefs (avion de ligne, avion léger, biplan, drone, montgolfière). Fiche en français pour chacun, crédit « vinish.dev, CC BY 4.0 » propre à chaque modèle (sans mention de la NASA), fichiers compressés et listés dans `assets/vinish/LISEZMOI.md`. Les modèles armés du pack (hélicoptère d’attaque, avion de chasse) ne sont pas repris.
+- Les rotors, hélices et soufflantes de ces modèles tournent.
+- Le studio de la galerie passe en sombre ; les engins spatiaux restent sur fond étoilé par défaut.
+- Test v14.47 ; les tests v14.32 et v14.33 comptent désormais seulement les modèles NASA, le test v14.31 accepte le fond sombre par défaut (v14.46).
+
+## Version 14.46 — 3D plus rapide, hélicoptère redessiné, fond sombre, cathéter sur la veine
+
+- Vitesse : nouveau module `js/perf-3d.js`, utilisé par l’atlas, l’univers, l’atelier et la galerie NASA. Si l’appareil n’arrive plus à suivre (moins d’environ 33 images par seconde pendant 2 secondes), la définition de rendu baisse d’un cran ; au plus bas, l’occlusion ambiante est coupée. Si tout redevient fluide, la définition remonte, sans dépasser le dernier niveau trop lent. `?perf=0` désactive l’adaptation.
+- Vitesse : l’occlusion ambiante de l’atlas et de l’atelier est calculée à mi-définition (quatre fois moins de pixels) ; dans l’atelier, l’ombre portée est recalculée une image sur deux (une sur quatre si l’appareil peine).
+- Atelier, hélicoptère : silhouette refaite (type H160) avec une cellule lissée par sections, nez plongeant et grande verrière, vitres de cabine, joints de portes, bande de livrée, capots moteurs jumeaux avec entrées d’air et tuyères, dérive à Fenestron au contour arrondi, stabilisateur biplan, train tricycle court et tête de rotor carénée. Mêmes pièces, fiches et animation qu’avant.
+- Atelier et galerie NASA : fond sombre par défaut ; le « studio clair » reste disponible et le choix est mémorisé.
+- Correction (déjà présente en v14.45 avec le studio clair) : un rectangle sombre apparaissait sous les modèles de l’atelier quand l’occlusion ambiante était active ; le fond en dégradé est désormais retiré pendant cette passe.
+- Atlas, geste « cathéter au pli du coude » : le point de ponction est pris sur la vraie veine superficielle du modèle 3D, l’aiguille suit l’axe de la veine et la caméra se place face au pli du coude. Lien direct : `anatomie-3d.html?mode=gestes`.
+- Test v14.46.
+
+## Version 14.45 — la vraie Station spatiale internationale dans l’atelier
+
+- Atelier du prototypiste, modèle « Station spatiale » : le modèle 3D de l’ISS publié par la NASA (NASA 3D Resources) remplace la station simplifiée, découpé en six pièces (modules habitables, laboratoires, poutre principale, ailes solaires, radiateurs, vaisseau amarré) pour la vue éclatée et les fiches. Le bras robotique de l’atelier est conservé.
+- Fichier `assets/nasa/iss-pieces.glb` (environ 400 Ko, compressé meshopt + WebP). Sans connexion, la version simplifiée reste affichée.
+- Crédit NASA et mention « la NASA ne soutient ni ne parraine cette application » dans la présentation du modèle.
+- Test v14.45.
+
 ## Version 14.44 — site avec ou sans « www » : le serveur répond à nouveau
 
 - **Panne corrigée** : ouvert sur https://www.ami-des-mots.fr, le jeu appelait le serveur sur https://ami-des-mots.fr ; le navigateur bloquait ces appels (CORS, erreur 403) : plus de compteur de visites, de programmes, d’abonnement ni d’IA. Le jeu appelle désormais le serveur sur l’adresse exacte de la page, et le serveur accepte l’adresse avec ou sans « www ».
