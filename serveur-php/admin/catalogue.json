@@ -12109,6 +12109,30 @@
     ]
    ],
    [
+    "ing-grands",
+    "Grands ingénieurs et grandes réalisations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-ethique",
+    "Ingénieur, éthique et environnement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-projet",
+    "Gérer un projet et innover",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ing-mecanique",
     "Mécanique : puissance, contrainte, rendement, couple",
     [
@@ -12131,12 +12155,116 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "ing-thermo",
+    "Thermodynamique et énergie : moteurs, rendement, chaleur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-fluides",
+    "Mécanique des fluides : pression, débit, portance",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-rdm",
+    "Résistance des matériaux et structures",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-auto",
+    "Automatique et asservissements",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-electronique",
+    "Électronique et capteurs",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-energie",
+    "Produire et transporter l’électricité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-fabrication",
+    "Procédés de fabrication : usinage, moulage, impression 3D",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-cao",
+    "Concevoir un produit : cahier des charges, CAO, prototype",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-civil",
+    "Génie civil : ponts, bâtiments, tunnels",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-procedes",
+    "Génie des procédés : chimie, eau, industrie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-maths",
+    "Outils mathématiques et unités de l’ingénieur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-qualite",
+    "Qualité, sécurité et normes",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "informatique": [
    [
     "info-metiers",
     "Les métiers du numérique et de la cybersécurité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-etudes",
+    "Études en informatique et cybersécurité : BUT, BTS, écoles",
     [
      "Tle",
      "Sup"
@@ -12175,6 +12303,110 @@
     ]
    ],
    [
+    "info-histoire",
+    "Histoire de l’informatique : de Lovelace à Internet",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-materiel",
+    "Architecture d’un ordinateur : processeur, mémoire, stockage",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-os",
+    "Systèmes d’exploitation et ligne de commande Linux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-python",
+    "Programmer en Python : types, conditions, fonctions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-structures",
+    "Structures de données : piles, files, arbres, graphes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-tris",
+    "Tris, recherche et complexité des algorithmes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-web",
+    "Le Web : HTML, CSS, JavaScript et HTTP",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-logique",
+    "Logique booléenne et portes logiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-ia",
+    "Intelligence artificielle et apprentissage automatique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-dev",
+    "Développer un logiciel : Git, tests, méthodes agiles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-cloud",
+    "Cloud, virtualisation et conteneurs",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-sansfil",
+    "Réseaux sans fil, mobiles et objets connectés",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-societe",
+    "Numérique et société : environnement, inclusion, données",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "info-attaques",
     "Cybersécurité : reconnaître les attaques et s’en protéger",
     [
@@ -12185,6 +12417,78 @@
    [
     "info-crypto",
     "Cryptographie, mots de passe et protection des données (RGPD)",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-hamecon",
+    "Hameçonnage et ingénierie sociale : déjouer les arnaques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-malware",
+    "Logiciels malveillants : virus, vers, rançongiciels",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-websecu",
+    "Sécurité des sites web : injections, XSS, bonnes pratiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-auth",
+    "Authentification : mots de passe, double facteur, clés d’accès",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-reseausecu",
+    "Sécuriser un réseau : pare-feu, VPN, segmentation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-incident",
+    "Réagir à une cyberattaque : crise, sauvegardes, reprise",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-droit",
+    "Droit du numérique et cybercriminalité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-chiffre",
+    "Chiffrement moderne : AES, RSA, hachage, certificats",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-hygiene",
+    "Hygiène numérique au quotidien",
     [
      "Tle",
      "Sup"
@@ -12217,6 +12521,46 @@
     ]
    ],
    [
+    "ens-histoire",
+    "Histoire de l’école en France",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-carriere",
+    "Carrière et statut de l’enseignant",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-metiers",
+    "Les autres métiers de l’éducation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-monde",
+    "L’école dans le monde et les comparaisons internationales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-vie",
+    "Vie scolaire, règles et lutte contre le harcèlement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ens-evaluer",
     "Évaluer et faire apprendre : types d’évaluation, taxonomie de Bloom",
     [
@@ -12239,6 +12583,78 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "ens-pedagogues",
+    "Grands pédagogues et courants pédagogiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-cerveau",
+    "Sciences cognitives : comment apprend le cerveau",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-lecture",
+    "Apprendre à lire et à écrire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-maths",
+    "Enseigner les mathématiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-preparer",
+    "Préparer ses cours : programmation, séquence, séance",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-numerique",
+    "Le numérique à l’école : outils, données, esprit critique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-difficultes",
+    "Difficultés et troubles des apprentissages",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-communiquer",
+    "Communiquer en classe et avec les familles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-maternelle",
+    "Enseigner à l’école maternelle",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "architecte": [
@@ -12251,8 +12667,56 @@
     ]
    ],
    [
+    "arch-mission",
+    "Les missions de l’architecte : de l’esquisse à la réception",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-metier",
+    "Exercer le métier d’architecte",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "arch-urbanisme",
     "Autorisations d’urbanisme : déclaration préalable ou permis de construire ?",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-acces",
+    "Accessibilité et sécurité incendie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-ville",
+    "La ville et l’urbanisme : PLU, quartiers, densité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-chantier",
+    "Le chantier : étapes, entreprises, réception et garanties",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-patrimoine",
+    "Patrimoine et restauration",
     [
      "Tle",
      "Sup"
@@ -12277,6 +12741,78 @@
    [
     "arch-bioclimatique",
     "Conception bioclimatique : capter, stocker, conserver, protéger",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-histoire",
+    "Histoire de l’architecture : de l’Antiquité au XIXe siècle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-moderne",
+    "Architecture moderne et contemporaine : grands architectes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-structure",
+    "Structures : descente de charges, arcs, poutres et fondations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-materiaux",
+    "Matériaux de construction : béton, bois, terre, acier, verre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-dessin",
+    "Dessin d’architecture : plans, coupes, façades, perspective, BIM",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-confort",
+    "Lumière, acoustique et confort",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-energie",
+    "Énergie, RE2020 et rénovation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-paysage",
+    "Paysage, jardins et espaces publics",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-monde",
+    "Architectures du monde et savoir-faire traditionnels",
     [
      "Tle",
      "Sup"
