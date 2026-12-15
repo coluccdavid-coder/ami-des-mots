@@ -5,6 +5,40 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.53 — Enseignant à 20 sujets
+
+- La matière Enseignant passe de 6 à 20 chapitres : 14 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (280 questions).
+- Pédagogie : grands pédagogues, sciences cognitives, apprendre à lire et à écrire, enseigner les mathématiques, préparer ses cours, numérique à l’école, difficultés et troubles des apprentissages, communiquer en classe et avec les familles, enseigner à la maternelle.
+- Études et métiers : histoire de l’école, carrière et statut, autres métiers de l’éducation, l’école dans le monde, vie scolaire et lutte contre le harcèlement.
+- Questions en français, noms de chapitres traduits ; domaines regroupés ; nouveau test v14.53.
+
+## Version 14.52 — Architecte à 20 sujets
+
+- La matière Architecte passe de 5 à 20 chapitres : 15 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (300 questions).
+- Conception : histoire de l’architecture, architecture moderne et contemporaine, structures, matériaux, dessin d’architecture, lumière-acoustique-confort, énergie et RE2020, paysage et espaces publics, architectures du monde.
+- Urbanisme et chantier : accessibilité et sécurité incendie, ville et urbanisme, chantier et garanties, patrimoine et restauration.
+- Études et métiers : missions de l’architecte (loi MOP), exercer le métier.
+- Questions en français, noms de chapitres traduits ; domaines regroupés ; nouveau test v14.52.
+
+## Version 14.51 — Ingénieur à 20 sujets
+
+- Ingénieur : 15 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (`js/mat-ingenieur-20-1.js`, `js/mat-ingenieur-20-2.js`). Sciences de l’ingénieur : thermodynamique et énergie, mécanique des fluides, résistance des matériaux, automatique, électronique et capteurs, production et transport de l’électricité, procédés de fabrication, conception et CAO, génie civil, génie des procédés, outils mathématiques et unités, qualité et normes. Études et métiers : grands ingénieurs et grandes réalisations, éthique et environnement, gestion de projet et innovation. Questions en français, noms de chapitres traduits, domaines groupés.
+- Test v14.51.
+
+## Version 14.50 — informatique et cybersécurité à 30 sujets, cathéter dans la veine, vue éclatée au-dessus du sol
+
+- Informatique et cybersécurité : 23 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (`js/mat-info-30-1.js`, `js/mat-info-30-2.js`), soit 30 sujets. Bases : histoire de l’informatique, architecture d’un ordinateur, systèmes et ligne de commande, Python, structures de données, tris et complexité, le Web, logique booléenne, IA, développement logiciel, cloud, réseaux sans fil et objets connectés, numérique et société. Cybersécurité : hameçonnage, logiciels malveillants, sécurité web, authentification, sécurité des réseaux, réagir à une attaque, droit du numérique, chiffrement moderne, hygiène numérique. Études et métiers : formations en informatique et cybersécurité. Questions en français, noms de chapitres traduits dans les 5 autres langues.
+- Atlas, geste « cathéter au pli du coude » : la ponction vise comme la caméra. Des rayons partent de l’avant du bras autour du pli ; on garde le vaisseau le plus gros et le plus en avant (la veine médiane du coude). Le centre et l’axe sont calculés sur ce seul vaisseau, sans mélanger ses voisins : l’aiguille entre dans la veine et la suit.
+- Atelier : en vue éclatée, aucune pièce ne passe sous le sol ; l’ensemble monte juste ce qu’il faut et la caméra suit.
+- Test v14.50 ; le test v13.45 n’exige plus de série traduite pour les chapitres en français seul.
+
+## Version 14.49 — adresse de contact : support@ami-des-mots.fr
+
+- Mentions légales : les quatre passages « adresse e-mail de contact » sont remplacés par support@ami-des-mots.fr (éditeur, droits sur les données, signalement d’erreurs, réclamations). Version des mentions : 15 décembre 2026.
+- `js/config-site.js` : CONTACT réglé sur support@ami-des-mots.fr (affiché aux parents).
+- Les e-mails automatiques (accord parental) partent de ne-pas-repondre@ami-des-mots.fr, réglé par « mail_expediteur » dans la configuration privée du serveur.
+- Test v14.49 ; tests v13.48 et v13.64 mis à jour (passages à compléter : 9).
+
 ## Version 14.48 — galerie 3D : 50 satellites, sondes, plateformes et étages (Space Radar)
 
 - Galerie 3D : 50 modèles de Space Radar (spaceradar.ai), reconstitués à partir de dimensions publiées et offerts sous licence MIT ou CC BY 4.0 au choix ; Ami des mots retient CC BY 4.0. Trois nouvelles familles : satellites autour de la Terre (ALOS-2 et 4, Amazonia-1, Biomass, BlackSky, Capella, Cartosat-2, CBERS-4 et 4A, COSMO-SkyMed et sa seconde génération, CryoSat-2, Zhangheng-1, BeiDou-3, AEHF, AMSAT-OSCAR 7, Ajisai), plateformes de satellites et CubeSats (Boeing 702 et 702SP, A2100, Eurostar E3000, Spacebus 4000, DFH-4, GEOStar-2, I-2K, I-3K, CubeSats 1U à 12U), étages supérieurs (Fregat, Briz-M, Bloc DM, Longue Marche 2C, 2D et 4, Tsyklon-3, Zenit-2). Télescopes et sondes ajoutés aux familles existantes : CHEOPS, AstroSat, Hubble après 2009 et au largage de 1990, BepiColombo (MPO et Mio), Solar Orbiter, Mars 2020 en croisière.

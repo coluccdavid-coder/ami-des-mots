@@ -243,18 +243,32 @@ const lat=(cote)=>new THREE.Vector3(cote==='left'?gaucheX:-gaucheX,0,0);
 // v14.46 : vraie veine superficielle du pli du coude — on cherche, dans le maillage des veines du membre supérieur, le point le plus
 // en avant (sous la peau) au niveau du pli, puis la direction locale de la veine (axe principal des points voisins, orienté vers l’épaule)
 const veineCoude={};
+// v14.50 : on vise comme la caméra — des rayons tirés d’avant en arrière autour du pli du coude ; le premier vaisseau touché est la veine
+// qu’on voit. Le centre et l’axe sont calculés sur CE vaisseau seulement (morceau de maillage relié au point touché), sans mélanger les voisins.
 function pointVeineCoude(c){ if(veineCoude[c]) return veineCoude[c];
   const coude=bout('humerus-'+c,false).add(new THREE.Vector3(0,-0.015,0)), poignet=bout('radius-'+c,false), axe=coude.clone().sub(poignet).normalize(), o=parNom['veins-of-'+c+'-upper-limb'];
-  let res={p:coude, d:axe, trouve:false};
-  if(o){ o.updateMatrixWorld(true); const P=o.geometry.attributes.position, v=new THREE.Vector3(), pts=[];
-    for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld); if(v.distanceTo(coude)<0.06) pts.push(v.clone()); }
-    let best=null, sc=-1e9; for(const p of pts){ const d=p.clone().sub(coude), x=d.dot(axe), r=d.clone().sub(axe.clone().multiplyScalar(x)).sub(AV.clone().multiplyScalar(d.dot(AV))).length(), k=d.dot(AV)-0.8*Math.abs(x)-0.5*r; if(k>sc){ sc=k; best=p; } }
-    if(best){ const vois=pts.filter(p=>p.distanceTo(best)<0.018 && p.clone().sub(best).dot(AV)>-0.006);
-      if(vois.length>=6){ const m=new THREE.Vector3(); vois.forEach(p=>m.add(p)); m.divideScalar(vois.length);
-        let d=axe.clone(); for(let it=0;it<12;it++){ const n=new THREE.Vector3(); for(const p of vois){ const q=p.clone().sub(m); n.add(q.multiplyScalar(q.dot(d))); } if(n.lengthSq()<1e-12) break; d=n.normalize(); }
-        if(d.dot(axe)<0) d.negate(); if(Math.abs(d.dot(axe))<0.35) d=axe.clone();   // veine trop transversale : on garde l’axe du bras
-        const coeur=new THREE.Vector3(); let nb=0; for(const p of pts) if(p.clone().sub(best).sub(d.clone().multiplyScalar(p.clone().sub(best).dot(d))).length()<0.006 && Math.abs(p.clone().sub(best).dot(d))<0.004){ coeur.add(p); nb++; }   // centre du tube de la veine
-        res={p:nb>=4 ? coeur.divideScalar(nb) : best, d, trouve:true}; } } }
+  let res={p:coude, d:axe, trouve:false}; if(!o) return veineCoude[c]=res;
+  o.updateMatrixWorld(true); const lat=new THREE.Vector3().crossVectors(axe, AV).normalize(), rc=new THREE.Raycaster(), touches=[];
+  for(let i=-6;i<=6;i++) for(let j=-4;j<=8;j++){ const dep=coude.clone().add(lat.clone().multiplyScalar(i*0.004)).add(axe.clone().multiplyScalar(j*0.005)).add(AV.clone().multiplyScalar(0.3));
+    rc.set(dep, AV.clone().negate()); const hs=rc.intersectObject(o,false), h=hs[0]; if(!h) continue;
+    const dia=hs[1] && hs[1].distance-h.distance<0.02 ? hs[1].distance-h.distance : 0; touches.push({h, dia, e:Math.hypot(i*0.004, j*0.005)}); }   // diamètre : entrée et sortie du rayon dans le même tube
+  if(!touches.length) return veineCoude[c]=res;
+    const note=t=>t.h.point.dot(AV)+4*t.dia-0.4*t.e; touches.sort((a,b)=>note(b)-note(a)); const h=touches[0].h;   // v14.50 : la veine la plus grosse et la plus en avant, comme la veine médiane du coude
+  // morceau de maillage relié au triangle touché (sommets soudés par position)
+  const P=o.geometry.attributes.position, I=o.geometry.index, v=new THREE.Vector3(), W=[];
+  for(let i=0;i<P.count;i++){ v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld); W.push(v.distanceTo(h.point)<0.03 ? v.clone() : null); }
+  const par=W.map((_,i)=>i), f=i=>{ while(par[i]!==i){ par[i]=par[par[i]]; i=par[i]; } return i; }, cle={};
+  W.forEach((p,i)=>{ if(!p) return; const k=Math.round(p.x*2e4)+','+Math.round(p.y*2e4)+','+Math.round(p.z*2e4); if(cle[k]!==undefined) par[f(i)]=f(cle[k]); else cle[k]=i; });
+  const tri=k=>I ? I.getX(k) : k, n=I ? I.count : P.count;
+  for(let t=0;t<n;t+=3){ const a=tri(t), b=tri(t+1), d=tri(t+2); if(W[a] && W[b] && W[d]){ par[f(b)]=f(a); par[f(d)]=f(a); } }
+  const racine=f(tri(h.faceIndex*3)), pts=W.filter((p,i)=>p && f(i)===racine);
+  if(pts.length<6) return veineCoude[c]=res;
+  let d=axe.clone(); const m=new THREE.Vector3(); pts.forEach(p=>m.add(p)); m.divideScalar(pts.length);
+  for(let it=0;it<12;it++){ const s=new THREE.Vector3(); for(const p of pts){ const q=p.clone().sub(m); s.add(q.multiplyScalar(q.dot(d))); } if(s.lengthSq()<1e-12) break; d=s.normalize(); }
+  if(d.dot(axe)<0) d.negate(); if(Math.abs(d.dot(axe))<0.35) d=axe.clone();   // veine trop transversale : on garde l’axe du bras
+  // centre du tube à hauteur du point touché : moyenne des sommets du même vaisseau dans une tranche de 4 mm
+  const centre=new THREE.Vector3(); let nb=0; for(const p of pts) if(Math.abs(p.clone().sub(h.point).dot(d))<0.004){ centre.add(p); nb++; }
+  res={p:nb>=3 ? centre.divideScalar(nb) : h.point.clone(), d, trouve:true, surface:h.point.clone()};
   return veineCoude[c]=res; }
 
 // ---------- repères cliniques ----------

@@ -848,7 +848,12 @@ function choisir(id){ choisi = id; if(examen && examen !== id){ examiner(id); re
     '<p class="note">' + m.note + '</p><p>💡 ' + d.savais + '</p>' + (examen === id ? '' : '<button class="btn" id="exam-btn" style="width:100%;margin-top:6px;font-weight:700">🔍 Examiner la pièce de près</button>');
   const eb = $('exam-btn'); if(eb) eb.onclick = () => examiner(id);
   $('info').style.display = 'block'; }
-function placer(){ for(const id in modele.pieces) for(const o of modele.pieces[id]){ const u = o.userData; if(!u.base) continue; o.position.copy(u.base).addScaledVector(u.dir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); } }
+function placer(){ for(const id in modele.pieces) for(const o of modele.pieces[id]){ const u = o.userData; if(!u.base) continue; o.position.copy(u.base).addScaledVector(u.dir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); } auSol(); }
+// v14.50 : en vue éclatée, aucune pièce ne passe sous le sol — l’ensemble monte juste ce qu’il faut, et la caméra suit
+function auSol(){ const g = modele && modele.groupe; if(!g) return; if(g.userData.y0 === undefined) g.userData.y0 = g.position.y;
+  const avant = g.position.y; g.position.y = g.userData.y0;
+  if(ecl > 0.001){ g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g), sol = dalle.position.y + modele.dist * 0.002; if(!b.isEmpty() && b.min.y < sol) g.position.y += sol - b.min.y; }
+  const dy = g.position.y - avant; if(Math.abs(dy) > 1e-6 && !volCam){ ctl.target.y += dy; cam.position.y += dy; } }
 // ----- examen d’une pièce : elle sort de l’ensemble, le reste devient transparent, on la coupe de 0 à 100 % -----
 function boitePiece(id){ const b = new THREE.Box3(); for(const o of modele.pieces[id] || []){ o.updateMatrixWorld(true); b.union(new THREE.Box3().setFromObject(o)); } return b; }
 function examiner(id){ quitterExamen(true); examen = id; choisi = id; coupeEx = 0; $('coupe-ex').value = 0; $('coupe-ex-txt').textContent = '0 %';

@@ -25,6 +25,7 @@ window.CONFIG_JEU = Object.assign({
   DONS:false,
   DONS_LIEN:'',
   SERVEUR:'https://ami-des-mots.fr/serveur/',
+  CONTACT:'support@ami-des-mots.fr',   // v14.49 : adresse de contact affichée aux parents (boîte OVH du domaine)
   CLE_PUBLIQUE:null,
   LIEN_PAIEMENT:'',
   LIEN_GESTION:''
