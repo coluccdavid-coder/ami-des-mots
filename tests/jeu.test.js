@@ -4953,6 +4953,78 @@ await test('v14.19 : atlas 3D — corps vivant (respiration, battements, flux sa
   assert.equal((h.match(/<div\b/g)||[]).length, (h.match(/<\/div>/g)||[]).length, 'balises div équilibrées');
   assert.ok(!/\b(mg|ml|µg|UI)\s*\/\s*(kg|h|jour)/i.test(D.ANATOMIE.modes.vivant.txt), 'pas de posologie');
 });
+await test('v14.48 : galerie 3D — 50 satellites, sondes, plateformes et étages de Space Radar (CC BY 4.0) avec crédit ; fond étoilé de nouveau actif', async () => {
+  const w = {}; new Function('window', lire('js/galerie-nasa-3d-donnees.js'))(w); const G = w.GALERIE_NASA;
+  const v = Object.entries(G.modeles).filter(([k, d]) => d.source === 'spaceradar'); assert.strictEqual(v.length, 50);
+  for(const f of ['satellite', 'plateforme', 'etage']) assert.ok(G.familles.some(x => x[0] === f), f);
+  const L = lire('assets/spaceradar/LISEZMOI.md'); assert.ok(L.includes('CC BY 4.0') && L.includes('spaceradar.ai') && L.includes('creativecommons.org/licenses/by/4.0'));
+  const c = G.creditSpaceRadar('CHEOPS'); assert.ok(c.includes('« CHEOPS » par Space Radar (spaceradar.ai)') && c.includes('CC BY 4.0') && !c.includes('NASA ne soutient'));
+  const noms = new Set();
+  for(const [k, d] of v){ const p = 'assets/spaceradar/' + d.fichier + '.glb', st = fs.statSync(p).size; assert.ok(st > 10000 && st < 600000, p + ' ' + st);
+    const b = fs.readFileSync(p); assert.strictEqual(b.toString('ascii', 0, 4), 'glTF', p); const j = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); assert.ok(!(j.extensionsRequired || []).includes('KHR_draco_mesh_compression'), p);
+    assert.ok(L.includes('| ' + d.fichier + '.glb |'), 'crédit listé ' + k); assert.strictEqual(d.faits.length, 4, k); assert.ok(d.intro && d.metier && d.titre, k);
+    assert.ok(!noms.has(d.nom), 'nom unique ' + d.nom); noms.add(d.nom); }
+  assert.ok(!fs.existsSync('assets/spaceradar/bepicolombo-mio1.glb'), 'fichier sans crédit non repris');
+  const J = lire('js/galerie-nasa-3d.js');
+  assert.ok(J.includes("spaceradar:'assets/spaceradar/'") && J.includes("d.source === 'spaceradar' ? G.creditSpaceRadar(d.titre)"));
+  // régression v14.47 : la bascule fond étoilé / studio ne doit pas être dans un commentaire
+  const l = J.split('\n').find(x => x.includes('const e = espaceChoisi ??')); assert.ok(l && /^\s*const e = espaceChoisi \?\? \(d\.source !== 'vinish'\); if\(e !== espace\)/.test(l), 'bascule du fond exécutée');
+  for(const fic of ['js/galerie-nasa-3d.js', 'js/atelier-aero-3d.js', 'js/anatomie-3d.js', 'js/univers-3d.js', 'js/perf-3d.js']) for(const x of lire(fic).split('\n')){ const i = x.indexOf('// v14.4'); if(i >= 0) assert.ok(!/(if ?\(|const |let |for ?\(|function |\.addPass\()/.test(x.slice(i)), fic + ' : code avalé par un commentaire : ' + x.slice(i, i + 80)); }
+  const sw = lire('sw.js'); assert.ok(sw.includes('"assets/spaceradar/cheops.glb"') && sw.indexOf('"assets/spaceradar/cheops.glb"') > sw.indexOf('const LOURDS'));
+});
+
+await test('v14.47 : galerie 3D — 17 hélicoptères et avions de vinish.dev (CC BY 4.0) avec crédit, rotors qui tournent, studio sombre', async () => {
+  const w = {}; new Function('window', lire('js/galerie-nasa-3d-donnees.js'))(w); const G = w.GALERIE_NASA;
+  const v = Object.entries(G.modeles).filter(([k, d]) => d.source === 'vinish'); assert.strictEqual(v.length, 17);
+  assert.ok(G.familles.some(f => f[0] === 'helico') && G.familles.some(f => f[0] === 'avion'));
+  const L = lire('assets/vinish/LISEZMOI.md'); assert.ok(L.includes('CC BY 4.0') && L.includes('creativecommons.org/licenses/by/4.0'));
+  for(const [k, d] of v){ const p = 'assets/vinish/' + d.fichier + '.glb', st = fs.statSync(p).size; assert.ok(st > 20000 && st < 400000, p + ' ' + st);
+    const b = fs.readFileSync(p), n = b.readUInt32LE(12), j = JSON.parse(b.slice(20, 20 + n).toString('utf8'));
+    assert.ok(/by vinish\.dev .*CC BY 4\.0/.test(j.asset.copyright || ''), 'crédit dans le fichier ' + p); assert.ok(j.asset.copyright.includes('"' + d.titre + '"'), 'titre ' + k);
+    assert.ok(L.includes(d.fichier + '.glb'), 'crédit listé ' + k); assert.strictEqual(d.faits.length, 4, k); assert.ok(d.intro && d.metier, k);
+    assert.ok(!/attack|fighter/i.test(d.fichier), 'pas de modèle armé'); }
+  assert.ok(G.creditVinish('Airliner').includes('« Airliner » par vinish.dev') && !G.creditVinish('x').includes('NASA'));
+  const J = lire('js/galerie-nasa-3d.js');
+  for(const f of ["vinish:'assets/vinish/'", "d.source === 'vinish' ? G.creditVinish(d.titre)", 'function helices(o)', "/rotor|propeller|^fan_/i", 'for(const r of tournants) r.n.rotation[r.ax] += dt * r.v;', "espaceChoisi ?? (d.source !== 'vinish')", "gr.addColorStop(0, '#060912')"]) assert.ok(J.includes(f), f);
+  assert.ok(lire('galerie-nasa-3d.html').includes('Galerie 3D : espace et aéronautique')); assert.ok(lire('outils/construire-sw.js').includes('assets\\/vinish\\/')); { const sw = lire('sw.js'); assert.ok(sw.includes('"assets/vinish/airliner.glb"') && sw.indexOf('"assets/vinish/airliner.glb"') > sw.indexOf('const LOURDS'), 'modèles vinish gardés à l’ouverture'); }
+});
+
+await test('v14.46 : 3D plus rapide (définition adaptative, occlusion à mi-définition), hélicoptère redessiné, fond sombre par défaut, plus de rectangle sous les modèles, cathéter sur la vraie veine', async () => {
+  const P = lire('js/perf-3d.js');
+  for(const f of ['export function qualiteAuto(o)', 'export function aoDemiDefinition(ao)', "get('perf') === '0'", 'max = Math.max(min, r - PAS)']) assert.ok(P.includes(f), f);
+  // logique d’adaptation : 40 images lentes font baisser d’un cran et plafonnent ; ensuite plus de remontée au-dessus du dernier niveau lent
+  { const src = P.replace(/export /g, ''); let t = 0; const w = { performance:{ now:() => t }, location:{ search:'' }, URLSearchParams };
+    const qa = new Function('performance', 'location', 'URLSearchParams', src + '; return qualiteAuto;')(w.performance, w.location, URLSearchParams);
+    let r = 2, bas = 0; const q = qa({ max:2, min:1, lire:() => r, ecrire:v => { r = v; }, surBas:() => bas++ });
+    for(let i = 0; i < 200; i++){ t += 50; q.tic(); } assert.ok(r < 2, 'baisse quand c’est lent : ' + r);
+    for(let i = 0; i < 2000; i++){ t += 50; q.tic(); } assert.strictEqual(r, 1, 'descend jusqu’au minimum'); assert.strictEqual(bas, 1, 'effets coupés une seule fois');
+    t = 0; let r2 = 1.5; const q2 = qa({ max:2, min:1, lire:() => r2, ecrire:v => { r2 = v; } });
+    for(let i = 0; i < 1000; i++){ t += 16; q2.tic(); } assert.strictEqual(r2, 2, 'remonte quand c’est fluide'); }
+  for(const fic of ['js/atelier-aero-3d.js', 'js/anatomie-3d.js', 'js/univers-3d.js', 'js/galerie-nasa-3d.js']){ const S = lire(fic); assert.match(S, /import \{qualiteAuto[^}]*\} from '\.\/perf-3d\.js';/, fic); assert.match(S, /qa\.tic\(\)/, fic); }
+  for(const fic of ['js/atelier-aero-3d.js', 'js/anatomie-3d.js']) assert.match(lire(fic), /aoDemiDefinition\(ao\)/, fic);
+  assert.ok(lire('outils/construire-sw.js').includes("'js/perf-3d.js'"));
+  const A = lire('js/atelier-aero-3d.js'), h = A.slice(A.indexOf('function helico()'), A.indexOf('// ===== AVION À HYDROGÈNE'));
+  assert.ok(A.includes('function coqueLissee(S, o = {})'));
+  for(const f of ['const CEL = [', "poser(M, 'verriere', coqueLissee(", 'new THREE.ExtrudeGeometry(f,', 'f.splineThru(', '// stabilisateur biplan', '// train tricycle court', '// deux turbomoteurs sous capots jumeaux']) assert.ok(h.includes(f), f);
+  for(const id of ['cellule', 'verriere', 'poutre', 'fenestron', 'stab', 'btp', 'turbines', 'plateau', 'moyeu', 'pales', 'train_h']) assert.ok(h.includes("'" + id + "'"), 'pièce ' + id);
+  assert.ok(A.includes('const fond = scene.background; scene.background = null; r0(...a); scene.background = fond;'), 'fond retiré pendant la passe d’occlusion');
+  assert.ok(A.includes("let studio = false,") && A.includes("localStorage.setItem('atelier3d-studio'") && A.includes('studio = studioChoisi ?? false;'), 'fond sombre par défaut, choix mémorisé');
+  assert.ok(lire('atelier-aero-3d.html').includes('<input type="checkbox" id="studio">'));
+  const G = lire('js/galerie-nasa-3d.js'); assert.ok(G.includes("const e = espaceChoisi ?? (d.source !== 'vinish');") && G.includes("localStorage.setItem('galerie3d-espace'"));   /* v14.47 : aéronefs en studio sombre */
+  const N = lire('js/anatomie-3d.js'); for(const f of ['function pointVeineCoude(c)', "parNom['veins-of-'+c+'-upper-limb']", 'V=pointVeineCoude(c), s=surPeauN(V.p, AV)', 'dirAxe=V.d.clone()', "surPeau(pointVeineCoude(c).p,AV)", "q.get('mode')"]) assert.ok(N.includes(f), f);
+});
+
+await test('v14.45 : vraie Station spatiale internationale (modèle NASA) découpée en pièces dans l’atelier, version simplifiée hors ligne', async () => {
+  const A = lire('js/atelier-aero-3d.js'), D = lire('js/atelier-aero-3d-donnees.js');
+  const st = fs.statSync('assets/nasa/iss-pieces.glb').size; assert.ok(st > 200000 && st < 2000000, 'taille ' + st);
+  const bin = fs.readFileSync('assets/nasa/iss-pieces.glb').toString('latin1');
+  for(const n of ['modules','laboratoire','poutre','ailes_st','radiateurs_st','vaisseau']){ assert.ok(bin.includes('"' + n + '"'), 'pièce ' + n); assert.ok(D.includes(n + ':'), 'fiche ' + n); }
+  for(const f of ['function chargerStationNasa(M)', "assets/nasa/iss-pieces.glb", 'chargerStationNasa(M);', "if(id === 'bras') continue;", 'const DIR_STATION']) assert.ok(A.includes(f), f);
+  assert.ok(D.includes('la NASA ne soutient ni ne parraine cette application'), 'mention NASA');
+  const ds = D.slice(D.indexOf('    station: {'), D.indexOf('    capsule')); assert.ok(ds.length > 500 && !ds.includes('ce n’est pas un modèle réel'), 'ancienne mention retirée de la station');
+  for(const l of A.split('\n')) assert.ok(!/\/\/[^\n]*chargerStationNasa\(M\);/.test(l) || /^\s*chargerStationNasa\(M\);/.test(l), 'appel non avalé par un commentaire');
+});
+
 await test('v14.44 : site avec ou sans « www » — le jeu appelle le serveur sur l’adresse de la page, le serveur accepte les deux', async () => {
   const src = lire('js/config-site.js');
   const essai = (origine) => { const u = new URL(origine), w = { CONFIG_JEU:undefined }; new Function('window', 'location', src)(w, { protocol:u.protocol, host:u.host, hostname:u.hostname, origin:u.origin }); return w.CONFIG_JEU.SERVEUR; };
@@ -5095,7 +5167,7 @@ await test('v14.33 : prototypiste en aéronautique — 60 sujets (14 nouveaux ch
     for(const n of ['3e', 'Sup']) assert.strictEqual(M.serie('prototypiste-aero', cid, n, 10, 3, 'taquin').length, 10);
     assert.match(V['prototypiste-aero'][cid], /^(atelier-aero-3d|galerie-nasa-3d)\.html\?m=/, '🧊 ' + cid); }
   const txt = JSON.stringify(ids.map(i => m.chapitres.find(x => x.id === i).banque));
-  { const ctx = { window:{} }; require('vm').runInNewContext(lire('js/galerie-nasa-3d-donnees.js'), ctx); const G = ctx.window.GALERIE_NASA; assert.strictEqual(Object.keys(G.modeles).length, 22);
+  { const ctx = { window:{} }; require('vm').runInNewContext(lire('js/galerie-nasa-3d-donnees.js'), ctx); const G = ctx.window.GALERIE_NASA; assert.strictEqual(Object.keys(G.modeles).filter(k => !G.modeles[k].source).length, 22);   /* v14.47 : modèles NASA ; les vinish.dev ont leur propre test */
     for(const k of ['kepler', 'mir', 'skylab', 'viking', 'insight', 'gemini', 'dawn', 'rosetta']) assert.ok(G.modeles[k] && require('fs').existsSync(require('path').join(__dirname, '..', 'assets/nasa', k + '.glb')), 'galerie : ' + k);
     for(const f of ['js/atelier-aero-3d.js', 'js/univers-3d.js', 'js/galerie-nasa-3d.js', 'js/anatomie-3d.js']){ const j = lire(f); assert.match(j, /addEventListener\('wheel'[\s\S]{0,200}stopImmediatePropagation/, f + ' : molette maîtrisée'); assert.match(j, /Math\.max\(-4, Math\.min\(4, d \* 0\.04\)\)/, f + ' : pas proportionnel'); }
     assert.match(G.modeles.insight.faits.join(' '), /SEIS/); assert.match(G.modeles.rosetta.faits.join(' '), /12 novembre 2014/); }
@@ -5106,7 +5178,7 @@ await test('v14.32 : galerie spatiale en 3D — 14 vrais modèles NASA compress�
   const fs = require('fs'), path = require('path'), crypto = require('crypto'), html = lire('galerie-nasa-3d.html'), J = lire('js/galerie-nasa-3d.js');
   const ctx = { window:{} }; require('vm').runInNewContext(lire('js/galerie-nasa-3d-donnees.js'), ctx); const G = ctx.window.GALERIE_NASA, ids = Object.keys(G.modeles);
   assert.ok(ids.length >= 14); /* v14.33 : 22 */ assert.match(G.credit, /NASA 3D Resources/); assert.match(G.credit, /ne soutient ni ne parraine/);
-  for(const k of ids){ const d = G.modeles[k], f = path.join(__dirname, '..', 'assets/nasa', d.fichier + '.glb'); assert.ok(fs.existsSync(f), 'fichier ' + k);
+  for(const k of ids){ const d = G.modeles[k], f = path.join(__dirname, '..', ({ vinish:'assets/vinish', spaceradar:'assets/spaceradar' })[d.source] || 'assets/nasa', d.fichier + '.glb'); assert.ok(fs.existsSync(f), 'fichier ' + k);   // v14.47 : dossier selon la source
     const b = fs.readFileSync(f); assert.strictEqual(b.toString('ascii', 0, 4), 'glTF', k); assert.ok(b.length < 2.5e6, k + ' compressé');
     const js = JSON.parse(b.toString('utf8', 20, 20 + b.readUInt32LE(12))); assert.ok(!(js.extensionsRequired || []).includes('KHR_draco_mesh_compression'), k + ' sans Draco');
     assert.ok(d.nom && d.intro && d.faits.length >= 4 && d.metier && G.familles.some(x => x[0] === d.famille), k); }
@@ -5128,7 +5200,7 @@ await test('v14.31 : 3D — barre de zoom identique dans tous les navigateurs, t
   const A = lire('js/anatomie-3d.js'), AH = lire('anatomie-3d.html');
   assert.match(A, /etat\.map\(e=>'<div class="vl">'/); assert.match(AH, /#viv-etat \.vl\{height:2\.8em/);
   const J = lire('js/atelier-aero-3d.js'), H = lire('atelier-aero-3d.html');
-  assert.match(H, /id="studio" checked/); for(const f of ['function ambiance(', 'FOND_STUDIO', 'STUDIO_DEFAUT', 'rendu.shadowMap.autoUpdate = false', 'satin:{', 'apret:{', 'TorusGeometry(1, 0.016']) assert.ok(J.includes(f), f);
+  assert.match(H, /id="studio"(?: checked)?>/);   /* v14.46 : studio clair proposé, fond sombre par défaut à la demande de l’utilisateur */ for(const f of ['function ambiance(', 'FOND_STUDIO', 'STUDIO_DEFAUT', 'rendu.shadowMap.autoUpdate = false', 'satin:{', 'apret:{', 'TorusGeometry(1, 0.016']) assert.ok(J.includes(f), f);
   assert.match(J, /troncon\('fus_c', -12, 5, 'satin'/); assert.match(J, /prm\.get\('vue'\)/);
   const ctx = { window:{} }; require('vm').runInNewContext(lire('js/atelier-aero-3d-donnees.js'), ctx); assert.ok(ctx.window.ATELIER3D.modeles.avion.pieces.cabine);
 });

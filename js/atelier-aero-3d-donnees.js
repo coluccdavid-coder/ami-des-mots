@@ -175,7 +175,7 @@ window.ATELIER3D = {
     },
     station: {
       nom:'Station spatiale', icone:'🛸',
-      intro:'Une station spatiale générique en orbite basse, inspirée de la Station spatiale internationale (ce n’est pas un modèle réel). Ses grandes ailes solaires suivent le Soleil.',
+      intro:'La Station spatiale internationale, d’après le modèle 3D publié par la NASA (NASA 3D Resources ; la NASA ne soutient ni ne parraine cette application), découpée en pièces pour la vue éclatée. Sans connexion, une version simplifiée s’affiche. Ses grandes ailes solaires suivent le Soleil.',
       faits:[
         'La Station spatiale internationale est assemblée depuis 1998 ; elle tourne vers 400 km d’altitude et fait le tour de la Terre en environ 90 minutes.',
         'Sa poutre principale mesure environ 109 m : à peu près la longueur d’un terrain de football.',
@@ -184,7 +184,7 @@ window.ATELIER3D = {
       ],
       pieces: {
         modules:   { nom:'Modules habitables', role:'Lieux de vie et de travail pressurisés, reliés par des nœuds.', mat:'alu', procede:'Cylindres en aluminium usinés et soudés, bouclier anti-météorites.', geste:'Essais de pression et de fuite.', savais:'Une couche extérieure espacée de la coque fragmente les micrométéorites.' },
-        laboratoire:{ nom:'Laboratoire européen', role:'Expériences en microgravité : biologie, physique, matériaux.', mat:'alu', procede:'Module cylindrique équipé de baies d’expériences standard.', geste:'Intégration des baies et essais fonctionnels.', savais:'Le laboratoire européen Columbus a été construit sous la responsabilité d’Airbus (alors EADS Astrium).' },
+        laboratoire:{ nom:'Laboratoires (dont Columbus, européen)', role:'Expériences en microgravité : biologie, physique, matériaux.', mat:'alu', procede:'Module cylindrique équipé de baies d’expériences standard.', geste:'Intégration des baies et essais fonctionnels.', savais:'Le laboratoire européen Columbus a été construit sous la responsabilité d’Airbus (alors EADS Astrium).' },
         poutre:    { nom:'Poutre principale', role:'Colonne vertébrale qui porte les ailes solaires et les radiateurs.', mat:'alu', procede:'Treillis de tubes et de nœuds, assemblé en orbite tronçon par tronçon.', geste:'Essais d’assemblage avec des gabarits identiques à ceux de l’orbite.', savais:'Chaque tronçon est arrivé dans la soute d’une navette ou d’un lanceur.' },
         ailes_st:  { nom:'Ailes solaires', role:'Fournissent l’électricité de la station.', mat:'cfrp', procede:'Couvertures souples de cellules dépliées sur un mât extensible ; ailes plus récentes enroulées.', geste:'Essais de déploiement et de rotation.', savais:'Elles tournent pour suivre le Soleil pendant chaque orbite.' },
         radiateurs_st:{ nom:'Radiateurs', role:'Évacuent la chaleur grâce à un fluide qui circule dans des panneaux.', mat:'alu', procede:'Panneaux déployables traversés de tubes d’ammoniac.', geste:'Essais de fuite et de circulation.', savais:'Les radiateurs sont blancs pour mieux renvoyer la lumière du Soleil.' },

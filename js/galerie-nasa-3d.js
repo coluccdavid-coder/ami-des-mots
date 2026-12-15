@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const G = window.GALERIE_NASA, $ = id => document.getElementById(id);
@@ -18,16 +19,18 @@ const hemi = new THREE.HemisphereLight(0xffffff, 0xa9c4c8, 0.8); scene.add(hemi)
 const soleil = new THREE.DirectionalLight(0xffffff, 2.3); soleil.position.set(12, 20, 14); soleil.castShadow = !mobile; soleil.shadow.mapSize.set(2048, 2048);
 Object.assign(soleil.shadow.camera, { left:-12, right:12, top:12, bottom:-12, near:1, far:60 }); soleil.shadow.bias = -0.0006; soleil.shadow.normalBias = 0.03; scene.add(soleil);
 const contre = new THREE.DirectionalLight(0x9fc0ff, 0.5); contre.position.set(-14, 8, -10); scene.add(contre);
-const sol = new THREE.Mesh(new THREE.CircleGeometry(80, 64), new THREE.MeshStandardMaterial({ color:0xd2e6e8, roughness:0.6 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
+const sol = new THREE.Mesh(new THREE.CircleGeometry(80, 64), new THREE.MeshStandardMaterial({ color:0x2a3142, roughness:0.7 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
 const FOND = (() => { const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-  gr.addColorStop(0, '#f4fbfb'); gr.addColorStop(0.55, '#d6ecee'); gr.addColorStop(1, '#bcd9dc'); g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  gr.addColorStop(0, '#060912'); gr.addColorStop(0.55, '#121a2b'); gr.addColorStop(1, '#1b2436');   // v14.47 : studio sombre (le fond blanc fatiguait)
+  g.fillStyle = gr; g.fillRect(0, 0, 4, 256); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 const etoiles = (() => { const n = 3000, p = new Float32Array(n * 3); for(let i = 0; i < n; i++){ const v = new THREE.Vector3().randomDirection().multiplyScalar(150 + Math.random() * 100); p.set([v.x, v.y, v.z], i * 3); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); return new THREE.Points(g, new THREE.PointsMaterial({ color:0xffffff, size:0.6, sizeAttenuation:true })); })();
 scene.add(etoiles);
-let espace = false, espaceChoisi = null; const FAMILLE_ESPACE = new Set(['station', 'sonde']);   // engins en orbite : fond étoilé par défaut
+let espace = false, espaceChoisi = (() => { try{ const v = localStorage.getItem('galerie3d-espace'); return v === null ? null : v === '1'; }catch(e){ return null; } })();   // v14.46 : fond étoilé sombre par défaut pour tous les engins ; le choix est mémorisé
+ const FAMILLE_ESPACE = new Set(['station', 'sonde']);   // engins en orbite : fond étoilé par défaut
 function ambiance(){ etoiles.visible = espace; sol.visible = !espace;
   if(espace){ scene.background = new THREE.Color(0x02030a); scene.fog = null; hemi.intensity = 0.25; soleil.intensity = 3.2; contre.intensity = 0.25; }
-  else { scene.background = FOND; scene.fog = new THREE.Fog(0xd2e6e8, 40, 140); hemi.intensity = 0.8; soleil.intensity = 2.3; contre.intensity = 0.5; }
+  else { scene.background = FOND; scene.fog = new THREE.Fog(0x161e2e, 40, 140); hemi.intensity = 0.9; soleil.intensity = 2.6; contre.intensity = 0.7; }
   if(objet) poserObjet(); }
 
 // ---------- modèles ----------
@@ -36,20 +39,32 @@ const cacheGLB = {}; let objet = null, cle = null, demande = 0;
 function poserObjet(){ const b = new THREE.Box3().setFromObject(objet), c = b.getCenter(new THREE.Vector3());
   objet.position.x -= c.x; objet.position.z -= c.z; objet.position.y += espace ? -c.y + TAILLE * 0.35 : -b.min.y + 0.02; }
 function charger(k, cache = false){ const d = G.modeles[k]; if(!d) return; const n = ++demande; cle = k; $('attente').style.display = ''; if(!cache) quiz.actif = false;
-  const e = espaceChoisi ?? FAMILLE_ESPACE.has(d.famille); if(e !== espace){ espace = e; $('espace').checked = e; ambiance(); }
+  // v14.47 : engins spatiaux sur fond étoilé, aéronefs en studio sombre (v14.48 : ce commentaire avalait la ligne de bascule du fond)
+  const e = espaceChoisi ?? (d.source !== 'vinish'); if(e !== espace){ espace = e; $('espace').checked = e; ambiance(); }
   document.querySelectorAll('#familles .btn').forEach(b => b.classList.toggle('actif', !cache && b.dataset.m === k)); if(cache) questionQuiz(); else fiche(k);
   const fini = gltf => { if(n !== demande) return; $('attente').style.display = 'none'; if(objet) scene.remove(objet);
     objet = gltf.scene.clone(true); objet.traverse(o => { if(o.isMesh){ o.castShadow = o.receiveShadow = true; if(o.material) o.material.side = THREE.DoubleSide; } });
     const b = new THREE.Box3().setFromObject(objet), s = b.getSize(new THREE.Vector3()), m = Math.max(s.x, s.y, s.z) || 1; objet.scale.multiplyScalar(TAILLE / m);
-    objet.updateMatrixWorld(true); poserObjet(); scene.add(objet);
+    objet.updateMatrixWorld(true); poserObjet(); scene.add(objet); helices(objet);
     const b2 = new THREE.Box3().setFromObject(objet), c2 = b2.getCenter(new THREE.Vector3()); ctl.target.copy(c2); cam.position.copy(c2).add(new THREE.Vector3(1, 0.45, 1).normalize().multiplyScalar(TAILLE * 2.4)); ctl.update();
     window.__pret = true; };
   if(cacheGLB[k]) return fini(cacheGLB[k]);
-  chargeur.load('assets/nasa/' + d.fichier + '.glb', g => { cacheGLB[k] = g; fini(g); }, undefined, () => { if(n !== demande) return; $('attente').textContent = 'Ce modèle n’a pas pu être chargé. Vérifie ta connexion.'; window.__pret = true; });
+  chargeur.load(({ vinish:'assets/vinish/', spaceradar:'assets/spaceradar/' }[d.source] || 'assets/nasa/') + d.fichier + '.glb',   // v14.48 : dossier selon la source
+    g => { cacheGLB[k] = g; fini(g); }, undefined, () => { if(n !== demande) return; $('attente').textContent = 'Ce modèle n’a pas pu être chargé. Vérifie ta connexion.'; window.__pret = true; });
   if(!cache) try{ history.replaceState(null, '', '?m=' + k); }catch(e){} }
 function fiche(k){ const d = G.modeles[k], f = G.familles.find(x => x[0] === d.famille);
   $('info').innerHTML = '<b class="nom">' + d.nom + '</b><span class="type">' + f[1] + (d.annee !== '—' ? ' · ' + d.annee : '') + '</span><p>' + d.intro + '</p><ul>' + d.faits.map(x => '<li>' + x + '</li>').join('') + '</ul>'
-    + '<div class="metier">🛠️ ' + d.metier + '</div><p class="credit">' + G.credit + '</p>'; }
+    + '<div class="metier">🛠️ ' + d.metier + '</div><p class="credit">' + (d.source === 'vinish' ? G.creditVinish(d.titre) : d.source === 'spaceradar' ? G.creditSpaceRadar(d.titre) : G.credit) + '</p>'; }
+
+// v14.47 : rotors, hélices et soufflantes tournent (nœuds nommés dans les modèles vinish.dev) ; l’axe est la plus petite dimension de la pièce
+let tournants = [];
+function helices(o){ tournants = []; o.updateMatrixWorld(true);
+  o.traverse(n => { const nom = n.name || ''; if(!/rotor|propeller|^fan_/i.test(nom)) return;
+    const inv = n.matrixWorld.clone().invert(), b = new THREE.Box3();
+    n.traverse(m => { if(m.isMesh){ m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld))); } });
+    if(b.isEmpty()) return; const s = b.getSize(new THREE.Vector3()), ax = s.x <= s.y && s.x <= s.z ? 'x' : s.y <= s.z ? 'y' : 'z';
+    const v = /tail|rotor_[fr][lr]/i.test(nom) ? 28 : /propeller|fan_/i.test(nom) ? 22 : 9, sens = /lower|rear|rotor_fr|rotor_rl/i.test(nom) ? -1 : 1;
+    tournants.push({ n, ax, v:v * sens }); }); }
 
 // ---------- quiz « reconnais l’engin » (v14.34) ----------
 const quiz = { actif:false, score:0, total:0, rep:false, avant:null };
@@ -67,7 +82,7 @@ function questionQuiz(){ const d = G.modeles[cle], autres = melange(Object.keys(
 { let h = ''; for(const [id, nom] of G.familles){ const ks = Object.keys(G.modeles).filter(k => G.modeles[k].famille === id); if(!ks.length) continue;
     h += '<h2>' + nom + '</h2><div class="liste">' + ks.map(k => '<button class="btn" data-m="' + k + '">' + G.modeles[k].nom + '</button>').join('') + '</div>'; }
   $('familles').innerHTML = h; $('familles').addEventListener('click', e => { const b = e.target.closest('button'); if(b) charger(b.dataset.m); }); }
-$('espace').addEventListener('change', e => { espace = espaceChoisi = e.target.checked; ambiance(); });
+$('espace').addEventListener('change', e => { espace = espaceChoisi = e.target.checked; try{ localStorage.setItem('galerie3d-espace', espace ? '1' : '0'); }catch(err){} ambiance(); });
 $('tourne').addEventListener('change', e => { ctl.autoRotate = e.target.checked; });
 $('plier').onclick = () => $('panneau').classList.toggle('replie');
 $('quiz').onclick = lancerQuiz;
@@ -95,4 +110,7 @@ const prm = new URLSearchParams(location.search); if(prm.get('espace') === '1' |
 if(prm.get('tourne') === '0'){ ctl.autoRotate = false; $('tourne').checked = false; }
 ambiance(); charger(G.modeles[prm.get('m')] ? prm.get('m') : 'iss');
 $('chargement').remove();
-rendu.setAnimationLoop(() => { ctl.update(); majZoom(); rendu.render(scene, cam); });
+// v14.46 : qualité adaptative — si l’appareil peine, la définition de rendu baisse d’un cran, puis remonte quand tout redevient fluide
+const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
+let tAnim = performance.now();
+rendu.setAnimationLoop(() => { qa.tic(); { const t = performance.now(), dt = Math.min(0.05, (t - tAnim) / 1000); tAnim = t; for(const r of tournants) r.n.rotation[r.ax] += dt * r.v; } ctl.update(); majZoom(); rendu.render(scene, cam); });
