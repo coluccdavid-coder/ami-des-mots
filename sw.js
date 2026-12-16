@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-8869adad7e';
+const CACHE = 'amidesmots-08cdb0ac07';
 const FICHIERS = [
  "./",
  "index.html",
@@ -409,6 +409,8 @@ const FICHIERS = [
  "js/mat-banque.js",
  "js/mat-geologue-banque-2.js",
  "js/mat-banque-calculs.js",
+ "js/mat-banque-20-1.js",
+ "js/mat-banque-20-2.js",
  "js/mat-geophysicien-calculs.js",
  "js/mat-astrophysicien-calculs.js",
  "js/mat-geo-astro-calculs.js",
@@ -607,6 +609,8 @@ const FICHIERS = [
  "js/mat-eps-lycee-trad.js",
  "js/mat-lca-lycee.js",
  "js/mat-lca-lycee-plus.js",
+ "js/mat-lca-20-1.js",
+ "js/mat-lca-20-2.js",
  "js/mat-lca-lycee-trad.js",
  "js/mat-trad-de-arts-eps-lca.js",
  "js/mat-trad-it-arts-eps-lca.js",
@@ -790,6 +794,8 @@ const FICHIERS = [
  "js/mat-sthr.js",
  "js/mat-sthr-2.js",
  "js/mat-sthr-plus.js",
+ "js/mat-sthr-20-1.js",
+ "js/mat-sthr-20-2.js",
  "js/mat-prototypiste-aero.js",
  "js/mat-prototypiste-aero-2.js",
  "js/mat-prototypiste-aero-3.js",
@@ -846,12 +852,18 @@ const FICHIERS = [
  "js/mat-experts-calculs.js",
  "js/mat-geophysicien-20-1.js",
  "js/mat-geophysicien-20-2.js",
+ "js/mat-scientifique-20-1.js",
+ "js/mat-scientifique-20-2.js",
  "js/mat-grandes-ecoles-acces.js",
  "js/maths-tle-expertes.js",
  "js/maths-tle-complementaires.js",
  "js/mat-droit-crfpa.js",
  "js/mat-medecine-lps.js",
  "js/mat-llcer-grammaire.js",
+ "js/mat-llcer-es-20-1.js",
+ "js/mat-llcer-es-20-2.js",
+ "js/mat-llcer-de-20-1.js",
+ "js/mat-llcer-de-20-2.js",
  "js/mat-metiers-plus.js",
  "js/mat-sante-etoffe.js",
  "js/mat-droit-etoffe.js",

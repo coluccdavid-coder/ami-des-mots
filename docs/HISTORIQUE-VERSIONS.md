@@ -5,6 +5,32 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.62 — Banque et STHR : 20 sujets chacune
+
+- Banque 12 → 20 sujets : histoire de la banque, relation client, gestion de patrimoine, crédit immobilier, retraite, crises financières, finance durable, banque internationale (20 questions chacun, en français, avec fiche).
+- STHR 12 → 20 sujets : tourisme et territoires, pâtisserie et boulangerie, produits et signes de qualité, arts de la table (1re) ; droit de l’hôtellerie-restauration, créer ou reprendre un établissement, allergènes, gaspillage alimentaire et biodéchets (Tle).
+- Domaines regroupés, noms de chapitres traduits, nouveaux tests v14.62 ; anciens tests de comptage ajustés.
+
+## Version 14.61 — LLCER espagnol et LLCER allemand à 20 sujets
+
+- LLCER espagnol : 9 nouveaux chapitres de 20 questions avec fiche — en 1re : grandes villes, l’Espagne démocratique, géographie du monde hispanophone, fêtes et traditions, peuples autochtones ; en Tle : théâtre et poésie, cinéma hispanique, femmes et émancipations, l’Amérique latine aujourd’hui : 11 → 20 sujets.
+- LLCER allemand : 9 nouveaux chapitres de 20 questions avec fiche — en 1re : musique, philosophes, cinéma, de l’Empire à Weimar ; en Tle : écologie et énergie, école et formation, savants et inventeurs ; en 1re et Tle : villes de l’espace germanophone, l’Allemagne en Europe : 11 → 20 sujets.
+- Questions en français, noms de chapitres traduits en 5 langues, domaines du programme conservés et groupés.
+- Tests v11.7 et v11.8 adaptés (chapitres traduits) ; deux nouveaux tests v14.61.
+
+## Version 14.60 — Latin et grec au lycée : 10 chapitres de plus
+
+- Latin, de la 2nde à la terminale : 5 nouveaux chapitres de 20 questions avec fiche (historiens, poètes, théâtre et éloquence, philosophie à Rome, expressions latines et étymologie).
+- Grec ancien, de la 2nde à la terminale : 5 nouveaux chapitres de 20 questions avec fiche (épopée homérique, théâtre, philosophes, historiens et cité, racines grecques du vocabulaire savant).
+- En terminale, LCA passe de 6 à 16 chapitres. Questions en français, noms de chapitres traduits en 5 langues, domaines toujours groupés.
+- Tests v6.30 et v10.36 adaptés (chapitres traduits) ; nouveau test v14.60.
+
+## Version 14.59 — Niveau grand scientifique à 20 sujets
+
+- Niveau grand scientifique : 10 nouveaux chapitres de 20 questions avec fiche (biais et statistiques, hasard et probabilités, particules élémentaires, énergie et thermodynamique, matériaux, exoplanètes et vie ailleurs, cerveau et neurosciences, écologie, apprentissage automatique, cryptographie) : 10 → 20 sujets.
+- Questions en français, noms de chapitres traduits en 5 langues, domaines toujours groupés.
+- Tests v12.39 et v12.47 adaptés (chapitres traduits) ; nouveau test v14.59.
+
 ## Version 14.58 — Culture générale et Géophysicien à 20 sujets
 
 - Culture générale : 11 nouveaux chapitres thématiques de 20 questions avec fiche (peinture, architecture, sculpture et photographie, musique classique et opéra, jazz-rock-rap et musiques du monde, cinéma, théâtre-danse-cirque, mythes et grands récits, économie au quotidien, institutions et citoyenneté, géographie du monde) : 9 → 20 sujets, de la 5e à la terminale, en trois nouveaux domaines traduits.
