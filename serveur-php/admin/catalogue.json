@@ -9220,6 +9220,30 @@
     ]
    ],
    [
+    "jur-sources",
+    "Institutions et sources du droit : Constitution, hiérarchie des normes, loi",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-responsabilite",
+    "Responsabilité civile : faute, fait des choses, fait d’autrui, réparation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-europe",
+    "Droit européen : Union européenne et Convention européenne des droits de l’homme",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "procedure",
     "Procédure civile et pénale : délais, juridictions, QPC",
     [
@@ -9230,6 +9254,14 @@
    [
     "infractions",
     "Contravention, délit ou crime : classer les infractions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-administratif",
+    "Droit administratif : juge, recours, police, service public",
     [
      "Tle",
      "Sup"
@@ -9294,6 +9326,30 @@
    [
     "qualifier-contrat",
     "Qualifier un contrat : vente, bail, prêt, mandat, travail, entreprise",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-contrats",
+    "Droit des contrats : formation, validité, exécution, réforme de 2016",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-travail",
+    "Droit du travail : contrat, durée, rupture, représentation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-famille",
+    "Droit de la famille : couple, divorce, filiation, succession",
     [
      "Tle",
      "Sup"
@@ -10134,6 +10190,22 @@
     ]
    ],
    [
+    "ge-commerce",
+    "Les écoles de commerce : programmes, admissions, reconnaissances",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge-ingenieurs",
+    "Les écoles d’ingénieurs et les ENS : histoire, voies d’accès, diplômes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ge-maths",
     "Maths niveau concours : algèbre, analyse, probabilités",
     [
@@ -10155,6 +10227,34 @@
     ]
    ],
    [
+    "ge-chimie",
+    "Chimie niveau concours : thermodynamique, cinétique, oxydoréduction, structure",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-eco",
+    "Économie niveau concours : micro, macro, croissance, monnaie",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-lettres",
+    "Culture générale et dissertation : méthode et grands auteurs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "ge-anglais",
+    "Anglais des concours : faux amis, grammaire, essai, traduction",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "ge-oraux",
     "Réussir les écrits et les oraux (khôlles, ADS, TIPE)",
     [
@@ -10164,6 +10264,14 @@
    [
     "ge-orientation",
     "S’orienter vers une grande école après le bac",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge-cpge",
+    "Les classes préparatoires : filières, concours, méthodes",
     [
      "Tle",
      "Sup"
@@ -11859,8 +11967,29 @@
     ]
    ],
    [
+    "std2a-art-1re",
+    "Design et métiers d’art 1re : grands mouvements de l’histoire de l’art",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-archi-1re",
+    "Design et métiers d’art 1re : histoire de l’architecture, de l’Antiquité à aujourd’hui",
+    [
+     "1re"
+    ]
+   ],
+   [
     "std2a-numerique-1re",
     "Outils et langages numériques 1re : images, web, 3D et fabrication",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-photo-1re",
+    "Outils et langages numériques 1re : photographie, vidéo et image animée",
     [
      "1re"
     ]
@@ -11875,6 +12004,20 @@
    [
     "std2a-analyse-tle",
     "Analyse et méthodes en design Tle : analyser, questionner, argumenter",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-image-1re",
+    "Analyse et méthodes 1re : lire et analyser une image",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "std2a-designers-tle",
+    "Analyse et méthodes en design Tle : grands designers et objets iconiques",
     [
      "Tle"
     ]
@@ -11910,6 +12053,20 @@
    [
     "std2a-graphisme-tle",
     "Conception et création Tle : design graphique et communication visuelle",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-metiers-art-tle",
+    "Conception et création Tle : métiers d’art et savoir-faire d’excellence",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "std2a-responsable-tle",
+    "Conception et création Tle : design responsable, circulaire et inclusif",
     [
      "Tle"
     ]

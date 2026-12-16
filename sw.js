@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-08cdb0ac07';
+const CACHE = 'amidesmots-31d1c69cf1';
 const FICHIERS = [
  "./",
  "index.html",
@@ -791,6 +791,8 @@ const FICHIERS = [
  "js/mat-std2a.js",
  "js/mat-std2a-2.js",
  "js/mat-std2a-plus.js",
+ "js/mat-std2a-20-1.js",
+ "js/mat-std2a-20-2.js",
  "js/mat-sthr.js",
  "js/mat-sthr-2.js",
  "js/mat-sthr-plus.js",
@@ -855,6 +857,8 @@ const FICHIERS = [
  "js/mat-scientifique-20-1.js",
  "js/mat-scientifique-20-2.js",
  "js/mat-grandes-ecoles-acces.js",
+ "js/mat-grandes-ecoles-20-1.js",
+ "js/mat-grandes-ecoles-20-2.js",
  "js/maths-tle-expertes.js",
  "js/maths-tle-complementaires.js",
  "js/mat-droit-crfpa.js",
@@ -865,6 +869,10 @@ const FICHIERS = [
  "js/mat-llcer-de-20-1.js",
  "js/mat-llcer-de-20-2.js",
  "js/mat-metiers-plus.js",
+ "js/mat-juriste-20-1.js",
+ "js/mat-juriste-20-2.js",
+ "js/mat-nasa-20-1.js",
+ "js/mat-nasa-20-2.js",
  "js/mat-sante-etoffe.js",
  "js/mat-droit-etoffe.js",
  "js/mat-ingenieur-info.js",
