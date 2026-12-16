@@ -8026,13 +8026,6 @@
     ]
    ],
    [
-    "gr-3e",
-    "Grec ancien 3e : alphabet, mythes et racines grecques",
-    [
-     "3e"
-    ]
-   ],
-   [
     "lca5-domus",
     "Latin 5e · La vie quotidienne à Rome : maison, famille, école, repas",
     [
@@ -8082,29 +8075,6 @@
     ]
    ],
    [
-    "gr3-langue",
-    "Grec 3e · Lire et écrire le grec : alphabet, racines, premiers mots",
-    [
-     "3e"
-    ]
-   ],
-   [
-    "gr3-cite",
-    "Grec 3e · Athènes, Sparte, le théâtre et les Jeux olympiques",
-    [
-     "3e"
-    ]
-   ],
-   [
-    "gr-lycee-textes",
-    "Grec lycée · Homère, la tragédie, l’histoire et la philosophie en textes",
-    [
-     "2nde",
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
     "la-gram-college",
     "Latin 4e-3e · Grammaire : cas, déclinaisons, conjugaisons, traduction",
     [
@@ -8124,15 +8094,6 @@
    [
     "la-langue-lycee",
     "Latin lycée · La langue : ablatif absolu, infinitive, subjonctif, participes, métrique",
-    [
-     "2nde",
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "gr-langue-lycee",
-    "Grec lycée · La langue : alphabet, article, cas, verbes, aoriste, voix moyenne",
     [
      "2nde",
      "1re",
@@ -8168,6 +8129,135 @@
     "lca1-objets",
     "LCA 1re-Tle · Justice des dieux et des hommes, amours, cité et utopies, la Méditerranée des échanges",
     [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "la-lyc-historiens",
+    "Latin lycée · Les historiens : César, Tite-Live, Salluste, Tacite, Suétone",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "la-lyc-poetes",
+    "Latin lycée · Les poètes : Virgile, Ovide, Horace, Catulle, Lucrèce",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "la-lyc-theatre",
+    "Latin lycée · Théâtre et éloquence : Plaute, Térence, Sénèque, Cicéron",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "la-lyc-philo",
+    "Latin lycée · Philosopher à Rome : stoïciens, épicuriens, Cicéron",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "la-lyc-expressions",
+    "Latin lycée · Expressions latines et étymologie du français",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-3e",
+    "Grec ancien 3e : alphabet, mythes et racines grecques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr3-langue",
+    "Grec 3e · Lire et écrire le grec : alphabet, racines, premiers mots",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr3-cite",
+    "Grec 3e · Athènes, Sparte, le théâtre et les Jeux olympiques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "gr-lycee-textes",
+    "Grec lycée · Homère, la tragédie, l’histoire et la philosophie en textes",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-langue-lycee",
+    "Grec lycée · La langue : alphabet, article, cas, verbes, aoriste, voix moyenne",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-lyc-epopee",
+    "Grec lycée · L’épopée homérique : Iliade et Odyssée",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-lyc-theatre",
+    "Grec lycée · Le théâtre : Eschyle, Sophocle, Euripide, Aristophane",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-lyc-philo",
+    "Grec lycée · Les philosophes : Socrate, Platon, Aristote, Épicure",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-lyc-histoire",
+    "Grec lycée · Historiens et cité : Hérodote, Thucydide, Athènes et Sparte",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "gr-lyc-racines",
+    "Grec lycée · Racines grecques du vocabulaire savant",
+    [
+     "2nde",
      "1re",
      "Tle"
     ]
@@ -10460,6 +10550,20 @@
     ]
    ],
    [
+    "lles1-villes",
+    "1re · grandes villes : Madrid, Barcelone, Mexico, Buenos Aires, La Havane",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-transition",
+    "1re · l’Espagne démocratique : Transition, Constitution de 1978, Movida, défis actuels",
+    [
+     "1re"
+    ]
+   ],
+   [
     "lles1-diversite",
     "1re · diversité du monde hispanophone : al-Andalus, langues, métissages, variétés de l’espagnol",
     [
@@ -10474,8 +10578,43 @@
     ]
    ],
    [
+    "lles1-geographie",
+    "1re · géographie du monde hispanophone : Andes, Caraïbes, Patagonie, Amazonie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-fetes",
+    "1re · fêtes et traditions : Día de Muertos, Fallas, Semana Santa, Inti Raymi",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lles1-autochtones",
+    "1re · peuples autochtones : Aztèques, Mayas, Incas, langues et droits aujourd’hui",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llest-imaginaires",
     "Tle · imaginaires et réalités : Quichotte, picaresque, Don Juan, réalisme magique, mythes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llest-theatre-poesie",
+    "Tle · théâtre et poésie : Calderón, Lope de Vega, Lorca, Neruda, Mistral",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llest-cinema",
+    "Tle · le cinéma hispanique : Buñuel, Almodóvar, del Toro, Cuarón, cinéma argentin et chilien",
     [
      "Tle"
     ]
@@ -10488,8 +10627,22 @@
     ]
    ],
    [
+    "llest-femmes",
+    "Tle · femmes et émancipations : Sor Juana, Campoamor, Frida Kahlo, Ni una menos",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llest-monde",
     "Tle · l’Espagne et l’Amérique latine dans le monde : prix Nobel, cinéma, Europe, enjeux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llest-amerique",
+    "Tle · l’Amérique latine aujourd’hui : Mercosur, migrations, Amazonie, langue et influence",
     [
      "Tle"
     ]
@@ -10534,6 +10687,27 @@
     ]
    ],
    [
+    "llal1-musique",
+    "1re · la musique : Bach, Mozart, Beethoven, Wagner, du lied à Kraftwerk",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llal1-philo",
+    "1re · les philosophes : Kant, Hegel, Marx, Nietzsche, Freud, Arendt",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "llal1-cinema",
+    "1re · le cinéma : expressionnisme, Nouveau Cinéma, Good Bye Lenin!, La Vie des autres",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llal1-memoire",
     "1re · mémoire : nazisme, RDA, mur de Berlin, lieux et œuvres de mémoire",
     [
@@ -10548,6 +10722,13 @@
     ]
    ],
    [
+    "llal1-weimar",
+    "1re · de l’Empire à Weimar : Bismarck, 1918, années vingt, crise de la démocratie",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llalt-liens",
     "Tle · liens sociaux : État social, cogestion, migrations, théâtre de la société",
     [
@@ -10555,8 +10736,29 @@
     ]
    ],
    [
+    "llalt-ecologie",
+    "Tle · écologie et énergie : Energiewende, Verts, tri, Fridays for Future",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llalt-ecole",
+    "Tle · école et formation : Abitur, système dual, Länder, université",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llalt-voyages",
     "Tle · voyages : Goethe, Humboldt, Luther, exils, Europe",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llalt-sciences",
+    "Tle · savants et inventeurs : Gutenberg, Humboldt, Röntgen, Einstein, Zuse",
     [
      "Tle"
     ]
@@ -10571,6 +10773,22 @@
    [
     "llal-espace",
     "L’espace germanophone : Autriche, Suisse, dialectes, arts et culture",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "llal-villes",
+    "Villes de l’espace germanophone : Berlin, Hambourg, Munich, Vienne, Zurich",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "llal-europe",
+    "L’Allemagne en Europe : Loi fondamentale, Länder, amitié franco-allemande",
     [
      "1re",
      "Tle"
@@ -11063,6 +11281,14 @@
     ]
    ],
    [
+    "sci-biais",
+    "Biais et statistiques : corrélation, échantillons, p-value",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-decouvertes",
     "Grandes découvertes et grands savants : de Copernic à l’ADN",
     [
@@ -11079,8 +11305,32 @@
     ]
    ],
    [
+    "sci-particules",
+    "Particules élémentaires : modèle standard, Higgs, neutrinos",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-chimie",
     "Grandes idées de la chimie : mole, liaisons, réactions, équilibres, énergie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-thermo",
+    "Énergie et thermodynamique : entropie, Carnot, flèche du temps",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-materiaux",
+    "Matériaux : semi-conducteurs, supraconducteurs, graphène",
     [
      "Tle",
      "Sup"
@@ -11095,8 +11345,24 @@
     ]
    ],
    [
+    "sci-exoplanetes",
+    "Exoplanètes et vie ailleurs : transits, zone habitable",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-maths",
     "Les grands théorèmes des mathématiques : de Pythagore à Gödel",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-probas",
+    "Hasard et probabilités : Bayes, Monty Hall, loi normale",
     [
      "Tle",
      "Sup"
@@ -11111,8 +11377,40 @@
     ]
    ],
    [
+    "sci-neuro",
+    "Cerveau et neurosciences : neurones, mémoire, sommeil",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-ecologie",
+    "Écologie : écosystèmes, cycles, biodiversité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-numerique",
     "La révolution numérique : algorithmes, Turing, Internet, intelligence artificielle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-ia",
+    "Apprentissage automatique : réseaux de neurones, données, limites",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci-crypto",
+    "Cryptographie : de César à RSA et au quantique",
     [
      "Tle",
      "Sup"
@@ -11371,6 +11669,22 @@
     ]
    ],
    [
+    "banque-histoire",
+    "Histoire de la banque : des Médicis à la banque en ligne",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-relation-client",
+    "Relation client et conseil : devoir de conseil, KYC, médiation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "comptes-paiements",
     "Comptes, moyens de paiement et sécurité",
     [
@@ -11411,6 +11725,30 @@
     ]
    ],
    [
+    "banque-patrimoine",
+    "Gestion de patrimoine : assurance-vie, transmission, diversification",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-immobilier",
+    "Crédit immobilier : apport, taux, garanties, assurance emprunteur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-retraite",
+    "Retraite et prévoyance : répartition, PER, dépendance",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "placements-risque",
     "Placements et niveaux de risque",
     [
@@ -11429,6 +11767,30 @@
    [
     "monnaie",
     "Monnaie, inflation et banques centrales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-crises",
+    "Crises financières : de la tulipomanie à 2008 et 2023",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-durable",
+    "Finance durable : ESG, ISR, obligations vertes, greenwashing",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-international",
+    "Finance internationale : change, FMI, Banque mondiale, euro",
     [
      "Tle",
      "Sup"
@@ -11562,6 +11924,48 @@
     ]
    ],
    [
+    "sthr-gestion-tle",
+    "Économie-gestion hôtelière Tle : coûts, prix, rentabilité et pilotage",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-mercatique-tle",
+    "Économie-gestion hôtelière Tle : mercatique, distribution et e-réputation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-rh-tle",
+    "Économie-gestion hôtelière Tle : ressources humaines et droit du travail",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-tourisme-1re",
+    "Économie-gestion hôtelière 1re : tourisme, territoires et clientèles",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-droit-tle",
+    "Économie-gestion hôtelière Tle : droit de l’hôtellerie-restauration — licences, contrats, responsabilités",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-creation-tle",
+    "Économie-gestion hôtelière Tle : créer ou reprendre un établissement",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "sthr-cuisine-1re",
     "STC-S 1re : techniques culinaires — tailles, fonds, sauces, cuissons",
     [
@@ -11584,6 +11988,41 @@
     ]
    ],
    [
+    "sthr-gastronomie-tle",
+    "STC-S Tle : gastronomie, patrimoine et création culinaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-boissons-tle",
+    "STC-S Tle : boissons, sommellerie et consommation responsable",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-patisserie-1re",
+    "STC-S 1re : pâtisserie et boulangerie — pâtes, crèmes, chocolat, pain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-produits-1re",
+    "STC-S 1re : produits et signes de qualité — AOP, Label Rouge, gammes, fraîcheur",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sthr-arts-table-1re",
+    "STC-S 1re : arts de la table et types de service",
+    [
+     "1re"
+    ]
+   ],
+   [
     "sthr-esae-1re",
     "ESAE 1re : nutriments, micro-organismes et environnement",
     [
@@ -11599,43 +12038,22 @@
     ]
    ],
    [
-    "sthr-gestion-tle",
-    "Économie-gestion hôtelière Tle : coûts, prix, rentabilité et pilotage",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sthr-mercatique-tle",
-    "Économie-gestion hôtelière Tle : mercatique, distribution et e-réputation",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sthr-rh-tle",
-    "Économie-gestion hôtelière Tle : ressources humaines et droit du travail",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sthr-gastronomie-tle",
-    "STC-S Tle : gastronomie, patrimoine et création culinaire",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sthr-boissons-tle",
-    "STC-S Tle : boissons, sommellerie et consommation responsable",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "sthr-nutrition-tle",
     "ESAE Tle : nutrition, régimes et restauration durable",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-allergenes-tle",
+    "ESAE Tle : allergènes, intolérances et information du consommateur",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sthr-gaspillage-tle",
+    "ESAE Tle : gaspillage alimentaire, biodéchets et sobriété",
     [
      "Tle"
     ]
