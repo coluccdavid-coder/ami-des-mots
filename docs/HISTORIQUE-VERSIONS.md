@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.64 — Objectif NASA et Grandes écoles : 20 sujets chacun
+
+- Objectif NASA 14 → 20 sujets : la NASA et ses centres, programmes habités (Mercury, Gemini, Skylab, navette), grandes sondes robotiques, ingénierie spatiale, observer la Terre depuis l’espace, coopération internationale (20 questions chacun, en français, avec fiche).
+- Grandes écoles 13 → 20 sujets : chimie, économie, culture générale et dissertation, anglais des concours ; classes préparatoires, écoles de commerce, écoles d’ingénieurs et ENS.
+- Domaines regroupés, noms de chapitres traduits, nouveaux tests v14.64 ; anciens tests de comptage ajustés.
+
+## Version 14.63 — Niveau juriste et STD2A : 20 sujets chacun
+
+- Juriste 13 → 20 sujets : institutions et sources du droit, droit des contrats, responsabilité civile, droit du travail, droit de la famille, droit européen, droit administratif (20 questions chacun, en français, avec fiche).
+- STD2A 13 → 20 sujets : histoire de l’art, histoire de l’architecture, photographie et image animée, lire une image (1re) ; métiers d’art, design responsable, grands designers (Tle).
+- Domaines regroupés, noms de chapitres traduits, nouveaux tests v14.63 ; anciens tests de comptage ajustés.
+
 ## Version 14.62 — Banque et STHR : 20 sujets chacune
 
 - Banque 12 → 20 sujets : histoire de la banque, relation client, gestion de patrimoine, crédit immobilier, retraite, crises financières, finance durable, banque internationale (20 questions chacun, en français, avec fiche).
