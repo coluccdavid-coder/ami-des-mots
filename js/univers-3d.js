@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative
+import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 const D = window.UNIVERS3D;
 
@@ -274,8 +275,8 @@ function listeInterieur(a){ const I = D.interieurs[cleInt(a)], el = $('int-liste
 function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML = '<b class="nom">' + a.nom + '</b><span class="type">' + a.type + '</span>' + blocInterieur(a) + '<table>' + (a.tab || []).map(([k, v]) => '<tr><td>' + k + '</td><td>' + v + '</td></tr>').join('') + '</table><ul>' + (a.faits || []).map(f => '<li>' + f + '</li>').join('') + '</ul>';
   listeInterieur(a); const b = $('int-btn'); if(b) b.onclick = () => { const m = astres.find(x => x.userData.astre === a); if(coupeAstre && coupeAstre.m === m) fermerInterieur(); else if(m) ouvrirInterieur(m); fiche(a); }; }
 $('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; fermerInterieur(); };
-let suivi = null, vol = null;
-function choisir(m){ if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
+let suivi = null, vol = null; const decal = new THREE.Vector3();   // v14.56 : décalage choisi avec la croix pendant le suivi d’un astre
+function choisir(m){ decal.set(0, 0, 0); if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
   vol = { t0:performance.now(), d:1200, c0:ctl.target.clone(), p0:cam.position.clone(), r }; }
 const raycast = new THREE.Raycaster(), souris = new THREE.Vector2(); let bas = null;
 rendu.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; });
@@ -287,7 +288,7 @@ const montrer = (g, v) => { g.visible = v; g.traverse(o => { if(o.isCSS2DObject)
 function changerNiveau(n){ niveau = n; montrer(SOL, n === 'solaire'); montrer(VOIS, n === 'voisinage'); montrer(GAL, n === 'galaxie'); montrer(GRP, n === 'groupe'); montrer(UNI, n === 'univers');
   document.querySelectorAll('#niveaux button').forEach(b => b.classList.toggle('actif', b.dataset.n === n)); $('bloc-solaire').style.display = n === 'solaire' ? '' : 'none';
   $('niv-note').textContent = D.niveaux[n]; $('faits').innerHTML = '<ul style="margin:0 0 0 16px;padding:0">' + D.faits[n].map(f => '<li>' + f + '</li>').join('') + '</ul>';
-  suivi = null; vol = null; $('info').style.display = 'none'; ctl.target.set(n === 'groupe' ? 75 : 0, 0, 0); cam.position.set(...CAM[n]); ctl.maxDistance = CAM[n][2] * 4; ctl.minDistance = n === 'solaire' ? 0.3 : 1; soleilLum.visible = n === 'solaire'; }
+  suivi = null; vol = null; decal.set(0, 0, 0); $('info').style.display = 'none'; ctl.target.set(n === 'groupe' ? 75 : 0, 0, 0); cam.position.set(...CAM[n]); ctl.maxDistance = CAM[n][2] * 4; ctl.minDistance = n === 'solaire' ? 0.3 : 1; soleilLum.visible = n === 'solaire'; }
 document.querySelectorAll('#niveaux button').forEach(b => b.onclick = () => changerNiveau(b.dataset.n));
 $('orbites').onchange = e => orbites.visible = e.target.checked;
 $('noms').onchange = e => { etiq.domElement.style.display = e.target.checked ? '' : 'none'; };
@@ -307,6 +308,7 @@ function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d =
   const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; }
 zVal.addEventListener('input', () => zoomA(+zVal.value)); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
 $('zoom-plus').onclick = () => zoomA(+zVal.value + 10); $('zoom-moins').onclick = () => zoomA(+zVal.value - 10);
+deplacement3D({ cam, ctl, ancre:$('zoom'), onDeplace:d => { if(suivi && !vol) decal.add(d); }, onRecentrer:() => { if(!suivi) return false; decal.set(0, 0, 0); return true; } });   // v14.56
 function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; } }
 // v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
 let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
@@ -329,7 +331,7 @@ rendu.setAnimationLoop(() => { qa.tic(); const dt = Math.min(0.1, horloge.getDel
   if(suivi){ const p = suivi.getWorldPosition(new THREE.Vector3()), r = vol ? vol.r : 1;
     if(vol){ const k = Math.min(1, (performance.now() - vol.t0) / vol.d), e = k * k * (3 - 2 * k), dest = p.clone().add(new THREE.Vector3(r * 3.2, r * 3.4, r * 4.4));
       ctl.target.lerpVectors(vol.c0, p, e); cam.position.lerpVectors(vol.p0, dest, e); if(k >= 1) vol = null; }
-    else { const delta = p.clone().sub(ctl.target); ctl.target.add(delta); cam.position.add(delta); } }
+    else { const delta = p.clone().add(decal).sub(ctl.target); ctl.target.add(delta); cam.position.add(delta); } }
   ctl.update(); majZoom(); cam.updateMatrixWorld(); orienterCoupe(); uSoleilVue.value.setFromMatrixPosition(soleil.matrixWorld).applyMatrix4(cam.matrixWorldInverse); rendu.render(scene, cam); etiq.render(scene, cam); });
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); });
 const q = new URLSearchParams(location.search); if(q.get('date')){ const t = Date.parse(q.get('date')); if(!isNaN(t)) jours = (t - debut.getTime()) / 864e5; }

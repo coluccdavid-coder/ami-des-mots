@@ -8968,6 +8968,30 @@
     ]
    ],
    [
+    "geo-ondes",
+    "Ondes sismiques : P, S, surface, magnitude",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-tsunamis",
+    "Tsunamis : formation, propagation, alerte",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-risque-sismique",
+    "Risque sismique : aléa, prévention, constructions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "geodynamique",
     "Géodynamique : plaques, magnétisme, gravité",
     [
@@ -8992,8 +9016,48 @@
     ]
    ],
    [
+    "geo-paleomag",
+    "Champ magnétique et paléomagnétisme",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-prospection",
+    "Prospection géophysique : sonder le sous-sol",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-manteau",
+    "Tomographie et convection du manteau",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "volcans-planetes",
     "Volcans, risques et planètes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-volcans",
+    "Surveiller les volcans : signes, gaz, risques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-planetes",
+    "Planètes telluriques, Lune et impacts",
     [
      "Tle",
      "Sup"
@@ -9016,8 +9080,32 @@
     ]
    ],
    [
+    "geo-paleoclimats",
+    "Paléoclimats : lire les climats du passé",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-cryosphere",
+    "Glaciers, calottes et cryosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "eau-terre",
     "L’eau sur Terre : cycle, nappes, crues, sécheresses",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-oceans",
+    "Courants, marées et niveau des mers",
     [
      "Tle",
      "Sup"
@@ -10230,6 +10318,41 @@
     ]
    ],
    [
+    "snt-securite",
+    "Cybersécurité au quotidien",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-citoyen",
+    "Citoyenneté numérique, droit et vie privée",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-histoire",
+    "Histoire de l’informatique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-ia",
+    "Intelligence artificielle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-metiers",
+    "Métiers du numérique et orientation",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "snt-donnees",
     "Les données structurées et leur traitement",
     [
@@ -10244,6 +10367,41 @@
     ]
    ],
    [
+    "snt-python",
+    "Programmer en Python",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-codage",
+    "Codage de l’information : binaire, texte, images",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-algo",
+    "Algorithmique : boucles, conditions, recherche et tri",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-environnement",
+    "Numérique et environnement : cloud, appareils, sobriété",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-tableur",
+    "Tableurs et bases de données",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "snt-embarque",
     "Informatique embarquée et objets connectés",
     [
@@ -10253,6 +10411,27 @@
    [
     "snt-photo",
     "La photographie numérique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-robotique",
+    "Robotique, capteurs et actionneurs",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-son-video",
+    "Son et vidéo numériques",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-materiel",
+    "L’ordinateur et ses composants",
     [
      "2nde"
     ]
@@ -12841,6 +13020,26 @@
     ]
    ],
    [
+    "dec-maths-anciennes",
+    "Mathématiques anciennes : Babylone, Égypte, Grèce, Inde, monde arabe",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-maths-modernes",
+    "Mathématiques modernes : de Descartes à Mirzakhani",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "dec-physique",
     "Physique : de Newton au boson de Higgs",
     [
@@ -12853,6 +13052,66 @@
    [
     "dec-astro",
     "Astronomie : de Copernic à l’image d’un trou noir",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-mesure",
+    "La mesure du monde : mètre, temps, vitesse de la lumière",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-chimie",
+    "Chimie : de Lavoisier au tableau périodique et aux plastiques",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-energie",
+    "Énergie et électricité : de la vapeur à la batterie lithium-ion",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-atome",
+    "L’atome et la lumière : rayons X, radioactivité, quantique",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-espace",
+    "La conquête spatiale : de Spoutnik au télescope James-Webb",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-inventions",
+    "Inventions qui ont changé le monde : du papier au laser",
     [
      "2nde",
      "1re",
@@ -12881,8 +13140,58 @@
     ]
    ],
    [
+    "dec-medecine",
+    "Histoire de la médecine : d’Hippocrate à la greffe",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-genetique",
+    "Génétique : de Mendel au génome humain",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-evolution",
+    "Évolution et origines de l’humanité",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-terre-ocean",
+    "Histoire de la Terre et des océans : de Hutton à la tectonique",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "dec-info",
     "Informatique et IA : d’Ada Lovelace à AlphaFold",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec-communications",
+    "Communications : de l’imprimerie au GPS",
     [
      "2nde",
      "1re",
@@ -13475,6 +13784,30 @@
     ]
    ],
    [
+    "psy-sante",
+    "Santé mentale : repères, idées reçues et où trouver de l’aide",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-travail",
+    "Psychologie du travail et des organisations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-ethique",
+    "Déontologie et pratique du psychologue",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "psy-courants",
     "Les grands courants de la psychologie",
     [
@@ -13485,6 +13818,30 @@
    [
     "psy-experiences",
     "Expériences célèbres : Pavlov, Asch, Milgram, Piaget…",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-sociale",
+    "Psychologie sociale : groupes, influence, préjugés",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-histoire",
+    "Histoire de la psychologie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-therapies",
+    "Les psychothérapies",
     [
      "Tle",
      "Sup"
@@ -13507,6 +13864,38 @@
     ]
    ],
    [
+    "psy-neuro",
+    "Neuropsychologie : cerveau et comportement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-perception",
+    "Perception, attention et illusions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-emotions",
+    "Émotions, stress et motivation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-langage",
+    "Langage, pensée et raisonnement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "psy-piaget",
     "Développement de l’enfant : les stades de Piaget",
     [
@@ -13517,6 +13906,30 @@
    [
     "psy-stats",
     "Statistiques du psychologue : score z, médiane, pourcentages",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-developpement",
+    "Développement de l’enfant et de l’adolescent : attachement, identité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-methodes",
+    "Méthodes de recherche en psychologie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-tests",
+    "Tests et évaluation psychologique",
     [
      "Tle",
      "Sup"
@@ -13532,8 +13945,64 @@
     ]
    ],
    [
+    "master-algebre",
+    "Algèbre avancée : groupes, anneaux, corps, théorie de Galois",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-proba",
+    "Probabilités : convergences, martingales, chaînes de Markov",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-complexe",
+    "Analyse complexe et équations aux dérivées partielles",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-nombres",
+    "Théorie des nombres, géométrie et topologie",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "master-medecine",
     "Médecine approfondie : physiopathologie, pharmacologie, immunologie, recherche clinique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-cardio",
+    "Physiopathologie cardiovasculaire et respiratoire",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-neuro",
+    "Neurologie clinique : AVC, maladies neurodégénératives",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-infectio",
+    "Infectiologie, épidémiologie et santé publique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-genetique",
+    "Génétique médicale, cancérologie et thérapies innovantes",
     [
      "Sup"
     ]
@@ -13546,8 +14015,64 @@
     ]
    ],
    [
+    "master-penal",
+    "Droit pénal et procédure pénale approfondis",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-international",
+    "Droit international public et droits de l’homme",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-affaires",
+    "Droit des affaires et des sociétés",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-administratif",
+    "Droit administratif : grands arrêts et contentieux",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "master-physique",
     "Physique fondamentale : relativité, mécanique quantique, cosmologie, particules",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-statistique",
+    "Physique statistique et thermodynamique",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-em",
+    "Électromagnétisme et optique avancés",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-condense",
+    "Physique de la matière condensée",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-astro",
+    "Astrophysique et physique nucléaire",
     [
      "Sup"
     ]
@@ -13614,6 +14139,138 @@
     "culture-tle",
     "Culture générale terminale : grandes questions, économie contemporaine, arts du XXe siècle",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "cult-peinture",
+    "Grands peintres et tableaux",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-architecture",
+    "Architecture et monuments du monde",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-sculpture-photo",
+    "Sculpture et photographie",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-mythes",
+    "Mythes, contes et grands récits",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-classique",
+    "Musique classique et opéra",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-actuelles",
+    "Jazz, rock, rap et musiques du monde",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-cinema",
+    "Cinéma et animation",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-scene",
+    "Théâtre, danse et cirque",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-economie",
+    "Économie au quotidien : prix, monnaie, entreprises",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-institutions",
+    "Institutions et citoyenneté : France, Europe, monde",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "cult-geographie",
+    "Géographie du monde : capitales, fleuves, montagnes",
+    [
+     "5e",
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
      "Tle"
     ]
    ]
