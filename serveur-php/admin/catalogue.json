@@ -5680,6 +5680,13 @@
     ]
    ],
    [
+    "hlp-t-temps",
+    "Tle · La recherche de soi : le temps, la mémoire et l’écriture de soi",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "hlp-t-creation",
     "Tle · L’humanité en question : création, continuités et ruptures",
     [
@@ -5701,25 +5708,17 @@
     ]
    ],
    [
+    "hlp-t-techniques",
+    "Tle · L’humanité en question : l’humain face aux sciences et aux techniques",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "hlp-p-parole",
     "1re · Les pouvoirs de la parole (de l’Antiquité à l’âge classique)",
     [
      "1re"
-    ]
-   ],
-   [
-    "hlp-p-monde",
-    "1re · Les représentations du monde (Renaissance, âge classique, Lumières)",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "cours-hlp",
-    "HLP 1re-Tle : pouvoirs de la parole, représentations du monde, l’humain, la recherche de soi",
-    [
-     "1re",
-     "Tle"
     ]
    ],
    [
@@ -5744,6 +5743,20 @@
     ]
    ],
    [
+    "hlp1-dialogue",
+    "1re · Dialoguer et débattre : Socrate, Montaigne, Diderot, Voltaire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp-p-monde",
+    "1re · Les représentations du monde (Renaissance, âge classique, Lumières)",
+    [
+     "1re"
+    ]
+   ],
+   [
     "hlp1-decouverte-monde",
     "1re · Découverte du monde et pluralité des cultures",
     [
@@ -5762,6 +5775,14 @@
     "1re · L’homme et l’animal",
     [
      "1re"
+    ]
+   ],
+   [
+    "cours-hlp",
+    "HLP 1re-Tle : pouvoirs de la parole, représentations du monde, l’humain, la recherche de soi",
+    [
+     "1re",
+     "Tle"
     ]
    ]
   ],
@@ -6485,27 +6506,6 @@
     ]
    ],
    [
-    "stl-biotech-1re",
-    "Biotechnologies 1re : sécurité, microbiologie, mesures au laboratoire",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "stl-spcl-1re",
-    "SPCL : chimie des solutions, analyses, ondes et capteurs",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "stl-bbb-tle",
-    "Biochimie-biologie-biotechnologies Tle : immunologie, génie génétique, enzymes, bioproduction",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "stl-biochimie-1re",
     "Biochimie-biologie 1re (2) : biomolécules, enzymes, ADN et métabolisme",
     [
@@ -6515,6 +6515,20 @@
    [
     "stl-cellule-1re",
     "Biochimie-biologie 1re : cellules, micro-organismes et microscopie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-physio-1re",
+    "Biochimie-biologie 1re : physiologie humaine — digestion, respiration, circulation, régulations",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "stl-biotech-1re",
+    "Biotechnologies 1re : sécurité, microbiologie, mesures au laboratoire",
     [
      "1re"
     ]
@@ -6536,6 +6550,20 @@
     ]
    ],
    [
+    "stl-microbio-alim-tle",
+    "Biotechnologies Tle : microbiologie alimentaire et environnementale — hygiène, fermentations, eau",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-1re",
+    "SPCL : chimie des solutions, analyses, ondes et capteurs",
+    [
+     "1re"
+    ]
+   ],
+   [
     "stl-spcl-chimie-1re",
     "SPCL 1re (2) : chimie — réactions, titrages, chromatographie, sécurité",
     [
@@ -6547,6 +6575,34 @@
     "SPCL 1re (3) : physique — ondes, optique, capteurs, fluides, thermique",
     [
      "1re"
+    ]
+   ],
+   [
+    "stl-spcl-chimie-tle",
+    "SPCL Tle : chimie — synthèse organique, analyse spectrale, équilibres, électrochimie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-physique-tle",
+    "SPCL Tle : physique — mécanique, fluides, ondes, thermodynamique, capteurs",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-spcl-materiaux-tle",
+    "SPCL Tle : matériaux — polymères, métaux, corrosion, verre, composites",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "stl-bbb-tle",
+    "Biochimie-biologie-biotechnologies Tle : immunologie, génie génétique, enzymes, bioproduction",
+    [
+     "Tle"
     ]
    ],
    [
@@ -6578,15 +6634,8 @@
     ]
    ],
    [
-    "stl-spcl-chimie-tle",
-    "SPCL Tle : chimie — synthèse organique, analyse spectrale, équilibres, électrochimie",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "stl-spcl-physique-tle",
-    "SPCL Tle : physique — mécanique, fluides, ondes, thermodynamique, capteurs",
+    "stl-analyses-tle",
+    "Biochimie-biologie-biotechnologies Tle : analyses de biologie médicale",
     [
      "Tle"
     ]
@@ -8928,8 +8977,60 @@
     ]
    ],
    [
+    "epigenetique",
+    "Épigénétique et régulation des gènes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen-lic-regulation",
+    "Licence · régulation de l’expression des gènes : opérons, chromatine, ARN régulateurs",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-developpement",
+    "Master · génétique du développement : gènes Hox, morphogènes, cellules souches",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-histoire",
+    "Grandes découvertes de la génétique : de Mendel à CRISPR",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "heredite",
     "Hérédité, méiose et génétique des populations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen-lic-cartographie",
+    "Licence · liaison et cartographie génétique : recombinaison, centimorgans, test trois points",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-quantitative",
+    "Master · génétique quantitative : héritabilité, réponse à la sélection, QTL",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-plantes",
+    "Génétique des plantes : hybrides, polyploïdie, sélection et diversité",
     [
      "Tle",
      "Sup"
@@ -8944,6 +9045,28 @@
     ]
    ],
    [
+    "gen-lic-populations",
+    "Licence · génétique des populations : Hardy-Weinberg, dérive, sélection",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-evolution-moleculaire",
+    "Master · évolution moléculaire : dN/dS, horloge moléculaire, duplications",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-origines",
+    "Génétique des origines humaines : Néandertal, Denisova, migrations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "genetique-medicale",
     "Génétique médicale",
     [
@@ -8952,8 +9075,23 @@
     ]
    ],
    [
-    "epigenetique",
-    "Épigénétique et régulation des gènes",
+    "bioethique",
+    "Bioéthique : tests génétiques, données, édition du génome",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen-mas-conseil",
+    "Master · conseil génétique : calcul de risque, arbres, probabilités de Bayes",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "gen-cytogenetique",
+    "Cytogénétique : chromosomes, caryotype et anomalies chromosomiques",
     [
      "Tle",
      "Sup"
@@ -8976,65 +9114,8 @@
     ]
    ],
    [
-    "bioethique",
-    "Bioéthique : tests génétiques, données, édition du génome",
-    [
-     "Tle",
-     "Sup"
-    ]
-   ],
-   [
-    "gen-lic-populations",
-    "Licence · génétique des populations : Hardy-Weinberg, dérive, sélection",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-lic-cartographie",
-    "Licence · liaison et cartographie génétique : recombinaison, centimorgans, test trois points",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-lic-regulation",
-    "Licence · régulation de l’expression des gènes : opérons, chromatine, ARN régulateurs",
-    [
-     "Sup"
-    ]
-   ],
-   [
     "gen-lic-genomique",
     "Licence · génomique et bioinformatique : séquençage, assemblage, BLAST, GWAS",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-mas-quantitative",
-    "Master · génétique quantitative : héritabilité, réponse à la sélection, QTL",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-mas-evolution-moleculaire",
-    "Master · évolution moléculaire : dN/dS, horloge moléculaire, duplications",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-mas-developpement",
-    "Master · génétique du développement : gènes Hox, morphogènes, cellules souches",
-    [
-     "Sup"
-    ]
-   ],
-   [
-    "gen-mas-conseil",
-    "Master · conseil génétique : calcul de risque, arbres, probabilités de Bayes",
     [
      "Sup"
     ]
@@ -9422,6 +9503,14 @@
     ]
    ],
    [
+    "ast-physique-stellaire",
+    "Physique stellaire : diagramme HR, spectres, rayonnement, fusion et évolution des étoiles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "missions-spatiales",
     "Grandes missions spatiales",
     [
@@ -9573,6 +9662,14 @@
     ]
    ],
    [
+    "geo-carte",
+    "Lire une carte géologique : légende, principes stratigraphiques, plis, failles, coupes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "risques-naturels",
     "Risques naturels : séismes, volcans, inondations, cyclones",
     [
@@ -9591,6 +9688,14 @@
    [
     "geo-volcans",
     "Volcans : subduction, point chaud ou rift ?",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geo-eau",
+    "L’eau souterraine : aquifères, nappes, karst et gestion de la ressource",
     [
      "Tle",
      "Sup"
@@ -10048,6 +10153,20 @@
     ]
    ],
    [
+    "ll1-nouvelle",
+    "1re · la nouvelle anglophone : Poe, O. Henry, Joyce, Mansfield, Hemingway, Carver, Munro",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-cinema",
+    "1re · le cinéma anglophone : Chaplin, Hitchcock, Welles, Kubrick, Spielberg, Campion",
+    [
+     "1re"
+    ]
+   ],
+   [
     "ll1-rencontres",
     "1re · l’amour et l’amitié : Shakespeare, Austen, Brontë, Steinbeck",
     [
@@ -10057,6 +10176,13 @@
    [
     "ll1-autre",
     "1re · la relation à l’autre et la confrontation à la différence",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-theatre",
+    "1re · le théâtre anglophone : Shakespeare, Wilde, Shaw, Miller, Williams, Beckett",
     [
      "1re"
     ]
@@ -10083,8 +10209,29 @@
     ]
    ],
    [
+    "llt-poesie",
+    "Tle · la poésie de langue anglaise : romantiques, Whitman, Frost, Hughes, Plath, Heaney",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-roman",
+    "Tle · le roman de langue anglaise : Defoe, Dickens, Woolf, Fitzgerald, Morrison, Ishiguro",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llt-voyages",
     "Tle · exploration, ancrages et héritages, migration et exil",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-monde",
+    "Tle · littératures du monde anglophone : héritages coloniaux, diasporas, identités",
     [
      "Tle"
     ]
@@ -10123,34 +10270,6 @@
    [
     "ll-bac",
     "Tle · l’épreuve de LLCER anglais : écrit de 3 h 30, oral de 20 minutes",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ll1-nouvelle",
-    "1re · la nouvelle anglophone : Poe, O. Henry, Joyce, Mansfield, Hemingway, Carver, Munro",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "ll1-theatre",
-    "1re · le théâtre anglophone : Shakespeare, Wilde, Shaw, Miller, Williams, Beckett",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "llt-poesie",
-    "Tle · la poésie de langue anglaise : romantiques, Whitman, Frost, Hughes, Plath, Heaney",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "llt-monde",
-    "Tle · littératures du monde anglophone : héritages coloniaux, diasporas, identités",
     [
      "Tle"
     ]
@@ -13927,6 +14046,17 @@
     ]
    ],
    [
+    "aero-fabrication",
+    "Fabriquer un avion : assemblage, composites, usinage, contrôles et essais",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-histoire",
     "De la montgolfière à Mars : histoire de l’aviation et de l’espace",
     [
@@ -13960,6 +14090,17 @@
    [
     "aero-futur",
     "L’air et l’espace de demain : carburants durables, hydrogène, IA, lune",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero-drones",
+    "Les drones : fonctionnement, usages et règles de vol",
     [
      "3e",
      "2nde",

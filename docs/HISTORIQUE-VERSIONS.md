@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.65 — Toutes les matières françaises à 20 sujets au moins
+
+- 18 nouveaux sujets de 20 questions, en français, chacun avec sa fiche :
+  - STL 16 → 20 : physiologie humaine, analyses de biologie médicale, microbiologie alimentaire et environnementale, matériaux ;
+  - Généticien 16 → 20 : cytogénétique, grandes découvertes de la génétique, génétique des plantes, origines humaines ;
+  - HLP 17 → 20 : dialoguer et débattre, le temps et l’écriture de soi, l’humain face aux sciences et aux techniques ;
+  - Géologue 18 → 20 : lire une carte géologique, l’eau souterraine ;
+  - LLCER anglais 18 → 20 : le cinéma anglophone, le roman de langue anglaise ;
+  - Aéronautique et spatial 18 → 20 : les drones, fabriquer un avion (avec leur vue 3D) ;
+  - Astrophysicien 19 → 20 : physique stellaire (avec sa vue 3D).
+- Domaines regroupés, noms de chapitres traduits, nouveaux tests v14.65.
+
 ## Version 14.64 — Objectif NASA et Grandes écoles : 20 sujets chacun
 
 - Objectif NASA 14 → 20 sujets : la NASA et ses centres, programmes habités (Mercury, Gemini, Skylab, navette), grandes sondes robotiques, ingénierie spatiale, observer la Terre depuis l’espace, coopération internationale (20 questions chacun, en français, avec fiche).

@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-31d1c69cf1';
+const CACHE = 'amidesmots-cb1698a238';
 const FICHIERS = [
  "./",
  "index.html",
@@ -336,6 +336,8 @@ const FICHIERS = [
  "js/mat-geneticien-licence.js",
  "js/mat-geneticien-master.js",
  "js/mat-genetique-calculs.js",
+ "js/mat-geneticien-20-1.js",
+ "js/mat-geneticien-20-2.js",
  "js/mat-experts-sciences.js",
  "js/mat-experts-plus.js",
  "js/mat-experts-plus2.js",
@@ -385,6 +387,7 @@ const FICHIERS = [
  "js/mat-hggsp-plus.js",
  "js/mat-lca-plus.js",
  "js/mat-si-llcer-plus.js",
+ "js/mat-llcer-anglais-20.js",
  "js/mat-si-calculs.js",
  "js/mat-llcer-espagnol.js",
  "js/mat-llcer-espagnol-1re-plus.js",
@@ -747,6 +750,7 @@ const FICHIERS = [
  "js/mat-emc-lycee.js",
  "js/mat-histoire-niveaux.js",
  "js/mat-niveaux-revus-2026.js",
+ "js/mat-hlp-20.js",
  "js/mat-histoire-1re-plus.js",
  "js/mat-svt-1re-plus.js",
  "js/mat-francais-1re-plus.js",
@@ -788,6 +792,8 @@ const FICHIERS = [
  "js/mat-stmg-complet-2.js",
  "js/mat-stl-complet.js",
  "js/mat-stl-complet-2.js",
+ "js/mat-stl-20-1.js",
+ "js/mat-stl-20-2.js",
  "js/mat-std2a.js",
  "js/mat-std2a-2.js",
  "js/mat-std2a-plus.js",
@@ -888,6 +894,7 @@ const FICHIERS = [
  "js/mat-enseignant-20-2.js",
  "js/cours-fiches-sup-enseignant-info.js",
  "js/mat-geologue-plus.js",
+ "js/mat-geologue-20.js",
  "js/mat-decouvertes.js",
  "js/mat-decouvertes-20-1.js",
  "js/mat-decouvertes-20-2.js",
@@ -895,6 +902,8 @@ const FICHIERS = [
  "js/mat-aerospatial-plus.js",
  "js/mat-aerospatial-plus-2.js",
  "js/mat-niveaux-ouverts.js",
+ "js/mat-aerospatial-20.js",
+ "js/mat-astrophysicien-20.js",
  "js/mat-mathematicien-infini.js",
  "js/mat-defis-niveau.js",
  "js/mat-psychologie.js",
