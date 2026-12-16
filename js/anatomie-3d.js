@@ -10,6 +10,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {GTAOPass} from 'three/addons/postprocessing/GTAOPass.js';
 import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative, occlusion à mi-définition
+import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
@@ -627,6 +628,7 @@ function zoomA(p){ p=Math.max(0,Math.min(100,p)); const [a,b]=zLog(), d=Math.exp
   const dir=cam.position.clone().sub(ctl.target); if(dir.length()<1e-6) dir.set(0,0,1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value=String(Math.round(p)); zPct.textContent=Math.round(p)+' %'; }
 zVal.addEventListener('input',()=>zoomA(+zVal.value)); zVal.addEventListener('pointerdown',()=>zTouche=true); addEventListener('pointerup',()=>zTouche=false);
 document.getElementById('zoom-plus').onclick=()=>zoomA(+zVal.value+10); document.getElementById('zoom-moins').onclick=()=>zoomA(+zVal.value-10);
+deplacement3D({ cam, ctl, ancre:document.getElementById('zoom') });   // v14.56 : déplacer la vue sans toucher au modèle
 function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p=pctDe(cam.position.distanceTo(ctl.target)); if(String(p)!==zVal.value){ zVal.value=String(Math.round(p)); zPct.textContent=Math.round(p)+' %'; } }
 // v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
 let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };

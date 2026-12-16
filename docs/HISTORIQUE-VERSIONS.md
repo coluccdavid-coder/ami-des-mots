@@ -5,6 +5,45 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.58 — Culture générale et Géophysicien à 20 sujets
+
+- Culture générale : 11 nouveaux chapitres thématiques de 20 questions avec fiche (peinture, architecture, sculpture et photographie, musique classique et opéra, jazz-rock-rap et musiques du monde, cinéma, théâtre-danse-cirque, mythes et grands récits, économie au quotidien, institutions et citoyenneté, géographie du monde) : 9 → 20 sujets, de la 5e à la terminale, en trois nouveaux domaines traduits.
+- Niveau géophysicien : 11 nouveaux chapitres de 20 questions avec fiche (ondes sismiques, tsunamis, risque sismique, paléomagnétisme, prospection, tomographie et manteau, surveillance des volcans, planètes et impacts, paléoclimats, cryosphère, courants-marées-niveau des mers) : 9 → 20 sujets.
+- Questions en français, noms de chapitres traduits en 5 langues, domaines toujours groupés.
+- Atelier 3D : la vue se cadre automatiquement sur les pièces du modèle réellement affiché, centré dans la zone visible et en entier — la station spatiale et le rover NASA ne sortent plus de l’écran ; le bouton ⌖ de la croix recadre le modèle entier.
+- Tests v9.7, v10.40, v12.13 et v13.63 adaptés (chapitres traduits ou générés) ; trois nouveaux tests v14.58.
+
+## Version 14.57 — Master et Grandes découvertes à 20 sujets
+
+- Niveau master : 16 nouveaux chapitres de 20 questions avec fiche (algèbre, probabilités, analyse complexe, théorie des nombres, cardiologie, neurologie, infectiologie, génétique médicale, droit pénal, international, des affaires, administratif, statistique, électromagnétisme, matière condensée, astrophysique) : 4 → 20 sujets.
+- Grandes découvertes : 13 nouveaux chapitres de 20 questions avec fiche (mathématiques anciennes et modernes, mesure du monde, chimie, énergie, atome et lumière, conquête spatiale, inventions, médecine, génétique, évolution, histoire de la Terre et des océans, communications) : 7 → 20 sujets.
+- Questions en français, noms de chapitres traduits en 5 langues, domaines toujours groupés.
+- Tests v13.49 et v13.61 adaptés (ils comptent les chapitres générés) ; deux nouveaux tests v14.57.
+
+## Version 14.56 — Déplacer la vue 3D sans toucher au modèle
+
+- Nouvelle croix « DÉPLACER » sous le zoom, dans l’atelier du prototypiste, l’atlas du corps humain, la galerie 3D et l’univers : ↑ ← → ↓ font glisser la vue tant que le bouton reste enfoncé, ⌖ recentre.
+- Les flèches du clavier font de même (sauf dans un champ ou sur un curseur).
+- Le pas suit la distance (aussi fin de près que de loin) ; dans l’univers, le décalage est conservé pendant le suivi d’une planète.
+- Module commun js/deplacement-3d.js, disponible hors ligne ; nouveau test v14.56.
+
+## Version 14.55 — SNT à 20 sujets
+
+- La matière SNT (seconde) passe de 7 à 20 chapitres : 13 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (260 questions).
+- Réseaux et Web : cybersécurité au quotidien, citoyenneté numérique et vie privée, histoire de l’informatique, intelligence artificielle, métiers du numérique.
+- Données et localisation : programmer en Python, codage de l’information, algorithmique, numérique et environnement, tableurs et bases de données.
+- Objets et images : robotique et capteurs, son et vidéo numériques, l’ordinateur et ses composants.
+- Questions en français, noms de chapitres traduits ; le test v13.80 compte désormais les 7 thèmes traduits ; nouveau test v14.55.
+
+## Version 14.54 — Psychologie à 20 sujets
+
+- La matière Psychologie passe de 7 à 20 chapitres : 13 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (260 questions).
+- Cerveau et cognition : neuropsychologie, perception et attention, émotions et stress, langage et pensée.
+- Développement et méthodes : développement de l’enfant et de l’adolescent, méthodes de recherche, tests et évaluation.
+- Grands courants et expériences : psychologie sociale, histoire de la psychologie, psychothérapies.
+- Études et métiers : santé mentale (repères, idées reçues, où trouver de l’aide), psychologie du travail, déontologie.
+- Contenu éducatif, sans conseil de traitement ; questions en français, noms de chapitres traduits ; nouveau test v14.54.
+
 ## Version 14.53 — Enseignant à 20 sujets
 
 - La matière Enseignant passe de 6 à 20 chapitres : 14 nouveaux chapitres de 20 questions expliquées, chacun avec sa fiche (280 questions).

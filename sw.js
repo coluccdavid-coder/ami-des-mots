@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-f641e7276f';
+const CACHE = 'amidesmots-8869adad7e';
 const FICHIERS = [
  "./",
  "index.html",
@@ -375,6 +375,8 @@ const FICHIERS = [
  "js/mat-ses-2nde.js",
  "js/mat-ses-calculs.js",
  "js/mat-snt.js",
+ "js/mat-snt-20-1.js",
+ "js/mat-snt-20-2.js",
  "js/mat-histoire-2nde-plus.js",
  "js/mat-svt-calculs.js",
  "js/mat-svt-spe-calculs.js",
@@ -842,6 +844,8 @@ const FICHIERS = [
  "js/mat-sante-plus.js",
  "js/mat-anglais-inter-2nde.js",
  "js/mat-experts-calculs.js",
+ "js/mat-geophysicien-20-1.js",
+ "js/mat-geophysicien-20-2.js",
  "js/mat-grandes-ecoles-acces.js",
  "js/maths-tle-expertes.js",
  "js/maths-tle-complementaires.js",
@@ -865,6 +869,8 @@ const FICHIERS = [
  "js/cours-fiches-sup-enseignant-info.js",
  "js/mat-geologue-plus.js",
  "js/mat-decouvertes.js",
+ "js/mat-decouvertes-20-1.js",
+ "js/mat-decouvertes-20-2.js",
  "js/mat-aerospatial.js",
  "js/mat-aerospatial-plus.js",
  "js/mat-aerospatial-plus-2.js",
@@ -872,6 +878,8 @@ const FICHIERS = [
  "js/mat-mathematicien-infini.js",
  "js/mat-defis-niveau.js",
  "js/mat-psychologie.js",
+ "js/mat-psychologie-20-1.js",
+ "js/mat-psychologie-20-2.js",
  "js/cours-fiches-mathematicien-infini-en.js",
  "js/mat-defis-plus.js",
  "js/mat-defis-francais.js",
@@ -882,7 +890,11 @@ const FICHIERS = [
  "js/mat-defis-culture-plus.js",
  "js/mat-trad-en-defis-culture.js",
  "js/mat-master.js",
+ "js/mat-master-20-1.js",
+ "js/mat-master-20-2.js",
  "js/mat-culture-generale.js",
+ "js/mat-culture-20-1.js",
+ "js/mat-culture-20-2.js",
  "js/themes.js",
  "js/mod-angleterre.js",
  "js/mod-programmes.js",
@@ -900,6 +912,7 @@ const FICHIERS = [
  "js/atelier-aero-3d.js",
  "js/atelier-aero-3d-donnees.js",
  "js/perf-3d.js",
+ "js/deplacement-3d.js",
  "galerie-nasa-3d.html",
  "js/galerie-nasa-3d.js",
  "js/galerie-nasa-3d-donnees.js",

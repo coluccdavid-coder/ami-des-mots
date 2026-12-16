@@ -13,6 +13,7 @@ import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative, occlusion à mi-définition
+import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 const D = window.ATELIER3D, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
 
@@ -628,7 +629,7 @@ function chargerStationNasa(M){ chargeurGLB.load('assets/nasa/iss-pieces.glb', g
     const piv = new THREE.Group(); piv.rotation.z = -Math.PI / 2; piv.scale.setScalar(E); piv.position.set(-10.8 * E, 0, 0); piv.add(n);
     n.traverse(o => { if(o.isMesh){ o.castShadow = o.receiveShadow = true; if(o.material.map) o.material.map.anisotropy = 8; } });
     poserGroupe(M, id, piv, D.modeles.station.pieces[id].mat, DIR_STATION[id]); }
-  M.groupe.updateMatrixWorld(true); appliquer(); poserEtiquettes(); placer(); }, undefined, () => {}); }
+  M.groupe.updateMatrixWorld(true); appliquer(); poserEtiquettes(); placer();  recadrerSiIntact(); }, undefined, () => {}); }
 
 // ===== CAPSULE ET MODULE DE SERVICE (retour sur Terre animé) =====
 function capsule(){ const M = nouveau();
@@ -748,7 +749,7 @@ function chargerRoverNasa(M){ chargeurGLB.load('assets/nasa/perseverance-pieces.
     poserGroupe(M, id, piv, D.modeles.rover.pieces[id].mat, roue ? [0, 0, Math.sign(piv.position.z) * 1.4] : DIR_ROVER[id]);
     if(roue) roues.push(piv); if(id === 'bras_r') bras = piv; }
   M.nasa = { roues, bras }; M.groupe.updateMatrixWorld(true);
-  if(M.anim) M.anim.f(animT, animEnCours); appliquer(); poserEtiquettes(); placer(); }, undefined, () => {}); }
+  if(M.anim) M.anim.f(animT, animEnCours); appliquer(); poserEtiquettes(); placer();  recadrerSiIntact(); }, undefined, () => {}); }
 
 // ===== LANCEUR RÉUTILISABLE (retour et atterrissage animés) =====
 function reutilisable(){ const M = nouveau(), R = 1.85;
@@ -839,7 +840,20 @@ function charger(k){ if(modele){ scene.remove(modele.groupe); modele.groupe.trav
   const M = D.modeles[k]; $('intro').textContent = M.intro; $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
   $('pieces').innerHTML = ''; for(const id in M.pieces){ if(!modele.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = M.pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
   $('bloc-flux').style.display = modele.fluxPts ? '' : 'none'; if(modele.fluxPts) modele.fluxPts.visible = flux;
-  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); }
+  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); }
+// v14.58 : cadrage calculé sur le modèle réellement affiché (les modèles NASA arrivent après la version simplifiée) — centré dans la zone visible, en entier
+let dernierCadre = null, vueImposee = false;
+function cadrer(){ if(!modele || vueImposee) return; modele.groupe.updateMatrixWorld(true);
+  const b = new THREE.Box3(); for(const id in modele.pieces) b.union(boitePiece(id)); if(b.isEmpty()) b.setFromObject(modele.groupe); if(b.isEmpty()) return;   // les pièces seules, sans le décor (rochers…)
+  const c = b.getCenter(new THREE.Vector3()), dir = cam.position.clone().sub(ctl.target); if(dir.lengthSq() < 1e-9) dir.set(0.3, 0.25, 1); dir.normalize();
+  const av = dir.clone().negate(), dr = new THREE.Vector3().crossVectors(av, new THREE.Vector3(0, 1, 0)).normalize(), ht = new THREE.Vector3().crossVectors(dr, av);
+  const vis = innerWidth > 700 ? Math.max(200, innerWidth - 340) : innerWidth, tV = Math.tan(cam.fov * Math.PI / 360), tH = tV * vis / innerHeight;
+  let d = 0; for(let k = 0; k < 8; k++){ const p = new THREE.Vector3(k & 1 ? b.max.x : b.min.x, k & 2 ? b.max.y : b.min.y, k & 4 ? b.max.z : b.min.z).sub(c);
+    const x = Math.abs(p.dot(dr)), y = Math.abs(p.dot(ht)), z = p.dot(av); d = Math.max(d, x / tH - z, y / tV - z); }
+  d = Math.max(d * 1.12, modele.dist / 30); ctl.maxDistance = Math.max(modele.dist, d * 1.8); ctl.minDistance = Math.min(ctl.minDistance, d / 20);
+  ctl.target.copy(c); cam.position.copy(c).addScaledVector(dir, d); ctl.update(); dernierCadre = { t:ctl.target.clone(), p:cam.position.clone() }; }
+// après l’arrivée d’un modèle NASA : on recadre, sauf si l’élève a déjà bougé la vue
+function recadrerSiIntact(){ if(!dernierCadre || (cam.position.distanceTo(dernierCadre.p) < 1e-3 && ctl.target.distanceTo(dernierCadre.t) < 1e-3)) cadrer(); }
 function choisir(id){ choisi = id; if(examen && examen !== id){ examiner(id); return; } appliquer(); document.querySelectorAll('#pieces .btn').forEach(b => b.classList.toggle('actif', b.dataset.p === id));
   const d = D.modeles[cle].pieces[id], m = D.materiaux[d.mat];
   $('info-corps').innerHTML = '<b class="nom">' + d.nom + '</b><div class="type">' + D.modeles[cle].nom + '</div><p>' + d.role + '</p><table>' +
@@ -874,6 +888,7 @@ function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d =
   const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update(); zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; }
 zVal.addEventListener('input', () => zoomA(+zVal.value)); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
 $('zoom-plus').onclick = () => zoomA(+zVal.value + 10); $('zoom-moins').onclick = () => zoomA(+zVal.value - 10);
+deplacement3D({ cam, ctl, ancre:$('zoom'), onRecentrer:() => { if(examen || couche) return false; vueImposee = false; cadrer(); return true; } });   // v14.56 : déplacer la vue sans toucher au modèle
 function majZoom(){ if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.4){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1.2, Math.min(1.2, s))); return; } if(zTouche) return; const p = pctDe(cam.position.distanceTo(ctl.target)); if(String(p) !== zVal.value){ zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; } }
 // v14.33 : molette de la souris maîtrisée — chaque cran avance d’environ 4 %, en douceur, même avec une molette libre ou un pavé tactile
 let zCible = null; const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
@@ -893,7 +908,7 @@ rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, cam);
   const h = ray.intersectObjects(modele.groupe.children, true).find(i => i.object.isMesh && !i.object.userData.flamme && trouverPiece(i.object));
   if(h) choisir(trouverPiece(h.object)); });
-$('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b) charger(b.dataset.m); });
+$('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vueImposee = false; charger(b.dataset.m); } });
 $('eclate').addEventListener('input', e => { eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %'; });
 $('mats').addEventListener('change', e => { modeMat = e.target.checked; appliquer(); });
 $('noms').addEventListener('change', e => { noms = e.target.checked; montrerNoms(); });
@@ -936,7 +951,7 @@ if(prm.get('coupe') === '1'){ coupe = true; $('coupe').checked = true; }
 if(prm.get('studio') === '0' || prm.get('studio') === '1'){ studio = studioChoisi = prm.get('studio') === '1'; ambiance(); }
 decaler(); charger(FAB[m0] ? m0 : 'avion');
 if(prm.get('p') && D.modeles[cle].pieces[prm.get('p')]) choisir(prm.get('p'));
-{ const v = (prm.get('vue') || '').split(',').map(Number); if(v.length === 6 && v.every(Number.isFinite)){ cam.position.set(v[0], v[1], v[2]); ctl.target.set(v[3], v[4], v[5]); ctl.update(); } }   // vue imposée (liens de cours, captures)
+{ const v = (prm.get('vue') || '').split(',').map(Number); if(v.length === 6 && v.every(Number.isFinite)){ cam.position.set(v[0], v[1], v[2]); ctl.target.set(v[3], v[4], v[5]); ctl.update(); vueImposee = true; } }   // vue imposée (liens de cours, captures)
 if(prm.get('ex') && D.modeles[cle].pieces[prm.get('ex')]){ examiner(prm.get('ex')); volCam && (volCam.t0 = -1e9); const c = +prm.get('cx') || 0; if(c){ coupeEx = c; $('coupe-ex').value = c; $('coupe-ex-txt').textContent = c + ' %'; majCoupeEx(); appliquer(); } }
 if(prm.get('t') && modele.anim){ animT = Math.max(0, Math.min(1, +prm.get('t'))); modele.anim.f(animT, true); placer(); }
 let t0 = performance.now();
