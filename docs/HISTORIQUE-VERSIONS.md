@@ -5,6 +5,35 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.78 — nouveautés 3D des v14.73 à v14.77 réunies avec le contenu de la v14.73
+
+- Réunit deux branches parties de la v14.72 : les nouveaux chapitres (v14.73 : juriste, ingénieur, EPS, master) et les améliorations 3D livrées à part sous les numéros 14.73 à 14.77 (notes reprises dans `docs/3d/`).
+- **Rendu 3D** (repris) : module partagé `js/realisme-3d.js` (couleurs ACES/sRGB, filtrage anisotrope, reflets, ombres jusqu’à 4096 px sur ordinateur), appliqué à l’univers, à l’atlas anatomique, à l’atelier et à la galerie ; résolution jusqu’à 3 sur ordinateur et 1,75 sur téléphone.
+- **Atelier** (repris et corrigé) : avion de ligne, hélicoptère, Saturn V, navette spatiale, Gemini et télescope James-Webb affichés en modèles réels (vinish.dev CC BY 4.0, NASA 3D Resources).
+  - Correctifs : les quatre modèles NASA ne se chargeaient jamais (table de pièces absente) ; les modèles étaient à moitié sous le sol (on ne voyait que l’empennage de l’avion) ; faces visibles des deux côtés comme dans la galerie.
+  - Textes justes : chaque modèle réel a sa propre description (la Saturn V n’était plus décrite comme un « lanceur générique à deux étages », le James-Webb comme un « satellite géostationnaire ») ; pas d’étiquette de pièce trompeuse sur les modèles NASA ; animation « Mouvement de présentation » au lieu de « Vol stationnaire » pour les engins spatiaux.
+  - Rien de supprimé : un bouton « 🧩 Maquette pédagogique » rend la maquette complète (toutes les pièces, fiches, coupes, flux et animations : séparation des étages, rentrée, déploiement) ; le choix est mémorisé.
+- **Univers** (repris et ajusté) : sphères plus fines ; textures calculées en 1024 au chargement (512 sur téléphone) puis passées en 2048 en arrière-plan sur ordinateur, seulement pour les planètes sans photo réelle — la version 2048 d’emblée triplait le temps de chargement ; profil mobile rétabli (résolution plafonnée à 1,75).
+- Vérifié dans Chrome sans carte graphique (rendu logiciel) : les six modèles réels s’affichent, le retour à la maquette fonctionne, aucune erreur sur l’atelier, l’univers, l’atlas, la galerie, le monde 3D et l’accueil. Un essai sur vrais appareils reste à faire.
+
+## Version 14.73 — histoire, découvertes, nouveautés et avenir : juriste, ingénieur, EPS, master
+
+- Deux nouveaux chapitres par matière, dans les domaines **Histoire et grandes découvertes** et **Nouveautés et avenir** (noms traduits en 5 langues).
+- **Juriste** : histoire du droit (Hammurabi, Douze Tables, Justinien, Magna Carta, Montesquieu, Beccaria, 1789, Code civil, DUDH, CEDH, Constitution de 1958, QPC) ; droit de demain (legaltech, open data, règlement européen sur l’IA, DSA, climat, droits de la nature, espace, neurodroits).
+- **Ingénieur** : histoire des techniques (roue, Archimède, Vitruve, pont du Gard, imprimerie, Watt, Faraday, Tesla, Diesel, transistor, Apollo 11) ; ingénierie de demain (hydrogène, fusion, impression 3D, jumeaux numériques, écoconception, économie circulaire, low-tech).
+- **EPS** : histoire du sport (Olympie, Coubertin, femmes aux Jeux, Jeux d’hiver et paralympiques, Ling, Amoros, Hébert) ; sport de demain (santé, sport sur ordonnance, capteurs, arbitrage vidéo, dopage génétique, climat, inclusion).
+- **Master** : grandes découvertes (Hilbert, Noether, Gödel, Turing, Einstein, Planck, Higgs, ondes gravitationnelles, Fermat, Perelman, ADN, Kelsen) ; grandes questions ouvertes (Riemann, P = NP, gravité quantique, matière noire, cryptographie post-quantique).
+- 160 questions, une fiche par chapitre, aucune prédiction présentée comme certaine. Test v14.73 ajouté.
+
+## Version 14.72 — histoire, découvertes, nouveautés et avenir : médecine, infirmier, psychologie
+
+- Même traitement que la sophrologie pour trois métiers : deux nouveaux domaines, **Histoire et grandes découvertes** et **Nouveautés et avenir** (noms traduits en 5 langues).
+- **Médecine (+4)** : de l’Égypte au Moyen Âge (Imhotep, Hippocrate, Galien, Avicenne, Ibn al-Nafis), grandes découvertes de Vésale aux greffes, nouveautés (ARN messager, CRISPR, immunothérapie, robots, IA), médecine de demain (précision, prévention, antibiorésistance, « Une seule santé », bioéthique).
+- **Infirmier (+3)** : histoire des soins (des hospices au diplôme d’État, Nightingale, Croix-Rouge, Chaptal, Henderson), nouveautés du soin (télésoin, pratique avancée, simulation, recherche), avenir du métier.
+- **Psychologie (+3)** : grandes découvertes sur le cerveau et l’esprit (Gage, Broca, Wernicke, Wundt, Pavlov, Binet, H. M., Kahneman), nouveautés (science ouverte, thérapies de troisième vague, numérique, pair-aidance), avenir de la santé mentale (avec le 3114 en cas de détresse).
+- 200 questions, une fiche par chapitre, chapitres reliés à l’atlas 3D. Aucune prédiction présentée comme certaine, aucune posologie.
+- Test v14.72 ajouté ; test infirmier adapté (34 → 37 chapitres).
+
 ## Version 14.71 — sophrologue ×3 : histoire, découvertes, nouveautés et avenir
 
 - Le métier **Sophrologue** passe de 10 à **30 chapitres** (600 questions, une fiche par chapitre, noms traduits en 5 langues).
