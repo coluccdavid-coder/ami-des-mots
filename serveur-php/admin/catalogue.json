@@ -4975,17 +4975,16 @@
     ]
    ],
    [
-    "es-present",
-    "Présent irrégulier, estar + gérondif",
+    "es-bases-lycee",
+    "Révisions des bases",
     [
-     "5e",
-     "4e",
-     "3e"
+     "2nde",
+     "Tle"
     ]
    ],
    [
-    "es-vocab",
-    "Jours, couleurs, famille, classe",
+    "es-present",
+    "Présent irrégulier, estar + gérondif",
     [
      "5e",
      "4e",
@@ -5018,10 +5017,106 @@
     ]
    ],
    [
-    "es-bases-lycee",
-    "Révisions des bases",
+    "es-c4-communiquer",
+    "Espagnol 4e-3e · Questionner, raconter, donner son avis, l’accent tonique",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-2-gram",
+    "2nde · Grammaire : passé simple, imparfait, passé composé, futur, impératif, por / para",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "es-t-gram",
+    "1re-Tle · Grammaire : subjonctif, hypothèse, concordance, style indirect, traduire « devenir » et « dont »",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "es30-faux-amis",
+    "Espagnol · les faux amis et les pièges de sens",
+    [
+     "3e",
+     "2nde",
+     "1re"
+    ]
+   ],
+   [
+    "es-vocab",
+    "Jours, couleurs, famille, classe",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-c4-quotidien",
+    "Espagnol cycle 4 · La maison, les repas, les vêtements, les achats",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es-c4-ville",
+    "Espagnol cycle 4 · La ville, les voyages, les transports, la météo",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es30-nombres",
+    "Espagnol · les nombres, l’heure et les dates",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es30-corps",
+    "Espagnol · le corps, la santé et le sport",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "es30-loisirs",
+    "Espagnol · les loisirs, la musique et le numérique",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
+    "es30-nature",
+    "Espagnol · la nature, la météo et l’environnement",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
+    "es30-expressions",
+    "Espagnol · expressions idiomatiques courantes",
     [
      "2nde",
+     "1re",
      "Tle"
     ]
    ],
@@ -5064,29 +5159,12 @@
     ]
    ],
    [
-    "es-c4-quotidien",
-    "Espagnol cycle 4 · La maison, les repas, les vêtements, les achats",
-    [
-     "5e",
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "es-c4-ville",
-    "Espagnol cycle 4 · La ville, les voyages, les transports, la météo",
-    [
-     "5e",
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "es-c4-communiquer",
-    "Espagnol 4e-3e · Questionner, raconter, donner son avis, l’accent tonique",
+    "es30-pays",
+    "Espagnol · pays, villes et cultures du monde hispanophone",
     [
      "4e",
-     "3e"
+     "3e",
+     "2nde"
     ]
    ],
    [
@@ -5111,13 +5189,6 @@
     ]
    ],
    [
-    "es-2-gram",
-    "2nde · Grammaire : passé simple, imparfait, passé composé, futur, impératif, por / para",
-    [
-     "2nde"
-    ]
-   ],
-   [
     "es-t-axes1",
     "1re-Tle · Identités et échanges, espace privé et public, art et pouvoir, citoyenneté et mondes virtuels",
     [
@@ -5128,14 +5199,6 @@
    [
     "es-t-axes2",
     "1re-Tle · Fictions et réalités, innovations scientifiques, diversité et inclusion, territoire et mémoire",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "es-t-gram",
-    "1re-Tle · Grammaire : subjonctif, hypothèse, concordance, style indirect, traduire « devenir » et « dont »",
     [
      "1re",
      "Tle"
@@ -5160,6 +5223,32 @@
     ]
    ],
    [
+    "de-cult",
+    "Allemand : repères culturels des pays germanophones",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-gram",
+    "Allemand 4e-3e : pluriels, prépositions, futur, prétérit, superlatif",
+    [
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de30-pays",
+    "Allemand · pays, villes et cultures germanophones",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
     "de-bases",
     "Se présenter, articles, négation, ordre des mots",
     [
@@ -5169,11 +5258,83 @@
     ]
    ],
    [
+    "de-revisions",
+    "Révisions du collège",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "de-vocab",
     "Jours, couleurs, famille, classe",
     [
      "5e",
      "4e"
+    ]
+   ],
+   [
+    "de-c4-quotidien",
+    "Allemand cycle 4 · La maison, les repas, les vêtements, les achats",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-c4-ville",
+    "Allemand cycle 4 · La ville, les voyages, les transports, la météo",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de30-nombres",
+    "Allemand · les nombres, l’heure et les dates",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de30-corps",
+    "Allemand · le corps, la santé et le sport",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de30-loisirs",
+    "Allemand · les loisirs, la musique et le numérique",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
+    "de30-nature",
+    "Allemand · la nature, la météo et l’environnement",
+    [
+     "4e",
+     "3e",
+     "2nde"
+    ]
+   ],
+   [
+    "de30-expressions",
+    "Allemand · expressions idiomatiques et proverbes",
+    [
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ],
    [
@@ -5202,12 +5363,35 @@
     ]
    ],
    [
-    "de-revisions",
-    "Révisions du collège",
+    "de-c4-communiquer",
+    "Allemand 4e-3e · Questionner, raconter, donner son avis, la prononciation",
     [
-     "2nde",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "de-2-gram",
+    "2nde · Grammaire : parfait, prétérit, subordonnées, prépositions mixtes, comparatif, um… zu",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "de-t-gram",
+    "1re-Tle · Grammaire : subjonctif II, passif, relatives, discours indirect, je… desto, déclinaison",
+    [
      "1re",
      "Tle"
+    ]
+   ],
+   [
+    "de30-faux-amis",
+    "Allemand · les faux amis et les pièges de sens",
+    [
+     "3e",
+     "2nde",
+     "1re"
     ]
    ],
    [
@@ -5228,49 +5412,6 @@
     "cours-d3",
     "Allemand 3e : subordonnées, datif, prétérit, comparatif, pays germanophones (A2)",
     [
-     "3e"
-    ]
-   ],
-   [
-    "de-cult",
-    "Allemand : repères culturels des pays germanophones",
-    [
-     "5e",
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "de-gram",
-    "Allemand 4e-3e : pluriels, prépositions, futur, prétérit, superlatif",
-    [
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "de-c4-quotidien",
-    "Allemand cycle 4 · La maison, les repas, les vêtements, les achats",
-    [
-     "5e",
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "de-c4-ville",
-    "Allemand cycle 4 · La ville, les voyages, les transports, la météo",
-    [
-     "5e",
-     "4e",
-     "3e"
-    ]
-   ],
-   [
-    "de-c4-communiquer",
-    "Allemand 4e-3e · Questionner, raconter, donner son avis, la prononciation",
-    [
-     "4e",
      "3e"
     ]
    ],
@@ -5296,13 +5437,6 @@
     ]
    ],
    [
-    "de-2-gram",
-    "2nde · Grammaire : parfait, prétérit, subordonnées, prépositions mixtes, comparatif, um… zu",
-    [
-     "2nde"
-    ]
-   ],
-   [
     "de-t-axes1",
     "1re-Tle · Identités et échanges, espace privé et public, art et pouvoir, citoyenneté et mondes virtuels",
     [
@@ -5313,14 +5447,6 @@
    [
     "de-t-axes2",
     "1re-Tle · Fictions et réalités, innovations scientifiques, diversité et inclusion, territoire et mémoire",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "de-t-gram",
-    "1re-Tle · Grammaire : subjonctif II, passif, relatives, discours indirect, je… desto, déclinaison",
     [
      "1re",
      "Tle"
@@ -15460,6 +15586,56 @@
     ]
    ],
    [
+    "so-emotions",
+    "Les émotions : reconnaître, nommer, apaiser",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-confiance",
+    "Confiance en soi et estime de soi",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-concentration",
+    "Concentration et attention",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-pleine-conscience",
+    "Pleine conscience et instant présent",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-ecrans",
+    "Écrans, sommeil et déconnexion",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "so-techniques",
     "Les techniques : sophronisation, relaxation dynamique, visualisation",
     [
@@ -15484,6 +15660,25 @@
     ]
    ],
    [
+    "so-visualisation",
+    "Visualisation : lieu ressource et futurisation",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-voix",
+    "La voix et le guidage d’une séance",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "so-metier",
     "Devenir sophrologue : formation, statut, installation",
     [
@@ -15495,6 +15690,130 @@
     "so-ethique",
     "Déontologie et limites : consentement, secret, dérives",
     [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-enfants",
+    "Sophrologie pour les enfants et les adolescents",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-sport",
+    "Sport et préparation mentale",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-travail",
+    "Sophrologie au travail : stress et prévention",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-racines",
+    "Racines anciennes : souffle et méditation dans l’Antiquité",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-orient",
+    "Influences orientales : yoga, bouddhisme tibétain, zen",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-pionniers",
+    "Les pionniers de la relaxation : Jacobson, Schultz, Vittoz, Coué",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-histoire",
+    "Histoire de la sophrologie : de Madrid 1960 à nos jours",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-decouvertes",
+    "Grandes découvertes sur le stress et la relaxation",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-neurosciences",
+    "Neurosciences de la détente : cerveau, nerf vague, cœur",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-numerique",
+    "Outils numériques : applications, biofeedback, réalité virtuelle",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-recherche",
+    "Recherche et preuves : études, biais, esprit critique",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-nature",
+    "Nature et bien-être : bains de forêt, plein air, éco-anxiété",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-avenir",
+    "L’avenir : prévention, école, soins de support, éthique",
+    [
+     "1re",
      "Tle",
      "Sup"
     ]

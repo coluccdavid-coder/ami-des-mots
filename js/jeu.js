@@ -4149,7 +4149,7 @@
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
-        (M.trouver('sophrologue') ? cs('matiere', 'sophrologue', '🧘', TXT('Métier : sophrologue'), TXT('Respiration, détente, stress, sommeil, techniques, séances, métier et déontologie')) : '') +   // v14.69
+        (M.trouver('sophrologue') ? cs('matiere', 'sophrologue', '🧘', TXT('Métier : sophrologue'), TXT('Histoire, découvertes, respiration, émotions, stress, sommeil, techniques, sport, travail, nouveautés et avenir')) : '') +   // v14.69, v14.71
         (M.trouver('prototypiste-aero') ? cs('matiere', 'prototypiste-aero', '🛩️', TXT('Métier : prototypiste en aéronautique'), TXT('Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac')) : '') +   // v14.21
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CE1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
@@ -4215,7 +4215,7 @@
       ['decouvertes', '🏆', 'Grandes découvertes', 'Les plus grands théorèmes, découvertes et énigmes encore ouvertes, dans toutes les sciences', lycee],
       ['aerospatial', '✈️', 'Aéronautique et spatial', 'Voler, lancer, explorer : forces du vol, orbites, lanceurs, histoire, métiers', lycee],
       ['prototypiste-aero', '🛩️', 'Métier : prototypiste en aéronautique', 'Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac', !fc || ['3e', '2nde', '1re', 'Tle', 'Sup'].includes(fc)],   // v14.21
-      ['sophrologue', '🧘', 'Métier : sophrologue', 'Respiration, détente, stress, sommeil, techniques, séances, métier et déontologie', lycee],   // v14.69
+      ['sophrologue', '🧘', 'Métier : sophrologue', 'Histoire, découvertes, respiration, émotions, stress, sommeil, techniques, sport, travail, nouveautés et avenir', lycee],   // v14.69
       ['culture', '🎨', 'Culture générale', 'Arts, musique, inventions, économie et grandes idées, un chapitre par classe', fc !== 'Sup']].filter(x => x[4] && M.trouver(x[0]));   // v13.63 : culture générale
     if(!l.length) return '';
     return '<section class="domaine plus-loin" id="plus-loin"><h3>' + TXT('🌟 Plus loin que le programme') + '</h3>' +
