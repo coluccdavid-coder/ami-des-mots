@@ -5,6 +5,21 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.71 — sophrologue ×3 : histoire, découvertes, nouveautés et avenir
+
+- Le métier **Sophrologue** passe de 10 à **30 chapitres** (600 questions, une fiche par chapitre, noms traduits en 5 langues).
+- Nouveau domaine **Histoire et grandes découvertes** : racines anciennes (yoga, qi gong, stoïciens), influences orientales (yoga, bouddhisme tibétain, zen), pionniers de la relaxation (Jacobson, Schultz, Vittoz, Coué, hypnose), histoire de la sophrologie depuis Madrid en 1960, grandes découvertes sur le stress (Cannon, Selye, Benson, Kabat-Zinn).
+- Nouveau domaine **Nouveautés et avenir** : neurosciences de la détente, outils numériques (applications, biofeedback, réalité virtuelle, données personnelles), recherche et preuves (essais, biais, placebo), nature et bien-être (bains de forêt), avenir du métier (prévention, école, soins de support, éthique), sans prédiction présentée comme un fait.
+- Bien-être au quotidien : émotions, confiance en soi, concentration, pleine conscience, écrans et sommeil. Techniques et métier : visualisation, voix et guidage, enfants et adolescents, sport et préparation mentale, sophrologie au travail.
+- Contenu de bien-être éducatif : aucune promesse de soin, orientation vers les professionnels de santé.
+- Carte « Métier : sophrologue » mise à jour. Test v14.71 ajouté, test v14.69 adapté.
+
+## Version 14.70 — Espagnol et allemand à 30 sujets : toutes les matières en ont au moins 30
+
+- Espagnol : 7 nouveaux chapitres de 20 questions avec fiche (nombres, heure et dates ; corps, santé et sport ; loisirs et numérique ; nature, météo et environnement ; expressions idiomatiques ; faux amis ; pays et cultures du monde hispanophone). 23 → 30 sujets.
+- Allemand : 7 nouveaux chapitres (nombres, heure et dates ; corps, santé et sport ; loisirs et numérique ; nature, météo et environnement ; expressions et proverbes ; faux amis ; pays et cultures germanophones). 23 → 30 sujets.
+- 280 nouvelles questions expliquées en français, noms de chapitres traduits en 5 langues, domaines regroupés ; tests v14.70.
+
 ## Version 14.69 — Nouveau métier : sophrologue ; Espace parents : code de secours plus clair et réinitialisation après 24 heures
 
 - Nouvelle matière « Métier : sophrologue » (cartes « Plus loin que le programme » et « Après le bac ») : 10 chapitres de 20 questions avec fiche (découvrir la sophrologie, respiration, conscience du corps, stress et examens, sommeil, techniques, déroulé d’une séance, publics et lieux, devenir sophrologue, déontologie et limites). 200 questions en français, noms traduits en 5 langues. Contenu éducatif de bien-être : ni diagnostic, ni traitement, orientation vers les soignants.
