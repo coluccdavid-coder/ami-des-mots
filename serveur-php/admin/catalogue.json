@@ -3215,6 +3215,38 @@
     ]
    ],
    [
+    "med-hist-antiquite",
+    "Histoire de la médecine : de l’Égypte au Moyen Âge",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-hist-decouvertes",
+    "Grandes découvertes médicales : de Vésale aux greffes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-nouveautes",
+    "Nouveautés médicales : ARN messager, CRISPR, immunothérapie, robots",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-avenir",
+    "La médecine de demain : précision, prévention, éthique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "lps-reussir",
     "Réussir sa licence portail santé (rentrée 2027)",
     [
@@ -8482,6 +8514,28 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "eps-histoire",
+    "Histoire du sport : d’Olympie aux Jeux paralympiques",
+    [
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eps-avenir",
+    "Le sport de demain : santé, technologies, climat, inclusion",
+    [
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "lca": [
@@ -9883,6 +9937,22 @@
    [
     "fiscalite",
     "Fiscalité : impôts, TVA, contrôle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-histoire",
+    "Histoire du droit : d’Hammurabi à la QPC",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-avenir",
+    "Le droit de demain : IA, plateformes, climat, espace",
     [
      "Tle",
      "Sup"
@@ -12427,6 +12497,30 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "inf-hist-soins",
+    "Histoire des soins infirmiers : des hospices au diplôme d’État",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inf-nouveautes",
+    "Nouveautés du soin : télésoin, pratique avancée, simulation, recherche",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inf-avenir",
+    "L’avenir du métier infirmier",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "banque": [
@@ -13663,6 +13757,22 @@
    [
     "ing-qualite",
     "Qualité, sécurité et normes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-histoire",
+    "Histoire des techniques : de la roue au transistor",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-avenir",
+    "L’ingénierie de demain : énergie, écoconception, numérique",
     [
      "Tle",
      "Sup"
@@ -15193,6 +15303,30 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "psy-decouvertes",
+    "Grandes découvertes sur le cerveau et l’esprit : de Broca à Kahneman",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-nouveautes",
+    "Nouveautés de la psychologie : science ouverte, nouvelles thérapies, numérique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-avenir",
+    "L’avenir de la psychologie et de la santé mentale",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "master": [
@@ -15332,6 +15466,20 @@
    [
     "master-astro",
     "Astrophysique et physique nucléaire",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-histoire",
+    "Grandes découvertes du XXe siècle à nos jours : maths, physique, médecine, droit",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-avenir",
+    "Grandes questions ouvertes de la recherche",
     [
      "Sup"
     ]
