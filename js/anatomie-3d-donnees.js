@@ -1618,6 +1618,105 @@ window.ANATOMIE = {
 },
 {
 "m": "Médecine (PASS/LAS)",
+"id": "med30-cardio",
+"nom": "Cœur et circulation sanguine",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory"
+],
+"focus": [
+"heart",
+"aorta"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med30-respi",
+"nom": "Respiration et poumons",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"trachea",
+"diaphragm"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med30-rein",
+"nom": "Reins et appareil urinaire",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "La vue d’ensemble sert de repère pour situer l’appareil urinaire, en arrière de l’abdomen.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med30-hormones",
+"nom": "Hormones et système endocrinien",
+"sys": [
+"skeletal",
+"digestive",
+"other",
+"nervous"
+],
+"focus": [
+"thyroid",
+"pancreas",
+"adrenal-gland-left",
+"adrenal-gland-right",
+"pituitary-gland"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med30-hygiene",
+"nom": "Hygiène, vaccination et prévention des infections",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med30-soin",
+"nom": "Relation de soin : écoute, consentement, secret médical",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
 "id": "lps-reussir",
 "nom": "Réussir sa licence portail santé (rentrée 2027)",
 "sys": [

@@ -3589,7 +3589,7 @@
   function montrerCodeSecours(code){
     poser(titreParents() + '<h3>' + esc(TXT('Code de secours')) + '</h3><p class="code-secours"><strong>' + esc(code) + '</strong></p>' +
       '<p>' + esc(TXT('Notez ce code de secours et gardez-le hors de portée des enfants. Il ne s’affichera plus : il sert à choisir un nouveau mot de passe si vous l’oubliez.')) + '</p>' +
-      '<p class="petit">' + esc(TXT('Sans ce code, un mot de passe oublié ne se récupère pas : il faudrait effacer les données du jeu sur cet appareil.')) + '</p>' +
+      '<p class="petit">' + esc(TXT('Sans ce code, le mot de passe parent ne peut être remis à zéro qu’après un délai de 24 heures.')) + '</p>' +
       '<p><button class="moyen plein" data-a="parents-code-note">' + esc(TXT('J’ai noté le code')) + '</button></p></main>');
   }
   async function essaiMdp(verif, succes, msgId, erreur){
@@ -3604,15 +3604,43 @@
     const zc = $('#porte-parents');
     if(zc){ if(porteParents && Number(zc.value) === porteParents.a * porteParents.b) return tableauParents(); return msgPorte('Ce n’est pas ça. Demande à un adulte ! 😉'); }
     const z = $('#mdp-parent-entree'); if(!z || !mdpActifs()) return;
-    return essaiMdp(() => VER().verifier(z.value, base.parentMdp), () => { parentOuvertA = Date.now(); return tableauParents(); }, 'porte-msg');
+    return essaiMdp(() => VER().verifier(z.value, base.parentMdp), () => { parentOuvertA = Date.now(); if(base.parentReinit){ delete base.parentReinit; garder(); } return tableauParents(); }, 'porte-msg');   // v14.69 : se reconnecter annule une demande de réinitialisation
   }
+  // v14.69 : écran de secours plus clair (format du code, longueur vérifiée) et, si le code est perdu, réinitialisation
+  // du seul mot de passe parent après un délai de 24 heures (la progression est gardée ; le délai empêche un enfant
+  // de lever la protection en quelques secondes ; un parent qui se reconnecte annule la demande).
+  const DELAI_REINIT = 24 * 3600 * 1000;
   function parentsOubli(){
-    poser(titreParents() + champMdp('code-secours', 'Code de secours', 'off') +
-      '<p><button class="moyen plein" data-a="parents-secours">' + esc(TXT('Valider le code')) + '</button></p><p class="aide" id="porte-msg" role="status" aria-live="polite"></p></main>');
+    poser(titreParents() + '<p class="petit">' + esc(TXT('Le code de secours compte 12 caractères, sous la forme ABCD-EFGH-JKLM. Il s’est affiché une seule fois, à la création du mot de passe parent. Ce n’est pas le mot de passe.')) + '</p>' +
+      champMdp('code-secours', 'Code de secours', 'off') +
+      '<p><button class="moyen plein" data-a="parents-secours">' + esc(TXT('Valider le code')) + '</button></p><p class="aide" id="porte-msg" role="status" aria-live="polite"></p>' +
+      '<p><button class="petit-bouton" data-a="parents-perdu">' + esc(TXT('J’ai perdu le code de secours')) + '</button></p></main>');
   }
   function parentsSecours(){
     const z = $('#code-secours'); if(!z || !mdpActifs()) return;
-    return essaiMdp(() => VER().verifier(VER().normaliserCode(z.value), base.parentSecours), () => { peutCreerParent = true; return creerParent(); }, 'porte-msg', 'Ce code de secours ne correspond pas.');
+    if(VER().normaliserCode(z.value).length !== 12) return msgPorte('Le code de secours compte 12 caractères, sous la forme ABCD-EFGH-JKLM. Ce n’est pas le mot de passe.');
+    return essaiMdp(() => VER().verifier(VER().normaliserCode(z.value), base.parentSecours), () => { delete base.parentReinit; garder(); peutCreerParent = true; return creerParent(); }, 'porte-msg', 'Ce code de secours ne correspond pas.');
+  }
+  function parentsPerdu(){
+    if(!mdpActifs()) return parents();
+    if(!base.parentMdp){ peutCreerParent = true; return creerParent(); }
+    const t = base.parentReinit, reste = t ? t + DELAI_REINIT - Date.now() : null;
+    let corps;
+    if(!t) corps = '<p>' + esc(TXT('Sans le code de secours, un adulte peut demander la remise à zéro du mot de passe parent. Par sécurité, elle ne sera possible qu’après 24 heures. La progression des enfants est gardée.')) + '</p>' +
+      '<p><button class="moyen plein" data-a="parents-reinit-demande">' + esc(TXT('Demander la réinitialisation')) + '</button></p>';
+    else if(reste > 0) corps = '<p>' + esc(TXT('Réinitialisation demandée. Elle sera possible dans environ ')) + Math.ceil(reste / 3600000) + ' h.</p>' +
+      '<p><button class="petit-bouton" data-a="parents-reinit-annuler">' + esc(TXT('Annuler la demande')) + '</button></p>';
+    else corps = '<p>' + esc(TXT('Le délai de 24 heures est passé : vous pouvez choisir un nouveau mot de passe parent.')) + '</p>' +
+      '<p><button class="moyen plein" data-a="parents-reinit">' + esc(TXT('Choisir un nouveau mot de passe')) + '</button></p>' +
+      '<p><button class="petit-bouton" data-a="parents-reinit-annuler">' + esc(TXT('Annuler la demande')) + '</button></p>';
+    poser(titreParents() + corps + '</main>');
+  }
+  function parentsReinitDemande(){ if(!mdpActifs() || !base.parentMdp) return parents(); if(!base.parentReinit){ base.parentReinit = Date.now(); garder(); } return parentsPerdu(); }
+  function parentsReinitAnnuler(){ delete base.parentReinit; garder(); return parents(); }
+  function parentsReinit(){
+    if(!mdpActifs() || !base.parentReinit || Date.now() - base.parentReinit < DELAI_REINIT) return parentsPerdu();
+    delete base.parentMdp; delete base.parentSecours; delete base.parentReinit; garder();
+    peutCreerParent = true; return creerParent();
   }
   async function parentsNouveauCode(){
     if(!mdpActifs() || !parentOuvert()) return parents();
@@ -4121,6 +4149,7 @@
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
+        (M.trouver('sophrologue') ? cs('matiere', 'sophrologue', '🧘', TXT('Métier : sophrologue'), TXT('Respiration, détente, stress, sommeil, techniques, séances, métier et déontologie')) : '') +   // v14.69
         (M.trouver('prototypiste-aero') ? cs('matiere', 'prototypiste-aero', '🛩️', TXT('Métier : prototypiste en aéronautique'), TXT('Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac')) : '') +   // v14.21
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CE1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
@@ -4186,6 +4215,7 @@
       ['decouvertes', '🏆', 'Grandes découvertes', 'Les plus grands théorèmes, découvertes et énigmes encore ouvertes, dans toutes les sciences', lycee],
       ['aerospatial', '✈️', 'Aéronautique et spatial', 'Voler, lancer, explorer : forces du vol, orbites, lanceurs, histoire, métiers', lycee],
       ['prototypiste-aero', '🛩️', 'Métier : prototypiste en aéronautique', 'Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac', !fc || ['3e', '2nde', '1re', 'Tle', 'Sup'].includes(fc)],   // v14.21
+      ['sophrologue', '🧘', 'Métier : sophrologue', 'Respiration, détente, stress, sommeil, techniques, séances, métier et déontologie', lycee],   // v14.69
       ['culture', '🎨', 'Culture générale', 'Arts, musique, inventions, économie et grandes idées, un chapitre par classe', fc !== 'Sup']].filter(x => x[4] && M.trouver(x[0]));   // v13.63 : culture générale
     if(!l.length) return '';
     return '<section class="domaine plus-loin" id="plus-loin"><h3>' + TXT('🌟 Plus loin que le programme') + '</h3>' +
@@ -4875,6 +4905,10 @@
       case 'parents-code-note': return tableauParents();
       case 'parents-oubli': return mdpActifs() ? parentsOubli() : parents();
       case 'parents-secours': return parentsSecours();
+      case 'parents-perdu': return parentsPerdu();
+      case 'parents-reinit-demande': return parentsReinitDemande();
+      case 'parents-reinit-annuler': return parentsReinitAnnuler();
+      case 'parents-reinit': return parentsReinit();
       case 'parents-changer': if(!parentOuvert()) return parents(); peutCreerParent = true; return creerParent();
       case 'parents-nouveau-code': return parentsNouveauCode();
       case 'parents-fermer': parentOuvertA = 0; return accueilDepart();
