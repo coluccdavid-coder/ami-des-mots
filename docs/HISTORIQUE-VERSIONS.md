@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.82 — Histoire, découvertes et avenir : informatique, architecte, enseignant, banque
+
+- 8 nouveaux chapitres de 20 questions (160 questions), chacun avec sa fiche de cours, dans les domaines « Histoire et grandes découvertes » et « Nouveautés et avenir ».
+- Informatique : de la Pascaline, Leibniz, Jacquard, Babbage, Boole et Shannon à Unix, la clé publique et Linux ; puis quantique, cryptographie post-quantique, sobriété numérique, NIS 2, Cyber Resilience Act.
+- Architecte : d’Imhotep, des ziggourats et du pont du Gard au gratte-ciel, à Perret et Prouvé ; puis bois, biosourcés, réemploi, ZAN, îlots de chaleur, BIM, adaptation au climat.
+- Enseignant : de Platon et Quintilien à Fröbel, Kergomard, Braille, Piaget, Vygotski et Dehaene ; puis récupération en mémoire, neuromythes, école inclusive, IA, éducation aux médias.
+- Banque : des tablettes de Mésopotamie, de Pacioli et des premiers billets à la carte à puce et au microcrédit ; puis euro numérique (projet), virements instantanés, DORA, finance durable, fraude au faux conseiller.
+- Ces métiers avaient déjà un chapitre d’histoire : aucune question n’est répétée. Les pistes d’avenir sont présentées comme des pistes, sans prédiction certaine.
+- Fichiers : js/mat-histoire-avenir-4.js et js/mat-histoire-avenir-5.js. Test v14.82.
+- Correctif atelier 3D : la vue éclatée ne bougeait pas sur les modèles réalistes (hélicoptère, avion, NASA). Les déplacements étaient appliqués dans le repère du modèle, fortement réduit : à 100 %, les pièces bougeaient d’une fraction de millimètre. Chaque élément s’écarte maintenant du centre, dans le bon repère.
+- Correctif atlas, mode Chapitres : les systèmes des structures citées sont affichés (la moelle épinière était invisible car le système nerveux restait décoché) ; le reste du squelette reste lisible et les muscles deviennent une silhouette discrète, au lieu d’une masse rouge où seuls quelques os flottaient.
+
 ## Version 14.81 — Mathématicien : calculs « à l’infini »
 
 - 15 chapitres approfondis du niveau mathématicien (v14.80) ont maintenant, en plus de leurs 20 questions, un générateur de calculs : 61 types d’exercices, avec un énoncé tiré au hasard à chaque fois, la correction calculée et expliquée, toujours 4 choix et des erreurs typiques vannées avec bienveillance.

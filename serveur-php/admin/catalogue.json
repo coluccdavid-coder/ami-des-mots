@@ -13006,6 +13006,22 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "banque-decouvertes",
+    "Grandes découvertes de la banque : des tablettes d’argile à la carte à puce",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "banque-avenir",
+    "Nouveautés et avenir : euro numérique, sécurité, finance durable",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "std2a": [
@@ -14342,6 +14358,22 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "info-decouvertes",
+    "Grandes inventions du numérique : de la Pascaline à Linux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "info-avenir",
+    "Nouveautés et avenir : quantique, sobriété, sécurité",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "enseignant": [
@@ -14504,6 +14536,22 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "ens-decouvertes",
+    "Grandes découvertes de l’éducation : de Platon aux sciences cognitives",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens-avenir",
+    "Nouveautés et avenir : mémoire, inclusion, IA et médias",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "architecte": [
@@ -14662,6 +14710,22 @@
    [
     "arch-monde",
     "Architectures du monde et savoir-faire traditionnels",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-decouvertes",
+    "Grandes découvertes de l’architecture : d’Imhotep au gratte-ciel",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch-avenir",
+    "Nouveautés et avenir : biosourcé, réemploi, ville et climat",
     [
      "Tle",
      "Sup"
