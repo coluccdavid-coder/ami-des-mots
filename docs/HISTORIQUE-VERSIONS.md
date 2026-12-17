@@ -5,6 +5,35 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.69 — Nouveau métier : sophrologue ; Espace parents : code de secours plus clair et réinitialisation après 24 heures
+
+- Nouvelle matière « Métier : sophrologue » (cartes « Plus loin que le programme » et « Après le bac ») : 10 chapitres de 20 questions avec fiche (découvrir la sophrologie, respiration, conscience du corps, stress et examens, sommeil, techniques, déroulé d’une séance, publics et lieux, devenir sophrologue, déontologie et limites). 200 questions en français, noms traduits en 5 langues. Contenu éducatif de bien-être : ni diagnostic, ni traitement, orientation vers les soignants.
+- Espace parents : l’écran « Mot de passe oublié » explique que le code de secours compte 12 caractères (ABCD-EFGH-JKLM) et signale un mot de passe tapé à la place du code.
+- Code de secours perdu : un adulte peut demander la remise à zéro du seul mot de passe parent ; elle n’est possible qu’après 24 heures, la progression est gardée, et une connexion avec le bon mot de passe annule la demande. Textes traduits en 5 langues ; tests v14.69.
+
+## Version 14.68 — Médecine, enseignement scientifique, EPS, mathématicien, physique-chimie et SVT de spécialité à 30 sujets
+
+- Médecine : 6 nouveaux chapitres (cœur et circulation, respiration, reins, hormones, hygiène et prévention des infections, relation de soin). Contenu éducatif, sans posologie. 24 → 30 sujets.
+- Enseignement scientifique : 4 nouveaux chapitres (saisons, radioactivité et datation, stockage de l’énergie, épidémies et modèles). 26 → 30 sujets.
+- EPS : 3 nouveaux chapitres (échauffement et récupération, course d’orientation, escalade). 27 → 30 sujets.
+- Mathématicien : 2 nouveaux chapitres (grands mathématiciens et mathématiciennes, logarithme népérien). 28 → 30 sujets.
+- Physique-chimie de spécialité : 2 nouveaux chapitres (bilans d’énergie et transferts thermiques, grandes expériences). 28 → 30 sujets.
+- SVT de spécialité : 1 nouveau chapitre (le microbiote humain). 29 → 30 sujets.
+- 360 nouvelles questions en français, une fiche par chapitre, noms de chapitres traduits en 5 langues ; tests v14.68.
+
+## Version 14.67 — Technologie et sciences de l’ingénieur à 30 sujets
+
+- Technologie (collège, 5e à 3e) : 8 nouveaux chapitres de 20 questions avec fiche (histoire des inventions, habitat et ouvrages, mobilité et transports, matériaux, électricité et circuits, capteurs et actionneurs, algorithmes et programmation par blocs, représenter un objet). 22 → 30 sujets.
+- Sciences de l’ingénieur : 8 nouveaux chapitres (1re : éco-conception, liaisons mécaniques, transmissions, systèmes embarqués, objets connectés ; Tle : conversion d’énergie électrique, fiabilité et sécurité, transferts thermiques). 22 → 30 sujets.
+- 320 nouvelles questions en français, noms de chapitres traduits en 5 langues, domaines regroupés ; tests v14.67.
+
+## Version 14.66 — Philosophie, HGGSP et NSI à 30 sujets
+
+- Philosophie : 9 nouveaux chapitres de 20 questions (philosophes de l’Antiquité, du XVIIe siècle, des Lumières, du XIXe et du XXe siècle ; repères du programme ; logique et argumentation ; grandes théories morales ; philosophie politique), chacun avec sa fiche. 21 → 30 sujets.
+- HGGSP : 7 nouveaux chapitres (cartes et représentations, organisations internationales, puissance douce, migrations internationales, ressources stratégiques, cyberespace, Arctique et Antarctique). 23 → 30 sujets.
+- NSI : 5 nouveaux chapitres (logique booléenne et circuits, projets et outils, complexité et preuves, intelligence artificielle, cryptographie). 25 → 30 sujets.
+- 420 nouvelles questions en français, noms de chapitres traduits en 5 langues, domaines regroupés ; tests v14.66.
+
 ## Version 14.65 — Toutes les matières françaises à 20 sujets au moins
 
 - 18 nouveaux sujets de 20 questions, en français, chacun avec sa fiche :

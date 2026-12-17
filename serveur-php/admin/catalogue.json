@@ -3047,6 +3047,34 @@
     ]
    ],
    [
+    "med30-cardio",
+    "Cœur et circulation sanguine",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med30-respi",
+    "Respiration et poumons",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med30-rein",
+    "Reins et appareil urinaire",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med30-hormones",
+    "Hormones et système endocrinien",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "anatomie",
     "Anatomie",
     [
@@ -3152,6 +3180,13 @@
     ]
    ],
    [
+    "med30-hygiene",
+    "Hygiène, vaccination et prévention des infections",
+    [
+     "Sup"
+    ]
+   ],
+   [
     "semiologie",
     "Sémiologie et spécialités",
     [
@@ -3168,6 +3203,13 @@
    [
     "ethique",
     "Éthique et droit de la santé",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "med30-soin",
+    "Relation de soin : écoute, consentement, secret médical",
     [
      "Sup"
     ]
@@ -4727,6 +4769,69 @@
     ]
    ],
    [
+    "ph-antiques",
+    "Philosophes de l’Antiquité : Socrate, Platon, Aristote, Épicure, les stoïciens",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-classiques",
+    "Philosophes du XVIIe siècle : Descartes, Pascal, Spinoza, Hobbes, Locke, Leibniz",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-lumieres",
+    "Philosophes des Lumières : Rousseau, Kant, Hume, Montesquieu, Voltaire, Diderot",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-xixe",
+    "Philosophes du XIXe siècle : Hegel, Marx, Nietzsche, Schopenhauer, Mill, Comte",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-xxe",
+    "Philosophes du XXe siècle : Bergson, Sartre, Beauvoir, Arendt, Heidegger, Foucault",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-reperes",
+    "Les repères du programme : légal et légitime, croire et savoir, en fait et en droit…",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-logique",
+    "Logique et argumentation : syllogisme, induction, paradoxes, sophismes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-morale",
+    "Grandes théories morales : utilitarisme, devoir, vertus, care",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ph-politique",
+    "Philosophie politique : contrat social, État, démocratie, justice",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "n-art",
     "L’art",
     [
@@ -5537,6 +5642,55 @@
     ]
    ],
    [
+    "hggspt-guerre-paix-plus",
+    "Tle · Thème 2 approfondi : faire la guerre, faire la paix (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-patrimoine-plus",
+    "Tle · Thème 4 approfondi : identifier, protéger, valoriser le patrimoine (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-environnement-plus",
+    "Tle · Thème 5 approfondi : l’environnement, entre exploitation et protection (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hggspt-connaissance-plus",
+    "Tle · Thème 6 approfondi : l’enjeu de la connaissance (évaluable en 2027)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg30-ressources",
+    "Ressources stratégiques : eau, énergie, métaux critiques, alimentation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg30-cyber",
+    "Cyberespace : conflictualités numériques, données et souveraineté",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hg30-poles",
+    "Arctique et Antarctique : des espaces polaires convoités",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "hg-p-democratie",
     "1re · thème 1 : comprendre un régime politique, la démocratie",
     [
@@ -5569,14 +5723,6 @@
     "1re · thème 5 : analyser les relations entre États et religions",
     [
      "1re"
-    ]
-   ],
-   [
-    "cours-hggsp",
-    "HGGSP 1re-Tle : démocratie, puissance, frontières, information, guerre et paix, patrimoine, environnement",
-    [
-     "1re",
-     "Tle"
     ]
    ],
    [
@@ -5615,30 +5761,38 @@
     ]
    ],
    [
-    "hggspt-guerre-paix-plus",
-    "Tle · Thème 2 approfondi : faire la guerre, faire la paix (évaluable en 2027)",
+    "hg30-cartes",
+    "Cartes et représentations géopolitiques : projections, anamorphoses, cartes disputées",
     [
-     "Tle"
+     "1re"
     ]
    ],
    [
-    "hggspt-patrimoine-plus",
-    "Tle · Thème 4 approfondi : identifier, protéger, valoriser le patrimoine (évaluable en 2027)",
+    "hg30-organisations",
+    "Organisations internationales : ONU, OTAN, UE, OMC, BRICS, ONG",
     [
-     "Tle"
+     "1re"
     ]
    ],
    [
-    "hggspt-environnement-plus",
-    "Tle · Thème 5 approfondi : l’environnement, entre exploitation et protection (évaluable en 2027)",
+    "hg30-soft-power",
+    "Puissance douce : culture, sport, langues, universités et influence",
     [
-     "Tle"
+     "1re"
     ]
    ],
    [
-    "hggspt-connaissance-plus",
-    "Tle · Thème 6 approfondi : l’enjeu de la connaissance (évaluable en 2027)",
+    "hg30-migrations",
+    "Migrations internationales : réfugiés, routes, frontières et diasporas",
     [
+     "1re"
+    ]
+   ],
+   [
+    "cours-hggsp",
+    "HGGSP 1re-Tle : démocratie, puissance, frontières, information, guerre et paix, patrimoine, environnement",
+    [
+     "1re",
      "Tle"
     ]
    ]
@@ -5848,6 +6002,14 @@
     ]
    ],
    [
+    "nsi30-booleens",
+    "Logique booléenne et circuits : tables de vérité, portes, opérations bit à bit",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "nsi-p-tables",
     "1re · Traitement de données en tables : CSV, sélection, tri, fusion",
     [
@@ -5932,6 +6094,14 @@
     ]
    ],
    [
+    "nsi30-projets",
+    "Projets et outils : Git, tests, modules, documentation",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "nsi-p-algo",
     "1re · Algorithmique : recherches, tris, gloutons, k plus proches voisins",
     [
@@ -5947,6 +6117,21 @@
     ]
    ],
    [
+    "nsi30-complexite",
+    "Complexité et preuves : coût, invariants, terminaison",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi30-ia",
+    "Intelligence artificielle : apprentissage, k plus proches voisins, biais",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
     "nsi-cyber-menaces",
     "Cybersécurité · Menaces et bons réflexes",
     [
@@ -5957,6 +6142,13 @@
    [
     "nsi-cyber-defense",
     "Cybersécurité · Protéger les réseaux, les serveurs et les applications web",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "nsi30-crypto",
+    "Cryptographie : chiffrements, hachage, signatures, HTTPS",
     [
      "Tle"
     ]
@@ -6776,6 +6968,13 @@
     ]
    ],
    [
+    "svt1-tp-enzymes",
+    "1re · TP enzymes : amylase, réactifs, témoins et résultats",
+    [
+     "1re"
+    ]
+   ],
+   [
     "svt-p-ecosystemes",
     "1re · écosystèmes et services environnementaux",
     [
@@ -6792,6 +6991,20 @@
    [
     "svt-p-immunite",
     "1re · le fonctionnement du système immunitaire humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-inflammation",
+    "1re · la réaction inflammatoire, la phagocytose et les anti-inflammatoires",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt30-microbiote",
+    "Le microbiote humain et la santé",
     [
      "1re"
     ]
@@ -6823,20 +7036,6 @@
     "Tle · le bac de SVT 2027 : l’écrit, l’ECE et la méthode",
     [
      "Tle"
-    ]
-   ],
-   [
-    "svt1-inflammation",
-    "1re · la réaction inflammatoire, la phagocytose et les anti-inflammatoires",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "svt1-tp-enzymes",
-    "1re · TP enzymes : amylase, réactifs, témoins et résultats",
-    [
-     "1re"
     ]
    ],
    [
@@ -7445,6 +7644,33 @@
     ]
    ],
    [
+    "t30-inventions",
+    "Technologie : histoire des inventions et des innovations",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-habitat",
+    "Technologie : habitat, bâtiments, ponts et ouvrages",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-mobilite",
+    "Technologie : mobilité et transports",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "t-sfc-energie",
     "Technologie : chaîne d’énergie, transmissions et matériaux",
     [
@@ -7471,8 +7697,53 @@
     ]
    ],
    [
+    "t30-materiaux",
+    "Technologie : familles de matériaux, propriétés et recyclage",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-electricite",
+    "Technologie : électricité et circuits dans les objets",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-capteurs",
+    "Technologie : capteurs, actionneurs et interfaces",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
     "t-ccri-prog",
     "Technologie : programmer, mener un projet, tester et valider",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-algorithmes",
+    "Technologie : algorithmes et programmation par blocs",
+    [
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "t30-representer",
+    "Technologie : représenter un objet (croquis, schéma, 3D, prototype)",
     [
      "5e",
      "4e",
@@ -7964,35 +8235,6 @@
     ]
    ],
    [
-    "eppcs-metiers-corps",
-    "Spécialité EPPCS 1re : les métiers du sport et le corps humain",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "eppcs-sante",
-    "Spécialité EPPCS 1re : la pratique physique et la santé",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "eppcs-technologie",
-    "Spécialité EPPCS 1re-Tle : la technologie des activités physiques, sportives et artistiques",
-    [
-     "1re",
-     "Tle"
-    ]
-   ],
-   [
-    "eppcs-enjeux",
-    "Spécialité EPPCS Tle : les enjeux de la pratique physique dans le monde contemporain",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "cm-eps-athle",
     "CM : athlétisme — courir, sauter, mesurer",
     [
@@ -8054,6 +8296,65 @@
     [
      "CM1",
      "CM2"
+    ]
+   ],
+   [
+    "eps30-echauffement",
+    "Échauffement, hydratation et récupération",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps30-orientation",
+    "Course d’orientation : carte, boussole et itinéraire",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eps30-escalade",
+    "Escalade : sécurité, assurage et technique",
+    [
+     "6e",
+     "5e",
+     "4e",
+     "3e"
+    ]
+   ],
+   [
+    "eppcs-metiers-corps",
+    "Spécialité EPPCS 1re : les métiers du sport et le corps humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "eppcs-sante",
+    "Spécialité EPPCS 1re : la pratique physique et la santé",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "eppcs-technologie",
+    "Spécialité EPPCS 1re-Tle : la technologie des activités physiques, sportives et artistiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eppcs-enjeux",
+    "Spécialité EPPCS Tle : les enjeux de la pratique physique dans le monde contemporain",
+    [
+     "Tle"
     ]
    ]
   ],
@@ -8753,6 +9054,15 @@
     ]
    ],
    [
+    "math30-histoire",
+    "Grands mathématiciens et mathématiciennes à travers l’histoire",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "arithmetique",
     "Arithmétique : divisibilité, PGCD, congruences",
     [
@@ -8893,6 +9203,14 @@
    [
     "math-analyse-calc",
     "Analyse à l’infini : limites, dérivées, intégrales",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math30-logarithme",
+    "Fonction logarithme népérien",
     [
      "Tle",
      "Sup"
@@ -9797,6 +10115,13 @@
     ]
    ],
    [
+    "pc1-spectro",
+    "1re · couleur des solutions, absorbance et dosage par étalonnage",
+    [
+     "1re"
+    ]
+   ],
+   [
     "pc1-champs",
     "1re · interactions et champs : Coulomb, gravitation, fluides au repos",
     [
@@ -9806,13 +10131,6 @@
    [
     "pc1-energie",
     "1re · énergie : cinétique, potentielle, travail, puissance électrique et rendement",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "pc1-ondes",
-    "1re · ondes mécaniques, lentilles, couleurs et photon",
     [
      "1re"
     ]
@@ -9832,8 +10150,8 @@
     ]
    ],
    [
-    "pc1-spectro",
-    "1re · couleur des solutions, absorbance et dosage par étalonnage",
+    "pc1-ondes",
+    "1re · ondes mécaniques, lentilles, couleurs et photon",
     [
      "1re"
     ]
@@ -9895,22 +10213,22 @@
     ]
    ],
    [
+    "pct-electrochimie",
+    "Tle · piles, électrolyse et stockage de l’énergie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-nucleaire",
+    "Tle · radioactivité et réactions nucléaires : désintégrations, demi-vie, fission, fusion",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "pct-mecanique",
     "Tle · mouvements : lois de Newton, champs uniformes, Kepler, satellites, fluides en écoulement",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "pct-thermo",
-    "Tle · thermodynamique : gaz parfait, premier principe, transferts thermiques, bilan radiatif",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "pct-ondes",
-    "Tle · ondes et signaux : décibels, diffraction, interférences, Doppler, lunette, photoélectrique, circuit RC",
     [
      "Tle"
     ]
@@ -9930,6 +10248,27 @@
     ]
    ],
    [
+    "pct-thermo",
+    "Tle · thermodynamique : gaz parfait, premier principe, transferts thermiques, bilan radiatif",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct30-transferts",
+    "Tle · bilans d’énergie et transferts thermiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-ondes",
+    "Tle · ondes et signaux : décibels, diffraction, interférences, Doppler, lunette, photoélectrique, circuit RC",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "pct-circuits",
     "Tle · condensateur, circuit RC et capteurs",
     [
@@ -9939,20 +10278,6 @@
    [
     "pct-photon",
     "Tle · lumière et photon : effet photoélectrique, photovoltaïque, LED, laser",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "pct-electrochimie",
-    "Tle · piles, électrolyse et stockage de l’énergie",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "pct-nucleaire",
-    "Tle · radioactivité et réactions nucléaires : désintégrations, demi-vie, fission, fusion",
     [
      "Tle"
     ]
@@ -9971,6 +10296,14 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "pc30-histoire",
+    "Grandes expériences de l’histoire de la physique-chimie",
+    [
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "si": [
@@ -9984,6 +10317,27 @@
    [
     "si1-chaines",
     "1re · chaînes de puissance et d’information : capteurs, traitement, actionneurs",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-materiaux",
+    "1re · matériaux et procédés : familles, propriétés, fabrication, recyclage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-cao",
+    "1re · représenter et concevoir : CAO 3D, dessin technique, schéma cinématique, tolérances",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si30-eco-conception",
+    "1re · éco-conception : cycle de vie, indicateurs, réparabilité",
     [
      "1re"
     ]
@@ -10017,6 +10371,20 @@
     ]
    ],
    [
+    "si30-liaisons",
+    "1re · liaisons mécaniques et schéma cinématique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si30-transmissions",
+    "1re · transmissions : engrenages, poulies, vis-écrou, rapports",
+    [
+     "1re"
+    ]
+   ],
+   [
     "si1-numerique",
     "1re · information numérique : binaire, logique, conversion, programmation",
     [
@@ -10026,6 +10394,27 @@
    [
     "si1-reseaux",
     "1re · réseaux et communication : protocoles, adresses IP, objets connectés",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si1-mesure",
+    "1re · mesurer et acquérir : capteurs, incertitudes, unités, conditionnement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si30-embarque",
+    "1re · systèmes embarqués : microcontrôleur, entrées-sorties, MLI",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "si30-iot",
+    "1re · objets connectés : réseaux, protocoles, données, sécurité",
     [
      "1re"
     ]
@@ -10059,6 +10448,27 @@
     ]
    ],
    [
+    "sit-actionneurs",
+    "Tle · actionneurs : moteurs, vérins, réducteurs, choix et dimensionnement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-robotique",
+    "Tle · robotique et véhicules autonomes : odométrie, PID, capteurs, sécurité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "si30-conversion",
+    "Tle · conversion d’énergie électrique : hacheur, onduleur, moteurs, batteries",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "sit-simulation",
     "Tle · expérimenter et simuler : écarts, modèles, validation",
     [
@@ -10066,8 +10476,29 @@
     ]
    ],
    [
+    "sit-donnees",
+    "Tle · données et intelligence artificielle embarquée : filtrage, apprentissage, image, éthique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "si30-fiabilite",
+    "Tle · fiabilité, maintenance et sécurité des systèmes",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "sit-physique",
     "Tle · sciences physiques : ondes, condensateur, transferts thermiques, mécanique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "si30-thermique",
+    "Tle · transferts thermiques et performance des bâtiments",
     [
      "Tle"
     ]
@@ -10083,48 +10514,6 @@
    [
     "si-bac",
     "Tle · le bac de SI 2027 : écrit de 3 h 30, partie pratique, note finale",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "si1-materiaux",
-    "1re · matériaux et procédés : familles, propriétés, fabrication, recyclage",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "si1-cao",
-    "1re · représenter et concevoir : CAO 3D, dessin technique, schéma cinématique, tolérances",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "si1-mesure",
-    "1re · mesurer et acquérir : capteurs, incertitudes, unités, conditionnement",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "sit-actionneurs",
-    "Tle · actionneurs : moteurs, vérins, réducteurs, choix et dimensionnement",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sit-donnees",
-    "Tle · données et intelligence artificielle embarquée : filtrage, apprentissage, image, éthique",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "sit-robotique",
-    "Tle · robotique et véhicules autonomes : odométrie, PID, capteurs, sécurité",
     [
      "Tle"
     ]
@@ -10444,6 +10833,20 @@
     ]
    ],
    [
+    "es1-cellule",
+    "1re · Une structure complexe : la cellule vivante",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es30-radioactivite",
+    "Radioactivité, demi-vie et datation",
+    [
+     "1re"
+    ]
+   ],
+   [
     "es1-soleil",
     "1re · Rayonnement solaire et bilan radiatif terrestre",
     [
@@ -10453,6 +10856,27 @@
    [
     "es1-photo-corps",
     "1re · Photosynthèse et bilan thermique du corps humain",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-bilan-radiatif",
+    "1re · Le bilan radiatif terrestre : albédo, effet de serre, rétroactions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-photosynthese",
+    "1re · Une conversion biologique de l’énergie solaire : la photosynthèse",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es30-saisons",
+    "Les saisons et l’énergie solaire reçue",
     [
      "1re"
     ]
@@ -10472,6 +10896,20 @@
     ]
    ],
    [
+    "es1-frise-echelles",
+    "1re · L’âge de la Terre : frise, échelles et ordres de grandeur",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-forme-terre",
+    "1re · La forme de la Terre : d’Ératosthène au GPS",
+    [
+     "1re"
+    ]
+   ],
+   [
     "es1-son",
     "1re · Le son et l’audition",
     [
@@ -10481,6 +10919,13 @@
    [
     "es1-musique-num",
     "1re · Gammes musicales et numérisation du son",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-entendre",
+    "1re · Entendre la musique : l’oreille, le cerveau et les risques",
     [
      "1re"
     ]
@@ -10514,27 +10959,6 @@
     ]
    ],
    [
-    "est-biodiversite",
-    "Tle · Biodiversité et évolution",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "est-humain",
-    "Tle · L’évolution humaine",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "est-demo-ia",
-    "Tle · Modèles démographiques et intelligence artificielle",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "est-atouts-elec",
     "Tle · Les atouts de l’électricité : conversions, stockage, chaînes énergétiques",
     [
@@ -10556,6 +10980,34 @@
     ]
    ],
    [
+    "est30-stockage",
+    "Stocker l’énergie : batteries, barrages, hydrogène",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-biodiversite",
+    "Tle · Biodiversité et évolution",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-humain",
+    "Tle · L’évolution humaine",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est-demo-ia",
+    "Tle · Modèles démographiques et intelligence artificielle",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "est-grille-evolution",
     "Tle · L’évolution comme grille de lecture du monde",
     [
@@ -10570,45 +11022,10 @@
     ]
    ],
    [
-    "es1-frise-echelles",
-    "1re · L’âge de la Terre : frise, échelles et ordres de grandeur",
+    "est30-epidemies",
+    "Épidémies : modèles, vaccination et santé publique",
     [
-     "1re"
-    ]
-   ],
-   [
-    "es1-cellule",
-    "1re · Une structure complexe : la cellule vivante",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "es1-bilan-radiatif",
-    "1re · Le bilan radiatif terrestre : albédo, effet de serre, rétroactions",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "es1-photosynthese",
-    "1re · Une conversion biologique de l’énergie solaire : la photosynthèse",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "es1-forme-terre",
-    "1re · La forme de la Terre : d’Ératosthène au GPS",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "es1-entendre",
-    "1re · Entendre la musique : l’oreille, le cerveau et les risques",
-    [
-     "1re"
+     "Tle"
     ]
    ]
   ],
@@ -14988,6 +15405,98 @@
      "2nde",
      "1re",
      "Tle"
+    ]
+   ]
+  ],
+  "sophrologue": [
+   [
+    "so-decouverte",
+    "Découvrir la sophrologie : origines, principes, limites",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-respiration",
+    "La respiration : abdominale, lente, cohérence cardiaque",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-corps",
+    "Conscience du corps : détente musculaire et sensations",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-stress",
+    "Stress, trac et examens : comprendre et se préparer",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-sommeil",
+    "Le sommeil : rythmes, habitudes et détente du soir",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-techniques",
+    "Les techniques : sophronisation, relaxation dynamique, visualisation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-seance",
+    "Le déroulé d’une séance : entretien, objectif, exercices, suivi",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-publics",
+    "Publics et lieux : enfants, sportifs, entreprise, hôpital",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-metier",
+    "Devenir sophrologue : formation, statut, installation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "so-ethique",
+    "Déontologie et limites : consentement, secret, dérives",
+    [
+     "Tle",
+     "Sup"
     ]
    ]
   ]

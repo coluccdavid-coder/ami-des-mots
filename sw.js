@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-cb1698a238';
+const CACHE = 'amidesmots-1ea5155dbe';
 const FICHIERS = [
  "./",
  "index.html",
@@ -325,6 +325,8 @@ const FICHIERS = [
  "js/mat-francais-2nde-plus.js",
  "js/mat-francais-6e-plus.js",
  "js/mat-philo-epreuves.js",
+ "js/mat-philo-30-1.js",
+ "js/mat-philo-30-2.js",
  "js/mat-anglais-ecrire.js",
  "js/mat-anglais-1re-t1.js",
  "js/mat-1re-generale.js",
@@ -384,6 +386,7 @@ const FICHIERS = [
  "js/mat-svt-spe-calculs.js",
  "js/mat-nsi-calculs.js",
  "js/mat-nsi-ordre.js",
+ "js/mat-nsi-30.js",
  "js/mat-hggsp-plus.js",
  "js/mat-lca-plus.js",
  "js/mat-si-llcer-plus.js",
@@ -751,6 +754,7 @@ const FICHIERS = [
  "js/mat-histoire-niveaux.js",
  "js/mat-niveaux-revus-2026.js",
  "js/mat-hlp-20.js",
+ "js/mat-hggsp-30.js",
  "js/mat-histoire-1re-plus.js",
  "js/mat-svt-1re-plus.js",
  "js/mat-francais-1re-plus.js",
@@ -924,6 +928,13 @@ const FICHIERS = [
  "js/mat-culture-generale.js",
  "js/mat-culture-20-1.js",
  "js/mat-culture-20-2.js",
+ "js/mat-techno-30.js",
+ "js/mat-si-30.js",
+ "js/mat-sciences-30-1.js",
+ "js/mat-sciences-30-2.js",
+ "js/mat-sciences-30-3.js",
+ "js/mat-sophrologue.js",
+ "js/mat-sophrologue-2.js",
  "js/themes.js",
  "js/mod-angleterre.js",
  "js/mod-programmes.js",
