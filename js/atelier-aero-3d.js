@@ -14,11 +14,13 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative, occlusion à mi-définition
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
+import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : finition haute qualité
 const D = window.ATELIER3D, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
 
 // ---------- scène ----------
-const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2)); rendu.setSize(innerWidth, innerHeight);
+const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 3)); rendu.setSize(innerWidth, innerHeight);
+reglerRenduHauteQualite(rendu, { exposition:1.05, mobile });
 rendu.localClippingEnabled = true; rendu.shadowMap.enabled = !mobile; rendu.shadowMap.type = THREE.PCFSoftShadowMap; rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.05; $('scene').appendChild(rendu.domElement);
 const etiq = new CSS2DRenderer(); etiq.setSize(innerWidth, innerHeight); Object.assign(etiq.domElement.style, { position:'fixed', inset:'0', pointerEvents:'none' }); document.body.appendChild(etiq.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x10141c);
@@ -27,7 +29,7 @@ const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 2000)
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08;
 scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2420, 0.6));
 const sol = new THREE.DirectionalLight(0xffffff, 1.6); sol.position.set(30, 50, 40); scene.add(sol); scene.add(sol.target);
-sol.castShadow = !mobile; sol.shadow.mapSize.set(2048, 2048); sol.shadow.bias = -0.0015;   // v14.28 : ombres portées réelles
+sol.castShadow = !mobile; sol.shadow.mapSize.set(mobile ? 1024 : 4096, mobile ? 1024 : 4096); sol.shadow.bias = -0.0015;   // v14.28 : ombres portées réelles
 const contre = new THREE.DirectionalLight(0x9fc0ff, 0.6); contre.position.set(-40, 20, -30); scene.add(contre);
 // sol d’atelier : dalle grise, quadrillage, ombre douce
 const dalle = new THREE.Mesh(new THREE.CircleGeometry(400, 64), new THREE.MeshStandardMaterial({ color:0x2a2f38, roughness:0.85, metalness:0.05 })); dalle.rotation.x = -Math.PI / 2; dalle.receiveShadow = true; scene.add(dalle);
@@ -622,7 +624,7 @@ function station(){ const M = nouveau(), Y = 0;
 // modules, laboratoires, poutre, ailes solaires, radiateurs, vaisseau amarré. Le bras robotique reste celui de l’atelier.
 // Repère NASA : modules empilés selon +y, poutre selon z ; atelier : modules selon x. Hors ligne, la version simplifiée reste.
 const DIR_STATION = { modules:[0, -3, 0], laboratoire:[0, -2, 6], poutre:[0, 5, 0], ailes_st:[0, 9, 0], radiateurs_st:[0, -6, 0], vaisseau:[-8, 0, 0] };
-function chargerStationNasa(M){ chargeurGLB.load('assets/nasa/iss-pieces.glb', g => { if(modele !== M) return;
+function chargerStationNasa(M){ chargeurGLB.load('assets/nasa/iss-pieces.glb', g => { if(modele !== M) return; finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.35 });
   for(const id in M.pieces){ if(id === 'bras') continue; for(const o of M.pieces[id]) M.groupe.remove(o); delete M.pieces[id]; }
   const E = 1.6;   // échelle : poutre d’environ 70 m
   for(const n of [...g.scene.children]){ const id = n.name; if(!D.modeles.station.pieces[id]) continue;
@@ -739,7 +741,7 @@ function rover(){ const M = nouveau(), roues = [];
 // Repère NASA : avant vers +z ; atelier : avant vers +x. Hors ligne ou en cas d’échec, la version simplifiée reste affichée.
 const chargeurGLB = new GLTFLoader(); chargeurGLB.setMeshoptDecoder(MeshoptDecoder);
 const DIR_ROVER = { chassis:[0, 1.6, 0], suspension:[0, 0, 0.8], mat_r:[0.5, 1.5, 0], bras_r:[1.4, 0.2, 0], mmrtg:[-1.6, 0.4, 0], antenne_r:[-0.3, 1.4, 0] };
-function chargerRoverNasa(M){ chargeurGLB.load('assets/nasa/perseverance-pieces.glb', g => { if(modele !== M) return;
+function chargerRoverNasa(M){ chargeurGLB.load('assets/nasa/perseverance-pieces.glb', g => { if(modele !== M) return; finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.35 });
   for(const id in M.pieces){ if(id === 'ingenuity') continue; for(const o of M.pieces[id]) M.groupe.remove(o); delete M.pieces[id]; }
   const roues = []; let bras = null;
   for(const n of [...g.scene.children]){ const p = n.position.clone(), piv = new THREE.Group(); piv.position.set(p.z, p.y, -p.x);
@@ -822,8 +824,135 @@ function poserEtiquettes(){ for(const e of etiquettes) e.parent && e.parent.remo
     const l = new CSS2DObject(div); obj.worldToLocal(c); l.position.copy(c); obj.add(l); etiquettes.push(l); }
   montrerNoms(); }
 function montrerNoms(){ for(const e of etiquettes) e.visible = noms; etiq.domElement.style.display = noms ? '' : 'none'; }
+
+// v14.77 : remplace aussi les maquettes génériques du lanceur, de la navette, de la capsule et du satellite par des modèles NASA.
+// Les modèles NASA sont identifiés comme sources, sans suggérer un soutien de l'agence. Les maquettes pédagogiques restent le secours hors ligne.
+const MODELES_REELS_ATELIER = {
+  avion: { fichier:'assets/vinish/airliner.glb', taille:30,
+    pieces:{ Airliner:'fus_c', Fan_L:'moteur', Fan_R:'moteur', Gear_Nose:'train_a', Wheel_Nose:'train_a', Gear_L:'train_p', Wheel_L:'train_p', Gear_R:'train_p', Wheel_R:'train_p' },
+    texte:'Modèle 3D détaillé d’un avion de ligne biréacteur : fuselage, ailes, empennage, deux réacteurs et trains d’atterrissage.',
+    credits:'Airliner par vinish.dev — CC BY 4.0.' },
+  helico: { fichier:'assets/vinish/utility-helicopter.glb', taille:15,
+    pieces:{ Utility_Helicopter:'cellule', Main_Rotor:'pales', Tail_Rotor:'fenestron' },
+    texte:'Modèle 3D détaillé d’un hélicoptère de transport : cellule, rotor principal et rotor de queue, qui tournent comme sur le vrai appareil.',
+    credits:'Utility Helicopter par vinish.dev — CC BY 4.0.' },
+  lanceur: { fichier:'assets/nasa/saturn-v.glb', taille:36, orientation:0,
+    texte:'Saturn V, la fusée du programme Apollo : haute de 110 mètres, elle a lancé les missions vers la Lune de 1967 à 1972, dont Apollo 11 en 1969.',
+    credits:'Saturn V — NASA 3D Resources (source citée ; la NASA ne soutient ni ne parraine Ami des mots).' },
+  reutilisable: { fichier:'assets/nasa/navette.glb', taille:32, orientation:0,
+    texte:'La navette spatiale américaine, en service de 1981 à 2011 : un orbiteur réutilisable qui décollait comme une fusée et se posait comme un planeur.',
+    credits:'Space Shuttle — NASA 3D Resources (source citée ; la NASA ne soutient ni ne parraine Ami des mots).' },
+  capsule: { fichier:'assets/nasa/gemini.glb', taille:14, orientation:0,
+    texte:'La capsule Gemini, programme américain des années 1960 à deux astronautes : elle a servi à tester le rendez-vous en orbite et les sorties dans l’espace avant Apollo.',
+    credits:'Gemini — NASA 3D Resources (source citée ; la NASA ne soutient ni ne parraine Ami des mots).' },
+  satellite: { fichier:'assets/nasa/jwst.glb', taille:22, orientation:0,
+    texte:'Le télescope spatial James-Webb, lancé fin 2021 et placé à environ 1,5 million de kilomètres de la Terre : ce n’est pas un satellite géostationnaire comme la maquette pédagogique.',
+    credits:'James Webb Space Telescope — NASA 3D Resources (source citée ; la NASA ne soutient ni ne parraine Ami des mots).' }
+};
+// v14.78 : le modèle réaliste s’affiche par défaut ; le bouton « Maquette pédagogique » rend la maquette complète (toutes les pièces, fiches et animations). Le choix est mémorisé.
+let reelAtelier = (() => { try{ return localStorage.getItem('atelier3d-reel') !== '0'; }catch(e){ return true; } })();
+function majBoutonReel(k){ const b = $('bloc-reel'); if(!b) return; b.style.display = MODELES_REELS_ATELIER[k] ? '' : 'none';
+  $('reel').textContent = reelAtelier ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
+function chargerModeleReelAtelier(k, M){
+  const cfg = MODELES_REELS_ATELIER[k]; if(!cfg) return; cfg.pieces = cfg.pieces || {};   // v14.78 : les modèles NASA n’ont pas de table de pièces (le chargement échouait en v14.77)
+  chargeurGLB.load(cfg.fichier, gltf => {
+    if(modele !== M || cle !== k) return;
+    const ancien = M.groupe;
+    const groupe = new THREE.Group(), modeleGLB = gltf.scene.clone(true);
+    modeleGLB.traverse(o => { if(o.isMesh && o.material) o.material.side = THREE.DoubleSide; });   // v14.78 : faces visibles des deux côtés, comme dans la galerie (le fuselage de l’Airliner était invisible)
+    // Les actifs source sont orientés +Z avant, +Y haut ; l'atelier présente le nez vers +X.
+    modeleGLB.rotation.y = cfg.orientation === undefined ? Math.PI / 2 : cfg.orientation;
+    groupe.add(modeleGLB);
+    groupe.updateMatrixWorld(true);
+    const boite = new THREE.Box3().setFromObject(groupe), taille = boite.getSize(new THREE.Vector3());
+    const max = Math.max(taille.x, taille.y, taille.z) || 1;
+    const facteur = cfg.taille / max;
+    modeleGLB.scale.setScalar(facteur);
+    groupe.updateMatrixWorld(true);
+    let centre = new THREE.Box3().setFromObject(groupe).getCenter(new THREE.Vector3());
+    modeleGLB.position.sub(centre);
+    groupe.updateMatrixWorld(true);
+    // v14.78 : le modèle est posé sur le sol de l’atelier (centré à l’origine, il était à moitié enterré : seul l’empennage de l’avion dépassait).
+    { const bb = new THREE.Box3().setFromObject(groupe); modeleGLB.position.y -= bb.min.y; groupe.updateMatrixWorld(true); centre = new THREE.Box3().setFromObject(groupe).getCenter(new THREE.Vector3()); }
+
+    const correspondances = new Map(), vus = new Set();
+    modeleGLB.traverse(o => {
+      if(!o.name) return;
+      const id = cfg.pieces[o.name];
+      if(id) correspondances.set(o, id);
+    });
+    // Les maillages héritent de la pièce de leur ancêtre nommé.
+    function marquer(o, id){
+      if(o.isMesh){
+        o.userData = { ...o.userData, piece:id, mat:(k === 'avion' ? (id === 'moteur' ? 'nickel' : id.includes('train') ? 'acier' : 'alu') : (id === 'pales' || id === 'fenestron' ? 'titane' : 'cfrp')), base:o.position.clone(), dir:new THREE.Vector3() };
+      }
+      for(const enfant of o.children) marquer(enfant, cfg.pieces[enfant.name] || id);
+    }
+    function collecter(o, idParent=null){
+      const id = cfg.pieces[o.name] || idParent || cfg.pieceDefaut;
+      if(cfg.pieces[o.name] || (!idParent && cfg.pieceDefaut)){
+        if(!M.pieces[id]) M.pieces[id] = [];
+        if(!vus.has(o)){ M.pieces[id].push(o); vus.add(o); }
+        o.userData = { ...o.userData, piece:id, mat:(k === 'avion' ? (id === 'moteur' ? 'nickel' : id.includes('train') ? 'acier' : 'alu') : (id === 'pales' || id === 'fenestron' ? 'titane' : 'cfrp')), base:o.position.clone(), dir:new THREE.Vector3() };
+      }
+      for(const enfant of o.children) collecter(enfant, id);
+    }
+    M.pieces = {};
+    collecter(modeleGLB);
+    // Tous les meshes reçoivent l'identifiant de la pièce la plus proche pour la sélection et la mise en évidence.
+    function propager(o, idParent=null){
+      const id = cfg.pieces[o.name] || idParent || cfg.pieceDefaut;
+      if(o.isMesh && id){
+        o.userData = { ...o.userData, piece:id, mat:(k === 'avion' ? (id === 'moteur' ? 'nickel' : id.includes('train') ? 'acier' : 'alu') : (id === 'pales' || id === 'fenestron' ? 'titane' : 'cfrp')) };
+      }
+      for(const enfant of o.children) propager(enfant, id);
+    }
+    propager(modeleGLB);
+    // Directions d'éclatement calculées depuis le centre des pièces, sans déformer les pièces internes.
+    modeleGLB.updateMatrixWorld(true);
+    for(const id in M.pieces) for(const objet of M.pieces[id]){
+      objet.userData.base = objet.position.clone();
+      const b = new THREE.Box3().setFromObject(objet), c = b.getCenter(new THREE.Vector3());
+      const direction = c.clone().sub(centre).normalize();
+      objet.userData.dir = direction.lengthSq() > 0.001 ? direction.multiplyScalar(0.65) : new THREE.Vector3(0, 0.45, 0);
+      objet.traverse(o => { if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
+    }
+    // Rotors, hélices et soufflantes sont animés sur les vrais nœuds du GLB.
+    M.tournants = [];
+    modeleGLB.traverse(o => {
+      if(/Main_Rotor|Tail_Rotor|Fan_L|Fan_R|Propeller|Upper_Rotor|Lower_Rotor/.test(o.name)){
+        const axe = /Tail_Rotor|Fan_L|Fan_R|Propeller/.test(o.name) ? 'z' : 'y';
+        M.tournants.push({ o, v:/Tail_Rotor/.test(o.name) ? 14 : 9, axe });
+      }
+    });
+    M.groupe = groupe;
+    M.dist = Math.max(cfg.taille * 1.8, 24);
+    M.ombre = cfg.taille * 0.45;
+    M.cible = [0, centre.y, 0];
+    M.cam = [cfg.taille * 0.45, centre.y + cfg.taille * 0.35, cfg.taille * 0.85];
+    M.anim = { nom:k === 'avion' ? '▶ Vol de démonstration' : k === 'helico' ? '▶ Vol stationnaire' : '▶ Mouvement de présentation', duree:8, depart:0,
+      f:t => { groupe.position.y = k === 'avion' ? 0.35 * Math.sin(t * Math.PI * 2) : 0.65 * Math.sin(t * Math.PI * 2);
+        groupe.rotation.z = k === 'avion' ? 0.025 * Math.sin(t * Math.PI * 2) : 0.012 * Math.sin(t * Math.PI * 2); } };
+    scene.remove(ancien);
+    ancien.traverse(o => { if(o.geometry) o.geometry.dispose(); });
+    scene.add(groupe);
+    finitionModele3D(groupe, rendu, { intensiteEnvironnement:1.45 });
+    groupe.updateMatrixWorld(true);
+    appliquer(); poserEtiquettes(); placer(); cadrer();
+    const intro = $('intro');
+    if(intro) intro.textContent = cfg.texte + ' ' + cfg.credits + ' Pour toutes les pièces, leurs fiches et l’animation pédagogique, choisis « Maquette pédagogique ».';   // v14.78 : texte propre au modèle affiché
+    M.reel = true; $('bloc-coupe').style.display = 'none'; $('bloc-flux').style.display = 'none';   // v14.78 : coupe et flux n’existent que sur la maquette
+    $('pieces').innerHTML = ''; for(const id in D.modeles[k].pieces){ if(!M.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = D.modeles[k].pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
+    const blocAnim = $('bloc-anim'); if(blocAnim) blocAnim.style.display = '';
+    if($('anim')) $('anim').textContent = M.anim.nom;
+  }, undefined, err => {
+    console.warn('Modèle GLB indisponible, conservation de la maquette pédagogique de secours.', cfg.fichier, err);
+  });
+}
+
 function charger(k){ if(modele){ scene.remove(modele.groupe); modele.groupe.traverse(o => { if(o.geometry) o.geometry.dispose(); }); }
   cle = k; choisi = null; modele = FAB[k](); scene.add(modele.groupe);
+  finitionModele3D(modele.groupe, rendu, { intensiteEnvironnement:1.15 });
   const aCouper = []; modele.groupe.traverse(o => { if(o.isMesh && o.geometry.userData.coupe) aCouper.push(o); if(o.isMesh && !o.userData.flamme){ o.castShadow = true; o.receiveShadow = true; } });
   for(const o of aCouper){ const c = new THREE.Mesh(o.geometry.userData.coupe, physique(LIVREE.coupe)); c.userData = { livree:'coupe', mat:o.userData.mat }; c.castShadow = true; o.add(c); }
   modele.groupe.updateMatrixWorld(true);
@@ -840,7 +969,7 @@ function charger(k){ if(modele){ scene.remove(modele.groupe); modele.groupe.trav
   const M = D.modeles[k]; $('intro').textContent = M.intro; $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
   $('pieces').innerHTML = ''; for(const id in M.pieces){ if(!modele.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = M.pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
   $('bloc-flux').style.display = modele.fluxPts ? '' : 'none'; if(modele.fluxPts) modele.fluxPts.visible = flux;
-  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); }
+  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelAtelier) chargerModeleReelAtelier(k, modele); }
 // v14.58 : cadrage calculé sur le modèle réellement affiché (les modèles NASA arrivent après la version simplifiée) — centré dans la zone visible, en entier
 let dernierCadre = null, vueImposee = false;
 function cadrer(){ if(!modele || vueImposee) return; modele.groupe.updateMatrixWorld(true);
@@ -908,6 +1037,7 @@ rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, cam);
   const h = ray.intersectObjects(modele.groupe.children, true).find(i => i.object.isMesh && !i.object.userData.flamme && trouverPiece(i.object));
   if(h) choisir(trouverPiece(h.object)); });
+$('reel') && $('reel').addEventListener('click', () => { reelAtelier = !reelAtelier; try{ localStorage.setItem('atelier3d-reel', reelAtelier ? '1' : '0'); }catch(e){} vueImposee = false; charger(cle); });   // v14.78
 $('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vueImposee = false; charger(b.dataset.m); } });
 $('eclate').addEventListener('input', e => { eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %'; });
 $('mats').addEventListener('change', e => { modeMat = e.target.checked; appliquer(); });
