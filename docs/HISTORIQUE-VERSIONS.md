@@ -5,6 +5,13 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.81 — Mathématicien : calculs « à l’infini »
+
+- 15 chapitres approfondis du niveau mathématicien (v14.80) ont maintenant, en plus de leurs 20 questions, un générateur de calculs : 61 types d’exercices, avec un énoncé tiré au hasard à chaque fois, la correction calculée et expliquée, toujours 4 choix et des erreurs typiques vannées avec bienveillance.
+- Thèmes : indicatrice d’Euler, théorèmes de Wilson et de Fermat, PGCD et Bézout, triplets pythagoriciens, permutations et groupes diédraux, calcul modulaire et inverses, polygones constructibles, combinaisons, anagrammes, inclusion-exclusion, chemins dans une grille, principe des tiroirs, nombres complexes, échantillonnage et harmoniques, méthodes de Newton, d’Euler et des trapèzes, ellipses, formule d’Euler V − A + F, pavages, graphes et arbres, hypercubes, espérance, écart-type, Bayes, médiane, marge d’erreur, optimisation.
+- Les questions générées sont en français ; dans les autres langues, ces chapitres restent en français comme avant (aucune traduction inventée).
+- Fichier : js/mat-mathematicien-70-calculs.js. Test v14.81 (300 tirages par chapitre, corrections vérifiées).
+
 ## Version 14.80 — mathématicien plus loin : 20 nouveaux chapitres (de 50 à 70)
 
 - **Arithmétique et algèbre** : nombres premiers avancés (théorème des nombres premiers, Dirichlet, Wilson, AKS, Green-Tao) ; équations diophantiennes (Bézout, Pell-Fermat, sommes de carrés, courbes elliptiques) ; groupes et symétries (permutations, Rubik’s Cube, 17 papiers peints, Monstre) ; corps, Galois et constructions impossibles ; combinatoire (tiroirs, Ramsey, Catalan, partitions).
