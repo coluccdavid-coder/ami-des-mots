@@ -917,6 +917,16 @@ function chargerModeleReelAtelier(k, M){
       objet.userData.dir = direction.lengthSq() > 0.001 ? direction.multiplyScalar(0.65) : new THREE.Vector3(0, 0.45, 0);
       objet.traverse(o => { if(o.isMesh){ o.castShadow = true; o.receiveShadow = true; } });
     }
+    // v14.82 : vue éclatée du modèle réaliste — chaque maillage s’écarte du centre. La direction est calculée dans le repère de son parent :
+    // le GLB est fortement réduit à l’échelle de l’atelier, et un déplacement en unités locales ne se voyait pas (l’hélicoptère restait entier à 100 %).
+    M.eclat = [];
+    modeleGLB.traverse(o => { if(o.isMesh) M.eclat.push(o); });
+    { const mini = cfg.taille * 0.06;
+      for(const o of M.eclat){ const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), d = c.clone().sub(centre), L = d.length();
+        if(L < 1e-6) d.set(0, mini, 0); else d.multiplyScalar(0.45 + mini / L);
+        const a0 = o.parent.worldToLocal(c.clone()), a1 = o.parent.worldToLocal(c.clone().add(d));
+        o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); } }
+    for(const id in M.pieces) for(const objet of M.pieces[id]) objet.userData.dir.set(0, 0, 0);   // les pièces nommées ne bougent plus en bloc
     // Rotors, hélices et soufflantes sont animés sur les vrais nœuds du GLB.
     M.tournants = [];
     modeleGLB.traverse(o => {
@@ -991,7 +1001,8 @@ function choisir(id){ choisi = id; if(examen && examen !== id){ examiner(id); re
     '<p class="note">' + m.note + '</p><p>💡 ' + d.savais + '</p>' + (examen === id ? '' : '<button class="btn" id="exam-btn" style="width:100%;margin-top:6px;font-weight:700">🔍 Examiner la pièce de près</button>');
   const eb = $('exam-btn'); if(eb) eb.onclick = () => examiner(id);
   $('info').style.display = 'block'; }
-function placer(){ for(const id in modele.pieces) for(const o of modele.pieces[id]){ const u = o.userData; if(!u.base) continue; o.position.copy(u.base).addScaledVector(u.dir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); } auSol(); }
+function placer(){ for(const o of modele.eclat || []){ const u = o.userData; o.position.copy(u.eclBase).addScaledVector(u.eclDir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); }   // v14.82 : modèle réaliste
+  for(const id in modele.pieces) for(const o of modele.pieces[id]){ const u = o.userData; if(!u.base || u.eclDir) continue; o.position.copy(u.base).addScaledVector(u.dir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); } auSol(); }
 // v14.50 : en vue éclatée, aucune pièce ne passe sous le sol — l’ensemble monte juste ce qu’il faut, et la caméra suit
 function auSol(){ const g = modele && modele.groupe; if(!g) return; if(g.userData.y0 === undefined) g.userData.y0 = g.position.y;
   const avant = g.position.y; g.position.y = g.userData.y0;

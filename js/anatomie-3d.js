@@ -415,8 +415,10 @@ document.getElementById('face').onclick=()=>vue(0); document.getElementById('dos
 
 
 // ---------- isoler des structures ----------
-function isoler(noms, fantome=0.07){ const set=new Set(noms.filter(n=>parNom[n]));
-  meshes.forEach(o=>{ if(o===peauMesh) return; if(set.has(o.name)){ o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x2ed3a3); o.material.emissiveIntensity=0.035; } else { o.material.emissive=new THREE.Color(0); if(o.userData.sys==='skeletal' || fantome>0.1){ o.visible=true; opac(o,o.userData.sys==='skeletal'?Math.min(fantome,0.06):fantome); } else o.visible=false; } });
+// v14.82 : « os » = opacité du reste du squelette (un chapitre sur l’appareil locomoteur garde le squelette entier lisible) ;
+// « fantome » s’applique aux autres structures (les muscles très transparents ne s’empilent plus en une masse rouge opaque).
+function isoler(noms, fantome=0.07, os=null){ const set=new Set(noms.filter(n=>parNom[n]));
+  meshes.forEach(o=>{ if(o===peauMesh) return; if(set.has(o.name)){ o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x2ed3a3); o.material.emissiveIntensity=0.035; } else { o.material.emissive=new THREE.Color(0); if(o.userData.sys==='skeletal' || fantome>0.1 || os!==null){ o.visible=true; opac(o,o.userData.sys==='skeletal'?(os!==null?os:Math.min(fantome,0.06)):fantome); } else o.visible=false; } });
   if(!set.size) return; const b=new THREE.Box3(); set.forEach(n=>b.expandByObject(parNom[n])); const c=b.getCenter(new THREE.Vector3()), t=b.getSize(new THREE.Vector3()).length();
   const dir=cam.position.clone().sub(ctl.target); dir.y=0; if(dir.length()<1e-3) dir.set(0,0,1); dir.normalize().multiplyScalar(Math.max(t*2.3,0.35)); allerA(c, c.clone().add(dir).add(new THREE.Vector3(0,t*0.25,0))); }
 const blocOrg=document.getElementById('bloc-organes');
@@ -428,8 +430,9 @@ const selChap=document.getElementById('chap'); { let g=null, cur=null; CHAPITRES
 selChap.onchange=()=>chapitre(+selChap.value);
 const NOM_MODES={perfuser:'💉 Perfuser',pouls:'❤️ Pouls',coeur:'🫀 Cœur',injection:'💉 Injection IM'};
 selChap.value=String(Math.max(0,CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nom))));
-function chapitre(i){ const c=CHAPITRES[i]; montrer(c.sys); peau(c.sys.includes('integumentary')?0.35:0); viderRepères();
-  if(c.focus.length) isoler(c.focus, 0.12); else vue(0.3);
+// v14.82 : les systèmes des structures citées sont affichés (la moelle épinière était invisible, système nerveux décoché).
+function chapitre(i){ const c=CHAPITRES[i]; montrer([...new Set([...c.sys, ...c.focus.filter(n=>parNom[n]).map(n=>parNom[n].userData.sys)])]); peau(c.sys.includes('integumentary')?0.35:0); viderRepères();
+  if(c.focus.length) isoler(c.focus, 0.05, c.sys.includes('skeletal') ? 0.45 : null); else vue(0.3);
   const liste=c.focus.filter(n=>parNom[n]).map(n=>`<li><a href="#" data-z="${n}" style="color:#9fe8d2">${nomFr(n)}</a></li>`).join('');
   info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>Structures concernées</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>Gestes associés</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
   info.querySelectorAll('[data-z]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const o=parNom[a.dataset.z]; surligner(o,0x2ed3a3,0.6); cadrer(o,2.5); });
