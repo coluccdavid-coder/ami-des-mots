@@ -15,6 +15,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : finition des couches anatomiques
 
 const SYS = {
   integumentary:{nom:'Peau', coul:0xd9a184}, muscular:{nom:'Muscles', coul:0x9c2e28}, skeletal:{nom:'Squelette', coul:0xe8dcc0},
@@ -138,7 +139,8 @@ function materiau0(sys, nom){
 
 // ---------- scène ----------
 const el=document.getElementById('scene');
-const rendu=new THREE.WebGLRenderer({antialias:true, alpha:true}); rendu.setPixelRatio(Math.min(devicePixelRatio,2)); rendu.setSize(innerWidth,innerHeight);
+const rendu=new THREE.WebGLRenderer({antialias:true, alpha:true}); rendu.setPixelRatio(Math.min(devicePixelRatio || 1, matchMedia('(max-width:700px)').matches ? 1.75 : 3)); rendu.setSize(innerWidth,innerHeight);
+reglerRenduHauteQualite(rendu, { exposition:1.05, mobile:matchMedia('(max-width:700px)').matches });
 rendu.outputColorSpace=THREE.SRGBColorSpace; rendu.toneMapping=THREE.ACESFilmicToneMapping; rendu.toneMappingExposure=1.05;
 rendu.shadowMap.enabled=true; rendu.shadowMap.type=THREE.PCFSoftShadowMap; el.appendChild(rendu.domElement);
 const etiquettes=new CSS2DRenderer(); etiquettes.setSize(innerWidth,innerHeight); Object.assign(etiquettes.domElement.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:2}); document.body.appendChild(etiquettes.domElement);
@@ -176,7 +178,7 @@ document.getElementById('capture').onclick=()=>{ const W=3840, H=2160, r0=rendu.
   if(hq) composeur.render(); else rendu.render(scene,cam);
   rendu.domElement.toBlob(b=>{ if(!b) return; const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='atlas-anatomique-4k.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),4000); }, 'image/png');
   scene.background=null; cam.aspect=a0; cam.updateProjectionMatrix(); if(!document.getElementById('ultra').checked) ombres(2048); rendu.setPixelRatio(r0); composeur.setPixelRatio(r0); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); };
-function ratio(){ return document.getElementById('ultra').checked ? Math.min(3, Math.max(devicePixelRatio, 3840/innerWidth)) : Math.min(autoR, hq ? Math.min(devicePixelRatio,2) : Math.min(devicePixelRatio,1.5)); }
+function ratio(){ return document.getElementById('ultra').checked ? Math.min(3, Math.max(devicePixelRatio, 3840/innerWidth)) : Math.min(autoR, hq ? Math.min(devicePixelRatio || 1, matchMedia('(max-width:700px)').matches ? 1.75 : 3) : Math.min(devicePixelRatio,1.5)); }
 // v14.46 : qualité adaptative — si l’appareil peine, la définition baisse d’un cran ; au plus bas, l’occlusion ambiante s’éteint (sauf « ultra » et capture 4K)
 let autoR=Infinity; const qa=qualiteAuto({ max:rendu.getPixelRatio(), min:matchMedia('(max-width:700px)').matches?0.75:1, lire:()=>rendu.getPixelRatio(), ecrire:r=>{ autoR=r; majRatio(); }, actif:()=>!document.getElementById('ultra').checked, surBas:()=>{ ao.enabled=false; } });
 function majRatio(){ const r=ratio(); rendu.setPixelRatio(r); composeur.setPixelRatio(r); rendu.setSize(innerWidth,innerHeight); composeur.setSize(innerWidth,innerHeight); }
@@ -219,7 +221,7 @@ let nCharges=0; const txtCharge=document.querySelector('#chargement .note');
 await Promise.all(Object.keys(SYS).map(s => fetch('assets/anatomie/'+s+'.glb').then(r=>{ if(!r.ok) throw new Error(s); return r.arrayBuffer(); }).then(buf => new Promise((ok,ko)=>{
   chargeur.parse(buf, '', g=>{
     g.scene.traverse(o=>{ if(o.isMesh){ if(!o.name) o.name=o.parent.name; o.material=materiau(s,o.name); o.castShadow=true; o.receiveShadow=true;
-      o.userData={sys:s}; boucher(o); meshes.push(o); parNom[o.name]=o; }});
+      o.userData={sys:s}; boucher(o); meshes.push(o); parNom[o.name]=o; }}); finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.0 });
     groupes[s]=g.scene; scene.add(g.scene); nCharges++; if(txtCharge) txtCharge.textContent=nCharges+' / 8 systèmes chargés'; ok(); }, ko); }))));
 scene.updateMatrixWorld(true);
 document.getElementById('chargement').remove();
@@ -325,8 +327,10 @@ function ficheRepère(r){ const f=FICHES[r.cle]||{}; info.style.display='block';
 const blocSys=document.getElementById('systemes');
 for(const [s,v] of Object.entries(SYS)){ const lab=document.createElement('label'); lab.className='sys'; lab.innerHTML=`<input type="checkbox" data-s="${s}" checked> <i style="background:#${v.coul.toString(16).padStart(6,'0')}"></i> ${v.nom}`; blocSys.appendChild(lab); }
 const curseurPeau=document.getElementById('peau');
+let corpsMasque=()=>false;   // v14.79 : vrai quand un organe est sorti du corps (défini plus bas avec l’atelier)
 function appliquer(){ const peauOn=blocSys.querySelector('[data-s="integumentary"]').checked, opaque=peauOn && curseurPeau.value>=95;
-  for(const s in groupes){ const c=blocSys.querySelector(`[data-s="${s}"]`).checked; groupes[s].visible = s==='integumentary' ? c : (c && !opaque); } }
+  for(const s in groupes){ const c=blocSys.querySelector(`[data-s="${s}"]`).checked; groupes[s].visible = s==='integumentary' ? c : (c && !opaque); }
+  if(corpsMasque()) for(const s in groupes) groupes[s].visible=false; }   // v14.79 : cocher Peau ou un autre système ne fait plus réapparaître le corps autour de l’organe sorti
 blocSys.addEventListener('change',e=>{ if(e.target.dataset.s){ appliquer(); if(typeof majEtiquettes==='function') majEtiquettes(); } });
 function montrer(liste){ for(const s in groupes) blocSys.querySelector(`[data-s="${s}"]`).checked=liste.includes(s); appliquer(); }
 function opac(o, op){ o.material.transparent=op<1; o.material.opacity=op; o.material.depthWrite=op>=1; o.castShadow=op>=0.5; o.material.needsUpdate=true; }
@@ -547,7 +551,7 @@ const ATELIER={
 };
 const blocAt=document.getElementById('liste-atelier');
 for(const [k,v] of Object.entries(ATELIER)){ const b=document.createElement('button'); b.className='btn'; b.textContent=v.nom; b.dataset.a=k; b.onclick=()=>sortir(k); blocAt.appendChild(b); }
-let atelier=null; const planAt=new THREE.Plane(); const SCENE_C=new THREE.Vector3(0,1.05,0.15);
+let atelier=null; corpsMasque=()=>!!(atelier && !atelier.retour && performance.now()-atelier.t0>=450); const planAt=new THREE.Plane(); const SCENE_C=new THREE.Vector3(0,1.05,0.15);
 function fermerAtelier(){ if(!atelier) return; scene.remove(atelier.g); atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier=null; ctl.autoRotate=false; for(const s in groupes) groupes[s].visible=true; appliquer(); majEtiquettes(); }
 function sortir(k){ fermerAtelier(); const A=ATELIER[k]; blocAt.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.a===k));
   info.style.display='none'; viderRepères(); meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; o.material.clippingPlanes=null; o.material.side=THREE.FrontSide; });

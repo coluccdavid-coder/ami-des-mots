@@ -5,6 +5,52 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.80 — mathématicien plus loin : 20 nouveaux chapitres (de 50 à 70)
+
+- **Arithmétique et algèbre** : nombres premiers avancés (théorème des nombres premiers, Dirichlet, Wilson, AKS, Green-Tao) ; équations diophantiennes (Bézout, Pell-Fermat, sommes de carrés, courbes elliptiques) ; groupes et symétries (permutations, Rubik’s Cube, 17 papiers peints, Monstre) ; corps, Galois et constructions impossibles ; combinatoire (tiroirs, Ramsey, Catalan, partitions).
+- **Analyse** : analyse complexe (Cauchy, résidus, zêta) ; Fourier (FFT, échantillonnage, ondelettes) ; équations aux dérivées partielles (chaleur, ondes, Navier-Stokes) ; mesure et intégrale de Lebesgue ; analyse numérique (Newton, Euler, flottants, Ariane 5).
+- **Géométrie** : géométrie projective, coniques, pavages et polyèdres (Penrose, « chapeau », ballon de football), graphes avancés, dimensions supérieures.
+- **Probabilités, recherche et métiers** : probabilités avancées (grands nombres, TCL, marches aléatoires, Markov), statistiques (p-value, corrélation, biais), optimisation (Lagrange, simplexe, brachistochrone), les 23 problèmes de Hilbert, devenir mathématicien (nouveau domaine « Études et métiers »).
+- 400 questions expliquées, une fiche par chapitre avec un exemple calculé, noms et domaines traduits en 5 langues.
+- Test v14.80 ajouté ; comptes mis à jour (50 → 70 chapitres).
+
+## Version 14.79 — mathématicien : 20 nouveaux chapitres (de 30 à 50)
+
+- **Histoire et grandes découvertes (10 chapitres)** : Antiquité (Babylone, Égypte, Euclide, Archimède, Ératosthène, Hypatie) ; Inde, Chine et monde arabo-persan (zéro, Brahmagupta, Liu Hui, Al-Khwarizmi, Omar Khayyam, Fibonacci) ; de la Renaissance à Newton (Cardan, Viète, Napier, Descartes, Fermat, Pascal, Newton, Leibniz) ; Euler et Gauss ; XIXe siècle (Galois, Riemann, Cantor, Ada Lovelace, Kovalevskaïa, Poincaré) ; XXe siècle (Hilbert, Ramanujan, Turing, Shannon, Nash, Bourbaki) ; mathématiciens contemporains (Grothendieck, Wiles, Perelman, Tao, Mirzakhani, Viazovska) ; les mathématiciennes ; grands prix et conjectures (Fields, Abel, Goldbach, Riemann, Syracuse) ; l’infini.
+- **Domaines nouveaux (10 chapitres)** : topologie, géométries non euclidiennes, fractales et chaos, cryptographie, théorie des jeux (nouveau domaine « Mathématiques appliquées »), logique et calculabilité (Gödel, Turing, P = NP), nombres célèbres, paradoxes, mathématiques dans le monde réel, mathématiques de demain (preuves vérifiées, IA, Langlands).
+- 400 questions expliquées, une fiche par chapitre avec un exemple calculé, noms et domaines traduits en 5 langues ; aucune prédiction présentée comme certaine.
+- Test v14.79 ajouté ; compte de chapitres mis à jour (30 → 50).
+- **Atlas anatomique, correctif** : en mode « Sortir un organe », cocher ou décocher Peau (ou un autre système) ou bouger la transparence de la peau faisait réapparaître tout le corps autour de l’organe agrandi. Le corps reste désormais masqué ; les choix s’appliquent quand on remet l’organe dans le corps.
+
+## Version 14.78 — nouveautés 3D des v14.73 à v14.77 réunies avec le contenu de la v14.73
+
+- Réunit deux branches parties de la v14.72 : les nouveaux chapitres (v14.73 : juriste, ingénieur, EPS, master) et les améliorations 3D livrées à part sous les numéros 14.73 à 14.77 (notes reprises dans `docs/3d/`).
+- **Rendu 3D** (repris) : module partagé `js/realisme-3d.js` (couleurs ACES/sRGB, filtrage anisotrope, reflets, ombres jusqu’à 4096 px sur ordinateur), appliqué à l’univers, à l’atlas anatomique, à l’atelier et à la galerie ; résolution jusqu’à 3 sur ordinateur et 1,75 sur téléphone.
+- **Atelier** (repris et corrigé) : avion de ligne, hélicoptère, Saturn V, navette spatiale, Gemini et télescope James-Webb affichés en modèles réels (vinish.dev CC BY 4.0, NASA 3D Resources).
+  - Correctifs : les quatre modèles NASA ne se chargeaient jamais (table de pièces absente) ; les modèles étaient à moitié sous le sol (on ne voyait que l’empennage de l’avion) ; faces visibles des deux côtés comme dans la galerie.
+  - Textes justes : chaque modèle réel a sa propre description (la Saturn V n’était plus décrite comme un « lanceur générique à deux étages », le James-Webb comme un « satellite géostationnaire ») ; pas d’étiquette de pièce trompeuse sur les modèles NASA ; animation « Mouvement de présentation » au lieu de « Vol stationnaire » pour les engins spatiaux.
+  - Rien de supprimé : un bouton « 🧩 Maquette pédagogique » rend la maquette complète (toutes les pièces, fiches, coupes, flux et animations : séparation des étages, rentrée, déploiement) ; le choix est mémorisé.
+- **Univers** (repris et ajusté) : sphères plus fines ; textures calculées en 1024 au chargement (512 sur téléphone) puis passées en 2048 en arrière-plan sur ordinateur, seulement pour les planètes sans photo réelle — la version 2048 d’emblée triplait le temps de chargement ; profil mobile rétabli (résolution plafonnée à 1,75).
+- Vérifié dans Chrome sans carte graphique (rendu logiciel) : les six modèles réels s’affichent, le retour à la maquette fonctionne, aucune erreur sur l’atelier, l’univers, l’atlas, la galerie, le monde 3D et l’accueil. Un essai sur vrais appareils reste à faire.
+
+## Version 14.73 — histoire, découvertes, nouveautés et avenir : juriste, ingénieur, EPS, master
+
+- Deux nouveaux chapitres par matière, dans les domaines **Histoire et grandes découvertes** et **Nouveautés et avenir** (noms traduits en 5 langues).
+- **Juriste** : histoire du droit (Hammurabi, Douze Tables, Justinien, Magna Carta, Montesquieu, Beccaria, 1789, Code civil, DUDH, CEDH, Constitution de 1958, QPC) ; droit de demain (legaltech, open data, règlement européen sur l’IA, DSA, climat, droits de la nature, espace, neurodroits).
+- **Ingénieur** : histoire des techniques (roue, Archimède, Vitruve, pont du Gard, imprimerie, Watt, Faraday, Tesla, Diesel, transistor, Apollo 11) ; ingénierie de demain (hydrogène, fusion, impression 3D, jumeaux numériques, écoconception, économie circulaire, low-tech).
+- **EPS** : histoire du sport (Olympie, Coubertin, femmes aux Jeux, Jeux d’hiver et paralympiques, Ling, Amoros, Hébert) ; sport de demain (santé, sport sur ordonnance, capteurs, arbitrage vidéo, dopage génétique, climat, inclusion).
+- **Master** : grandes découvertes (Hilbert, Noether, Gödel, Turing, Einstein, Planck, Higgs, ondes gravitationnelles, Fermat, Perelman, ADN, Kelsen) ; grandes questions ouvertes (Riemann, P = NP, gravité quantique, matière noire, cryptographie post-quantique).
+- 160 questions, une fiche par chapitre, aucune prédiction présentée comme certaine. Test v14.73 ajouté.
+
+## Version 14.72 — histoire, découvertes, nouveautés et avenir : médecine, infirmier, psychologie
+
+- Même traitement que la sophrologie pour trois métiers : deux nouveaux domaines, **Histoire et grandes découvertes** et **Nouveautés et avenir** (noms traduits en 5 langues).
+- **Médecine (+4)** : de l’Égypte au Moyen Âge (Imhotep, Hippocrate, Galien, Avicenne, Ibn al-Nafis), grandes découvertes de Vésale aux greffes, nouveautés (ARN messager, CRISPR, immunothérapie, robots, IA), médecine de demain (précision, prévention, antibiorésistance, « Une seule santé », bioéthique).
+- **Infirmier (+3)** : histoire des soins (des hospices au diplôme d’État, Nightingale, Croix-Rouge, Chaptal, Henderson), nouveautés du soin (télésoin, pratique avancée, simulation, recherche), avenir du métier.
+- **Psychologie (+3)** : grandes découvertes sur le cerveau et l’esprit (Gage, Broca, Wernicke, Wundt, Pavlov, Binet, H. M., Kahneman), nouveautés (science ouverte, thérapies de troisième vague, numérique, pair-aidance), avenir de la santé mentale (avec le 3114 en cas de détresse).
+- 200 questions, une fiche par chapitre, chapitres reliés à l’atlas 3D. Aucune prédiction présentée comme certaine, aucune posologie.
+- Test v14.72 ajouté ; test infirmier adapté (34 → 37 chapitres).
+
 ## Version 14.71 — sophrologue ×3 : histoire, découvertes, nouveautés et avenir
 
 - Le métier **Sophrologue** passe de 10 à **30 chapitres** (600 questions, une fiche par chapitre, noms traduits en 5 langues).

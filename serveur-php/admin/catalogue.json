@@ -3215,6 +3215,38 @@
     ]
    ],
    [
+    "med-hist-antiquite",
+    "Histoire de la médecine : de l’Égypte au Moyen Âge",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-hist-decouvertes",
+    "Grandes découvertes médicales : de Vésale aux greffes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-nouveautes",
+    "Nouveautés médicales : ARN messager, CRISPR, immunothérapie, robots",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "med-avenir",
+    "La médecine de demain : précision, prévention, éthique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "lps-reussir",
     "Réussir sa licence portail santé (rentrée 2027)",
     [
@@ -8482,6 +8514,28 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "eps-histoire",
+    "Histoire du sport : d’Olympie aux Jeux paralympiques",
+    [
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "eps-avenir",
+    "Le sport de demain : santé, technologies, climat, inclusion",
+    [
+     "4e",
+     "3e",
+     "2nde",
+     "1re",
+     "Tle"
+    ]
    ]
   ],
   "lca": [
@@ -9189,6 +9243,14 @@
     ]
    ],
    [
+    "math50-logique",
+    "Logique et calculabilité : Boole, Gödel, Turing, P = NP",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "arithmetique",
     "Arithmétique : divisibilité, PGCD, congruences",
     [
@@ -9209,6 +9271,38 @@
     "Nombres premiers et décomposition",
     [
      "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-crypto",
+    "Cryptographie : de César à RSA et aux courbes elliptiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-nombres",
+    "Nombres célèbres : π, e, i, nombre d’or, √2",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-premiers",
+    "Nombres premiers avancés : répartition, tests, Dirichlet, Green-Tao",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-dioph",
+    "Équations diophantiennes : Bézout, Pell-Fermat, courbes elliptiques",
+    [
      "Tle",
      "Sup"
     ]
@@ -9257,6 +9351,20 @@
     "Matrices : déterminants, traces, produits",
     [
      "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-groupes",
+    "Groupes et symétries : permutations, Rubik’s Cube, cristaux",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-corps",
+    "Corps, Galois et constructions à la règle et au compas",
+    [
      "Sup"
     ]
    ],
@@ -9343,6 +9451,42 @@
     ]
    ],
    [
+    "math70-complexe",
+    "Analyse complexe : holomorphie, Cauchy, résidus, fonction zêta",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-fourier",
+    "Fourier : séries, transformée, FFT, échantillonnage, ondelettes",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-edp",
+    "Équations aux dérivées partielles : chaleur, ondes, Navier-Stokes",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-lebesgue",
+    "Mesure et intégrale de Lebesgue : presque partout, ensemble de Cantor",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-numerique",
+    "Analyse numérique : Newton, Euler, arrondis, Monte-Carlo",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "geometrie",
     "Géométrie : produit scalaire, droites, cercles, espace",
     [
@@ -9365,6 +9509,61 @@
     "Vecteurs : produit scalaire, normes, distances, aires",
     [
      "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-topologie",
+    "Topologie : tasse et beignet, ruban de Möbius, formule d’Euler",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-noneuclid",
+    "Géométries non euclidiennes : sphère, plan hyperbolique, courbure",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-fractales",
+    "Fractales et chaos : Koch, Mandelbrot, effet papillon",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-projective",
+    "Géométrie projective : perspective, points à l’infini, Desargues, Pascal",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math70-coniques",
+    "Coniques : ellipse, parabole, hyperbole, orbites et antennes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-pavages",
+    "Pavages et polyèdres : abeilles, Penrose, ballon de football",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-dimensions",
+    "Dimensions supérieures : hypercube, Flatland, grande dimension",
+    [
      "Tle",
      "Sup"
     ]
@@ -9403,9 +9602,187 @@
     ]
    ],
    [
+    "math50-paradoxes",
+    "Paradoxes : Monty Hall, anniversaires, Simpson, Banach-Tarski",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-combinatoire",
+    "Combinatoire : tiroirs, Ramsey, Catalan, partitions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-probas",
+    "Probabilités avancées : grands nombres, TCL, marches aléatoires, Markov",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-stats",
+    "Statistiques : estimation, tests, corrélation, biais",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "math-graphes",
     "Théorie des graphes : degrés, arbres, graphes complets",
     [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-graphes",
+    "Graphes avancés : Euler, Hamilton, planarité, flots, petit monde",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-optim",
+    "Optimisation : extremums, Lagrange, simplexe, heuristiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-antiquite",
+    "Mathématiques de l’Antiquité : Babylone, Égypte, Euclide, Archimède",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-orient",
+    "Inde, Chine et monde arabo-persan : zéro, algèbre, algorithmes",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-renaissance",
+    "De la Renaissance à Newton : équations, logarithmes, probabilités, calcul",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-euler-gauss",
+    "Le siècle d’Euler et de Gauss",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-xixe",
+    "Le XIXe siècle : Galois, Riemann, Cantor, Ada Lovelace, Poincaré",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-xxe",
+    "Le XXe siècle : Hilbert, Ramanujan, Turing, Shannon, Nash, Bourbaki",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-contemporains",
+    "Mathématiciens contemporains : Grothendieck, Wiles, Perelman, Tao, Mirzakhani",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-mathematiciennes",
+    "Les mathématiciennes : d’Hypatie à Viazovska",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-prix-conjectures",
+    "Grands prix et grandes conjectures : Fields, Abel, Goldbach, Riemann, Syracuse",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-infini",
+    "L’infini : Zénon, Cantor, Hilbert et les paradoxes",
+    [
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-hilbert",
+    "Les 23 problèmes de Hilbert : résolus, indécidables, ouverts",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "math50-jeux",
+    "Théorie des jeux : dilemme du prisonnier, équilibre de Nash, Nim",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-applications",
+    "Les mathématiques dans le monde réel : GPS, images, scanner, IA, épidémies",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math50-avenir",
+    "Les mathématiques de demain : preuves vérifiées, IA, grandes questions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "math70-metiers",
+    "Devenir mathématicien : études, recherche, métiers",
+    [
+     "1re",
      "Tle",
      "Sup"
     ]
@@ -9883,6 +10260,22 @@
    [
     "fiscalite",
     "Fiscalité : impôts, TVA, contrôle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-histoire",
+    "Histoire du droit : d’Hammurabi à la QPC",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur-avenir",
+    "Le droit de demain : IA, plateformes, climat, espace",
     [
      "Tle",
      "Sup"
@@ -12427,6 +12820,30 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "inf-hist-soins",
+    "Histoire des soins infirmiers : des hospices au diplôme d’État",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inf-nouveautes",
+    "Nouveautés du soin : télésoin, pratique avancée, simulation, recherche",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "inf-avenir",
+    "L’avenir du métier infirmier",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "banque": [
@@ -13663,6 +14080,22 @@
    [
     "ing-qualite",
     "Qualité, sécurité et normes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-histoire",
+    "Histoire des techniques : de la roue au transistor",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing-avenir",
+    "L’ingénierie de demain : énergie, écoconception, numérique",
     [
      "Tle",
      "Sup"
@@ -15193,6 +15626,30 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "psy-decouvertes",
+    "Grandes découvertes sur le cerveau et l’esprit : de Broca à Kahneman",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-nouveautes",
+    "Nouveautés de la psychologie : science ouverte, nouvelles thérapies, numérique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy-avenir",
+    "L’avenir de la psychologie et de la santé mentale",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "master": [
@@ -15332,6 +15789,20 @@
    [
     "master-astro",
     "Astrophysique et physique nucléaire",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-histoire",
+    "Grandes découvertes du XXe siècle à nos jours : maths, physique, médecine, droit",
+    [
+     "Sup"
+    ]
+   ],
+   [
+    "master-avenir",
+    "Grandes questions ouvertes de la recherche",
     [
      "Sup"
     ]

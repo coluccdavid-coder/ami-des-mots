@@ -1717,6 +1717,70 @@ window.ANATOMIE = {
 },
 {
 "m": "Médecine (PASS/LAS)",
+"id": "med-hist-antiquite",
+"nom": "Histoire de la médecine : de l’Égypte au Moyen Âge",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med-hist-decouvertes",
+"nom": "Grandes découvertes médicales : de Vésale aux greffes",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med-nouveautes",
+"nom": "Nouveautés médicales : ARN messager, CRISPR, immunothérapie, robots",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med-avenir",
+"nom": "La médecine de demain : précision, prévention, éthique",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
 "id": "lps-reussir",
 "nom": "Réussir sa licence portail santé (rentrée 2027)",
 "sys": [
@@ -3344,6 +3408,54 @@ window.ANATOMIE = {
 "m": "Infirmier",
 "id": "inf-profession-2026",
 "nom": "La profession infirmière depuis la réforme : loi de 2025, décret de décembre 2025, consultation, diagnostic, prescription",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "infirmier"
+},
+{
+"m": "Infirmier",
+"id": "inf-hist-soins",
+"nom": "Histoire des soins infirmiers : des hospices au diplôme d’État",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "infirmier"
+},
+{
+"m": "Infirmier",
+"id": "inf-nouveautes",
+"nom": "Nouveautés du soin : télésoin, pratique avancée, simulation, recherche",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "infirmier"
+},
+{
+"m": "Infirmier",
+"id": "inf-avenir",
+"nom": "L’avenir du métier infirmier",
 "sys": [
 "skeletal",
 "cardiovascular",

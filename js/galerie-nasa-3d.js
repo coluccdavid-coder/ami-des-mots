@@ -5,19 +5,21 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
+import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : textures nettes et ombres cohérentes
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const G = window.GALERIE_NASA, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches, TAILLE = 10;
 
 // ---------- scène ----------
-const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2)); rendu.setSize(innerWidth, innerHeight);
+const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 3)); rendu.setSize(innerWidth, innerHeight);
+reglerRenduHauteQualite(rendu, { exposition:1.05, mobile });
 rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.0; rendu.shadowMap.enabled = !mobile; rendu.shadowMap.type = THREE.PCFSoftShadowMap; $('scene').appendChild(rendu.domElement);
 const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 500);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.6; ctl.minDistance = TAILLE * 0.25; ctl.maxDistance = TAILLE * 6;
 const hemi = new THREE.HemisphereLight(0xffffff, 0xa9c4c8, 0.8); scene.add(hemi);
-const soleil = new THREE.DirectionalLight(0xffffff, 2.3); soleil.position.set(12, 20, 14); soleil.castShadow = !mobile; soleil.shadow.mapSize.set(2048, 2048);
+const soleil = new THREE.DirectionalLight(0xffffff, 2.3); soleil.position.set(12, 20, 14); soleil.castShadow = !mobile; soleil.shadow.mapSize.set(mobile ? 1024 : 4096, mobile ? 1024 : 4096);
 Object.assign(soleil.shadow.camera, { left:-12, right:12, top:12, bottom:-12, near:1, far:60 }); soleil.shadow.bias = -0.0006; soleil.shadow.normalBias = 0.03; scene.add(soleil);
 const contre = new THREE.DirectionalLight(0x9fc0ff, 0.5); contre.position.set(-14, 8, -10); scene.add(contre);
 const sol = new THREE.Mesh(new THREE.CircleGeometry(80, 64), new THREE.MeshStandardMaterial({ color:0x2a3142, roughness:0.7 })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
@@ -44,7 +46,7 @@ function charger(k, cache = false){ const d = G.modeles[k]; if(!d) return; const
   const e = espaceChoisi ?? (d.source !== 'vinish'); if(e !== espace){ espace = e; $('espace').checked = e; ambiance(); }
   document.querySelectorAll('#familles .btn').forEach(b => b.classList.toggle('actif', !cache && b.dataset.m === k)); if(cache) questionQuiz(); else fiche(k);
   const fini = gltf => { if(n !== demande) return; $('attente').style.display = 'none'; if(objet) scene.remove(objet);
-    objet = gltf.scene.clone(true); objet.traverse(o => { if(o.isMesh){ o.castShadow = o.receiveShadow = true; if(o.material) o.material.side = THREE.DoubleSide; } });
+    objet = gltf.scene.clone(true); finitionModele3D(objet, rendu, { intensiteEnvironnement:1.2 }); objet.traverse(o => { if(o.isMesh && o.material) o.material.side = THREE.DoubleSide; });
     const b = new THREE.Box3().setFromObject(objet), s = b.getSize(new THREE.Vector3()), m = Math.max(s.x, s.y, s.z) || 1; objet.scale.multiplyScalar(TAILLE / m);
     objet.updateMatrixWorld(true); poserObjet(); scene.add(objet); helices(objet);
     const b2 = new THREE.Box3().setFromObject(objet), c2 = b2.getCenter(new THREE.Vector3()); ctl.target.copy(c2); cam.position.copy(c2).add(new THREE.Vector3(1, 0.45, 1).normalize().multiplyScalar(TAILLE * 2.4)); ctl.update();
