@@ -36,7 +36,7 @@ label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;f
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/galerie-nasa-3d-donnees.js"></script>
 <script type="module" src="js/galerie-nasa-3d.js"></script>
-</head><body>
+</head><body><main id="page-3d">   <!-- v14.84 : zone principale pour les lecteurs d’écran -->
 <div id="chargement">Chargement de la galerie spatiale…</div>
 <div id="scene"></div>
 <div id="panneau">
@@ -49,7 +49,7 @@ label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;f
   <label class="opt"><input type="checkbox" id="espace"> 🌌 Fond étoilé (sinon studio sombre)</label>
   <label class="opt"><input type="checkbox" id="tourne" checked> 🔄 Rotation automatique</label>
 </div>
-<div id="info"></div>
+<div id="info" tabindex="0" role="region" aria-label="Fiche"></div>
 <div id="attente">Chargement du modèle…</div>
 <div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
-</body></html>
+<script src="js/config-site.js"></script><script src="js/compter-3d.js" data-page="galerie"></script></main></body></html>

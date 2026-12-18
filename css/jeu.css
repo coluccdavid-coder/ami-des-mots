@@ -394,7 +394,7 @@ code{ font-size:1rem; background:rgba(255,255,255,.1); border:1px solid var(--bo
   .flou{ filter:blur(6px); }
   .paupieres ellipse{ transform:scaleY(0)!important; }
 }
-@media (max-width:340px){ .choix-langues{ grid-template-columns:1fr; } }
+@media (max-width:440px){ .choix-langues{ grid-template-columns:1fr; } }   /* v14.84 : était 340px ; sur un téléphone courant, « France · CE1 → bac » était coupé au milieu de la flèche */
 @media (max-width:400px){
   .raccourcis{ grid-template-columns:repeat(2, 1fr); }
   .gros{ padding:15px 26px; }
@@ -1610,7 +1610,7 @@ html[data-facile="1"] .ami-rx,html[data-facile="1"] .ami-rx .ami-rx-objet{animat
 .piege-fr{font-size:clamp(1.55rem,2.5vw,2.45rem);line-height:1.18;font-weight:950;letter-spacing:-.035em;margin:9px 0 0;text-wrap:balance;text-shadow:0 5px 22px rgba(0,0,0,.25)}
 .piege-options{grid-area:opts;display:grid;grid-template-columns:1fr;gap:14px;align-content:center;margin:0}
 .piege-opt{min-height:78px;padding:18px 22px!important;border:1px solid rgba(255,255,255,.20)!important;border-radius:19px!important;background:linear-gradient(135deg,rgba(255,255,255,.13),rgba(255,255,255,.055))!important;color:#fff!important;font-size:clamp(1.05rem,1.45vw,1.32rem)!important;font-weight:850!important;box-shadow:0 10px 24px rgba(0,0,0,.16),inset 0 1px rgba(255,255,255,.10);transition:transform .18s ease,border-color .18s ease,filter .18s ease,box-shadow .18s ease!important}
-.piege-opt:not(:disabled):hover{transform:translateY(-4px) scale(1.012);border-color:rgba(110,231,249,.75)!important;box-shadow:0 16px 32px rgba(36,190,210,.16),inset 0 1px rgba(255,255,255,.16);filter:brightness(1.12)}
+@media(hover:hover){.piege-opt:not(:disabled):hover{transform:translateY(-4px) scale(1.012);border-color:rgba(110,231,249,.75)!important;box-shadow:0 16px 32px rgba(36,190,210,.16),inset 0 1px rgba(255,255,255,.16);filter:brightness(1.12)}}   /* v14.84 : sur téléphone, l’effet de survol restait collé sous le doigt sur la réponse suivante */
 .piege-opt:focus-visible{outline:3px solid var(--ami-gold)!important;outline-offset:4px}
 .piege-opt.ok{background:linear-gradient(115deg,#059669,#34d399)!important;border-color:#8af3d2!important;box-shadow:0 0 0 4px rgba(52,211,153,.18),0 14px 30px rgba(16,185,129,.22)!important;animation:pop-v546 .35s ease-out}
 .piege-opt.ko{background:linear-gradient(115deg,#b93824,#f05b38)!important;border-color:#ff9a7d!important;box-shadow:0 0 0 4px rgba(240,91,56,.15)!important;opacity:1!important}
@@ -1668,6 +1668,11 @@ html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
 button,a,select,input{touch-action:manipulation}
 button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ami-focus)!important;outline-offset:3px!important}
+/* v14.84 : un titre reçoit le focus à chaque écran (pour les lecteurs d’écran) : il ne doit jamais s’encadrer.
+   Sur écran tactile, les cadres de focus posés automatiquement (première réponse, titre) faisaient croire qu’une réponse était déjà choisie :
+   ils sont masqués tant qu’on touche l’écran et reviennent dès qu’on utilise le clavier (classe posée par js/jeu.js). */
+h1[tabindex="-1"]:focus-visible,h2[tabindex="-1"]:focus-visible{outline:none!important}
+html.tactile *:focus-visible,html.tactile [tabindex]:focus-visible{outline:none!important}
 #app{isolation:isolate}
 #app>main,#app>section{width:min(100%,1000px);margin-left:auto;margin-right:auto}
 #app .verre,#app .jeu-ligne,#app .ligne-carnet,#app .joueur-carte,#app .tuile,#app .carte-anglais{border-color:var(--ami-card-border)}
@@ -2405,3 +2410,5 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
   .tableau-progression th,.tableau-progression td{border:1px solid #999;padding:4px}
   .jauge-prog{display:none}
 }
+/* v14.84 : texte lu par les lecteurs d’écran mais invisible à l’écran (titre de niveau 1 de chaque écran) */
+.lecteur-seul{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}

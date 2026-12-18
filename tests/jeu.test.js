@@ -2703,7 +2703,8 @@ await test('v6.6 : dans chaque langue en ligne (en, es, de, it, pt), le coin mat
   for(const L of ['en', 'es', 'de', 'it', 'pt']){
     const w = page(L === 'en' ? 'en-GB' : L), d = w.document, A = w.AmiDesMots; assert.strictEqual(A.base.ui, L); A.accueil();
     const FR = new RegExp('(?<![\\p{L}])(' + BASE.filter(m => !OK[L].includes(m)).join('|') + ')(?![\\p{L}])' + (L === 'en' || L === 'de' ? '|[«»éèàçêâîôûù]' : ''), 'iu');
-    const pasFr = (t, ou) => { const m = String(t).replace(/Â/g, '').match(FR); assert.ok(!m, L + ' ' + ou + ' : « ' + (m && m[0]) + ' » dans « ' + String(t).slice(Math.max(0, (m && m.index || 0) - 60), (m && m.index || 0) + 60) + ' »'); };
+    // v14.84 : « Ami des mots » est le nom de l’appli, identique dans toutes les langues (titre de niveau 1 lu par les lecteurs d’écran) : seul ce nom est ignoré.
+    const pasFr = (t, ou) => { const m = String(t).replace(/Â/g, '').replace(/Ami des mots/g, '').match(FR); assert.ok(!m, L + ' ' + ou + ' : « ' + (m && m[0]) + ' » dans « ' + String(t).slice(Math.max(0, (m && m.index || 0) - 60), (m && m.index || 0) + 60) + ' »'); };
     const juge = t => { const r = w.JUGE.juger(L === 'de' ? String(t).replace(/\bdie\b/gi, 'the') : t); assert.ok(r.ok, L + ' vanne refusée par le juge : ' + t + ' ' + r.raisons); };  // « die » = article allemand
     clic(w, '[data-a="maths"]');
     for(const n of w.MATHS.NIVEAUX){
@@ -5429,6 +5430,33 @@ await test('v14.82 : histoire, découvertes, nouveautés et avenir pour informat
   for(const re of [/Pascaline/, /Hedy Lamarr/, /Torvalds/, /Imhotep/, /Otis/, /Prouvé/, /Kergomard/, /Vygotski/, /Ebbinghaus/, /Pacioli/, /Yunus/, /DORA/, /euro numérique/, /zéro artificialisation nette/]) assert.ok(re.test(txt), String(re));
   for(const L of ['en', 'es', 'de', 'it', 'pt']){ const Ml = page(L === 'en' ? 'en-GB' : L).MATIERES;
     for(const [mat, ids] of Object.entries(lot)){ const mm = Ml.trouver(mat); for(const id of ids){ const c = mm.chapitres.find(x => x.id === id); assert.notStrictEqual(Ml.nomChap(mm, c), c.nom, L + ' ' + id); assert.notStrictEqual(Ml.nomDom(mm, c.dom), c.dom, L + ' dom ' + id); } } }
+});
+await test('v14.84 : téléphone et accessibilité — focus tactile, correction visible, survol limité à la souris, zone principale et titre de niveau 1 à chaque écran', async () => {
+  const fs = require('fs'), lireF = f => fs.readFileSync(__dirname + '/../' + f, 'utf8'), J = lireF('js/jeu.js'), CSS = lireF('css/jeu.css');
+  assert.match(J, /function montrerRetour\(el\)/); assert.ok((J.match(/montrerRetour\((r|suite)\)/g) || []).length >= 3, 'correction amenée à l’écran après une réponse (3 moteurs)');
+  assert.match(J, /h\.classList\.add\('tactile'\)/); assert.match(CSS, /html\.tactile \*:focus-visible,html\.tactile \[tabindex\]:focus-visible\{outline:none!important\}/);
+  assert.match(CSS, /h1\[tabindex="-1"\]:focus-visible,h2\[tabindex="-1"\]:focus-visible\{outline:none!important\}/);
+  assert.match(CSS, /@media\(hover:hover\)\{\.piege-opt:not\(:disabled\):hover\{/); assert.match(CSS, /@media \(max-width:440px\)\{ \.choix-langues\{ grid-template-columns:1fr; \} \}/);
+  assert.match(CSS, /\.lecteur-seul\{position:absolute!important;width:1px;height:1px/);
+  for(const f of ['galerie-nasa-3d.html', 'atelier-aero-3d.html', 'univers-3d.html', 'anatomie-3d.html']){ const h = lireF(f); assert.match(h, /<body><main id="page-3d">/, f); assert.match(h, /<\/main><\/body><\/html>/, f); assert.match(h, /<div id="info" tabindex="0" role="region"/, f); }
+  // À l’écran : chaque écran a exactement une zone principale et un titre de niveau 1.
+  const w = page(), app = w.document.getElementById('app');
+  const verifier = nom => { const mains = app.querySelectorAll('main, [role="main"]').length + (app.getAttribute('role') === 'main' ? 1 : 0); assert.strictEqual(mains, 1, nom + ' : une zone principale'); assert.ok(app.querySelectorAll('h1').length >= 1, nom + ' : titre de niveau 1'); };
+  verifier('accueil');
+  const entrer = [...app.querySelectorAll('button')].find(b => /Entrer/.test(b.textContent)); if(entrer){ entrer.click(); verifier('matières'); }
+  // Demandes du 18 décembre : statistiques 3D et métiers, Univers, atelier.
+  const C3 = lireF('js/compter-3d.js'), U2 = lireF('js/univers-3d.js'), D2 = lireF('js/univers-3d-donnees.js'), A2 = lireF('js/atelier-aero-3d.js');
+  assert.match(J, /METIERS_SECTION = \[/); assert.match(J, /n = METIERS_SECTION\.includes\(m\) \? 'Metiers'/);
+  assert.match(C3, /n:'3D', m:page/); assert.match(C3, /navigator\.doNotTrack === '1'/); assert.match(C3, /origin !== location\.origin/);
+  for(const [f, p] of [['anatomie-3d', 'atlas'], ['atelier-aero-3d', 'atelier'], ['galerie-nasa-3d', 'galerie'], ['univers-3d', 'univers'], ['monde-3d', 'monde'], ['mots-city', 'mots-city'], ['labo-maths', 'labo']])
+    assert.ok(lireF(f + '.html').includes('<script src="js/compter-3d.js" data-page="' + p + '"></script>'), f);
+  assert.match(lireF('serveur-php/visite.php'), /'Sup', 'Metiers', '3D'\]/);
+  assert.match(U2, /function distanceLune\(l, hote\)/); assert.match(U2, /sort\(\(x, y\) => x\.a - y\.a\)/);   // lunes dans l’ordre réel, hors des anneaux
+  assert.match(U2, /map:pointRond\(\)/); assert.ok(!/wireframe:true/.test(U2), 'plus de sphère en fil de fer'); assert.match(U2, /function voile\(couleur, force\)/);
+  assert.match(U2, /function peindreGalaxie\(type/); assert.ok(['voie-lactee', 'andromede', 'triangle', 'gnm', 'pnm', 'm32', 'm110'].every(id => D2.includes("id:'" + id + "'")));
+  assert.ok(!/cr < 0\.06 \? 0\.15/.test(U2), 'cratères ronds (plus de lignes de niveau)');
+  assert.match(A2, /const PEINTURES_NASA = \{/); assert.match(A2, /peindreModeleNasa\('station', g\.scene\)/); assert.match(A2, /peindreModeleNasa\(k, modeleGLB\)/);
+  assert.match(A2, /M\.groupe\.visible = false; messageChargement\(true\);/); assert.match(A2, /function scinderMorceaux\(m\)/); assert.match(A2, /blocsNoms:/);
 });
 await test('v14.83 : consolidation — noms de chapitres et domaines en anglais, espagnol et allemand ; 3D (fiche pliable de la galerie sur téléphone, noms des lunes, recadrage de la vue éclatée) ; test serveur', async () => {
   const fs = require('fs'), lireF = f => fs.readFileSync(__dirname + '/../' + f, 'utf8');

@@ -935,4 +935,5 @@ animate();
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);const r=qualite==='ultra'?(tactile?Math.min(devicePixelRatio,1.6):Math.min(devicePixelRatio,2.5)):(qualite==='basse'?1:Math.min(devicePixelRatio,tactile?1.35:1.8));renderer.setPixelRatio(r);amb.redim(innerWidth,innerHeight)});
 updateMission();
 </script>
+<script src="js/compter-3d.js" data-page="monde"></script>
 </body></html>

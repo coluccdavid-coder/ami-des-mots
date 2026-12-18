@@ -613,6 +613,14 @@
   // des matières ou sur une matière quand elles arrivent, on redessine cet écran (jamais au milieu d’une série).
   let poses = 0, ecranLangue = null;
   document.addEventListener('ami:langue-chargee', () => { try{ if(ecranLangue && ecranLangue.n === poses && !qz) ecranLangue.f(); }catch(e){} });
+  // v14.84 : sur téléphone, après une réponse, la correction et le bouton « Suivant » étaient sous le bord de l’écran sans que l’élève le sache.
+  // On fait défiler juste ce qu’il faut pour les montrer (sans animation si l’élève a demandé moins de mouvement).
+  // v14.84 : mode de saisie. Toucher l’écran → classe html.tactile (cadres de focus masqués) ; Tab, flèches ou Entrée → cadres visibles.
+  (() => { const h = document.documentElement; try{ if(matchMedia('(pointer: coarse)').matches) h.classList.add('tactile'); }catch(e){}
+    addEventListener('pointerdown', e => { if(e.pointerType && e.pointerType !== 'mouse') h.classList.add('tactile'); }, true);
+    addEventListener('keydown', e => { if(e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || (e.key || '').startsWith('Arrow')) h.classList.remove('tactile'); }, true); })();
+  function montrerRetour(el){ if(!el || innerWidth > 700 || !el.scrollIntoView) return; const b = el.getBoundingClientRect(); if(b.top >= 0 && b.bottom <= innerHeight) return;
+    el.scrollIntoView({ block: el.offsetHeight < innerHeight - 80 ? 'end' : 'start', behavior: sobre() ? 'auto' : 'smooth' }); }
   function poser(html, ecran){
     poses++;
     // v10.9 : une nouvelle version attend ? On recharge en revenant à un écran d'accueil (jamais au milieu d'une série).
@@ -631,7 +639,10 @@
     if(facile()) document.documentElement.dataset.facile = '1'; else delete document.documentElement.dataset.facile;
     marquerCoins(r);
     window.scrollTo(0, 0);
-    const f = r.querySelector('h1, h2'); if(f){ f.setAttribute('tabindex', '-1'); f.focus({ preventScroll:true }); }
+    // v14.84 (accessibilité) : chaque écran a une zone principale et un titre de niveau 1 pour les lecteurs d’écran, sans changer l’apparence
+    if(r.querySelector('main, [role="main"]')) r.removeAttribute('role'); else r.setAttribute('role', 'main');
+    if(!r.querySelector('h1')){ const h = document.createElement('h1'); h.className = 'lecteur-seul'; h.textContent = 'Ami des mots'; const z = r.querySelector('main, [role="main"]') || r; z.insertBefore(h, z.firstChild); }
+    const f = r.querySelector('h1:not(.lecteur-seul), h2') || r.querySelector('h1'); if(f){ f.setAttribute('tabindex', '-1'); f.focus({ preventScroll:true }); }
   }
   const barre = (retour) => '<header class="barre">' +
     (retour ? '<button class="bouton-rond" data-a="' + retour + '" aria-label="' + esc(t('retour')) + '">' + (RTL.includes(base.ui) ? '→' : '←') + '</button>' : '<span></span>') +
@@ -1597,7 +1608,7 @@
       partie.dernierModele = derniereBlague;
       const suite = $('#continuer-erreur');
       if(suite){ suite.hidden = false; suite.focus({preventScroll:true}); }
-      placerBulle();   // v8.7 : la bulle se pose juste au-dessus des boutons, quelle que soit leur hauteur
+      placerBulle(); montrerRetour(suite);   // v8.7 : la bulle se pose juste au-dessus des boutons, quelle que soit leur hauteur
       // Une seule lecture vocale : la blague ET la bonne réponse, dans cet ordre.
       direPhrase(message, langueBlagues());
     }
@@ -2103,6 +2114,7 @@
     bruit(juste ? 'juste' : 'faux');
     direPhrase(p.bon, 'en');
     const n = $('[data-a="piege-suivant"]'); if(n) n.focus({ preventScroll:true });
+    montrerRetour(r);
   }
 
   // ── LE COIN ANGLAIS (js/anglais.js) : battle de vannes, situations de la vie, dictée rigolote + les pièges ──
@@ -3016,10 +3028,13 @@
     if(e === 'ouverture'){ compterVisite('semaine'); compterVisite('mois'); }
   }
   // v13.46 : sections les plus utilisées (coin admin) — anonyme : niveau + matière, au plus une fois par jour et par appareil.
-  const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup'];
+  const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup', 'Metiers'];
+  // v14.84 : les métiers et études supérieures sont comptés à part (niveau « Metiers ») au lieu d’être noyés dans la classe de l’élève.
+  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'master', 'sophrologue',
+    'prototypiste-aero', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles'];
   function compterSection(niveau, matiere){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
-    const n = String(niveau || ''), m = String(matiere || ''); if(!NIV_SECTION.includes(n) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(m)) return;
+    const m = String(matiere || ''), n = METIERS_SECTION.includes(m) ? 'Metiers' : String(niveau || ''); if(!NIV_SECTION.includes(n) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(m)) return;
     const cle = 'amidesmots:section:' + n + '|' + m, j = periodeVisite('ouverture');
     try{ if(localStorage.getItem(cle) === j) return; localStorage.setItem(cle, j); }catch(x){ return; }
     envoyerVisite({ e:'section', n, m });
@@ -3368,6 +3383,7 @@
       '<button class="moyen plein" data-a="qz-suivant">' + (z.i + 1 < z.liste.length ? TXT('Suivant →') : TXT('Voir le résultat')) + '</button>';
     bruit(juste ? 'juste' : 'faux'); if(!juste && niveauHumour() > 0) bruit('boing');
     if(q.dire) direPhrase(q.dire, 'en');
+    montrerRetour(r);
   }
   const qPiege = p => ({ consigne:TXT('Comment dit-on en anglais ?'), enonce:'🇫🇷 ' + p.fr, bon:p.bon, faux:p.faux, regle:p.regle, dire:p.bon,
     apres:juste => { PIEGES.noter(etatPieges(), p.id, juste); if(!juste) noterErreur('piege:' + p.id); } });
