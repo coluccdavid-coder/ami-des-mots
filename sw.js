@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-b1c3a06e1c';
+const CACHE = 'amidesmots-fcab586441';
 const FICHIERS = [
  "./",
  "index.html",
@@ -366,6 +366,13 @@ const FICHIERS = [
  "js/mat-ens-sci.js",
  "js/mat-ens-sci-tle.js",
  "js/mat-ens-sci-tle-plus.js",
+ "js/mat-ens-sci-tle-40-1.js",
+ "js/mat-ens-sci-tle-40-2.js",
+ "js/mat-ens-sci-tle-40-3.js",
+ "js/mat-ens-sci-tle-40-4.js",
+ "js/mat-ens-sci-tle-40-5.js",
+ "js/mat-ens-sci-tle-40-6.js",
+ "js/mat-ens-sci-tle-40-7.js",
  "js/mat-ens-sci-1re-t1.js",
  "js/mat-ens-sci-1re-plus.js",
  "js/mat-ens-sci-calculs.js",
@@ -793,6 +800,12 @@ const FICHIERS = [
  "js/mat-st2s-apres.js",
  "js/mat-sti2d-complet.js",
  "js/mat-sti2d-complet-2.js",
+ "js/mat-sti2d-50-1.js",
+ "js/mat-sti2d-50-2.js",
+ "js/mat-sti2d-50-3.js",
+ "js/mat-sti2d-50-4.js",
+ "js/mat-sti2d-50-5.js",
+ "js/mat-sti2d-50-6.js",
  "js/mat-stmg-complet.js",
  "js/mat-stmg-complet-2.js",
  "js/mat-stl-complet.js",
@@ -862,6 +875,10 @@ const FICHIERS = [
  "js/mat-medecine-plus.js",
  "js/mat-sante-plus.js",
  "js/mat-anglais-inter-2nde.js",
+ "js/mat-anglais-inter-6e-50-1.js",
+ "js/mat-anglais-inter-6e-50-2.js",
+ "js/mat-anglais-inter-6e-50-3.js",
+ "js/mat-anglais-inter-6e-50-4.js",
  "js/mat-experts-calculs.js",
  "js/mat-geophysicien-20-1.js",
  "js/mat-geophysicien-20-2.js",

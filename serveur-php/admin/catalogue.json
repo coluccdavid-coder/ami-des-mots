@@ -6845,6 +6845,216 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "sti2d50-cdc",
+    "IT 1re : analyse fonctionnelle et cahier des charges",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-cao",
+    "IT 1re : dessin technique, cotation et CAO",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-fabrication",
+    "IT 1re : procédés de fabrication et prototypage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-capteurs",
+    "I2D 1re : capteurs et acquisition des mesures",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-microcontroleur",
+    "I2D 1re : microcontrôleurs, entrées-sorties et interfaces",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-cas-vae",
+    "I2D 1re : étude de cas — le vélo à assistance électrique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-cas-maison",
+    "I2D 1re : étude de cas — la maison connectée",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-cas-drone",
+    "I2D 1re : étude de cas — le drone",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-cas-eclairage",
+    "I2D 1re : étude de cas — l’éclairage, de la lampe à la rue",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-histoire-techniques",
+    "IT 1re : histoire des techniques et de l’innovation",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sti2d50-solaire-toit",
+    "2I2D Tle EE : installation photovoltaïque en toiture et autoconsommation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-recharge-ve",
+    "2I2D Tle EE : la recharge des véhicules électriques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-grafcet",
+    "2I2D Tle SIN et ITEC : automatismes, GRAFCET et automates",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-reseau-eau",
+    "2I2D Tle AC et EE : le réseau d’eau potable, pression, débit, pompage",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-bepos",
+    "2I2D Tle AC : bâtiment passif et à énergie positive",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-ferroviaire",
+    "2I2D Tle EE et ITEC : l’ingénierie ferroviaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-auto-mecatronique",
+    "2I2D Tle SIN et ITEC : mécatronique automobile",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-acoustique",
+    "2I2D Tle AC : acoustique du bâtiment",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-securite-elec",
+    "2I2D Tle EE : sécurité électrique et habilitation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-ponts",
+    "2I2D Tle AC : ponts et ouvrages d’art",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-maintenance",
+    "2I2D Tle : maintenance et fiabilité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-gestion-projet",
+    "2I2D Tle : gestion de projet",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-energie-industrie",
+    "2I2D Tle EE : efficacité énergétique industrielle",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-logistique",
+    "2I2D Tle SIN et ITEC : logistique et traçabilité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-puissances",
+    "2I2D Tle EE : puissances active, réactive et facteur de puissance",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-dynamique-rotation",
+    "2I2D Tle approfondi : dynamique des systèmes en rotation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-sous-reseaux",
+    "2I2D Tle SIN approfondi : adressage et sous-réseaux IP",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-alimentations",
+    "2I2D Tle EE approfondi : conversion d’énergie et alimentations",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-rdm-poutres",
+    "2I2D Tle AC et ITEC approfondi : résistance des matériaux des poutres",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sti2d50-machines",
+    "2I2D Tle EE approfondi : machines tournantes et transmissions",
+    [
+     "Tle"
+    ]
    ]
   ],
   "stl": [
@@ -8944,6 +9154,146 @@
    [
     "dnl-6e-geo",
     "DNL 6e : geography in English (living in cities, coasts and deserts)",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-prehistoric-britain",
+    "DNL 6e : prehistoric Britain — Stone Age to Iron Age",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-egypt-life",
+    "DNL 6e : Ancient Egypt — the Nile, pharaohs, writing and the afterlife",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-greek-myths",
+    "6e internationale : Greek myths — heroes, monsters and the words they gave us",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-nouns",
+    "6e internationale : nouns — kinds, plurals, possessives, countable or not",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-spelling",
+    "6e internationale : spelling — homophones, suffix rules, silent letters",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-ancient-greece",
+    "DNL 6e : Ancient Greece — city-states, theatre and legacy",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-roman-britain",
+    "DNL 6e : Roman Britain — invasion, towns, roads and baths",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-present-tenses",
+    "6e internationale : present simple and present continuous",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-fables-tales",
+    "6e internationale : fables and fairy tales — Aesop, Perrault, the Grimms, Andersen",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-oceans-coasts",
+    "DNL 6e : oceans, islands and coasts",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-past-simple",
+    "6e internationale : past simple — regular, irregular, -ed sounds",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-adjectives",
+    "6e internationale : adjectives — order, -ed/-ing, comparisons",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-han-china",
+    "DNL 6e : Qin and Han China — emperors, the Silk Road and inventions",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-farming",
+    "DNL 6e : farming spaces around the world",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-poetic-forms",
+    "6e internationale : poetic forms — acrostics, kennings, shape poems, ballads",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-prepositions",
+    "6e internationale : prepositions of time, place and movement",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-questions",
+    "6e internationale : asking questions — word order, subject questions, tags",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "si6-story-writing",
+    "6e internationale : writing stories — hooks, show don’t tell, pace",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-polar-mountains",
+    "DNL 6e : living in polar regions and high mountains",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "dnl6-map-skills",
+    "DNL 6e : map skills — scale, coordinates, relief and time zones",
     [
      "6e"
     ]
@@ -11471,6 +11821,111 @@
     ]
    ],
    [
+    "est40-oceans",
+    "Tle · Océans, puits de carbone et acidification",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-paleoclimats",
+    "Tle · Carottes de glace et climats du passé",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-giec",
+    "Tle · Le GIEC, les modèles et les scénarios climatiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-attenuation",
+    "Tle · Atténuation et adaptation : les leviers d’action",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-carbone-chiffres",
+    "Tle · Le cycle du carbone en chiffres : stocks, flux, isotopes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-eau",
+    "Tle · L’eau, une ressource sous un climat qui change",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-histoire-climat",
+    "Tle · Deux siècles de science du climat, de Fourier à nos jours",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-biodiversite-mesures",
+    "Tle · Mesurer et protéger la biodiversité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-ville-chaleur",
+    "Tle · La ville face à la chaleur",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-agriculture",
+    "Tle · Agriculture, alimentation et climat",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-risques",
+    "Tle · Risques naturels et prévention",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-air-ozone",
+    "Tle · Qualité de l’air et ozone : deux combats, deux leçons",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-geo-ingenierie",
+    "Tle · Géo-ingénierie et retrait du carbone : promesses et risques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-cryosphere",
+    "Tle · La cryosphère : un monde qui fond",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-justice",
+    "Tle · Justice et responsabilités climatiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "est-electricite",
     "Tle · Deux siècles d’électricité : production, transport, rendements",
     [
@@ -11494,6 +11949,76 @@
    [
     "est-choix-societes",
     "Tle · Choix énergétiques et impacts sur les sociétés",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-nucleaire",
+    "Tle · L’énergie nucléaire : fission, déchets, fusion",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-variables",
+    "Tle · Énergies renouvelables variables : éolien, solaire, biomasse",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-reseau",
+    "Tle · L’équilibre du réseau électrique : fréquence, pointe, flexibilité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-ordres-energie",
+    "Tle · Les ordres de grandeur de l’énergie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-mobilites",
+    "Tle · Mobilités et transition énergétique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-numerique",
+    "Tle · L’empreinte environnementale du numérique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-metaux",
+    "Tle · Les métaux de la transition énergétique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-energies-mer",
+    "Tle · Les énergies de la mer : marées, courants, vagues",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-transitions",
+    "Tle · Histoire des transitions énergétiques, du bois au nucléaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-energie-recherche",
+    "Tle · L’énergie de demain : techniques en développement",
     [
      "Tle"
     ]
@@ -11536,6 +12061,83 @@
    [
     "est-ia",
     "Tle · L’intelligence artificielle : apprentissage, données, enjeux",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-hardy",
+    "Tle · Le modèle de Hardy-Weinberg, la dérive et la diversité génétique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-phylogenie",
+    "Tle · Les arbres phylogénétiques : parentés et ancêtres communs",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-evolution-action",
+    "Tle · L’évolution en action : résistances et sélection observée",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-logistique",
+    "Tle · Croissance logistique : de Malthus à Verhulst",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-apprentissage",
+    "Tle · L’apprentissage automatique vu de l’intérieur",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-paleogenomique",
+    "Tle · La paléogénomique : ce que l’ADN ancien raconte",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-etudes",
+    "Tle · Lire une étude scientifique : statistiques, causalité, biais",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-domestication",
+    "Tle · La domestication : quand les humains ont transformé le vivant",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-symbioses",
+    "Tle · Les symbioses dans l’histoire du vivant",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-cognition",
+    "Tle · L’intelligence des animaux : comportement et cognition",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "est40-chronobiologie",
+    "Tle · Les horloges du vivant : rythmes et chronobiologie",
     [
      "Tle"
     ]

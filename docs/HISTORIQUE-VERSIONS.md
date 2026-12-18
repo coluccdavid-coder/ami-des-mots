@@ -5,6 +5,57 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.89 — Section internationale : la 6e passe de 7 à 27 chapitres
+
+- 20 chapitres de 20 questions, en anglais comme le reste de la section, chacun avec sa fiche :
+  - langue : noms (pluriels, possessifs, dénombrables), orthographe et homophones, présent simple et en -ing, passé simple (dont la prononciation de -ed), adjectifs, prépositions, questions ;
+  - littérature et écriture : mythes grecs, fables et contes (Ésope, Perrault, Grimm, Andersen, cités par leur titre), formes poétiques, écrire une histoire ;
+  - DNL histoire-géographie : Bretagne préhistorique, Égypte ancienne, Grèce antique, Bretagne romaine, Chine des Qin et des Han, océans et littoraux, agriculture, régions polaires et montagnes, lire une carte.
+- Règles détaillées (au moins 80 caractères) et aucune question reprise d’un autre chapitre de l’application.
+- Noms des chapitres dans les 5 autres langues.
+- Tests : v14.89 ajouté ; total de la section porté à 1 580 questions et 27 chapitres en 6e.
+
+## Version 14.88 — STI2D à 50 chapitres
+
+- 15 chapitres de terminale, 20 questions chacun avec fiche (essentiel, exemple résolu, méthode, pièges, vanne) :
+  - en situation : ingénierie ferroviaire, mécatronique automobile, acoustique du bâtiment, sécurité électrique et habilitation, ponts et ouvrages d’art ;
+  - industrie et organisation : maintenance et fiabilité, gestion de projet, efficacité énergétique industrielle, logistique et traçabilité, puissances active et réactive ;
+  - approfondi : dynamique de rotation, adressage et sous-réseaux IP, conversion d’énergie et alimentations, résistance des matériaux des poutres, machines tournantes et transmissions.
+- Questions appliquées et calculs détaillés ; chaque question vérifiée contre les quelque 36 000 autres (aucune reprise).
+- Noms des chapitres en anglais, espagnol, allemand, italien et portugais ; contenu en français.
+- Tests : v14.88 ajouté, comptes STI2D portés à 50 chapitres et 1 000 questions.
+
+## Version 14.87 — STI2D : 15 nouveaux chapitres (vers 50)
+
+- La STI2D passe de 20 à 35 chapitres (300 questions de plus), chacun avec sa fiche et son nom traduit en 5 langues.
+- 1re, programme d’abord : analyse fonctionnelle et cahier des charges ; dessin technique, cotation et CAO ; procédés de fabrication ; capteurs ; microcontrôleurs et interfaces.
+- 1re, études de cas : vélo à assistance électrique, maison connectée, drone, éclairage ; histoire des techniques et de l’innovation.
+- Terminale (2I2D) : installation photovoltaïque en toiture, recharge des véhicules électriques, automatismes et GRAFCET, réseau d’eau potable, bâtiment à énergie positive.
+- Anti-répétition : la base de l’appli couvrant déjà beaucoup de notions de base (SI, ingénieur, prototypiste), les questions sont appliquées (situations, calculs, choix techniques) ; chaque question a été comparée à toute l’appli et 76 questions trop proches ont été réécrites.
+- Tests : v14.87 (nouveaux chapitres, aucune question déjà posée ailleurs) ; v14.14 mis à jour (35 chapitres, 700 questions).
+
+## Version 14.86 — Enseignement scientifique de terminale : 50 chapitres
+
+- 26 nouveaux chapitres de 20 questions (520 questions), chacun avec sa fiche ; la terminale passe de 24 à 50 chapitres.
+- Niveau qui monte du programme vers l’approfondissement :
+  - *Science, climat et société* : histoire de la science du climat (de Fourier aux Nobel 2021), cycle du carbone en chiffres, eau, ville et chaleur, agriculture et alimentation, risques naturels, qualité de l’air et ozone, géo-ingénierie, cryosphère, justice climatique, mesurer et protéger la biodiversité.
+  - *Le futur des énergies* : ordres de grandeur, mobilités, empreinte du numérique, métaux de la transition, énergies de la mer, histoire des transitions énergétiques, techniques en développement (présentées comme telles).
+  - *Une histoire du vivant* : croissance logistique, apprentissage automatique vu de l’intérieur, paléogénomique, lire une étude scientifique, domestication, symbioses, intelligence animale, horloges du vivant.
+- Anti-répétition : chaque question comparée aux questions de toute l’appli ; les chapitres trop proches d’un chapitre existant (microbiote, épigénétique, biotechnologies) ont été remplacés par des sujets nouveaux.
+- Noms traduits en 5 langues ; projections présentées comme des scénarios.
+- Tests : v14.86 (50 chapitres de terminale, aucune question déjà posée ailleurs) ; v11.1 mis à jour (1 320 questions).
+
+## Version 14.85 — Enseignement scientifique de terminale : 10 nouveaux chapitres (vers 50)
+
+- 10 chapitres de 20 questions, chacun avec sa fiche, dans les trois domaines du programme :
+  - *Science, climat et société* : océans et acidification, carottes de glace et climats du passé, GIEC, modèles et scénarios, atténuation et adaptation.
+  - *Le futur des énergies* : énergie nucléaire (fission, déchets, fusion), renouvelables variables, équilibre du réseau électrique.
+  - *Une histoire du vivant* : Hardy-Weinberg et dérive, arbres phylogénétiques, l’évolution en action.
+- Anti-répétition : chaque question a été comparée aux 36 000 questions de l’appli ; 89 questions trop proches de notions déjà posées ont été réécrites (par exemple le névé, les CDN, Ecowatt, le MOX, les lézards de Pod Mrčaru, l’AMOC).
+- Projections présentées comme des scénarios, jamais comme des certitudes ; chiffres arrondis et stables.
+- Noms des chapitres traduits en anglais, espagnol, allemand, italien et portugais.
+- Test v14.85 : 20 questions par chapitre, fiches complètes, aucune question déjà posée ailleurs, vannes validées, 5 langues.
+
 ## Version 14.84 — Téléphone et accessibilité
 
 - Écrans de l’appli passés sur un téléphone de 412 × 800 : accueil, matières, maths, question, correction, leçon, anglais, Espace parents.
