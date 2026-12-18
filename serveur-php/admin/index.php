@@ -239,7 +239,7 @@ function section_sections(PDO $db, callable $e): string {
   $t = '<section><h2>📊 Sections les plus utilisées (30 jours)</h2>';
   try { $l = $db->query("SELECT niveau, matiere, SUM(n) n FROM ami_sections WHERE jour >= '" . gmdate('Y-m-d', time() - 29 * 86400) . "' GROUP BY niveau, matiere")->fetchAll(); }
   catch (Throwable $x) { return $t . '<p>Table <code>ami_sections</code> absente : relancez <code>schema.sql</code>.</p></section>'; }
-  $t .= '<p class="petit">Compteurs anonymes : un appareil compte au plus une fois par jour pour chaque section (niveau + matière) où il lance une série. Aucun identifiant, aucune adresse IP.</p>';
+  $t .= '<p class="petit">Compteurs anonymes : un appareil compte au plus une fois par jour pour chaque section (niveau + matière) où il lance une série, et pour chaque page 3D qu’il ouvre ; les métiers sont regroupés sous « Métiers ». Aucun identifiant, aucune adresse IP.</p>';
   if (!$l) return $t . '<p>Pas encore de données (compteur ajouté en v13.46).</p></section>';
   $niv = []; $mat = []; $paires = [];
   foreach ($l as $r) { $n = (int) $r['n']; $niv[$r['niveau']] = ($niv[$r['niveau']] ?? 0) + $n; $mat[$r['matiere']] = ($mat[$r['matiere']] ?? 0) + $n; $paires[$r['niveau'] . ' · ' . $r['matiere']] = $n; }
@@ -248,7 +248,16 @@ function section_sections(PDO $db, callable $e): string {
     $h = '<table><tr><th>' . $titre . '</th><th>Utilisations</th><th>Part</th><th style="width:30%"></th></tr>'; $haut = max(1, (int) reset($x));
     foreach (array_slice($x, 0, $max, true) as $k => $n) $h .= '<tr><td>' . $e((string) $k) . '</td><td><strong>' . $n . '</strong></td><td>' . round(100 * $n / $tot) . ' %</td><td><span style="display:inline-block;height:10px;background:#5b8def;width:' . round(100 * $n / $haut) . '%"></span></td></tr>';
     return $h . '</table>'; };
-  return $t . '<p><strong>' . array_sum($niv) . '</strong> utilisations au total.</p><h3>Par niveau</h3>' . $tab($niv, 'Niveau', 20) . '<h3>Par matière</h3>' . $tab($mat, 'Matière', 15) . '<h3>Top niveau + matière</h3>' . $tab($paires, 'Section', 15) . '</section>';
+  // v14.84 : pages 3D et métiers ont leur propre tableau (niveaux « 3D » et « Metiers ») ; noms lisibles pour l’administration.
+  $noms3d = ['atlas' => 'Atlas anatomique 3D', 'atelier' => 'Atelier du prototypiste 3D', 'galerie' => 'Galerie NASA 3D', 'univers' => 'Système solaire et Univers 3D', 'monde' => 'Monde 3D', 'mots-city' => 'Mots City', 'labo' => 'Labo maths'];
+  $p3d = []; $met = [];
+  foreach ($l as $r) { $n = (int) $r['n']; $k3 = $noms3d[$r['matiere']] ?? $r['matiere'];
+    if ($r['niveau'] === '3D') $p3d[$k3] = ($p3d[$k3] ?? 0) + $n; elseif ($r['niveau'] === 'Metiers') $met[$r['matiere']] = ($met[$r['matiere']] ?? 0) + $n; }
+  arsort($p3d); arsort($met);
+  if (isset($niv['Metiers'])) { $niv['Métiers'] = $niv['Metiers']; unset($niv['Metiers']); arsort($niv); }
+  $extra = '<h3>Pages 3D</h3>' . ($p3d ? $tab($p3d, 'Page', 10) : '<p class="petit">Pas encore de données (compteur ajouté en v14.84).</p>')
+         . '<h3>Métiers et études supérieures</h3>' . ($met ? $tab($met, 'Métier', 25) : '<p class="petit">Pas encore de données (compteur ajouté en v14.84).</p>');
+  return $t . '<p><strong>' . array_sum($niv) . '</strong> utilisations au total.</p><h3>Par niveau</h3>' . $tab($niv, 'Niveau', 20) . $extra . '<h3>Par matière</h3>' . $tab($mat, 'Matière', 15) . '<h3>Top niveau + matière</h3>' . $tab($paires, 'Section', 15) . '</section>';
 }
 
 // ── v12.16 : appareils différents par semaine et par mois. Chaque appareil envoie au plus une « semaine » par semaine ISO

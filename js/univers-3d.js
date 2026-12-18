@@ -30,7 +30,12 @@ function texture(fn){ const c = document.createElement('canvas'); c.width = TW; 
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
 const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
 const GEN = {
-  crateres:(c) => (x, y, z) => { let n = fbm(x * 3, y * 3, z * 3) * 0.5 + 0.5; const cr = Math.abs(bruit(x * 9, y * 9, z * 9)); n -= cr < 0.06 ? 0.15 : 0; const k = 0.7 + n * 0.5; return [c[0] * k, c[1] * k, c[2] * k]; },
+  // v14.84 : cratères ronds. Avant, on assombrissait les endroits où le bruit était proche de zéro, qui forment des lignes : Cérès ressemblait à une carte en courbes de niveau.
+  // Maintenant, deux tailles de cratères : fond sombre là où le bruit dépasse un seuil (taches isolées), rebord un peu plus clair autour.
+  crateres:(c) => (x, y, z) => { let n = fbm(x * 3, y * 3, z * 3) * 0.5 + 0.5;
+    for(const [f, s0, s1, prof] of [[7, 0.42, 0.55, 0.2], [17, 0.5, 0.62, 0.12]]){ const v = bruit(x * f + 31, y * f - 17, z * f + 5), lis = (a, b, t) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
+      const fond = lis(s0, s1, v), bord = lis(s0 - 0.1, s0, v) - fond; n += bord * prof * 0.45 - fond * prof; }
+    const k = 0.7 + n * 0.5; return [c[0] * k, c[1] * k, c[2] * k]; },
   nuages:(c) => (x, y, z) => { const n = fbm(x * 2 + fbm(x, y, z) * 2, y * 6, z * 2) * 0.5 + 0.5; return mix([0.85, 0.7, 0.45], [1, 0.92, 0.72], n); },
   terre:() => (x, y, z, lat) => { const n = fbm(x * 1.6, y * 1.6, z * 1.6, 6); const glace = Math.abs(lat) > 1.22;
     if(glace) return [0.93, 0.95, 0.98];
@@ -82,7 +87,7 @@ rendu.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 3));
 rendu.setSize(innerWidth, innerHeight);
 reglerRenduHauteQualite(rendu, { exposition:1.08, mobile });   // v14.78 : profil mobile conservé (résolution plafonnée à 1,75)
 rendu.outputColorSpace = THREE.SRGBColorSpace; rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.1; el.appendChild(rendu.domElement);
-const etiq = new CSS2DRenderer(); etiq.setSize(innerWidth, innerHeight); Object.assign(etiq.domElement.style, { position:'fixed', inset:'0', pointerEvents:'none', zIndex:2 }); document.body.appendChild(etiq.domElement);
+const etiq = new CSS2DRenderer(); etiq.setSize(innerWidth, innerHeight); Object.assign(etiq.domElement.style, { position:'fixed', inset:'0', pointerEvents:'none', zIndex:2 }); (document.getElementById('page-3d') || document.body).appendChild(etiq.domElement);
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.01, 1e7);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.07;
@@ -90,11 +95,15 @@ scene.add(new THREE.AmbientLight(0x404a66, 0.25));
 const soleilLum = new THREE.PointLight(0xfff4e0, 3.2, 0, 0); scene.add(soleilLum);
 
 // fond d’étoiles (commun)
+let POINT_ROND = null;
+function pointRond(){ if(POINT_ROND) return POINT_ROND; const cv = document.createElement('canvas'); cv.width = cv.height = 32; const x = cv.getContext('2d'), g = x.createRadialGradient(13, 13, 1, 16, 16, 15);
+  g.addColorStop(0, '#fff'); g.addColorStop(0.7, '#cfcfcf'); g.addColorStop(1, 'rgba(160,160,160,0)'); x.fillStyle = g; x.beginPath(); x.arc(16, 16, 15, 0, Math.PI * 2); x.fill();
+  POINT_ROND = new THREE.CanvasTexture(cv); POINT_ROND.colorSpace = THREE.SRGBColorSpace; return POINT_ROND; }
 function ciel(n, rayon, taille){ const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
   for(let i = 0; i < n; i++){ const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u); pos.set([rayon * s * Math.cos(t), rayon * u, rayon * s * Math.sin(t)], i * 3);
     const k = rnd(); const c = k < 0.15 ? [0.7, 0.8, 1] : k < 0.3 ? [1, 0.85, 0.7] : [1, 1, 1]; const b = 0.4 + rnd() * 0.6; col.set([c[0] * b, c[1] * b, c[2] * b], i * 3); }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  return new THREE.Points(g, new THREE.PointsMaterial({ size:taille, sizeAttenuation:false, vertexColors:true, transparent:true, opacity:0.9, depthWrite:false })); }
+  return new THREE.Points(g, new THREE.PointsMaterial({ size:taille, sizeAttenuation:false, map:pointRond(), alphaTest:0.2, vertexColors:true, transparent:true, opacity:0.9, depthWrite:false })); }
 const fond = ciel(mobile ? 5000 : 9000, 5e6, 1.6); scene.add(fond);
 
 // halo doux (sprite)
@@ -165,17 +174,26 @@ D.planetes.forEach(p => {
   const orb = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:p.naine ? 0x6b5c4a : 0x3d5a8a, transparent:true, opacity:0.55 })); orb.userData.a = p.d; orbites.add(orb);
 });
 // lunes principales (distances lunaires exagérées pour être visibles)
+const rayonLune = l => Math.max(0.05, echelleRayon(l.r) * 0.9);
+const DIST_LUNES = new Map();
+function distanceLune(l, hote){ if(!DIST_LUNES.has(hote)){ const soeurs = D.lunes.filter(x => x.de === l.de).sort((x, y) => x.a - y.a), m = new Map();
+    const base = hote.r * (hote.p.anneaux ? 2.45 : hote.p.anneauxFins ? 1.85 : 1.8) + 0.35; let prec = null;
+    for(const x of soeurs){ const r = rayonLune(x); let d = base + Math.log10(x.a / 1e5 + 1) * 0.9; if(prec) d = Math.max(d, prec.d + prec.r + r + 0.3); m.set(x, d); prec = { d, r }; }
+    DIST_LUNES.set(hote, m); }
+  return DIST_LUNES.get(hote).get(l); }
 D.lunes.forEach(l => { const hote = planetes.find(x => x.p.id === l.de); if(!hote) return; const piv = new THREE.Group(); hote.corps.add(piv);
-  const r = Math.max(0.05, echelleRayon(l.r) * 0.9), mm = new THREE.Mesh(new THREE.SphereGeometry(r, mobile ? 32 : 64, mobile ? 24 : 48), (() => { const t = texture(GEN.crateres(l.coul)); return new THREE.MeshStandardMaterial({ map:t, bumpMap:t, bumpScale:2, roughness:1 }); })());
-  const rang = D.lunes.filter(x => x.de === l.de).indexOf(l); mm.position.x = hote.r * 1.8 + 0.35 + rang * 0.42 + Math.log10(l.a / 1e5 + 1) * 0.6; piv.add(mm);
+  const r = rayonLune(l), mm = new THREE.Mesh(new THREE.SphereGeometry(r, mobile ? 32 : 64, mobile ? 24 : 48), (() => { const t = texture(GEN.crateres(l.coul)); return new THREE.MeshStandardMaterial({ map:t, bumpMap:t, bumpScale:2, roughness:1 }); })());
+  // v14.84 : les lunes sont rangées dans l’ordre réel de leur distance, au-delà des anneaux, sans que deux orbites se touchent.
+  // Avant, Titan et Encelade étaient dans les anneaux de Saturne, presque à la même distance et dans le mauvais ordre : Encelade traversait Titan.
+  mm.position.x = distanceLune(l, hote); piv.add(mm);
   mm.userData = { astre:{ nom:l.nom, type:'Lune de ' + hote.p.nom, tab:[['Rayon', String(l.r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Distance à sa planète', String(l.a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Révolution', String(Math.abs(l.rev)).replace('.', ',') + ' jours' + (l.rev < 0 ? ', sens rétrograde' : '')]], faits:[l.fait] } };
   const lb = label(l.nom, true, () => choisir(mm)); lb.position.set(0, r + 0.25, 0); mm.add(lb); astres.push(mm); lunes.push({ l, piv, mm, lb }); });
 // ceintures : astéroïdes (entre Mars et Jupiter) et Kuiper (au-delà de Neptune)
 function ceinture(n, a1, a2, ep, coul, taille){ const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), aa = new Float32Array(n), ph = new Float32Array(n);
   for(let i = 0; i < n; i++){ aa[i] = a1 + rnd() * (a2 - a1); ph[i] = rnd() * Math.PI * 2; pos[i * 3 + 1] = (rnd() - 0.5) * ep; }
-  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ color:coul, size:taille, sizeAttenuation:true, transparent:true, opacity:0.8, depthWrite:false }));
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const pts = new THREE.Points(g, new THREE.PointsMaterial({ color:coul, size:taille, sizeAttenuation:false, map:pointRond(), alphaTest:0.3, transparent:true, opacity:0.85, depthWrite:false }));   // v14.84 : points ronds de taille fixe (de près, c’étaient de grands carrés gris)
   pts.userData = { aa, ph }; return pts; }
-const ceintures = [ceinture(mobile ? 1500 : 3500, 2.2, 3.3, 0.5, 0x9a8f80, 0.07), ceinture(mobile ? 1500 : 3500, 30, 50, 3, 0x7f8aa0, 0.12)]; ceintures.forEach(c => SOL.add(c));
+const ceintures = [ceinture(mobile ? 1500 : 3500, 2.2, 3.3, 0.5, 0x9a8f80, 2.6), ceinture(mobile ? 1500 : 3500, 30, 50, 3, 0x7f8aa0, 3)];   // tailles en pixels ceintures.forEach(c => SOL.add(c));
 // v14.28 : comète de Halley — orbite de Kepler (excentricité 0,967), chevelure et queues tournées à l’opposé du Soleil
 const C = D.comete, cometeM = new THREE.Mesh(new THREE.SphereGeometry(0.09, 20, 14), new THREE.MeshStandardMaterial({ color:0x8a847c, roughness:1 })); cometeM.userData = { astre:C }; SOL.add(cometeM); astres.push(cometeM);
 const coma = halo('rgba(200,235,255,0.9)', 'rgba(120,180,255,0.15)', 1); cometeM.add(coma);
@@ -228,14 +246,47 @@ function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ con
   const lc = label('⚫ Sagittarius A* (taille exagérée)', true, () => fiche(bh)); lc.position.set(0, 3, 0); GAL.add(lc);
   for(const o of D.galaxie.filter(x => !x.centre)){ const dv = new THREE.Vector3(...o.dir).normalize().multiplyScalar(o.d), h = halo('rgba(' + o.coul + ',0.95)', 'rgba(' + o.coul + ',0.18)', 2.2); h.position.set(26, 0, 0).add(dv); GAL.add(h);
     const l = label(o.nom, true, () => fiche(o)); l.position.set(0, 1.2, 0); h.add(l); } }
-// Groupe local (unités : dizaines de milliers d’années-lumière)
-{ const vl = galaxie(mobile ? 12000 : 30000, 6, 4, [[1, 0.85, 0.6], [0.55, 0.7, 1]], 0.2, 0.9, 0.55); GRP.add(vl); GRP.add(halo('rgba(255,235,200,1)', 'rgba(255,200,140,0.35)', 18)); const l1 = label('Voie lactée', false); l1.position.set(0, 10, 0); GRP.add(l1);
-  const and = galaxie(mobile ? 15000 : 40000, 11, 2, [[1, 0.88, 0.7], [0.7, 0.75, 1]], 0.4, 0.9, 0.55); and.position.set(250, 20, -10); and.rotation.set(1.2, 0.3, 0.2); GRP.add(and);
-  const l2 = label('Andromède (M31) · environ 2,5 millions al', false); l2.position.set(250, 32, -10); GRP.add(l2);
-  const tri = galaxie(mobile ? 5000 : 12000, 3, 2, [[0.9, 0.85, 0.8], [0.6, 0.7, 1]], 0.2, 0.9, 0.55); tri.position.set(270, -45, 60); tri.rotation.set(0.6, 0.2, 0.9); GRP.add(tri); const l3 = label('Galaxie du Triangle (M33)', true); l3.position.set(270, -38, 60); GRP.add(l3);
-  for(const [nom, x, y, z, s] of [['Grand Nuage de Magellan', 16, -6, 4, 1.2], ['Petit Nuage de Magellan', 18, -9, -6, 0.8]]){ const g = halo('rgba(200,210,255,0.8)', 'rgba(140,160,255,0.2)', s * 4); g.position.set(x, y, z); GRP.add(g); }
-  const lm = label('Nuages de Magellan', true); lm.position.set(17, -14, 0); GRP.add(lm);
+// Groupe local (unités : dizaines de milliers d’années-lumière ; 1 unité = 10 000 al, tailles et distances à la même échelle)
+// v14.84 : les galaxies sont peintes comme sur une photo (noyau doré, bras bleutés semés de nébuleuses roses, bandes de poussière),
+// au lieu de quelques milliers de points qui dessinaient une spirale au trait. Chaque galaxie est cliquable et a sa fiche.
+function peindreGalaxie(type, o = {}){ const T = mobile ? 512 : 1024, cv = document.createElement('canvas'); cv.width = cv.height = T; const g = cv.getContext('2d'), C = T / 2;
+  const tache = (x, y, r, coul, a) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(' + coul + ',' + a + ')'); gr.addColorStop(1, 'rgba(' + coul + ',0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); };
+  g.globalCompositeOperation = 'lighter';
+  if(type === 'spirale'){ const bras = o.bras || 2, enr = o.enroulement || 0.28, flou = o.flou || 0.5;
+    tache(C, C, T * 0.48, '120,150,255', 0.16); tache(C, C, T * 0.34, '210,200,255', 0.2); tache(C, C, T * 0.22, '255,225,190', 0.25);
+    const n = mobile ? 5000 : 14000;
+    for(let i = 0; i < n; i++){ const b = i % bras, t = Math.pow(rnd(), 0.75), rr = T * (0.05 + t * 0.42), a = b / bras * Math.PI * 2 + Math.log(rr / (T * 0.05)) / enr + (rnd() - 0.5) * flou * (0.6 + t);
+      const ec = T * (0.02 + t * 0.05), x = C + Math.cos(a) * rr + (rnd() - 0.5) * ec, y = C + Math.sin(a) * rr + (rnd() - 0.5) * ec, k = rnd();
+      if(k < 0.035) tache(x, y, T * (0.005 + rnd() * 0.008), '255,110,170', 0.3);          // nébuleuses (régions HII)
+      else if(k < 0.6) tache(x, y, T * (0.006 + rnd() * 0.014), '150,185,255', 0.06);       // jeunes étoiles bleues
+      else tache(x, y, T * (0.008 + rnd() * 0.016), '255,235,210', 0.04); }                  // vieilles étoiles
+    if(o.barre){ g.save(); g.translate(C, C); g.rotate(0.5); g.scale(2.6, 1); tache(0, 0, T * 0.06, '255,215,160', 0.55); g.restore(); }
+    tache(C, C, T * 0.16, '255,220,160', 0.55); tache(C, C, T * 0.07, '255,245,225', 0.9);   // bulbe
+    g.globalCompositeOperation = 'destination-out';                                          // bandes de poussière le long des bras
+    for(let i = 0; i < (mobile ? 1200 : 3000); i++){ const b = i % bras, t = Math.pow(rnd(), 0.8), rr = T * (0.09 + t * 0.36), a = b / bras * Math.PI * 2 + Math.log(rr / (T * 0.05)) / enr - 0.22;
+      tache(C + Math.cos(a) * rr + (rnd() - 0.5) * T * 0.03, C + Math.sin(a) * rr + (rnd() - 0.5) * T * 0.03, T * (0.008 + rnd() * 0.014), '0,0,0', 0.12); } }
+  else if(type === 'elliptique'){ g.save(); g.translate(C, C); g.scale(1, o.aplat || 0.7); tache(0, 0, T * 0.48, '255,225,190', 0.25); tache(0, 0, T * 0.25, '255,235,205', 0.45); tache(0, 0, T * 0.08, '255,248,235', 0.9); g.restore(); }
+  else { for(let i = 0; i < (mobile ? 900 : 2200); i++){ const a = rnd() * Math.PI * 2, rr = Math.pow(rnd(), 0.6) * T * 0.38, x = C + Math.cos(a) * rr * 1.25, y = C + Math.sin(a) * rr * 0.8, k = rnd();   // irrégulière
+      tache(x, y, T * (0.01 + rnd() * 0.025), k < 0.06 ? '255,120,180' : k < 0.6 ? '170,195,255' : '255,235,215', k < 0.06 ? 0.22 : 0.06); }
+    if(o.barre){ g.save(); g.translate(C, C); g.rotate(-0.3); g.scale(3, 1); tache(0, 0, T * 0.07, '230,225,255', 0.5); g.restore(); } }
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+function galaxiePeinte(id, type, diam, pos, rot, o){ const fi = D.groupe.find(x => x.id === id), m = new THREE.Mesh(new THREE.PlaneGeometry(diam, diam),
+    new THREE.MeshBasicMaterial({ map:peindreGalaxie(type, o), transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending }));
+  m.position.set(...pos); m.rotation.set(...rot); m.userData = { astre:fi, rayonVue:diam * 0.45 }; GRP.add(m); astres.push(m);
+  const l = label(fi.nom + (o && o.dist ? ' · ' + o.dist : ''), !(o && o.gros), () => choisir(m)); l.position.set(pos[0], pos[1] + diam * 0.45 + 1.5, pos[2]); GRP.add(l); return m; }
+{ galaxiePeinte('voie-lactee', 'spirale', 10, [0, 0, 0], [-1.35, 0, 0.3], { bras:4, barre:true, enroulement:0.3, gros:true });
+  galaxiePeinte('andromede', 'spirale', 16, [250, 20, -10], [-0.35, 0.5, 0.6], { bras:2, enroulement:0.22, flou:0.35, gros:true, dist:'environ 2,5 millions al' });   // vue très inclinée, comme depuis la Terre
+  galaxiePeinte('m32', 'elliptique', 1.2, [252, 17, -2], [0, 0, 0], { aplat:0.85 });
+  galaxiePeinte('m110', 'elliptique', 2.2, [241, 29, -14], [0, 0, 0.4], { aplat:0.55 });
+  galaxiePeinte('triangle', 'spirale', 6, [270, -45, 60], [-0.9, 0.2, 0.9], { bras:2, enroulement:0.3, flou:0.9 });
+  galaxiePeinte('gnm', 'irreguliere', 3, [16, -6, 4], [-1.1, 0, 0], { barre:true });
+  galaxiePeinte('pnm', 'irreguliere', 1.9, [18, -11, -6], [-0.9, 0.3, 0], {});
   for(let i = 0; i < 40; i++){ const g = halo('rgba(220,220,255,0.6)', 'rgba(150,150,255,0.1)', 1 + rnd() * 2); g.position.set((rnd() - 0.3) * 400, (rnd() - 0.5) * 200, (rnd() - 0.5) * 300); GRP.add(g); } }
+// v14.84 : voile sphérique (effet de bord) : presque transparent au centre, lumineux sur le contour, comme une bulle
+function voile(couleur, force){ return new THREE.ShaderMaterial({ transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.FrontSide,
+  uniforms:{ c:{ value:new THREE.Color(couleur) }, f:{ value:force } },
+  vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vec4 p = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-p.xyz); gl_Position = projectionMatrix * p; }',
+  fragmentShader:'uniform vec3 c; uniform float f; varying vec3 vN; varying vec3 vV; void main(){ float r = 1.0 - abs(dot(normalize(vN), normalize(vV))); float a = pow(r, 3.0) * f; gl_FragColor = vec4(c * a, a); }' }); }
 // univers observable : toile cosmique (filaments entre nœuds = amas)
 { const noeuds = []; for(let i = 0; i < 70; i++) noeuds.push(new THREE.Vector3((rnd() - 0.5) * 900, (rnd() - 0.5) * 900, (rnd() - 0.5) * 900).multiplyScalar(Math.cbrt(rnd()) * 1.2));
   const n = mobile ? 50000 : 140000, g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
@@ -243,12 +294,13 @@ function galaxie(n, rayon, bras, couleurs, epais, taille = 0.24, opa = 0.3){ con
     const t = rnd(), p = a.clone().lerp(b, t), s = rnd() < 0.3 ? 4 : 14; p.x += (rnd() - 0.5) * s; p.y += (rnd() - 0.5) * s; p.z += (rnd() - 0.5) * s; pos.set([p.x, p.y, p.z], i * 3);
     const c = rnd() < 0.5 ? [0.75, 0.6, 1] : [0.55, 0.75, 1], br = 0.4 + rnd() * 0.6; col.set([c[0] * br, c[1] * br, c[2] * br], i * 3); }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  UNI.add(new THREE.Points(g, new THREE.PointsMaterial({ size:1.3, vertexColors:true, transparent:true, opacity:0.45, depthWrite:false, blending:THREE.AdditiveBlending })));
+  UNI.add(new THREE.Points(g, new THREE.PointsMaterial({ size:mobile ? 1.3 : 1.6, sizeAttenuation:false, map:pointRond(), alphaTest:0.05, vertexColors:true, transparent:true, opacity:0.28, depthWrite:false, blending:THREE.AdditiveBlending })));   // v14.84 : points ronds de taille fixe (de près, de grands carrés gris)
   noeuds.forEach(v => { const h = halo('rgba(255,225,210,0.45)', 'rgba(180,130,255,0.08)', 26); h.position.copy(v); UNI.add(h); });
-  const sphere = new THREE.Mesh(new THREE.SphereGeometry(700, 48, 32), new THREE.MeshBasicMaterial({ color:0x6b4aa8, wireframe:true, transparent:true, opacity:0.06 })); UNI.add(sphere);
+  // v14.84 : les deux sphères (univers observable, Laniakea) sont des voiles lumineux plus marqués sur les bords, au lieu d’un maillage en fil de fer
+  const sphere = new THREE.Mesh(new THREE.SphereGeometry(700, 96, 64), voile(0x7b5ad0, 0.55)); UNI.add(sphere);
   const lb = label('Limite de l’univers observable (fond diffus cosmologique)', true); lb.position.set(0, 710, 0); UNI.add(lb);
   const ici = label('📍 Nous sommes ici (Groupe local)', false); ici.position.set(0, 0, 0); UNI.add(ici);
-  const lan = new THREE.Mesh(new THREE.SphereGeometry(40, 32, 20), new THREE.MeshBasicMaterial({ color:0x4ad0a0, wireframe:true, transparent:true, opacity:0.12 })); UNI.add(lan);   // v14.28 (taille exagérée)
+  const lan = new THREE.Mesh(new THREE.SphereGeometry(40, 64, 48), voile(0x4ad0a0, 0.7)); UNI.add(lan);   // v14.28 (taille exagérée)
   const ll = label('Laniakea, notre superamas (identifié en 2014, environ 500 millions al)', true); ll.position.set(0, 75, 0); UNI.add(ll);
   const vi = label('Amas de la Vierge · environ 54 millions al', true); vi.position.set(30, -36, 8); UNI.add(vi);
   const jw = label('🔭 Galaxies les plus lointaines vues par James Webb : lumière partie moins de 300 millions d’années après le Big Bang', true); jw.position.set(480, -470, 0); UNI.add(jw); }
@@ -284,19 +336,19 @@ function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML 
   listeInterieur(a); const b = $('int-btn'); if(b) b.onclick = () => { const m = astres.find(x => x.userData.astre === a); if(coupeAstre && coupeAstre.m === m) fermerInterieur(); else if(m) ouvrirInterieur(m); fiche(a); }; }
 $('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; fermerInterieur(); };
 let suivi = null, vol = null; const decal = new THREE.Vector3();   // v14.56 : décalage choisi avec la croix pendant le suivi d’un astre
-function choisir(m){ decal.set(0, 0, 0); if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
+function choisir(m){ decal.set(0, 0, 0); if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.userData.rayonVue || m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
   vol = { t0:performance.now(), d:1200, c0:ctl.target.clone(), p0:cam.position.clone(), r }; }
 const raycast = new THREE.Raycaster(), souris = new THREE.Vector2(); let bas = null;
 rendu.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; });
 rendu.domElement.addEventListener('pointerup', e => { if(!bas || Math.hypot(e.clientX - bas[0], e.clientY - bas[1]) > 6 || niveau !== 'solaire') return;
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); raycast.setFromCamera(souris, cam); const h = raycast.intersectObjects(astres, false)[0]; if(h) choisir(h.object); });
 let niveau = 'solaire';
-const CAM = { solaire:[0, 45, 85], voisinage:[0, 18, 40], galaxie:[0, 70, 90], groupe:[75, 140, 330], univers:[0, 600, 1500] };
+const CAM = { solaire:[0, 45, 85], voisinage:[0, 18, 40], galaxie:[0, 70, 90], groupe:[125, 95, 275], univers:[0, 600, 1500] };
 const montrer = (g, v) => { g.visible = v; g.traverse(o => { if(o.isCSS2DObject){ o.visible = v; o.element.style.display = v ? '' : 'none'; } }); };
 function changerNiveau(n){ niveau = n; montrer(SOL, n === 'solaire'); montrer(VOIS, n === 'voisinage'); montrer(GAL, n === 'galaxie'); montrer(GRP, n === 'groupe'); montrer(UNI, n === 'univers');
   document.querySelectorAll('#niveaux button').forEach(b => b.classList.toggle('actif', b.dataset.n === n)); $('bloc-solaire').style.display = n === 'solaire' ? '' : 'none';
   $('niv-note').textContent = D.niveaux[n]; $('faits').innerHTML = '<ul style="margin:0 0 0 16px;padding:0">' + D.faits[n].map(f => '<li>' + f + '</li>').join('') + '</ul>';
-  suivi = null; vol = null; decal.set(0, 0, 0); $('info').style.display = 'none'; ctl.target.set(n === 'groupe' ? 75 : 0, 0, 0); cam.position.set(...CAM[n]); ctl.maxDistance = CAM[n][2] * 4; ctl.minDistance = n === 'solaire' ? 0.3 : 1; soleilLum.visible = n === 'solaire'; }
+  suivi = null; vol = null; decal.set(0, 0, 0); $('info').style.display = 'none'; ctl.target.set(n === 'groupe' ? 100 : 0, 0, 0); cam.position.set(...CAM[n]); ctl.maxDistance = CAM[n][2] * 4; ctl.minDistance = n === 'solaire' ? 0.3 : 1; soleilLum.visible = n === 'solaire'; }
 document.querySelectorAll('#niveaux button').forEach(b => b.onclick = () => changerNiveau(b.dataset.n));
 $('orbites').onchange = e => orbites.visible = e.target.checked;
 $('noms').onchange = e => { etiq.domElement.style.display = e.target.checked ? '' : 'none'; };

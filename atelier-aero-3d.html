@@ -44,7 +44,7 @@ input[type=range]{width:100%}
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/atelier-aero-3d-donnees.js"></script>
 <script type="module" src="js/atelier-aero-3d.js"></script>
-</head><body>
+</head><body><main id="page-3d">   <!-- v14.84 : zone principale pour les lecteurs d’écran -->
 <div id="chargement">Préparation de l’atelier en 3D…</div>
 <div id="scene"></div>
 <div id="panneau">
@@ -90,5 +90,5 @@ input[type=range]{width:100%}
 </div>
 <div id="survol"></div>
 <div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
-<div id="info"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
-</body></html>
+<div id="info" tabindex="0" role="region" aria-label="Fiche"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
+<script src="js/config-site.js"></script><script src="js/compter-3d.js" data-page="atelier"></script></main></body></html>

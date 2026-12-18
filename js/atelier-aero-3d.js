@@ -624,7 +624,25 @@ function station(){ const M = nouveau(), Y = 0;
 // modules, laboratoires, poutre, ailes solaires, radiateurs, vaisseau amarré. Le bras robotique reste celui de l’atelier.
 // Repère NASA : modules empilés selon +y, poutre selon z ; atelier : modules selon x. Hors ligne, la version simplifiée reste.
 const DIR_STATION = { modules:[0, -3, 0], laboratoire:[0, -2, 6], poutre:[0, 5, 0], ailes_st:[0, 9, 0], radiateurs_st:[0, -6, 0], vaisseau:[-8, 0, 0] };
-function chargerStationNasa(M){ chargeurGLB.load('assets/nasa/iss-pieces.glb', g => { if(modele !== M) return; finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.35 });
+// v14.84 : les modèles NASA de la navette et de la station arrivent sans couleur (un seul matériau gris). On peint chaque pièce
+// avec une matière réaliste : réservoir externe orange-brun, navette blanche à ventre noir (tuiles thermiques), moteurs en métal sombre ;
+// ailes solaires de la station couleur ambre, radiateurs blancs, poutre métallique.
+const PEINTURES_NASA = {
+  station:[[/^ailes/, { c:0x7d5326, m:0.45, r:0.32 }], [/^radiateur/, { c:0xf3f2ec, m:0, r:0.55 }], [/^modules/, { c:0xdcd9d0, m:0.18, r:0.45 }],
+    [/^laboratoire/, { c:0xe7e4dc, m:0.12, r:0.5 }], [/^poutre/, { c:0x9aa1a8, m:0.7, r:0.36 }], [/^vaisseau/, { c:0xd0d0cc, m:0.2, r:0.45 }]],
+  reutilisable:[[/^pCylinder8/, { c:0xb7652c, m:0, r:0.75 }], [/^group13/, { c:0x3b3d42, m:0.85, r:0.32 }], [/.*/, { c:0xf1f0ea, m:0.05, r:0.5, ventre:true }]]
+};
+function peindreModeleNasa(cle, racine){ const regles = PEINTURES_NASA[cle]; if(!regles) return; racine.updateMatrixWorld(true);
+  let yHaut = -Infinity; racine.traverse(o => { if(o.isMesh && /^pCylinder8/.test(o.name)){ const b = new THREE.Box3().setFromObject(o); yHaut = Math.max(yHaut, b.min.y + (b.max.y - b.min.y) * 0.8); } });
+  const nm = new THREE.Matrix3(), n = new THREE.Vector3(), p = new THREE.Vector3(), blanc = new THREE.Color(), noir = new THREE.Color(0x1c1c1f);
+  racine.traverse(o => { if(!o.isMesh) return; const r = regles.find(([re]) => re.test(o.name || (o.parent && o.parent.name) || '')); if(!r) return; const v = r[1];
+    const mat = new THREE.MeshStandardMaterial({ color:v.c, metalness:v.m, roughness:v.r, side:THREE.DoubleSide });
+    if(v.ventre && o.geometry.attributes.normal){ const g = o.geometry = o.geometry.clone(), N = g.attributes.normal, P = g.attributes.position, col = new Float32Array(P.count * 3); blanc.set(v.c); nm.getNormalMatrix(o.matrixWorld);
+      for(let i = 0; i < P.count; i++){ n.fromBufferAttribute(N, i).applyMatrix3(nm).normalize(); p.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld);
+        const c = n.y < -0.35 && p.y > yHaut ? noir : blanc; col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(col, 3)); mat.color.set(0xffffff); mat.vertexColors = true; }
+    o.material = mat; }); }
+function chargerStationNasa(M){ chargeurGLB.load('assets/nasa/iss-pieces.glb', g => { if(modele !== M) return; peindreModeleNasa('station', g.scene); finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.35 });
   for(const id in M.pieces){ if(id === 'bras') continue; for(const o of M.pieces[id]) M.groupe.remove(o); delete M.pieces[id]; }
   const E = 1.6;   // échelle : poutre d’environ 70 m
   for(const n of [...g.scene.children]){ const id = n.name; if(!D.modeles.station.pieces[id]) continue;
@@ -828,7 +846,7 @@ function montrerNoms(){ for(const e of etiquettes) e.visible = noms; etiq.domEle
 // v14.77 : remplace aussi les maquettes génériques du lanceur, de la navette, de la capsule et du satellite par des modèles NASA.
 // Les modèles NASA sont identifiés comme sources, sans suggérer un soutien de l'agence. Les maquettes pédagogiques restent le secours hors ligne.
 const MODELES_REELS_ATELIER = {
-  avion: { fichier:'assets/vinish/airliner.glb', taille:30,
+  avion: { fichier:'assets/vinish/airliner.glb', taille:30, blocsNoms:/^(Fan_L|Fan_R|Wheel_Nose|Wheel_L|Wheel_R|Gear_Nose(_\d+)?|Gear_L(_\d+)?|Gear_R(_\d+)?)$/,   // v14.84 : vue éclatée par pièces nommées (la cellule, peinture comprise, reste entière)
     pieces:{ Airliner:'fus_c', Fan_L:'moteur', Fan_R:'moteur', Gear_Nose:'train_a', Wheel_Nose:'train_a', Gear_L:'train_p', Wheel_L:'train_p', Gear_R:'train_p', Wheel_R:'train_p' },
     texte:'Modèle 3D détaillé d’un avion de ligne biréacteur : fuselage, ailes, empennage, deux réacteurs et trains d’atterrissage.',
     credits:'Airliner par vinish.dev — CC BY 4.0.' },
@@ -853,12 +871,31 @@ const MODELES_REELS_ATELIER = {
 let reelAtelier = (() => { try{ return localStorage.getItem('atelier3d-reel') !== '0'; }catch(e){ return true; } })();
 function majBoutonReel(k){ const b = $('bloc-reel'); if(!b) return; b.style.display = MODELES_REELS_ATELIER[k] ? '' : 'none';
   $('reel').textContent = reelAtelier ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
+// v14.84 : pendant le chargement du modèle réaliste, la maquette simplifiée n’apparaît plus une seconde avant d’être remplacée
+// (l’image « changeait » au clic sur l’avion, l’hélicoptère ou le rover) : un petit message la remplace, et elle revient si le chargement échoue.
+function messageChargement(oui){ let d = document.getElementById('charge-modele');
+  if(!d){ d = document.createElement('div'); d.id = 'charge-modele'; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:12px;background:rgba(20,26,46,.85);color:#e8eefc;font:600 14px system-ui,sans-serif;pointer-events:none;display:none'; d.textContent = 'Chargement du modèle réaliste…'; (document.getElementById('page-3d') || document.body).appendChild(d); }
+  d.style.display = oui ? 'block' : 'none'; }
+// v14.84 : certains modèles regroupent leurs maillages par couleur (toute la « peinture bleue » de l’avion : dérive, bandes et logos).
+// On découpe chaque maillage en morceaux vraiment séparés (triangles reliés entre eux), pour que la dérive s’écarte sans emporter les bandes.
+function scinderMorceaux(m){ const g = m.geometry, P = g.attributes.position; if(!P || P.count > 200000 || (g.groups && g.groups.length > 1) || Array.isArray(m.material)) return null;
+  const idx = g.index ? g.index.array : null, nTri = (idx ? idx.length : P.count) / 3, parent = new Int32Array(P.count); for(let i = 0; i < P.count; i++) parent[i] = i;
+  const trouve = i => { while(parent[i] !== i){ parent[i] = parent[parent[i]]; i = parent[i]; } return i; }, unir = (a, b) => { a = trouve(a); b = trouve(b); if(a !== b) parent[a] = b; };
+  const memePos = new Map(); for(let i = 0; i < P.count; i++){ const k = Math.round(P.getX(i) * 1e4) + ',' + Math.round(P.getY(i) * 1e4) + ',' + Math.round(P.getZ(i) * 1e4); const j = memePos.get(k); if(j === undefined) memePos.set(k, i); else unir(i, j); }   // coutures (UV) : mêmes positions
+  const v = t => idx ? idx[t] : t; for(let t = 0; t < nTri; t++){ unir(v(3 * t), v(3 * t + 1)); unir(v(3 * t), v(3 * t + 2)); }
+  const tris = new Map(); for(let t = 0; t < nTri; t++){ const r = trouve(v(3 * t)); let l = tris.get(r); if(!l) tris.set(r, l = []); l.push(v(3 * t), v(3 * t + 1), v(3 * t + 2)); }
+  if(tris.size < 2 || tris.size > 300) return null;
+  const morceaux = []; for(const l of tris.values()){ const ng = new THREE.BufferGeometry(); for(const nom in g.attributes) ng.setAttribute(nom, g.attributes[nom]); ng.setIndex(l);
+    const mm = new THREE.Mesh(ng, m.material); mm.position.copy(m.position); mm.quaternion.copy(m.quaternion); mm.scale.copy(m.scale); mm.name = m.name; mm.castShadow = m.castShadow; mm.receiveShadow = m.receiveShadow; morceaux.push(mm); }
+  const par = m.parent; for(const mm of morceaux) par.add(mm); par.remove(m); return morceaux; }
 function chargerModeleReelAtelier(k, M){
-  const cfg = MODELES_REELS_ATELIER[k]; if(!cfg) return; cfg.pieces = cfg.pieces || {};   // v14.78 : les modèles NASA n’ont pas de table de pièces (le chargement échouait en v14.77)
+  const cfg = MODELES_REELS_ATELIER[k]; if(!cfg) return; cfg.pieces = cfg.pieces || {};
+  M.groupe.visible = false; messageChargement(true);   // v14.78 : les modèles NASA n’ont pas de table de pièces (le chargement échouait en v14.77)
   chargeurGLB.load(cfg.fichier, gltf => {
     if(modele !== M || cle !== k) return;
     const ancien = M.groupe;
     const groupe = new THREE.Group(), modeleGLB = gltf.scene.clone(true);
+    peindreModeleNasa(k, modeleGLB);
     modeleGLB.traverse(o => { if(o.isMesh && o.material) o.material.side = THREE.DoubleSide; });   // v14.78 : faces visibles des deux côtés, comme dans la galerie (le fuselage de l’Airliner était invisible)
     // Les actifs source sont orientés +Z avant, +Y haut ; l'atelier présente le nez vers +X.
     modeleGLB.rotation.y = cfg.orientation === undefined ? Math.PI / 2 : cfg.orientation;
@@ -920,12 +957,44 @@ function chargerModeleReelAtelier(k, M){
     // v14.82 : vue éclatée du modèle réaliste — chaque maillage s’écarte du centre. La direction est calculée dans le repère de son parent :
     // le GLB est fortement réduit à l’échelle de l’atelier, et un déplacement en unités locales ne se voyait pas (l’hélicoptère restait entier à 100 %).
     M.eclat = [];
-    modeleGLB.traverse(o => { if(o.isMesh) M.eclat.push(o); });
-    { const mini = cfg.taille * 0.06;
-      for(const o of M.eclat){ const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), d = c.clone().sub(centre), L = d.length();
-        if(L < 1e-6) d.set(0, mini, 0); else d.multiplyScalar(0.45 + mini / L);
-        const a0 = o.parent.worldToLocal(c.clone()), a1 = o.parent.worldToLocal(c.clone().add(d));
-        o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); } }
+    if(cfg.blocsNoms){ const blocs = []; modeleGLB.updateMatrixWorld(true);
+      modeleGLB.traverse(o => { if(o !== modeleGLB && cfg.blocsNoms.test(o.name || '')){ for(let p = o.parent; p; p = p.parent) if(blocs.includes(p)) return; blocs.push(o); } });
+      const mini = cfg.taille * 0.06;
+      for(const o of blocs){ const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), d = c.clone().sub(centre), L = d.length(); if(L < 1e-6) d.set(0, -mini, 0); else d.multiplyScalar(1.1 + mini / L);
+        const a0 = o.parent.worldToLocal(c.clone()), a1 = o.parent.worldToLocal(c.clone().add(d)); o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); M.eclat.push(o); }
+      M.blocsEclat = blocs.map(o => o.name); }
+    else {
+      // seule une pièce nommée qui est elle-même un maillage est gardée entière (la découper ferait perdre sa référence) ; un groupe garde ses morceaux comme enfants
+      const proteges = new Set(); for(const id in M.pieces) for(const o of M.pieces[id]) if(o.isMesh) proteges.add(o);
+      const aScinder = []; modeleGLB.traverse(o => { if(o.isMesh && !proteges.has(o) && !(o.children && o.children.length)) aScinder.push(o); });
+      for(const o of aScinder){ let tourne = false; for(let p = o; p; p = p.parent) if(/rotor|helice|hélice|fan|soufflante|blade|pale|prop/i.test(p.name || '')) tourne = true; if(!tourne) scinderMorceaux(o); }
+      modeleGLB.updateMatrixWorld(true); }
+    // v14.84 : on écarte des blocs entiers, pas chaque maillage isolé : avant, les bandes de peinture, logos et cadres de hublots s’envolaient seuls.
+    // Les grands maillages (fuselage, aile, dérive, réacteur, rotor…) forment les blocs ; chaque petit maillage suit le grand sur lequel il est posé.
+    if(!cfg.blocsNoms){ const tous = []; modeleGLB.traverse(o => { if(o.isMesh) tous.push(o); });
+      const diagT = new THREE.Box3().setFromObject(modeleGLB).getSize(new THREE.Vector3()).length() || 1;
+      // « épaisseur » = deuxième plus grande dimension : une bande de peinture, un logo ou un hublot est long mais fin, ce n’est pas un bloc
+      const info = tous.map(o => { const b = new THREE.Box3().setFromObject(o), z = b.getSize(new THREE.Vector3()), t = [z.x, z.y, z.z].sort((p, q) => q - p); return { o, b, c:b.getCenter(new THREE.Vector3()), d:z.length(), ep:t[1] }; });
+      let grands = [];
+      for(const [sd, se] of [[0.2, 0.05], [0.1, 0.04], [0.06, 0.03]]){ grands = info.filter(x => x.d >= sd * diagT && x.ep >= se * diagT); if(grands.length >= 4) break; }
+      if(!grands.length) grands = info.slice();
+      const marge = diagT * 0.03, hote = new Map(grands.map(g => [g, g]));
+      // un bloc logé surtout dans le corps principal (la peinture qui entoure tout le fuselage, reliée à la dérive) reste avec le corps
+      { const vol = b => { const z = b.getSize(new THREE.Vector3()); return Math.max(1e-9, z.x * z.y * z.z); }, corps = grands.reduce((a, b) => vol(b.b) > vol(a.b) ? b : a, grands[0]);
+        for(const g of grands){ if(g === corps || g.ep > 0.2 * g.d) continue; const inter = corps.b.clone().expandByScalar(marge * 0.5).intersect(g.b); if(!inter.isEmpty() && vol(inter) > 0.5 * vol(g.b)) hote.set(g, corps); }
+        grands = grands.filter(g => hote.get(g) === g); }
+      for(const x of info){ if(hote.has(x)) continue; let h = null, vMax = 0;
+        // la pièce avec laquelle le petit maillage se chevauche le plus (une bande qui longe le fuselage reste au fuselage, même s’il est en plusieurs morceaux)
+        const xb = x.b.clone().expandByScalar(marge * 0.5);
+        for(const g of grands){ const inter = g.b.clone().expandByScalar(marge * 0.5).intersect(xb); if(inter.isEmpty()) continue; const z = inter.getSize(new THREE.Vector3()), v = z.x * z.y * z.z; if(v > vMax){ vMax = v; h = g; } }
+        if(!h){ let dMin = Infinity; for(const g of grands){ const dd = g.c.distanceTo(x.c); if(dd < dMin){ dMin = dd; h = g; } } } hote.set(x, h); }
+      M.blocsEclat = grands.map(g => g.o.name);
+      const mini = cfg.taille * 0.06, fort = grands.length < 8 ? 1.1 : 0.6, depl = new Map();
+      for(const g of grands){ const d = g.c.clone().sub(centre), L = d.length(); if(L < 1e-6) d.set(0, mini, 0); else d.multiplyScalar(fort + mini / L); depl.set(g, d); }
+      for(const x of info){ let hh = hote.get(x); while(hote.get(hh) !== hh) hh = hote.get(hh); const d = depl.get(hh), a0 = x.o.parent.worldToLocal(x.c.clone()), a1 = x.o.parent.worldToLocal(x.c.clone().add(d));
+        x.o.userData.eclBase = x.o.position.clone(); x.o.userData.eclDir = a1.sub(a0); M.eclat.push(x.o); }
+      // un maillage enfant d’un autre maillage bougerait deux fois : on ne garde que les plus hauts
+      const ens = new Set(M.eclat); M.eclat = M.eclat.filter(o => { for(let p = o.parent; p; p = p.parent) if(ens.has(p)) return false; return true; }); }
     for(const id in M.pieces) for(const objet of M.pieces[id]) objet.userData.dir.set(0, 0, 0);   // les pièces nommées ne bougent plus en bloc
     // Rotors, hélices et soufflantes sont animés sur les vrais nœuds du GLB.
     M.tournants = [];
@@ -955,12 +1024,14 @@ function chargerModeleReelAtelier(k, M){
     $('pieces').innerHTML = ''; for(const id in D.modeles[k].pieces){ if(!M.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = D.modeles[k].pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
     const blocAnim = $('bloc-anim'); if(blocAnim) blocAnim.style.display = '';
     if($('anim')) $('anim').textContent = M.anim.nom;
+    messageChargement(false);
   }, undefined, err => {
+    if(modele === M){ M.groupe.visible = true; messageChargement(false); }
     console.warn('Modèle GLB indisponible, conservation de la maquette pédagogique de secours.', cfg.fichier, err);
   });
 }
 
-function charger(k){ if(modele){ scene.remove(modele.groupe); modele.groupe.traverse(o => { if(o.geometry) o.geometry.dispose(); }); }
+function charger(k){ messageChargement(false); if(modele){ scene.remove(modele.groupe); modele.groupe.traverse(o => { if(o.geometry) o.geometry.dispose(); }); }
   cle = k; choisi = null; modele = FAB[k](); scene.add(modele.groupe);
   finitionModele3D(modele.groupe, rendu, { intensiteEnvironnement:1.15 });
   const aCouper = []; modele.groupe.traverse(o => { if(o.isMesh && o.geometry.userData.coupe) aCouper.push(o); if(o.isMesh && !o.userData.flamme){ o.castShadow = true; o.receiveShadow = true; } });
@@ -1114,3 +1185,4 @@ function declutter(){ const els = etiquettes.map(l => l.element).filter(e => e.s
   const poses = []; for(const o of r){ let y = o.y0; for(let k = 0; k < 8; k++){ const g = poses.find(p => p.x0 < o.x1 + 2 && o.x0 < p.x1 + 2 && p.y < y + o.h && y < p.y + p.h); if(!g) break; y = g.y + g.h + 2; }
     poses.push({ x0:o.x0, x1:o.x1, y, h:o.h }); o.e.style.marginTop = (y - o.y0) + 'px'; } }
 $('chargement').remove(); requestAnimationFrame(boucle); window.__pret = true;
+window.__atelierEclat = () => modele && [(modele.eclat || []).length, modele.blocsEclat];   // v14.84 : aide au diagnostic de la vue éclatée (lecture seule)

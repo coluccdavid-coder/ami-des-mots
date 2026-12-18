@@ -43,3 +43,10 @@ Limite : ces essais utilisent un rendu logiciel et un téléphone simulé. Ils n
 - Mentions légales : informations à compléter par l’éditeur (TVA, médiateur, base légale, prestataire IA…) puis relecture par un juriste.
 - Relecture des traductions par des locuteurs natifs.
 - Paiements (Plus, plumes) et dons : toujours désactivés tant que le statut et les informations légales ne sont pas prêts.
+
+## Suite (v14.84) : téléphone et accessibilité
+
+- Écrans de l’appli passés sur un téléphone de 412 × 800 : voir docs/HISTORIQUE-VERSIONS.md, version 14.84.
+- Accessibilité vérifiée avec axe-core 4.14 (règles WCAG 2.0, 2.1 et 2.2 niveaux A et AA, plus bonnes pratiques) sur 11 écrans : accueil, matières, maths, question, correction, leçon, Espace parents, atlas, atelier, Univers, galerie. Aucune alerte restante (70 au départ). Contrastes, noms des boutons et étiquettes des champs étaient déjà corrects.
+- Limite : un outil automatique ne détecte qu’une partie des problèmes. Un essai avec TalkBack (Android) ou VoiceOver (iPhone) reste utile.
+

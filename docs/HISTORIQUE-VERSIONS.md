@@ -5,6 +5,22 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.84 — Téléphone et accessibilité
+
+- Écrans de l’appli passés sur un téléphone de 412 × 800 : accueil, matières, maths, question, correction, leçon, anglais, Espace parents.
+- Après une réponse, sur téléphone, la page défile pour montrer la correction de Plumo et le bouton « Suivant » (questions des matières, pièges d’anglais, jeux de mots) : ils restaient sous le bord de l’écran.
+- Écran tactile : plus de cadre de focus posé automatiquement sur la première réponse ou sur le titre (on croyait une réponse déjà choisie) ; les cadres reviennent dès qu’on utilise le clavier.
+- L’effet de survol des réponses ne reste plus collé sous le doigt sur la question suivante.
+- Accueil : « Ma langue » et « Mon programme » l’un sous l’autre sur téléphone ; « France · CE1 → bac » n’est plus coupé.
+- Accessibilité (axe-core, règles WCAG 2.2 AA et bonnes pratiques) : de 70 alertes à 0 sur 11 écrans. Chaque écran a une zone principale et un titre de niveau 1 (invisible, pour les lecteurs d’écran) ; les pages 3D ont une zone principale ; les fiches qui défilent sont accessibles au clavier ; les noms des planètes de l’Univers sont dans la zone principale.
+- Statistiques (coin admin, « Sections les plus utilisées ») : les pages 3D (atlas, atelier, galerie, Univers, monde 3D, Mots City, labo maths) et les métiers ont maintenant leurs propres tableaux. Toujours anonyme : au plus une fois par jour et par appareil, rien si le navigateur demande de ne pas être suivi.
+- Univers : Titan n’est plus traversé par Encelade (lunes rangées dans l’ordre réel, au-delà des anneaux, orbites séparées) ; Cérès a des cratères ronds au lieu de lignes de niveau ; les astéroïdes et la toile cosmique sont des points ronds de taille fixe (de près, c’étaient de grands carrés gris) ; les sphères de l’univers observable et de Laniakea sont des voiles lumineux au lieu d’un maillage en fil de fer.
+- Groupe local : Voie lactée, Andromède, galaxie du Triangle, M32, M110 et Nuages de Magellan peints comme sur une photo (noyau doré, bras bleutés, nébuleuses roses, poussières), cliquables, chacun avec sa fiche ; vue de départ recentrée.
+- Atelier : la navette et la station NASA, livrées sans couleur, sont peintes pièce par pièce (réservoir externe orange-brun, navette blanche à ventre noir, ailes solaires ambrées, radiateurs blancs, poutre métallique).
+- Atelier : la maquette simplifiée n’apparaît plus une seconde avant le modèle réaliste (avion, hélicoptère, rover…) : un message « Chargement du modèle réaliste… » la remplace.
+- Atelier : la vue éclatée des modèles réalistes écarte des blocs entiers (les bandes de peinture, logos et hublots ne s’envolent plus seuls) ; pour l’avion de ligne, réacteurs et trains d’atterrissage se détachent et la cellule reste entière.
+- Test v14.84.
+
 ## Version 14.83 — Consolidation : 3D, traductions, serveur
 
 - Bilan complet avant d’ajouter des nouveautés : détails dans docs/CONSOLIDATION-v14.83.md.
