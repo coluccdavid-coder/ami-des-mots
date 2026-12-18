@@ -30,8 +30,8 @@ label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;f
 #zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--accent);cursor:pointer;touch-action:none}
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 #plier{display:none}
-@media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{right:12px;bottom:auto;top:12px;max-height:40vh;width:auto;left:12px}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}
-  #zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{right:12px;bottom:auto;top:12px;max-height:22vh;width:auto;left:12px}#info b.nom{cursor:pointer;padding-right:22px;position:relative}#info b.nom::after{content:'▾';position:absolute;right:0;top:0;opacity:.7}#info.plie>*:not(b.nom){display:none}#info.plie b.nom::after{content:'▴'}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}
+  #zoom{top:auto;bottom:calc(38vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/galerie-nasa-3d-donnees.js"></script>

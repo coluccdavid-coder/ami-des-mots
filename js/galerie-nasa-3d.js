@@ -118,3 +118,6 @@ $('chargement').remove();
 const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
 let tAnim = performance.now();
 rendu.setAnimationLoop(() => { qa.tic(); { const t = performance.now(), dt = Math.min(0.05, (t - tAnim) / 1000); tAnim = t; for(const r of tournants) r.n.rotation[r.ax] += dt * r.v; } ctl.update(); majZoom(); rendu.render(scene, cam); });
+// v14.83 : sur téléphone, la fiche se plie en touchant son titre (elle cachait une bonne partie du modèle et passait sous le zoom).
+(() => { const i = document.getElementById('info'); if(!i) return; i.addEventListener('click', e => { if(innerWidth <= 700 && e.target.closest('b.nom')) i.classList.toggle('plie'); });
+  new MutationObserver(() => i.classList.remove('plie')).observe(i, { childList:true }); })();

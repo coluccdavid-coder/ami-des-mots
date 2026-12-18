@@ -45,21 +45,21 @@ input[type=range]{width:100%}
 #zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#2ed3a3;cursor:pointer;touch-action:none}   /* v14.31 : barre tournée, identique dans tous les navigateurs */
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 @media (max-width:700px){
-  #zoom{top:auto;bottom:calc(36vh + 18px);right:6px;padding:6px 4px;gap:4px}
+  #zoom{top:calc(40vh + 14px);bottom:auto;right:6px;padding:6px 4px;gap:4px}
   #zoom .zr{height:84px}#zoom input{width:84px}
   #zoom button{width:30px;height:30px;font-size:18px}
   #zoom .zt{display:none}
-  #panneau{top:6px;left:6px;right:6px;width:auto;max-height:calc(100% - 12px);padding:8px 8px 6px;border-radius:12px}
+  #panneau{top:6px;left:6px;right:6px;width:auto;max-height:40vh;overflow:auto;padding:8px 8px 6px;border-radius:12px}
   #panneau h1,#texte-mode,#legende{display:none}
   #panneau .retour{padding:5px 9px;font-size:12.5px;margin:0 6px 6px 0!important}
   #options{display:inline-block;padding:5px 9px;font-size:12.5px}
-  .onglets{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;padding-bottom:2px}.onglets::-webkit-scrollbar{display:none}
+  .onglets{display:flex;overflow-x:auto;gap:5px;scrollbar-width:none;padding-bottom:2px;-webkit-mask-image:linear-gradient(to right,#000 85%,transparent);mask-image:linear-gradient(to right,#000 85%,transparent)}.onglets::-webkit-scrollbar{display:none}
   .onglets button{flex:0 0 auto;white-space:nowrap;padding:8px 11px;font-size:13px}
   #bloc-organes,#bloc-maladies,#liste-atelier{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
   #bloc-organes .btn,#bloc-maladies .btn,#liste-atelier .btn{flex:0 0 auto;white-space:nowrap}
   #bloc-gestes{display:flex;overflow-x:auto;gap:4px}#bloc-gestes .btn{flex:0 0 auto;white-space:nowrap}
   #panneau.replie .opt{display:none!important}
-  #info{left:6px;right:6px;width:auto;bottom:6px;max-height:36vh;padding:10px 12px;font-size:14px}
+  #info{left:6px;right:6px;width:auto;bottom:6px;max-height:30vh;padding:10px 12px;font-size:14px}
   #info b.nom{font-size:16px}
   .repere .lb{font-size:11px;padding:1px 5px}
 }

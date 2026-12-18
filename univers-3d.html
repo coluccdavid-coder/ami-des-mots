@@ -30,7 +30,7 @@ input[type=range]{width:100%}
 .etiq.petite{font-size:10.5px;opacity:.85}
 #chargement{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--fond);z-index:10}
 #date{position:fixed;left:50%;transform:translateX(-50%);top:12px;background:rgba(14,18,34,.85);border:1px solid var(--bord);border-radius:10px;padding:4px 12px;font-variant-numeric:tabular-nums;z-index:3;font-size:14px}
-@media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{bottom:auto;top:52px;max-height:42vh}#panneau.replie>*:not(.toujours){display:none}#date{top:8px}}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:34vh;top:auto;bottom:12px}#info{bottom:auto;top:52px;max-height:28vh}#info b.nom{cursor:pointer;padding-right:26px}#info b.nom::after{content:' ▾';font-size:14px;opacity:.7}#info.plie #info-corps>*:not(b.nom){display:none}#info.plie b.nom::after{content:' ▴'}#panneau.replie>*:not(.toujours){display:none}#date{top:8px}}
 #plier{display:none}@media (max-width:700px){#plier{display:inline-block}}
 #zoom{position:fixed;right:16px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid #2f3a56;border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
 #zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
@@ -39,7 +39,7 @@ input[type=range]{width:100%}
 #zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#ffc94a;cursor:pointer;touch-action:none}   /* v14.31 : barre tournée, identique dans tous les navigateurs */
 #zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
 @media (min-width:701px){#info{right:76px}}
-@media (max-width:700px){#zoom{top:auto;bottom:calc(40vh + 24px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
+@media (max-width:700px){#zoom{top:auto;bottom:calc(34vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/univers-3d-donnees.js"></script>

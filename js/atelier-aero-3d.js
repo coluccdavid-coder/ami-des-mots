@@ -1007,7 +1007,7 @@ function placer(){ for(const o of modele.eclat || []){ const u = o.userData; o.p
 function auSol(){ const g = modele && modele.groupe; if(!g) return; if(g.userData.y0 === undefined) g.userData.y0 = g.position.y;
   const avant = g.position.y; g.position.y = g.userData.y0;
   if(ecl > 0.001){ g.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(g), sol = dalle.position.y + modele.dist * 0.002; if(!b.isEmpty() && b.min.y < sol) g.position.y += sol - b.min.y; }
-  const dy = g.position.y - avant; if(Math.abs(dy) > 1e-6 && !volCam){ ctl.target.y += dy; cam.position.y += dy; } }
+  const dy = g.position.y - avant; if(Math.abs(dy) > 1e-6 && !volCam){ ctl.target.y += dy; cam.position.y += dy; if(dernierCadre){ dernierCadre.t.y += dy; dernierCadre.p.y += dy; } } }   // v14.83 : ce déplacement automatique ne compte pas comme un geste de l’élève
 // ----- examen d’une pièce : elle sort de l’ensemble, le reste devient transparent, on la coupe de 0 à 100 % -----
 function boitePiece(id){ const b = new THREE.Box3(); for(const o of modele.pieces[id] || []){ o.updateMatrixWorld(true); b.union(new THREE.Box3().setFromObject(o)); } return b; }
 function examiner(id){ quitterExamen(true); examen = id; choisi = id; coupeEx = 0; $('coupe-ex').value = 0; $('coupe-ex-txt').textContent = '0 %';
@@ -1051,6 +1051,8 @@ rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.
 $('reel') && $('reel').addEventListener('click', () => { reelAtelier = !reelAtelier; try{ localStorage.setItem('atelier3d-reel', reelAtelier ? '1' : '0'); }catch(e){} vueImposee = false; charger(cle); });   // v14.78
 $('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vueImposee = false; charger(b.dataset.m); } });
 $('eclate').addEventListener('input', e => { eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %'; });
+// v14.83 : en relâchant le curseur, la vue se recadre pour montrer toutes les pièces écartées (sauf si l’élève a déjà déplacé la vue)
+$('eclate').addEventListener('change', () => { const t0 = performance.now(), attendre = () => { if(Math.abs(ecl - eclVise) > 0.01 && performance.now() - t0 < 3000) return requestAnimationFrame(attendre); placer(); recadrerSiIntact(); }; attendre(); });
 $('mats').addEventListener('change', e => { modeMat = e.target.checked; appliquer(); });
 $('noms').addEventListener('change', e => { noms = e.target.checked; montrerNoms(); });
 $('rot').addEventListener('change', e => rotation = e.target.checked);
