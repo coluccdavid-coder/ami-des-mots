@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **903** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **79**.
+- Éléments datés : **942** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **80**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -132,8 +132,9 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 
 - `fiche lca/lca-programme-lycee` : LCA et LLCA au lycée : objets d’étude, programme limitatif, épreuves Seconde (option) : L’homme et l’animal ; L’homme et le divin ; Soi-même et l’autre ; Méditerranée : voyager, explorer, découvrir (obligatoire). Prem…
 
-## 2030 — faits volatils (2)
+## 2030 — faits volatils (3)
 
 - `astro/astro-astronautes #9` : Pourquoi la station spatiale doit-elle relever régulièrement son orbite ? — parce que les traces d’atmosphère à 400 km la freinent et la font lentement descendre — Des vaisseaux amarrés allument leurs moteurs pour la …
 - `astro/astro-hubble #10` : Que reste-t-il à faire pour la fin de vie de Hubble ? — prévoir une rentrée contrôlée ou une remontée d’orbite, car son orbite baisse lentement — Sans intervention, il devrait retomber dans l’atmosphère dans les année…
+- `ens-sci/est40-energie-recherche #18` : Pourquoi dit-on que la plupart des réductions d’émissions d’ici 2030 viendront de technologies déjà disponibles ? — parce que solaire, éolien, batteries, pompes à chaleur, isolation et sobriété sont prêts, contraireme…
 
