@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-fcab586441';
+const CACHE = 'amidesmots-fbbfd9b056';
 const FICHIERS = [
  "./",
  "index.html",
@@ -806,6 +806,23 @@ const FICHIERS = [
  "js/mat-sti2d-50-4.js",
  "js/mat-sti2d-50-5.js",
  "js/mat-sti2d-50-6.js",
+ "js/mat-sti2d-specialites.js",
+ "js/mat-svt-ce2-20-1.js",
+ "js/mat-svt-ce2-20-2.js",
+ "js/mat-svt-ce2-20-3.js",
+ "js/mat-physique-ce2-20-1.js",
+ "js/mat-physique-ce2-20-2.js",
+ "js/mat-physique-ce2-20-3.js",
+ "js/mat-svt-cm1-20-1.js",
+ "js/mat-svt-cm1-20-2.js",
+ "js/mat-svt-cm1-20-3.js",
+ "js/mat-physique-cm1-20-1.js",
+ "js/mat-physique-cm1-20-2.js",
+ "js/mat-physique-cm1-20-3.js",
+ "js/mat-svt-cm2-20-1.js",
+ "js/mat-svt-cm2-20-2.js",
+ "js/mat-physique-cm2-20-1.js",
+ "js/mat-physique-cm2-20-2.js",
  "js/mat-stmg-complet.js",
  "js/mat-stmg-complet-2.js",
  "js/mat-stl-complet.js",
@@ -879,6 +896,11 @@ const FICHIERS = [
  "js/mat-anglais-inter-6e-50-2.js",
  "js/mat-anglais-inter-6e-50-3.js",
  "js/mat-anglais-inter-6e-50-4.js",
+ "js/mat-anglais-inter-6e-50-5.js",
+ "js/mat-anglais-inter-6e-50-6.js",
+ "js/mat-anglais-inter-6e-50-7.js",
+ "js/mat-anglais-inter-6e-50-8.js",
+ "js/mat-anglais-inter-6e-50-9.js",
  "js/mat-experts-calculs.js",
  "js/mat-geophysicien-20-1.js",
  "js/mat-geophysicien-20-2.js",

@@ -5,6 +5,44 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.94 — palier 20 chapitres : SVT et physique-chimie en CM2
+
+- **SVT CM2** : 11 nouveaux chapitres (de 9 à 20). Ils couvrent le cerveau, les nerfs et les réflexes, la puberté, de la fleur au fruit, les nutriments, le sport et la santé, la prévention, classer le vivant, le climat qui change, les risques naturels, nourrir les humains et les cellules.
+- **Physique-chimie CM2** : 12 nouveaux chapitres (de 8 à 20). Ils couvrent la masse conservée, les signaux et les codes, internet et les réseaux, les transports, les machines simples, les ponts et les structures, les lentilles et la vision, les fusées et les satellites, la Lune et les marées, la mesure, l’eau sous pression, les circuits en série et en dérivation.
+- Chaque chapitre compte 20 questions, avec une explication d’au moins 80 caractères. Aucune question ne reprend un énoncé déjà présent dans l’appli. Chaque chapitre a une fiche de leçon complète et un nom traduit en 6 langues.
+- Avec les v14.92 et v14.93, tout le primaire du CE2 au CM2 est au palier de 20 chapitres en SVT et en physique-chimie.
+- Test v14.94. Le décompte des fiches de SVT, physique-chimie et technologie passe à 252.
+
+## Version 14.93 — palier 20 chapitres : physique-chimie en CM1
+
+- **Physique-chimie CM1** : 14 nouveaux chapitres (de 6 à 20). Ils couvrent les sources d’énergie, la chaîne d’énergie, produire et transporter l’électricité, la chaleur et l’isolation, économiser l’énergie, le système solaire, les saisons, miroirs et couleurs, mouvements et vitesse, volume et contenance, les objets techniques, programmer un robot, électroaimants et moteurs, l’air et sa pression.
+- Chaque chapitre compte 20 questions, avec une explication d’au moins 80 caractères. Aucune question ne reprend un énoncé déjà présent dans l’appli. Chaque chapitre a aussi une fiche de leçon complète. Noms des chapitres en 6 langues.
+- Test v14.93. Le décompte des fiches de SVT, physique-chimie et technologie passe à 229.
+
+## Version 14.92 — palier 20 chapitres : SVT et physique-chimie en CE2, SVT en CM1
+
+- **SVT CE2** : 17 nouveaux chapitres (de 3 à 20). Ils couvrent les plantes, les cycles de vie, les milieux de vie et les chaînes alimentaires, le squelette et les muscles, la nature au fil des saisons, l’alimentation, les dents, les cinq sens, classer les animaux, le sol et le compost, la respiration et le cœur, le sommeil, la croissance, les régimes alimentaires, les abeilles, le bouturage et le potager, vivant ou non vivant.
+- **Physique-chimie CE2** : 18 nouveaux chapitres (de 2 à 20). Ils couvrent les états de l’eau, fondre et geler, l’air, les aimants, le circuit électrique, la sécurité électrique, conducteurs et isolants, flotter ou couler, les mélanges, les matériaux, trier et recycler, leviers et balances, roues et engrenages, lumière et ombres, les sons, le jour et la nuit, la météo, pousser et tirer.
+- **SVT CM1** : 11 nouveaux chapitres (de 9 à 20). Ils couvrent la digestion, les microbes et les vaccins, la transformation et la conservation des aliments, les fossiles, les volcans, les séismes, le cycle de l’eau, la biodiversité, les besoins des plantes, les roches et l’érosion.
+- Chaque chapitre compte 20 questions, avec une explication d’au moins 80 caractères. Aucune question ne reprend un énoncé déjà présent dans l’appli. Chaque chapitre a aussi une fiche de leçon (essentiel, exemple guidé, méthode, pièges, vanne de Plumo). Noms des chapitres en 6 langues.
+- Test v14.92. Deux tests anciens ajustés : le décompte des fiches de SVT, physique-chimie et technologie passe de 169 à 215, et le contrôle en allemand n’exige plus la traduction des questions des chapitres « français seul » (leurs noms restent vérifiés).
+
+## Version 14.91 — Corrections : STI2D rangée par spécialité, avion et hélicoptère de l’atelier 3D
+
+- Terminale STI2D : 29 chapitres sur 32 étaient dans une seule colonne « 2I2D ». Les chapitres sont maintenant rangés par enseignement : tronc commun 2I2D, AC, EE, ITEC et SIN (5 colonnes de 4 à 8 chapitres), noms des domaines dans les 5 autres langues.
+- Atelier 3D, avion de ligne réaliste : la cellule (d’un seul tenant dans le fichier) est découpée par zones. La vue éclatée écarte maintenant les ailes, les nacelles avec leurs réacteurs, l’empennage horizontal et la dérive.
+- Atelier 3D, Saturn V : son corps est un seul cylindre dans le fichier ; il est découpé en étages (S-IC, S-II, S-IVB, adaptateur, vaisseau Apollo), qui s’écartent en vue éclatée. Couchée, la fusée était à moitié dans le sol (la hauteur de référence restait celle de la fusée debout) : elle reste maintenant posée sur le sol.
+- Atelier 3D, hélicoptère : le rotor de queue tournait autour du mauvais axe (il montait et descendait). L’axe de chaque rotor est maintenant calculé d’après sa forme. Les rotors tournent plus vite, avec un disque translucide qui évoque les pales lancées.
+
+## Version 14.90 — Section internationale : la 6e atteint 50 chapitres
+
+- 23 chapitres de 20 questions de plus, en anglais, chacun avec sa fiche :
+  - langue : modaux, futur, pronoms, construire ses phrases, ponctuation, prononciation, paragraphes et connecteurs ;
+  - lecture, écriture et oral : textes non fictionnels, stratégies de lecture, théâtre, prise de parole, décrire un lieu, critique de livre, fêtes et traditions du Royaume-Uni ;
+  - DNL : Mésopotamie, fleuves, Londres, civilisation de l’Indus, premiers humains, temps et climats, forêts tropicales, volcans et séismes, Phéniciens.
+- Règles détaillées, aucune question reprise d’un autre chapitre, noms des chapitres dans les 5 autres langues.
+- Tests : v14.90 ajouté ; total de la section porté à 2 040 questions, 50 chapitres en 6e.
+
 ## Version 14.89 — Section internationale : la 6e passe de 7 à 27 chapitres
 
 - 20 chapitres de 20 questions, en anglais comme le reste de la section, chacun avec sa fiche :

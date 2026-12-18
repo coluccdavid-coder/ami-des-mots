@@ -848,6 +848,17 @@ function montrerNoms(){ for(const e of etiquettes) e.visible = noms; etiq.domEle
 const MODELES_REELS_ATELIER = {
   avion: { fichier:'assets/vinish/airliner.glb', taille:30, blocsNoms:/^(Fan_L|Fan_R|Wheel_Nose|Wheel_L|Wheel_R|Gear_Nose(_\d+)?|Gear_L(_\d+)?|Gear_R(_\d+)?)$/,   // v14.84 : vue éclatée par pièces nommées (la cellule, peinture comprise, reste entière)
     pieces:{ Airliner:'fus_c', Fan_L:'moteur', Fan_R:'moteur', Gear_Nose:'train_a', Wheel_Nose:'train_a', Gear_L:'train_p', Wheel_L:'train_p', Gear_R:'train_p', Wheel_R:'train_p' },
+    // v14.91 : la cellule est d’un seul tenant (fuselage, ailes, nacelles, empennages) : on la découpe par zones, dans le repère d’origine du modèle
+    // (nez vers +Z, haut +Y, en unités du fichier), pour que la vue éclatée écarte vraiment les ailes, les nacelles, la dérive et l’empennage horizontal.
+    regionsSauf:/^(Fan_|Gear_|Wheel_)/,
+    regions:c => { const ax = Math.abs(c.x), g = c.x > 0 ? 'g' : 'd';
+      if(c.z > 0.5 && c.z < 10 && Math.hypot(ax - 5.9, c.y - 1.66) < 1.45) return 'nacelle_' + g;
+      if(c.z < -11 && ax < 1 && c.y > 5.6) return 'derive';
+      if(c.z < -11 && ax > 2.3) return 'htp_' + g;
+      if(ax > 2.3) return 'aile_' + g;
+      return null; },
+    regionsEcl:{ aile_g:['aile', [7, 0.4, 0]], aile_d:['aile', [-7, 0.4, 0]], nacelle_g:['nacelle', [7, -3.2, 1.5]], nacelle_d:['nacelle', [-7, -3.2, 1.5]],
+      htp_g:['htp', [5, 0.3, -3]], htp_d:['htp', [-5, 0.3, -3]], derive:['derive', [0, 5, -2.5]], Fan_L:[null, [7, -3.2, 4.5]], Fan_R:[null, [-7, -3.2, 4.5]] },
     texte:'Modèle 3D détaillé d’un avion de ligne biréacteur : fuselage, ailes, empennage, deux réacteurs et trains d’atterrissage.',
     credits:'Airliner par vinish.dev — CC BY 4.0.' },
   helico: { fichier:'assets/vinish/utility-helicopter.glb', taille:15,
@@ -855,6 +866,11 @@ const MODELES_REELS_ATELIER = {
     texte:'Modèle 3D détaillé d’un hélicoptère de transport : cellule, rotor principal et rotor de queue, qui tournent comme sur le vrai appareil.',
     credits:'Utility Helicopter par vinish.dev — CC BY 4.0.' },
   lanceur: { fichier:'assets/nasa/saturn-v.glb', taille:36, orientation:0,
+    // v14.91 : le corps de la Saturn V est un seul cylindre dans le fichier ; on le découpe par hauteur (repère d’origine, 0 à 12,8) en étages,
+    // repérés sur les anneaux du modèle : S-IC jusqu’à 4,6, S-II jusqu’à 7,6, S-IVB et case à équipements jusqu’à 9,9, adaptateur jusqu’à 11, puis vaisseau Apollo.
+    regionsSeules:true, regionsBas:true,
+    regions:c => c.y < 0.45 ? 'moteurs' : c.y < 4.6 ? 's1' : c.y < 7.6 ? 's2' : c.y < 9.9 ? 's3' : c.y < 10.6 ? 'sla' : 'apollo',
+    regionsEcl:{ moteurs:['moteur_l', [0, 0, 0]], s1:['principal', [0, 0.8, 0]], s2:['etage_sup', [0, 2, 0]], s3:['etage_sup', [0, 3.2, 0]], sla:['adaptateur', [0, 4.4, 0]], apollo:['charge', [0, 5.6, 0]] },
     texte:'Saturn V, la fusée du programme Apollo : haute de 110 mètres, elle a lancé les missions vers la Lune de 1967 à 1972, dont Apollo 11 en 1969.',
     credits:'Saturn V — NASA 3D Resources (source citée ; la NASA ne soutient ni ne parraine Ami des mots).' },
   reutilisable: { fichier:'assets/nasa/navette.glb', taille:32, orientation:0,
@@ -936,9 +952,27 @@ function chargerModeleReelAtelier(k, M){
     }
     M.pieces = {};
     collecter(modeleGLB);
+    // v14.91 : découpe de la cellule de l’avion par zones (voir MODELES_REELS_ATELIER.avion.regions)
+    const zones = [];
+    if(cfg.regions){ modeleGLB.updateMatrixWorld(true); const invR = new THREE.Matrix4().copy(modeleGLB.matrixWorld).invert(), aDecouper = [];
+      modeleGLB.traverse(o => { if(!o.isMesh || Array.isArray(o.material)) return; if(cfg.regionsSauf) for(let p = o; p && p !== modeleGLB; p = p.parent) if(cfg.regionsSauf.test(p.name || '')) return; aDecouper.push(o); });
+      const v = new THREE.Vector3(), c = new THREE.Vector3();
+      for(const m of aDecouper){ const g = m.geometry, P = g.attributes.position, idx = g.index ? g.index.array : null, nTri = (idx ? idx.length : P.count) / 3;
+        const rel = new THREE.Matrix4().multiplyMatrices(invR, m.matrixWorld), listes = new Map();
+        for(let t = 0; t < nTri; t++){ c.set(0, 0, 0); const ii = [0, 1, 2].map(q => idx ? idx[3 * t + q] : 3 * t + q);
+          if(cfg.regionsBas){ c.y = Infinity; for(const i of ii){ v.fromBufferAttribute(P, i).applyMatrix4(rel); if(v.y < c.y) c.copy(v); } }   // v14.91 : le sommet le plus bas décide, pour que les deux triangles d’une même face restent ensemble (sinon coupe en dents de scie)
+          else { for(const i of ii) c.add(v.fromBufferAttribute(P, i).applyMatrix4(rel)); c.multiplyScalar(1 / 3); }
+          const r = cfg.regions(c) || ''; let l = listes.get(r); if(!l) listes.set(r, l = []); l.push(...ii); }
+        if(listes.size < 2){ const r = [...listes.keys()][0]; if(r) zones.push([m, r]); continue; }   // maillage entièrement dans une zone : il la suit tel quel
+        for(const [r, l] of listes){ const ng = new THREE.BufferGeometry(); for(const nom in g.attributes) ng.setAttribute(nom, g.attributes[nom]); ng.setIndex(l); ng.computeBoundingBox(); ng.computeBoundingSphere();
+          if(!r){ m.geometry = ng; continue; }
+          const mm = new THREE.Mesh(ng, m.material); mm.position.copy(m.position); mm.quaternion.copy(m.quaternion); mm.scale.copy(m.scale); mm.name = (m.name || 'cellule') + '_' + r; mm.userData = { ...m.userData };
+          m.parent.add(mm); zones.push([mm, r]); } }
+      modeleGLB.updateMatrixWorld(true);
+      for(const [mm, r] of zones){ const id = cfg.regionsEcl[r][0]; mm.userData.piece = id; mm.userData.zonePiece = id; (M.pieces[id] = M.pieces[id] || []).push(mm); } }
     // Tous les meshes reçoivent l'identifiant de la pièce la plus proche pour la sélection et la mise en évidence.
     function propager(o, idParent=null){
-      const id = cfg.pieces[o.name] || idParent || cfg.pieceDefaut;
+      const id = o.userData.zonePiece || cfg.pieces[o.name] || idParent || cfg.pieceDefaut;   // v14.91 : zone découpée (aile, dérive…)
       if(o.isMesh && id){
         o.userData = { ...o.userData, piece:id, mat:(k === 'avion' ? (id === 'moteur' ? 'nickel' : id.includes('train') ? 'acier' : 'alu') : (id === 'pales' || id === 'fenestron' ? 'titane' : 'cfrp')) };
       }
@@ -957,12 +991,23 @@ function chargerModeleReelAtelier(k, M){
     // v14.82 : vue éclatée du modèle réaliste — chaque maillage s’écarte du centre. La direction est calculée dans le repère de son parent :
     // le GLB est fortement réduit à l’échelle de l’atelier, et un déplacement en unités locales ne se voyait pas (l’hélicoptère restait entier à 100 %).
     M.eclat = [];
-    if(cfg.blocsNoms){ const blocs = []; modeleGLB.updateMatrixWorld(true);
+    if(cfg.regionsSeules){ modeleGLB.updateMatrixWorld(true); const R3 = new THREE.Matrix3().setFromMatrix4(modeleGLB.matrixWorld);   // v14.91 : vue éclatée par zones seulement (Saturn V)
+      for(const [o, r] of zones){ const cw = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), dw = new THREE.Vector3(...cfg.regionsEcl[r][1]).applyMatrix3(R3);
+        const a0 = o.parent.worldToLocal(cw.clone()), a1 = o.parent.worldToLocal(cw.clone().add(dw)); o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); M.eclat.push(o); }
+      M.blocsEclat = zones.map(z => z[0].name); }
+    else if(cfg.blocsNoms){ const blocs = []; modeleGLB.updateMatrixWorld(true);
       modeleGLB.traverse(o => { if(o !== modeleGLB && cfg.blocsNoms.test(o.name || '')){ for(let p = o.parent; p; p = p.parent) if(blocs.includes(p)) return; blocs.push(o); } });
       const mini = cfg.taille * 0.06;
       for(const o of blocs){ const c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), d = c.clone().sub(centre), L = d.length(); if(L < 1e-6) d.set(0, -mini, 0); else d.multiplyScalar(1.1 + mini / L);
         const a0 = o.parent.worldToLocal(c.clone()), a1 = o.parent.worldToLocal(c.clone().add(d)); o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); M.eclat.push(o); }
-      M.blocsEclat = blocs.map(o => o.name); }
+      M.blocsEclat = blocs.map(o => o.name);
+      // v14.91 : zones de la cellule et réacteurs écartés selon des directions choisies (ailes vers l’extérieur, dérive vers le haut…), exprimées dans le repère d’origine
+      if(cfg.regionsEcl){ modeleGLB.updateMatrixWorld(true); const R3 = new THREE.Matrix3().setFromMatrix4(modeleGLB.matrixWorld);
+        const deplacer = (o, d) => { const cw = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3()), dw = new THREE.Vector3(...d).applyMatrix3(R3);
+          const a0 = o.parent.worldToLocal(cw.clone()), a1 = o.parent.worldToLocal(cw.clone().add(dw)); o.userData.eclBase = o.position.clone(); o.userData.eclDir = a1.sub(a0); if(!M.eclat.includes(o)) M.eclat.push(o); };
+        for(const [mm, r] of zones) deplacer(mm, cfg.regionsEcl[r][1]);
+        for(const o of M.eclat.slice()) if(cfg.regionsEcl[o.name] && cfg.regionsEcl[o.name][0] === null) deplacer(o, cfg.regionsEcl[o.name][1]);
+        M.blocsEclat = M.blocsEclat.concat(zones.map(z => z[0].name)); } }
     else {
       // seule une pièce nommée qui est elle-même un maillage est gardée entière (la découper ferait perdre sa référence) ; un groupe garde ses morceaux comme enfants
       const proteges = new Set(); for(const id in M.pieces) for(const o of M.pieces[id]) if(o.isMesh) proteges.add(o);
@@ -971,7 +1016,7 @@ function chargerModeleReelAtelier(k, M){
       modeleGLB.updateMatrixWorld(true); }
     // v14.84 : on écarte des blocs entiers, pas chaque maillage isolé : avant, les bandes de peinture, logos et cadres de hublots s’envolaient seuls.
     // Les grands maillages (fuselage, aile, dérive, réacteur, rotor…) forment les blocs ; chaque petit maillage suit le grand sur lequel il est posé.
-    if(!cfg.blocsNoms){ const tous = []; modeleGLB.traverse(o => { if(o.isMesh) tous.push(o); });
+    if(!cfg.blocsNoms && !cfg.regionsSeules){ const tous = []; modeleGLB.traverse(o => { if(o.isMesh) tous.push(o); });
       const diagT = new THREE.Box3().setFromObject(modeleGLB).getSize(new THREE.Vector3()).length() || 1;
       // « épaisseur » = deuxième plus grande dimension : une bande de peinture, un logo ou un hublot est long mais fin, ce n’est pas un bloc
       const info = tous.map(o => { const b = new THREE.Box3().setFromObject(o), z = b.getSize(new THREE.Vector3()), t = [z.x, z.y, z.z].sort((p, q) => q - p); return { o, b, c:b.getCenter(new THREE.Vector3()), d:z.length(), ep:t[1] }; });
@@ -990,18 +1035,31 @@ function chargerModeleReelAtelier(k, M){
         if(!h){ let dMin = Infinity; for(const g of grands){ const dd = g.c.distanceTo(x.c); if(dd < dMin){ dMin = dd; h = g; } } } hote.set(x, h); }
       M.blocsEclat = grands.map(g => g.o.name);
       const mini = cfg.taille * 0.06, fort = grands.length < 8 ? 1.1 : 0.6, depl = new Map();
-      for(const g of grands){ const d = g.c.clone().sub(centre), L = d.length(); if(L < 1e-6) d.set(0, mini, 0); else d.multiplyScalar(fort + mini / L); depl.set(g, d); }
+      // v14.91 : un lanceur debout s’éclate surtout en hauteur, étage par étage, à partir du sol : le premier étage ne s’enfonce plus dans le sol
+      const haut = HAUTS.has(k), yBas = Math.min(...grands.map(g => g.c.y)), hT = new THREE.Box3().setFromObject(modeleGLB).getSize(new THREE.Vector3()).y || 1;
+      for(const g of grands){ const d = g.c.clone().sub(centre), L = d.length();
+        if(haut){ d.x *= 0.6; d.z *= 0.6; d.y = (g.c.y - yBas) * 0.9 + (g.c.y > yBas + 1e-6 ? hT * 0.04 : 0); }
+        else if(L < 1e-6) d.set(0, mini, 0); else d.multiplyScalar(fort + mini / L); depl.set(g, d); }
       for(const x of info){ let hh = hote.get(x); while(hote.get(hh) !== hh) hh = hote.get(hh); const d = depl.get(hh), a0 = x.o.parent.worldToLocal(x.c.clone()), a1 = x.o.parent.worldToLocal(x.c.clone().add(d));
         x.o.userData.eclBase = x.o.position.clone(); x.o.userData.eclDir = a1.sub(a0); M.eclat.push(x.o); }
       // un maillage enfant d’un autre maillage bougerait deux fois : on ne garde que les plus hauts
       const ens = new Set(M.eclat); M.eclat = M.eclat.filter(o => { for(let p = o.parent; p; p = p.parent) if(ens.has(p)) return false; return true; }); }
     for(const id in M.pieces) for(const objet of M.pieces[id]) objet.userData.dir.set(0, 0, 0);   // les pièces nommées ne bougent plus en bloc
     // Rotors, hélices et soufflantes sont animés sur les vrais nœuds du GLB.
-    M.tournants = [];
+    // v14.91 : l’axe de rotation est la plus petite dimension du rotor (un disque est mince le long de son axe) : le rotor de queue, mince sur le côté,
+    // tournait autour de l’axe de l’appareil et montait et descendait. Un disque translucide évoque les pales lancées, qu’on ne distingue plus.
+    M.tournants = []; M.disques = [];
     modeleGLB.traverse(o => {
       if(/Main_Rotor|Tail_Rotor|Fan_L|Fan_R|Propeller|Upper_Rotor|Lower_Rotor/.test(o.name)){
-        const axe = /Tail_Rotor|Fan_L|Fan_R|Propeller/.test(o.name) ? 'z' : 'y';
-        M.tournants.push({ o, v:/Tail_Rotor/.test(o.name) ? 14 : 9, axe });
+        o.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(o.matrixWorld).invert(), b = new THREE.Box3(), bb = new THREE.Box3();
+        o.traverse(x => { if(x.isMesh){ if(!x.geometry.boundingBox) x.geometry.computeBoundingBox(); bb.copy(x.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, x.matrixWorld)); b.union(bb); } });
+        const t = b.getSize(new THREE.Vector3()), axes = ['x', 'y', 'z'], vals = [t.x, t.y, t.z], axe = axes[vals.indexOf(Math.min(...vals))];
+        const queue = /Tail_Rotor/.test(o.name), rotor = /Rotor|Propeller/.test(o.name);
+        M.tournants.push({ o, v:queue ? 32 : rotor ? 16 : 9, axe });
+        if(rotor){ const rayon = Math.max(...vals.filter((_, i) => axes[i] !== axe)) / 2, c = b.getCenter(new THREE.Vector3());
+          const disque = new THREE.Mesh(new THREE.CircleGeometry(rayon, 48), new THREE.MeshBasicMaterial({ color:0x9aa4b2, transparent:true, opacity:0.1, depthWrite:false, side:THREE.DoubleSide }));
+          disque.name = 'disque_rotor'; disque.position.copy(c); if(axe === 'y') disque.rotation.x = -Math.PI / 2; else if(axe === 'x') disque.rotation.y = Math.PI / 2;
+          disque.raycast = () => {}; disque.castShadow = false; disque.userData = { disque:true }; o.add(disque); M.disques.push(disque); }
       }
     });
     M.groupe = groupe;
@@ -1016,6 +1074,7 @@ function chargerModeleReelAtelier(k, M){
     ancien.traverse(o => { if(o.geometry) o.geometry.dispose(); });
     scene.add(groupe);
     finitionModele3D(groupe, rendu, { intensiteEnvironnement:1.45 });
+    for(const d of M.disques) d.castShadow = d.receiveShadow = false;   // v14.91 : le disque des pales ne fait pas d’ombre
     groupe.updateMatrixWorld(true);
     appliquer(); poserEtiquettes(); placer(); cadrer();
     const intro = $('intro');
@@ -1133,9 +1192,9 @@ function coucher(oui){ if(!modele) return; const G = modele.groupe;
   if(oui && !couche){ debout = { y:G.position.y, cam:cam.position.clone(), cible:ctl.target.clone() }; G.rotation.z = 0; G.position.x = 0; G.updateMatrixWorld(true);
     const b = new THREE.Box3().setFromObject(G), H = b.max.y - b.min.y;
     G.rotation.z = -Math.PI / 2; G.position.set(0, 0, 0); G.updateMatrixWorld(true);
-    const b2 = new THREE.Box3().setFromObject(G); G.position.y = -b2.min.y + H / 400; G.position.x = -(b2.min.x + b2.max.x) / 2; G.updateMatrixWorld(true);   // posé sur le sol, centré
+    const b2 = new THREE.Box3().setFromObject(G); G.position.y = -b2.min.y + H / 400; G.position.x = -(b2.min.x + b2.max.x) / 2; G.userData.y0 = G.position.y; G.updateMatrixWorld(true);   // posé sur le sol, centré (v14.91 : y0 suit, sinon auSol le renfonçait à moitié dans le sol)
     const b3 = new THREE.Box3().setFromObject(G), c = b3.getCenter(new THREE.Vector3()), t3 = b3.getSize(new THREE.Vector3()); const H2 = Math.max(H, t3.y * 1.6); ctl.target.copy(c); ctl.maxDistance = Math.max(modele.dist, H2 * 2); cam.position.set(c.x + H2 * 0.12, c.y + H2 * 0.2, c.z + H2 * 1.5); }
-  else if(!oui && couche){ G.rotation.z = 0; G.position.set(0, debout.y, 0); ctl.maxDistance = modele.dist; cam.position.copy(debout.cam); ctl.target.copy(debout.cible); }
+  else if(!oui && couche){ G.rotation.z = 0; G.position.set(0, debout.y, 0); G.userData.y0 = debout.y; ctl.maxDistance = modele.dist; cam.position.copy(debout.cam); ctl.target.copy(debout.cible); }
   couche = oui; ctl.update(); $('couche').textContent = couche ? '↕ Remettre debout' : '↔ Coucher à l’horizontale'; }
 $('couche').addEventListener('click', () => coucher(!couche));
 $('anim').addEventListener('click', () => { if(!modele.anim) return; coucher(false); animT = 0; animEnCours = true; $('anim').textContent = '⏳ En cours…'; });
@@ -1172,6 +1231,7 @@ let t0 = performance.now();
 function boucle(t){ const dt = Math.min(0.05, (t - t0) / 1000); t0 = t; qa.tic();
   if(Math.abs(eclVise - ecl) > 0.001){ ecl += (eclVise - ecl) * Math.min(1, dt * 6); placer(); }
   if(volCam){ const k = Math.min(1, (performance.now() - volCam.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; ctl.target.lerpVectors(volCam.c0, volCam.c1, e); cam.position.lerpVectors(volCam.p0, volCam.p1, e); if(k >= 1) volCam = null; }
+  for(const d of modele.disques || []) d.visible = rotation;   // v14.91
   if(rotation) for(const r of modele.tournants) r.o.rotation[r.axe || 'x'] += dt * r.v * (modele.vRot ?? 1);   // v14.35 : vitesse réglée par les animations (démarrage, décollage)
   if(modele.clignote) modele.clignote(t / 1000);
   if(flux && modele.maj) modele.maj(dt);
