@@ -17,7 +17,7 @@ fi
 arreter(){ [ -n "${PID:-}" ] && kill "$PID" 2>/dev/null || true; sleep 1; rm -rf "$TMP"; }
 trap arreter EXIT
 "$INSTALL" --user="$(id -un)" --datadir="$TMP/data" --auth-root-authentication-method=normal >/dev/null 2>&1
-"$DAEMON" --user="$(id -un)" --datadir="$TMP/data" --socket="$SOCK" --port="$PORT" --bind-address=127.0.0.1 \
+"$DAEMON" --user="$(id -un)" --datadir="$TMP/data" --socket="$SOCK" --pid-file="$TMP/mdb.pid" --port="$PORT" --bind-address=127.0.0.1 \
   --innodb-use-native-aio=0 --innodb-buffer-pool-size=64M --skip-log-bin >"$TMP/mdb.log" 2>&1 & PID=$!
 # --innodb-use-native-aio=0 : dans les conteneurs (Codespaces, Docker), l'AIO natif (io_uring) fait souvent planter MariaDB (Segmentation fault).
 PRET=0

@@ -5,6 +5,19 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.83 — Consolidation : 3D, traductions, serveur
+
+- Bilan complet avant d’ajouter des nouveautés : détails dans docs/CONSOLIDATION-v14.83.md.
+- 3D : 7 pages passées sur ordinateur et sur téléphone simulé, 12 onglets de l’atlas et 11 modèles de l’atelier ouverts un par un, sans erreur.
+- Atelier : en relâchant le curseur de la vue éclatée, la vue se recadre pour montrer toutes les pièces (sauf si l’élève a bougé la vue).
+- Galerie sur téléphone : fiche plus courte, pliable en touchant son titre (elle cachait le modèle et passait sous le zoom).
+- Univers : les noms des lunes n’apparaissent que si elles se détachent de leur planète (plus de noms empilés sur Saturne ou Jupiter).
+- Atlas sur téléphone : la rangée d’onglets s’estompe à droite pour montrer qu’elle défile.
+- Téléphone, pages 3D (atlas, atelier, galerie, Univers) : bloc de zoom compact (+, −, et ✥ pour afficher les flèches de déplacement), sans le grand curseur qui couvrait les panneaux ; panneaux limités en hauteur et placés pour ne plus se superposer ; fiche de l’Univers pliable en touchant son titre.
+- Traductions : environ 120 noms de chapitres et de domaines qui restaient en français en anglais, espagnol et allemand (js/mat-noms-en-es-de.js).
+- Serveur : le test du serveur PHP tourne de bout en bout avec MariaDB (138 réussis) ; le script de test ne dépend plus de /run/mysqld.
+- Test v14.83.
+
 ## Version 14.82 — Histoire, découvertes et avenir : informatique, architecte, enseignant, banque
 
 - 8 nouveaux chapitres de 20 questions (160 questions), chacun avec sa fiche de cours, dans les domaines « Histoire et grandes découvertes » et « Nouveautés et avenir ».

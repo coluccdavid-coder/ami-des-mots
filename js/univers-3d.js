@@ -325,11 +325,14 @@ addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.pre
   zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false });
 
 // ---------- animation ----------
+const VL1 = new THREE.Vector3(), VL2 = new THREE.Vector3();
 let jours = 0; const debut = new Date(); const horloge = new THREE.Clock();
 function placer(){ planetes.forEach(pl => { const a = pl.phase + jours * 2 * Math.PI / pl.p.rev, d = distance(pl.p.d); pl.pivot.position.set(Math.cos(a) * d, 0, -Math.sin(a) * d);
     pl.m.rotation.y = jours * 24 / pl.p.rot * 2 * Math.PI; if(pl.m.userData.nuages) pl.m.userData.nuages.rotation.y = jours * 0.3; });
   orbites.children.forEach(o => o.scale.setScalar(distance(o.userData.a)));
   lunes.forEach(x => x.piv.rotation.y = jours * 2 * Math.PI / x.l.rev);
+  // v14.83 : le nom d’une lune n’apparaît que si elle se détache assez de sa planète à l’écran (plus d’« Encelade » et de « Titan » empilés sur « Saturne »)
+  lunes.forEach(x => { x.mm.getWorldPosition(VL1); x.piv.parent.getWorldPosition(VL2); x.lb.visible = suivi === x.mm || VL1.distanceTo(VL2) / Math.max(cam.position.distanceTo(VL1), 1e-6) > 0.05; });
   placerCeintures(); placerComete(debut.getTime() + jours * 864e5); }
 // v14.46 : qualité adaptative — si l’appareil peine, la définition de rendu baisse d’un cran, puis remonte quand tout redevient fluide
 const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
@@ -355,3 +358,6 @@ if(TW_HD > TW){ const libre = f => (window.requestIdleCallback ? requestIdleCall
       if(!m.userData.carte){ m.material.map = t; if(m.material.bumpMap === ancien) m.material.bumpMap = t; m.material.needsUpdate = true; if(ancien) ancien.dispose(); } else t.dispose(); }
     libre(suivante); };
   setTimeout(() => libre(suivante), 4000); }
+// v14.83 : sur téléphone, la fiche se plie en touchant son titre (elle couvrait le haut de l’écran et passait sous le zoom).
+{ const i = document.getElementById('info'), c = document.getElementById('info-corps'); if(i && c){ c.addEventListener('click', e => { if(innerWidth <= 700 && e.target.closest('b.nom')) i.classList.toggle('plie'); });
+  new MutationObserver(() => i.classList.remove('plie')).observe(c, { childList:true }); } }

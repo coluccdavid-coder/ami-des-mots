@@ -9,7 +9,19 @@ const CSS = `
 .dpad button{width:30px!important;height:30px!important;font-size:15px!important;border-radius:8px!important;touch-action:none;user-select:none;-webkit-user-select:none}
 .dpad .vide{visibility:hidden}
 .dpad-t{font-size:11px;opacity:.8;letter-spacing:.04em;margin-top:6px}
-@media (max-width:700px){.dpad{grid-template-columns:repeat(3,26px);grid-template-rows:repeat(3,26px);gap:2px}.dpad button{width:26px!important;height:26px!important;font-size:13px!important}.dpad-t{display:none}}`;
+@media (max-width:700px){.dpad{grid-template-columns:repeat(3,26px);grid-template-rows:repeat(3,26px);gap:2px}.dpad button{width:26px!important;height:26px!important;font-size:13px!important}.dpad-t{display:none}}
+.dpad-bascule{display:none}
+/* v14.83 : sur téléphone, le bloc de zoom devient compact (+, −, ✥) : plus de grand curseur vertical ni de croix posés sur les panneaux.
+   Le zoom à deux doigts reste possible ; ✥ ouvre la croix de déplacement quand on en a besoin. */
+@media (max-width:700px){
+  #zoom{padding:4px!important;gap:4px!important;border-radius:12px!important;background:rgba(20,26,46,.78)!important}
+  #zoom .zr,#zoom-pct,#zoom .zt,#zoom .dpad-t{display:none!important}
+  #zoom button{width:38px!important;height:38px!important;font-size:20px!important}
+  #zoom .dpad{display:none;margin-top:2px}
+  #zoom.dpad-ouvert .dpad{display:grid}
+  #zoom.dpad-ouvert .dpad button{width:30px!important;height:30px!important;font-size:14px!important}
+  #zoom .dpad-bascule{display:block}
+}`;
 
 export function deplacement3D({ cam, ctl, ancre, onDeplace, onRecentrer }){   // onDeplace(vecteur) / onRecentrer() : pour les vues qui suivent un objet (univers)
   if(!cam || !ctl || !ancre) return null;
@@ -26,6 +38,10 @@ export function deplacement3D({ cam, ctl, ancre, onDeplace, onRecentrer }){   //
     pad.appendChild(b);
   }
   ancre.appendChild(t); ancre.appendChild(pad);
+  // v14.83 : bouton ✥ (téléphone seulement, masqué par le CSS sur ordinateur) qui montre ou cache la croix de déplacement
+  const bas = document.createElement('button'); bas.type = 'button'; bas.className = 'dpad-bascule'; bas.textContent = '✥'; bas.title = 'Déplacer la vue'; bas.setAttribute('aria-label', 'Afficher ou masquer les flèches de déplacement'); bas.setAttribute('aria-expanded', 'false');
+  bas.addEventListener('click', () => { const o = ancre.classList.toggle('dpad-ouvert'); bas.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  ancre.appendChild(bas);
 
   const droite = new THREE.Vector3(), haut = new THREE.Vector3(), dep = new THREE.Vector3();
   let dir = null, origine = null, dernier = null, boucle = 0, tPrec = 0;
