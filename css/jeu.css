@@ -2412,3 +2412,10 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 }
 /* v14.84 : texte lu par les lecteurs d’écran mais invisible à l’écran (titre de niveau 1 de chaque écran) */
 .lecteur-seul{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+/* v15.03 : histoire-géo — choisir histoire, géographie ou EMC ; réviser une notion précise */
+.choix-discipline{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
+.choix-discipline > span{ font-weight:600; margin-right:.3em; }
+.choix-discipline .petit-bouton.actif{ outline:2px solid var(--lune, #FFC93C); }
+.recherche-notion{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
+.recherche-notion label{ flex:1 1 100%; font-weight:600; }
+.recherche-notion input{ flex:1 1 12em; min-width:0; padding:.45em .6em; border-radius:.6em; border:1px solid rgba(127,127,127,.5); font:inherit; color:inherit; background:rgba(255,255,255,.08); }

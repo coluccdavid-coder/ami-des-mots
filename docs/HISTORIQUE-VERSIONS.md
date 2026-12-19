@@ -5,6 +5,21 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.03 — choisir sur quoi travailler et réviser une notion précise, dans toutes les matières
+
+- **Sur quoi veux-tu travailler ?** En haut de chaque matière, une rangée de boutons permet de choisir une partie du programme. La liste des chapitres et l’entraînement mélangé suivent ce choix, mémorisé pour chaque matière.
+  - Histoire-géographie : *Tout · 📜 Histoire · 🌍 Géographie · ⚖️ EMC*, du CE2 à la terminale.
+  - Autres matières : les domaines du programme (physique / chimie, grammaire / orthographe / conjugaison / lexique, grands thèmes de SVT, domaines de technologie, de SES…). Les rubriques qui couvrent toute l’année (par thème, repères, cours de l’année, compléments) restent sous « Tout ».
+  - Maths (coin de Prof Pi) : les domaines du niveau (nombres et calculs, géométrie, grandeurs et mesures…).
+- **Réviser une notion précise.** Un champ « 🔎 Réviser une notion précise » (ex. : *pyramides*, *volcans*, *fractions*) retrouve les chapitres, et dans les matières les questions qui en parlent, d’abord dans la classe choisie, sinon dans les autres. Un bouton « 🎯 M’entraîner sur cette notion » lance une série ciblée. La recherche ignore les accents, les majuscules et les pluriels simples.
+- **Nouveau chapitre 6e : « L’Égypte des pharaons et les pyramides »** (20 questions et une fiche) : Gizeh, rôle des pyramides, momification, Nil, scribes et hiéroglyphes, Vallée des Rois, Champollion.
+- **3D : retour à des modèles propres, comme au début.**
+  - *Rotors et hélices sur leur vrai moyeu.* Les modèles compressés placent l’origine de chaque pièce au centre de sa boîte englobante, qui n’est pas le moyeu pour un rotor à 3, 4 ou 5 pales : les rotors tournaient « en orbite » (rotors coaxiaux et en tandem décalés, pales de travers). L’hélice du biplan tournait à la verticale, car son axe était deviné d’après sa forme. Désormais chaque rotor tourne sur un pivot placé sur son moyeu (barycentre des pales), autour de l’arbre donné par son nom : rotor principal vertical, rotor de queue latéral, hélice et soufflante dans l’axe de l’appareil. Même code pour la galerie et l’atelier (`js/rotors-3d.js`). Contrôle sur les 18 modèles : le moyeu ne bouge plus pendant un tour ; avant, il était décalé jusqu’à 1,6 unité (coaxial) et 2,1 unités (tandem).
+  - *Vue éclatée = maquette pédagogique.* Les modèles réalistes sont d’un seul bloc (cellule, verrière et capots fondus) : les découper donnait une aile seule, un rotor de queue qui flotte, des morceaux épars. Dès que le curseur dépasse 0 %, l’atelier montre la maquette pièce par pièce, qui s’ouvre proprement ; à 0 %, le modèle réaliste revient, entier. Un bouton « 📷 Revenir au modèle réaliste » remet le curseur à 0 %.
+  - *Lanceur éclaté en ordre* : étages alignés, charge utile qui monte avec la coiffe ouverte en deux à sa hauteur, propulseurs moins écartés, moteur juste sous l’étage principal.
+- Correction : le bouton « 🔁 Entraînement mélangé » du coin maths est de nouveau traduit (en, es, de, it, pt).
+- Test v15.03.
+
 ## Version 15.02 — palier 30 : SVT et physique de CE2, CM1 et CM2
 
 Les sciences de l’école primaire atteignent 30 chapitres par niveau, chacun avec 20 questions et une fiche de cours adaptée à l’âge :
