@@ -856,16 +856,18 @@ const MODELES_REELS_ATELIER = {
       if(c.z < -11 && ax < 1 && c.y > 5.6) return 'derive';
       if(c.z < -11 && ax > 2.3) return 'htp_' + g;
       if(ax > 2.3) return 'aile_' + g;
+      // v14.95 : le fuselage s’ouvre aussi, en tronçons comme sur la maquette (nez et poste, avant, central, arrière, cône de queue)
+      if(c.z > 13) return 'nez'; if(c.z > 6) return 'fus_av'; if(c.z < -11) return 'cone'; if(c.z < -3) return 'fus_ar';
       return null; },
     regionsEcl:{ aile_g:['aile', [7, 0.4, 0]], aile_d:['aile', [-7, 0.4, 0]], nacelle_g:['nacelle', [7, -3.2, 1.5]], nacelle_d:['nacelle', [-7, -3.2, 1.5]],
-      htp_g:['htp', [5, 0.3, -3]], htp_d:['htp', [-5, 0.3, -3]], derive:['derive', [0, 5, -2.5]], Fan_L:[null, [7, -3.2, 4.5]], Fan_R:[null, [-7, -3.2, 4.5]] },
+      htp_g:['htp', [5, 0.3, -3]], htp_d:['htp', [-5, 0.3, -3]], derive:['derive', [0, 5, -2.5]], nez:['poste', [0, 0.6, 7]], fus_av:['fus_av', [0, 0.4, 3.5]], fus_ar:['fus_ar', [0, 0.5, -3.5]], cone:['cone', [0, 0.8, -7]], Fan_L:[null, [7, -3.2, 4.5]], Fan_R:[null, [-7, -3.2, 4.5]] },
     texte:'Modèle 3D détaillé d’un avion de ligne biréacteur : fuselage, ailes, empennage, deux réacteurs et trains d’atterrissage.',
     credits:'Airliner par vinish.dev — CC BY 4.0.' },
   helico: { fichier:'assets/vinish/utility-helicopter.glb', taille:15,
     pieces:{ Utility_Helicopter:'cellule', Main_Rotor:'pales', Tail_Rotor:'fenestron' },
     texte:'Modèle 3D détaillé d’un hélicoptère de transport : cellule, rotor principal et rotor de queue, qui tournent comme sur le vrai appareil.',
     credits:'Utility Helicopter par vinish.dev — CC BY 4.0.' },
-  lanceur: { fichier:'assets/nasa/saturn-v.glb', taille:36, orientation:0,
+  lanceur: { fichier:'assets/nasa/saturn-v.glb', taille:36, orientation:0, maquetteParDefaut:true,   // v14.95 : la maquette (Ariane 6, ses pièces et ses fiches) reste affichée par défaut ; la Saturn V est un choix
     // v14.91 : le corps de la Saturn V est un seul cylindre dans le fichier ; on le découpe par hauteur (repère d’origine, 0 à 12,8) en étages,
     // repérés sur les anneaux du modèle : S-IC jusqu’à 4,6, S-II jusqu’à 7,6, S-IVB et case à équipements jusqu’à 9,9, adaptateur jusqu’à 11, puis vaisseau Apollo.
     regionsSeules:true, regionsBas:true,
@@ -885,8 +887,10 @@ const MODELES_REELS_ATELIER = {
 };
 // v14.78 : le modèle réaliste s’affiche par défaut ; le bouton « Maquette pédagogique » rend la maquette complète (toutes les pièces, fiches et animations). Le choix est mémorisé.
 let reelAtelier = (() => { try{ return localStorage.getItem('atelier3d-reel') !== '0'; }catch(e){ return true; } })();
+// v14.95 : pour un modèle marqué « maquetteParDefaut », le réaliste n’apparaît que si on l’a choisi pour ce modèle (choix mémorisé à part)
+function reelPour(k){ const c = MODELES_REELS_ATELIER[k]; if(!c || !c.maquetteParDefaut) return reelAtelier; try{ return localStorage.getItem('atelier3d-reel-' + k) === '1'; }catch(e){ return false; } }
 function majBoutonReel(k){ const b = $('bloc-reel'); if(!b) return; b.style.display = MODELES_REELS_ATELIER[k] ? '' : 'none';
-  $('reel').textContent = reelAtelier ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
+  $('reel').textContent = reelPour(k) ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
 // v14.84 : pendant le chargement du modèle réaliste, la maquette simplifiée n’apparaît plus une seconde avant d’être remplacée
 // (l’image « changeait » au clic sur l’avion, l’hélicoptère ou le rover) : un petit message la remplace, et elle revient si le chargement échoue.
 function messageChargement(oui){ let d = document.getElementById('charge-modele');
@@ -1050,7 +1054,10 @@ function chargerModeleReelAtelier(k, M){
     // tournait autour de l’axe de l’appareil et montait et descendait. Un disque translucide évoque les pales lancées, qu’on ne distingue plus.
     M.tournants = []; M.disques = [];
     modeleGLB.traverse(o => {
-      if(/Main_Rotor|Tail_Rotor|Fan_L|Fan_R|Propeller|Upper_Rotor|Lower_Rotor/.test(o.name)){
+      // v14.95 : les sous-nœuds Main_Rotor_1, _2, _3 (moyeu, pales) portaient aussi le nom : ils tournaient en plus du rotor, chacun sur son propre axe,
+      // d’où des pales « dans tous les sens » et un deuxième disque. Seul le nœud le plus haut d’un rotor est animé.
+      const RX = /Main_Rotor|Tail_Rotor|Fan_L|Fan_R|Propeller|Upper_Rotor|Lower_Rotor/; let dejaPris = false; for(let p = o.parent; p; p = p.parent) if(RX.test(p.name || '')) dejaPris = true;
+      if(!dejaPris && RX.test(o.name)){
         o.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(o.matrixWorld).invert(), b = new THREE.Box3(), bb = new THREE.Box3();
         o.traverse(x => { if(x.isMesh){ if(!x.geometry.boundingBox) x.geometry.computeBoundingBox(); bb.copy(x.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, x.matrixWorld)); b.union(bb); } });
         const t = b.getSize(new THREE.Vector3()), axes = ['x', 'y', 'z'], vals = [t.x, t.y, t.z], axe = axes[vals.indexOf(Math.min(...vals))];
@@ -1062,6 +1069,12 @@ function chargerModeleReelAtelier(k, M){
           disque.raycast = () => {}; disque.castShadow = false; disque.userData = { disque:true }; o.add(disque); M.disques.push(disque); }
       }
     });
+    // v14.95 : en vue éclatée, un morceau de rotor (pales, moyeu) s’écartait dans le repère du rotor qui tourne : il décrivait des cercles autour du mât
+    // (pales « dans tous les sens », disque dédoublé). Le rotor s’écarte désormais d’un seul bloc, sans que ses morceaux bougent dans son repère.
+    for(const t of M.tournants){ const o = t.o; let dedans = false; for(let p = o; p; p = p.parent) if(M.eclat.includes(p)) dedans = true; if(dedans) continue;
+      let dir = null, taille = -1; M.eclat = M.eclat.filter(x => { let sous = false; for(let p = x.parent; p; p = p.parent) if(p === o) sous = true; if(!sous) return true;
+        const z = new THREE.Box3().setFromObject(x).getSize(new THREE.Vector3()).length(); if(z > taille){ taille = z; dir = x.userData.eclDir.clone(); } x.position.copy(x.userData.eclBase); return false; });
+      if(dir){ o.userData.eclBase = o.position.clone(); o.userData.eclDir = dir.multiply(o.scale).applyQuaternion(o.quaternion); M.eclat.push(o); } }
     M.groupe = groupe;
     M.dist = Math.max(cfg.taille * 1.8, 24);
     M.ombre = cfg.taille * 0.45;
@@ -1109,7 +1122,7 @@ function charger(k){ messageChargement(false); if(modele){ scene.remove(modele.g
   const M = D.modeles[k]; $('intro').textContent = M.intro; $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
   $('pieces').innerHTML = ''; for(const id in M.pieces){ if(!modele.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = M.pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
   $('bloc-flux').style.display = modele.fluxPts ? '' : 'none'; if(modele.fluxPts) modele.fluxPts.visible = flux;
-  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelAtelier) chargerModeleReelAtelier(k, modele); }
+  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelPour(k)) chargerModeleReelAtelier(k, modele); }
 // v14.58 : cadrage calculé sur le modèle réellement affiché (les modèles NASA arrivent après la version simplifiée) — centré dans la zone visible, en entier
 let dernierCadre = null, vueImposee = false;
 function cadrer(){ if(!modele || vueImposee) return; modele.groupe.updateMatrixWorld(true);
@@ -1178,7 +1191,10 @@ rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, cam);
   const h = ray.intersectObjects(modele.groupe.children, true).find(i => i.object.isMesh && !i.object.userData.flamme && trouverPiece(i.object));
   if(h) choisir(trouverPiece(h.object)); });
-$('reel') && $('reel').addEventListener('click', () => { reelAtelier = !reelAtelier; try{ localStorage.setItem('atelier3d-reel', reelAtelier ? '1' : '0'); }catch(e){} vueImposee = false; charger(cle); });   // v14.78
+$('reel') && $('reel').addEventListener('click', () => { const c = MODELES_REELS_ATELIER[cle];
+  if(c && c.maquetteParDefaut){ try{ localStorage.setItem('atelier3d-reel-' + cle, reelPour(cle) ? '0' : '1'); }catch(e){} }
+  else { reelAtelier = !reelAtelier; try{ localStorage.setItem('atelier3d-reel', reelAtelier ? '1' : '0'); }catch(e){} }
+  vueImposee = false; charger(cle); });   // v14.78
 $('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vueImposee = false; charger(b.dataset.m); } });
 $('eclate').addEventListener('input', e => { eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %'; });
 // v14.83 : en relâchant le curseur, la vue se recadre pour montrer toutes les pièces écartées (sauf si l’élève a déjà déplacé la vue)

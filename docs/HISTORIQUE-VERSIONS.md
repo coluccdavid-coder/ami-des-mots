@@ -5,6 +5,40 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.96 — palier 20 chapitres : français lycée, histoire-géographie, anglais, SVT et physique-chimie de la CE2 à la Tle
+
+- **Français 2nde** : 7 nouveaux chapitres : humanisme et Renaissance, romantisme, réalisme et naturalisme, registres littéraires, initiation au commentaire, presse et esprit critique, interrogation et négation.
+- **Français 1re** : 6 nouveaux chapitres : versification, explication linéaire, analyse du récit, entretien de l’oral du bac, dissertation, grands mouvements littéraires. (Pas de français en Tle générale : la philosophie le remplace.)
+- **Histoire-géographie** : 6e (+4 : premiers États et écritures, cités grecques et démocratie athénienne, Rome, débuts du christianisme), 5e (+5 : société féodale, Église au Moyen Âge, villes et commerce, grandes découvertes, eau et énergie), 4e (+4 : Lumières, Révolution française, révolution industrielle, mobilités humaines), 1re (+1 : espaces ruraux), Tle (+2 : mers et océans, rapports de puissance depuis 1990).
+- **Anglais** : CE2 (+8 : fruits et légumes, jouets, l’heure, fêtes, émotions, prépositions de lieu, alphabet, « je sais faire »), 5e (+7), 4e (+9), 3e (+6), 2nde (+4), 1re (+1 : art et pouvoir).
+- **SVT** : 6e (+10), 5e (+5), 4e (+1 : météorologie et climat), 2nde (+6 : biodiversité, sélection et dérive, organites, enzymes, agrosystèmes, microbiote), 1re (+13 : réplication, mitose, mutations, expression génétique, génotype et phénotype, structure du globe, tectonique, écosystèmes, services écosystémiques, immunité innée et adaptative, vaccination, cancers), Tle (+14 : méiose, fécondation, autres mécanismes de diversification, lignée humaine, domestication, paléoclimats, climat futur, datation, continents, réflexe myotatique, cerveau et mouvement, glycémie, stress, vie fixée des plantes).
+- **Physique-chimie** : 6e (+7 : mesurer, aimants, flotter ou couler, l’eau dans la nature, signaux, chaleur et isolants, machines simples), 5e (+10), 4e (+8), 3e (+6), 2nde (+5), 1re (+13 : quantité de matière, absorbance, oxydoréduction, titrages, Lewis, polarité, chimie organique, combustions, champs, statique des fluides, énergie mécanique, ondes mécaniques, lentilles et photon).
+- 162 chapitres de 20 questions (3240 questions), chacun avec une fiche de leçon complète et un nom traduit dans les 5 autres langues. Aucun énoncé ne reprend une question déjà présente dans l’appli ; les questions trop proches d’une question existante ont été reformulées en situations concrètes.
+- Le test v6.68 (histoire-géographie du lycée traduite) ne contrôle plus les chapitres en français seul : le test v14.96 les vérifie. Le décompte des fiches de SVT, physique-chimie et technologie (test v10.20) passe à 361. Le test v6.64 (SVT du lycée traduite) ne contrôle plus, lui non plus, les chapitres en français seul.
+- Histoire-géographie : les questions des nouveaux chapitres qui citaient une « guerre » (Révolution, migrations, marines, fin de l’affrontement Est-Ouest) sont reformulées, car le test v6.19 range toute question de guerre dans le chapitre « Par thème » de sa guerre.
+- Les tests v7.5, v7.1 et v6.99 (histoire-géographie traduite en italien et en portugais) ne contrôlent plus les chapitres en français seul. Une question de SVT 5e qui citait le pH (notion de 3e) est reformulée, car le test v6.29 l’interdit en 6e et en 5e.
+- Test v14.96.
+
+## Version 14.95 — palier 20 chapitres : français 6e à 3e, anglais 6e, enseignement scientifique 1re, physique-chimie Tle
+
+- **Français 6e** : 6 nouveaux chapitres (de 14 à 20) : schéma narratif et narrateur, conte merveilleux, ponctuation et dialogue, formation des mots, accords dans le groupe nominal, poésie.
+- **Français 5e** : 6 nouveaux chapitres (de 14 à 20) : héros de chevalerie, voyage et aventure, comédie de Molière, univers imaginaires, l’être humain face à la nature, phrase complexe.
+- **Français 4e** : 5 nouveaux chapitres (de 15 à 20) : nouvelle réaliste, récit fantastique, tragédie et conflits de valeurs, lettre et genre épistolaire, argumenter.
+- **Français 3e** : 4 nouveaux chapitres (de 16 à 20) : se raconter, visions poétiques du monde, satire et ironie, réussir le brevet de français.
+- **Anglais 6e** : 11 nouveaux chapitres (de 9 à 20) : famille, couleurs et vêtements, animaux, goûts, école, sports et loisirs, questions en Wh-, routine et fréquence, ville et directions, météo et saisons, corps et santé.
+- **Enseignement scientifique 1re** : 4 nouveaux chapitres (de 16 à 20) : cristaux, spectre solaire et loi de Wien, instruments de musique, projet expérimental et numérique.
+- **Physique-chimie spécialité Tle** : 2 nouveaux chapitres (de 18 à 20) : particules chargées dans un champ électrique, lunette astronomique.
+- **Physique-chimie Tle** : 11 nouveaux chapitres (de 9 à 20), appliqués au quotidien : produits ménagers et pH, mécanique du sport, satellites et GPS, énergie de la maison, médicaments, télécommunications, radioactivité et santé, condensateurs et capteurs, cuisine et cinétique, acoustique, énergie et environnement.
+- Chaque chapitre compte 20 questions, avec une explication d’au moins 80 caractères. Aucune question ne reprend un énoncé déjà présent dans l’appli. Chaque chapitre a une fiche de leçon complète et un nom traduit en 6 langues.
+- **Atelier 3D, hélicoptère** : les morceaux du rotor (pales, moyeu) étaient animés en plus du rotor et s’écartaient dans son repère tournant en vue éclatée : ils tournaient « dans tous les sens » avec un disque dédoublé. Un seul nœud tourne par rotor, et le rotor s’écarte d’un bloc.
+- **Atelier 3D, avion de ligne** : en vue éclatée, le fuselage s’ouvre de nouveau en tronçons (nez et poste, avant, arrière, cône de queue), en plus des ailes, nacelles et empennages.
+- **Atelier 3D, lanceur** : la maquette pédagogique (Ariane 6, avec ses pièces et ses fiches) redevient l’affichage par défaut. La Saturn V reste disponible avec le bouton « Modèle réaliste » et dans la Galerie 3D.
+- Le français de Tle n’est pas créé : en Tle générale, la philosophie remplace le français.
+- Les nouveaux domaines (« Écrire et argumenter », « Méthode du brevet », « Projet expérimental et numérique », 5 domaines de physique-chimie Tle) ont leur nom dans les 5 autres langues.
+- Le test v6.67 (physique-chimie du lycée traduite en anglais, espagnol et allemand) ne contrôle plus les chapitres en français seul : le test v14.95 les vérifie.
+- Le test v10.75 compte désormais 640 questions en physique-chimie de spécialité (+ 40 questions en français seul), et les tests v14.58 et v14.78 acceptent le choix réel ou maquette mémorisé par modèle. Le test v11.1 compte 20 chapitres d’enseignement scientifique en 1re (1400 questions) et accepte le domaine « Projet expérimental et numérique » ; les 48 vannes trop courtes (« Non. … ») du nouveau lot d’enseignement scientifique sont allongées.
+- Test v14.95. Le décompte des fiches de SVT, physique-chimie et technologie passe à 263.
+
 ## Version 14.94 — palier 20 chapitres : SVT et physique-chimie en CM2
 
 - **SVT CM2** : 11 nouveaux chapitres (de 9 à 20). Ils couvrent le cerveau, les nerfs et les réflexes, la puberté, de la fleur au fruit, les nutriments, le sport et la santé, la prévention, classer le vivant, le climat qui change, les risques naturels, nourrir les humains et les cellules.
