@@ -275,7 +275,7 @@
     tournoi:['tournoi', 'tournoi-go', 'tournoi-go-memes', 'potes', 'potes-go', 'potes-joue', 'potes-revanche', 'potes-trash'], 'defi-pote':['defi-pote', 'defi-pote-go'],
     salon:['salon', 'salon-creer', 'salon-rejoindre', 'salon-public', 'salon-entrer-public'],
     trompe:['trompe'], oreilles:['oreilles'], vraifaux:['vraifaux'], avent:['avent'], betisier:['betisier'], maison:['maison'],
-    maths:['maths', 'maths-chap', 'maths-melange', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'officiel', 'ma-classe', 'matieres-tout', 'atlas-3d'],
+    maths:['maths', 'maths-chap', 'maths-melange', 'maths-dom', 'maths-chercher', 'maths-notion', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'matiere-disc', 'matiere-chercher', 'matiere-notion', 'officiel', 'ma-classe', 'matieres-tout', 'atlas-3d'],
     // v12.0 : examens blancs, annales et concours blancs ; niveaux experts (au-delà du bac, entrée par « matiere » : voir EXPERTS).
     examens:['maths-examen', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'examen-reel', 'examen-rendre', 'examen-sujet'], experts:[],
     village3d:['accueil-3d'], motscity:[]
@@ -4016,7 +4016,8 @@
     const niveau = M && M.NIVEAUX.includes(o.niveau) ? o.niveau : '6e', ton = TONS_PROF.some(x => x[0] === o.ton) ? o.ton : 'taquin';
     const chap = {}; if(o.chap && typeof o.chap === 'object') for(const [k, v] of Object.entries(o.chap)) if(/^[0-9A-Za-z-]{1,40}$/.test(k) && v && typeof v === 'object') chap[k] = { ok:Math.min(1e5, Math.max(0, Math.floor(+v.ok) || 0)), n:Math.min(1e5, Math.max(0, Math.floor(+v.n) || 0)) };
     const examens = {}; if(o.examens && typeof o.examens === 'object') for(const [k, v] of Object.entries(o.examens)) if(/^(6e|5e|4e|3e|2nde|1re|Tle)$/.test(k) && Number.isFinite(+v)) examens[k] = Math.min(20, Math.max(0, +v));
-    j.maths = { niveau, ton, chap, examens }; return j.maths;
+    const dom = typeof o.dom === 'string' && o.dom.length <= 120 ? o.dom : '';   // v15.03 : domaine choisi (nombres, géométrie…)
+    j.maths = { niveau, ton, chap, examens, dom }; return j.maths;
   }
   let carteMathsDemandee = false, annalesMaths = {};
   function chargerCarteMaths(){
@@ -4030,17 +4031,22 @@
     qz = null; const M = window.MATHS; if(!M) return accueil(); chargerCarteMaths();
     const e = etatMaths(), niv = M.carte.niveaux[e.niveau], doms = [];
     for(const c of niv.chapitres){ let d = doms.find(x => x.d === c[1]); if(!d) doms.push(d = { d:c[1], l:[] }); d.l.push(c); }
+    // v15.03 : « Sur quoi veux-tu travailler ? » — un domaine (nombres, géométrie…) ; la liste et le mélange suivent ce choix.
+    const dsel = doms.length >= 2 && doms.some(x => x.d === e.dom) ? e.dom : '', domsVus = dsel ? doms.filter(x => x.d === dsel) : doms;
     const etoiles = id => { const s = e.chap[id]; if(!s || !s.n) return ''; const p = s.ok / s.n; return s.n >= 10 && p >= .9 ? '⭐⭐⭐' : p >= .7 ? '⭐⭐' : '⭐'; };
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'matieres' : 'accueil') + '<main class="coin-anglais coin-maths"><div class="prof-entete"><div class="ami-moyen">' + profPi('fier') + TXT('</div><div><h2>🔢 Le coin maths de Prof Pi</h2>') +
       TXT('<p class="pieges-intro">Trompe-toi : je vanne. Réussis : je m’incline. Programme ') + esc(M.carte.annee) + '.</p></div></div>' +
       '<div class="onglets-niveaux" role="tablist">' + M.NIVEAUX.map(n => '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + '" data-a="maths-niveau" data-v="' + n + '">' + n + '</button>').join('') + '</div>' +
       '<p class="petit">📚 ' + esc(M.tr.niveau(e.niveau)) + ' — ' + esc(M.tr.niveau(e.niveau, 'note') || '') + '</p>' +
       TXT('<p class="ton-prof">Ton de Prof Pi : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === e.ton ? ' actif' : '') + '" data-a="maths-ton" data-v="' + k + '" aria-pressed="' + (k === e.ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
-      TXT('<div class="actions serrees"><button class="moyen plein" data-a="maths-melange">🔁 Entraînement mélangé</button>') +
+      (doms.length >= 2 ? '<div class="choix-discipline" role="group" aria-label="' + esc(TXT('Sur quoi veux-tu travailler ?')) + '"><span>' + esc(TXT('Sur quoi veux-tu travailler ?')) + '</span> ' +
+        [['', TXT('Tout'), 0]].concat(doms.map(x => [x.d, M.tr.domaine(x.d), x.l.length])).map(([k, l, n]) => '<button class="petit-bouton' + (k === dsel ? ' actif' : '') + '" data-a="maths-dom" data-v="' + esc(k) + '" aria-pressed="' + (k === dsel) + '">' + esc(l) + (n ? ' (' + n + ')' : '') + '</button>').join(' ') + '</div>' : '') +
+      '<p class="recherche-notion"><label for="maths-recherche">' + esc(TXT('🔎 Réviser une notion précise (fractions, Pythagore, pourcentages…)')) + '</label> <input id="maths-recherche" maxlength="60" autocomplete="off" placeholder="' + esc(TXT('ex. : fractions')) + '"> <button class="moyen" data-a="maths-chercher">' + esc(TXT('Chercher')) + '</button></p>' +
+      '<div class="actions serrees"><button class="moyen plein" data-a="maths-melange">' + esc(TXT('🔁 Entraînement mélangé')) + (dsel ? ' · ' + esc(M.tr.domaine(dsel)) : '') + '</button>' +
         (niv.examen && M.EXAMENS[niv.examen] ? '<button class="moyen" data-a="maths-examen">📝 ' + esc(M.tr.examen(niv.examen)) + (e.examens[e.niveau] != null ? ' (' + window.MATHS.nb(e.examens[e.niveau], 1) + '/20)' : '') + '</button>' : '') +
         TXT('<button class="moyen" data-a="maths-defi">🔗 Défier un pote</button></div>') + pourCM(cartesModules('maths'), etatMaths().niveau).replace(/<\/div>\s*<div class="cartes-anglais">/g, '') +   // v10.48 : les cartes du coin maths côte à côte, dans une seule grille (comme les matières)
       // v5.75 : les chapitres rangés par domaine, en blocs côte à côte (plus de longue colonne à moitié vide).
-      '<div class="domaines">' + doms.map(d => '<section class="domaine"><h3>' + esc(M.tr.domaine(d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' + d.l.map(c => M.disponible(c[0])
+      '<div class="domaines">' + domsVus.map(d => '<section class="domaine"><h3>' + esc(M.tr.domaine(d.d)) + ' <small>' + d.l.length + '</small></h3><div class="liste-chap">' + d.l.map(c => M.disponible(c[0])
         ? '<div class="chap-ligne"><button class="chap" data-a="maths-chap" data-v="' + esc(c[0]) + '"><span>' + esc(M.tr.chap(c)) + '</span><em>' + (etoiles(c[0]) || '▶ ' + SERIE_N) + '</em></button><button class="chap-lecon" data-a="maths-cours" data-v="' + esc(c[0]) + '" title="' + esc(TXT('📚 Cours et exemples')) + '" aria-label="' + esc(TXT('📚 Cours et exemples')) + ' : ' + esc(M.tr.chap(c)) + '">📚</button></div>'
         : '<div class="chap bientot" aria-disabled="true"><span>' + esc(M.tr.chap(c)) + '</span><em>🛠️</em></div>').join('') + '</div></section>').join('') + '</div>' +
       (() => { const l = (Array.isArray(annalesMaths[e.niveau]) ? annalesMaths[e.niveau] : []).filter(x => x && /^https:\/\/(www\.)?(education\.gouv\.fr|eduscol\.education\.(gouv\.)?fr)\//.test(x.lien)).slice(0, 20);
@@ -4074,6 +4080,25 @@
       '<div class="actions"><button class="moyen plein" data-a="maths-chap" data-v="' + esc(id) + '">' + esc(TXT('💪 M’entraîner')) + '</button> <button class="moyen" data-a="maths">' + esc(TXT('↩️ Retour au coin maths')) + '</button></div></main>', 'maths-cours');
   }
   const BRAVO_PROF = () => [TXT('Bravo ! Prof Pi range sa vanne… pour l’instant. 😏'), TXT('Juste ! Prof Pi est vexé de ne rien trouver à redire.'), TXT('Exact ! Même ma calculatrice applaudit. 👏'), TXT('Parfait. Je note… et je surveille. 🦝')];
+  // v15.03 : « Réviser une notion précise » en maths — les chapitres dont le titre ou le domaine porte la notion (classe choisie d’abord).
+  let notionMaths = null;
+  function mathsNotion(texte){
+    const M = window.MATHS; if(!M) return accueil(); const e = etatMaths(); texte = String(texte || '').trim().slice(0, 60); if(!texte) return mathsAccueil();
+    const plat = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
+    const rac = w => w.length > 4 ? w.replace(/(aux|eaux|s|x)$/, '') : w, mots = plat(texte).split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !/^(les|des|une|pour|dans|avec|sur|aux)$/.test(w)).map(rac);
+    const ok = t => { const p = ' ' + plat(t).split(/[^a-z0-9]+/).map(rac).join(' ') + ' '; return mots.length && mots.every(w => p.includes(' ' + w)); };
+    const trouve = niv => (M.carte.niveaux[niv] || { chapitres:[] }).chapitres.filter(c => M.disponible(c[0]) && (ok(M.tr.chap(c)) || ok(c[2]) || ok(M.tr.domaine(c[1])) || ok(c[1])));
+    let liste = trouve(e.niveau).map(c => ({ c, niv:e.niveau })), partout = false;
+    if(!liste.length){ partout = true; for(const n of M.NIVEAUX) if(n !== e.niveau) liste = liste.concat(trouve(n).map(c => ({ c, niv:n }))); liste = liste.slice(0, 30); }
+    notionMaths = { texte, ids:liste.map(x => x.c[0]) };
+    poser(barre('maths') + '<main class="coin-anglais coin-maths"><h2>🔎 « ' + esc(texte) + ' »</h2>' +
+      (!liste.length ? '<p class="pieges-intro">' + esc(TXT('Prof Pi a fouillé tous les chapitres : rien sur cette notion. Essaie un autre mot (par exemple « fraction », « aire », « équation »).')) + '</p>'
+        : '<p>' + esc(partout ? TXT('Cette notion est surtout travaillée dans d’autres classes : voici tout ce qui en parle.') : TXT('Voici ce qui en parle dans ta classe.')) + '</p>' +
+          '<div class="actions serrees"><button class="moyen plein" data-a="maths-notion">' + esc(TXT('🎯 M’entraîner sur cette notion')) + '</button></div>' +
+          '<div class="domaines"><section class="domaine"><h3>' + esc(TXT('Les chapitres qui en parlent')) + ' <small>' + liste.length + '</small></h3><div class="liste-chap">' +
+          liste.map(x => partout ? '<div class="chap" aria-disabled="true"><span>' + esc(M.tr.chap(x.c)) + ' <small>(' + esc(x.niv) + ')</small></span></div>' : '<div class="chap-ligne"><button class="chap" data-a="maths-chap" data-v="' + esc(x.c[0]) + '"><span>' + esc(M.tr.chap(x.c)) + '</span><em>▶</em></button><button class="chap-lecon" data-a="maths-cours" data-v="' + esc(x.c[0]) + '" title="' + esc(TXT('📚 Cours et exemples')) + '" aria-label="' + esc(TXT('📚 Cours et exemples')) + '">📚</button></div>').join('') + '</div></section></div>') +
+      '<div class="actions serrees"><button class="moyen" data-a="maths">' + esc(TXT('↩️ Retour au coin maths')) + '</button></div></main>', 'maths');
+  }
   function mathsSerie(cible, n, titre, fin){
     const M = window.MATHS, e = etatMaths(), liste = M.serie(cible, n, Math.floor(Math.random() * 1e9), e.ton);
     if(!liste.length) return mathsAccueil();
@@ -4108,7 +4133,9 @@
     const derniere = window.MATIERES && MATIERES.trouver(o.derniere) ? o.derniere : '';
     // v6.33 : la classe de l'élève (une par profil) et « voir toutes les matières ».
     const classe = N.includes(o.classe) ? o.classe : '', tout = o.tout === true;
-    j.matieres = { niveau, chap, notes, derniere, classe, tout }; return j.matieres;
+    // v15.03 : choix de discipline par matière (histoire-géo : 'H', 'G' ou 'EMC').
+    const disc = {}; if(o.disc && typeof o.disc === 'object') for(const [k, v] of Object.entries(o.disc)) if(/^[0-9a-z-]{1,40}$/.test(k) && typeof v === 'string' && /^(H|G|EMC|d:.{1,120})$/.test(v)) disc[k] = v;
+    j.matieres = { niveau, chap, notes, derniere, classe, tout, disc }; return j.matieres;
   }
   const noteSur20 = z => Math.round(20 * z.bonnes / Math.max(1, z.liste.length) * 10) / 10;
   // v6.33 : « Ma classe » — l'écran Matières ne montre que les matières de la classe, et chacune s'ouvre à ce niveau.
@@ -4288,7 +4315,10 @@
     const vrais = M.niveauxDe(id), lycee = vrais.length && vrais.every(n => ['1re', 'Tle', 'Sup'].includes(n));
     if(lycee && !vrais.includes(e.niveau)) e.niveau = vrais.includes('Tle') ? 'Tle' : vrais[0];
     const niveaux = lycee ? vrais : M.NIVEAUX.filter(n => !/^C[ME]/.test(n) || vrais.includes(n)), chs = M.chapitres(id, e.niveau), ton = etatMaths().ton, doms = [];
-    for(const c of chs){ let d = doms.find(x => x.d === c.dom); if(!d) doms.push(d = { d:c.dom, l:[] }); d.l.push(c); }
+    // v15.03 : histoire-géo — choisir sur quoi travailler (📜 Histoire · 🌍 Géographie · ⚖️ EMC) ; la liste et le mélange suivent ce choix.
+    const ds = M.disciplines ? M.disciplines(id, e.niveau) : [], dsel = ds.length >= 2 && ds.some(x => x.d === (e.disc || {})[id]) ? e.disc[id] : '';
+    const chsVus = dsel ? chs.filter(c => M.discipline(m, c) === dsel) : chs;
+    for(const c of chsVus){ let d = doms.find(x => x.d === c.dom); if(!d) doms.push(d = { d:c.dom, l:[] }); d.l.push(c); }
     const etoiles = cid => { const s = e.chap[id + ':' + cid]; if(!s || !s.n) return ''; const p = s.ok / s.n; return s.n >= 10 && p >= .9 ? '⭐⭐⭐' : p >= .7 ? '⭐⭐' : '⭐'; };
     const ex = m.examens && m.examens[e.niveau];
     // v5.83 : la référence du programme officiel du niveau, avec le lien vers éduscol.
@@ -4300,7 +4330,10 @@
       '<div class="onglets-niveaux" role="tablist">' + niveaux.map(n => { const vide = !M.chapitres(id, n).length;
         return '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + (vide ? ' vide' : '') + '" data-a="matiere-niveau" data-v="' + id + '|' + n + '">' + n + '</button>'; }).join('') + '</div>' +
       TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
-      (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + TXT('">🔁 Entraînement mélangé</button>') +
+      (chs.length && ds.length >= 2 ? '<div class="choix-discipline" role="group" aria-label="' + esc(TXT('Sur quoi veux-tu travailler ?')) + '"><span>' + esc(TXT('Sur quoi veux-tu travailler ?')) + '</span> ' +
+        [['', TXT('Tout')]].concat(ds.map(x => [x.d, discNom(m, x.d, e.niveau) + ' (' + x.n + ')'])).map(([k, l]) => '<button class="petit-bouton' + (k === dsel ? ' actif' : '') + '" data-a="matiere-disc" data-v="' + id + '|' + esc(k) + '" aria-pressed="' + (k === dsel) + '">' + esc(l) + '</button>').join(' ') + '</div>' : '') +
+      (chs.length && M.chercher ? '<p class="recherche-notion"><label for="notion-recherche">' + esc(TXT('🔎 Réviser une notion précise (un contrôle sur les pyramides, les volcans…)')) + '</label> <input id="notion-recherche" maxlength="60" autocomplete="off" placeholder="' + esc(TXT('ex. : pyramides')) + '"> <button class="moyen" data-a="matiere-chercher" data-v="' + id + '">' + esc(TXT('Chercher')) + '</button></p>' : '') +
+      (chs.length ? '<div class="actions serrees"><button class="moyen plein" data-a="matiere-melange" data-v="' + id + (dsel ? '|' + esc(dsel) : '') + '">' + esc(TXT('🔁 Entraînement mélangé')) + (dsel ? ' · ' + esc(discNom(m, dsel, e.niveau)) : '') + '</button>' +
         (ATLAS_3D.has(id) ? '<button class="moyen" data-a="atlas-3d" data-v="' + id + '">' + TXT('🫀 Atlas anatomique 3D') + '</button>' : '') +   // v14.17
         (UNIVERS_3D.has(id) ? '<button class="moyen" data-a="univers-3d" data-v="' + id + '">' + TXT('🪐 Système solaire et Univers 3D') + '</button>' : '') +   // v14.26
         (ATELIER_3D.has(id) ? '<button class="moyen" data-a="atelier-3d" data-v="' + id + '">' + TXT('🛠️ Atelier du prototypiste 3D') + '</button>' : '') +   // v14.26
@@ -4313,6 +4346,34 @@
           (lycee ? '<h3 class="outils-matiere">' + TXT('🧰 Pour aller plus loin') + '</h3>' + cartesModules('matiere-ecran').replace(/<\/div>\s*<div class="cartes-anglais">/g, '') : '')   // v10.76 : en spécialité, les chapitres d'abord
         : TXT('<p class="pieges-intro">🛠️ Cette matière arrive bientôt pour la ') + esc(e.niveau) + TXT('. Choisis un autre niveau.</p>')) +
       '</main>', 'matieres');
+  }
+  const DISC_NOMS = { H:() => TXT('📜 Histoire'), G:() => TXT('🌍 Géographie'), EMC:() => TXT('⚖️ EMC') };
+  const discOk = k => typeof k === 'string' && /^(H|G|EMC|d:.{1,120})$/.test(k);
+  const discNom = (m, k, niv) => DISC_NOMS[k] ? DISC_NOMS[k]() : /^d:/.test(k) && window.MATIERES ? MATIERES.nomDom(m, k.slice(2), niv) : k;
+  // v15.03 : « Réviser une notion précise » — les chapitres et les questions qui parlent de la notion, puis un entraînement ciblé.
+  let notionCourante = null;
+  function matiereNotion(id, texte){
+    const M = window.MATIERES, m = M && M.trouver(id), e = etatMatieres(); if(!m) return matieresAccueil();
+    texte = String(texte || '').trim().slice(0, 60); if(!texte) return matiereAccueil(id);
+    const dsel = (e.disc || {})[id] || null, r = M.chercher(id, texte, e.niveau, dsel); notionCourante = { id, texte, r };
+    const n = r ? Math.min(r.nq, SERIE_N) : 0;
+    poser(barre('matiere') + '<main class="coin-anglais coin-maths matiere-ecran"><h2>🔎 « ' + esc(texte) + ' »</h2>' +
+      (!r || !r.parts.length ? '<p class="pieges-intro">' + esc(TXT('Plumo a fouillé tous les chapitres : rien sur cette notion. Essaie un autre mot (par exemple « Égypte », « pharaon », « Nil »).')) + '</p>'
+        : '<p>' + esc(r.partout ? TXT('Cette notion est surtout travaillée dans d’autres classes : voici tout ce qui en parle.') : TXT('Voici ce qui en parle dans ta classe.')) + ' <strong>' + r.nq + '</strong> ' + esc(TXT('question(s)')) + '.</p>' +
+          '<div class="actions serrees"><button class="moyen plein" data-a="matiere-notion" data-v="' + id + '">' + esc(TXT('🎯 M’entraîner sur cette notion')) + ' (' + n + ')</button></div>' +
+          '<div class="domaines"><section class="domaine"><h3>' + esc(TXT('Les chapitres qui en parlent')) + ' <small>' + r.liste.length + '</small></h3><div class="liste-chap">' +
+          r.liste.map(x => '<div class="chap-ligne"><button class="chap" data-a="matiere-chap" data-v="' + id + '|' + x.c.id + '"><span>' + esc(M.nomChap(m, x.c, e.niveau)) + ' <small>(' + esc((x.c.niv || []).join(', ')) + ')</small></span><em>' + (x.n ? x.n + ' ✓' : '▶') + '</em></button>' +
+            (MODULES.actions['lecon-chap'] ? '<button class="chap-lecon" data-a="lecon-chap" data-v="' + id + '|' + x.c.id + '" title="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '" aria-label="' + esc(TXT('📖 Je n’ai pas compris la leçon')) + '">📖</button>' : '') + '</div>').join('') + '</div></section></div>') +
+      '<div class="actions serrees"><button class="moyen" data-a="matiere" data-v="' + id + '">📚 ' + esc(M.nom(m)) + '</button></div></main>', 'matieres');
+  }
+  function matiereNotionSerie(){
+    const nc = notionCourante, M = window.MATIERES, e = etatMatieres(); if(!nc || !nc.r || !nc.r.parts.length) return matieresAccueil();
+    const m = M.trouver(nc.id), liste = M.serieParts(nc.id, nc.r.parts, nc.r.partout ? null : e.niveau, SERIE_N, Math.floor(Math.random() * 1e9), etatMaths().ton);
+    if(!liste.length) return matiereNotion(nc.id, nc.texte);
+    const titre = '🔎 ' + nc.texte;
+    questionsGo(liste, { titre, retour:'matiere', lang:'fr', sujet:nc.id,
+      onReponse:(juste, q) => { const k = nc.id + ':' + q.chap, s = e.chap[k] || (e.chap[k] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('mat:' + nc.id + ':' + q.chap); garder(); },
+      fin:z => finMatiere(z, titre, nc.id) });
   }
   // Une série de questions d'une matière. fin(z) facultatif (examens).
   function matiereSerie(id, cible, n, titre, fin){
@@ -4767,7 +4828,11 @@
       case 'maths-ton': if(TONS_PROF.some(x => x[0] === v)){ etatMaths().ton = v; garder(); } return mathsAccueil();
       case 'maths-cours': return mathsCours(v);
       case 'maths-chap': { const c = window.MATHS && MATHS.disponible(v) && MATHS.carte.niveaux[etatMaths().niveau].chapitres.find(x => x[0] === v); return c ? mathsSerie(v, SERIE_N, '🔢 ' + MATHS.tr.chap(c)) : mathsAccueil(); }
-      case 'maths-melange': return mathsSerie(etatMaths().niveau, SERIE_N, TXT('🔁 Maths ') + etatMaths().niveau);
+      case 'maths-melange': { const e = etatMaths(), M = window.MATHS, ch = M && e.dom ? M.carte.niveaux[e.niveau].chapitres.filter(c => c[1] === e.dom && M.disponible(c[0])).map(c => c[0]) : [];
+        return ch.length ? mathsSerie(ch, SERIE_N, TXT('🔁 Maths ') + e.niveau + ' · ' + M.tr.domaine(e.dom)) : mathsSerie(e.niveau, SERIE_N, TXT('🔁 Maths ') + e.niveau); }
+      case 'maths-dom': { etatMaths().dom = String(v || '').slice(0, 120); garder(); return mathsAccueil(); }
+      case 'maths-chercher': { const ch = $('#maths-recherche'); return mathsNotion(ch ? ch.value : ''); }
+      case 'maths-notion': { const nc = notionMaths; return nc && nc.ids.length ? mathsSerie(nc.ids, SERIE_N, '🔎 ' + nc.texte) : mathsAccueil(); }
       case 'maths-examen': return mathsExamen();
       case 'maths-defi': return defiPoteGo(null, etatMaths().niveau);
       case 'sciences': return sciencesAccueil();
@@ -4815,7 +4880,12 @@
       case 'atelier-3d': location.href = 'atelier-aero-3d.html' + (v === 'prototypiste-aero' ? '' : '?m=lanceur'); return;   // v14.26
       case 'vue-3d': { const u = String(v || ''); if(/^(atelier-aero-3d|univers-3d|galerie-nasa-3d)\.html\?[a-z0-9=&_-]+$/i.test(u)) location.href = u; return; }   // v14.29
       case 'atlas-3d': { const [m3, c3] = String(v || '').split('|'); location.href = 'anatomie-3d.html?' + (c3 ? 'chap=' + encodeURIComponent(c3) : 'm=' + encodeURIComponent(m3)); return; }   // v14.17 : atlas anatomique 3D (Médecine, Infirmier)
-      case 'matiere-melange': { const m = window.MATIERES && MATIERES.trouver(v); return m ? matiereSerie(v, 'melange', SERIE_N, m.ic + ' ' + MATIERES.nom(m) + ' · ' + etatMatieres().niveau) : matieresAccueil(); }
+      case 'matiere-melange': { const sv = String(v), p = sv.indexOf('|'), mid = p < 0 ? sv : sv.slice(0, p), dc = p < 0 ? '' : sv.slice(p + 1), m = window.MATIERES && MATIERES.trouver(mid); if(!m) return matieresAccueil();
+        const ds = discOk(dc) ? dc : '';   // v15.03 : mélange d’une seule discipline (ou d’un seul domaine)
+        return matiereSerie(mid, ds ? 'melange:' + ds : 'melange', SERIE_N, m.ic + ' ' + MATIERES.nom(m) + ' · ' + etatMatieres().niveau + (ds ? ' · ' + discNom(m, ds, etatMatieres().niveau) : '')); }
+      case 'matiere-disc': { const sv = String(v), p = sv.indexOf('|'), mid = p < 0 ? sv : sv.slice(0, p), dc = p < 0 ? '' : sv.slice(p + 1), e = etatMatieres(); if(discOk(dc)) e.disc[mid] = dc; else delete e.disc[mid]; garder(); return matiereAccueil(mid); }
+      case 'matiere-chercher': { const ch = $('#notion-recherche'); return matiereNotion(v, ch ? ch.value : ''); }
+      case 'matiere-notion': return matiereNotionSerie();
       case 'matiere-examen': { const m = window.MATIERES && MATIERES.trouver(v), e = etatMatieres(), t = m && m.examens && m.examens[e.niveau]; if(!t) return matiereAccueil(v);
         return matiereSerie(v, 'examen', 20, '📝 ' + t, z => { const note = noteSur20(z); etatMatieres().notes[v + '-' + e.niveau] = note; garder(); finMatiere(z, '📝 ' + t, v, note); }); }
       case 'examens': return examensAccueil();
@@ -5037,6 +5107,8 @@
   });
   document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && $('#fenetre')) fermerFenetre(); });
   document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'qz-libre'){ ev.preventDefault(); libreValider(); } });
+  document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'maths-recherche'){ ev.preventDefault(); const b = document.querySelector('[data-a="maths-chercher"]'); if(b) b.click(); } });
+  document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'notion-recherche'){ ev.preventDefault(); const b = document.querySelector('[data-a="matiere-chercher"]'); if(b) b.click(); } });   // v15.03
   // v10.85 : la calculatrice calcule sur Entrée ; brouillon et calcul en cours suivent la série.
   document.addEventListener('keydown', ev => { if(ev.key === 'Enter' && ev.target && ev.target.id === 'qz-calc-expr'){ ev.preventDefault(); const b = document.querySelector('[data-a="qz-calc-egal"]'); if(b) b.click(); } });
   document.addEventListener('input', ev => { const t = ev.target; if(!qz || !t) return; if(t.id === 'qz-brouillon-texte') qz.brouillon = t.value; else if(t.id === 'qz-calc-expr') qz.calcExpr = t.value; });

@@ -14,7 +14,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitesse — définition adaptative, occlusion à mi-définition
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
-import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : finition haute qualité
+import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';
+import {preparerRotors} from './rotors-3d.js';   // v15.03 : rotors sur leur vrai moyeu   // v14.73 : finition haute qualité
 const D = window.ATELIER3D, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
 
@@ -378,25 +379,25 @@ function openfan(){ const M = nouveau();
 
 // ===== LANCEUR (axe vertical, unités ≈ mètres) =====
 function lanceur(){ const M = nouveau(), R = 2.7;
-  poser(M, 'moteur_l', revol([[0, 0.5], [-0.8, 0.7], [-2.4, 1.25], [-3.2, 1.55]], 48).rotateZ(Math.PI / 2), 'chaud', 'nickel', [0, -4, 0], [0, 4, 0]);
+  poser(M, 'moteur_l', revol([[0, 0.5], [-0.8, 0.7], [-2.4, 1.25], [-3.2, 1.55]], 48).rotateZ(Math.PI / 2), 'chaud', 'nickel', [0, -2.5, 0], [0, 4, 0]);
   { const g = revol([[0, R], [27, R]], 72).rotateZ(Math.PI / 2); g.translate(0, 0, 0); poser(M, 'principal', g, 'blanc', 'alu', [0, 0, 0], [0, 4.2, 0]);
     const fond = new THREE.Mesh(new THREE.CircleGeometry(R, 48), physique(LIVREE.grisFonce)); fond.rotation.x = Math.PI / 2; fond.position.set(0, 4.2, 0); fond.userData = { piece:'principal', livree:'grisFonce', mat:'alu', base:new THREE.Vector3(0, 4.2, 0), dir:new THREE.Vector3() }; M.pieces.principal.push(fond); M.groupe.add(fond);
     poser(M, 'principal', revol([[0, R + 0.02], [1.2, R + 0.02]], 72).rotateZ(Math.PI / 2), 'bleu', 'alu', [0, 0, 0], [0, 26, 0]); }
-  poser(M, 'inter', revol([[0, R], [3.2, R]], 72).rotateZ(Math.PI / 2), 'noir', 'cfrp', [0, 2.2, 0], [0, 31.2, 0]);
+  poser(M, 'inter', revol([[0, R], [3.2, R]], 72).rotateZ(Math.PI / 2), 'noir', 'cfrp', [0, 2, 0], [0, 31.2, 0]);
   { poser(M, 'etage_sup', revol([[0, R * 0.98], [7.5, R * 0.98]], 72).rotateZ(Math.PI / 2), 'blanc', 'alli', [0, 4.5, 0], [0, 34.4, 0]);
     poser(M, 'etage_sup', revol([[0, 0.25], [-0.5, 0.4], [-1.9, 0.85]], 32).rotateZ(Math.PI / 2), 'chaud', 'nickel', [0, 4.5, 0], [0, 34.4, 0]); }
-  poser(M, 'adaptateur', revol([[0, R * 0.95], [1.4, 1.2]], 48).rotateZ(Math.PI / 2), 'noir', 'cfrp', [0, 7, 0], [0, 41.9, 0]);
+  poser(M, 'adaptateur', revol([[0, R * 0.95], [1.4, 1.2]], 48).rotateZ(Math.PI / 2), 'noir', 'cfrp', [0, 6.5, 0], [0, 41.9, 0]);
   { const g = new THREE.Group(); g.position.set(0, 44.6, 0);
     const corps = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.6, 2.2), physique(LIVREE.feuille)); corps.userData = { livree:'feuille', mat:'alu' }; g.add(corps);
     for(const s of [1, -1]){ const p = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.4, 1.8), physique(LIVREE.panneau)); p.position.set(s * 1.16, 0, 0); p.userData = { livree:'panneau', mat:'alu' }; g.add(p); }
     const ant = new THREE.Mesh(new THREE.SphereGeometry(0.8, 32, 12, 0, Math.PI * 2, 0, 1.0), physique(LIVREE.blanc)); ant.position.y = 0.95; ant.userData = { livree:'blanc', mat:'cfrp' }; g.add(ant);
-    poserGroupe(M, 'charge', g, 'alu', [0, 9, 0]); }
+    poserGroupe(M, 'charge', g, 'alu', [0, 9, 0]); }   // v15.03 : la charge monte avec la coiffe, qui s’ouvre en deux de part et d’autre, à sa hauteur
   for(const [s, p0] of [[1, 0], [-1, Math.PI]]){ const pts = [[0, R + 0.02], [6, R + 0.02]]; for(let i = 1; i <= 14; i++){ const t = i / 14; pts.push([6 + t * 8.5, (R + 0.02) * Math.sqrt(1 - t * t * 0.97)]); }
-    poser(M, 'coiffe', revol(pts, 48, p0, Math.PI).rotateZ(Math.PI / 2), 'blanc', 'cfrp', [s * 6, 7, 0], [0, 41.6, 0]); }
+    poser(M, 'coiffe', revol(pts, 48, p0, Math.PI).rotateZ(Math.PI / 2), 'blanc', 'cfrp', [s * 4.5, 9, 0], [0, 41.6, 0]); }
   for(const s of [1, -1]){ const g = new THREE.Group(); g.position.set(s * (R + 1.55), 4.4, 0);
     const c = new THREE.Mesh(revol([[0, 1.5], [15, 1.5], [16.6, 1.1], [17.8, 0.05]], 48).rotateZ(Math.PI / 2), physique(LIVREE.blanc)); c.userData = { livree:'blanc', mat:'cfrp' }; g.add(c);
     const t = new THREE.Mesh(revol([[0, 0.7], [-1.6, 1.15]], 32).rotateZ(Math.PI / 2), physique(LIVREE.chaud)); t.userData = { livree:'chaud', mat:'nickel' }; g.add(t);
-    poserGroupe(M, 'boosters', g, 'cfrp', [s * 6, 0, 0]); }
+    poserGroupe(M, 'boosters', g, 'cfrp', [s * 4.5, 0, 0]); }
   M.anim = sequenceLanceur(M);
   M.groupe.position.y = 0.4; M.cam = [56, 44, 112]; M.cible = [0, 33, 0]; M.ombre = 20; M.dist = 260;
   return M; }
@@ -845,6 +846,8 @@ function montrerNoms(){ for(const e of etiquettes) e.visible = noms; etiq.domEle
 
 // v14.77 : remplace aussi les maquettes génériques du lanceur, de la navette, de la capsule et du satellite par des modèles NASA.
 // Les modèles NASA sont identifiés comme sources, sans suggérer un soutien de l'agence. Les maquettes pédagogiques restent le secours hors ligne.
+// v15.03 : le modèle réaliste n’est plus découpé pour la vue éclatée (ses pièces fondues donnaient des morceaux épars) : ECLATER_REEL reste à false.
+const ECLATER_REEL = false;
 const MODELES_REELS_ATELIER = {
   avion: { fichier:'assets/vinish/airliner.glb', taille:30, blocsNoms:/^(Fan_L|Fan_R|Wheel_Nose|Wheel_L|Wheel_R|Gear_Nose(_\d+)?|Gear_L(_\d+)?|Gear_R(_\d+)?)$/,   // v14.84 : vue éclatée par pièces nommées (la cellule, peinture comprise, reste entière)
     pieces:{ Airliner:'fus_c', Fan_L:'moteur', Fan_R:'moteur', Gear_Nose:'train_a', Wheel_Nose:'train_a', Gear_L:'train_p', Wheel_L:'train_p', Gear_R:'train_p', Wheel_R:'train_p' },
@@ -892,8 +895,10 @@ const MODELES_REELS_ATELIER = {
 let reelAtelier = (() => { try{ return localStorage.getItem('atelier3d-reel') !== '0'; }catch(e){ return true; } })();
 // v14.95 : pour un modèle marqué « maquetteParDefaut », le réaliste n’apparaît que si on l’a choisi pour ce modèle (choix mémorisé à part)
 function reelPour(k){ const c = MODELES_REELS_ATELIER[k]; if(!c || !c.maquetteParDefaut) return reelAtelier; try{ return localStorage.getItem('atelier3d-reel-' + k) === '1'; }catch(e){ return false; } }
+// v15.03 : la vue éclatée se fait toujours sur la maquette pédagogique (pièce par pièce, comme au début) ; le modèle réaliste revient à 0 %.
+function reelVisible(k){ return reelPour(k) && eclVise <= 0; }
 function majBoutonReel(k){ const b = $('bloc-reel'); if(!b) return; b.style.display = MODELES_REELS_ATELIER[k] ? '' : 'none';
-  $('reel').textContent = reelPour(k) ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
+  $('reel').textContent = reelPour(k) && eclVise > 0 ? '📷 Revenir au modèle réaliste (vue éclatée à 0 %)' : reelPour(k) ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
 // v14.84 : pendant le chargement du modèle réaliste, la maquette simplifiée n’apparaît plus une seconde avant d’être remplacée
 // (l’image « changeait » au clic sur l’avion, l’hélicoptère ou le rover) : un petit message la remplace, et elle revient si le chargement échoue.
 function messageChargement(oui){ let d = document.getElementById('charge-modele');
@@ -961,7 +966,7 @@ function chargerModeleReelAtelier(k, M){
     collecter(modeleGLB);
     // v14.91 : découpe de la cellule de l’avion par zones (voir MODELES_REELS_ATELIER.avion.regions)
     const zones = [];
-    if(cfg.regions){ modeleGLB.updateMatrixWorld(true); const invR = new THREE.Matrix4().copy(modeleGLB.matrixWorld).invert(), aDecouper = [];
+    if(ECLATER_REEL && cfg.regions){ modeleGLB.updateMatrixWorld(true); const invR = new THREE.Matrix4().copy(modeleGLB.matrixWorld).invert(), aDecouper = [];
       modeleGLB.traverse(o => { if(!o.isMesh || Array.isArray(o.material)) return; if(cfg.regionsSauf) for(let p = o; p && p !== modeleGLB; p = p.parent) if(cfg.regionsSauf.test(p.name || '')) return; aDecouper.push(o); });
       const v = new THREE.Vector3(), c = new THREE.Vector3();
       for(const m of aDecouper){ const g = m.geometry, P = g.attributes.position, idx = g.index ? g.index.array : null, nTri = (idx ? idx.length : P.count) / 3;
@@ -1051,33 +1056,19 @@ function chargerModeleReelAtelier(k, M){
         x.o.userData.eclBase = x.o.position.clone(); x.o.userData.eclDir = a1.sub(a0); M.eclat.push(x.o); }
       // un maillage enfant d’un autre maillage bougerait deux fois : on ne garde que les plus hauts
       const ens = new Set(M.eclat); M.eclat = M.eclat.filter(o => { for(let p = o.parent; p; p = p.parent) if(ens.has(p)) return false; return true; }); }
+    if(!ECLATER_REEL) M.eclat = [];   // v15.03 : le modèle réaliste reste entier (la vue éclatée passe sur la maquette pédagogique)
     for(const id in M.pieces) for(const objet of M.pieces[id]) objet.userData.dir.set(0, 0, 0);   // les pièces nommées ne bougent plus en bloc
     // Rotors, hélices et soufflantes sont animés sur les vrais nœuds du GLB.
     // v14.91 : l’axe de rotation est la plus petite dimension du rotor (un disque est mince le long de son axe) : le rotor de queue, mince sur le côté,
     // tournait autour de l’axe de l’appareil et montait et descendait. Un disque translucide évoque les pales lancées, qu’on ne distingue plus.
+    // v15.03 : chaque rotor tourne sur un pivot placé sur son vrai moyeu, autour de son vrai arbre (voir rotors-3d.js) ;
+    // un disque translucide, centré sur le moyeu, évoque les pales lancées.
     M.tournants = []; M.disques = [];
-    modeleGLB.traverse(o => {
-      // v14.95 : les sous-nœuds Main_Rotor_1, _2, _3 (moyeu, pales) portaient aussi le nom : ils tournaient en plus du rotor, chacun sur son propre axe,
-      // d’où des pales « dans tous les sens » et un deuxième disque. Seul le nœud le plus haut d’un rotor est animé.
-      const RX = /Main_Rotor|Tail_Rotor|Fan_L|Fan_R|Propeller|Upper_Rotor|Lower_Rotor/; let dejaPris = false; for(let p = o.parent; p; p = p.parent) if(RX.test(p.name || '')) dejaPris = true;
-      if(!dejaPris && RX.test(o.name)){
-        o.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(o.matrixWorld).invert(), b = new THREE.Box3(), bb = new THREE.Box3();
-        o.traverse(x => { if(x.isMesh){ if(!x.geometry.boundingBox) x.geometry.computeBoundingBox(); bb.copy(x.geometry.boundingBox).applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, x.matrixWorld)); b.union(bb); } });
-        const t = b.getSize(new THREE.Vector3()), axes = ['x', 'y', 'z'], vals = [t.x, t.y, t.z], axe = axes[vals.indexOf(Math.min(...vals))];
-        const queue = /Tail_Rotor/.test(o.name), rotor = /Rotor|Propeller/.test(o.name);
-        M.tournants.push({ o, v:queue ? 32 : rotor ? 16 : 9, axe });
-        if(rotor){ const rayon = Math.max(...vals.filter((_, i) => axes[i] !== axe)) / 2, c = b.getCenter(new THREE.Vector3());
-          const disque = new THREE.Mesh(new THREE.CircleGeometry(rayon, 48), new THREE.MeshBasicMaterial({ color:0x9aa4b2, transparent:true, opacity:0.1, depthWrite:false, side:THREE.DoubleSide }));
-          disque.name = 'disque_rotor'; disque.position.copy(c); if(axe === 'y') disque.rotation.x = -Math.PI / 2; else if(axe === 'x') disque.rotation.y = Math.PI / 2;
-          disque.raycast = () => {}; disque.castShadow = false; disque.userData = { disque:true }; o.add(disque); M.disques.push(disque); }
-      }
-    });
-    // v14.95 : en vue éclatée, un morceau de rotor (pales, moyeu) s’écartait dans le repère du rotor qui tourne : il décrivait des cercles autour du mât
-    // (pales « dans tous les sens », disque dédoublé). Le rotor s’écarte désormais d’un seul bloc, sans que ses morceaux bougent dans son repère.
-    for(const t of M.tournants){ const o = t.o; let dedans = false; for(let p = o; p; p = p.parent) if(M.eclat.includes(p)) dedans = true; if(dedans) continue;
-      let dir = null, taille = -1; M.eclat = M.eclat.filter(x => { let sous = false; for(let p = x.parent; p; p = p.parent) if(p === o) sous = true; if(!sous) return true;
-        const z = new THREE.Box3().setFromObject(x).getSize(new THREE.Vector3()).length(); if(z > taille){ taille = z; dir = x.userData.eclDir.clone(); } x.position.copy(x.userData.eclBase); return false; });
-      if(dir){ o.userData.eclBase = o.position.clone(); o.userData.eclDir = dir.multiply(o.scale).applyQuaternion(o.quaternion); M.eclat.push(o); } }
+    for(const r of preparerRotors(modeleGLB)){ const queue = /Tail_Rotor/.test(r.nom), rotor = /Rotor|Propeller/.test(r.nom);
+      M.tournants.push({ o:r.pivot, v:queue ? 32 : rotor ? 16 : 9, axe:r.axe });
+      if(rotor && r.rayon > 0){ const disque = new THREE.Mesh(new THREE.CircleGeometry(r.rayon, 48), new THREE.MeshBasicMaterial({ color:0x9aa4b2, transparent:true, opacity:0.1, depthWrite:false, side:THREE.DoubleSide }));
+        disque.name = 'disque_rotor'; if(r.axe === 'y') disque.rotation.x = -Math.PI / 2; else if(r.axe === 'x') disque.rotation.y = Math.PI / 2;
+        disque.raycast = () => {}; disque.castShadow = false; disque.userData = { disque:true }; r.pivot.add(disque); M.disques.push(disque); } }
     M.groupe = groupe;
     M.dist = Math.max(cfg.taille * 1.8, 24);
     M.ombre = cfg.taille * 0.45;
@@ -1122,10 +1113,10 @@ function charger(k){ messageChargement(false); if(modele){ scene.remove(modele.g
   ombreSol.scale.setScalar(modele.ombre); ombreSol.position.y = modele.dist / 3000; grille.position.y = modele.dist / 6000;   // v14.31 : plus de scintillement entre le sol et l’ombre
   cam.position.set(...modele.cam); ctl.target.set(...modele.cible); ctl.maxDistance = modele.dist; ctl.minDistance = modele.dist / 40; cam.near = modele.dist / 2000; cam.far = modele.dist * 12; cam.updateProjectionMatrix();
   document.querySelectorAll('#modeles button').forEach(b => b.classList.toggle('actif', b.dataset.m === k));
-  const M = D.modeles[k]; $('intro').textContent = M.intro; $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  const M = D.modeles[k]; $('intro').textContent = M.intro + (MODELES_REELS_ATELIER[k] && reelPour(k) && eclVise > 0 ? ' Vue éclatée : c’est la maquette pédagogique, pièce par pièce, qui s’ouvre. Remets le curseur à 0 % pour revoir le modèle réaliste.' : ''); $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
   $('pieces').innerHTML = ''; for(const id in M.pieces){ if(!modele.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = M.pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
   $('bloc-flux').style.display = modele.fluxPts ? '' : 'none'; if(modele.fluxPts) modele.fluxPts.visible = flux;
-  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelPour(k)) chargerModeleReelAtelier(k, modele); }
+  $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelVisible(k)) chargerModeleReelAtelier(k, modele); }
 // v14.58 : cadrage calculé sur le modèle réellement affiché (les modèles NASA arrivent après la version simplifiée) — centré dans la zone visible, en entier
 let dernierCadre = null, vueImposee = false;
 function cadrer(){ if(!modele || vueImposee) return; modele.groupe.updateMatrixWorld(true);
@@ -1195,11 +1186,13 @@ rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.
   const h = ray.intersectObjects(modele.groupe.children, true).find(i => i.object.isMesh && !i.object.userData.flamme && trouverPiece(i.object));
   if(h) choisir(trouverPiece(h.object)); });
 $('reel') && $('reel').addEventListener('click', () => { const c = MODELES_REELS_ATELIER[cle];
+  if(reelPour(cle) && eclVise > 0){ eclVise = ecl = 0; $('eclate').value = 0; $('ecl-txt').textContent = '0 %'; vueImposee = false; charger(cle); return; }   // v15.03
   if(c && c.maquetteParDefaut){ try{ localStorage.setItem('atelier3d-reel-' + cle, reelPour(cle) ? '0' : '1'); }catch(e){} }
   else { reelAtelier = !reelAtelier; try{ localStorage.setItem('atelier3d-reel', reelAtelier ? '1' : '0'); }catch(e){} }
   vueImposee = false; charger(cle); });   // v14.78
 $('modeles').addEventListener('click', e => { const b = e.target.closest('button'); if(b){ vueImposee = false; charger(b.dataset.m); } });
-$('eclate').addEventListener('input', e => { eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %'; });
+$('eclate').addEventListener('input', e => { const avant = MODELES_REELS_ATELIER[cle] ? reelVisible(cle) : null; eclVise = e.target.value / 100; $('ecl-txt').textContent = e.target.value + ' %';
+  if(avant !== null && avant !== reelVisible(cle)){ ecl = eclVise; charger(cle); } });   // v15.03 : réaliste ⇄ maquette selon la vue éclatée
 // v14.83 : en relâchant le curseur, la vue se recadre pour montrer toutes les pièces écartées (sauf si l’élève a déjà déplacé la vue)
 $('eclate').addEventListener('change', () => { const t0 = performance.now(), attendre = () => { if(Math.abs(ecl - eclVise) > 0.01 && performance.now() - t0 < 3000) return requestAnimationFrame(attendre); placer(); recadrerSiIntact(); }; attendre(); });
 $('mats').addEventListener('change', e => { modeMat = e.target.checked; appliquer(); });

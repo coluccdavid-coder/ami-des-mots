@@ -7,6 +7,7 @@ import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition 
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : textures nettes et ombres cohérentes
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {preparerRotors} from './rotors-3d.js';   // v15.03
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 const G = window.GALERIE_NASA, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches, TAILLE = 10;
@@ -61,13 +62,10 @@ function fiche(k){ const d = G.modeles[k], f = G.familles.find(x => x[0] === d.f
 
 // v14.47 : rotors, hélices et soufflantes tournent (nœuds nommés dans les modèles vinish.dev) ; l’axe est la plus petite dimension de la pièce
 let tournants = [];
-function helices(o){ tournants = []; o.updateMatrixWorld(true);
-  o.traverse(n => { const nom = n.name || ''; if(!/rotor|propeller|^fan_/i.test(nom)) return;
-    const inv = n.matrixWorld.clone().invert(), b = new THREE.Box3();
-    n.traverse(m => { if(m.isMesh){ m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld))); } });
-    if(b.isEmpty()) return; const s = b.getSize(new THREE.Vector3()), ax = s.x <= s.y && s.x <= s.z ? 'x' : s.y <= s.z ? 'y' : 'z';
+function helices(o){ tournants = [];   // v15.03 : pivot sur le vrai moyeu, arbre donné par le nom (voir rotors-3d.js)
+  for(const r of preparerRotors(o)){ const nom = r.nom;
     const v = /tail|rotor_[fr][lr]/i.test(nom) ? 28 : /propeller|fan_/i.test(nom) ? 22 : 9, sens = /lower|rear|rotor_fr|rotor_rl/i.test(nom) ? -1 : 1;
-    tournants.push({ n, ax, v:v * sens }); }); }
+    tournants.push({ n:r.pivot, ax:r.axe, v:v * sens }); } }
 
 // ---------- quiz « reconnais l’engin » (v14.34) ----------
 const quiz = { actif:false, score:0, total:0, rep:false, avant:null };

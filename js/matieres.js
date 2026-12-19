@@ -97,7 +97,8 @@
     const m = trouver(id); if(!m) return [];
     const r = hasard(graine || Math.floor(Math.random() * 1e9));
     // v6.19 : les chapitres « Par thème » regroupent des questions déjà présentes ailleurs : on ne les compte pas deux fois dans le mélange.
-    const chs = cible === 'melange' || cible === 'examen' ? chapitres(id, niveau).filter(c => !c.theme) : m.chapitres.filter(c => c.id === cible);
+    const dsc = /^melange:(H|G|EMC|d:.{1,120})$/.test(cible) ? cible.slice(8) : null;   // v15.03 : mélange d’une seule discipline (histoire, géographie ou EMC)
+    const chs = cible === 'melange' || cible === 'examen' ? chapitres(id, niveau).filter(c => !c.theme) : dsc ? chapitres(id, niveau).filter(c => !c.theme && discipline(m, c) === dsc) : m.chapitres.filter(c => c.id === cible);
     if(!chs.length) return [];
     const out = [], vus = new Set(); let essais = 0;
     // On fait tourner les chapitres pour couvrir tout le programme du niveau.
@@ -196,6 +197,56 @@
     });
   }
   const AUTRE = { fr:'Ça, c’est la réponse à une autre question du même chapitre : relis bien ce qu’on te demande. 🔍', en:'That is the answer to another question in the same chapter: read carefully what you are asked. 🔍', es:'Esa es la respuesta a otra pregunta del mismo capítulo: lee bien lo que se pregunta. 🔍', de:'Das ist die Antwort auf eine andere Frage aus demselben Kapitel: Lies genau, was gefragt wird. 🔍' };
+
+  // v15.03 : histoire-géographie — on distingue l’histoire, la géographie et l’EMC (choix « 📜 Histoire · 🌍 Géographie · ⚖️ EMC »).
+  // discipline(m, c) : 'H', 'G', 'EMC' ou 'M' (chapitre mêlant plusieurs disciplines) ; null pour les autres matières.
+  const DISC_CE2 = { frise:'H', generations:'H', 'ecole-autrefois':'H', 'vie-autrefois':'H', transports:'H', communication:'H', patrimoine:'H', metiers:'H',
+    plans:'G', 'carte-france':'G', continents:'G', paysages:'G', 'ville-campagne':'G', 'enfants-monde':'G', 'climats-habitats':'G', commune:'EMC', symboles:'EMC' };
+  // v15.03 (suite) : dans les autres matières, la « discipline » est le domaine du chapitre (« d:Physique », « d:Chimie »,
+  // « d:Grammaire »…), sauf les domaines qui regroupent tout le programme (par thème, repères, cours de l’année, compléments…).
+  const DOM_TOUT = /^(Par thème|Repères|Cours de l’année|Compléments du programme|Révisions?|Toute l’année|Examens?)$/i;
+  function discipline(m, c){
+    if(!m || !c) return null;
+    if(m.id !== 'histoire' && m.alias !== 'histoire') return c.dom && !DOM_TOUT.test(c.dom) ? 'd:' + c.dom : 'M';
+    if(c.dom === 'Histoire') return 'H'; if(c.dom === 'Géographie') return 'G'; if(c.dom === 'EMC') return 'EMC';
+    const id = c.id;
+    if(id === 'th-geo') return 'G'; if(id === 'th-emc') return 'EMC'; if(/^th-/.test(id)) return 'H';
+    if(/^(r-h|cours-h\d|cpl-h)/.test(id)) return 'H'; if(/^cours-g\d/.test(id)) return 'G'; if(/^cours-emc/.test(id)) return 'EMC';
+    let k = id.match(/^ce2h-(.+)$/); if(k && DISC_CE2[k[1]]) return DISC_CE2[k[1]];
+    if(id === 'qlm-calendrier') return 'H'; if(id === 'qlm-espace') return 'G';
+    if(/emc|x-symboles|x-elections|x-mandats/.test(id)) return 'EMC';
+    if(/-h-|histoire|x-dates|x-frise|x-siecles|y-rois|y-dates/.test(id)) return 'H';
+    if(/-g-|geo|x-fleuves|villes-fleuves|x-montagnes|x-capitales|y-continents|y-distance|y-tri/.test(id)) return 'G';
+    return 'M';
+  }
+  // Disciplines présentes à un niveau (au moins 2 pour proposer le choix).
+  function disciplines(id, niveau){ const m = trouver(id); if(!m) return []; const n = {}, ordre = []; chapitres(id, niveau).forEach(c => { const d = discipline(m, c); if(d && d !== 'M'){ if(!n[d]) ordre.push(d); n[d] = (n[d] || 0) + 1; } });
+    if(m.id === 'histoire' || m.alias === 'histoire') return ['H', 'G', 'EMC'].filter(d => n[d]).map(d => ({ d, n:n[d] }));
+    return ordre.length >= 2 && ordre.length <= 12 ? ordre.map(d => ({ d, n:n[d] })) : []; }
+  // v15.03 : réviser une notion précise (« pyramides », « volcans ») : chapitres et questions qui en parlent.
+  // Mots sans accents ni majuscules, pluriels simples ; tous les mots doivent être présents. Priorité à la classe choisie,
+  // puis aux autres classes si la notion y est trop peu présente.
+  const plat = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ');
+  const racine = w => w.length > 4 ? w.replace(/(aux|eaux|s|x)$/, '') : w;
+  function chercher(id, texte, niveau, disc){
+    const m = trouver(id); if(!m) return null;
+    const mots = plat(texte).split(/[^a-z0-9]+/).filter(w => w.length >= 3 && !VIDES.has(w)).map(racine); if(!mots.length) return null;
+    const ok = t => { const p = ' ' + plat(t).split(/[^a-z0-9]+/).map(racine).join(' ') + ' '; return mots.every(w => p.includes(' ' + w) ); };
+    const res = (chs, nivF) => { const parts = [], liste = []; let nq = 0;
+      for(const c of chs){ if(c.theme || (disc && discipline(m, c) !== disc && discipline(m, c) !== 'M')) continue;
+        const nv = nivF ? indicesNiveau(c, nivF) : null, idx = [];
+        (c.banque || []).forEach((q, i) => { if(nv && !nv.includes(i)) return; const t = Array.isArray(q) ? q[0] + ' ' + q[1] + ' ' + (q[3] || '') : (q.enonce + ' ' + q.bon + ' ' + (q.regle || '')); if(ok(t)) idx.push(i); });
+        const nomOk = ok(c.nom);
+        // Un chapitre dont le titre porte la notion est pris en entier (toutes ses questions), sinon seulement les questions qui en parlent.
+        if(nomOk && c.banque && c.banque.length){ const all = nv || c.banque.map((_, i) => i); parts.push({ ch:c.id, idx:all }); nq += all.length; liste.unshift({ c, n:all.length }); }
+        else if(idx.length){ parts.push({ ch:c.id, idx }); nq += idx.length; liste.push({ c, n:idx.length }); }
+        else if(nomOk && c.gen && nivF){ parts.push({ ch:c.id, idx:null }); nq += 10; liste.unshift({ c, n:0 }); } }
+      return { parts, liste, nq }; };
+    const ici = res(chapitres(id, niveau), niveau);
+    if(ici.nq >= 6) return Object.assign(ici, { niveau, partout:false });
+    const tout = res(m.chapitres, null);
+    return Object.assign(tout.nq > ici.nq ? tout : ici, { niveau, partout:tout.nq > ici.nq });
+  }
   function ajouter(m){ if(!trouver(m.id)) LISTE.push(m); }
-  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom, auNiveau };
+  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, discipline, disciplines, chercher, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom, auNiveau };
 })();
