@@ -5,6 +5,27 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 14.99 — palier 30 : SVT de 6e et de 5e
+
+- **SVT 6e** : 10 nouveaux chapitres de 20 questions, avec fiche : la germination, traces et indices des animaux, les milieux de vie, la répartition des êtres vivants, le déplacement des animaux, les pollinisateurs, les champignons, cultiver et élever, l’humain et l’environnement, vivre dans un milieu extrême.
+- **SVT 5e** : 10 nouveaux chapitres : respirer chez les animaux, respiration et échanges gazeux des plantes, les étapes de la digestion, muscles, os et mouvement, les réseaux alimentaires, les relations entre espèces, microbes et hygiène, sommeil et rythmes biologiques, les ressources naturelles, la vie dans l’océan.
+- 400 questions, aucune reprise d’une question existante ; 51 questions trop proches d’une question existante ont été reformulées en situations concrètes. Aucune notion de lycée (ADN, pH, chromosome…) en 6e et 5e. Noms traduits dans les 5 autres langues.
+- La SVT compte désormais 30 chapitres en 6e et en 5e. Le décompte des fiches de SVT, physique-chimie et technologie (test v10.20) passe à 381.
+- Test v14.99.
+
+## Version 14.98 — atelier 3D : vues éclatées propres de l’avion de ligne et de l’hélicoptère réalistes
+
+- **Avion de ligne (modèle réaliste)** : le fuselage n’est plus découpé en tronçons dans la vue éclatée. Ses triangles sont longs et ses couches (peinture, bandes, hublots) séparées : la découpe de la v14.95 donnait des tronçons déchiquetés et des bandes en lambeaux. Ailes, nacelles, empennages, réacteurs et trains s’écartent toujours ; la maquette pédagogique garde ses tronçons de fuselage.
+- **Hélicoptère (modèle réaliste)** : la cellule est un seul maillage ; la découper en morceaux faisait s’envoler la verrière en éclats et dépasser les hublots. En vue éclatée, la cellule reste entière, le rotor principal monte et le rotor de queue s’écarte vers l’arrière.
+- Test v14.98 ; le test v14.95 vérifie que le fuselage réaliste reste entier.
+
+## Version 14.97 — palier 20 atteint partout : histoire-géographie de CE2
+
+- **Histoire-géographie CE2 (Questionner le monde)** : 17 nouveaux chapitres de 20 questions, avec fiche : la frise chronologique et les siècles, les générations et l’arbre généalogique, l’école d’autrefois, la vie quotidienne autrefois, l’évolution des transports, communiquer hier et aujourd’hui, le patrimoine, lire un plan, la carte de France, continents et océans, les paysages, ville et campagne, la commune et la mairie, les symboles de la République, les enfants du monde, climats et habitats, les métiers d’hier et d’aujourd’hui.
+- 340 questions, aucune reprise d’une question existante ; 34 questions trop proches d’une question existante ont été reformulées. Noms des chapitres traduits dans les 5 autres langues.
+- Avec cette version, chaque matière principale compte au moins 20 chapitres dans chaque classe de la CE2 à la Tle.
+- Test v14.97.
+
 ## Version 14.96 — palier 20 chapitres : français lycée, histoire-géographie, anglais, SVT et physique-chimie de la CE2 à la Tle
 
 - **Français 2nde** : 7 nouveaux chapitres : humanisme et Renaissance, romantisme, réalisme et naturalisme, registres littéraires, initiation au commentaire, presse et esprit critique, interrogation et négation.

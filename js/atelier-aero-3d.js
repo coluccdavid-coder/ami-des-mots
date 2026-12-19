@@ -856,14 +856,17 @@ const MODELES_REELS_ATELIER = {
       if(c.z < -11 && ax < 1 && c.y > 5.6) return 'derive';
       if(c.z < -11 && ax > 2.3) return 'htp_' + g;
       if(ax > 2.3) return 'aile_' + g;
-      // v14.95 : le fuselage s’ouvre aussi, en tronçons comme sur la maquette (nez et poste, avant, central, arrière, cône de queue)
-      if(c.z > 13) return 'nez'; if(c.z > 6) return 'fus_av'; if(c.z < -11) return 'cone'; if(c.z < -3) return 'fus_ar';
+      // v14.98 : le fuselage reste d’un seul tenant. Ses triangles sont longs et ses couches (peinture, bandes, hublots) sont séparées :
+      // le découper par triangles donnait des tronçons déchiquetés et des bandes en lambeaux (v14.95). Ailes, nacelles, empennages, réacteurs et trains s’écartent.
       return null; },
     regionsEcl:{ aile_g:['aile', [7, 0.4, 0]], aile_d:['aile', [-7, 0.4, 0]], nacelle_g:['nacelle', [7, -3.2, 1.5]], nacelle_d:['nacelle', [-7, -3.2, 1.5]],
-      htp_g:['htp', [5, 0.3, -3]], htp_d:['htp', [-5, 0.3, -3]], derive:['derive', [0, 5, -2.5]], nez:['poste', [0, 0.6, 7]], fus_av:['fus_av', [0, 0.4, 3.5]], fus_ar:['fus_ar', [0, 0.5, -3.5]], cone:['cone', [0, 0.8, -7]], Fan_L:[null, [7, -3.2, 4.5]], Fan_R:[null, [-7, -3.2, 4.5]] },
+      htp_g:['htp', [5, 0.3, -3]], htp_d:['htp', [-5, 0.3, -3]], derive:['derive', [0, 5, -2.5]], Fan_L:[null, [7, -3.2, 4.5]], Fan_R:[null, [-7, -3.2, 4.5]] },
     texte:'Modèle 3D détaillé d’un avion de ligne biréacteur : fuselage, ailes, empennage, deux réacteurs et trains d’atterrissage.',
     credits:'Airliner par vinish.dev — CC BY 4.0.' },
   helico: { fichier:'assets/vinish/utility-helicopter.glb', taille:15,
+    // v14.98 : la cellule est un seul maillage (verrière, hublots, trains, capots) : la découper en morceaux faisait s’envoler la verrière en éclats et dépasser les hublots.
+    // En vue éclatée, la cellule reste entière ; le rotor principal monte et le rotor de queue s’écarte vers l’arrière.
+    blocsNoms:/^(Main_Rotor|Tail_Rotor)$/,
     pieces:{ Utility_Helicopter:'cellule', Main_Rotor:'pales', Tail_Rotor:'fenestron' },
     texte:'Modèle 3D détaillé d’un hélicoptère de transport : cellule, rotor principal et rotor de queue, qui tournent comme sur le vrai appareil.',
     credits:'Utility Helicopter par vinish.dev — CC BY 4.0.' },
