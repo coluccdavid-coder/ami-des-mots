@@ -3795,6 +3795,559 @@
     ]
    ],
    [
+    "svt4-systeme-nerveux",
+    "4e · Le système nerveux",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-organes-sens",
+    "4e · Les organes des sens",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-seismes",
+    "4e · Les séismes",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-volcans",
+    "4e · Les volcans",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-tectonique",
+    "4e · La tectonique des plaques",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-reproduction-humaine",
+    "4e · La reproduction humaine",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-alimentation-equilibree",
+    "4e · L’alimentation équilibrée",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-fossiles-temps",
+    "4e · Fossiles et temps géologiques",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-energie-cellules",
+    "4e · L’énergie des cellules et l’effort",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt4-risques-naturels",
+    "4e · Les risques naturels",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt3-adn-genes",
+    "3e · ADN, gènes et chromosomes",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-heredite",
+    "3e · L’hérédité",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-diversite-genetique",
+    "3e · La diversité génétique",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-evolution",
+    "3e · L’évolution du vivant",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-defenses-organisme",
+    "3e · Les défenses de l’organisme",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-vaccins-antibiotiques",
+    "3e · Vaccins et antibiotiques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-microbiote-sante",
+    "3e · Microbiote et santé",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-cerveau-sante",
+    "3e · Cerveau et santé",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-climat-actuel",
+    "3e · Le climat actuel et son évolution",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt3-gerer-ecosystemes",
+    "3e · Gérer durablement les écosystèmes",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "svt2-adn-universel",
+    "2nde · L’ADN, molécule universelle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-photosynthese-respiration",
+    "2nde · Photosynthèse et respiration cellulaire",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-cellules-tissus-organes",
+    "2nde · Des cellules aux tissus et aux organes",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-espece-classification",
+    "2nde · L’espèce et la classification du vivant",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-hormones-reproduction",
+    "2nde · Hormones et reproduction",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-ist-prevention",
+    "2nde · IST : prévention et dépistage",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-pathogenes-antibioresistance",
+    "2nde · Agents pathogènes et antibiorésistance",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-echelles-vivant",
+    "2nde · Observer le vivant à toutes les échelles",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-foret-ecosysteme",
+    "2nde · La forêt, un écosystème",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-fermentations-biotechnologies",
+    "2nde · Fermentations et biotechnologies",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt1-maladies-genetiques",
+    "1re · Maladies génétiques et thérapies",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-maladies-multifactorielles",
+    "1re · Maladies multifactorielles et facteurs de risque",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-roches-magmatiques",
+    "1re · Les roches magmatiques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-subduction-magmatisme",
+    "1re · Subduction et magmatisme",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-points-chauds",
+    "1re · Points chauds et volcanisme intraplaque",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-relief-isostasie",
+    "1re · Relief, isostasie et chaînes de montagnes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-structure-proteines",
+    "1re · Structure et fonctions des protéines",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-vih-sida",
+    "1re · Le VIH et le sida",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-medicaments-essais",
+    "1re · Médicaments et essais cliniques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-epigenetique",
+    "1re · Épigénétique et environnement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svtt-hardy-weinberg",
+    "Tle · Génétique des populations (Hardy-Weinberg)",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-speciation",
+    "Tle · La spéciation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-fleurs-pollinisation",
+    "Tle · Fleurs, pollinisation et dispersion des graines",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-muscle-atp",
+    "Tle · Le muscle et l’ATP",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-cycle-carbone",
+    "Tle · Le cycle du carbone",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-genomes-phylogenie",
+    "Tle · Génomes et phylogénie moléculaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-synapse-drogues",
+    "Tle · La synapse et l’action des drogues",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-metamorphisme",
+    "Tle · Métamorphisme et histoire des chaînes de montagnes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-transition-energetique",
+    "Tle · Ressources et transition énergétique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-thermoregulation",
+    "Tle · La thermorégulation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svt-ce2-oiseaux",
+    "CE2 · Les oiseaux : plumes, becs, nids et migrations",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-insectes",
+    "CE2 · Les insectes : six pattes et métamorphoses",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-arbres",
+    "CE2 · Les arbres : parties, saisons et âge",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-mare",
+    "CE2 · La vie dans la mare",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-ferme",
+    "CE2 · Les animaux de la ferme et ce qu’ils nous donnent",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-bord-de-mer",
+    "CE2 · Le bord de mer : marées, estran et animaux marins",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-nuit",
+    "CE2 · Les animaux de la nuit",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-nature-ville",
+    "CE2 · La nature en ville",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-proteger-nature",
+    "CE2 · Protéger la nature au quotidien",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-ce2-premiers-secours",
+    "CE2 · Petits soins et premiers secours",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "svt-cm1-adaptations",
+    "CM1 · S’adapter à son milieu : froid, chaleur, camouflage",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-ocean-vivant",
+    "CM1 · La vie dans l’océan",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-dinosaures",
+    "CM1 · Les dinosaures et les fossiles",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-parents-petits",
+    "CM1 · Parents et petits chez les animaux",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-ecrans-sante",
+    "CM1 · Écrans, sommeil et santé",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-eau-corps",
+    "CM1 · L’eau et le corps : bien s’hydrater",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-forets-monde",
+    "CM1 · Les forêts du monde et la déforestation",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-montagne",
+    "CM1 · La montagne : étages, animaux et prudence",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-animaux-domestiques",
+    "CM1 · Les animaux domestiques et leurs besoins",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm1-demarche-scientifique",
+    "CM1 · Mener une enquête scientifique",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "svt-cm2-heredite",
+    "CM2 · Ressemblances et hérédité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-interieur-terre",
+    "CM2 · L’intérieur de la Terre et les plaques",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-pollution",
+    "CM2 · Les pollutions et leurs effets",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-especes-menacees",
+    "CM2 · Les espèces menacées et leur protection",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-gaspillage",
+    "CM2 · Lutter contre le gaspillage alimentaire",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-histoire-vie",
+    "CM2 · L’histoire de la vie sur Terre",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-oeil-oreille",
+    "CM2 · L’œil et l’oreille : voir et entendre",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-poles-glaces",
+    "CM2 · Les pôles et les glaces",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "svt-cm2-nourrir-monde",
+    "CM2 · Nourrir le monde : cultures et alimentation durable",
+    [
+     "CM2"
+    ]
+   ],
+   [
     "cm-vivant",
     "CM : le vivant — classer, se nourrir, se développer, se reproduire",
     [
@@ -4876,6 +5429,706 @@
     "1re · Lentilles, couleurs et photon",
     [
      "1re"
+    ]
+   ],
+   [
+    "pc6-lumiere-ombres",
+    "6e · Lumière et ombres",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-son-vibrations",
+    "6e · Le son et les vibrations",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-electricite-securite",
+    "6e · Électricité et sécurité",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-origine-materiaux",
+    "6e · D’où viennent les matériaux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-cycle-vie-objets",
+    "6e · Cycle de vie et réparation des objets",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-structures",
+    "6e · Structures et constructions",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-recyclage",
+    "6e · Trier et recycler",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-meteo-instruments",
+    "6e · Météo et instruments de mesure",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-cuisine-transformations",
+    "6e · Les transformations en cuisine",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-robots-programmes",
+    "6e · Robots : capteurs, actionneurs et programmes",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc5-planetes",
+    "5e · Les planètes du Système solaire",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-transmission-mouvement",
+    "5e · Engrenages et transmission du mouvement",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-securite-labo",
+    "5e · La sécurité au laboratoire",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-eau-potable",
+    "5e · De la rivière au robinet : l’eau potable",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-coder-information",
+    "5e · Coder l’information : le binaire",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-mesurer-temps",
+    "5e · Mesurer le temps",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-reseaux-internet",
+    "5e · Réseaux informatiques et Internet",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-eclairage-led",
+    "5e · Éclairage, LED et économies d’énergie",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-moteur-electrique",
+    "5e · Le moteur électrique",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-vivre-espace",
+    "5e · Vivre dans l’espace",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc4-oeil-lentilles",
+    "4e · L’œil, la vision et les lentilles",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-installation-electrique",
+    "4e · L’installation électrique de la maison",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-pression",
+    "4e · La pression",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-univers-galaxies",
+    "4e · L’Univers et les galaxies",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-electricite-statique",
+    "4e · Électricité statique et foudre",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-electroaimants",
+    "4e · Les électroaimants",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-centrales-electriques",
+    "4e · Produire l’électricité : les centrales",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-demarche-experimentale",
+    "4e · La démarche expérimentale et la mesure",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-corrosion-metaux",
+    "4e · La corrosion des métaux",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-transferts-thermiques",
+    "4e · Conduction, convection et rayonnement",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc3-spectre-electromagnetique",
+    "3e · Le spectre électromagnétique",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-chute-frottements",
+    "3e · La chute des corps et les frottements",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-referentiel-mouvement",
+    "3e · Référentiel et relativité du mouvement",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-synthese-chimique",
+    "3e · La synthèse chimique",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-piles-batteries",
+    "3e · Piles et batteries : stocker l’énergie",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-ultrasons",
+    "3e · Ultrasons, infrasons et écholocation",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-energie-nucleaire",
+    "3e · Le noyau et l’énergie nucléaire",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-polymeres-plastiques",
+    "3e · Polymères et matières plastiques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-concentration-dilution",
+    "3e · Concentration et dilution",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-capteurs-mesures",
+    "3e · Capteurs et chaînes de mesure",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc2-tableau-periodique",
+    "2nde · Le tableau périodique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-ions-stabilite",
+    "2nde · Ions monoatomiques et stabilité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-mole",
+    "2nde · Compter les entités : la mole",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-ordres-grandeur",
+    "2nde · De l’atome à l’Univers : ordres de grandeur",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-spectres-lumineux",
+    "2nde · Spectres lumineux",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-lentille-image",
+    "2nde · Lentille convergente et formation d’une image",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-refraction-dispersion",
+    "2nde · Réfraction et dispersion de la lumière",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-lois-circuits",
+    "2nde · Lois des circuits électriques",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-dosage-etalonnage",
+    "2nde · Dosage par étalonnage",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-mesure-incertitudes",
+    "2nde · Mesure et incertitudes",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc1-energie-electrique",
+    "1re · Énergie et puissance électriques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-mouvement-forces",
+    "1re · Mouvement et forces : vecteur vitesse et lois de Newton",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-tableau-avancement",
+    "1re · Suivi d’une transformation : avancement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-synthese-organique",
+    "1re · Synthèse organique : étapes et rendement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-couleur-objets",
+    "1re · Couleur des objets et synthèses additive et soustractive",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-dissolution-ionique",
+    "1re · Dissolution des solides ioniques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-extraction-miscibilite",
+    "1re · Miscibilité et extraction par solvant",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-son-musique",
+    "1re · Son et musique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-pression-gaz",
+    "1re · Pression des gaz et loi de Mariotte",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-chimie-verte",
+    "1re · Chimie verte et sécurité au laboratoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ptle-automobile-securite",
+    "Tle · Automobile et sécurité routière",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-vol-avions",
+    "Tle · Le vol des avions",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-climat-bilan-radiatif",
+    "Tle · Bilan radiatif de la Terre et climat",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-observer-univers",
+    "Tle · Observer l’Univers : lunettes et télescopes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-photographie",
+    "Tle · Physique de la photographie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-materiaux-modernes",
+    "Tle · Matériaux modernes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-chimie-eau",
+    "Tle · Chimie de l’eau",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-cosmetiques-parfums",
+    "Tle · Cosmétiques et parfums",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-meteorologie-atmosphere",
+    "Tle · Physique de l’atmosphère et météorologie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-mobilite-electrique",
+    "Tle · Mobilité électrique et hydrogène",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pc-ce2-chaud-froid",
+    "CE2 · Chaud et froid : la température",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-piles",
+    "CE2 · Les piles et les batteries",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-jouets-energie",
+    "CE2 · L’énergie des jouets : ressorts, élastiques et élan",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-ciel-etoiles",
+    "CE2 · Le ciel et les étoiles",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-mesurer-temps",
+    "CE2 · Mesurer le temps : horloges, sabliers et calendriers",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-assemblages",
+    "CE2 · Assembler les objets : vis, clous, colle et emboîtements",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-cuisine",
+    "CE2 · La science en cuisine",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-eau-maison",
+    "CE2 · L’eau à la maison",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-vent-moulins",
+    "CE2 · Le vent, les moulins et les éoliennes",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-ce2-appareils-electriques",
+    "CE2 · Les appareils électriques et la sécurité",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "pc-cm1-feu-securite",
+    "CM1 · Le feu et la sécurité incendie",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-son-echo",
+    "CM1 · Le son, sa propagation et l’écho",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-velo",
+    "CM1 · La mécanique du vélo",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-energie-solaire",
+    "CM1 · L’énergie solaire",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-energie-eau",
+    "CM1 · L’eau qui produit de l’énergie : moulins et barrages",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-cadran-solaire",
+    "CM1 · L’ombre et le cadran solaire",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-orages",
+    "CM1 · Les orages : éclairs, tonnerre et sécurité",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-evaporation",
+    "CM1 · Évaporation et condensation",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-plans-maquettes",
+    "CM1 · Plans, échelles et maquettes",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm1-objets-automatiques",
+    "CM1 · Les objets automatiques : capteurs et programmes",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "pc-cm2-electricite-maison",
+    "CM2 · L’électricité de la maison : compteur, disjoncteur, sécurité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-vitesse-lumiere",
+    "CM2 · La lumière : vitesse, trajet et couleurs",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-flottaison",
+    "CM2 · Flotter ou couler : la poussée de l’eau",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-instruments-musique",
+    "CM2 · Les instruments de musique",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-previsions-meteo",
+    "CM2 · Les prévisions météo",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-explorer-planetes",
+    "CM2 · Explorer la Lune et les planètes",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-histoire-eclairage",
+    "CM2 · L’histoire de l’éclairage",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-chute-gravite",
+    "CM2 · La chute des objets et la gravité",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-dilatation",
+    "CM2 · La dilatation : la chaleur change la taille des objets",
+    [
+     "CM2"
+    ]
+   ],
+   [
+    "pc-cm2-inventions",
+    "CM2 · Les grandes inventions",
+    [
+     "CM2"
     ]
    ],
    [
