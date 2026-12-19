@@ -5,6 +5,44 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.02 — palier 30 : SVT et physique de CE2, CM1 et CM2
+
+Les sciences de l’école primaire atteignent 30 chapitres par niveau, chacun avec 20 questions et une fiche de cours adaptée à l’âge :
+
+- **SVT CE2** : oiseaux, insectes, arbres, la mare, la ferme, le bord de mer, les animaux de la nuit, la nature en ville, protéger la nature, petits soins et premiers secours.
+- **SVT CM1** : s’adapter à son milieu, la vie dans l’océan, les dinosaures, parents et petits, écrans et santé, l’eau et le corps, les forêts du monde, la montagne, les animaux domestiques, mener une enquête scientifique.
+- **SVT CM2** : hérédité, intérieur de la Terre, pollutions, espèces menacées, gaspillage alimentaire, histoire de la vie, l’œil et l’oreille, les pôles, nourrir le monde.
+- **Physique CE2** : chaud et froid, piles, énergie des jouets, ciel et étoiles, mesurer le temps, assemblages, science en cuisine, l’eau à la maison, le vent et les moulins, les appareils électriques.
+- **Physique CM1** : le feu et la sécurité incendie, son et écho, le vélo, l’énergie solaire, l’énergie de l’eau, le cadran solaire, les orages, évaporation et condensation, plans et maquettes, objets automatiques.
+- **Physique CM2** : électricité de la maison, la lumière, flotter ou couler, instruments de musique, prévisions météo, explorer les planètes, histoire de l’éclairage, chute des objets, dilatation, grandes inventions.
+
+1 180 questions nouvelles ; environ 170 questions trop proches de l’existant ont été réécrites. 560 fiches de cours en sciences. Test v15.02.
+
+## Version 15.01 — palier 30 : SVT et physique-chimie de la 2nde à la terminale
+
+Dix chapitres de plus par niveau, chacun avec 20 questions et une fiche de cours :
+
+- **SVT 2nde** : ADN universel, photosynthèse et respiration, cellules, tissus et organes, espèces et classification, hormones et reproduction, prévention des IST, pathogènes et antibiorésistance, échelles du vivant, forêt et écosystème, fermentations et biotechnologies.
+- **SVT 1re** : maladies génétiques, maladies multifactorielles, roches magmatiques, subduction et magmatisme, points chauds, relief et isostasie, structure des protéines, VIH, médicaments et essais, épigénétique.
+- **SVT Tle** : Hardy-Weinberg, spéciation, fleurs et pollinisation, muscle et ATP, cycle du carbone, génomes et phylogénie, synapse et drogues, métamorphisme, transition énergétique, thermorégulation.
+- **Physique-chimie 2nde** : tableau périodique, ions, mole, ordres de grandeur, spectres lumineux, lentille et image, réfraction et dispersion, lois des circuits, dosage par étalonnage, mesure et incertitudes.
+- **Physique-chimie 1re** : énergie électrique, mouvement et forces, tableau d’avancement, synthèse organique, couleur des objets, dissolution ionique, extraction, son et musique, pression des gaz, chimie verte.
+- **Physique-chimie Tle** (angle appliqué) : automobile et sécurité, vol des avions, bilan radiatif et climat, observer l’Univers, photographie, matériaux modernes, chimie de l’eau, cosmétiques et parfums, physique de l’atmosphère, mobilité électrique.
+
+1 200 questions nouvelles ; plus de 250 questions trop proches de l’existant ont été réécrites en situations concrètes. 501 fiches de cours en SVT, physique-chimie et technologie. Test v15.01.
+
+## Version 15.00 — palier 30 : SVT de 4e et de 3e, physique-chimie de la 6e à la 3e
+
+- **SVT 4e** : 10 nouveaux chapitres de 20 questions, avec fiche : système nerveux, organes des sens, séismes, volcans, tectonique des plaques, reproduction humaine, alimentation équilibrée, fossiles et temps géologiques, énergie des cellules, risques naturels.
+- **SVT 3e** : 10 nouveaux chapitres : ADN, gènes et chromosomes, hérédité, diversité génétique, évolution, défenses de l’organisme, vaccins et antibiotiques, microbiote et santé, cerveau et santé, climat actuel, gérer les écosystèmes.
+- **Physique-chimie 6e** : lumière et ombres, son et vibrations, électricité et sécurité, origine des matériaux, cycle de vie et réparation des objets, structures et constructions, trier et recycler, météo et instruments, transformations en cuisine, robots et programmes.
+- **Physique-chimie 5e** : planètes du Système solaire, engrenages et transmission du mouvement, sécurité au laboratoire, eau potable, coder l’information (binaire), mesurer le temps, réseaux et Internet, éclairage et LED, moteur électrique, vivre dans l’espace.
+- **Physique-chimie 4e** : l’œil et les lentilles, l’installation électrique de la maison, la pression, l’Univers et les galaxies, électricité statique et foudre, électroaimants, centrales électriques, démarche expérimentale, corrosion des métaux, conduction, convection et rayonnement.
+- **Physique-chimie 3e** : spectre électromagnétique, chute des corps et frottements, référentiel et mouvement, synthèse chimique, piles et batteries, ultrasons et écholocation, noyau et énergie nucléaire, polymères et plastiques, concentration et dilution, capteurs et mesures.
+- 1 200 questions, aucune reprise d’une question existante ; plus de 300 questions trop proches d’une question existante (dont celles du CE2 au CM2) ont été réécrites en situations concrètes. Aucune notion de lycée en 6e et 5e. Noms traduits dans les 5 autres langues.
+- La SVT compte désormais 30 chapitres de la 6e à la 3e, la physique-chimie aussi. Le décompte des fiches (test v10.20) passe à 441.
+- Test v15.00.
+
 ## Version 14.99 — palier 30 : SVT de 6e et de 5e
 
 - **SVT 6e** : 10 nouveaux chapitres de 20 questions, avec fiche : la germination, traces et indices des animaux, les milieux de vie, la répartition des êtres vivants, le déplacement des animaux, les pollinisateurs, les champignons, cultiver et élever, l’humain et l’environnement, vivre dans un milieu extrême.
