@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **944** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **80**.
+- Éléments datés : **965** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **81**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -59,8 +59,9 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 - `fiche grandes-ecoles/ge-paris-cite` : L’Université Paris Cité Créée par le décret du 20 mars 2019 (fusion de Paris Descartes, Paris Diderot et intégration de l’IPGP), en fonctionnement depuis le 1er janvier 2020. Nom officiel « Université Paris Cité » dep…
 - `fiche ens-sci/est-demo-ia` : Modèles démographiques et intelligence artificielle Modèle linéaire (suite arithmétique : on ajoute r) et exponentiel (suite géométrique : on multiplie par q) ; Malthus (1798) ; modèle logistique de Verhulst avec une …
 
-## 2026 — faits volatils (26)
+## 2026 — faits volatils (27)
 
+- `francais/fr4-lettre-epistolaire #2` : Où place-t-on la date et le lieu dans une lettre ? — en haut, généralement à droite — Exemple : « Lyon, le 12 mars 2026 ». Viennent ensuite la formule d’appel, le corps de la lettre et la formule de politesse.
 - `st2s/st2s-projet #10` : Comment se compose l’épreuve écrite de STSS à partir de la session 2027 ? — 3 h : mobilisation des connaissances (5 points), dossier documentaire (13 points), qualité rédactionnelle (2 points) — Coefficient 16. En 202…
 - `lca/lca-programme-lycee #8` : Que contient l’épreuve écrite de terminale de la spécialité LLCA (à partir de la session 2027) ? — un extrait de l’œuvre antique au programme, en langue ancienne avec sa traduction, et un extrait de l’œuvre moderne — …
 - `astrophysicien/ast-actualites-2026 #3` : Quand la version Ariane 64 a-t-elle volé pour la première fois ? — le 12 février 2026 — Ses quatre propulseurs P120C lui donnent une capacité bien plus grande, utile pour les satellites lourds et les constellations.

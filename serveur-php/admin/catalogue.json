@@ -780,6 +780,244 @@
     ]
    ],
    [
+    "fr6-schema-narratif",
+    "6e · Le schéma narratif et le narrateur",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-conte-merveilleux",
+    "6e · Le conte merveilleux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-ponctuation-dialogue",
+    "6e · La ponctuation et le dialogue",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-formation-mots",
+    "6e · La formation des mots : radical, préfixe, suffixe",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-accords-gn",
+    "6e · Les accords dans le groupe nominal",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr6-poesie",
+    "6e · La poésie : vers, rimes et images",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "fr5-chevalerie",
+    "5e · Héros et chevaliers : le roman de chevalerie",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr5-voyage-aventure",
+    "5e · Le voyage et l’aventure",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr5-comedie-moliere",
+    "5e · La comédie de Molière",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr5-univers-imaginaires",
+    "5e · Imaginer des univers nouveaux",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr5-homme-nature",
+    "5e · L’être humain est-il maître de la nature ?",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr5-phrase-complexe",
+    "5e · La phrase complexe : juxtaposition, coordination, subordination",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "fr4-nouvelle-realiste",
+    "4e · La nouvelle réaliste",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "fr4-fantastique",
+    "4e · Le récit fantastique",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "fr4-tragedie-valeurs",
+    "4e · La tragédie et les conflits de valeurs",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "fr4-lettre-epistolaire",
+    "4e · La lettre et le genre épistolaire",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "fr4-argumenter",
+    "4e · Argumenter : thèse, arguments et connecteurs",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "fr3-se-raconter",
+    "3e · Se raconter : autobiographie, mémoires et journal",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "fr3-visions-poetiques",
+    "3e · Visions poétiques du monde",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "fr3-denoncer-satire",
+    "3e · Dénoncer les travers de la société : satire et ironie",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "fr3-reussir-brevet",
+    "3e · Réussir l’épreuve de français du brevet",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "fr2-humanisme",
+    "2nde · L’humanisme et la Renaissance",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-romantisme",
+    "2nde · Le romantisme",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-realisme-naturalisme",
+    "2nde · Réalisme et naturalisme",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-registres",
+    "2nde · Les registres littéraires",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-commentaire",
+    "2nde · S’initier au commentaire de texte",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-s-informer",
+    "2nde · S’informer avec esprit critique : presse et médias",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr2-interrogation-negation",
+    "2nde · L’interrogation et la négation",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "fr1-versification",
+    "1re · La versification : mètre, rythme et rimes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-explication-lineaire",
+    "1re · L’explication linéaire à l’oral",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-narratologie",
+    "1re · Analyser le récit : narrateur, point de vue et temps",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-oral-entretien",
+    "1re · L’oral du bac : l’entretien sur l’œuvre choisie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-dissertation",
+    "1re · La dissertation : problématique, plan et exemples",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "fr1-mouvements-litteraires",
+    "1re · Les grands mouvements littéraires",
+    [
+     "1re"
+    ]
+   ],
+   [
     "cm1-x-present-er",
     "CM1 : le présent des verbes en -er",
     [
@@ -1987,6 +2225,118 @@
     ]
    ],
    [
+    "h6-premiers-etats",
+    "6e · Premiers États, premières écritures",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "h6-athenes-cites",
+    "6e · Le monde des cités grecques et la démocratie athénienne",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "h6-rome-empire",
+    "6e · Rome, de la République à l’Empire",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "h6-debuts-christianisme",
+    "6e · Les débuts du christianisme",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "h5-seigneurs-paysans",
+    "5e · Seigneurs et paysans dans la société féodale",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "h5-eglise-medievale",
+    "5e · L’Église au Moyen Âge",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "h5-villes-commerce",
+    "5e · L’essor des villes et du commerce",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "h5-grandes-decouvertes",
+    "5e · Les grandes découvertes et les nouveaux mondes",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "h5-eau-energie",
+    "5e · L’accès aux ressources : eau et énergie",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "h4-lumieres",
+    "4e · Les Lumières, un siècle de la raison",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "h4-revolution",
+    "4e · La Révolution française (de 1789 à 1799)",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "h4-industrialisation",
+    "4e · La révolution industrielle et ses effets",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "h4-mobilites-tourisme",
+    "4e · Mobilités humaines : migrations et tourisme",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "g1-espaces-ruraux",
+    "1re · géographie : les espaces ruraux, multifonctionnalité et fragmentation",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "gt-mers-oceans",
+    "Tle · géographie : mers et océans au cœur de la mondialisation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ht-monde-depuis-1990",
+    "Tle · le monde depuis les années 1990 : nouveaux rapports de puissance",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "cm2-histoire",
     "CM2 : de la République à l’Union européenne — école, industrie, guerres mondiales",
     [
@@ -2843,6 +3193,349 @@
     ]
    ],
    [
+    "svt6-regimes-chaines",
+    "6e · Régimes et chaînes alimentaires",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-cycles-vie",
+    "6e · Les cycles de vie des êtres vivants",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-besoins-plantes",
+    "6e · Les besoins des plantes vertes",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-microscope-cellule",
+    "6e · Le microscope et la cellule",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-saisons-adaptations",
+    "6e · Les êtres vivants face aux saisons",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-alimentation-humaine",
+    "6e · L’alimentation humaine",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-biodiversite",
+    "6e · La biodiversité et sa protection",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-fossiles-evolution",
+    "6e · Les fossiles et l’histoire de la vie",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-reproduction-animaux",
+    "6e · La reproduction des animaux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt6-respirer-eau-air",
+    "6e · Respirer dans l’eau et dans l’air",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "svt5-sol-decomposeurs",
+    "5e · Le sol et les décomposeurs",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "svt5-reproduction-plantes",
+    "5e · La reproduction des plantes à fleurs",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "svt5-micro-organismes-aliments",
+    "5e · Les micro-organismes et l’alimentation",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "svt5-classification",
+    "5e · Classer les êtres vivants",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "svt5-roches-paysages",
+    "5e · Roches, érosion et paysages",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "svt4-meteo-climat",
+    "4e · Météorologie et climat",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "svt2-mesurer-biodiversite",
+    "2nde · Mesurer la biodiversité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-selection-derive",
+    "2nde · Sélection naturelle et dérive génétique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-cellule-organites",
+    "2nde · La cellule et ses organites",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-enzymes",
+    "2nde · Les enzymes, catalyseurs du vivant",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-agrosystemes",
+    "2nde · Les agrosystèmes et leurs enjeux",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt2-microbiote",
+    "2nde · Le microbiote humain et la santé",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "svt1-replication-adn",
+    "1re · La réplication de l’ADN",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-mitose-cycle",
+    "1re · Mitose et cycle cellulaire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-mutations",
+    "1re · Mutations et réparation de l’ADN",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-expression-genetique",
+    "1re · L’expression de l’information génétique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-genotype-phenotype",
+    "1re · Du génotype au phénotype",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-structure-globe",
+    "1re · La structure du globe terrestre",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-tectonique",
+    "1re · La tectonique de la lithosphère",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-ecosystemes",
+    "1re · Dynamique des écosystèmes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-services-ecosystemiques",
+    "1re · Les services écosystémiques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-immunite-innee",
+    "1re · L’immunité innée",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-immunite-adaptative",
+    "1re · L’immunité adaptative",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-vaccination",
+    "1re · La vaccination",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-cancers-environnement",
+    "1re · Cancers, mutations et environnement",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svtt-meiose-brassages",
+    "Tle · Méiose et brassages génétiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-fecondation-diversite",
+    "Tle · Fécondation et diversité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-autres-diversification",
+    "Tle · Autres mécanismes de diversification",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-lignee-humaine",
+    "Tle · Histoire de la lignée humaine",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-domestication",
+    "Tle · Domestication et plantes cultivées",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-paleoclimats",
+    "Tle · Les climats du passé",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-climat-futur",
+    "Tle · Le climat du futur",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-datation",
+    "Tle · Dater les roches et les événements",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-continents",
+    "Tle · Géologie des continents",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-reflexe-myotatique",
+    "Tle · Le réflexe myotatique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-cerveau-mouvement",
+    "Tle · Cerveau et mouvement volontaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-glycemie",
+    "Tle · La régulation de la glycémie",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-stress",
+    "Tle · La réponse au stress",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-plantes-vie-fixee",
+    "Tle · La vie fixée des plantes",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "cm-vivant",
     "CM : le vivant — classer, se nourrir, se développer, se reproduire",
     [
@@ -3504,6 +4197,426 @@
     "CM2 · Circuits en série et en dérivation",
     [
      "CM2"
+    ]
+   ],
+   [
+    "ptle-produits-menagers",
+    "Tle · produits ménagers, pH et sécurité",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-sport",
+    "Tle · la mécanique du sport",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-satellites-gps",
+    "Tle · satellites, orbites et GPS",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-energie-maison",
+    "Tle · l’énergie de la maison : isolation et transferts thermiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-medicaments",
+    "Tle · la chimie des médicaments",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-telecom",
+    "Tle · télécommunications : fibre, Wi-Fi et débit",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-radioactivite-sante",
+    "Tle · radioactivité, imagerie et santé",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-condensateurs-capteurs",
+    "Tle · condensateurs et capteurs du quotidien",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-cuisine-cinetique",
+    "Tle · cuisine, conservation et cinétique chimique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-acoustique",
+    "Tle · acoustique des concerts : décibels, Doppler et interférences",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ptle-energie-environnement",
+    "Tle · énergie, rendement et environnement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pc6-mesurer",
+    "6e · Mesurer : masse, volume, température",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-aimants",
+    "6e · Aimants et magnétisme",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-flotter-couler",
+    "6e · Flotter ou couler",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-eau-nature",
+    "6e · L’eau dans la nature",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-signaux",
+    "6e · Communiquer par signaux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-chaleur-isolants",
+    "6e · Chaleur, conducteurs et isolants",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc6-machines-simples",
+    "6e · Leviers, poulies et plans inclinés",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "pc5-separer-melange",
+    "5e · Séparer les constituants d’un mélange",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-dissolution-solutions",
+    "5e · Dissolution et solutions",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-changements-etat",
+    "5e · Les changements d’état",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-air",
+    "5e · L’air qui nous entoure",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-masse-volume",
+    "5e · Masse, volume et masse volumique",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-circuits",
+    "5e · Circuits en série et en dérivation",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-lumiere",
+    "5e · La propagation de la lumière",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-energie",
+    "5e · Sources et conversions d’énergie",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-mouvements",
+    "5e · Mouvements et vitesse",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc5-soleil-terre-lune",
+    "5e · Le Soleil, la Terre et la Lune",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "pc4-transformation-chimique",
+    "4e · Les transformations chimiques",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-combustions",
+    "4e · Les combustions",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-atomes-molecules",
+    "4e · Atomes, molécules et équations",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-tension-intensite",
+    "4e · Tension et intensité",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-son",
+    "4e · Le son",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-lumiere-couleurs",
+    "4e · Lumière et couleurs",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-forces",
+    "4e · Interactions et forces",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc4-signaux",
+    "4e · Signaux et information",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "pc3-structure-atome",
+    "3e · La structure de l’atome",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-ions-tests",
+    "3e · Les ions et les tests chimiques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-poids-gravitation",
+    "3e · Poids et gravitation",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-energie-cinetique",
+    "3e · Énergie cinétique et sécurité routière",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-puissance-energie",
+    "3e · Puissance et énergie électriques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc3-loi-ohm",
+    "3e · Résistance et loi d’Ohm",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "pc2-reactif-limitant",
+    "2nde · Réactif limitant et stœchiométrie",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-synthese-extraction",
+    "2nde · Synthèse et extraction",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-identifier-espece",
+    "2nde · Identifier une espèce chimique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-gravitation",
+    "2nde · La gravitation universelle",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc2-energie-changements-etat",
+    "2nde · L’énergie des changements d’état",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "pc1-quantite-matiere",
+    "1re · Quantité de matière et concentration",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-spectrophotometrie",
+    "1re · Absorbance et dosage par étalonnage",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-oxydoreduction",
+    "1re · Oxydoréduction",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-titrage",
+    "1re · Les titrages",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-lewis-geometrie",
+    "1re · Schémas de Lewis et géométrie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-polarite-cohesion",
+    "1re · Polarité, cohésion et solubilité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-chimie-organique",
+    "1re · Chimie organique : familles et représentations",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-energie-combustions",
+    "1re · Énergie des combustions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-champs-interactions",
+    "1re · Champs et interactions",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-statique-fluides",
+    "1re · Statique des fluides",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-energie-mecanique",
+    "1re · Travail et énergie mécanique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-ondes-mecaniques",
+    "1re · Ondes mécaniques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-lentilles-photon",
+    "1re · Lentilles, couleurs et photon",
+    [
+     "1re"
     ]
    ],
    [
@@ -5050,6 +6163,328 @@
     [
      "CM1",
      "CM2"
+    ]
+   ],
+   [
+    "en6-famille",
+    "6e · La famille et la description physique",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-vetements",
+    "6e · Les couleurs et les vêtements",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-animaux",
+    "6e · Les animaux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-gouts",
+    "6e · Exprimer ses goûts",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-ecole",
+    "6e · L’école et l’emploi du temps",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-sports",
+    "6e · Sports et loisirs",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-questions-wh",
+    "6e · Les questions en Wh-",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-routine",
+    "6e · La routine et les adverbes de fréquence",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-ville",
+    "6e · La ville et les directions",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-meteo",
+    "6e · La météo et les saisons",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-corps-sante",
+    "6e · Le corps et la santé",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en-ce2-fruits-legumes",
+    "CE2 : les fruits et les légumes",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-jouets",
+    "CE2 : les jouets et les jeux",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-heure",
+    "CE2 : dire l’heure",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-fetes",
+    "CE2 : les fêtes",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-emotions",
+    "CE2 : les émotions",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-ou-est-ce",
+    "CE2 : où est-ce ? (in, on, under…)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-alphabet",
+    "CE2 : l’alphabet et épeler",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-je-sais-faire",
+    "CE2 : ce que je sais faire (can)",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en5-vacances",
+    "5e · Raconter ses vacances au prétérit",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-restaurant",
+    "5e · La nourriture et le restaurant",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-maison-taches",
+    "5e · La maison et les tâches ménagères : obligations",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-londres",
+    "5e · Visiter Londres",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-legendes",
+    "5e · Héros et légendes britanniques",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-ecrans",
+    "5e · Les écrans et la technologie",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-planete",
+    "5e · Protéger la planète",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en4-relatifs",
+    "4e · Les pronoms relatifs",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-preterit-continu",
+    "4e · Le prétérit en be + -ing",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-condition-if",
+    "4e · La condition avec if",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-etats-unis",
+    "4e · Les États-Unis",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-ecosse-galles",
+    "4e · L’Écosse et le pays de Galles",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-sante",
+    "4e · La santé et le corps",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-metiers",
+    "4e · Les métiers et l’avenir",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-sport",
+    "4e · Le sport",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-inventions-passif",
+    "4e · Les inventions et le passif",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en3-migrations",
+    "3e · Voyages et migrations",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-institutions-uk",
+    "3e · Les institutions britanniques",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-monde-anglophone",
+    "3e · Le monde anglophone",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-question-tags",
+    "3e · Question tags et réponses courtes",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-gerondif-infinitif",
+    "3e · Gérondif ou infinitif",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-reussir-epreuve",
+    "3e · Réussir l’épreuve d’anglais",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en2-generations",
+    "2nde · Vivre entre générations",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-ville-quartier",
+    "2nde · Le village, le quartier, la ville",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-exploration",
+    "2nde · Exploration et aventure",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-past-perfect",
+    "2nde · Le past perfect et l’antériorité",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en1-art-pouvoir",
+    "1re · Art et pouvoir",
+    [
+     "1re"
     ]
    ],
    [
@@ -11859,6 +13294,13 @@
     ]
    ],
    [
+    "pct-particules-chargees",
+    "Tle · particules chargées dans un champ électrique uniforme",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "pct-thermo",
     "Tle · thermodynamique : gaz parfait, premier principe, transferts thermiques, bilan radiatif",
     [
@@ -11889,6 +13331,13 @@
    [
     "pct-photon",
     "Tle · lumière et photon : effet photoélectrique, photovoltaïque, LED, laser",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "pct-lunette",
+    "Tle · la lunette astronomique afocale",
     [
      "Tle"
     ]
@@ -12451,6 +13900,13 @@
     ]
    ],
    [
+    "es1-cristaux-mailles",
+    "1re · Des édifices ordonnés : mailles, compacité et roches",
+    [
+     "1re"
+    ]
+   ],
+   [
     "es30-radioactivite",
     "Radioactivité, demi-vie et datation",
     [
@@ -12481,6 +13937,13 @@
    [
     "es1-photosynthese",
     "1re · Une conversion biologique de l’énergie solaire : la photosynthèse",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-spectre-wien",
+    "1re · Le spectre solaire et la loi de Wien",
     [
      "1re"
     ]
@@ -12537,6 +14000,13 @@
    [
     "es1-entendre",
     "1re · Entendre la musique : l’oreille, le cerveau et les risques",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-instruments",
+    "1re · Les instruments de musique : cordes, tuyaux et harmoniques",
     [
      "1re"
     ]
@@ -12889,6 +14359,13 @@
     "Épidémies : modèles, vaccination et santé publique",
     [
      "Tle"
+    ]
+   ],
+   [
+    "es1-projet-numerique",
+    "1re · Le projet expérimental et numérique",
+    [
+     "1re"
     ]
    ]
   ],
