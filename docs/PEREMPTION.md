@@ -2,7 +2,7 @@
 
 Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier à la main.
 
-- Éléments datés : **1010** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **81**.
+- Éléments datés : **1109** ; faits « volatils » (classement, places, rentrée, session, calendrier…) : **83**.
 - **À revoir maintenant** (fait volatil d’une année passée) : **0**.
 
 ## 2020 — faits volatils (10)
@@ -59,7 +59,7 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 - `fiche grandes-ecoles/ge-paris-cite` : L’Université Paris Cité Créée par le décret du 20 mars 2019 (fusion de Paris Descartes, Paris Diderot et intégration de l’IPGP), en fonctionnement depuis le 1er janvier 2020. Nom officiel « Université Paris Cité » dep…
 - `fiche ens-sci/est-demo-ia` : Modèles démographiques et intelligence artificielle Modèle linéaire (suite arithmétique : on ajoute r) et exponentiel (suite géométrique : on multiplie par q) ; Malthus (1798) ; modèle logistique de Verhulst avec une …
 
-## 2026 — faits volatils (27)
+## 2026 — faits volatils (29)
 
 - `francais/fr4-lettre-epistolaire #2` : Où place-t-on la date et le lieu dans une lettre ? — en haut, généralement à droite — Exemple : « Lyon, le 12 mars 2026 ». Viennent ensuite la formule d’appel, le corps de la lettre et la formule de politesse.
 - `st2s/st2s-projet #10` : Comment se compose l’épreuve écrite de STSS à partir de la session 2027 ? — 3 h : mobilisation des connaissances (5 points), dossier documentaire (13 points), qualité rédactionnelle (2 points) — Coefficient 16. En 202…
@@ -88,6 +88,8 @@ Généré par `node outils/peremption.js` pour l’année 2026. Ne pas modifier 
 - `fiche grandes-ecoles/ge-saclay` : L’Université Paris-Saclay Créée en 2020, 13e mondiale au classement de Shanghai 2025 et 2026 : 1re en France et en Europe continentale. Quatre grandes écoles : CentraleSupélec, AgroParisTech, ENS Paris-Saclay, Institu…
 - `fiche grandes-ecoles/ge-paris-cite` : L’Université Paris Cité Créée par le décret du 20 mars 2019 (fusion de Paris Descartes, Paris Diderot et intégration de l’IPGP), en fonctionnement depuis le 1er janvier 2020. Nom officiel « Université Paris Cité » dep…
 - `fiche grandes-ecoles/ps-calendrier` : Parcoursup 2027 : calendrier et vœux Octobre 2026 → janvier 2027 : s’informer ; carte des formations ouverte le jeudi 17 décembre 2026. Du lundi 18 janvier au jeudi 11 mars 2027 : inscription et formulation des vœux (…
+- `fiche langlais/en6-30-dates` : Les dates et les ordinaux Les mois prennent une majuscule : January, February, March. First, second, third, puis -th : fourth, fifth, twelfth. On + jour ou date : on Monday, on the 3rd of May. In + mois ou année : in …
+- `fiche langlais/en6-30-prepositions-temps` : Les prépositions de temps At + heure : at eight o’clock, at noon, at night. On + jour ou date : on Monday, on the 3rd of May. In + mois, saison, année : in July, in summer, in 2026. In the morning, in the afternoon, i…
 
 ## 2027 — faits volatils (37)
 
