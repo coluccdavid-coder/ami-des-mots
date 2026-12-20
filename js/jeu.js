@@ -275,7 +275,7 @@
     tournoi:['tournoi', 'tournoi-go', 'tournoi-go-memes', 'potes', 'potes-go', 'potes-joue', 'potes-revanche', 'potes-trash'], 'defi-pote':['defi-pote', 'defi-pote-go'],
     salon:['salon', 'salon-creer', 'salon-rejoindre', 'salon-public', 'salon-entrer-public'],
     trompe:['trompe'], oreilles:['oreilles'], vraifaux:['vraifaux'], avent:['avent'], betisier:['betisier'], maison:['maison'],
-    maths:['maths', 'maths-chap', 'maths-melange', 'maths-dom', 'maths-chercher', 'maths-notion', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'matiere-disc', 'matiere-chercher', 'matiere-notion', 'officiel', 'ma-classe', 'matieres-tout', 'atlas-3d'],
+    maths:['maths', 'maths-chap', 'maths-melange', 'maths-dom', 'maths-chercher', 'maths-notion', 'maths-defi', 'maths-tri', 'maths-tri-entr', 'maths-tri-ctrl'], sciences:['sciences', 'sciences-theme', 'matieres', 'matiere', 'matiere-niveau', 'matiere-chap', 'matiere-melange', 'matiere-disc', 'matiere-chercher', 'matiere-notion', 'officiel', 'ma-classe', 'ma-3d', 'matieres-tout', 'atlas-3d'],
     // v12.0 : examens blancs, annales et concours blancs ; niveaux experts (au-delà du bac, entrée par « matiere » : voir EXPERTS).
     examens:['maths-examen', 'matiere-examen', 'examens', 'examen-go', 'examen-suite', 'annales', 'annale-go', 'annale-suite', 'bac-tle', 'bac-tle-spe', 'bac-tle-go', 'examen-reel', 'examen-rendre', 'examen-sujet'], experts:[],
     village3d:['accueil-3d'], motscity:[]
@@ -586,7 +586,7 @@
   // qui a ouvert un écran de menu (matière, trimestres, annales, sujets…). Au rechargement, on la rejoue. Une série en cours ne peut
   // pas être reprise : on revient alors au dernier menu, jamais à l'accueil. Seules des actions qui ouvrent un écran sont rejouées
   // (jamais un réglage qui bascule, jamais une réponse).
-  const RESTAURABLES = new Set(['bienvenue', 'matieres', 'matiere', 'matieres-tout', 'matiere-niveau', 'ma-classe', 'maths', 'maths-niveau', 'sciences', 'examens', 'annales', 'officiel', 'bac-tle',
+  const RESTAURABLES = new Set(['bienvenue', 'matieres', 'matiere', 'matieres-tout', 'matiere-niveau', 'ma-classe', 'ma-3d', 'maths', 'maths-niveau', 'sciences', 'examens', 'annales', 'officiel', 'bac-tle',
     'devoirs', 'lecon-chap', 'mat-tri', 'maths-tri', 'st2s-sujets', 'reec', 'infirmier', 'ifsi', 'copies', 'carnet', 'carnet-erreurs', 'reglages', 'apropos', 'trophees', 'anglais', 'pieges', 'themes', 'histoires', 'situations', 'dictee', 'battle', 'potes', 'accueil', 'docs', 'documents']);
   const CLE_ECRAN = 'ami_ecran';
   let dernierClic = null, restauration = false, aClique = false;
@@ -3030,8 +3030,8 @@
   // v13.46 : sections les plus utilisées (coin admin) — anonyme : niveau + matière, au plus une fois par jour et par appareil.
   const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup', 'Metiers'];
   // v14.84 : les métiers et études supérieures sont comptés à part (niveau « Metiers ») au lieu d’être noyés dans la classe de l’élève.
-  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'master', 'sophrologue',
-    'prototypiste-aero', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles'];
+  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'master', 'sophrologue',
+    'prototypiste-aero', 'batiment', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles'];
   function compterSection(niveau, matiere){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     const m = String(matiere || ''), n = METIERS_SECTION.includes(m) ? 'Metiers' : String(niveau || ''); if(!NIV_SECTION.includes(n) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(m)) return;
@@ -4135,7 +4135,8 @@
     const classe = N.includes(o.classe) ? o.classe : '', tout = o.tout === true;
     // v15.03 : choix de discipline par matière (histoire-géo : 'H', 'G' ou 'EMC').
     const disc = {}; if(o.disc && typeof o.disc === 'object') for(const [k, v] of Object.entries(o.disc)) if(/^[0-9a-z-]{1,40}$/.test(k) && typeof v === 'string' && /^(H|G|EMC|d:.{1,120})$/.test(v)) disc[k] = v;
-    j.matieres = { niveau, chap, notes, derniere, classe, tout, disc }; return j.matieres;
+    const vue3d = o.vue3d === true;   // v15.05 : « 🌐 3D » choisi dans le sélecteur de classe
+    j.matieres = { niveau, chap, notes, derniere, classe, tout, disc, vue3d }; return j.matieres;
   }
   const noteSur20 = z => Math.round(20 * z.bonnes / Math.max(1, z.liste.length) * 10) / 10;
   // v6.33 : « Ma classe » — l'écran Matières ne montre que les matières de la classe, et chacune s'ouvre à ce niveau.
@@ -4146,7 +4147,9 @@
     return n === c || (['6e', '5e', '4e'].includes(c) && n === '3e') || (c === '2nde' && n === '1re') || (c === 'Tle' && /^Tle/.test(n)); };
   function choixClasse(ecran){
     const M = window.MATIERES, e = etatMatieres(); if(!M) return '';
-    const chips = M.NIVEAUX.map(n => '<button class="petit-bouton' + (n === e.classe ? ' actif' : '') + '" data-a="ma-classe" data-v="' + n + '|' + ecran + '" aria-pressed="' + (n === e.classe) + '">' + esc(nomClasse(n)) + '</button>').join('');
+    const v3 = ecran === 'matieres' && e.vue3d;   // v15.05 : la 3D se choisit comme une classe
+    const chips = M.NIVEAUX.map(n => '<button class="petit-bouton' + (n === e.classe && !v3 ? ' actif' : '') + '" data-a="ma-classe" data-v="' + n + '|' + ecran + '" aria-pressed="' + (n === e.classe && !v3) + '">' + esc(nomClasse(n)) + '</button>').join('') +
+      (ecran === 'matieres' ? '<button class="petit-bouton choix-3d' + (v3 ? ' actif' : '') + '" data-a="ma-3d" aria-pressed="' + v3 + '">' + esc(TXT('🌐 3D')) + '</button>' : '');
     return (e.classe ? '' : '<p class="pieges-intro ma-classe-question">🎒 ' + TXT('Tu es en quelle classe ? Choisis-la : on ne te montre que tes matières, et chacune s’ouvre directement à ton niveau.') + '</p>') +
       '<div class="ma-classe" role="group" aria-label="' + esc(TXT('Ma classe :')) + '">' +
       (e.classe ? '<span class="petit">🎒 ' + TXT('Ma classe :') + '</span> ' : '') +
@@ -4190,6 +4193,7 @@
         cs('matiere', 'medecine', '🩺', TXT('Médecine : licence portail santé, PASS, LAS et premières années'), TXT('Anatomie, biochimie, génétique, pharmacologie, santé publique, sémiologie')) + (M.trouver('medecine-clinique') ? cs('matiere', 'medecine-clinique', '🏥', TXT('Médecine clinique et internat'), TXT('16 spécialités : organes, urgences, peau, os, ORL, yeux, gériatrie, EDN et ECOS')) : '') + (M.trouver('infirmier') ? cs('matiere', 'infirmier', '💉', TXT('Études d’infirmier (IFSI)'), TXT('16 leçons, examen blanc, calculs de doses, stages, référentiel 2026')) : '') + cs('matiere', 'droit', '⚖️', TXT('Droit'), TXT('Institutions, bases du droit, métiers')) + (M.trouver('banque') ? cs('matiere', 'banque', '🏦', TXT('Banque, finance et assurance'), TXT('Métiers, comptes, crédit, épargne, marchés, réglementation, monnaie')) : '') + (M.trouver('ingenieur') ? cs('matiere', 'ingenieur', '🛠️', TXT('Ingénieur : prépas, écoles et sciences de l’ingénieur'), TXT('Prépas, spécialités, mécanique, électricité, matériaux')) : '') + (M.trouver('informatique') ? cs('matiere', 'informatique', '💻', TXT('Informatique et cybersécurité'), TXT('Binaire, algorithmes, réseaux, attaques et protections, métiers')) : '') +   // v13.45
        (M.trouver('enseignant') ? cs('matiere', 'enseignant', '🍎', TXT('Devenir enseignant : concours, école et pédagogie'), TXT('CRPE, CAPES, agrégation, cycles, évaluation, moyennes')) : '') + (M.trouver('architecte') ? cs('matiere', 'architecte', '📐', TXT('Devenir architecte : études, chantier et conception'), TXT('Acteurs du chantier, permis, échelles, styles, bioclimatique')) : '') +   // v13.47
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
+       (M.trouver('rh') ? cs('matiere', 'rh', '👥', TXT('Études RH et RRH : ressources humaines'), TXT('Métiers, études, recrutement, contrat, temps de travail, paie, formation, CSE, santé, égalité')) : '') +   // v15.07
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
         (M.trouver('sophrologue') ? cs('matiere', 'sophrologue', '🧘', TXT('Métier : sophrologue'), TXT('Histoire, découvertes, respiration, émotions, stress, sommeil, techniques, sport, travail, nouveautés et avenir')) : '') +   // v14.69, v14.71
@@ -4197,7 +4201,7 @@
         cs('matiere', 'astro', '🔭', 'Astrophysique', 'Étoiles, galaxies, calculs d’astrophysicien') + '</div></section>' : '');
     poser(barre(CONFIG.OUVRIR_MATIERES ? 'bienvenue' : 'accueil') + TXT('<main class="coin-anglais matieres-ecran"><h2>📚 Matières</h2><p class="pieges-intro">Le programme du CE1 au bac, avec Plumo qui vanne les erreurs (jamais toi) et t’explique la bonne réponse.</p>') +
       (window.AMI_PROGRAMMES ? AMI_PROGRAMMES.onglets('fr') : '') + heros + cartesModules('matieres-haut') + (window.EPREUVES ? ongletsExamens('matieres') : '') + choixClasse('matieres') +
-      '<div class="cartes-anglais">' +
+      (etatMatieres().vue3d ? bloc3D() + (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>' : '<div class="cartes-anglais">' +
         c('matiere', 'francais', '📝', TXT('Français'), TXT('Conjugaison, orthographe, grammaire, figures de style, littérature')) +
         (M.trouver('lespagnol') ? c('matiere', 'lespagnol', '🇪🇸', TXT('Espagnol (LVB, 5e → bac)'), TXT('Ser ou estar, passé, subjonctif, faux amis')) : '') +
         (M.trouver('lallemand') ? c('matiere', 'lallemand', '🇩🇪', TXT('Allemand (LVB, 5e → bac)'), TXT('Cas, place du verbe, parfait, Konjunktiv II')) : '') +
@@ -4219,7 +4223,21 @@
         (M.trouver('eps') ? c('matiere', 'eps', '🏃', TXT('EPS (connaissances)'), TXT('Échauffement, santé, sécurité, règles des sports')) : '') +
         (M.trouver('lca') ? c('matiere', 'lca', '🏛️', TXT('Latin et grec (5e → Tle)'), TXT('Premiers mots, mythologie, Rome, racines grecques, auteurs et programme du bac')) : '') +
       '</div>' + (fc === 'Sup' ? apresBac : '') + blocSpecialites(fc) + blocPlusLoin(fc) + blocExperts(fc) + (outils ? '<section class="domaine outils-revision"><h3>' + TXT('🧰 Outils pour réviser') + '</h3><div class="cartes-anglais">' + outils + '</div></section>' : '') + (fc !== 'Sup' ? apresBac : '') +
-      (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>');
+      (CONFIG.OUVRIR_MATIERES ? blocJeux() : '') + '</main>'));
+  }
+  // v15.05 : « 🌐 3D » dans le sélecteur de classe : tous les espaces en 3D au même endroit.
+  function bloc3D(){
+    const k = (href, ic, t1, t2) => '<a class="carte-anglais carte-3d" href="' + href + '"><span class="ic">' + ic + '</span><strong>' + esc(TXT(t1)) + '</strong><small>' + esc(TXT(t2)) + '</small></a>';
+    return '<section class="domaine espace-3d" aria-label="' + esc(TXT('🌐 La 3D')) + '"><h3>' + esc(TXT('🌐 La 3D')) + '</h3><p class="pieges-intro">' + esc(TXT('Tourne, zoome, ouvre les pièces : tous les modèles en 3D de l’appli au même endroit.')) + '</p><div class="cartes-anglais">' +
+      k('atelier-aero-3d.html', '🛩️', 'Atelier du prototypiste en 3D', 'Avion, réacteurs, hélicoptère, lanceur, satellite, station, rover : vue éclatée et fiches des pièces') +
+      k('galerie-nasa-3d.html', '🚀', 'Galerie 3D : espace et aéronautique', 'Fusées, sondes, satellites, hélicoptères, avions : des dizaines d’engins à faire tourner') +
+      k('batiment-3d.html', '🔧', 'Atelier du bâtiment en 3D', 'Tableau électrique, chaudière, climatiseur, circuit frigorifique : vue éclatée et fiches des pièces') +
+      k('anatomie-3d.html', '🫀', 'Atlas du corps humain en 3D', 'Squelette, muscles, organes : explore le corps couche par couche') +
+      k('univers-3d.html', '🪐', 'Système solaire et Univers en 3D', 'Planètes, lunes, étoiles voisines et galaxies, à la bonne échelle') +
+      k('monde-3d.html', '🌍', 'Le quartier des découvertes', 'Un village en 3D à explorer, avec des jeux de mots et des défis') +
+      (CONFIG.MOTS_CITY_CACHE ? '' : k('mots-city.html', '🛵', 'Mots City', 'L’anglais en rigolant, dans une ville en 3D')) +
+      k('labo-maths.html', '📐', 'Labo maths', 'Solides, courbes et figures à manipuler') +
+      '</div></section>';
   }
   // v10.70 : toutes les spécialités du lycée au même endroit, au même niveau (la SVT de spécialité comprise),
   // avec le bac blanc de terminale à deux spécialités. Visible en 2nde (pour choisir), en 1re, en Tle, ou sans classe choisie.
@@ -4258,6 +4276,7 @@
       ['decouvertes', '🏆', 'Grandes découvertes', 'Les plus grands théorèmes, découvertes et énigmes encore ouvertes, dans toutes les sciences', lycee],
       ['aerospatial', '✈️', 'Aéronautique et spatial', 'Voler, lancer, explorer : forces du vol, orbites, lanceurs, histoire, métiers', lycee],
       ['prototypiste-aero', '🛩️', 'Métier : prototypiste en aéronautique', 'Plans, matériaux, usinage, composites, contrôle, qualité, essais : de la 3e à l’après-bac', !fc || ['3e', '2nde', '1re', 'Tle', 'Sup'].includes(fc)],   // v14.21
+      ['batiment', '🔧', 'Métiers du bâtiment : électricité, chauffage, climatisation', 'Électricien, chauffagiste, frigoriste : circuits, chaudières, gaz, froid, climatisation, pompes à chaleur, sécurité, avec un atelier en 3D', !fc || ['3e', '2nde', '1re', 'Tle', 'Sup'].includes(fc)],   // v15.08
       ['sophrologue', '🧘', 'Métier : sophrologue', 'Histoire, découvertes, respiration, émotions, stress, sommeil, techniques, sport, travail, nouveautés et avenir', lycee],   // v14.69
       ['culture', '🎨', 'Culture générale', 'Arts, musique, inventions, économie et grandes idées, un chapitre par classe', fc !== 'Sup']].filter(x => x[4] && M.trouver(x[0]));   // v13.63 : culture générale
     if(!l.length) return '';
@@ -4868,8 +4887,9 @@
         if(e && v && b.dataset.o === 'classe' && e.classe && MATIERES.chapitres(v, e.classe).length) e.niveau = e.classe;
         return matiereAccueil(v || (e && e.derniere) || 'francais'); }
       case 'ma-classe': { const [n, ecran] = String(v).split('|'), M = window.MATIERES;
-        if(M && M.NIVEAUX.includes(n)){ const e = etatMatieres(); e.classe = n; e.niveau = n; e.tout = false; if(window.MATHS && MATHS.NIVEAUX.includes(n)) etatMaths().niveau = n; garder(); }
+        if(M && M.NIVEAUX.includes(n)){ const e = etatMatieres(); e.classe = n; e.niveau = n; e.tout = false; e.vue3d = false; if(window.MATHS && MATHS.NIVEAUX.includes(n)) etatMaths().niveau = n; garder(); }
         return ecran === 'examens' ? examensAccueil() : ecran === 'annales' ? annalesAccueil() : matieresAccueil(); }
+      case 'ma-3d': { if(window.MATIERES){ const e = etatMatieres(); e.vue3d = !e.vue3d; garder(); } return matieresAccueil(); }   // v15.05
       case 'matieres-tout': { if(window.MATIERES){ const e = etatMatieres(); e.tout = !e.tout; garder(); }
         return v === 'examens' ? examensAccueil() : v === 'annales' ? annalesAccueil() : matieresAccueil(); }
       case 'matiere-niveau': { const [id, n] = String(v).split('|'); if(window.MATIERES && MATIERES.NIVEAUX.includes(n)){ etatMatieres().niveau = n; garder(); } return matiereAccueil(id); }
@@ -4878,7 +4898,7 @@
       case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch, etatMatieres().niveau)) : matieresAccueil(); }
       case 'univers-3d': location.href = 'univers-3d.html'; return;   // v14.26
       case 'atelier-3d': location.href = 'atelier-aero-3d.html' + (v === 'prototypiste-aero' ? '' : '?m=lanceur'); return;   // v14.26
-      case 'vue-3d': { const u = String(v || ''); if(/^(atelier-aero-3d|univers-3d|galerie-nasa-3d)\.html\?[a-z0-9=&_-]+$/i.test(u)) location.href = u; return; }   // v14.29
+      case 'vue-3d': { const u = String(v || ''); if(/^(atelier-aero-3d|univers-3d|galerie-nasa-3d|batiment-3d)\.html\?[a-z0-9=&_-]+$/i.test(u)) location.href = u; return; }   // v14.29
       case 'atlas-3d': { const [m3, c3] = String(v || '').split('|'); location.href = 'anatomie-3d.html?' + (c3 ? 'chap=' + encodeURIComponent(c3) : 'm=' + encodeURIComponent(m3)); return; }   // v14.17 : atlas anatomique 3D (Médecine, Infirmier)
       case 'matiere-melange': { const sv = String(v), p = sv.indexOf('|'), mid = p < 0 ? sv : sv.slice(0, p), dc = p < 0 ? '' : sv.slice(p + 1), m = window.MATIERES && MATIERES.trouver(mid); if(!m) return matieresAccueil();
         const ds = discOk(dc) ? dc : '';   // v15.03 : mélange d’une seule discipline (ou d’un seul domaine)
