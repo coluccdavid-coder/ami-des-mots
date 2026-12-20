@@ -2419,3 +2419,7 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .recherche-notion{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
 .recherche-notion label{ flex:1 1 100%; font-weight:600; }
 .recherche-notion input{ flex:1 1 12em; min-width:0; padding:.45em .6em; border-radius:.6em; border:1px solid rgba(127,127,127,.5); font:inherit; color:inherit; background:rgba(255,255,255,.08); }
+
+/* v15.05 : « 🌐 3D » dans le sélecteur de classe */
+.ma-classe .choix-3d { font-weight: 700; }
+.espace-3d .carte-3d { text-decoration: none; }

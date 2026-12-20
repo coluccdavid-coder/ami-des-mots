@@ -5,6 +5,58 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.09 — français à 30 chapitres de la 6e à la 3e
+
+- **Palier 30 en français, de la 6e à la 3e** : 40 chapitres de 20 questions (800 questions), chacun avec sa fiche, sans aucune question déjà posée ailleurs dans l’appli (une centaine de questions qui reprenaient un fait déjà présent ont été remplacées).
+  - 6e : récits de création, l’Odyssée, les fables, les monstres, le roman d’aventures ; types et formes de phrases, déterminants, pronoms, temps du récit, sens des mots.
+  - 5e : le Roman de Renart et les fabliaux, les Mille et Une Nuits, les formes poétiques, l’amour courtois, la farce et le comique ; temps composés, compléments du verbe, adjectif, origine des mots, portrait et description.
+  - 4e : le roman policier, Les Misérables et le roman social, le conte philosophique, la science-fiction, la poésie lyrique ; proposition relative, voix passive, discours rapporté, subjonctif, connecteurs.
+  - 3e : le théâtre de l’absurde, Antigone, l’éloquence, le roman d’apprentissage, le surréalisme, l’engagement ; complétives et interrogatives indirectes, conditionnel et hypothèse, accords difficiles, texte et image.
+- Test v15.09.
+
+## Version 15.08 — Métiers du bâtiment (électricité, chauffage, climatisation) et atelier du bâtiment en 3D
+
+- **Nouvelle matière 🔧 « Métiers du bâtiment : électricité, chauffage, climatisation »** (de la 3e à l’après-bac, rubrique « Plus loin que le programme »), 10 chapitres de 20 questions avec fiche : bases de l’électricité (NF C 15-100, protections, habilitation), circuits du logement, chauffage et chaudières, gaz, circuit frigorifique et fluides (F-gaz), climatisation, pompes à chaleur (COP), rénovation énergétique (DPE, isolation, RE2020), sécurité sur les chantiers, métiers et formations (CAP, bacs pro MELEC, ICCER, MFER, MEE, BTS FED). Contenu éducatif : toute intervention réelle demande une formation et, en électricité, une habilitation.
+- **Atelier du bâtiment en 3D** (`batiment-3d.html`) : quatre maquettes pédagogiques construites en code — tableau électrique, chaudière murale à condensation, climatiseur split réversible (mode froid / mode chauffage), circuit frigorifique. Vue éclatée, noms des pièces, fiches au clic, fluides animés (rouge : chaud ou haute pression ; bleu : froid ou basse pression). Accessible par le seul bouton « 🌐 3D », placé après « Après le bac » dans le choix de la classe.
+- Test v15.08.
+
+## Version 15.07 — histoire-géo à 30 chapitres en 1re et en Tle, nouvelle matière « Études RH et RRH »
+
+- **Palier 30 en histoire-géo-EMC, 1re et Tle** : 20 chapitres de 20 questions (400 questions), chacun avec sa fiche, sans question déjà posée ailleurs.
+  - 1re (+10) : la France de 1848 à 1870, la IIIe République de 1870 à 1914, l’industrialisation, la société française au XIXe siècle, la colonisation de 1870 à 1914, l’Europe à la veille de 1914 ; les espaces productifs dans la mondialisation, la Chine, les réseaux de transport en France ; la laïcité (EMC).
+  - Tle (+10) : la crise des années 1930, les régimes totalitaires, la décolonisation, le monde bipolaire de 1947 à 1991, la France de 1945 à 1970, la France de 1974 à 1991 ; l’Union européenne dans la mondialisation, la France dans la mondialisation, coopérations et tensions ; l’environnement, enjeu démocratique (EMC).
+- **Nouvelle matière 👥 « Études RH et RRH : ressources humaines »** (Après le bac, Tle et supérieur), 10 chapitres de 20 questions avec fiche : les métiers des RH, les études, le recrutement, le contrat de travail, le temps de travail, la paie, la formation, les relations sociales, la santé au travail, l’égalité et la non-discrimination. Contenu éducatif : le droit du travail évolue, les montants qui changent chaque année (SMIC…) ne sont pas donnés.
+- **Correction v15.06** : une trentaine de questions reformulées en « Comment appelle-t-on… ? » gardaient une définition comme réponse ; la réponse est maintenant le nom attendu, avec trois autres noms plausibles. Le test vérifie désormais qu’une question qui demande un nom a bien un nom pour réponse.
+- Test v15.07.
+
+## Version 15.06 — histoire-géo à 30 chapitres de la 5e à la 2nde
+
+- **Palier 30 en histoire-géo-EMC, de la 5e à la 2nde** : 32 chapitres de 20 questions (640 questions), chacun avec sa fiche, sans aucune question déjà posée ailleurs dans l’appli (les doublons de sens repérés ont été remplacés par de nouvelles questions).
+  - 5e (+10) : Byzance et l’Europe carolingienne, l’islam et le monde musulman, les croisades, humanisme et Réformes, Louis XIV, les femmes au Moyen Âge ; la croissance démographique, richesse et pauvreté, nourrir l’humanité, le changement climatique.
+  - 4e (+10) : Napoléon, les abolitions de l’esclavage, les régimes politiques du XIXe siècle, la condition ouvrière, la Troisième République, la colonisation ; l’urbanisation du monde, la mondialisation, les villes mondiales ; la justice (EMC).
+  - 3e (+5) : la Ve République, les femmes au XXe siècle, la construction européenne ; les espaces productifs, les territoires ultramarins.
+  - 2nde (+7) : les révolutions atlantiques, la révolution scientifique, l’économie atlantique au XVIIIe siècle ; les risques, l’eau, l’énergie ; la liberté d’expression (EMC).
+- Les apostrophes manquantes du générateur de lots sont corrigées automatiquement (« l’invention » au lieu de « l invention ») ; le test le vérifie.
+- Test v15.06.
+
+## Version 15.05 — histoire-géo à 30 chapitres du CE2 à la 6e, et « 🌐 3D » dans le sélecteur de classe
+
+- **Palier 30 en histoire-géo-EMC, du CE2 à la 6e** : 28 chapitres de 20 questions (560 questions), chacun avec sa fiche, sans aucune question déjà posée ailleurs dans l’appli.
+  - CE2 (+10) : la Préhistoire, les Gaulois et les Romains, les châteaux forts, les grands monuments de France, les reliefs, les fleuves, l’Europe et ses pays, les fêtes et dates du calendrier, vivre ensemble à l’école, les grands personnages.
+  - CM1 (+8) : et avant la France (Clovis, Charlemagne, Hugues Capet), la Renaissance, les Lumières, l’Église au Moyen Âge, Henri IV et les guerres de Religion, se loger et travailler, consommer (eau, électricité, déchets), s’informer avec esprit critique.
+  - CM2 (+1) : la France après 1945 (reconstruction, Trente Glorieuses).
+  - 6e (+9) : la longue histoire de l’humanité, les récits fondateurs grecs, la vie quotidienne à Rome, la Chine des Han, la Gaule romaine, la Méditerranée antique, habiter les espaces à fortes contraintes, se repérer sur la Terre, s’engager (EMC).
+- **« 🌐 3D » dans le sélecteur de classe** de la table des matières, à côté de CE2… Tle et Après le bac : un clic affiche tous les espaces en 3D (atelier du prototypiste, galerie espace et aéronautique, atlas du corps humain, système solaire et Univers, quartier des découvertes, Mots City, labo maths). Choisir une classe revient aux matières. Le choix est mémorisé. Textes traduits en 5 langues.
+- Test v15.05.
+
+## Version 15.04 — 1re : réviser les devoirs (Télumée, l’errance, le nombre dérivé)
+
+- **Français 1re, « Pluie et vent sur Télumée Miracle » (Simone Schwarz-Bart, 1972)** : 20 questions et une fiche pour le contrôle de lecture (autrice, date, Fond-Zombi, narratrice, Reine Sans Nom, Victoire, Elie, Amboise, mémoire de l’esclavage, langue, construction du récit).
+- **Français 1re, « Habiter et errer : errance, exil et lectures cursives »** : 20 questions et une fiche. Notions (habiter, errance, exil, déracinement, narrateur interne, focalisation, champ lexical) et repères sur les trois lectures cursives proposées : *Histoire de Khady Demba* (Marie NDiaye), *L’Affaire de l’esclave Furcy* (Mohammed Aïssaoui), *Comme nous existons* (Kaoutar Harchi). Les œuvres elles-mêmes ne sont pas reproduites, pour respecter les droits d’auteur.
+- **Maths 1re (niveau mathématicien), « Nombre dérivé : taux de variation, lecture graphique et tangente »** : 20 questions aux corrections calculées et une fiche.
+- L’histoire de 1re « L’Europe entre restauration et révolution, de 1814 à 1848 » avait déjà son chapitre et sa fiche en 6 langues : la recherche « Réviser une notion » (*Printemps des peuples*, *congrès de Vienne*…) y mène directement. Aucun doublon n’a été ajouté.
+- Test v15.04.
+
 ## Version 15.03 — choisir sur quoi travailler et réviser une notion précise, dans toutes les matières
 
 - **Sur quoi veux-tu travailler ?** En haut de chaque matière, une rangée de boutons permet de choisir une partie du programme. La liste des chapitres et l’entraînement mélangé suivent ce choix, mémorisé pour chaque matière.

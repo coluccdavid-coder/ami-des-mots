@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-8f656b2f5e';
+const CACHE = 'amidesmots-132355d516';
 const FICHIERS = [
  "./",
  "index.html",
@@ -878,6 +878,24 @@ const FICHIERS = [
  "js/mat-physique-cm1-30-1.js",
  "js/mat-physique-cm2-30-1.js",
  "js/mat-histoire-6e-egypte.js",
+ "js/mat-francais-1re-telumee-errance.js",
+ "js/mat-mathematicien-1re-nombre-derive.js",
+ "js/mat-histoire-ce2-30-1.js",
+ "js/mat-histoire-cm1-30-1.js",
+ "js/mat-histoire-cm2-30-1.js",
+ "js/mat-histoire-6e-30-1.js",
+ "js/mat-histoire-5e-30-1.js",
+ "js/mat-histoire-4e-30-1.js",
+ "js/mat-histoire-3e-30-1.js",
+ "js/mat-histoire-2nde-30-1.js",
+ "js/mat-histoire-1re-30-1.js",
+ "js/mat-histoire-tle-30-1.js",
+ "js/mat-rh-30-1.js",
+ "js/mat-batiment-30-1.js",
+ "js/mat-francais-6e-30-1.js",
+ "js/mat-francais-5e-30-1.js",
+ "js/mat-francais-4e-30-1.js",
+ "js/mat-francais-3e-30-1.js",
  "js/mat-stmg-complet.js",
  "js/mat-stmg-complet-2.js",
  "js/mat-stl-complet.js",
@@ -1060,6 +1078,8 @@ const FICHIERS = [
  "js/labo-programmes.js",
  "js/labo-3d.js",
  "css/labo-maths.css",
+ "batiment-3d.html",
+ "js/batiment-3d.js",
  "univers-3d.html",
  "js/univers-3d.js",
  "js/univers-3d-donnees.js",
