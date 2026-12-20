@@ -130,7 +130,10 @@
     const annee = chs.filter(c => /^(cours-|r-)/.test(c.id) && c.banque && c.banque.length), autres = chs.filter(c => !annee.includes(c));
     const T = [[], [], []], tiers = (l, k) => l.slice(Math.round(k * l.length / 3), Math.round((k + 1) * l.length / 3));
     const couper = c => { const pool = indicesNiveau(c, niveau) || c.banque.map((_, i) => i); [0, 1, 2].forEach(k => { const idx = tiers(pool, k); if(idx.length) T[k].push({ ch:c.id, idx }); }); };
-    if(autres.length >= 3) [0, 1, 2].forEach(k => tiers(autres, k).forEach(c => T[k].push({ ch:c.id, idx:null })));
+    // v15.12 : les chapitres communs à plusieurs années (français seulement, palier 30) ne poussent pas le programme vers les premiers trimestres : le programme se découpe seul, ces chapitres se répartissent ensuite sur les trois trimestres.
+    const plus = autres.filter(c => c.frSeul && (c.niv || []).length > 1), prog = autres.filter(c => !plus.includes(c));
+    if(prog.length >= 3){ [0, 1, 2].forEach(k => tiers(prog, k).forEach(c => T[k].push({ ch:c.id, idx:null }))); plus.forEach((c, i) => T[i % 3].push({ ch:c.id, idx:null })); }
+    else if(autres.length >= 3) [0, 1, 2].forEach(k => tiers(autres, k).forEach(c => T[k].push({ ch:c.id, idx:null })));
     else autres.forEach(c => c.banque && c.banque.length ? couper(c) : T[autres.indexOf(c) % 3].push({ ch:c.id, idx:null }));   // v6.69 : un chapitre à banque est coupé même s'il a aussi un générateur
     annee.forEach(couper);
     return T.every(t => t.length) ? T : null;

@@ -2019,6 +2019,132 @@
     [
      "3e"
     ]
+   ],
+   [
+    "f2-30-classicisme",
+    "2nde · Le classicisme : raison, règles et idéal de l’honnête homme",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-racine",
+    "2nde · La tragédie racinienne : la passion et le destin",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-symbolisme",
+    "2nde · Baudelaire et le symbolisme : spleen, idéal, suggestion",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-epistolaire",
+    "2nde · Le roman épistolaire au XVIIIe siècle : lettres et points de vue",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-nouvelle",
+    "2nde · La nouvelle au XIXe siècle : réalisme, fantastique et chute",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-roman-xxe",
+    "2nde · Le roman au XXe siècle : Proust, Camus, Nouveau Roman, Oulipo",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-drame-romantique",
+    "2nde · Le drame romantique : Hugo, Musset et la bataille d’Hernani",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-enonciation",
+    "2nde · L’énonciation, la modalisation et les points de vue",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-francophonie",
+    "2nde · La littérature francophone : Afrique, Antilles, Québec, Maghreb",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f2-30-contraction-essai",
+    "2nde · La contraction de texte et l’essai : reformuler et argumenter",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "f1-30-montaigne",
+    "1re · Montaigne et l’humanisme : les Essais et le « Que sais-je ? »",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-lumieres",
+    "1re · Les Lumières : Voltaire, Montesquieu, Diderot, Rousseau",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-gouges",
+    "1re · Olympe de Gouges : écrire et combattre pour l’égalité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-moliere",
+    "1re · La comédie de Molière : corriger les mœurs par le rire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-marivaux",
+    "1re · Marivaux et Beaumarchais : jeux de l’amour et comédie sociale",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-realisme",
+    "1re · Le réalisme et le naturalisme : Balzac, Stendhal, Flaubert, Zola",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-rimbaud",
+    "1re · Rimbaud et le Cahier de Douai : émancipations créatrices",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "f1-30-rhetorique",
+    "1re · L’argumentation et la rhétorique : convaincre, persuader, réfuter",
+    [
+     "1re"
+    ]
    ]
   ],
   "histoire": [
@@ -9172,6 +9298,475 @@
      "CE1",
      "CE2"
     ]
+   ],
+   [
+    "en6-30-dates",
+    "6e · Les dates, les mois et les nombres ordinaux",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-transports",
+    "6e · Les transports : se déplacer en ville et en voyage",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-emotions",
+    "6e · Les émotions et les sentiments",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-musique",
+    "6e · La musique et les instruments",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-prepositions-temps",
+    "6e · Les prépositions de temps : at, on, in, before, after",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-petit-dejeuner",
+    "6e · Les fruits, les légumes et le petit-déjeuner",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-nature",
+    "6e · La nature, la campagne et les paysages",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-magasins",
+    "6e · Les magasins, les prix et l’argent",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-adjectifs",
+    "6e · Les adjectifs et leurs contraires",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en6-30-pluriels",
+    "6e · Les pluriels réguliers et irréguliers",
+    [
+     "6e"
+    ]
+   ],
+   [
+    "en5-30-invitations",
+    "5e · Inviter, accepter, refuser : les fêtes",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-cinema",
+    "5e · Le cinéma : genres, acteurs et opinions",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-adverbes",
+    "5e · Les adverbes de manière : slowly, well, fast",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-how",
+    "5e · Les questions avec How : old, long, far, often, many, much",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-recettes",
+    "5e · La cuisine et les recettes à l’impératif",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-australie",
+    "5e · L’Australie et la Nouvelle-Zélande",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-canada",
+    "5e · Le Canada anglophone et francophone",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-personnalite",
+    "5e · Décrire la personnalité",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-espace",
+    "5e · L’espace, les planètes et les astronautes",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en5-30-somebody",
+    "5e · Somebody, anything, nobody, everywhere",
+    [
+     "5e"
+    ]
+   ],
+   [
+    "en4-30-legendes",
+    "4e · Légendes, mystères et fantômes britanniques",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-explorateurs",
+    "4e · Les grands explorateurs du monde anglophone",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-used-to",
+    "4e · Used to : les habitudes du passé",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-voyage",
+    "4e · À l’aéroport et à l’hôtel",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-ecole",
+    "4e · L’école au Royaume-Uni et aux États-Unis",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-droits-civiques",
+    "4e · Les droits civiques aux États-Unis",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-shakespeare",
+    "4e · Shakespeare et le théâtre élisabéthain",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-ordre-adjectifs",
+    "4e · L’ordre des adjectifs : opinion, size, age, colour",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-cuisine",
+    "4e · La cuisine du monde anglophone",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en4-30-catastrophes",
+    "4e · Les catastrophes naturelles",
+    [
+     "4e"
+    ]
+   ],
+   [
+    "en3-30-reseaux",
+    "3e · Les réseaux sociaux et la vie numérique",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-inde",
+    "3e · L’Inde et le Commonwealth",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-afrique-du-sud",
+    "3e · L’Afrique du Sud, l’apartheid et Mandela",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-comparaison",
+    "3e · La comparaison avancée : as as, the more the more",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-heros",
+    "3e · Héros, modèles et figures inspirantes",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-idiomes",
+    "3e · Les expressions idiomatiques anglaises",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-argent",
+    "3e · L’argent de poche et la consommation",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-make-do",
+    "3e · Make ou do ?",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-mouvement",
+    "3e · Les prépositions de mouvement : into, across, through",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en3-30-litterature-jeunesse",
+    "3e · La littérature jeunesse anglophone",
+    [
+     "3e"
+    ]
+   ],
+   [
+    "en2-30-sports-societe",
+    "2nde · Sports et société",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-arts",
+    "2nde · Création et rapport aux arts",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-planete",
+    "2nde · Sauver la planète, penser les futurs possibles",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-passe-present",
+    "2nde · Le passé dans le présent : patrimoine et mémoire",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-soi",
+    "2nde · Représentation de soi et rapport à autrui",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-modaux-passe",
+    "2nde · Les modaux au passé : should have, must have, could have",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-articles",
+    "2nde · Les articles : a, an, the ou rien",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-debattre",
+    "2nde · Débattre et argumenter à l’oral",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-futurs",
+    "2nde · Les futurs : will be doing, will have done, be about to",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en2-30-formation-mots",
+    "2nde · La formation des mots : préfixes et suffixes",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "en1-30-identites",
+    "1re · Identités et échanges",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-prive-public",
+    "1re · Espace privé et espace public",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-citoyennete",
+    "1re · Citoyenneté et mondes virtuels",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-fictions",
+    "1re · Fictions et réalités",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-innovations",
+    "1re · Innovations scientifiques et responsabilité",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-diversite",
+    "1re · Diversité et inclusion",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-territoire",
+    "1re · Territoire et mémoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-passif",
+    "1re · Le passif avancé et have something done",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-relatives",
+    "1re · Les relatives avancées : whom, whose, which, what",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "en1-30-concession",
+    "1re · La concession : although, despite, even though",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "entle-30-institutions-us",
+    "Tle · Les institutions américaines",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-litterature",
+    "Tle · Grands auteurs de la littérature anglophone",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-travail",
+    "Tle · Le monde du travail de demain",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-quantifieurs",
+    "Tle · Les quantifieurs : both, either, neither, each, every",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-participiales",
+    "Tle · Les propositions participiales",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-causatifs",
+    "Tle · Causatifs et verbes de perception : make, let, get, see, hear",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "entle-30-bien-etre",
+    "Tle · Santé publique et bien-être",
+    [
+     "Tle"
+    ]
    ]
   ],
   "philo": [
@@ -9927,41 +10522,6 @@
     ]
    ],
    [
-    "ses-t-structure",
-    "Tle : la structure de la société française actuelle",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ses-t-mobilite",
-    "Tle : la mobilité sociale",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ses-t-travail",
-    "Tle : les mutations du travail et de l’emploi",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ses-t-engagement",
-    "Tle : l’engagement politique dans les sociétés démocratiques",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ses-t-environnement",
-    "Tle : quelle action publique pour l’environnement ?",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "ses-p-marches",
     "1re : marchés concurrentiels, imparfaits et défaillances",
     [
@@ -9973,28 +10533,6 @@
     "1re : financement de l’économie et monnaie",
     [
      "1re"
-    ]
-   ],
-   [
-    "ses-p-socialisation",
-    "1re : socialisation, liens sociaux et déviance",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "ses-p-opinion",
-    "1re : opinion publique, vote, risques et entreprises",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "cours-ses",
-    "SES 1re-Tle : marché, monnaie, croissance, socialisation, chômage, action publique",
-    [
-     "1re",
-     "Tle"
     ]
    ],
    [
@@ -10033,6 +10571,156 @@
     ]
    ],
    [
+    "ses1-calculs-marche",
+    "1re · calculs : coûts, recette, profit, offre, demande, équilibre et surplus",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-t-crises",
+    "Tle : comment expliquer les crises financières et réguler le système financier ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-s-richesses",
+    "2nde · comment crée-t-on des richesses et comment les mesure-t-on ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-s-prix",
+    "2nde · comment se forment les prix sur un marché ?",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses-30-economistes",
+    "SES · Les grands économistes",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-histoire-economique",
+    "SES · Repères d’histoire économique",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-institutions",
+    "SES · Les institutions économiques internationales",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-vocabulaire",
+    "SES · Le vocabulaire économique de base",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-comportementale",
+    "SES · L’économie comportementale",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses2-30-consommation",
+    "2nde · La consommation des ménages",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-entreprise",
+    "2nde · L’entreprise",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-budget",
+    "2nde · Budget, épargne et banques",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-numerique",
+    "2nde · L’économie numérique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-agriculture",
+    "2nde · Agriculture et alimentation",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses1-30-politique-monetaire",
+    "1re · La politique monétaire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-t-structure",
+    "Tle : la structure de la société française actuelle",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-mobilite",
+    "Tle : la mobilité sociale",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-travail",
+    "Tle : les mutations du travail et de l’emploi",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-engagement",
+    "Tle : l’engagement politique dans les sociétés démocratiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-p-socialisation",
+    "1re : socialisation, liens sociaux et déviance",
+    [
+     "1re"
+    ]
+   ],
+   [
     "ses1-socialisation",
     "1re · Comment la socialisation contribue-t-elle à expliquer les différences de comportement ?",
     [
@@ -10054,59 +10742,10 @@
     ]
    ],
    [
-    "ses1-risques-entreprise",
-    "1re · Assurance, protection sociale et gouvernance des entreprises",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "ses1-calculs-marche",
-    "1re · calculs : coûts, recette, profit, offre, demande, équilibre et surplus",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "ses1-methode-ec",
-    "1re · méthode : EC1, EC2, EC3 (épreuve composée) et lecture de données",
-    [
-     "1re"
-    ]
-   ],
-   [
-    "ses-t-crises",
-    "Tle : comment expliquer les crises financières et réguler le système financier ?",
-    [
-     "Tle"
-    ]
-   ],
-   [
     "ses-t-ecole",
     "Tle : quelle est l’action de l’École sur les destins individuels et sur la société ?",
     [
      "Tle"
-    ]
-   ],
-   [
-    "ses-t-justice",
-    "Tle : quelles inégalités sont compatibles avec les conceptions de la justice sociale ?",
-    [
-     "Tle"
-    ]
-   ],
-   [
-    "ses-s-richesses",
-    "2nde · comment crée-t-on des richesses et comment les mesure-t-on ?",
-    [
-     "2nde"
-    ]
-   ],
-   [
-    "ses-s-prix",
-    "2nde · comment se forment les prix sur un marché ?",
-    [
-     "2nde"
     ]
    ],
    [
@@ -10124,10 +10763,224 @@
     ]
    ],
    [
+    "ses-30-sociologues",
+    "SES · Les grands sociologues",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-vie-politique",
+    "SES · Institutions et vie politique en France",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses2-30-famille",
+    "2nde · La famille",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-medias",
+    "2nde · Médias et opinion publique",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-ville",
+    "2nde · La ville et les territoires",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-jeunesse",
+    "2nde · La jeunesse",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-population",
+    "2nde · La population française",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses1-30-culture",
+    "1re · Sociologie de la culture",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-30-organisations",
+    "1re · Sociologie des organisations",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "sest-30-migrations",
+    "Tle · Migrations et intégration",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-t-environnement",
+    "Tle : quelle action publique pour l’environnement ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "ses-p-opinion",
+    "1re : opinion publique, vote, risques et entreprises",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses1-risques-entreprise",
+    "1re · Assurance, protection sociale et gouvernance des entreprises",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-t-justice",
+    "Tle : quelles inégalités sont compatibles avec les conceptions de la justice sociale ?",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "ses-s-diplome",
     "2nde · quelles relations entre le diplôme, l’emploi et le salaire ?",
     [
      "2nde"
+    ]
+   ],
+   [
+    "ses2-30-travail",
+    "2nde · Le travail et l’emploi",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-impots",
+    "2nde · L’État, les impôts et la redistribution",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-developpement-durable",
+    "2nde · Le développement durable",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-protection-sociale",
+    "2nde · La protection sociale",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "ses2-30-ess",
+    "2nde · L’économie sociale et solidaire",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "sest-30-genre",
+    "Tle · Genre et inégalités",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sest-30-retraites",
+    "Tle · Les retraites",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sest-30-pauvrete",
+    "Tle · La pauvreté",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sest-30-logement",
+    "Tle · Le logement",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sest-30-discriminations",
+    "Tle · Discriminations et justice sociale",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "cours-ses",
+    "SES 1re-Tle : marché, monnaie, croissance, socialisation, chômage, action publique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses1-methode-ec",
+    "1re · méthode : EC1, EC2, EC3 (épreuve composée) et lecture de données",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ses-30-outils-statistiques",
+    "SES · Outils statistiques : taux, indices, médiane, Gini",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-enquetes",
+    "SES · Les méthodes d’enquête",
+    [
+     "2nde",
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ses-30-donnees",
+    "SES · Lire et exploiter des données",
+    [
+     "2nde",
+     "1re",
+     "Tle"
     ]
    ]
   ],
@@ -10143,6 +10996,86 @@
     "hggsp-tle",
     "Espace, mémoire, patrimoine, environnement",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-methode",
+    "Méthode · Réussir la dissertation et l’étude critique de documents",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-penseurs",
+    "Géopolitique · Les grands penseurs et notions de la géopolitique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-afrique",
+    "Géopolitique · L’Afrique, un continent au cœur des enjeux",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-inde",
+    "Géopolitique · L’Inde, puissance émergente",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-union-europeenne",
+    "Géopolitique · L’Union européenne, une puissance ?",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-amerique-latine",
+    "Géopolitique · L’Amérique latine",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-france",
+    "Géopolitique · La France, une puissance d’influence",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-demographie",
+    "Géopolitique · Démographie et puissance",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-ong",
+    "Géopolitique · ONG, lanceurs d’alerte et société civile mondiale",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hg-30-asie",
+    "Géopolitique · L’Asie de l’Est et du Sud-Est",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -10233,6 +11166,41 @@
    [
     "hg30-poles",
     "Arctique et Antarctique : des espaces polaires convoités",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hgt-30-espace",
+    "Tle · L’espace, nouvelle frontière de la puissance",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hgt-30-oceans",
+    "Tle · Les océans, espaces de puissance",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hgt-30-justice",
+    "Tle · Justice internationale et mémoires des crimes de masse",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hgt-30-patrimoine-mondial",
+    "Tle · Le patrimoine mondial, enjeu géopolitique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hgt-30-climat",
+    "Tle · Climat et géopolitique",
     [
      "Tle"
     ]
@@ -10336,6 +11304,34 @@
     ]
    ],
    [
+    "hg1-30-chine",
+    "1re · La Chine, puissance du XXIe siècle",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg1-30-etats-unis",
+    "1re · Les États-Unis, une puissance contestée",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg1-30-russie",
+    "1re · La Russie et l’espace post-soviétique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hg1-30-moyen-orient",
+    "1re · Le Moyen-Orient : frontières, ressources et rivalités",
+    [
+     "1re"
+    ]
+   ],
+   [
     "cours-hggsp",
     "HGGSP 1re-Tle : démocratie, puissance, frontières, information, guerre et paix, patrimoine, environnement",
     [
@@ -10356,6 +11352,86 @@
     "hlp-tle",
     "La recherche de soi, l’Humanité en question",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-essai",
+    "HLP · Réussir l’essai philosophique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-interpretation",
+    "HLP · Réussir l’interprétation littéraire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-platon",
+    "HLP · Platon : Idées, âme et cité",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-descartes",
+    "HLP · Descartes : méthode, doute et cogito",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-pascal",
+    "HLP · Pascal : misère et grandeur de l’homme",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-kant",
+    "HLP · Kant : Lumières, connaissance et morale",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-nietzsche",
+    "HLP · Nietzsche : la critique des valeurs",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-mythes",
+    "HLP · Les grands mythes et leur interprétation",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-vocabulaire",
+    "HLP · Le vocabulaire philosophique essentiel",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "hlp-30-spinoza",
+    "HLP · Spinoza : liberté, affects et joie",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -10388,6 +11464,41 @@
     ]
    ],
    [
+    "hlpt-30-inconscient",
+    "Tle · L’inconscient : Freud, Jung, Lacan et leurs critiques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-liberte",
+    "Tle · Liberté et existence : Sartre, Camus, Beauvoir",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-amour-amitie",
+    "Tle · Amour et amitié : du Banquet à Levinas",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-bonheur",
+    "Tle · Le bonheur : sagesses antiques et modernes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-rire",
+    "Tle · Le rire et le comique : Bergson, Rabelais, Baudelaire",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "hlp-t-creation",
     "Tle · L’humanité en question : création, continuités et ruptures",
     [
@@ -10411,6 +11522,41 @@
    [
     "hlp-t-techniques",
     "Tle · L’humanité en question : l’humain face aux sciences et aux techniques",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-progres",
+    "Tle · Le progrès en question : de Condorcet à Jonas",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-ecologie",
+    "Tle · L’humain et la nature : écologie et Anthropocène",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-travail",
+    "Tle · Le travail : aliénation, œuvre et émancipation",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-art-beau",
+    "Tle · L’art et le beau : de Kant à Duchamp",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "hlpt-30-justice",
+    "Tle · La justice : de Gygès à Rawls",
     [
      "Tle"
     ]
@@ -10451,6 +11597,34 @@
     ]
    ],
    [
+    "hlp1-30-sophistes",
+    "1re · Les sophistes et Socrate : persuader ou chercher le vrai",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-eloquence-romaine",
+    "1re · L’éloquence romaine : Cicéron, Quintilien et l’art oratoire",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-parole-sacree",
+    "1re · La parole sacrée : oracles, sermons et oraisons funèbres",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-parole-politique",
+    "1re · Parole et pouvoir politique : Machiavel, La Boétie, Orwell",
+    [
+     "1re"
+    ]
+   ],
+   [
     "hlp-p-monde",
     "1re · Les représentations du monde (Renaissance, âge classique, Lumières)",
     [
@@ -10474,6 +11648,41 @@
    [
     "hlp1-homme-animal",
     "1re · L’homme et l’animal",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-revolution-scientifique",
+    "1re · La révolution scientifique : Copernic, Galilée, Kepler",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-utopies",
+    "1re · Utopies et dystopies : de More à Huxley",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-nature-culture",
+    "1re · Nature et culture : état de nature, anthropologie, relativisme",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-traduction",
+    "1re · Langues et traduction : de Babel à l’intraduisible",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "hlp1-30-theatre-illusion",
+    "1re · Théâtre, art et illusion : le monde comme scène",
     [
      "1re"
     ]
@@ -10557,6 +11766,27 @@
     ]
    ],
    [
+    "nsi1-30-chaines",
+    "1re · Chaînes de caractères",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-codage-texte",
+    "1re · Le codage du texte : ASCII, Unicode, UTF-8",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-images",
+    "1re · Images numériques",
+    [
+     "1re"
+    ]
+   ],
+   [
     "nsi-p-tables",
     "1re · Traitement de données en tables : CSV, sélection, tri, fusion",
     [
@@ -10577,6 +11807,20 @@
     [
      "1re",
      "Tle"
+    ]
+   ],
+   [
+    "nsi1-30-html-css",
+    "1re · Construire une page HTML et CSS",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-javascript",
+    "1re · JavaScript et événements",
+    [
+     "1re"
     ]
    ],
    [
@@ -10618,6 +11862,20 @@
     ]
    ],
    [
+    "nsi1-30-processeur",
+    "1re · Le processeur et l’architecture de von Neumann",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-cartes-programmables",
+    "1re · Cartes programmables et objets connectés",
+    [
+     "1re"
+    ]
+   ],
+   [
     "nsi-p-python",
     "1re · Langages et programmation en Python : constructions, spécification, tests",
     [
@@ -10649,6 +11907,34 @@
     ]
    ],
    [
+    "nsi1-30-variables",
+    "1re · Variables, affectations et types en Python",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-boucles",
+    "1re · Boucles for et while",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-fonctions",
+    "1re · Fonctions, paramètres et portée",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-fichiers",
+    "1re · Fichiers et entrées-sorties",
+    [
+     "1re"
+    ]
+   ],
+   [
     "nsi-p-algo",
     "1re · Algorithmique : recherches, tris, gloutons, k plus proches voisins",
     [
@@ -10676,6 +11962,20 @@
     [
      "1re",
      "Tle"
+    ]
+   ],
+   [
+    "nsi1-30-dichotomie",
+    "1re · La recherche dichotomique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "nsi1-30-gloutons",
+    "1re · Les algorithmes gloutons",
+    [
+     "1re"
     ]
    ],
    [
@@ -11648,6 +12948,20 @@
     ]
    ],
    [
+    "svtt-30-biotechnologies",
+    "Tle · Les biotechnologies",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-30-fossiles",
+    "Tle · Les fossiles et l’histoire de la vie",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "svt-t-climats",
     "Tle · climats : reconstituer et comprendre les climats passés",
     [
@@ -11657,6 +12971,13 @@
    [
     "svt-t-rechauffement",
     "Tle · climats : conséquences du réchauffement et possibilités d’action",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-30-ressources-geologiques",
+    "Tle · Ressources géologiques et énergie",
     [
      "Tle"
     ]
@@ -11678,6 +12999,13 @@
    [
     "svt-t-stress",
     "Tle · comportements et stress : une vision intégrée de l’organisme",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "svtt-30-hormones",
+    "Tle · Les hormones et la régulation",
     [
      "Tle"
     ]
@@ -11732,8 +13060,36 @@
     ]
    ],
    [
+    "svt1-30-cellule",
+    "1re · La cellule et ses organites",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-30-histoire-adn",
+    "1re · L’histoire de la découverte de l’ADN",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-30-roches",
+    "1re · Roches et minéraux",
+    [
+     "1re"
+    ]
+   ],
+   [
     "svt-p-ecosystemes",
     "1re · écosystèmes et services environnementaux",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-30-sols",
+    "1re · Les sols, une ressource fragile",
     [
      "1re"
     ]
@@ -11755,6 +13111,13 @@
    [
     "svt1-inflammation",
     "1re · la réaction inflammatoire, la phagocytose et les anti-inflammatoires",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "svt1-30-vaccination",
+    "1re · La vaccination",
     [
      "1re"
     ]
@@ -11800,6 +13163,86 @@
     "1re · TP : microscope, mesures (Mesurim), molécules (Libmol) et stratégie",
     [
      "1re"
+    ]
+   ],
+   [
+    "svt-30-savants",
+    "1re-Tle · Les grands savants de la biologie",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-evolution-idees",
+    "1re-Tle · L’histoire des idées sur l’évolution",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-techniques",
+    "1re-Tle · Techniques et outils en SVT",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-classification",
+    "1re-Tle · La classification du vivant",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-epidemiologie",
+    "1re-Tle · Épidémiologie et santé publique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-biomes",
+    "1re-Tle · Biomes et écosystèmes",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-cartes-geologiques",
+    "1re-Tle · Cartes géologiques et datation",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-comportement-animal",
+    "1re-Tle · Le comportement animal",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-bioethique",
+    "1re-Tle · La bioéthique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "svt-30-calculs",
+    "1re-Tle · Les calculs en SVT",
+    [
+     "1re",
+     "Tle"
     ]
    ]
   ],
@@ -15548,6 +16991,20 @@
     ]
    ],
    [
+    "pc1-30-solutions",
+    "1re · Solutions et concentrations",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-30-atome",
+    "1re · Structure de l’atome et tableau périodique",
+    [
+     "1re"
+    ]
+   ],
+   [
     "pc1-champs",
     "1re · interactions et champs : Coulomb, gravitation, fluides au repos",
     [
@@ -15576,6 +17033,20 @@
     ]
    ],
    [
+    "pc1-30-inertie",
+    "1re · Inertie et chute libre",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-30-electricite-domestique",
+    "1re · L’électricité domestique",
+    [
+     "1re"
+    ]
+   ],
+   [
     "pc1-ondes",
     "1re · ondes mécaniques, lentilles, couleurs et photon",
     [
@@ -15599,6 +17070,20 @@
    [
     "pc1-ondes-meca",
     "1re · ondes mécaniques : retard, célérité, double périodicité, sons et séismes",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-30-son",
+    "1re · Le son et la musique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "pc1-30-couleurs",
+    "1re · Les couleurs et la vision",
     [
      "1re"
     ]
@@ -15734,6 +17219,86 @@
     "pc-bac",
     "Tle · le bac de physique-chimie 2027 : écrit, partie pratique, oral de contrôle",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-unites",
+    "1re-Tle · Unités et conversions",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-ordres-grandeur",
+    "1re-Tle · Ordres de grandeur, de l’atome à l’Univers",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-securite",
+    "1re-Tle · La sécurité au laboratoire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-verrerie",
+    "1re-Tle · Verrerie et matériel de laboratoire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-physiciens",
+    "1re-Tle · Les grands physiciens",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-chimistes",
+    "1re-Tle · Les grands chimistes et le tableau périodique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-chimie-quotidien",
+    "1re-Tle · La chimie du quotidien",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-systeme-solaire",
+    "1re-Tle · Le système solaire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-physique-sport",
+    "1re-Tle · La physique du sport",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "pc-30-mix-energetique",
+    "1re-Tle · Les énergies et le mix énergétique",
+    [
+     "1re",
      "Tle"
     ]
    ],
@@ -15902,6 +17467,13 @@
     ]
    ],
    [
+    "sit-30-eoliennes",
+    "Tle · Les éoliennes : fonctionnement et dimensionnement",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "si30-conversion",
     "Tle · conversion d’énergie électrique : hacheur, onduleur, moteurs, batteries",
     [
@@ -15923,6 +17495,13 @@
     ]
    ],
    [
+    "sit-30-cybersecurite",
+    "Tle · Cybersécurité des systèmes industriels",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "si30-fiabilite",
     "Tle · fiabilité, maintenance et sécurité des systèmes",
     [
@@ -15932,6 +17511,13 @@
    [
     "sit-physique",
     "Tle · sciences physiques : ondes, condensateur, transferts thermiques, mécanique",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "sit-30-telecoms",
+    "Tle · Ondes et télécommunications",
     [
      "Tle"
     ]
@@ -15955,6 +17541,110 @@
     "si-bac",
     "Tle · le bac de SI 2027 : écrit de 3 h 30, partie pratique, note finale",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-inventions",
+    "1re-Tle · Grandes inventions et ingénieurs",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-automobile",
+    "1re-Tle · L’automobile : architecture et motorisations",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-aviation",
+    "1re-Tle · L’aviation : comment vole un avion",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-ferroviaire",
+    "1re-Tle · Le ferroviaire et le TGV",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-ponts",
+    "1re-Tle · Ponts et ouvrages d’art",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-domotique",
+    "1re-Tle · Domotique et maison connectée",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-velo",
+    "1re-Tle · Le vélo, un système mécanique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-fluides",
+    "1re-Tle · Pneumatique et hydraulique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-biomedical",
+    "1re-Tle · L’ingénierie biomédicale",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-spatial",
+    "1re-Tle · L’ingénierie spatiale",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-composants",
+    "1re-Tle · Les composants électroniques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-metiers",
+    "1re-Tle · Métiers et études d’ingénieur",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "si-30-innovation",
+    "1re-Tle · Propriété industrielle et innovation",
+    [
+     "1re",
      "Tle"
     ]
    ]
@@ -15996,6 +17686,34 @@
     ]
    ],
    [
+    "ll1-30-romantiques",
+    "1re · Les poètes romantiques anglais : Wordsworth, Coleridge, Keats, Shelley, Blake",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-broadway",
+    "1re · Broadway et la comédie musicale",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-origines",
+    "1re · Aux origines : Beowulf, Chaucer, la légende arthurienne",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-policier",
+    "1re · Le roman policier anglophone : Poe, Conan Doyle, Christie, Chandler",
+    [
+     "1re"
+    ]
+   ],
+   [
     "ll1-rencontres",
     "1re · l’amour et l’amitié : Shakespeare, Austen, Brontë, Steinbeck",
     [
@@ -16017,6 +17735,41 @@
     ]
    ],
    [
+    "ll1-30-victoriens",
+    "1re · Le roman victorien : Dickens, les Brontë, Eliot, Hardy",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-individu-groupe",
+    "1re · L’individu et le groupe : Golding, Steinbeck, Miller, Salinger",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-rencontre-coloniale",
+    "1re · La rencontre coloniale : Defoe, Conrad, Forster, Kipling, Achebe",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-shakespeare",
+    "1re · Les tragédies de Shakespeare : Macbeth, Othello, King Lear, The Tempest",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "ll1-30-feminin",
+    "1re · Écrire au féminin : Wollstonecraft, Woolf, Angelou, Atwood",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llt-arts",
     "Tle · art et contestation : chansons engagées, Harlem Renaissance, satire",
     [
@@ -16026,6 +17779,13 @@
    [
     "llt-debat",
     "Tle · l’art qui fait débat et l’art du débat : rhétorique, censure, grands discours",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-afro-americains",
+    "Tle · La littérature afro-américaine : Douglass, Hughes, Ellison, Baldwin, Morrison",
     [
      "Tle"
     ]
@@ -16052,6 +17812,20 @@
     ]
    ],
    [
+    "llt-30-roman-americain",
+    "Tle · Le roman américain du XXe siècle : Faulkner, Hemingway, Fitzgerald",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-roman-contemporain",
+    "Tle · Le roman britannique contemporain : Ishiguro, McEwan, Smith, Mantel",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llt-voyages",
     "Tle · exploration, ancrages et héritages, migration et exil",
     [
@@ -16061,6 +17835,41 @@
    [
     "llt-monde",
     "Tle · littératures du monde anglophone : héritages coloniaux, diasporas, identités",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-beat-route",
+    "Tle · La Beat Generation et la littérature de la route",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-irlande",
+    "Tle · La littérature irlandaise : Joyce, Yeats, Heaney, Wilde",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-ecosse-galles",
+    "Tle · L’Écosse et le pays de Galles en littérature",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-canada-oceanie",
+    "Tle · Littératures du Canada, de l’Australie et de la Nouvelle-Zélande",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llt-30-villes",
+    "Tle · Londres et New York en littérature",
     [
      "Tle"
     ]
@@ -16100,6 +17909,86 @@
     "ll-bac",
     "Tle · l’épreuve de LLCER anglais : écrit de 3 h 30, oral de 20 minutes",
     [
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-versification",
+    "Méthode · La versification anglaise",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-figures",
+    "Méthode · Les figures de style en anglais",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-histoire-langue",
+    "Méthode · Histoire de la langue anglaise",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-analyse-filmique",
+    "Méthode · Le vocabulaire de l’analyse filmique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-critique",
+    "Méthode · Le vocabulaire de la critique littéraire",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-presse",
+    "Méthode · La presse et les médias anglophones",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-discours",
+    "Méthode · Les grands discours anglophones",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-allusions",
+    "Méthode · Allusions bibliques et mythologiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-peinture",
+    "Méthode · Peinture et photographie anglophones",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "ll-30-humour",
+    "Méthode · L’humour britannique",
+    [
+     "1re",
      "Tle"
     ]
    ]
@@ -16928,6 +18817,34 @@
     ]
    ],
    [
+    "lle1-30-generation-98",
+    "1re · La Génération de 98 : Machado, Unamuno, Baroja, Valle-Inclán",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-siglo-de-oro",
+    "1re · Le Siècle d’or : Garcilaso, Lope, Calderón, Góngora, Quevedo",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-musiques",
+    "1re · Les musiques du monde hispanique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-mexique-revolution",
+    "1re · Le Mexique de la Révolution : Rulfo, Fuentes, Zapata, Villa",
+    [
+     "1re"
+    ]
+   ],
+   [
     "lles1-diversite",
     "1re · diversité du monde hispanophone : al-Andalus, langues, métissages, variétés de l’espagnol",
     [
@@ -16963,6 +18880,34 @@
     ]
    ],
    [
+    "lle1-30-garcia-marquez",
+    "1re · Gabriel García Márquez et la Colombie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-borges-rio-plata",
+    "1re · Borges et le Río de la Plata",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-caraibes",
+    "1re · Les Caraïbes hispaniques : Cuba, Porto Rico, Saint-Domingue",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lle1-30-gastronomie",
+    "1re · Gastronomie du monde hispanique",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llest-imaginaires",
     "Tle · imaginaires et réalités : Quichotte, picaresque, Don Juan, réalisme magique, mythes",
     [
@@ -16984,6 +18929,41 @@
     ]
    ],
    [
+    "llet-30-realisme-magique",
+    "Tle · Le réalisme magique : Asturias, Carpentier, Rulfo, Allende",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-poesie-latino",
+    "Tle · La poésie latino-américaine : Darío, Mistral, Neruda, Paz, Vallejo",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-goya",
+    "Tle · Goya et la peinture espagnole",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-bd-humour",
+    "Tle · Bande dessinée et humour hispaniques : Mafalda, Mortadelo",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-mythes",
+    "Tle · Les mythes du monde hispanique : Don Juan, Don Quichotte, El Dorado",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llest-dominations",
     "Tle · dominations et insoumissions : conquête, indépendances, révolutions, émancipations",
     [
@@ -16998,6 +18978,13 @@
     ]
    ],
    [
+    "llet-30-ecrivaines",
+    "Tle · Les écrivaines du monde hispanique",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llest-monde",
     "Tle · l’Espagne et l’Amérique latine dans le monde : prix Nobel, cinéma, Europe, enjeux",
     [
@@ -17007,6 +18994,34 @@
    [
     "llest-amerique",
     "Tle · l’Amérique latine aujourd’hui : Mercosur, migrations, Amazonie, langue et influence",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-roman-espagnol",
+    "Tle · Le roman espagnol contemporain : Cela, Delibes, Marías, Cercas",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-espagnol-usa",
+    "Tle · L’espagnol aux États-Unis : chicanos, spanglish, frontière",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-afrique-asie",
+    "Tle · L’espagnol en Afrique et en Asie : Guinée équatoriale, Philippines",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "llet-30-savants",
+    "Tle · Les savants du monde hispanique",
     [
      "Tle"
     ]
@@ -17029,6 +19044,86 @@
    [
     "lles-grammaire",
     "Grammaire à l’infini : ser, estar ou hay ; subjonctif ; temps du passé",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-faux-amis",
+    "Méthode · Les faux amis",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-expressions",
+    "Méthode · Les expressions idiomatiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-traduction-temps",
+    "Méthode · Traduire les temps et les tournures",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-film",
+    "Méthode · Le vocabulaire du film",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-metrique",
+    "Méthode · La métrique espagnole",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-presse",
+    "Méthode · La presse hispanique",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-connecteurs",
+    "Méthode · Les connecteurs logiques",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-variantes",
+    "Méthode · Les variantes de l’espagnol",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-image",
+    "Méthode · Commenter une image en espagnol",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lle-30-histoire-langue",
+    "Méthode · Histoire de la langue espagnole",
     [
      "1re",
      "Tle"
@@ -17072,6 +19167,34 @@
     ]
    ],
    [
+    "lal1-30-goethe-schiller",
+    "1re · Goethe, Schiller et Weimar : Sturm und Drang et classicisme",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-kafka",
+    "1re · Kafka et la Prague de langue allemande",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-bauhaus",
+    "1re · Le Bauhaus, l’architecture et le design",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-poesie",
+    "1re · La poésie de langue allemande : Heine, Novalis, Rilke, Celan",
+    [
+     "1re"
+    ]
+   ],
+   [
     "llal1-memoire",
     "1re · mémoire : nazisme, RDA, mur de Berlin, lieux et œuvres de mémoire",
     [
@@ -17088,6 +19211,27 @@
    [
     "llal1-weimar",
     "1re · de l’Empire à Weimar : Bismarck, 1918, années vingt, crise de la démocratie",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-moyen-age",
+    "1re · Le Moyen Âge germanique : Saint-Empire, Hanse, Minnesang",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-vienne",
+    "1re · Vienne 1900 : Klimt, Freud, Schnitzler, Zweig, Mahler",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "lal1-30-resistance",
+    "1re · Résister au nazisme : Stauffenberg, Elser, Bonhoeffer, les Justes",
     [
      "1re"
     ]
@@ -17114,6 +19258,34 @@
     ]
    ],
    [
+    "lalt-30-sport",
+    "Tle · Le sport dans l’espace germanophone",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-medias",
+    "Tle · Les médias : Spiegel, Bild, ARD, ZDF",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-economie",
+    "Tle · L’économie allemande : miracle économique, Mittelstand, cogestion",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-femmes",
+    "Tle · Femmes et égalité dans l’espace germanophone",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llalt-voyages",
     "Tle · voyages : Goethe, Humboldt, Luther, exils, Europe",
     [
@@ -17128,8 +19300,36 @@
     ]
    ],
    [
+    "lalt-30-emigration",
+    "Tle · L’émigration germanophone vers l’Amérique et le monde",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-fleuves",
+    "Tle · Les fleuves : Rhin, Danube, Elbe",
+    [
+     "Tle"
+    ]
+   ],
+   [
     "llalt-mythologies",
     "Tle · mythologies : Nibelungen, Lorelei, Faust, forêt, héros et légendes",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-fetes",
+    "Tle · Fêtes et traditions : Avent, carnaval, Oktoberfest",
+    [
+     "Tle"
+    ]
+   ],
+   [
+    "lalt-30-jeunesse",
+    "Tle · La littérature jeunesse : Kästner, Ende, Spyri, Funke",
     [
      "Tle"
     ]
@@ -17176,6 +19376,86 @@
    [
     "llal-grammaire",
     "Grammaire à l’infini : cas après les prépositions, place du verbe, genre des noms",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-expressions",
+    "Méthode · Les expressions idiomatiques allemandes",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-mots-composes",
+    "Méthode · Les mots composés",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-verbes-particule",
+    "Méthode · Les verbes à particule",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-rection",
+    "Méthode · La rection des verbes : prépositions et cas",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-passif",
+    "Méthode · Le passif et le discours indirect",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-connecteurs",
+    "Méthode · Connecteurs et subordonnées",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-presse",
+    "Méthode · La presse germanophone",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-image",
+    "Méthode · Commenter une image en allemand",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-film",
+    "Méthode · Le vocabulaire du film et du théâtre",
+    [
+     "1re",
+     "Tle"
+    ]
+   ],
+   [
+    "lal-30-histoire-langue",
+    "Méthode · Histoire de la langue allemande",
     [
      "1re",
      "Tle"

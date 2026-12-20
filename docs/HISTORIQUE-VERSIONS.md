@@ -5,6 +5,80 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.12 — SVT, physique-chimie, SI et NSI : palier 30
+
+- **64 nouveaux chapitres** de 20 questions expliquées, avec une fiche chacun. SVT, physique-chimie et sciences de l’ingénieur passent à 30 chapitres en 1re et en terminale ; la NSI passe à 30 chapitres en 1re (la terminale en avait déjà 30).
+- **SVT (+19)** :
+  - 1re : la cellule et ses organites, l’histoire de la découverte de l’ADN, roches et minéraux, la vaccination, les sols.
+  - Tle : les biotechnologies, les fossiles et l’histoire de la vie, les hormones et la régulation, ressources géologiques et énergie.
+  - 1re et Tle : grands savants de la biologie, histoire des idées sur l’évolution, techniques et outils, classification du vivant, épidémiologie, biomes, cartes géologiques et datation, comportement animal, bioéthique, calculs en SVT.
+- **Physique-chimie (+16)** :
+  - 1re : solutions et concentrations, structure de l’atome et tableau périodique, inertie et chute libre, électricité domestique, son et musique, couleurs et vision.
+  - 1re et Tle : unités et conversions, ordres de grandeur, sécurité au laboratoire, verrerie, grands physiciens, grands chimistes, chimie du quotidien, système solaire, physique du sport, mix énergétique.
+- **Sciences de l’ingénieur (+16)** :
+  - Tle : éoliennes, cybersécurité des systèmes industriels, ondes et télécommunications.
+  - 1re et Tle : grandes inventions, automobile, aviation, ferroviaire, ponts, domotique, vélo, pneumatique et hydraulique, ingénierie biomédicale, ingénierie spatiale, composants électroniques, métiers d’ingénieur, propriété industrielle et innovation.
+- **NSI 1re (+13)** : variables et types, boucles, fonctions, fichiers, chaînes de caractères, codage du texte, images numériques, recherche dichotomique, algorithmes gloutons, HTML et CSS, JavaScript, processeur, cartes programmables.
+- Environ 150 questions qui recoupaient des questions existantes (physique, SNT, astronomie, ST2S, STI2D) ont été remplacées. Aucune question n’est posée deux fois dans l’application.
+- **SES (suite de la 15.11)** : les 34 chapitres SES du palier 30 proposent aussi les calculs de leur domaine (marché, sociologie, environnement, méthode), comme tous les chapitres de SES depuis la v13.7. Le test v10.56 (SES traduites en allemand) ne compte plus les chapitres en français seulement, qui ne sont pas traduits.
+- **Contrôles par trimestre** : les chapitres communs à plusieurs années (en français seulement) ne repoussent plus le programme vers les premiers trimestres. Le programme de l’année se découpe seul en trois, puis ces chapitres se répartissent à tour de rôle sur les trois trimestres. Sans cela, le 3e trimestre de SVT de terminale n’aurait contenu que des chapitres de méthode.
+- Le test v10.75 (physique-chimie de spécialité) compte maintenant 960 questions au lieu de 640 (+ 16 chapitres en français seulement).
+- Nouveau test `v15.12` : 64 chapitres et 1 280 questions, au moins 30 chapitres en 1re et en Tle, répartition, domaines groupés, aucune question déjà posée ailleurs, quatre réponses distinctes, explications d’au moins 80 caractères, juge, fiches, noms dans les 5 langues, séries de 20 questions.
+
+- Le test v13.69 (NSI rangée par rubriques) compte maintenant 43 chapitres de NSI au lieu de 30, et jusqu’à 7 chapitres par rubrique en 1re (13 chapitres de 1re ajoutés).
+- Les fiches des 19 nouveaux chapitres de SVT de spécialité sont rangées sous « svt/… », comme toutes les fiches de SVT de spécialité depuis la v10.70 (« svt-spe/… » y renvoie) ; le test v10.20 compte 579 fiches au lieu de 560.
+---
+
+## Version 15.11 — HLP, LLCER anglais, espagnol et allemand, HGGSP, SES : palier 30
+
+- **162 nouveaux chapitres** de 20 questions expliquées, avec une fiche chacun. HLP, LLCER anglais, espagnol et allemand et HGGSP passent à 30 chapitres en 1re et en terminale ; les SES passent à 30 chapitres en 2nde, en 1re et en terminale. Les chapitres de méthode valent pour plusieurs années.
+- **HLP (+29)** :
+  - 1re : sophistes, éloquence romaine, parole sacrée, parole politique, révolution scientifique, utopies, nature et culture, traduction, théâtre et illusion.
+  - Tle : inconscient, liberté, progrès, écologie, travail, amour et amitié, art et beau, justice, bonheur, rire.
+  - 1re et Tle : l’essai et l’interprétation, Platon, Descartes, Pascal, Kant, Nietzsche, Spinoza, mythes, vocabulaire philosophique.
+- **LLCER anglais (+27)** :
+  - 1re : poètes romantiques, roman victorien, individu et groupe, Broadway, rencontre coloniale, origines médiévales, tragédies de Shakespeare, écrire au féminin, roman policier.
+  - Tle : littérature afro-américaine, Beat Generation, Irlande, Écosse et pays de Galles, roman américain du XXe siècle, Canada et Océanie, roman britannique contemporain, Londres et New York.
+  - 1re et Tle : versification, figures de style, histoire de la langue, analyse filmique, critique littéraire, presse, grands discours, allusions, peinture et photographie, humour britannique.
+- **LLCER espagnol (+28)** :
+  - 1re : Génération de 98, Siècle d’or, García Márquez, Borges et le Río de la Plata, Caraïbes, gastronomie, musiques, Mexique de la Révolution.
+  - Tle : réalisme magique, poésie latino-américaine, roman espagnol contemporain, Goya et la peinture, l’espagnol aux États-Unis, bande dessinée et humour, mythes, écrivaines, Afrique et Asie hispaniques, savants.
+  - 1re et Tle : faux amis, expressions idiomatiques, traduction des temps, vocabulaire du film, métrique, presse, connecteurs, variantes de l’espagnol, commentaire d’image, histoire de la langue.
+- **LLCER allemand (+25)** :
+  - 1re : Goethe, Schiller et Weimar, Kafka et la Prague de langue allemande, le Bauhaus, la poésie, le Moyen Âge germanique, Vienne 1900, résister au nazisme.
+  - Tle : sport, médias, économie, femmes et égalité, émigration, fleuves, fêtes et traditions, littérature jeunesse.
+  - 1re et Tle : expressions idiomatiques, mots composés, verbes à particule, rection des verbes, passif et discours indirect, connecteurs, presse, image, film et théâtre, histoire de la langue.
+- **HGGSP (+19)** :
+  - 1re : la Chine, les États-Unis, la Russie et l’espace post-soviétique, le Moyen-Orient.
+  - Tle : l’espace, les océans, la justice internationale, le patrimoine mondial, le climat.
+  - 1re et Tle : méthode, penseurs de la géopolitique, Afrique, Inde, Union européenne, Amérique latine, France, démographie, ONG et société civile, Asie orientale.
+- **SES (+34)** :
+  - 2nde, 1re et Tle : grands économistes, grands sociologues, histoire économique, outils statistiques, méthodes d’enquête, institutions internationales, vie politique, vocabulaire, lecture de données, économie comportementale.
+  - 2nde : consommation, entreprise, travail et emploi, budget et épargne, impôts et redistribution, développement durable, famille, médias, ville, numérique, jeunesse, protection sociale, ESS, agriculture, population française.
+  - 1re : politique monétaire, sociologie de la culture, sociologie des organisations.
+  - Tle : genre, migrations, retraites, pauvreté, logement, discriminations et justice sociale.
+- Les nouveaux chapitres rejoignent les chapitres de leur domaine (domaines groupés). En anglais, les chapitres communs s’affichent avec la classe choisie (« Year 12 », « Year 13 »).
+- Environ 320 questions qui recoupaient des questions existantes (philosophie, anglais, espagnol, histoire) ont été remplacées par des faits nouveaux. Aucune question n’est posée deux fois dans l’application.
+- Nouveaux tests `v15.11` : 162 chapitres et 3 240 questions, domaines groupés, au moins 30 chapitres par niveau, répartition 1re / Tle / commun, aucune question déjà posée ailleurs, quatre réponses distinctes, explications d’au moins 80 caractères, juge, fiches, noms dans les 5 langues, séries de 20 questions.
+
+---
+
+## Version 15.10 — français 2nde et 1re, anglais de la 6e à la terminale : palier 30
+
+- **Français 2nde (+10) et 1re (+8)** : 18 chapitres de 20 questions avec fiche. Ces deux niveaux passent à 30 chapitres.
+  - 2nde : le classicisme, la tragédie racinienne, Baudelaire et le symbolisme, le roman épistolaire, la nouvelle au XIXe siècle, le roman au XXe siècle, le drame romantique, l’énonciation et la modalisation, la littérature francophone, la contraction de texte et l’essai.
+  - 1re : Montaigne et l’humanisme, les Lumières, Olympe de Gouges, la comédie de Molière, Marivaux et Beaumarchais, le réalisme et le naturalisme, Rimbaud et le Cahier de Douai, l’argumentation et la rhétorique.
+- **Anglais (+67 chapitres)** : chaque niveau de la 6e à la terminale atteint 30 chapitres.
+  - 6e : dates et ordinaux, transports, émotions, musique, prépositions de temps, petit-déjeuner, nature, magasins et argent, adjectifs contraires, pluriels.
+  - 5e : invitations et fêtes, cinéma, adverbes de manière, questions en How, recettes, Australie et Nouvelle-Zélande, Canada, personnalité, espace, somebody et anything.
+  - 4e : légendes et mystères, explorateurs, used to, aéroport et hôtel, l’école anglophone, droits civiques, Shakespeare, ordre des adjectifs, cuisine anglophone, catastrophes naturelles.
+  - 3e : réseaux sociaux, l’Inde et le Commonwealth, l’Afrique du Sud et Mandela, comparaison avancée, héros, expressions idiomatiques, argent de poche, make et do, prépositions de mouvement, littérature jeunesse.
+  - 2nde : sports et société, création et arts, sauver la planète, patrimoine et mémoire, représentation de soi, modaux au passé, articles, débattre, futurs, formation des mots.
+  - 1re : identités et échanges, espace privé et public, citoyenneté et mondes virtuels, fictions et réalités, innovations et responsabilité, diversité et inclusion, territoire et mémoire, passif avancé, relatives avancées, concession.
+  - Terminale (+7) : institutions américaines, grands auteurs anglophones, travail de demain, quantifieurs, participiales, causatifs et perception, santé et bien-être.
+- 1 700 questions au total. Aucune ne reprend une question déjà posée dans l’appli : environ 130 questions qui doublaient un fait existant ont été remplacées.
+- Test v15.10.
+
 ## Version 15.09 — français à 30 chapitres de la 6e à la 3e
 
 - **Palier 30 en français, de la 6e à la 3e** : 40 chapitres de 20 questions (800 questions), chacun avec sa fiche, sans aucune question déjà posée ailleurs dans l’appli (une centaine de questions qui reprenaient un fait déjà présent ont été remplacées).
