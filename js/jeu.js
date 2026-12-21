@@ -4234,7 +4234,7 @@
       k('batiment-3d.html', '🔧', 'Atelier du bâtiment en 3D', 'Tableau électrique, chaudière, climatiseur, circuit frigorifique : vue éclatée et fiches des pièces') +
       k('anatomie-3d.html', '🫀', 'Atlas du corps humain en 3D', 'Squelette, muscles, organes : explore le corps couche par couche') +
       k('univers-3d.html', '🪐', 'Système solaire et Univers en 3D', 'Planètes, lunes, étoiles voisines et galaxies, à la bonne échelle') +
-      k('monde-3d.html', '🌍', 'Le quartier des découvertes', 'Un village en 3D à explorer, avec des jeux de mots et des défis') +
+      (CONFIG.VILLAGE_CACHE ? '' : k('monde-3d.html', '🌍', 'Le quartier des découvertes', 'Un village en 3D à explorer, avec des jeux de mots et des défis')) +   // v15.15 : village masqué → pas de carte qui renvoie à l’accueil
       (CONFIG.MOTS_CITY_CACHE ? '' : k('mots-city.html', '🛵', 'Mots City', 'L’anglais en rigolant, dans une ville en 3D')) +
       k('labo-maths.html', '📐', 'Labo maths', 'Solides, courbes et figures à manipuler') +
       '</div></section>';

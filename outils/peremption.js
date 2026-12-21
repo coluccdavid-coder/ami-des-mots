@@ -30,6 +30,9 @@ const VERIFIES = [
   ['Depuis quand l’Université Paris-Saclay existe-t-elle', 2026, 'Shanghai 2026 : 13e, toujours dans le top 20'],
   ['À quoi sert l’assurance emprunteur', 2026, 'loi Lemoine (2022) toujours en vigueur'],
   ['Droit de terminale : contrat, responsabilité', 2026, 'loi du 14 février 2022 sur l’entrepreneur individuel (patrimoines séparés) toujours en vigueur'],   // v13.87
+  ['Comment s’appelle aujourd’hui la natation synchronisée', 2026, 'nom « natation artistique » depuis 2017 ; épreuves ouvertes aux hommes aux Jeux depuis Paris 2024'],   // v15.13
+  ['Que désigne la féminisation des instances sportives', 2026, 'loi du 2 mars 2022 visant à démocratiser le sport en France toujours en vigueur'],   // v15.13
+  ['Quelle spécialité de 1re et terminale porte sur l’éducation physique', 2026, 'spécialité EPPCS toujours proposée en 1re et en terminale'],   // v15.13
   ['Le present perfect', 9999, 'exemple de grammaire'], ['L’essentiel de l’anglais en 4e', 9999, 'exemple de grammaire'],
   ['Construction européenne, ONU et mondialisation', 2026, '193 États membres de l’ONU'],
   ['Géographie 5e : population, ressources', 2026, 'toujours plus de 8 milliards'],

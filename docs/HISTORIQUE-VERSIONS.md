@@ -5,6 +5,78 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.16 — SVT, physique, histoire-géographie et français au CE1 : palier 30
+
+- **92 nouveaux chapitres** de 20 questions expliquées (1 840 questions) pour le CE1, avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **SVT** (27) : animaux de compagnie, bébés des animaux, maisons des animaux, déplacements, animaux polaires, savane, dinosaures, poissons, forêt, petites bêtes, fruits et graines, potager, parties du corps, hygiène, microbes et santé, bouger pour être en forme, reptiles, fleurs, forêt tropicale, désert, mer, montagne, cris des animaux, peau, plumes et écailles, lait, animaux menacés, animaux d’Australie.
+  - **Physique** (28) : bulles de savon, couleurs, Lune, Soleil, planètes, papier et carton, bois, verre, métaux, plastique, matières au toucher, lourd et léger, mesurer des longueurs, feu et sécurité, dangers de la maison, rouler ou glisser, ressorts, miroirs, loupes, sable, flotte ou coule, volcans, roches, objets techniques, pile et circuit, outils, chaud et froid, états de l’eau.
+  - **Histoire-géographie** (27) : jours de la semaine, mois, saisons, lire l’heure, moments de la journée, ma vie, jouets d’autrefois, maison d’autrefois, écriture à travers le temps, se repérer, lieux et personnes de l’école, commerces du quartier, piéton en sécurité, globe et planisphère, points cardinaux, bord de mer, grands explorateurs, Égypte des pharaons, Vikings, inventions, musée et archéologie, Jeux olympiques, histoire de l’argent, mesurer le temps, vie au Moyen Âge, voyager, lettre et courrier.
+  - **Français** (10) : masculin et féminin des noms, pluriel des noms, contraires, lettres c et g, m devant m, b, p, lettres muettes, on ou ont, phrase négative, passé composé, pronoms personnels sujets.
+- Au CE1, la SVT passe de 3 à 30 chapitres, la physique de 2 à 30, l’histoire-géographie de 3 à 30 et le français de 20 à 30.
+- Questions écrites pour des enfants de 7 ans, souvent sous forme de petite scène concrète ; aucune question n’est reprise d’un autre chapitre de l’appli (147 questions déjà posées ailleurs et 55 quasi-doublons reformulés ; les questions de bilan s’intitulent « Pour finir le chapitre « … », que faut-il retenir ? »).
+- Test v10.20 : 673 fiches de cours en SVT, physique-chimie et technologie (+ 55).
+- Nouveaux tests `v15.16` (SVT, physique, histoire-géographie et français CE1).
+- Vérification complète : 774 tests réussis, 0 échec.
+
+---
+
+## Version 15.15 — arts, EPS et technologie au CM : palier 30 ; carte du village 3D corrigée
+
+- **63 nouveaux chapitres** de 20 questions expliquées (1 260 questions), avec une fiche chacun, noms traduits dans les 5 langues, communs au CM1 et au CM2 :
+  - **Arts** (20) : lignes et formes, land art, photographie, dessin animé, masques du monde, animaux dans l’art, cirque, marionnettes et ombres, danses du monde, chant choral, paramètres du son, contes en musique, art préhistorique, Moyen Âge, Égypte, albums jeunesse, maisons du monde, faire un film, théâtre, instruments du monde.
+  - **EPS** (17) : handball, basket, football, rugby flag, gymnastique, natation et sécurité, vélo et sécurité routière, sports de raquette, jeux de cour, corps en mouvement, bien manger pour bouger, sommeil et récupération, sports d’hiver, sports nautiques, lancers, randonnée, équitation.
+  - **Technologie** (26) : machines simples, engrenages, circuit électrique, électricité et sécurité, aimants, ponts et structures, maquettes, inventions, communiquer à distance, ordinateur, Internet et bons réflexes, algorithmes, transports, avion, bateaux, fusées et espace, recyclage, énergies renouvelables, eau à la maison, construire et isoler, robots, objets connectés, mesurer, météo, lumière et ombres, tissus.
+- Arts, EPS et technologie ont maintenant au moins 30 chapitres en CM1 et en CM2.
+- Questions écrites pour des enfants de 9 à 11 ans ; aucune question n’est reprise d’un autre chapitre de l’appli (129 questions déjà posées ailleurs, surtout en physique-chimie et SVT du primaire, reformulées en situation concrète, puis 34 quasi-doublons réécrits).
+- **Le quartier des découvertes** : le village 3D est masqué dans la configuration (`VILLAGE_CACHE:true`), donc `monde-3d.html` renvoie à l’accueil. La carte « Le quartier des découvertes » de « 🌐 La 3D » menait pourtant à cette page, ce qui donnait l’impression qu’il ne se passait rien. Elle n’apparaît plus tant que le village est masqué (`js/jeu.js`) ; test v15.05 adapté et nouveau test v15.15.
+- Test v13.18 : les chapitres du palier 30 du CM sont exclus des listes d’origine (arts CM1, EPS CM2).
+- Test v10.20 : 618 fiches de cours en SVT, physique-chimie et technologie (+ 26 fiches de technologie CM).
+- Nouveaux tests `v15.15` (arts, EPS, technologie, carte du village).
+- Vérification complète : 769 tests réussis, 1 échec (v10.20, ancien total de fiches 592) ; total corrigé à 618, puis v10.20 relancé seul : réussi.
+
+---
+
+## Version 15.14 — séries technologiques (STMG, STL, STHR, STD2A, ST2S, STI2D) : palier 30
+
+- **101 nouveaux chapitres** de 20 questions expliquées (2 020 questions), avec une fiche chacun, noms traduits dans les 5 langues. Chaque série atteint au moins 30 chapitres en 1re et en terminale :
+  - **STMG** (20 chapitres) : mercatique, e-commerce, analyse financière, fiscalité, structures, diriger, RSE, ESS, organisations publiques, concurrence, propriété intellectuelle, droit du numérique, commerce international, production, financement, innovation… ; en 1re, méthodes d’étude et tableur.
+  - **STL** (20) : acides et bases, oxydoréduction, spectrophotométrie, capteurs, thermique, métabolisme, génétique humaine, antibiotiques, végétaux, écologie, système nerveux, biotechnologies, mouvements, lumière, qualité, ADN et protéines, chimie organique… ; en 1re, calculs de laboratoire.
+  - **STHR** (20) : accueil, cuisines du monde, fromages, viandes et volailles, produits de saison, épices, conservation, organisation de la cuisine, restauration collective, revenue management, événementiel, développement durable, sciences des cuissons, anglais professionnel, sécurité… ; en 1re, métiers et calculs.
+  - **STD2A** (20) : Art nouveau et Art déco, Bauhaus, design scandinave et italien, pop art, ergonomie, céramique et verre, bois, textile, signalétique, packaging, mise en page, illustration et BD, design d’interaction, lumière, design urbain, maquette, oral et portfolio, histoire de l’affiche, bijou ; en terminale, préparer le bac.
+  - **ST2S** (12) : droits des patients et éthique, santé environnementale, démographie et vieillissement, financement de la santé, éducation pour la santé ; en 1re, peau et organes des sens, médicament, hygiène et infections associées aux soins, famille et solidarités, santé au travail, optique, mesures et dilutions.
+  - **STI2D** (9, en 1re) : sources d’énergie, analyse du cycle de vie, ergonomie et IHM, thermique du bâtiment, hydraulique et pneumatique, moteurs et actionneurs, stockage de l’énergie, innovation et brevets, étude de cas de l’ascenseur.
+- Aucune question n’est reprise d’un autre chapitre de l’appli : 352 questions qui existaient déjà ailleurs (physique, SVT, SES, médecine, autres séries…) ont été reformulées en situation professionnelle ou de laboratoire, puis 94 quasi-doublons réécrits.
+- Questions vérifiées par le juge ; pas de vocabulaire violent (« couteau », « sang », « retard », « mortalité » reformulés), explications d’au moins 80 caractères, quatre réponses distinctes.
+- Tests mis à jour : v14.22 (STD2A et STHR) et v14.23 (ST2S) ne demandent 40 questions qu’aux chapitres existants ; les chapitres du palier 30 en ont 20 et sont testés en v15.14.
+- Nouveaux tests `v15.14` (un par série) : nombre de chapitres, au moins 30 en 1re et en terminale, répartition, aucune question déjà posée ailleurs, juge, fiches, noms traduits, séries de 20 questions.
+
+- **Parcours « Devenir infirmier·ère »** (`js/mod-parcours-infirmier.js`) : avec 30 chapitres par niveau, le test de positionnement ne gardait que les 24 premières questions, donc seulement 12 chapitres sur 30. Il pose désormais une question par chapitre dès 12 chapitres, et tous les chapitres sont évalués.
+- Comptes mis à jour dans les anciens tests : v14.88 et v14.14 (STI2D : 59 chapitres, 1 180 questions), v14.20.1 (STHR : 40 chapitres), v14.20 (STD2A : 40), v14.16 (STL : 40, palier 30 exclu du total des anciens chapitres), v14.15 (STMG : 40 chapitres, 800 questions).
+- Vérification complète : 759 tests réussis, 7 échoués (les six comptes ci-dessus et le parcours infirmier). Après correction, ces 7 tests ont été relancés : tous réussis. La suite complète demande maintenant plus de 3 Go de mémoire (lancée ici avec 5,2 Go ; `npm test` prévoit 4 Go).
+---
+
+## Version 15.13 — LCA, technologie, arts, EPS, section internationale, espagnol et allemand LV2 : palier 30
+
+- **282 nouveaux chapitres** de 20 questions expliquées (5 640 questions), avec une fiche chacun, noms traduits dans les 5 langues :
+  - **Langues et cultures de l’Antiquité** (39 chapitres) : 30 chapitres de la 5e à la terminale (Rome, Gaule, mythes, Troie, Énéide, racines ; au lycée rhétorique, droit, réception, sciences, latin médiéval, épigraphie, démocratie, Alexandre…).
+  - **Technologie** (13) : 30 chapitres en 5e, 4e et 3e (lignées d’objets, Scratch, robots, Internet, citoyenneté numérique, design, fabrication, mobilité, habitat, énergie, matériaux ; en 5e atelier et dessin technique).
+  - **Arts** (52) : 30 chapitres de la 6e à la terminale (arts plastiques, éducation musicale, histoire des arts, cinéma, théâtre, danse).
+  - **EPS** (41) : 30 chapitres de la 6e à la terminale (corps, alimentation, vélo, glisse, montagne, nautisme, handisport, championnes et champions, écrans, mesure de la performance… ; au lycée biomécanique, entraînement, préparation mentale, santé, dopage, économie, politique, technologies, blessures, parasport, métiers, médias, climat).
+  - **Section internationale et BFI** (46) : 30 chapitres de la 5e à la terminale, questions en anglais (grammaire, vocabulaire, littérature, civilisation, rhétorique, cinéma, art, enjeux mondiaux, dissertation, prononciation, littérature irlandaise…).
+  - **Espagnol LV2** (45) : 30 chapitres de la 5e à la terminale (animaux, cuisine, collège, fêtes, métiers, grammaire, artistes, sport, musique ; au lycée al-Ándalus, guerre civile, Transition, civilisations précolombiennes, conquête, indépendances, dictatures, littératures, cinéma, art et pouvoir, migrations, environnement, villes, presse, économie, femmes, peuples autochtones, Cuba, Europe).
+  - **Allemand LV2** (46) : 30 chapitres de la 5e à la terminale (animaux, repas, école, fêtes, métiers, genre, possessifs, prépositions, verbes séparables, cas, impératif, artistes, sport, contes ; au lycée Saint-Empire et Réforme, Prusse, Weimar, nazisme et mémoire, mur et RDA, réunification, Autriche et Suisse, littérature, philosophie, cinéma, arts, énergie, migrations, Europe, connecteurs, passif et subjonctifs, villes, institutions, économie, médias, jeunesse, bac).
+- Aucune question n’est reprise d’un autre chapitre de l’appli (contrôle exact, et contrôle des quasi-doublons : une centaine de questions réécrites sous un autre angle).
+- Questions vérifiées par le juge ; pas de vocabulaire violent, explications d’au moins 80 caractères, quatre réponses distinctes.
+- Le test v10.20 compte maintenant 592 fiches (+ 13 fiches de technologie).
+- Section internationale : les questions du palier 30 sont des objets en anglais (`lang: 'en'`), comme le reste de la matière, et l’ordre des chapitres existants est gardé (la matière est rangée par niveau). Tests mis à jour en conséquence : v6.78 (2 960 questions, 30 chapitres de la 5e à la terminale), v13.32 (30 chapitres en 2nde), v12.2 (le domaine « Connaissance du monde » est vérifié sans les chapitres du palier 30, testés à part).
+- Arts : v13.72 compte 30 chapitres en terminale (11 avant) ; v10.37 ne cherche plus de traduction de questions pour les chapitres frSeul (questions en français, noms traduits).
+- Allemand : le juge lit l’article « die » comme le verbe anglais. Les vannes des nouveaux chapitres d’allemand n’emploient donc pas cet article (les tests v5.76, v5.93, v6.57 et v6.70 jugent toutes les vannes) ; le test v15.13 de l’allemand le neutralise seulement pour les questions et explications, et toutes les autres vérifications restent actives.
+- **Atelier du bâtiment en 3D plus réaliste** (`js/batiment-3d.js`) : formes arrondies et ombres portées ; tableau électrique avec plastron, rails DIN entièrement occupés (appareils ou obturateurs à fleur), modules avec manettes, bornes à vis et repères imprimés (C16, C20, C32, 30 mA AC ou A, bouton test), peignes phase et neutre, câbles des circuits ; climatiseur split avec carrosserie, volet de soufflage animé, rouleau tangentiel à lames, unité extérieure avec grille ronde, batterie en L, compresseur à dôme, vannes de service, mur coupé entre intérieur et extérieur traversé par un fourreau ; compresseur du circuit frigorifique avec dôme, pieds et bouteille ; chaudière avec carrosserie arrondie fixée au mur. Les carrosseries s’effacent quand on éclate la maquette, le fluide est masqué en vue éclatée, les étiquettes sont courtes et ne se chevauchent plus, et la vue est décalée pour ne pas passer sous le panneau.
+- Nouveaux tests `v15.13` (un par matière) : nombre de chapitres, au moins 30 par niveau, répartition, aucune question déjà posée ailleurs, juge, fiches, noms traduits, séries de 20 questions. Pour les arts et la section internationale, matières rangées par niveau, le test ne vérifie pas le regroupement des domaines ; pour les LCA, le domaine « Latin » s’écrit pareil en anglais.
+
+- Vérification complète : 759 tests réussis, 1 échoué (v9.1 : deux lignes de fiches d’espagnol trop courtes, « ¿…? » et « Tú. », alors que chaque ligne doit dépasser 3 caractères). Lignes réécrites (« Les signes ¿ et ? encadrent la question. », « Forme du tú. ») ; v9.1 et les 7 tests v15.13 relancés : tous réussis.
+---
+
 ## Version 15.12 — SVT, physique-chimie, SI et NSI : palier 30
 
 - **64 nouveaux chapitres** de 20 questions expliquées, avec une fiche chacun. SVT, physique-chimie et sciences de l’ingénieur passent à 30 chapitres en 1re et en terminale ; la NSI passe à 30 chapitres en 1re (la terminale en avait déjà 30).
