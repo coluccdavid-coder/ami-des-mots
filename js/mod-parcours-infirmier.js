@@ -1,5 +1,5 @@
 // Ami des mots — v10.14 : 🩺 PARCOURS « DEVENIR INFIRMIER·ÈRE », de la 1re ST2S à l'IFSI, sur une seule page :
-//  1. un test de positionnement (environ 20 questions, sans vanne, chapitre par chapitre) ;
+//  1. un test de positionnement (une ou deux questions par chapitre, sans vanne ; v15.14 : une par chapitre dès 12 chapitres) ;
 //  2. un plan de révision semaine par semaine jusqu'au bac, qui commence par les chapitres les plus fragiles,
 //     avec des sujets rédigés réguliers et des bacs blancs à la fin ; chaque semaine se coche ;
 //  3. le bac blanc ST2S chronométré (CBPH + STSS + philosophie) ;
@@ -26,9 +26,9 @@
   // 1. Test de positionnement : 2 ou 3 questions par chapitre de la classe, sans vanne, corrigé à la fin.
   function test(){
     const A = api(), MT = window.MATIERES, niv = niveauST2S(), chs = chapitresDu(niv); if(!chs.length) return ecran();
-    const par = Math.max(2, Math.round(20 / chs.length)), graine = Math.floor(Math.random() * 1e9), l = [];
+    const par = chs.length >= 12 ? 1 : Math.max(2, Math.round(20 / chs.length)), graine = Math.floor(Math.random() * 1e9), l = [];
     chs.forEach((c, k) => l.push(...MT.serie('st2s', c.id, niv, par, graine + k * 97, 'doux')));
-    A.questionsGo(l.slice(0, 24), { titre:tx('🩺 Test de positionnement'), retour:'infirmier', sansVanne:true, fin:z => finTest(z, niv) });
+    A.questionsGo(l.slice(0, Math.max(24, chs.length)), { titre:tx('🩺 Test de positionnement'), retour:'infirmier', sansVanne:true, fin:z => finTest(z, niv) });
   }
   function finTest(z, niv){
     const A = api(), e = etat(), par = {}, rep = Array.isArray(z.reponses) ? z.reponses : [];
@@ -64,7 +64,7 @@
       (msg ? '<p class="petit" role="status">✅ ' + esc(msg) + '</p>' : '') +
       '<p class="pieges-intro">' + esc(tx('Ton parcours de la ST2S à l’IFSI : test de niveau, plan de révision, bac blanc, après le bac')) + '</p>' +
       (joursBac > 0 ? '<p class="petit">📅 Écrits de spécialité ST2S : 16 juin 2027 (CBPH, 4 h) et 17 juin 2027 (STSS, 3 h) — dans ' + joursBac + ' jours.</p>' : '') +
-      '<section class="domaine"><h3>1. Test de positionnement (' + esc(niv) + ')</h3><p>Environ 20 questions, sans vanne, pour repérer tes chapitres solides et fragiles.' +
+      '<section class="domaine"><h3>1. Test de positionnement (' + esc(niv) + ')</h3><p>Une ou deux questions par chapitre, sans vanne, pour repérer tes chapitres solides et fragiles.' +
         (e.date ? ' Dernier test : ' + esc(e.date) + '.' : '') + '</p><p><button class="gros" data-a="infirmier-test">' + (e.date ? '🔁 Refaire le test' : '▶ Faire le test') + '</button></p></section>' +
       '<section class="domaine"><h3>2. Mon plan semaine par semaine (' + faits + '/' + L.length + ')</h3><p class="petit">Coche chaque semaine faite. Le plan commence par ce que le test a montré comme fragile.</p>' +
         '<ol class="plan-infirmier">' + L.map(x => '<li><label><input type="checkbox" data-infirmier-semaine="' + x.k + '"' + (e.fait[x.k] ? ' checked' : '') + '> <strong>' + esc(x.lib) + '</strong> — ' + esc(x.quoi) + '</label> ' +
