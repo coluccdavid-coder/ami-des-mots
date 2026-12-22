@@ -10411,6 +10411,237 @@
     [
      "Tle"
     ]
+   ],
+   [
+    "en-ce1-formes",
+    "CE1 : les formes",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-consignes",
+    "CE1 : les consignes de la classe",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-petit-dejeuner",
+    "CE1 : le petit-déjeuner",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-petites-betes",
+    "CE1 : les petites bêtes",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-animaux-mer",
+    "CE1 : les animaux de la mer",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-transports",
+    "CE1 : les transports",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-musique",
+    "CE1 : la musique",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-parc-recre",
+    "CE1 : au parc et à la récréation",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-anniversaire",
+    "CE1 : l’anniversaire",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-nature",
+    "CE1 : la nature",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-chambre",
+    "CE1 : ma chambre",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-gouter",
+    "CE1 : le goûter",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-politesse",
+    "CE1 : la politesse",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-cinq-sens",
+    "CE1 : les cinq sens",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-metiers",
+    "CE1 : les métiers",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-contes",
+    "CE1 : les contes",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-saisons",
+    "CE1 : les saisons",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-londres",
+    "CE1 : Londres",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce1-espace",
+    "CE1 : l’espace",
+    [
+     "CE1"
+    ]
+   ],
+   [
+    "en-ce2-ma-journee",
+    "CE2 : ma journée",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-pieces-maison",
+    "CE2 : les pièces de la maison",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-decrire-animal",
+    "CE2 : décrire un animal",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-sports",
+    "CE2 : les sports",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-royaume-uni",
+    "CE2 : le Royaume-Uni",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-ordinaux-dates",
+    "CE2 : premier, deuxième et les dates",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-chez-medecin",
+    "CE2 : chez le médecin",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-contraires",
+    "CE2 : les adjectifs contraires",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-magasin",
+    "CE2 : au magasin",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-ce2-portrait",
+    "CE2 : faire un portrait",
+    [
+     "CE2"
+    ]
+   ],
+   [
+    "en-cm1-present-ing",
+    "CM1 : le présent en -ing",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "en-cm1-pays-nationalites",
+    "CM1 : pays et nationalités",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "en-cm1-chemin",
+    "CM1 : demander son chemin",
+    [
+     "CM1"
+    ]
+   ],
+   [
+    "en-cm1-fetes-anglophones",
+    "CM1 : les fêtes du monde anglophone",
+    [
+     "CM1"
+    ]
    ]
   ],
   "philo": [
@@ -20269,6 +20500,22 @@
     ]
    ],
    [
+    "gen30-arn",
+    "ARN et expression des gènes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-replication",
+    "Réplication, mutations et réparation de l’ADN",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "heredite",
     "Hérédité, méiose et génétique des populations",
     [
@@ -20299,6 +20546,22 @@
     ]
    ],
    [
+    "gen30-mendel",
+    "Lois de Mendel et croisements",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-sexe",
+    "Chromosomes sexuels et hérédité liée au sexe",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "evolution-genomique",
     "Évolution, phylogénie et génomique",
     [
@@ -20323,6 +20586,22 @@
    [
     "gen-origines",
     "Génétique des origines humaines : Néandertal, Denisova, migrations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-selection",
+    "Sélection naturelle et adaptation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-speciation",
+    "Spéciation et phylogénie",
     [
      "Tle",
      "Sup"
@@ -20360,6 +20639,22 @@
     ]
    ],
    [
+    "gen30-cancers",
+    "Génétique des cancers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-pharmacogenetique",
+    "Pharmacogénétique et médecine personnalisée",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "biotechnologies",
     "Biotechnologies : PCR, séquençage, CRISPR, OGM",
     [
@@ -20379,6 +20674,22 @@
     "gen-lic-genomique",
     "Licence · génomique et bioinformatique : séquençage, assemblage, BLAST, GWAS",
     [
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-crispr",
+    "CRISPR et édition du génome",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gen30-pcr",
+    "PCR, électrophorèse et empreintes génétiques",
+    [
+     "Tle",
      "Sup"
     ]
    ]
@@ -20419,6 +20730,22 @@
    [
     "geo-risque-sismique",
     "Risque sismique : aléa, prévention, constructions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-mesurer-seismes",
+    "Mesurer les séismes : ondes, magnitude, réseaux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-alerte-sismique",
+    "Alerte et risque sismique",
     [
      "Tle",
      "Sup"
@@ -20473,6 +20800,22 @@
     ]
    ],
    [
+    "gph30-gravimetrie",
+    "Gravimétrie et forme de la Terre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-magnetisme",
+    "Le magnétisme terrestre",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "volcans-planetes",
     "Volcans, risques et planètes",
     [
@@ -20491,6 +20834,22 @@
    [
     "geo-planetes",
     "Planètes telluriques, Lune et impacts",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-planetes",
+    "Géophysique des planètes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-impacts",
+    "Impacts et météorites",
     [
      "Tle",
      "Sup"
@@ -20529,6 +20888,22 @@
     ]
    ],
    [
+    "gph30-atmosphere",
+    "Physique de l’atmosphère",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-teledetection",
+    "Observer la Terre depuis l’espace",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "eau-terre",
     "L’eau sur Terre : cycle, nappes, crues, sécheresses",
     [
@@ -20539,6 +20914,22 @@
    [
     "geo-oceans",
     "Courants, marées et niveau des mers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-marees",
+    "Marées et niveau des mers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "gph30-hydrogeophysique",
+    "Hydrogéophysique : les eaux souterraines",
     [
      "Tle",
      "Sup"
@@ -20587,6 +20978,14 @@
     ]
    ],
    [
+    "jur30-methodologie",
+    "Méthodologie juridique : cas pratique, commentaire d’arrêt, dissertation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "procedure",
     "Procédure civile et pénale : délais, juridictions, QPC",
     [
@@ -20605,6 +21004,22 @@
    [
     "jur-administratif",
     "Droit administratif : juge, recours, police, service public",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-preuve",
+    "La preuve en droit",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-amiable",
+    "Modes amiables : conciliation, médiation, arbitrage",
     [
      "Tle",
      "Sup"
@@ -20699,8 +21114,48 @@
     ]
    ],
    [
+    "jur30-constitutionnel",
+    "Droit constitutionnel : Constitution, Conseil constitutionnel, QPC",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-libertes",
+    "Libertés fondamentales et droits de l’homme",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-biens",
+    "Droit des biens : propriété, usufruit, servitudes, copropriété",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-successions",
+    "Successions et libéralités",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "fiscalite",
     "Fiscalité : impôts, TVA, contrôle",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "jur30-societes",
+    "Droit des sociétés : formes, statuts, dirigeants, difficultés",
     [
      "Tle",
      "Sup"
@@ -20948,6 +21403,22 @@
     ]
    ],
    [
+    "geol30-metamorphisme",
+    "Métamorphisme",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-magmatisme",
+    "Magmatisme",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "risques-naturels",
     "Risques naturels : séismes, volcans, inondations, cyclones",
     [
@@ -20974,6 +21445,22 @@
    [
     "geo-eau",
     "L’eau souterraine : aquifères, nappes, karst et gestion de la ressource",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-mouvements-terrain",
+    "Mouvements de terrain",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-metaux-critiques",
+    "Ressources minérales et métaux critiques",
     [
      "Tle",
      "Sup"
@@ -21020,6 +21507,22 @@
     ]
    ],
    [
+    "geol30-cycle-carbone",
+    "Cycle géologique du carbone",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-recifs",
+    "Récifs et sédiments marins",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "histoire-terre",
     "Histoire de la Terre et de la vie",
     [
@@ -21036,6 +21539,22 @@
     ]
    ],
    [
+    "geol30-stratigraphie",
+    "Stratigraphie et datations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-paleontologie",
+    "Paléontologie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sols-erosion",
     "Sols, altération et érosion",
     [
@@ -21046,6 +21565,22 @@
    [
     "geo-paysages",
     "Lire un paysage : glacier, rivière, vent ou mer ?",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-littoral",
+    "Littoral et érosion côtière",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "geol30-karst",
+    "Karst et grottes",
     [
      "Tle",
      "Sup"
@@ -22134,6 +22669,46 @@
     ]
    ],
    [
+    "ge30-sciences-po",
+    "Sciences Po et les instituts d’études politiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-ens",
+    "Les Écoles normales supérieures",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-veterinaires",
+    "Les écoles vétérinaires",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-militaires",
+    "Les écoles militaires d’officiers",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-art-design",
+    "Écoles d’art, de design et de création",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ge-maths",
     "Maths niveau concours : algèbre, analyse, probabilités",
     [
@@ -22183,6 +22758,62 @@
     ]
    ],
    [
+    "ge30-biologie",
+    "Biologie et géologie niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-sciences-ingenieur",
+    "Sciences de l’ingénieur niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-geopolitique",
+    "Géopolitique niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-philosophie",
+    "Philosophie niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-histoire",
+    "Histoire contemporaine niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-mecanique",
+    "Mécanique niveau concours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-contraction",
+    "Contraction de texte et note de synthèse",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ge-oraux",
     "Réussir les écrits et les oraux (khôlles, ADS, TIPE)",
     [
@@ -22200,6 +22831,54 @@
    [
     "ge-cpge",
     "Les classes préparatoires : filières, concours, méthodes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-organisation",
+    "S’organiser en classe préparatoire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-entretien",
+    "Réussir l’entretien de motivation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-international",
+    "Étudier à l’étranger",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-alternance",
+    "Études en alternance",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-financer",
+    "Financer ses études",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ge30-admissions-paralleles",
+    "Admissions parallèles et autres voies",
     [
      "Tle",
      "Sup"
@@ -22267,6 +22946,27 @@
     ]
    ],
    [
+    "es1-atomes-elements",
+    "1re · Atomes, éléments et classification périodique",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-echelles",
+    "1re · Des atomes aux galaxies : les échelles",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-adn",
+    "1re · L’ADN, molécule de l’hérédité",
+    [
+     "1re"
+    ]
+   ],
+   [
     "es30-radioactivite",
     "Radioactivité, demi-vie et datation",
     [
@@ -22309,6 +23009,34 @@
     ]
    ],
    [
+    "es1-ondes-em",
+    "1re · Les ondes électromagnétiques : du gamma à la radio",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-couleur-vision",
+    "1re · Couleur et vision",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-spectres-etoiles",
+    "1re · Spectres et composition des étoiles",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-energie-ecosystemes",
+    "1re · L’énergie dans les écosystèmes",
+    [
+     "1re"
+    ]
+   ],
+   [
     "es30-saisons",
     "Les saisons et l’énergie solaire reçue",
     [
@@ -22339,6 +23067,20 @@
    [
     "es1-forme-terre",
     "1re · La forme de la Terre : d’Ératosthène au GPS",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-distances-univers",
+    "1re · Mesurer les distances dans l’Univers",
+    [
+     "1re"
+    ]
+   ],
+   [
+    "es1-systeme-solaire",
+    "1re · La formation du système solaire",
     [
      "1re"
     ]
@@ -22727,6 +23469,13 @@
     [
      "1re"
     ]
+   ],
+   [
+    "es1-modeles-scientifiques",
+    "1re · Les modèles scientifiques : construire, tester, réfuter",
+    [
+     "1re"
+    ]
    ]
   ],
   "snt": [
@@ -22787,6 +23536,55 @@
     ]
    ],
    [
+    "snt-cryptographie",
+    "La cryptographie : chiffrer et protéger",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-moteurs-recherche",
+    "Les moteurs de recherche",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-traces-cookies",
+    "Traces numériques et cookies",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-html-css",
+    "Créer une page web : HTML et CSS",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-ip-dns",
+    "Adresses IP, DNS et paquets",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-infox",
+    "Infox et désinformation",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-authentification",
+    "Mots de passe et authentification",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "snt-donnees",
     "Les données structurées et leur traitement",
     [
@@ -22836,6 +23634,13 @@
     ]
    ],
    [
+    "snt-logiciels-libres",
+    "Logiciels libres et licences",
+    [
+     "2nde"
+    ]
+   ],
+   [
     "snt-embarque",
     "Informatique embarquée et objets connectés",
     [
@@ -22866,6 +23671,20 @@
    [
     "snt-materiel",
     "L’ordinateur et ses composants",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-smartphone",
+    "Le smartphone",
+    [
+     "2nde"
+    ]
+   ],
+   [
+    "snt-jeux-video",
+    "Les jeux vidéo",
     [
      "2nde"
     ]
@@ -24024,8 +24843,32 @@
     ]
    ],
    [
+    "sci30-publication",
+    "Comment la science se publie et se vérifie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-decouvertes",
     "Grandes découvertes et grands savants : de Copernic à l’ADN",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-femmes-science",
+    "Femmes de science",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-revolutions",
+    "Les révolutions scientifiques",
     [
      "Tle",
      "Sup"
@@ -24042,6 +24885,14 @@
    [
     "sci-particules",
     "Particules élémentaires : modèle standard, Higgs, neutrinos",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-atome",
+    "Histoire de l’atome",
     [
      "Tle",
      "Sup"
@@ -24072,6 +24923,14 @@
     ]
    ],
    [
+    "sci30-energie",
+    "L’énergie et ses transformations",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-cosmos",
     "Relativité et cosmologie : Einstein, Big Bang, trous noirs, ondes gravitationnelles",
     [
@@ -24088,6 +24947,14 @@
     ]
    ],
    [
+    "sci30-temps",
+    "Mesurer le temps",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-maths",
     "Les grands théorèmes des mathématiques : de Pythagore à Gödel",
     [
@@ -24098,6 +24965,22 @@
    [
     "sci-probas",
     "Hasard et probabilités : Bayes, Monty Hall, loi normale",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-infini",
+    "L’infini en mathématiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-chaos",
+    "Chaos et complexité",
     [
      "Tle",
      "Sup"
@@ -24128,6 +25011,14 @@
     ]
    ],
    [
+    "sci30-microbes",
+    "Le monde des microbes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "sci-numerique",
     "La révolution numérique : algorithmes, Turing, Internet, intelligence artificielle",
     [
@@ -24146,6 +25037,14 @@
    [
     "sci-crypto",
     "Cryptographie : de César à RSA et au quantique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "sci30-internet",
+    "Comment fonctionne internet",
     [
      "Tle",
      "Sup"
@@ -24444,6 +25343,22 @@
     ]
    ],
    [
+    "bq30-inclusion",
+    "Inclusion bancaire : droit au compte, microcrédit, clients fragiles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bq30-deontologie",
+    "Déontologie bancaire : devoir de conseil, conflits d’intérêts, médiation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "comptes-paiements",
     "Comptes, moyens de paiement et sécurité",
     [
@@ -24516,6 +25431,22 @@
     ]
    ],
    [
+    "bq30-bourse",
+    "La Bourse : actions, indices, ordres, risques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bq30-obligations",
+    "Obligations et taux d’intérêt",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "regulation",
     "Réglementation et conformité : ACPR, AMF, blanchiment, Bâle",
     [
@@ -24556,6 +25487,22 @@
     ]
    ],
    [
+    "bq30-fraude",
+    "Fraude et blanchiment : vigilance, arnaques, Tracfin",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bq30-comportementale",
+    "Finance comportementale : biais et émotions de l’investisseur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "finance-entreprise",
     "La finance d’entreprise",
     [
@@ -24574,6 +25521,22 @@
    [
     "budget-endettement",
     "Budget et endettement : taux d’endettement, 35 %, rendement réel, intérêts",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bq30-lire-comptes",
+    "Lire les comptes d’une entreprise : bilan et compte de résultat",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bq30-creation",
+    "Financer une création d’entreprise",
     [
      "Tle",
      "Sup"
@@ -25871,6 +26834,22 @@
     ]
    ],
    [
+    "ing30-entreprise",
+    "L’ingénieur en entreprise : projets, brevets, éthique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-admissions",
+    "Devenir ingénieur : voies d’accès, apprentissage, CTI",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ing-mecanique",
     "Mécanique : puissance, contrainte, rendement, couple",
     [
@@ -25985,6 +26964,54 @@
    [
     "ing-qualite",
     "Qualité, sécurité et normes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-robotique",
+    "Robotique : bras, cobots, robots mobiles",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-signal",
+    "Traitement du signal",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-embarque",
+    "Systèmes embarqués et objets connectés",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-ecoconception",
+    "Écoconception et analyse du cycle de vie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-telecoms",
+    "Télécommunications et réseaux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ing30-biomedical",
+    "Génie biomédical",
     [
      "Tle",
      "Sup"
@@ -26331,6 +27358,22 @@
     ]
    ],
    [
+    "ens30-laicite",
+    "Laïcité et valeurs de la République à l’école",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-orientation",
+    "Accompagner l’orientation des élèves",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ens-evaluer",
     "Évaluer et faire apprendre : types d’évaluation, taxonomie de Bloom",
     [
@@ -26427,6 +27470,54 @@
     ]
    ],
    [
+    "ens30-inclusion",
+    "L’école inclusive : handicap, troubles des apprentissages, aménagements",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-harcelement",
+    "Prévenir et traiter le harcèlement scolaire",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-oral",
+    "Enseigner l’oral et l’éloquence",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-differencier",
+    "Différencier la pédagogie",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-langues",
+    "Enseigner les langues vivantes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "ens30-sciences",
+    "Enseigner les sciences par l’investigation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "ens-decouvertes",
     "Grandes découvertes de l’éducation : de Platon aux sciences cognitives",
     [
@@ -26503,6 +27594,30 @@
    [
     "arch-patrimoine",
     "Patrimoine et restauration",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-incendie",
+    "Sécurité incendie et ERP",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-autorisations",
+    "Autorisations d’urbanisme : PLU, permis, recours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-existant",
+    "Transformer l’existant : réhabilitation, reconversion, surélévation",
     [
      "Tle",
      "Sup"
@@ -26605,6 +27720,46 @@
     ]
    ],
    [
+    "arch30-logement",
+    "Concevoir le logement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-acoustique",
+    "Acoustique du bâtiment",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-lumiere",
+    "La lumière naturelle en architecture",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-biosources",
+    "Construire en bois et matériaux biosourcés",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "arch30-numerique",
+    "Architecture et numérique : BIM, paramétrique, simulation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "arch-decouvertes",
     "Grandes découvertes de l’architecture : d’Imhotep au gratte-ciel",
     [
@@ -26655,6 +27810,26 @@
    [
     "dec-maths-modernes",
     "Mathématiques modernes : de Descartes à Mirzakhani",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-probabilites",
+    "La découverte des probabilités",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-geometries",
+    "Des géométries nouvelles",
     [
      "2nde",
      "1re",
@@ -26743,6 +27918,36 @@
     ]
    ],
    [
+    "dec30-electricite",
+    "La découverte de l’électricité",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-lumiere",
+    "Comprendre la lumière",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-materiaux",
+    "Matériaux nouveaux",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "dec-vivant",
     "Vivant et médecine : de Darwin à CRISPR",
     [
@@ -26803,6 +28008,36 @@
     ]
    ],
    [
+    "dec30-vaccins",
+    "Histoire des vaccins",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-cerveau",
+    "La découverte du cerveau",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-climat",
+    "La découverte du climat",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "dec-info",
     "Informatique et IA : d’Ada Lovelace à AlphaFold",
     [
@@ -26815,6 +28050,26 @@
    [
     "dec-communications",
     "Communications : de l’imprimerie au GPS",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-ia",
+    "Histoire de l’intelligence artificielle",
+    [
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "dec30-chiffrement",
+    "Histoire du chiffrement",
     [
      "2nde",
      "1re",
@@ -26889,6 +28144,28 @@
     ]
    ],
    [
+    "aero30-helicopteres",
+    "Hélicoptères et voilures tournantes",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-planeurs",
+    "Planeurs et vol à voile",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-orbites",
     "Orbites et satellites : tours par jour, signaux radio, Kepler",
     [
@@ -26953,6 +28230,28 @@
     ]
    ],
    [
+    "aero30-stations",
+    "Stations spatiales",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-mars",
+    "Explorer Mars",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-structures",
     "Structures et matériaux : aluminium, titane, composites, fatigue",
     [
@@ -26977,6 +28276,28 @@
    [
     "aero-fabrication",
     "Fabriquer un avion : assemblage, composites, usinage, contrôles et essais",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-materiaux",
+    "Matériaux de l’aéronautique",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-securite",
+    "Sécurité aérienne",
     [
      "3e",
      "2nde",
@@ -27017,6 +28338,28 @@
     ]
    ],
    [
+    "aero30-aeroports",
+    "Aéroports et contrôle aérien",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-pionniers",
+    "Pionniers et pionnières de l’air",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "aero-futur",
     "L’air et l’espace de demain : carburants durables, hydrogène, IA, lune",
     [
@@ -27030,6 +28373,28 @@
    [
     "aero-drones",
     "Les drones : fonctionnement, usages et règles de vol",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-durable",
+    "Vers une aviation durable",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "aero30-debris",
+    "Débris spatiaux et durabilité de l’espace",
     [
      "3e",
      "2nde",
@@ -27493,6 +28858,22 @@
     ]
    ],
    [
+    "psy30-motivation",
+    "La motivation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy30-personnalite",
+    "La personnalité",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "psy-memoire",
     "Les mémoires et comment mieux apprendre",
     [
@@ -27541,6 +28922,30 @@
     ]
    ],
    [
+    "psy30-attention",
+    "Attention et fonctions exécutives",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy30-sommeil",
+    "Sommeil et rythmes biologiques",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy30-stress",
+    "Stress et adaptation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
     "psy-piaget",
     "Développement de l’enfant : les stades de Piaget",
     [
@@ -27575,6 +28980,22 @@
    [
     "psy-tests",
     "Tests et évaluation psychologique",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy30-adolescence",
+    "Psychologie de l’adolescence",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "psy30-apprentissages",
+    "Psychologie des apprentissages",
     [
      "Tle",
      "Sup"
@@ -27685,6 +29106,166 @@
      "Tle",
      "Sup"
     ]
+   ],
+   [
+    "rh-entretiens",
+    "Entretiens professionnels et évaluation : obligations, objectifs, biais",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-marque-employeur",
+    "Marque employeur, intégration et fidélisation des talents",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-sirh-donnees",
+    "SIRH et données des salariés : RGPD, DSN, registre du personnel",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-discipline",
+    "Discipline et sanctions : règlement intérieur, procédure, fautes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-rupture-prudhommes",
+    "Rupture du contrat et prud’hommes : licenciement, rupture conventionnelle, contentieux",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-protection-sociale",
+    "Protection sociale : Sécurité sociale, mutuelle, prévoyance, retraite",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-management-motivation",
+    "Management et motivation : Maslow, Herzberg, styles, délégation",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-communication-interne",
+    "Communication interne : canaux, écoute, droit à la déconnexion",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-conduite-changement",
+    "Conduite du changement : résistances, sens, accompagnement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-mobilite-internationale",
+    "Mobilité internationale : détachement, expatriation, interculturel",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-handicap-emploi",
+    "Handicap et emploi : obligation de 6 %, aménagements, accompagnement",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-alternance-stages",
+    "Alternance et stages : apprentissage, professionnalisation, conventions",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-inspection-obligations",
+    "Inspection du travail et obligations de l’employeur",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-taille-organisation",
+    "Taille et organisation des entreprises : seuils, structures, organigrammes",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-indicateurs",
+    "Indicateurs RH : absentéisme, turnover, masse salariale, bilan social",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-histoire-droit",
+    "Histoire du droit du travail : de 1791 à nos jours",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-qualites-ethique",
+    "Qualités et éthique du professionnel RH",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-ia-rh",
+    "Intelligence artificielle et RH : usages, biais, AI Act",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-carrieres-mobilite",
+    "Carrières et mobilité : CPF, VAE, bilan de compétences, reconversion",
+    [
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "rh-conflits",
+    "Prévenir et gérer les conflits : médiation, harcèlement, grève",
+    [
+     "Tle",
+     "Sup"
+    ]
    ]
   ],
   "batiment": [
@@ -27790,6 +29371,226 @@
    [
     "bat-metiers",
     "Métiers et formations : électricien, chauffagiste, frigoriste, du CAP au BTS",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-plomberie",
+    "La plomberie sanitaire : alimentation, évacuation, matériaux",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-ventilation",
+    "La ventilation : VMC simple flux, hygroréglable, double flux",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-photovoltaique",
+    "Le photovoltaïque : panneaux, onduleur, autoconsommation",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-domotique",
+    "La domotique : pilotage, scénarios, protocoles",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-eclairage",
+    "L’éclairage : lumens, lux, LED, commandes",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-mesures-outils",
+    "Mesures et outils : VAT, multimètre, isolement, manomètre",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-habilitation",
+    "L’habilitation électrique et la consignation",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-tableau",
+    "Le tableau électrique : disjoncteurs, différentiels, circuits",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-terre",
+    "La mise à la terre et les salles d’eau",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-irve",
+    "La recharge des véhicules électriques : bornes et sécurité",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-eau-chaude",
+    "L’eau chaude sanitaire et la prévention des légionelles",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-emetteurs",
+    "Les émetteurs de chaleur : radiateurs, plancher chauffant, réglages",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-bois-energie",
+    "Le bois-énergie : poêles, chaudières, ramonage",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-thermique",
+    "La thermique du bâtiment : isolation, ponts thermiques, DPE",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-lecture-plans",
+    "Lire un plan : échelles, vues, cotes, symboles",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-chantier",
+    "Organiser un chantier : devis, sécurité, réception, garanties",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-rge-aides",
+    "Qualification RGE et aides à la rénovation",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-depannage",
+    "La méthode de dépannage",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-courants-faibles",
+    "Courants faibles et réseaux : informatique, sécurité, communication",
+    [
+     "3e",
+     "2nde",
+     "1re",
+     "Tle",
+     "Sup"
+    ]
+   ],
+   [
+    "bat-geothermie",
+    "Géothermie, réseaux de chaleur et de froid",
     [
      "3e",
      "2nde",
