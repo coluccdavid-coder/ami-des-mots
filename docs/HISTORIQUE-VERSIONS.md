@@ -5,6 +5,123 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.25 — Grandes écoles : palier 30
+
+- **18 nouveaux chapitres** de 20 questions expliquées (360 questions), en terminale et après le bac, avec une fiche chacun et des noms traduits dans les 5 langues (`js/mat-grandes-ecoles-30-1.js`) :
+  - **Les établissements** : Sciences Po et les IEP, les Écoles normales supérieures, les écoles vétérinaires, les écoles militaires d’officiers, les écoles d’art, de design et de création.
+  - **Entraînement niveau concours** : biologie et géologie, sciences de l’ingénieur, géopolitique, philosophie, histoire contemporaine, mécanique, contraction de texte et note de synthèse.
+  - **Réussir écrits, oraux et orientation** : s’organiser en prépa, l’entretien de motivation, étudier à l’étranger, l’alternance, financer ses études, les admissions parallèles.
+- Grandes écoles : 30 chapitres en terminale (12 avant) et 34 après le bac (16 avant). La première (3 chapitres Parcoursup) reste une découverte.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (42 questions déjà posées ailleurs et 12 quasi-doublons reformulés). Les règles d’admission et les montants d’aides restent renvoyés aux sites officiels.
+- Tests mis à jour : l’écran grandes écoles affiche 38 chapitres (test v10.94). Nouveau test `v15.25`.
+- Vérification complète : 793 tests réussis, 0 échec (avec `--max-old-space-size=4800`).
+
+---
+
+## Version 15.24 — Aéronautique et spatial, grandes découvertes : palier 30
+
+- **20 nouveaux chapitres** de 20 questions expliquées (400 questions), avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Aéronautique et spatial** (10, `js/mat-aerospatial-30-1.js`, de la 3e à l’après-bac) : hélicoptères, planeurs et vol à voile, stations spatiales, explorer Mars, matériaux de l’aéronautique, sécurité aérienne, aéroports et contrôle aérien, pionniers et pionnières de l’air, aviation durable, débris spatiaux. Chaque chapitre est relié à une vue 3D existante (atelier aéro, galerie NASA ou univers).
+  - **Grandes découvertes** (10, `js/mat-decouvertes-30-1.js`, de la seconde à l’après-bac) : probabilités, géométries nouvelles, électricité, lumière, matériaux nouveaux, histoire des vaccins, cerveau, climat, histoire de l’intelligence artificielle, histoire du chiffrement.
+- Les deux parcours passent de 20 à 30 chapitres ; chaque nouveau chapitre rejoint son domaine.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (46 questions déjà posées ailleurs et 19 quasi-doublons reformulés).
+- Contenu sur les vaccins et le cerveau : éducatif seulement, sans conseil médical.
+- Tests mis à jour : l’aérospatial compte 30 chapitres (deux tests anciens). Nouveaux tests `v15.24`.
+- Vérification complète : 792 tests réussis, 0 échec. Remarque : avec 3 000 Mo de mémoire, la suite complète manque de mémoire après environ 180 tests ; elle passe avec 4 800 Mo (`--max-old-space-size=4800`).
+
+---
+
+## Version 15.23 — Géophysicien, géologue et grand scientifique : palier 30
+
+- **30 nouveaux chapitres** de 20 questions expliquées (600 questions), en terminale et après le bac, avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Géophysicien** (10, `js/mat-geophysicien-30-1.js`) : mesurer les séismes, alerte et risque sismique, gravimétrie, magnétisme terrestre, géophysique des planètes, impacts et météorites, physique de l’atmosphère, observer la Terre depuis l’espace, marées et niveau des mers, eaux souterraines.
+  - **Géologue** (10, `js/mat-geologue-30-1.js`) : métamorphisme, magmatisme, mouvements de terrain, ressources minérales et métaux critiques, stratigraphie et datations, paléontologie, littoral, karst et grottes, cycle géologique du carbone, récifs et sédiments marins.
+  - **Grand scientifique** (10, `js/mat-scientifique-30-1.js`) : comment la science se publie, femmes de science, révolutions scientifiques, histoire de l’atome, énergie, mesurer le temps, l’infini, chaos et complexité, microbes, comment fonctionne internet.
+- Les trois parcours passent de 20 à 30 chapitres ; chaque nouveau chapitre rejoint son domaine.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (84 questions déjà posées ailleurs et 29 quasi-doublons reformulés).
+- Tests mis à jour : géologue compte 30 chapitres (test v14.x) ; les fiches `geophysicien/gph30-` (en français) sont exclues de v9.8, comme les gen30-. Nouveaux tests `v15.23`.
+- Vérification complète : 789 tests réussis, 1 échec (v10.73, qui comptait les chapitres du géologue et voyait les 10 nouveaux). Correction : les chapitres geol30- sont exclus de ce comptage, comme les autres lots testés à part. Le test v10.73, relancé seul, réussit.
+
+---
+
+## Version 15.22 — Master et généticien : palier 30 après le bac
+
+- **18 nouveaux chapitres** de 20 questions expliquées (360 questions), avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Master** (8, après le bac, `js/mat-master-30-1.js`) : topologie et analyse fonctionnelle, optimisation et analyse numérique, immunologie et immunothérapies, oncologie moléculaire, droit de l’Union européenne, droit de la concurrence, mécanique quantique, relativité.
+  - **Généticien** (10, terminale et après le bac, `js/mat-geneticien-30-1.js`) : ARN et expression des gènes, réplication et mutations, lois de Mendel, hérédité liée au sexe, sélection naturelle, spéciation et phylogénie, génétique des cancers, pharmacogénétique, CRISPR, PCR et empreintes génétiques.
+- Master passe de 22 à 30 chapitres ; généticien de 20 à 30 après le bac et de 12 à 22 en terminale. Chaque nouveau chapitre rejoint son domaine. Contenu éducatif : pour toute question de santé, consulter un médecin.
+- Médecine et infirmier comptent déjà plus de 30 chapitres après le bac ; leurs 4 et 5 chapitres de terminale sont des chapitres de découverte (histoire, nouveautés, avenir), laissés tels quels.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (63 questions déjà posées ailleurs et 15 quasi-doublons reformulés).
+- Nouveaux tests `v15.22`.
+- Test v9.8 : les fiches `geneticien/gen30-` (palier 30, en français) sont exclues de la liste des fiches expertes traduites en anglais, comme les `math30-`.
+- Vérification complète : 784 tests réussis, 3 échecs, tous liés au nouveau lot : deux explications contenaient des mots que l’outil des faits datés classe comme « volatils » (« date de », « capacités »), ce qui faisait échouer v13.39 et v13.40, et les fiches gen30- n’étaient pas exclues de v9.8. Corrections : explications reformulées, exclusion ajoutée. Les tests v9.8, v13.39, v13.40 et `v15.22`, relancés seuls, réussissent.
+
+---
+
+## Version 15.21 — Enseignant, architecte et psychologie : palier 30
+
+- **23 nouveaux chapitres** de 20 questions expliquées (460 questions), en terminale et après le bac, avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Enseignant** (8, `js/mat-enseignant-30-1.js`) : école inclusive, laïcité et valeurs de la République, prévenir le harcèlement, enseigner l’oral, différencier, enseigner les langues, enseigner les sciences par l’investigation, accompagner l’orientation.
+  - **Architecte** (8, `js/mat-architecte-30-1.js`) : concevoir le logement, acoustique, lumière naturelle, sécurité incendie et ERP, autorisations d’urbanisme, bois et matériaux biosourcés, transformer l’existant, architecture et numérique.
+  - **Psychologie** (7, `js/mat-psychologie-30-1.js`) : attention et fonctions exécutives, sommeil et rythmes, motivation, personnalité, adolescence, psychologie des apprentissages, stress et adaptation.
+- Enseignant et architecte passent de 22 à 30 chapitres, psychologie de 23 à 30, en terminale et après le bac ; chaque nouveau chapitre rejoint les chapitres de son domaine. Contenu éducatif : la psychologie ne remplace pas l’avis d’un professionnel.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (41 questions déjà posées ailleurs et 9 quasi-doublons reformulés).
+- Nouveaux tests `v15.21`.
+- Vérification complète : 785 tests réussis, 0 échec.
+
+---
+
+## Version 15.20 — Banque, juriste et ingénieur : palier 30
+
+- **24 nouveaux chapitres** de 20 questions expliquées (480 questions), en terminale et après le bac, avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Banque** (8, `js/mat-banque-30-1.js`) : fraude et blanchiment, la Bourse, obligations et taux, lire les comptes d’une entreprise, inclusion bancaire, déontologie bancaire, financer une création d’entreprise, finance comportementale.
+  - **Juriste** (8, `js/mat-juriste-30-1.js`) : droit constitutionnel, libertés fondamentales, droit des biens, successions et libéralités, droit des sociétés, méthodologie juridique, la preuve, modes amiables.
+  - **Ingénieur** (8, `js/mat-ingenieur-30-1.js`) : robotique, traitement du signal, systèmes embarqués, écoconception et cycle de vie, télécommunications, génie biomédical, l’ingénieur en entreprise, devenir ingénieur.
+- Ces trois parcours passent de 22 à 30 chapitres en terminale et après le bac ; chaque nouveau chapitre rejoint les chapitres de son domaine. Contenu éducatif : aucun conseil en investissement, le droit évolue.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (80 questions déjà posées ailleurs et 16 quasi-doublons reformulés).
+- Nouveaux tests `v15.20`.
+- Vérification complète : 782 tests réussis, 0 échec.
+
+---
+
+## Version 15.19 — Études RH et métiers du bâtiment : palier 30
+
+- **40 nouveaux chapitres** de 20 questions expliquées (800 questions), avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **Études RH**, terminale et après le bac (20, `js/mat-rh-30-2.js`) : entretiens professionnels, marque employeur et intégration, SIRH et données des salariés, discipline et sanctions, rupture du contrat et prud’hommes, protection sociale, management et motivation, communication interne, conduite du changement, mobilité internationale, handicap et emploi, alternance et stages, inspection du travail, taille et organisation des entreprises, indicateurs RH, histoire du droit du travail, qualités et éthique, IA et RH, carrières et mobilité, gestion des conflits.
+  - **Métiers du bâtiment**, de la 3e à l’après-bac (20, `js/mat-batiment-30-2.js`) : plomberie, ventilation, photovoltaïque, domotique, éclairage, mesures et outils, habilitation électrique, tableau électrique, mise à la terre, recharge des véhicules électriques, eau chaude sanitaire et légionelles, émetteurs de chaleur, bois-énergie, thermique du bâtiment, lecture de plans, chantier et garanties, RGE et aides, méthode de dépannage, courants faibles et réseaux, géothermie et réseaux de chaleur.
+- Études RH et métiers du bâtiment passent de 10 à 30 chapitres à chacun de leurs niveaux. Contenu éducatif : le droit et les aides évoluent, et toute intervention réelle demande une formation (une habilitation en électricité).
+- Aucune question n’est reprise d’un autre chapitre de l’appli (53 questions déjà posées ailleurs et 11 quasi-doublons reformulés).
+- Nouveaux tests `v15.19`.
+- Vérification complète : 779 tests réussis, 0 échec.
+
+---
+
+## Version 15.18 — SNT et enseignement scientifique de 1re : palier 30
+
+- **20 nouveaux chapitres** de 20 questions expliquées (400 questions), avec une fiche chacun et des noms traduits dans les 5 langues :
+  - **SNT, seconde** (10, `js/mat-snt-30-1.js`) : la cryptographie, les moteurs de recherche, traces numériques et cookies, créer une page web (HTML et CSS), adresses IP, DNS et paquets, infox et désinformation, logiciels libres et licences, le smartphone, mots de passe et authentification, les jeux vidéo.
+  - **Enseignement scientifique, première** (10, `js/mat-ens-sci-1re-30-1.js`) : les ondes électromagnétiques, couleur et vision, atomes et classification périodique, des atomes aux galaxies (échelles), mesurer les distances dans l’Univers, spectres et composition des étoiles, la formation du système solaire, l’ADN, l’énergie dans les écosystèmes, les modèles scientifiques.
+- SNT passe de 20 à 30 chapitres en seconde, l’enseignement scientifique de 20 à 30 en première : toutes les matières du programme français, du CE1 à la terminale, ont désormais au moins 30 chapitres par niveau.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (73 questions déjà posées ailleurs et 28 quasi-doublons reformulés, souvent en petite situation concrète).
+- Test v11.1 : 30 chapitres d’enseignement scientifique en 1re et 1 600 questions distinctes (+ 200).
+- Nouveaux tests `v15.18`.
+- Vérification complète : 773 tests réussis, 4 échecs, tous liés au nouveau lot d’enseignement scientifique : domaines pas regroupés (v14.68, v14.85, v14.86), ancien total de chapitres et réponses fausses trop brèves (v11.1). Corrections : le lot regroupe ses chapitres par domaine, les explications des mauvaises réponses sont plus détaillées, les totaux sont mis à jour. Les 4 tests et `v15.18`, relancés seuls, réussissent.
+
+---
+
+## Version 15.17 — Anglais en CE1, CE2 et CM1 : palier 30
+
+- **33 nouveaux chapitres d’anglais** de 20 questions expliquées (660 questions), avec une fiche chacun et des noms traduits dans les 5 langues (`js/mat-langlais-p-30-1.js`) :
+  - **CE1** (19) : les formes, les consignes de la classe, le petit-déjeuner, les petites bêtes, les animaux de la mer, les transports, la musique, au parc et à la récréation, l’anniversaire, la nature, ma chambre, le goûter, la politesse, les cinq sens, les métiers, les contes, les saisons, Londres, l’espace.
+  - **CE2** (10) : ma journée, les pièces de la maison, décrire un animal, les sports, le Royaume-Uni, premier, deuxième et les dates, chez le médecin, les adjectifs contraires, au magasin, faire un portrait.
+  - **CM1** (4) : le présent en -ing, pays et nationalités, demander son chemin, les fêtes du monde anglophone.
+- L’anglais passe de 11 à 30 chapitres en CE1, de 20 à 30 en CE2 et de 26 à 30 en CM1.
+- Questions posées en français, réponses en anglais britannique (avec les variantes américaines signalées dans les explications) ; aucune question n’est reprise d’un autre chapitre de l’appli (56 questions déjà posées ailleurs et 46 quasi-doublons reformulés ; les questions de bilan s’intitulent « En anglais, pour finir le chapitre « … », que faut-il retenir ? »).
+- Nouveau test `v15.17`.
+- Vérification complète : 775 tests réussis, 0 échec.
+
+---
+
 ## Version 15.16 — SVT, physique, histoire-géographie et français au CE1 : palier 30
 
 - **92 nouveaux chapitres** de 20 questions expliquées (1 840 questions) pour le CE1, avec une fiche chacun et des noms traduits dans les 5 langues :
