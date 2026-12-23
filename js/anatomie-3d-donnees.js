@@ -2991,6 +2991,497 @@ window.ANATOMIE = {
 "mid": "medecine-clinique"
 },
 {
+"m": "Médecine clinique",
+"id": "medtle30-anatomie",
+"nom": "Anatomie du corps humain",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other",
+"muscular",
+"integumentary"
+],
+"focus": [
+"heart",
+"brain",
+"liver",
+"lung-left",
+"lung-right",
+"stomach"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-cancers",
+"nom": "Les cancers",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"large-intestine",
+"skin",
+"liver"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-coeur",
+"nom": "Le cœur et la cardiologie",
+"sys": [
+"cardiovascular"
+],
+"focus": [
+"heart",
+"aorta",
+"coronary-arteries",
+"superior-vena-cava",
+"inferior-vena-cava"
+],
+"modes": [
+"pouls",
+"coeur"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-dents",
+"nom": "Les dents et la santé bucco-dentaire",
+"sys": [
+"skeletal",
+"digestive"
+],
+"focus": [
+"skull",
+"tongue"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-digestion",
+"nom": "Digestion et gastro-entérologie",
+"sys": [
+"digestive"
+],
+"focus": [
+"esophagus",
+"stomach",
+"small-intestine",
+"large-intestine",
+"liver",
+"gallbladder",
+"pancreas"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-epidemies",
+"nom": "Épidémies et santé publique",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-ethique",
+"nom": "Éthique et déontologie",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-etudes-medecine",
+"nom": "Les études de médecine",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-genetique",
+"nom": "Génétique et ADN",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-geriatrie",
+"nom": "La gériatrie",
+"sys": [
+"skeletal",
+"cardiovascular",
+"nervous"
+],
+"focus": [
+"brain",
+"heart",
+"hip-bone-left",
+"hip-bone-right",
+"femur-left",
+"femur-right"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-grandes-decouvertes",
+"nom": "Grandes découvertes en médecine",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-hormones",
+"nom": "Hormones et endocrinologie",
+"sys": [
+"other"
+],
+"focus": [
+"thyroid",
+"pancreas",
+"pituitary-gland",
+"adrenal-gland-left",
+"adrenal-gland-right"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-imagerie",
+"nom": "L’imagerie médicale",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [
+"skull",
+"brain",
+"lung-left",
+"lung-right",
+"heart"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-immunite",
+"nom": "Le système immunitaire",
+"sys": [
+"other",
+"cardiovascular"
+],
+"focus": [
+"thymus",
+"spleen"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-medicaments",
+"nom": "Les médicaments",
+"sys": [
+"digestive",
+"cardiovascular"
+],
+"focus": [
+"stomach",
+"liver",
+"small-intestine"
+],
+"modes": [
+"injection"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-metiers-sante",
+"nom": "Les métiers de la santé",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-microbes",
+"nom": "Microbes et antibiotiques",
+"sys": [
+"respiratory",
+"digestive",
+"integumentary"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"small-intestine",
+"large-intestine",
+"skin"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-neurologie",
+"nom": "Le cerveau et la neurologie",
+"sys": [
+"nervous"
+],
+"focus": [
+"brain",
+"cerebellum",
+"brainstem",
+"spinal-cord",
+"arteries-of-brain"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-oeil",
+"nom": "L’œil et l’ophtalmologie",
+"sys": [
+"nervous",
+"muscular"
+],
+"focus": [
+"eye-left",
+"eye-right",
+"extraocular-muscles-left",
+"extraocular-muscles-right"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-orl",
+"nom": "Oreille, nez, gorge",
+"sys": [
+"respiratory",
+"digestive"
+],
+"focus": [
+"pharynx",
+"larynx",
+"trachea"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-os-fractures",
+"nom": "Les os et les fractures",
+"sys": [
+"skeletal"
+],
+"focus": [
+"femur-left",
+"femur-right",
+"hip-bone-left",
+"hip-bone-right",
+"skull",
+"sternum",
+"lumbar-vertebrae"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-peau",
+"nom": "La peau et la dermatologie",
+"sys": [
+"integumentary"
+],
+"focus": [
+"skin"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-pediatrie",
+"nom": "La pédiatrie",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"digestive",
+"nervous",
+"other"
+],
+"focus": [],
+"note": "Ce chapitre n’a pas de cible anatomique précise : la vue d’ensemble sert de repère.",
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-poumons",
+"nom": "Les poumons et la pneumologie",
+"sys": [
+"respiratory"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"trachea",
+"bronchi",
+"diaphragm"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-premiers-secours",
+"nom": "Les premiers secours",
+"sys": [
+"cardiovascular",
+"respiratory"
+],
+"focus": [
+"heart",
+"lung-left",
+"lung-right",
+"trachea"
+],
+"modes": [
+"pouls",
+"coeur"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-reins",
+"nom": "Les reins et la néphrologie",
+"sys": [
+"cardiovascular",
+"other"
+],
+"focus": [
+"arteries-of-abdomen",
+"veins-of-abdomen",
+"adrenal-gland-left",
+"adrenal-gland-right"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-sante-mentale",
+"nom": "Santé mentale des jeunes",
+"sys": [
+"nervous"
+],
+"focus": [
+"brain",
+"cerebrum-deep-structures"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-sommeil-cerveau",
+"nom": "Le sommeil et le cerveau",
+"sys": [
+"nervous"
+],
+"focus": [
+"brain",
+"brainstem",
+"cerebrum-deep-structures",
+"pituitary-gland"
+],
+"mid": "medecine-clinique"
+},
+{
+"m": "Médecine clinique",
+"id": "medtle30-vaccination",
+"nom": "La vaccination",
+"sys": [
+"other",
+"integumentary",
+"muscular"
+],
+"focus": [
+"thymus",
+"spleen",
+"skin"
+],
+"modes": [
+"injection"
+],
+"mid": "medecine-clinique"
+},
+{
 "m": "Infirmier",
 "id": "ifsi-parcours",
 "nom": "Infirmier 1 : le parcours IFSI, du bac au diplôme d’État",
