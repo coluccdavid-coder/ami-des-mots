@@ -5,6 +5,176 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.37 — Programme portugais complet : Português, História, Ciências et Filosofia à 30 capítulos par classe
+
+- 🇵🇹 Quatre matières du programme portugais gagnent chacune **29 capítulos**, rédigés en portugais européen : Português (grammaire, écriture, littérature des cantigas à Saramago), História (de la Préhistoire au monde actuel), Ciências (biologie, géologie, physique et chimie) et Filosofia (lycée seulement).
+- Chaque matière atteint ainsi **au moins 30 capítulos dans chaque classe** (de la 6e à la Tle ; Filosofia de la 2nde à la Tle).
+- Chaque capítulo a 20 questions avec trois erreurs commentées et une règle, et une **ficha** en portugais (l’essentiel, un exemple en quatre étapes, une méthode, trois pièges).
+- Aucune question ne reprend mot pour mot une question déjà présente ; les rares formulations proches ont été précisées (« Em Português, … », « Em História, … », « Em Ciências, … », « Em Filosofia, … »).
+- Contenus de santé et de reproduction strictement éducatifs ; aucune citation longue, aucun vers postérieur à 1929.
+- Le vieux test v6.82 comptait tous les chapitres portugais (140) : il compte désormais les chapitres d’origine, le palier 30 étant vérifié par le nouveau test v15.37.
+- Un premier essai ciblé du test v15.37 a trouvé une question de Ciências identique à une question déjà présente (« Uma solução com pH 3 é… ») : elle a été reformulée, puis v15.37 et v6.82 passent (2 sur 2).
+- Comme les autres programmes étrangers, ces capítulos sont **à faire relire par des professeurs portugais**.
+- Résultat : au passage complet, 816 tests passent et 0 échoue.
+
+---
+
+## Version 15.36 — Programme américain complet : ELA, history, science et geography à 30 chapters par classe ; « du CP au bac »
+
+- 🇺🇸 Quatre matières du programme américain gagnent chacune **29 chapters**, rédigés en anglais : English Language Arts, U.S. history, science (life, earth and physical science) et geography.
+- Chaque matière atteint ainsi **au moins 30 chapters dans chaque classe**, de la 6e (Grade 6) à la Tle (Grade 12).
+- Chaque chapter a 20 questions avec trois erreurs commentées et une règle, et une **study sheet** en anglais (l’essentiel, un exemple en quatre étapes, une méthode, trois pièges).
+- Aucune question ne reprend mot pour mot une question déjà présente ; les rares formulations proches ont été précisées (« In US geography, … », etc.).
+- Comme les autres programmes étrangers, ces chapters sont **à faire relire par des professeurs américains**.
+- 🎒 Depuis l’arrivée du CP (v15.27 à v15.29), l’accueil et les écrans annonçaient encore « du CE1 au bac » : ils disent maintenant **« du CP au bac »** (accueil, matières, maths, anglais, choix du pays France), et la traduction anglaise passe de « Year 3 » à « Year 2 ». Les tests v8.9, v13.16 et v13.18 suivent ce nouveau texte.
+- Résultat : au passage complet, 815 tests passent et 0 échoue.
+
+---
+
+## Version 15.35 — Programme allemand complet : Deutsch, Geschichte, Naturwissenschaften et Erdkunde à 30 Kapitel par classe
+
+- 🇩🇪 Quatre matières du programme allemand gagnent chacune **29 Kapitel**, rédigés en allemand : Deutsch, Geschichte, Naturwissenschaften (Biologie, Physik, Chemie) et Erdkunde.
+- Chaque matière atteint ainsi **au moins 30 Kapitel dans chaque classe**, de la 6e à la Tle.
+- Chaque Kapitel a 20 questions avec trois erreurs commentées et une règle, et un **Merkblatt** en allemand (l’essentiel, un exemple en quatre étapes, une méthode, trois pièges).
+- Aucune question ne reprend mot pour mot une question déjà présente ; les rares formulations proches ont été précisées (« Im Fach Erdkunde: … », etc.).
+- Quelques faits ont été vérifiés et corrigés pendant la rédaction (Francfort n’est pas sur le Rhin, la France est le plus grand pays de l’UE, etc.).
+- Comme les autres programmes étrangers, ces Kapitel sont **à faire relire par des professeurs allemands**.
+- Résultat : au passage complet, 814 tests passent et 0 échoue.
+
+---
+
+## Version 15.34 — Programme espagnol complet : lengua, historia, ciencias et filosofía à 30 capítulos par classe
+
+- 🇪🇸 Quatre matières du programme espagnol gagnent chacune **28 capítulos**, rédigés en espagnol : lengua castellana y literatura, geografía e historia, ciencias (biología, física y química) et filosofía (lycée seulement).
+- Chaque matière atteint ainsi **au moins 30 capítulos dans chaque classe** (de la 6e à la Tle ; filosofía de la 2nde à la Tle).
+- Chaque capítulo a 20 questions avec trois erreurs commentées et une règle, et une **ficha de curso** en espagnol (l’essentiel, un exemple en quatre étapes, une méthode, trois pièges).
+- Aucune question ne reprend mot pour mot une question déjà présente ; les rares formulations proches ont été précisées (« En lengua, … », « En historia, … », « En ciencias, … », « En filosofía, … »).
+- Les questions d’orthographe ont été écrites en contexte, pour ne jamais donner la réponse dans l’énoncé.
+- Comme les autres programmes étrangers, ces capítulos sont **à faire relire par des professeurs espagnols**.
+- Résultat : au passage complet, 813 tests passent et 0 échoue.
+
+---
+
+## Version 15.33 — Programme italien complet : storia, scienze et filosofia à 30 capitoli par classe
+
+- **Storia ed educazione civica** : 28 capitoli de plus, écrits en italien (méthode historique, préhistoire, civilisations anciennes, Grèce, Rome, Italie préromaine, Moyen Âge, communes, Renaissance, découvertes, Réforme, Lumières, Napoléon, Risorgimento, Unité, Italie libérale, deux guerres mondiales, fascisme, République et Constitution, boom économique, guerre froide, Europe, éducation civique, monde contemporain).
+- **Scienze** : 28 capitoli de plus en italien (méthode, matière, eau, air, cellule, classification, plantes, invertébrés, vertébrés, écosystèmes, corps humain, génétique, évolution, forces, énergie, lumière et son, électricité, atomes, réactions, volcans, roches, système solaire, univers, climat).
+- **Filosofia** (licei) : 28 capitoli de plus en italien, des présocratiques aux philosophes du XXe siècle, avec éthique, logique, esthétique et un chapitre sur les philosophes femmes.
+- Chaque capitolo a 20 questions et sa fiche (essentiel, exemple, méthode, pièges, petite blague de Plumo).
+- Aucune question ne reprend mot pour mot une question déjà présente ; les rares formulations proches ont été précisées (« In storia, … », « In scienze, … », « In filosofia, … »).
+- Comme les autres programmes étrangers, ces capitoli sont **à faire relire par des professeurs italiens**.
+- Le vieux test v6.81 comptait encore tous les chapitres des sciences italiennes : il ne compte plus que les chapitres de base, le palier 30 étant vérifié par le test v15.33.
+- Résultat : au passage complet, 811 tests passent et 1 échoue (v6.81, compte figé) ; après correction, v6.81 et les tests voisins (v6.80, v6.82, v10.99, v15.32, v15.33) passent (6 sur 6, 0 échec).
+
+---
+
+## Version 15.32 — Programme italien : l’italiano atteint 30 capitoli dans chaque classe
+
+- **28 nouveaux capitoli d’italiano** (`js/pays-italie-30-1.js`, 560 questions), écrits directement en italien et non traduits du français. Chaque capitolo a sa scheda di studio, dans `js/cours-fiches-pays-it-30-1.js`. Tous sont ouverts de la 6e à la terminale (scuola media et scuola superiore). Chaque classe passe ainsi de 2 à 30 capitoli.
+  - Grammaire : articoli e nomi, aggettivi, pronomi, verbo, congiuntivo e condizionale, analisi logica, analisi del periodo, ortografia e punteggiatura, lessico e modi di dire.
+  - Littérature : Dante, Petrarca e Boccaccio, Rinascimento, Goldoni e l’Illuminismo, Foscolo, Leopardi, Manzoni, Verga, Pascoli e D’Annunzio, Pirandello e Svevo, poesia e narrativa del Novecento, letteratura per ragazzi, epica classica, scrittrici italiane.
+  - Écriture : tipi di testo, metrica e figure retoriche, scrivere bene (prima prova), storia e varietà della lingua.
+- Aucune question ne reprend mot pour mot une question déjà présente.
+- Comme les autres programmes étrangers, ces capitoli sont **à faire relire par des professeurs italiens**.
+- Le test v6.80 compte désormais à part les capitoli du palier 30, qui ont leur propre test v15.32.
+- Résultat : les 811 tests passent (0 échec), en un seul passage.
+
+---
+
+## Version 15.31 — La Culture atteint 30 chapitres dans chaque classe, du CM1 à la terminale
+
+- **47 nouveaux chapitres de Culture** de 20 questions expliquées (940 questions), avec une fiche par chapitre et des noms traduits dans 5 langues. Les questions sont en français :
+  - **du CM1 à la 6e** (`js/mat-culture-cm-6e-30-1.js`, 29 chapitres). La Culture n’y avait qu’un chapitre par classe. Les thèmes : peintres célèbres, monuments de France et du monde, châteaux et chevaliers, contes et légendes, grands musées, art de la Préhistoire, bande dessinée, fêtes et traditions de France, sculptures, instruments, grands compositeurs, danse, cirque, théâtre et marionnettes, cinéma d’animation, voix et opéra, musiques du monde, drapeaux, capitales d’Europe, fêtes du monde, cuisines du monde, jeux et jouets, symboles de la République, métiers, explorateurs, objets du quotidien, protection de la nature, monnaies ;
+  - **de la 5e à la terminale** (`js/mat-culture-5e-tle-30-1.js`, 18 chapitres). Ces classes avaient 12 chapitres. Les thèmes : art moderne et contemporain, design et mode, photographie, architecture moderne, patrimoine mondial, littératures du monde, jazz et blues, rock et chanson, musiques urbaines et électro, cinéma du monde, opéra et ballet, jeu vidéo, organisations internationales, gastronomie, prix Nobel, figures des droits humains, grandes villes du monde, médias.
+- Les nouveaux chapitres se rangent dans les trois domaines existants : « Arts et patrimoine », « Musique, cinéma et scène », « Monde et société ».
+- Aucune question ne reprend mot pour mot une question déjà présente. 93 questions proches d’autres matières commencent par « Repère culture : ». Parmi elles, 65 reprenaient au départ mot pour mot une question existante, et 28 en étaient très proches.
+- Nouveaux tests `v15.31`, un par lot.
+- Résultat : les 810 tests passent (0 échec), en un seul passage.
+
+---
+
+## Version 15.30 — Les Défis atteignent 30 chapitres dans chaque classe, du CM1 à la terminale
+
+- **72 nouveaux chapitres de Défis** de 20 questions expliquées (1 440 questions), avec une fiche par chapitre et des noms traduits dans 5 langues. Les questions sont en français :
+  - **CM1 et CM2** (`js/mat-defis-cm-30-1.js`, 24 chapitres) : énigmes, calcul mental, grands nombres, fractions, heures et durées, argent, suites, codes secrets et robots, orthographe, conjugaison, expressions, mots savants, histoire, tour du monde, sciences, corps humain, espace, animaux, inventions, sport, géométrie, mesures, anglais, arts et musique ;
+  - **collège, de la 6e à la 3e** (`js/mat-defis-college-30-1.js`, 24 chapitres) : logique, puissances, proportions, géométrie, hasard et statistiques, physique-chimie, vivant et évolution, figures de style, racines grecques et latines, histoire, citoyenneté, climat, numérique, astronomie, grands auteurs, arithmétique, équations, anglais, arts, le monde en chiffres, santé, grandes découvertes, économie, mythologies ;
+  - **lycée, de la 2nde à la terminale** (`js/mat-defis-lycee-30-1.js`, 24 chapitres) : analyse, probabilités, trigonométrie, physique, chimie, génétique et immunité, planète Terre, philosophie, littérature, XXe siècle, géopolitique, économie, droit, Python, anglais, astrophysique, science et IA, arts et cinéma, orientation, raisonnement, médias, langues du monde, sport, culture générale.
+- Chaque classe passe ainsi de 6 à 30 chapitres de Défis.
+- Aucune question ne reprend mot pour mot une question déjà présente. 283 questions proches d’autres matières commencent par « Défi CM : », « Défi collège : » ou « Défi lycée : ». Parmi elles, 222 reprenaient au départ mot pour mot une question existante, et 61 en étaient très proches.
+- **Le parcours défis et ses badges** restent fondés sur les six défis d’origine de chaque classe (`js/mod-defis-parcours.js`). Les chapitres du palier 30 n’y entrent pas, pour que le badge or reste atteignable.
+- Nouveaux tests `v15.30`, un par lot. Les anciens tests qui comptaient les chapitres de Défis portent désormais sur les défis d’origine. Le total des chapitres de Défis passe à 126.
+- Résultat : les 808 tests passent (0 échec), en un seul passage.
+
+---
+
+## Version 15.29 — Le CP dans toutes les matières, et le palier 30 pour cinq parcours
+
+- **Classe de CP, 4 nouvelles matières** de 30 chapitres de 20 questions chacune, avec une fiche par chapitre et des noms traduits dans 5 langues :
+  - **sciences du vivant** (`js/mat-svt-cp-30-1.js`) : vivant, animaux, plantes, corps, hygiène, nature ;
+  - **physique** (`js/mat-physique-cp-30-1.js`) : eau, aimants, air, ombre, sons, matériaux, électricité, roues, équilibre, numérique ;
+  - **histoire-géographie** (`js/mat-histoire-cp-30-1.js`) : temps, calendrier, famille, autrefois, Préhistoire, châteaux, se repérer, France, monde, métiers, vivre ensemble, numéros d’urgence ;
+  - **anglais** (`js/mat-langlais-cp-30-1.js`) : saluer, se présenter, couleurs, nombres jusqu’à 20, animaux, corps, objets, jeux, questions.
+- **Palier 30 atteint pour cinq parcours** :
+  - astrophysicien, de la 3e à l’après-bac : +27 chapitres (`js/mat-astrophysicien-30-1.js`) ;
+  - mathématicien en 1re : +5 chapitres (`js/mat-mathematicien-30-1.js`) ;
+  - sophrologue en 2nde et 1re : +12 chapitres (`js/mat-sophrologue-30-1.js`) ;
+  - anglais après le bac : +19 chapitres (`js/mat-langlais-sup-30-1.js`) ;
+  - médecine clinique en terminale : +29 chapitres éducatifs, qui ne remplacent pas un avis médical (`js/mat-medecine-clinique-tle-30-1.js`).
+- En tout, 4 240 nouvelles questions (212 chapitres). Aucune ne reprend mot pour mot une question déjà présente. 236 questions proches d’autres parcours ont été reformulées, souvent en précisant le contexte (« En astronomie, … »). 45 questions presque identiques ont été réécrites à part.
+- Les chapitres ajoutés ne réordonnent pas ceux des autres classes.
+- Nouveaux tests `v15.29`, un par lot.
+- **Chaque nouveau chapitre d’astrophysicien a sa vue 3D** (`js/jeu.js`, table `VUE_3D` : planète, Soleil, galaxie, ISS, télescope…), et **chaque chapitre de médecine clinique de terminale est relié à l’atlas anatomique** (`js/anatomie-3d-donnees.js` ; organes ciblés, ou vue d’ensemble pour les chapitres sans organe précis : éthique, études, épidémies…).
+- Les nouveaux lots se chargent après les autres fichiers de leur matière, et leurs repères (`AMI_…_V1529`) ont des noms à eux : un premier essai réutilisait des noms déjà pris et cassait le test v14.68.
+- Anciens tests mis à jour pour les nouveaux totaux : anglais Sup 30 chapitres, médecine clinique 91, mathématicien 76, astrophysicien 47, sophrologue 42 (840 questions), 733 fiches de SVT, physique et technologie. Les chapitres du palier 30 sont vérifiés par leurs propres tests v15.29.
+- Résultat : les 805 tests passent (0 échec), en deux passages : 492 puis les 313 suivants, le premier passage ayant été interrompu par la limite de durée.
+
+---
+
+## Version 15.28 — Classe de CP : le français
+
+- **La classe de CP arrive dans les matières** (`js/niveaux-primaire.js`) : on peut la choisir dans « Ma classe ». Une matière n’affiche l’onglet CP que si elle a des chapitres de CP.
+- **30 chapitres de français de CP** de 20 questions expliquées (600 questions), avec une fiche chacun et des noms traduits dans les 5 langues (`js/mat-francais-cp-30-1.js`) :
+  - **Lire les textes** : l’alphabet, voyelles et consonnes, les sons ou, on et an, oi, ch, in, au, eau et eu ; les syllabes, première lettre et premier son, les rimes, majuscules et minuscules, lire une phrase, comprendre une petite histoire.
+  - **Vocabulaire** : couleurs, famille, école, corps, ranger les mots par familles, premiers contraires, maison, aliments.
+  - **Orthographe** : mots-outils, ponctuation, remettre les mots dans l’ordre, un ou une, le ou la.
+  - **Grammaire et verbe** : singulier et pluriel, la phrase, qui fait quoi, les verbes d’action.
+- Questions très courtes, pensées pour être lues avec un adulte ; Plumo taquine l’erreur, jamais l’enfant.
+- Aucune question n’est reprise d’un autre chapitre (18 doublons et 8 quasi-doublons reformulés).
+- Les chapitres de CP s’ajoutent sans réordonner ceux des autres classes : un premier passage complet des tests avait signalé l’ordre du CM1 modifié (test `v13.13`), corrigé avant publication.
+- Tests mis à jour : les matières commencent maintenant par le CP. Nouveau test `v15.28`.
+- Résultats : passage complet de `tests/jeu.test.js` à 795 réussis et 1 échoué (`v9.1` : une ligne de fiche de trois lettres, « in. », trop courte) ; ligne corrigée (« Le son in. »), puis `v9.1`, `v9.0` et `v15.28` relancés : réussis.
+
+---
+
+## Version 15.27 — Classe de CP : les maths
+
+- **Nouvelle classe : le CP**, devant le CE1, dans le coin maths (nom traduit dans les 5 langues).
+- **30 chapitres de maths à l’infini** (`js/maths-primaire-cp.js`), énoncés tirés au hasard et corrections calculées, en 6 langues, avec une fiche de cours chacun (`js/cours-fiches-maths-cp.js`) :
+  - **Nombres** : compter jusqu’à 10, compter jusqu’à 20 avec les rangées de 10, avant et après, le plus grand, le plus petit, dizaines et unités, suites de nombres.
+  - **Calcul** : additions et soustractions jusqu’à 10, compléments à 10, additions en passant par 10, soustractions jusqu’à 20, doubles et moitiés, calculs avec les dizaines, ajouter et enlever un petit nombre jusqu’à 100, + 10 et − 10, paires qui font 10, le bon signe.
+  - **Grandeurs** : euros, longueurs, heure pile, jours de la semaine, masses.
+  - **Géométrie** : triangle, carré, rectangle, cercle ; à gauche, à droite ; petit quadrillage.
+  - **Problèmes et données** : gagner et perdre, combien de plus, petit tableau.
+- Les matières (français, questionner le monde, anglais) recevront leurs chapitres de CP dans les prochaines versions ; leur onglet CP n’apparaîtra qu’avec ces chapitres.
+- « Préparer un contrôle » : le CP, comme le CE et le CM, ne revient dans les classes d’avant qu’en primaire et en 6e (sinon un élève de 3e se voyait proposer des chapitres de CP).
+- Tests mis à jour : le coin maths compte 12 classes. Nouveau test `v15.27` (corrections recalculées, fiches, 6 langues). Vérification complète : 795 tests réussis, 0 échec (avec `--max-old-space-size=4800`).
+
+---
+
+## Version 15.26 — Objectif NASA : palier 30
+
+- **17 nouveaux chapitres** de 20 questions expliquées (340 questions), de la seconde à l’après-bac, avec une fiche chacun et des noms traduits dans les 5 langues (`js/mat-nasa-30-1.js`) :
+  - **Parcours** : l’Europe et la France dans l’espace (ESA, CNES, Ariane), le New Space.
+  - **Exercices** : énergie à bord, rentrée atmosphérique et protection thermique, optique et lumière des astres, mécanique du vol spatial, données et communications spatiales.
+  - **Culture spatiale** : télescopes spatiaux, exoplanètes, la course à l’espace, le programme Apollo, Jupiter, Saturne et leurs lunes, le Soleil et la météo de l’espace, comètes et astéroïdes, astronautes et pionnières.
+  - **Géosciences (GEOPS)** : géologie de Mars, chercher la vie ailleurs.
+- Objectif NASA : 30 chapitres en seconde (13 avant) et 37 de la première à l’après-bac (20 avant).
+- Chaque nouveau chapitre a sa vue 3D (galerie NASA, atelier aéro ou univers), comme les autres chapitres de la matière.
+- Aucune question n’est reprise d’un autre chapitre de l’appli (58 questions déjà posées ailleurs et 17 quasi-doublons reformulés).
+- Nouveau test `v15.26`. Vérification complète : 794 tests réussis, 0 échec (avec `--max-old-space-size=4800`).
+
+---
+
 ## Version 15.25 — Grandes écoles : palier 30
 
 - **18 nouveaux chapitres** de 20 questions expliquées (360 questions), en terminale et après le bac, avec une fiche chacun et des noms traduits dans les 5 langues (`js/mat-grandes-ecoles-30-1.js`) :

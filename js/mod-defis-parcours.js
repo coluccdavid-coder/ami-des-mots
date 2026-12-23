@@ -3,6 +3,7 @@
 //   🥉 bronze = 2 défis réussis · 🥈 argent = 4 · 🥇 or = les 6.
 // Un défi est « réussi » quand l’élève y a répondu à au moins 10 questions avec au moins 70 % de bonnes réponses
 // (mêmes statistiques que le coach). Tout reste sur l’appareil.
+// v15.30 : seuls les six défis d’origine (identifiants defi-…) comptent pour les badges ; les chapitres du palier 30 restent hors du parcours.
 (function(){
   'use strict';
   const M = window.AMI_MODULES; if(!M || !M.textes) return;
@@ -30,7 +31,7 @@
   function etat(cl){
     const MT = window.MATIERES, m = MT && MT.trouver('defis'); if(!m || !cl) return null;
     const chap = (api().etatMatieres().chap) || {};
-    const l = m.chapitres.filter(c => (c.niv || []).includes(cl)).map(c => { const st = chap['defis:' + c.id] || null, g = c.id.match(/^defi-(?:(logique|sciences|culture|francais|histoire)-)?/);
+    const l = m.chapitres.filter(c => (c.niv || []).includes(cl) && /^defi-/.test(c.id)).map(c => { const st = chap['defis:' + c.id] || null, g = c.id.match(/^defi-(?:(logique|sciences|culture|francais|histoire)-)?/);
       return { id:c.id, nom:MT.nomChap ? MT.nomChap(m, c) : c.nom, ic:IC[(g && g[1]) || ''] || '🚀', ok:st ? +st.ok || 0 : 0, n:st ? +st.n || 0 : 0, reussi:reussi(st) }; });
     const r = l.filter(x => x.reussi).length, badge = l.length && r >= l.length ? 'or' : r >= 4 ? 'argent' : r >= 2 ? 'bronze' : null;
     return { cl, defis:l, reussis:r, total:l.length, badge };
