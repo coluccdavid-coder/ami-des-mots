@@ -27,6 +27,11 @@ par l'IA, veille des programmes de maths. Il tourne sur un hébergement mutualis
    section « Atelier IA », demande un chapitre (matière, niveau jusqu'à « expert », sujet) et clique « Lancer maintenant ».
    Ou ajoute une tâche planifiée `serveur/atelier.php` (toutes les 15 minutes). Le chapitre arrive « à valider » : rien n'est publié sans ton clic.
    Coût maîtrisé par `atelier_par_jour` (10 demandes par jour par défaut) dans `config-ami.php`.
+11. **💶 Budget IA** (v15.41) : rien à installer, les tables se créent toutes seules. Plafond mensuel par défaut : 20 $.
+   Réglage dans le coin admin, section « Budget IA » (dépense estimée du mois par fonction et par modèle). À 80 % du plafond,
+   Opus passe sur Sonnet ; à 90 %, tout passe sur Haiku ; à 100 %, l'IA se met en pause jusqu'au 1er du mois suivant.
+   Facultatif : `ia_alerte_email` dans `config-ami.php` pour recevoir un e-mail à 80 % et à 100 %.
+   Garde-fou ultime, en plus : une limite de dépense dans la console Anthropic (Settings → Limits).
 
 ## Points d'entrée
 | Fichier | Rôle |

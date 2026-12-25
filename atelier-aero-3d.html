@@ -41,6 +41,7 @@ input[type=range]{width:100%}
 @media (max-width:700px){#panneau{width:auto;right:12px;max-height:36vh;top:auto;bottom:12px}#info{bottom:auto;top:12px;max-height:32vh}#panneau.replie>*:not(.toujours){display:none}.etiq{font-size:10px}}
 #plier{display:none}@media (max-width:700px){#plier{display:inline-block}}
 </style>
+<script src="js/langue-3d.js" data-trad="atelier"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/atelier-aero-3d-donnees.js"></script>
 <script type="module" src="js/atelier-aero-3d.js"></script>
@@ -82,6 +83,9 @@ input[type=range]{width:100%}
   <div id="bloc-couche" style="display:none;margin:6px 0"><button class="btn" id="couche" style="width:100%;font-weight:700">↔ Coucher à l’horizontale</button></div>
   <div id="bloc-coupe"><label class="opt"><input type="checkbox" id="coupe"> Vue en coupe (écorché) : structure, cabine et systèmes intérieurs</label></div>
   <div id="bloc-flux"><label class="opt"><input type="checkbox" id="flux" checked> Flux d’air</label></div>
+  <h2>Quiz</h2>
+  <button class="btn" id="quiz-btn">🎯 Lancer le quiz : trouve la pièce</button>
+  <p class="note" id="quiz-q"></p><p class="note" id="quiz-r" aria-live="polite"></p><p class="note" id="quiz-score"></p>
   <h2>Pièces</h2>
   <div class="pieces" id="pieces"></div>
   <h2>Comprendre</h2>

@@ -17,6 +17,10 @@ node outils/tests-navigateur/test-maths-sciences.js # Prof Pi, vannes, examens, 
 node outils/tests-navigateur/test-sens-voitures.js # aucune voiture en marche arrière (village + Mots City)
 node outils/tests-navigateur/test-sens-city.js    # Mots City : droite/gauche à pied et en véhicule (5)
 node outils/tests-navigateur/hors-ligne.js       # démarrage sans réseau via le service worker
+python3 outils/tests-navigateur/test-quiz-3d.py . # v15.38 : quiz 3D (bâtiment, prototypiste, système solaire), avec Playwright (3)
+python3 outils/tests-navigateur/test-ultra-3d.py . # v15.39 : ✨ Ultra (bâtiment, système solaire, galerie), captures avant/après (6)
+python3 outils/tests-navigateur/test-langue-3d.py . # v15.40 : interface des 5 espaces 3D en en, de, es, it, pt (+ fr inchangé), captures (6)
+python3 outils/tests-navigateur/test-examen-batiment.py . # v15.43-44 : atelier du bâtiment — pièce qui sort, coupe, zoom petit à petit, mode chauffage, circuit frigorifique (9)
 ```
 Salon par le serveur PHP : `SERVEUR=http://127.0.0.1:8770/ node outils/tests-navigateur/test-salon-direct.js` (avec `php -S 127.0.0.1:8770 -t serveur-php`).
 Serveur PHP seul : `outils/tests-serveur/test-serveur-php.js` (33 vérifications, MariaDB).

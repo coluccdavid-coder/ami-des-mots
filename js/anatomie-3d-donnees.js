@@ -4921,3 +4921,5 @@ window.ANATOMIE = {
 }
 }
 };
+// v15.48 : textes dans la langue de l’appli (js/langue-3d.js + js/trad-3d/anatomie-xx.js) ; rien ne change en français.
+if(window.TRADUIRE_3D) window.TRADUIRE_3D(window.ANATOMIE, ['id', 'sys', 'focus', 'mid', 'trans']);

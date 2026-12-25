@@ -1,16 +1,16 @@
 {
   "name": "ami-des-mots",
-  "version": "15.0.37",
+  "version": "15.0.48",
   "private": true,
   "description": "Ami des mots — un jeu pour apprendre des mots en images.",
   "scripts": {
-    "test": "node --expose-gc --max-old-space-size=4096 tests/jeu.test.js && node tests/apprentissage-adaptatif.test.js && node tests/moteur-adaptatif.test.js && node tests/tuteur-pedagogique.test.js && node tests/professeur-ia.test.js && node tests/paquet.test.js && node tests/accord-ia.test.js",
+    "test": "node --expose-gc --max-old-space-size=4096 tests/jeu.test.js && node tests/apprentissage-adaptatif.test.js && node tests/moteur-adaptatif.test.js && node tests/tuteur-pedagogique.test.js && node tests/professeur-ia.test.js && node tests/paquet.test.js && node tests/accord-ia.test.js && node tests/budget-ia.test.js",
     "sw": "node outils/construire-sw.js",
     "cles": "node outils/generer-cles.js",
     "verifier": "node outils/construire-sw.js && node outils/construire-catalogue.js && npm test",
     "prerequis": "node outils/prerequis-tests.js",
     "audit:contenu": "node --max-old-space-size=4000 outils/audit-contenu.js",
-    "test:independants": "node tests/apprentissage-adaptatif.test.js && node tests/moteur-adaptatif.test.js && node tests/tuteur-pedagogique.test.js && node tests/professeur-ia.test.js && node tests/accord-ia.test.js",
+    "test:independants": "node tests/apprentissage-adaptatif.test.js && node tests/moteur-adaptatif.test.js && node tests/tuteur-pedagogique.test.js && node tests/professeur-ia.test.js && node tests/accord-ia.test.js && node tests/budget-ia.test.js",
     "test:serveur": "bash outils/tests-serveur/lancer-local.sh",
     "publication": "node outils/verifier-publication.js",
     "peremption": "node outils/peremption.js"

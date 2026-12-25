@@ -7,7 +7,10 @@ import {qualiteAuto} from './perf-3d.js';   // v14.46 : vitesse — définition 
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.78 : finition 3D partagée (reprise de la v14.77)
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
+import {ultraVoulu, retenirUltra, rendreUltra} from './ultra-3d.js';   // v15.39 : ✨ Ultra (halo du Soleil, SMAA)
 const D = window.UNIVERS3D;
+const T = s => (window.T3D ? window.T3D(s) : s);   // v15.42 : textes composés dans la langue de l’appli
+const dec = n => window.LANGUE_3D === 'en' ? String(n) : String(n).replace('.', ',');
 
 // ---------- hasard reproductible et bruit ----------
 let graine = 12345; const rnd = () => (graine = (graine * 16807) % 2147483647) / 2147483647;
@@ -186,7 +189,7 @@ D.lunes.forEach(l => { const hote = planetes.find(x => x.p.id === l.de); if(!hot
   // v14.84 : les lunes sont rangées dans l’ordre réel de leur distance, au-delà des anneaux, sans que deux orbites se touchent.
   // Avant, Titan et Encelade étaient dans les anneaux de Saturne, presque à la même distance et dans le mauvais ordre : Encelade traversait Titan.
   mm.position.x = distanceLune(l, hote); piv.add(mm);
-  mm.userData = { astre:{ nom:l.nom, type:'Lune de ' + hote.p.nom, tab:[['Rayon', String(l.r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Distance à sa planète', String(l.a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], ['Révolution', String(Math.abs(l.rev)).replace('.', ',') + ' jours' + (l.rev < 0 ? ', sens rétrograde' : '')]], faits:[l.fait] } };
+  mm.userData = { astre:{ nom:l.nom, type:T('Lune de') + ' ' + hote.p.nom, tab:[[T('Rayon'), String(l.r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], [T('Distance à sa planète'), String(l.a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], [T('Révolution'), dec(Math.abs(l.rev)) + ' ' + T('jours') + (l.rev < 0 ? T(', sens rétrograde') : '')]], faits:[l.fait] } };
   const lb = label(l.nom, true, () => choisir(mm)); lb.position.set(0, r + 0.25, 0); mm.add(lb); astres.push(mm); lunes.push({ l, piv, mm, lb }); });
 // ceintures : astéroïdes (entre Mars et Jupiter) et Kuiper (au-delà de Neptune)
 function ceinture(n, a1, a2, ep, coul, taille){ const g = new THREE.BufferGeometry(), pos = new Float32Array(n * 3), aa = new Float32Array(n), ph = new Float32Array(n);
@@ -223,7 +226,7 @@ const VOIS = new THREE.Group(), GAL = new THREE.Group(), GRP = new THREE.Group()
 { const s0 = halo('rgba(255,245,210,1)', 'rgba(255,200,120,0.4)', 1.6); VOIS.add(s0); const l0 = label('Soleil (nous)', false); l0.position.set(0, 0.9, 0); s0.add(l0);
   D.voisinage.forEach(([nom, al, type, fait], i) => { const t = i * 2.399, u = Math.sin(i * 1.7) * 0.6; const pos = new THREE.Vector3(Math.cos(t) * Math.sqrt(1 - u * u), u, Math.sin(t) * Math.sqrt(1 - u * u)).multiplyScalar(al);
     const rouge = /rouge/.test(type), s = halo(rouge ? 'rgba(255,170,130,1)' : /orang/.test(type) ? 'rgba(255,205,150,1)' : 'rgba(220,235,255,1)', rouge ? 'rgba(255,90,60,0.3)' : 'rgba(150,180,255,0.3)', rouge ? 0.9 : 1.5);
-    s.position.copy(pos); VOIS.add(s); const astre = { nom, type:'Étoile — ' + type, tab:[['Distance', String(al).replace('.', ',') + ' années-lumière'], ['Temps de la lumière', 'environ ' + String(al).replace('.', ',') + ' ans']], faits:[fait] };
+    s.position.copy(pos); VOIS.add(s); const astre = { nom, type:T('Étoile —') + ' ' + type, tab:[[T('Distance'), dec(al) + ' ' + T('années-lumière')], [T('Temps de la lumière'), T('environ') + ' ' + dec(al) + ' ' + T('ans')]], faits:[fait] };
     const lb = label(nom + ' · ' + String(al).replace('.', ',') + ' al', true, () => fiche(astre)); lb.position.set(0, 0.8, 0); s.add(lb);
     const ligne = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), pos]), new THREE.LineBasicMaterial({ color:0x334466, transparent:true, opacity:0.5 })); VOIS.add(ligne); });
   const g = new THREE.Group(); for(const rr of [5, 10, 20, 30, 40]){ const pts = []; for(let i = 0; i <= 128; i++){ const a = i / 128 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * rr, 0, Math.sin(a) * rr)); }
@@ -310,7 +313,7 @@ const $ = id => document.getElementById(id);
 const blocAstres = $('astres'); [D.soleil].concat(D.planetes).forEach((a, i) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = a.nom; b.onclick = () => choisir(astres[i]); blocAstres.appendChild(b); });
 { const b = document.createElement('button'); b.className = 'btn'; b.textContent = '☄️ Halley'; b.onclick = () => choisir(cometeM); blocAstres.appendChild(b); }
 // v14.39 : voir l’intérieur d’un astre — vue en coupe (un quart retiré), couches colorées, composition et explication
-const cleInt = a => a === D.soleil ? 'soleil' : a.id || (a.nom === 'Lune' ? 'lune' : null);
+const cleInt = a => a === D.soleil ? 'soleil' : a.id || ((a.nomFr || a.nom) === 'Lune' ? 'lune' : null);
 let coupeAstre = null;   // { m, g }
 function fermerInterieur(){ if(!coupeAstre) return; coupeAstre.m.material.visible = true; coupeAstre.m.children.forEach(c => { if(c.userData.cache) c.visible = true; });
   coupeAstre.g.traverse(o => { if(o.isCSS2DObject) o.element.remove(); }); coupeAstre.g.parent.remove(coupeAstre.g); coupeAstre.g.traverse(o => { if(o.geometry) o.geometry.dispose(); if(o.material) o.material.dispose(); }); coupeAstre = null; }
@@ -336,7 +339,7 @@ function fiche(a){ $('info').style.display = 'block'; $('info-corps').innerHTML 
   listeInterieur(a); const b = $('int-btn'); if(b) b.onclick = () => { const m = astres.find(x => x.userData.astre === a); if(coupeAstre && coupeAstre.m === m) fermerInterieur(); else if(m) ouvrirInterieur(m); fiche(a); }; }
 $('fermer').onclick = () => { $('info').style.display = 'none'; suivi = null; fermerInterieur(); };
 let suivi = null, vol = null; const decal = new THREE.Vector3();   // v14.56 : décalage choisi avec la croix pendant le suivi d’un astre
-function choisir(m){ decal.set(0, 0, 0); if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.userData.rayonVue || m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
+function choisir(m){ if(quiz && !quiz.montre){ quizRepondre(m); return; } decal.set(0, 0, 0); if(coupeAstre && coupeAstre.m !== m) fermerInterieur(); fiche(m.userData.astre); suivi = m; const p = m.getWorldPosition(new THREE.Vector3()), r = m === cometeM ? 2.2 : m.userData.rayonVue || m.geometry.parameters.radius || 1;   // la comète : on recule pour voir la chevelure et les queues
   vol = { t0:performance.now(), d:1200, c0:ctl.target.clone(), p0:cam.position.clone(), r }; }
 const raycast = new THREE.Raycaster(), souris = new THREE.Vector2(); let bas = null;
 rendu.domElement.addEventListener('pointerdown', e => { bas = [e.clientX, e.clientY]; });
@@ -352,12 +355,30 @@ function changerNiveau(n){ niveau = n; montrer(SOL, n === 'solaire'); montrer(VO
 document.querySelectorAll('#niveaux button').forEach(b => b.onclick = () => changerNiveau(b.dataset.n));
 $('orbites').onchange = e => orbites.visible = e.target.checked;
 $('noms').onchange = e => { etiq.domElement.style.display = e.target.checked ? '' : 'none'; };
+// v15.38 : 🎯 quiz « trouve l’astre » (système solaire) — un astre est demandé, on le touche (les noms sont masqués pendant le quiz).
+// Erreur : on explique la confusion (jamais la personne), puis la caméra vole jusqu’au bon astre.
+let quiz = null;
+function quizMelanger(t){ for(let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
+function quizScore(){ $('quiz-score').textContent = quiz ? 'Score : ' + quiz.score[0] + ' / ' + quiz.score[1] : ''; }
+function quizQuestion(){ if(!quiz) return; if(!quiz.restants.length) quiz.restants = quizMelanger(astres.slice(0, D.planetes.length + 1)); quiz.attendu = quiz.restants.pop();
+  $('info').style.display = 'none'; $('quiz-q').textContent = '👉 Touche : ' + quiz.attendu.userData.astre.nom; $('quiz-r').textContent = ''; quizScore(); }
+function quizMontrer(m){ quiz.montre = true; choisir(m); quiz.montre = false; }
+function quizRepondre(m){ if(!quiz.attendu) return; const a = quiz.attendu, A = a.userData.astre, B = (m.userData && m.userData.astre) || { nom:T('cet objet'), type:T('autre astre') }; quiz.score[1]++; quiz.attendu = null;
+  if(m === a){ quiz.score[0]++; $('quiz-r').textContent = T('✅ Exact :') + ' ' + A.nom + ' (' + A.type + ').'; quizMontrer(a); setTimeout(quizQuestion, 2200); }
+  else { $('quiz-r').textContent = T('😅 Presque : ça, c’est') + ' ' + B.nom + ' (' + B.type + ')' + T('. On file vers') + ' ' + A.nom + '.'; quizMontrer(a); setTimeout(quizQuestion, 4200); }
+  quizScore(); }
+function basculerQuiz(){ quiz = quiz ? null : { score:[0, 0], restants:[], attendu:null, montre:false };
+  $('quiz-btn').textContent = quiz ? '⏹️ Arrêter le quiz' : '🎯 Lancer le quiz : trouve l’astre'; $('quiz-btn').classList.toggle('actif', !!quiz);
+  $('astres').style.display = quiz ? 'none' : ''; $('noms').checked = !quiz; etiq.domElement.style.display = quiz ? 'none' : '';
+  if(quiz) quizQuestion(); else { $('quiz-q').textContent = ''; $('quiz-r').textContent = ''; quizScore(); } }
+$('quiz-btn').addEventListener('click', basculerQuiz);
+window.QUIZ_3D = { etat:() => quiz, attendu:() => quiz && quiz.attendu && quiz.attendu.userData.astre.nom, cles:() => astres.slice(0, D.planetes.length + 1).map(m => m.userData.astre.nom), repondre:n => { const m = astres.find(x => x.userData.astre && x.userData.astre.nom === n); if(m) choisir(m); } };   // v15.38 : pour les tests navigateur
 $('lunes').onchange = e => lunes.forEach(x => montrer(x.piv, e.target.checked));
 $('ceinture').onchange = e => ceintures.forEach(c => c.visible = e.target.checked);
 $('reel').onchange = e => { reel = e.target.checked; cam.position.set(...(reel ? [0, 600, 1500] : CAM.solaire)); ctl.maxDistance = reel ? 8000 : 280; };
 $('plier').onclick = () => $('panneau').classList.toggle('replie'); if(mobile) $('panneau').classList.add('replie');
 const vitesse = () => { const v = +$('vitesse').value; return v === 0 ? 0 : Math.pow(10, v / 25 - 1.6); };   // jours simulés par seconde
-const txtVit = () => { const j = vitesse(); $('vit-txt').textContent = j < 1 ? '1 seconde = ' + Math.round(j * 24 * 10) / 10 + ' h' : j < 60 ? '1 seconde = ' + Math.round(j * 10) / 10 + ' jours' : '1 seconde = ' + Math.round(j / 30.4) + ' mois'; };
+const txtVit = () => { const j = vitesse(); $('vit-txt').textContent = j < 1 ? T('1 seconde =') + ' ' + dec(Math.round(j * 24 * 10) / 10) + ' h' : j < 60 ? T('1 seconde =') + ' ' + dec(Math.round(j * 10) / 10) + ' ' + T('jours') : T('1 seconde =') + ' ' + Math.round(j / 30.4) + ' ' + T('mois'); };
 $('vitesse').oninput = txtVit; txtVit();
 
 // ---------- zoom de 0 à 100 % (comme l’atlas du corps humain) — v14.29 ----------
@@ -387,7 +408,10 @@ function placer(){ planetes.forEach(pl => { const a = pl.phase + jours * 2 * Mat
   lunes.forEach(x => { x.mm.getWorldPosition(VL1); x.piv.parent.getWorldPosition(VL2); x.lb.visible = suivi === x.mm || VL1.distanceTo(VL2) / Math.max(cam.position.distanceTo(VL1), 1e-6) > 0.05; });
   placerCeintures(); placerComete(debut.getTime() + jours * 864e5); }
 // v14.46 : qualité adaptative — si l’appareil peine, la définition de rendu baisse d’un cran, puis remonte quand tout redevient fluide
-const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
+const ultra = rendreUltra(rendu, scene, cam, { force:0.4, rayon:0.55, seuil:0.95 });   // v15.39
+const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); ultra.taille(); },
+  surBas:() => { ultra.regler(false); $('ultra').checked = false; } });
+ultra.regler(ultraVoulu(mobile)); $('ultra').checked = ultra.actif; $('ultra').addEventListener('change', e => { ultra.regler(e.target.checked); ultra.taille(); retenirUltra(ultra.actif); });
 rendu.setAnimationLoop(() => { qa.tic(); const dt = Math.min(0.1, horloge.getDelta()); if(!$('pause').checked) jours += dt * vitesse(); soleilMat.uniforms.t.value += dt;
   if(niveau === 'solaire'){ placer(); const dt2 = new Date(debut.getTime() + jours * 864e5); $('date').textContent = '📅 ' + dt2.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' }); }
   else { $('date').textContent = { voisinage:'Échelle : années-lumière', galaxie:'Échelle : milliers d’années-lumière', groupe:'Échelle : millions d’années-lumière', univers:'Échelle : milliards d’années-lumière' }[niveau]; GAL.rotation.y += dt * 0.01; if(GAL.userData.disque) GAL.userData.disque.rotation.z += dt * 0.6; GRP.children[0].rotation.y += dt * 0.02; }
@@ -395,8 +419,8 @@ rendu.setAnimationLoop(() => { qa.tic(); const dt = Math.min(0.1, horloge.getDel
     if(vol){ const k = Math.min(1, (performance.now() - vol.t0) / vol.d), e = k * k * (3 - 2 * k), dest = p.clone().add(new THREE.Vector3(r * 3.2, r * 3.4, r * 4.4));
       ctl.target.lerpVectors(vol.c0, p, e); cam.position.lerpVectors(vol.p0, dest, e); if(k >= 1) vol = null; }
     else { const delta = p.clone().add(decal).sub(ctl.target); ctl.target.add(delta); cam.position.add(delta); } }
-  ctl.update(); majZoom(); cam.updateMatrixWorld(); orienterCoupe(); uSoleilVue.value.setFromMatrixPosition(soleil.matrixWorld).applyMatrix4(cam.matrixWorldInverse); rendu.render(scene, cam); etiq.render(scene, cam); });
-addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); });
+  ctl.update(); majZoom(); cam.updateMatrixWorld(); orienterCoupe(); uSoleilVue.value.setFromMatrixPosition(soleil.matrixWorld).applyMatrix4(cam.matrixWorldInverse); ultra.rendre(); etiq.render(scene, cam); });
+addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); etiq.setSize(innerWidth, innerHeight); ultra.taille(); });
 const q = new URLSearchParams(location.search); if(q.get('date')){ const t = Date.parse(q.get('date')); if(!isNaN(t)) jours = (t - debut.getTime()) / 864e5; }
 if(q.get('astre') === 'halley'){ $('pause').checked = true; }
 changerNiveau(D.niveaux[q.get('n')] ? q.get('n') : 'solaire'); if(q.get('astre')){ const i = D.planetes.findIndex(p => p.id === q.get('astre')); if(i >= 0) choisir(astres[i + 1]); else if(q.get('astre') === 'halley') choisir(cometeM); else if(q.get('astre') === 'soleil') choisir(soleil); }   // v14.40 : le Soleil aussi

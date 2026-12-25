@@ -157,3 +157,5 @@ window.UNIVERS3D.interieurs = {
     { nom:'Manteau de glace d’eau', r:0.97, coul:[0.7, 0.85, 0.95], etat:'Solide, peut-être avec un océan liquide', compo:'Glace d’eau', txt:'Plusieurs indices font penser qu’un océan d’eau liquide pourrait exister sous la glace : c’est encore discuté.' },
     { nom:'Croûte de glaces', r:1, coul:[0.92, 0.88, 0.82], etat:'Solide', compo:'Glaces d’azote, de méthane et de monoxyde de carbone', txt:'Le grand « cœur » clair de Pluton est une plaine de glace d’azote.' } ] }
 };
+// v15.42 : fiches dans la langue de l’appli (js/langue-3d.js + js/trad-3d/univers-xx.js) ; rien ne change en français.
+if(window.TRADUIRE_3D) window.TRADUIRE_3D(window.UNIVERS3D, ['id', 'tex', 'de', 'coul', 'perihelie']);

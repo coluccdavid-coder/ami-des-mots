@@ -235,3 +235,25 @@ CREATE TABLE IF NOT EXISTS ami_atelier_doc (
   cree DATETIME NOT NULL,
   KEY atelier (atelier_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v15.41 : 💶 budget IA — jetons et coût estimé par mois, modèle et fonction (créée aussi toute seule au premier appel).
+CREATE TABLE IF NOT EXISTS ami_ia_conso (
+  mois CHAR(7) NOT NULL,
+  modele VARCHAR(60) NOT NULL,
+  fonction VARCHAR(40) NOT NULL,
+  appels INT NOT NULL DEFAULT 0,
+  entree BIGINT NOT NULL DEFAULT 0,
+  sortie BIGINT NOT NULL DEFAULT 0,
+  cache_ecr BIGINT NOT NULL DEFAULT 0,
+  cache_lec BIGINT NOT NULL DEFAULT 0,
+  recherches INT NOT NULL DEFAULT 0,
+  cout_micro BIGINT NOT NULL DEFAULT 0,
+  PRIMARY KEY (mois, modele, fonction)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- v15.41 : réponses déjà faites (seulement les demandes sans rien de personnel), gardées 30 jours.
+CREATE TABLE IF NOT EXISTS ami_ia_cache (
+  cle CHAR(64) NOT NULL PRIMARY KEY,
+  texte TEXT NOT NULL,
+  cree DATETIME NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

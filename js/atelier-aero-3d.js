@@ -16,6 +16,7 @@ import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitess
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';
 import {preparerRotors} from './rotors-3d.js';   // v15.03 : rotors sur leur vrai moyeu   // v14.73 : finition haute qualité
+const T = s => { if(typeof s !== 'string' || !s) return s; (window.__T3D_VUS || (window.__T3D_VUS = new Set())).add(s); return window.T3D ? window.T3D(s) : s; };   // v15.47 : langue de l’appli (__T3D_VUS : textes vus, pour les tests)
 const D = window.ATELIER3D, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
 
@@ -287,7 +288,7 @@ function avion(){ const M = nouveau(), R = 3, yA = -R * 0.45;
     const m = poser(M, 'nacelle', revol([[0.2, 1.7], [-1.0, 1.62]], 48), 'grille', 'titane', [2.6, -2.6, s * 6.5], [xe, ye, ze]); m.visible = false; inverseurs.push(m); }
   // v14.35 : animation « approche et atterrissage » : volets, train, inverseurs, phares
   const trains = M.pieces.train_p.map(g => ({ g, s:Math.sign(g.position.z) })), avant = M.pieces.train_a[0], tous = Object.keys(M.pieces);
-  M.anim = { nom:'▶ Approche et atterrissage', duree:16, depart:1, f:(t, actif) => {
+  M.anim = { nom:T('▶ Approche et atterrissage'), duree:16, depart:1, f:(t, actif) => {
     const h = actif ? 7 * (1 - plage(t, 0.05, 0.55)) : 0, kv = Math.min(plage(t, 0.02, 0.15), 1 - plage(t, 0.9, 1)), kg = actif ? plage(t, 0.12, 0.35) : 1, kr = actif ? Math.min(plage(t, 0.6, 0.66), 1 - plage(t, 0.8, 0.86)) : 0;
     for(const id of tous) decal(M, id, 0, h, 0); decal(M, 'volets', -1.3 * kv, h - 0.45 * kv, 0);
     for(const { g, s } of trains) g.rotation.x = s * 1.5 * (1 - kg); avant.rotation.z = 1.5 * (1 - kg);
@@ -340,7 +341,7 @@ function turbofan(){ const M = nouveau();
       g.attributes.position.needsUpdate = true; g.attributes.color.needsUpdate = true; }; }
   // v14.35 : animation « démarrage » — la rotation accélère, la chambre s’allume, le flux d’air apparaît
   { const chauds = []; M.groupe.traverse(o => { if((o.isMesh || o.isInstancedMesh) && o.userData.livree === 'chaud') chauds.push(o); });
-    M.anim = { nom:'▶ Démarrage du moteur', duree:9, depart:1, f:(t, actif) => { const k = actif ? t : 1;
+    M.anim = { nom:T('▶ Démarrage du moteur'), duree:9, depart:1, f:(t, actif) => { const k = actif ? t : 1;
       M.vRot = 0.02 + 0.98 * Math.pow(plage(k, 0, 0.75), 1.4); if(M.fluxPts) M.fluxPts.material.opacity = 0.9 * plage(k, 0.3, 0.75);
       const e = plage(k, 0.32, 0.5); for(const o of chauds){ const mm = o.userData._liv || o.material; if(mm && 'emissiveIntensity' in mm) mm.emissiveIntensity = 0.6 * e * (actif ? 0.85 + Math.random() * 0.3 : 1); } } }; }
   M.groupe.position.y = 2.6; M.cam = [4.5, 4.4, 12.5]; M.cible = [0, 2.4, 0]; M.ombre = 11; M.dist = 40;
@@ -509,7 +510,7 @@ function helico(){ const M = nouveau(), Y = 1.1;   // v14.46 : silhouette d’h�
   poser(M, 'poutre', new THREE.CylinderGeometry(0.05, 0.05, 5.0, 10).rotateZ(Math.PI / 2 + 0.035), 'metal', 'acier', [-2.6, 0, 0], [-5.0, Y + 0.72, 0]);
   // v14.35 : animation « décollage et vol stationnaire » — montée en régime du rotor, décollage, translation en piquant du nez, retour et atterrissage
   { const tous = Object.keys(M.pieces);
-    M.anim = { nom:'▶ Décollage et vol stationnaire', duree:15, depart:1, f:(t, actif) => {
+    M.anim = { nom:T('▶ Décollage et vol stationnaire'), duree:15, depart:1, f:(t, actif) => {
       const k = actif ? t : 1, h = 4 * (plage(k, 0.2, 0.4) - plage(k, 0.8, 0.97)), av = 5 * (plage(k, 0.45, 0.58) - plage(k, 0.62, 0.76));
       M.vRot = actif ? 0.08 + 0.92 * plage(k, 0, 0.18) : 1;
       for(const id of tous) decal(M, id, av, h, 0); M.groupe.rotation.z = actif ? -0.14 * (plage(k, 0.42, 0.5) - plage(k, 0.55, 0.62)) + 0.1 * (plage(k, 0.6, 0.66) - plage(k, 0.72, 0.8)) : 0; M.suivi = h * 0.8; } }; }
@@ -585,7 +586,7 @@ function satellite(){ const M = nouveau();
     const f = flamme(0.14, 0x6fb6ff); f.position.y = -0.3; f.scale.y = 1.6; g.add(f); jets.push(f); poserGroupe(M, 'propulsion_e', g, 'titane', [0, -1.5, 0]); }
   for(const x of [0.5, -0.5]){ const g = new THREE.Group(); g.position.set(x, 1.6, -0.6); const b = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 0.22), physique(LIVREE.noir)); b.userData = { livree:'noir', mat:'alu' }; g.add(b);
     const pare = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.1, 0.3, 16, 1, true), physique(LIVREE.noir)); pare.position.y = 0.25; pare.userData = { livree:'noir', mat:'alu' }; g.add(pare); poserGroupe(M, 'capteurs', g, 'alu', [0, 1, 0]); }
-  M.anim = { nom:'▶ Déployer en orbite', duree:9, depart:1, f:(t, actif) => {
+  M.anim = { nom:T('▶ Déployer en orbite'), duree:9, depart:1, f:(t, actif) => {
     for(const { p, s, i, joug } of ailes){ const k = plage(t, 0.12 + i * 0.07, 0.42 + i * 0.07), kj = plage(t, 0.08, 0.2);
       const zRep = s * (1.12 + 0.06 * (i + 1)), zDep = s * (2.3 + 1.05 + i * 2.05);
       p.userData.base.set(0, 0, zRep + (zDep - zRep) * k); p.rotation.y = (1 - k) * Math.PI / 2 * (i % 2 ? -1 : 1);
@@ -675,7 +676,7 @@ function capsule(){ const M = nouveau();
     const lignes = new THREE.Mesh(new THREE.ConeGeometry(3.6, 8.5, 12, 1, true), new THREE.MeshBasicMaterial({ color:0xdddddd, wireframe:true, transparent:true, opacity:0.4 })); lignes.position.y = -4.25; lignes.userData = { flamme:true }; c.add(lignes); chutes.add(c); }
   poserGroupe(M, 'parachutes', chutes, 'acier', [0, 2, 0]); chutes.visible = false;
   const plasma = flamme(2.9, 0xff7a30); plasma.rotation.x = Math.PI; plasma.position.y = 3.0; M.groupe.add(plasma);
-  M.anim = { nom:'▶ Retour sur Terre', duree:14, depart:0, f:(t) => {
+  M.anim = { nom:T('▶ Retour sur Terre'), duree:14, depart:0, f:(t) => {
     const kT = plage(t, 0.02, 0.14), kS = plage(t, 0.16, 0.34), kC = plage(t, 0.82, 0.95);
     decal(M, 'tour', 3 * kT, 16 * kT, 0); tourner(M, 'tour', 0, 0, -0.5 * kT);
     for(const id of ['esm', 'moteur_c', 'ailes_c']) decal(M, id, -4 * kS, -12 * kS, 2 * kS);
@@ -745,7 +746,7 @@ function rover(){ const M = nouveau(), roues = [];
     poserGroupe(M, 'ingenuity', helo, 'cfrp', [1.2, 0.8, 0.8]); }
   const pierres = new THREE.Group(); for(let k = 0; k < 60; k++){ const r = new THREE.Mesh(new THREE.DodecahedronGeometry(0.06 + Math.random() * 0.22, 0), new THREE.MeshStandardMaterial({ color:0x7a3e22, roughness:1 })); r.position.set((Math.random() - 0.5) * 30, 0.04, (Math.random() - 0.5) * 30); if(Math.hypot(r.position.x, r.position.z) < 2.2) r.position.x += 4; r.userData = { flamme:true }; pierres.add(r); } M.groupe.add(pierres);
   M.sol = 0x9a5434;
-  M.anim = { nom:'▶ Explorer', duree:12, depart:0, f:(t) => { const x = -3 + 6 * plage(t, 0, 0.45);
+  M.anim = { nom:T('▶ Explorer'), duree:12, depart:0, f:(t) => { const x = -3 + 6 * plage(t, 0, 0.45);
     for(const id in M.pieces) for(const o of M.pieces[id]) (o.userData.off ||= new THREE.Vector3()).set(x, 0, 0);
     for(const r of roues) r.rotation.z = -(x + 3) / 0.27;
     tete.rotation.y = Math.sin(t * Math.PI * 4) * 0.8 * plage(t, 0.1, 0.5);
@@ -793,7 +794,7 @@ function reutilisable(){ const M = nouveau(), R = 1.85;
     for(const [s, p0] of [[1, 0], [-1, Math.PI]]) poser(M, 'coiffe_r', revol(pts, 40, p0, Math.PI).rotateZ(Math.PI / 2), 'blanc', 'cfrp', [s * 4, 6, 0]);
     poser(M, 'coiffe_r', revol([[56, R], [57.2, 2.6]], 40).rotateZ(Math.PI / 2), 'blanc', 'cfrp', [0, 6, 0]); }
   const PARTIE1 = ['etage1', 'moteurs_r', 'grilles', 'pieds'];
-  M.anim = { nom:'▶ Retour et atterrissage', duree:14, depart:0, f:(t, actif) => {
+  M.anim = { nom:T('▶ Retour et atterrissage'), duree:14, depart:0, f:(t, actif) => {
     const vol = t > 0.001, h = vol ? 95 * Math.pow(1 - plage(t, 0, 0.88), 1.6) : 0;
     for(const id of PARTIE1) decal(M, id, 0, h, 0);
     for(const id of ['etage2', 'coiffe_r']) for(const o of M.pieces[id]) o.visible = !vol;
@@ -807,7 +808,7 @@ function reutilisable(){ const M = nouveau(), R = 1.85;
 // ----- séquence de vol du lanceur classique -----
 function sequenceLanceur(M){ const fl = { principal:flamme(1.4), sup:flamme(0.7), b1:flamme(1.3), b2:flamme(1.3) };
   for(const f of Object.values(fl)) M.groupe.add(f);
-  return { nom:'▶ Séquence de vol', duree:16, depart:0, f:(t, actif) => {
+  return { nom:T('▶ Séquence de vol'), duree:16, depart:0, f:(t, actif) => {
     const monte = 38 * plage(t, 0, 0.3) + 30 * plage(t, 0.3, 1), kB = plage(t, 0.22, 0.42), kC = plage(t, 0.42, 0.58), kS = plage(t, 0.62, 0.82), kU = plage(t, 0.82, 1), kCh = plage(t, 0.92, 1);
     for(const id of ['principal', 'moteur_l', 'inter']) decal(M, id, 0, monte - 40 * kS, 0);
     for(const id of ['etage_sup', 'adaptateur', 'charge', 'coiffe']) decal(M, id, 0, monte + 12 * kU, 0);
@@ -827,7 +828,7 @@ const matCache = {}; function matDe(code){ return matCache[code] ||= physique({ 
 function appliquer(){ if(!modele) return;
   modele.groupe.traverse(o => { if(!o.isMesh || o.userData.flamme) return; const ud = o.userData; const id = ud.piece ?? trouverPiece(o);
     if(!ud._liv) ud._liv = o.material; const mat = ud.mat || (id && D.modeles[cle].pieces[id] && D.modeles[cle].pieces[id].mat);
-    let m = modeMat && mat ? matDe(mat) : ud._liv; if(id && id === choisi){ m = m.clone(); m.emissive = new THREE.Color(0x3d7bff); m.emissiveIntensity = 0.35; }
+    let m = modeMat && mat ? matDe(mat) : ud._liv; if(id && id === choisi){ m = m.clone(); if(m.emissive){ m.emissive = new THREE.Color(0x3d7bff); m.emissiveIntensity = 0.35; } else if(m.color) m.color.lerp(new THREE.Color(0x3d7bff), 0.35); }   // v15.47 : un matériau sans éclairage (MeshBasicMaterial, modèles GLB) n’a pas d’émissif : lui en ajouter un cassait le rendu
     if(examen && id !== examen){ m = m.clone(); m.transparent = true; m.opacity = 0.07; m.depthWrite = false; }
     else if(examen && id === examen && coupeEx > 0){ if(m === ud._liv || Object.values(matCache).includes(m)) m = m.clone(); m.clippingPlanes = [PLANEX]; m.side = THREE.DoubleSide; }
     if(coupe && COUPABLE[cle] && COUPABLE[cle].has(id)){ if(m === ud._liv || Object.values(matCache).includes(m)) m = m.clone(); m.clippingPlanes = [PLAN]; m.side = THREE.DoubleSide; }
@@ -898,11 +899,11 @@ function reelPour(k){ const c = MODELES_REELS_ATELIER[k]; if(!c || !c.maquettePa
 // v15.03 : la vue éclatée se fait toujours sur la maquette pédagogique (pièce par pièce, comme au début) ; le modèle réaliste revient à 0 %.
 function reelVisible(k){ return reelPour(k) && eclVise <= 0; }
 function majBoutonReel(k){ const b = $('bloc-reel'); if(!b) return; b.style.display = MODELES_REELS_ATELIER[k] ? '' : 'none';
-  $('reel').textContent = reelPour(k) && eclVise > 0 ? '📷 Revenir au modèle réaliste (vue éclatée à 0 %)' : reelPour(k) ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'; }
+  $('reel').textContent = T(reelPour(k) && eclVise > 0 ? '📷 Revenir au modèle réaliste (vue éclatée à 0 %)' : reelPour(k) ? '🧩 Maquette pédagogique (toutes les pièces et animations)' : '📷 Modèle réaliste'); }
 // v14.84 : pendant le chargement du modèle réaliste, la maquette simplifiée n’apparaît plus une seconde avant d’être remplacée
 // (l’image « changeait » au clic sur l’avion, l’hélicoptère ou le rover) : un petit message la remplace, et elle revient si le chargement échoue.
 function messageChargement(oui){ let d = document.getElementById('charge-modele');
-  if(!d){ d = document.createElement('div'); d.id = 'charge-modele'; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:12px;background:rgba(20,26,46,.85);color:#e8eefc;font:600 14px system-ui,sans-serif;pointer-events:none;display:none'; d.textContent = 'Chargement du modèle réaliste…'; (document.getElementById('page-3d') || document.body).appendChild(d); }
+  if(!d){ d = document.createElement('div'); d.id = 'charge-modele'; d.setAttribute('role', 'status'); d.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;padding:10px 16px;border-radius:12px;background:rgba(20,26,46,.85);color:#e8eefc;font:600 14px system-ui,sans-serif;pointer-events:none;display:none'; d.textContent = T('Chargement du modèle réaliste…'); (document.getElementById('page-3d') || document.body).appendChild(d); }
   d.style.display = oui ? 'block' : 'none'; }
 // v14.84 : certains modèles regroupent leurs maillages par couleur (toute la « peinture bleue » de l’avion : dérive, bandes et logos).
 // On découpe chaque maillage en morceaux vraiment séparés (triangles reliés entre eux), pour que la dérive s’écarte sans emporter les bandes.
@@ -1074,7 +1075,7 @@ function chargerModeleReelAtelier(k, M){
     M.ombre = cfg.taille * 0.45;
     M.cible = [0, centre.y, 0];
     M.cam = [cfg.taille * 0.45, centre.y + cfg.taille * 0.35, cfg.taille * 0.85];
-    M.anim = { nom:k === 'avion' ? '▶ Vol de démonstration' : k === 'helico' ? '▶ Vol stationnaire' : '▶ Mouvement de présentation', duree:8, depart:0,
+    M.anim = { nom:T(k === 'avion' ? '▶ Vol de démonstration' : k === 'helico' ? '▶ Vol stationnaire' : '▶ Mouvement de présentation'), duree:8, depart:0,
       f:t => { groupe.position.y = k === 'avion' ? 0.35 * Math.sin(t * Math.PI * 2) : 0.65 * Math.sin(t * Math.PI * 2);
         groupe.rotation.z = k === 'avion' ? 0.025 * Math.sin(t * Math.PI * 2) : 0.012 * Math.sin(t * Math.PI * 2); } };
     scene.remove(ancien);
@@ -1085,7 +1086,7 @@ function chargerModeleReelAtelier(k, M){
     groupe.updateMatrixWorld(true);
     appliquer(); poserEtiquettes(); placer(); cadrer();
     const intro = $('intro');
-    if(intro) intro.textContent = cfg.texte + ' ' + cfg.credits + ' Pour toutes les pièces, leurs fiches et l’animation pédagogique, choisis « Maquette pédagogique ».';   // v14.78 : texte propre au modèle affiché
+    if(intro) intro.textContent = T(cfg.texte) + ' ' + T(cfg.credits) + ' ' + T('Pour toutes les pièces, leurs fiches et l’animation pédagogique, choisis « Maquette pédagogique ».');   // v14.78 : texte propre au modèle affiché
     M.reel = true; $('bloc-coupe').style.display = 'none'; $('bloc-flux').style.display = 'none';   // v14.78 : coupe et flux n’existent que sur la maquette
     $('pieces').innerHTML = ''; for(const id in D.modeles[k].pieces){ if(!M.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = D.modeles[k].pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
     const blocAnim = $('bloc-anim'); if(blocAnim) blocAnim.style.display = '';
@@ -1097,7 +1098,8 @@ function chargerModeleReelAtelier(k, M){
   });
 }
 
-function charger(k){ messageChargement(false); if(modele){ scene.remove(modele.groupe); modele.groupe.traverse(o => { if(o.geometry) o.geometry.dispose(); }); }
+function charger(k){ if(quiz){ quiz.restants = []; setTimeout(quizQuestion, 900); }   // v15.38 : nouveau modèle, nouvelles questions
+  messageChargement(false); if(modele){ scene.remove(modele.groupe); modele.groupe.traverse(o => { if(o.geometry) o.geometry.dispose(); }); }
   cle = k; choisi = null; modele = FAB[k](); scene.add(modele.groupe);
   finitionModele3D(modele.groupe, rendu, { intensiteEnvironnement:1.15 });
   const aCouper = []; modele.groupe.traverse(o => { if(o.isMesh && o.geometry.userData.coupe) aCouper.push(o); if(o.isMesh && !o.userData.flamme){ o.castShadow = true; o.receiveShadow = true; } });
@@ -1107,13 +1109,13 @@ function charger(k){ messageChargement(false); if(modele){ scene.remove(modele.g
     sc.left = sc.bottom = -e; sc.right = sc.top = e; sc.near = 0.1; sc.far = modele.dist * 1.5; sc.updateProjectionMatrix(); sol.shadow.normalBias = modele.dist / 500; sol.shadow.bias = -0.0008; }
   $('bloc-coupe').style.display = COUPABLE[k] ? '' : 'none'; if(ao) ao.updateGtaoMaterial({ radius:modele.dist / 120, distanceExponent:1.5, thickness:modele.dist / 200, scale:1 });
   quitterExamen(true);
-  couche = false; $('couche').textContent = '↔ Coucher à l’horizontale'; $('bloc-couche').style.display = HAUTS.has(k) ? '' : 'none';   // v14.39
+  couche = false; $('couche').textContent = T('↔ Coucher à l’horizontale'); $('bloc-couche').style.display = HAUTS.has(k) ? '' : 'none';   // v14.39
   animEnCours = false; $('bloc-anim').style.display = modele.anim ? '' : 'none'; if(modele.anim){ $('anim').textContent = modele.anim.nom; animT = modele.anim.depart; modele.anim.f(animT, false); }
   studio = studioChoisi ?? false; ambiance();   // v14.46 : fond sombre par défaut (STUDIO_DEFAUT n’est plus utilisé que comme liste)
   ombreSol.scale.setScalar(modele.ombre); ombreSol.position.y = modele.dist / 3000; grille.position.y = modele.dist / 6000;   // v14.31 : plus de scintillement entre le sol et l’ombre
   cam.position.set(...modele.cam); ctl.target.set(...modele.cible); ctl.maxDistance = modele.dist; ctl.minDistance = modele.dist / 40; cam.near = modele.dist / 2000; cam.far = modele.dist * 12; cam.updateProjectionMatrix();
   document.querySelectorAll('#modeles button').forEach(b => b.classList.toggle('actif', b.dataset.m === k));
-  const M = D.modeles[k]; $('intro').textContent = M.intro + (MODELES_REELS_ATELIER[k] && reelPour(k) && eclVise > 0 ? ' Vue éclatée : c’est la maquette pédagogique, pièce par pièce, qui s’ouvre. Remets le curseur à 0 % pour revoir le modèle réaliste.' : ''); $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
+  const M = D.modeles[k]; $('intro').textContent = M.intro + (MODELES_REELS_ATELIER[k] && reelPour(k) && eclVise > 0 ? ' ' + T('Vue éclatée : c’est la maquette pédagogique, pièce par pièce, qui s’ouvre. Remets le curseur à 0 % pour revoir le modèle réaliste.') : ''); $('faits').innerHTML = '<ul>' + M.faits.map(f => '<li>' + f + '</li>').join('') + '</ul>';
   $('pieces').innerHTML = ''; for(const id in M.pieces){ if(!modele.pieces[id]) continue; const b = document.createElement('button'); b.className = 'btn'; b.textContent = M.pieces[id].nom; b.dataset.p = id; b.onclick = () => choisir(id); $('pieces').appendChild(b); }
   $('bloc-flux').style.display = modele.fluxPts ? '' : 'none'; if(modele.fluxPts) modele.fluxPts.visible = flux;
   $('info').style.display = 'none'; appliquer(); poserEtiquettes(); placer(); cadrer(); majBoutonReel(k); if(reelVisible(k)) chargerModeleReelAtelier(k, modele); }
@@ -1130,14 +1132,33 @@ function cadrer(){ if(!modele || vueImposee) return; modele.groupe.updateMatrixW
   ctl.target.copy(c); cam.position.copy(c).addScaledVector(dir, d); ctl.update(); dernierCadre = { t:ctl.target.clone(), p:cam.position.clone() }; }
 // après l’arrivée d’un modèle NASA : on recadre, sauf si l’élève a déjà bougé la vue
 function recadrerSiIntact(){ if(!dernierCadre || (cam.position.distanceTo(dernierCadre.p) < 1e-3 && ctl.target.distanceTo(dernierCadre.t) < 1e-3)) cadrer(); }
-function choisir(id){ choisi = id; if(examen && examen !== id){ examiner(id); return; } appliquer(); document.querySelectorAll('#pieces .btn').forEach(b => b.classList.toggle('actif', b.dataset.p === id));
+function choisir(id){ if(quiz && !quiz.montre){ quizRepondre(id); return; } choisi = id; if(examen && examen !== id){ examiner(id); return; } appliquer(); document.querySelectorAll('#pieces .btn').forEach(b => b.classList.toggle('actif', b.dataset.p === id));
   const d = D.modeles[cle].pieces[id], m = D.materiaux[d.mat];
   $('info-corps').innerHTML = '<b class="nom">' + d.nom + '</b><div class="type">' + D.modeles[cle].nom + '</div><p>' + d.role + '</p><table>' +
-    '<tr><td>Matériau</td><td><span class="pastille" style="background:#' + m.couleur.toString(16).padStart(6, '0') + '"></span>' + m.nom + '</td></tr>' +
-    '<tr><td>Fabrication</td><td>' + d.procede + '</td></tr><tr><td>Geste du prototypiste</td><td>' + d.geste + '</td></tr></table>' +
-    '<p class="note">' + m.note + '</p><p>💡 ' + d.savais + '</p>' + (examen === id ? '' : '<button class="btn" id="exam-btn" style="width:100%;margin-top:6px;font-weight:700">🔍 Examiner la pièce de près</button>');
+    '<tr><td>' + T('Matériau') + '</td><td><span class="pastille" style="background:#' + m.couleur.toString(16).padStart(6, '0') + '"></span>' + m.nom + '</td></tr>' +
+    '<tr><td>' + T('Fabrication') + '</td><td>' + d.procede + '</td></tr><tr><td>' + T('Geste du prototypiste') + '</td><td>' + d.geste + '</td></tr></table>' +
+    '<p class="note">' + m.note + '</p><p>💡 ' + d.savais + '</p>' + (examen === id ? '' : '<button class="btn" id="exam-btn" style="width:100%;margin-top:6px;font-weight:700">' + T('🔍 Examiner la pièce de près') + '</button>');
   const eb = $('exam-btn'); if(eb) eb.onclick = () => examiner(id);
   $('info').style.display = 'block'; }
+// v15.38 : 🎯 quiz « trouve la pièce » — une pièce est demandée, on la touche sur le modèle.
+// Erreur : on explique la confusion (jamais la personne), puis la bonne pièce s’affiche avec sa fiche.
+let quiz = null;
+function quizPieces(){ return Array.from(document.querySelectorAll('#pieces .btn')).map(b => b.dataset.p).filter(id => D.modeles[cle].pieces[id]); }
+function quizMelanger(t){ for(let i = t.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [t[i], t[j]] = [t[j], t[i]]; } return t; }
+function quizScore(){ $('quiz-score').textContent = quiz ? T('Score :') + ' ' + quiz.score[0] + ' / ' + quiz.score[1] : ''; }
+function quizQuestion(){ if(!quiz) return; const ids = quizPieces(); if(!ids.length) return; if(!quiz.restants.length) quiz.restants = quizMelanger(ids); quiz.attendu = quiz.restants.pop();
+  $('info').style.display = 'none'; choisi = null; appliquer(); $('quiz-q').textContent = T('👉 Touche :') + ' ' + D.modeles[cle].pieces[quiz.attendu].nom; $('quiz-r').textContent = ''; quizScore(); }
+function quizMontrer(id){ quiz.montre = true; choisir(id); quiz.montre = false; }
+function quizRepondre(id){ if(!quiz.attendu) return; const a = quiz.attendu, P = D.modeles[cle].pieces; quiz.score[1]++; quiz.attendu = null;
+  if(id === a){ quiz.score[0]++; $('quiz-r').textContent = T('✅ Exact :') + ' ' + P[a].nom + '.'; quizMontrer(a); setTimeout(quizQuestion, 1800); }
+  else { $('quiz-r').textContent = T('😅 Presque : ça, c’est') + ' ' + P[id].nom + '. ' + P[id].role + ' ' + T('La pièce demandée,') + ' ' + P[a].nom + T(', est affichée maintenant.'); quizMontrer(a); setTimeout(quizQuestion, 4200); }
+  quizScore(); }
+function basculerQuiz(){ quiz = quiz ? null : { score:[0, 0], restants:[], attendu:null, montre:false };
+  $('quiz-btn').textContent = T(quiz ? '⏹️ Arrêter le quiz' : '🎯 Lancer le quiz : trouve la pièce'); $('quiz-btn').classList.toggle('actif', !!quiz);
+  $('pieces').style.display = quiz ? 'none' : '';
+  if(quiz){ noms = false; $('noms').checked = false; montrerNoms(); quizQuestion(); } else { $('quiz-q').textContent = ''; $('quiz-r').textContent = ''; quizScore(); } }
+$('quiz-btn').addEventListener('click', basculerQuiz);
+window.QUIZ_3D = { etat:() => quiz, attendu:() => quiz && quiz.attendu, cles:() => quizPieces(), repondre:id => choisir(id) };   // v15.38 : pour les tests navigateur
 function placer(){ for(const o of modele.eclat || []){ const u = o.userData; o.position.copy(u.eclBase).addScaledVector(u.eclDir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); }   // v14.82 : modèle réaliste
   for(const id in modele.pieces) for(const o of modele.pieces[id]){ const u = o.userData; if(!u.base || u.eclDir) continue; o.position.copy(u.base).addScaledVector(u.dir, ecl); if(u.off) o.position.add(u.off); if(u.exam) o.position.add(u.exam); } auSol(); }
 // v14.50 : en vue éclatée, aucune pièce ne passe sous le sol — l’ensemble monte juste ce qu’il faut, et la caméra suit
@@ -1179,7 +1200,7 @@ rendu.domElement.addEventListener('pointerdown', e => appui = [e.clientX, e.clie
 let survolT = 0; rendu.domElement.addEventListener('pointermove', e => { const t = performance.now(); if(t - survolT < 60 || e.pointerType === 'touch') return; survolT = t;
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, cam);
   const h = ray.intersectObjects(modele.groupe.children, true).find(i => i.object.isMesh && !i.object.userData.flamme && trouverPiece(i.object)), s = $('survol');
-  if(h){ s.textContent = D.modeles[cle].pieces[trouverPiece(h.object)].nom; s.style.display = 'block'; s.style.left = (e.clientX + 14) + 'px'; s.style.top = (e.clientY + 12) + 'px'; rendu.domElement.style.cursor = 'pointer'; }
+  if(h){ s.textContent = quiz ? '❓' : D.modeles[cle].pieces[trouverPiece(h.object)].nom; s.style.display = 'block'; s.style.left = (e.clientX + 14) + 'px'; s.style.top = (e.clientY + 12) + 'px'; rendu.domElement.style.cursor = 'pointer'; }
   else { s.style.display = 'none'; rendu.domElement.style.cursor = ''; } });
 rendu.domElement.addEventListener('pointerup', e => { if(!appui || Math.hypot(e.clientX - appui[0], e.clientY - appui[1]) > 5) return;
   souris.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(souris, cam);
@@ -1207,9 +1228,9 @@ function coucher(oui){ if(!modele) return; const G = modele.groupe;
     const b2 = new THREE.Box3().setFromObject(G); G.position.y = -b2.min.y + H / 400; G.position.x = -(b2.min.x + b2.max.x) / 2; G.userData.y0 = G.position.y; G.updateMatrixWorld(true);   // posé sur le sol, centré (v14.91 : y0 suit, sinon auSol le renfonçait à moitié dans le sol)
     const b3 = new THREE.Box3().setFromObject(G), c = b3.getCenter(new THREE.Vector3()), t3 = b3.getSize(new THREE.Vector3()); const H2 = Math.max(H, t3.y * 1.6); ctl.target.copy(c); ctl.maxDistance = Math.max(modele.dist, H2 * 2); cam.position.set(c.x + H2 * 0.12, c.y + H2 * 0.2, c.z + H2 * 1.5); }
   else if(!oui && couche){ G.rotation.z = 0; G.position.set(0, debout.y, 0); G.userData.y0 = debout.y; ctl.maxDistance = modele.dist; cam.position.copy(debout.cam); ctl.target.copy(debout.cible); }
-  couche = oui; ctl.update(); $('couche').textContent = couche ? '↕ Remettre debout' : '↔ Coucher à l’horizontale'; }
+  couche = oui; ctl.update(); $('couche').textContent = T(couche ? '↕ Remettre debout' : '↔ Coucher à l’horizontale'); }
 $('couche').addEventListener('click', () => coucher(!couche));
-$('anim').addEventListener('click', () => { if(!modele.anim) return; coucher(false); animT = 0; animEnCours = true; $('anim').textContent = '⏳ En cours…'; });
+$('anim').addEventListener('click', () => { if(!modele.anim) return; coucher(false); animT = 0; animEnCours = true; $('anim').textContent = T('⏳ En cours…'); });
 $('coupe').addEventListener('change', e => { coupe = e.target.checked; appliquer(); });
 $('studio').addEventListener('change', e => { studio = studioChoisi = e.target.checked; try{ localStorage.setItem('atelier3d-studio', studio ? '1' : '0'); }catch(err){} ambiance(); });
 $('flux').addEventListener('change', e => { flux = e.target.checked; if(modele.fluxPts) modele.fluxPts.visible = flux; });

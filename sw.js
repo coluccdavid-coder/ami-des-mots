@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-5ffd458014';
+const CACHE = 'amidesmots-dd244206e0';
 const FICHIERS = [
  "./",
  "index.html",
@@ -1202,6 +1202,8 @@ const FICHIERS = [
  "js/atelier-aero-3d.js",
  "js/atelier-aero-3d-donnees.js",
  "js/perf-3d.js",
+ "js/ultra-3d.js",
+ "js/langue-3d.js",
  "js/deplacement-3d.js",
  "js/realisme-3d.js",
  "js/rotors-3d.js",
@@ -1652,7 +1654,7 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 37 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 39 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
@@ -1825,7 +1827,32 @@ const LOURDS = [
  "assets/spaceradar/mars-2020-cruise.glb",
  "assets/spaceradar/solar-orbiter.glb",
  "assets/spaceradar/tsyklon3-stage3.glb",
- "assets/spaceradar/zenit2-stage2.glb"
+ "assets/spaceradar/zenit2-stage2.glb",
+ "js/trad-3d/anatomie-de.js",
+ "js/trad-3d/anatomie-en.js",
+ "js/trad-3d/anatomie-es.js",
+ "js/trad-3d/anatomie-it.js",
+ "js/trad-3d/anatomie-pt.js",
+ "js/trad-3d/atelier-de.js",
+ "js/trad-3d/atelier-en.js",
+ "js/trad-3d/atelier-es.js",
+ "js/trad-3d/atelier-it.js",
+ "js/trad-3d/atelier-pt.js",
+ "js/trad-3d/batiment-de.js",
+ "js/trad-3d/batiment-en.js",
+ "js/trad-3d/batiment-es.js",
+ "js/trad-3d/batiment-it.js",
+ "js/trad-3d/batiment-pt.js",
+ "js/trad-3d/galerie-de.js",
+ "js/trad-3d/galerie-en.js",
+ "js/trad-3d/galerie-es.js",
+ "js/trad-3d/galerie-it.js",
+ "js/trad-3d/galerie-pt.js",
+ "js/trad-3d/univers-de.js",
+ "js/trad-3d/univers-en.js",
+ "js/trad-3d/univers-es.js",
+ "js/trad-3d/univers-it.js",
+ "js/trad-3d/univers-pt.js"
 ];
 // v10.9 : cache:'reload' — les fichiers de la nouvelle version sont pris sur le serveur, jamais dans le cache HTTP du navigateur
 // (sinon, sur un hébergement qui garde les fichiers quelques minutes, d'anciens fichiers pouvaient entrer dans la nouvelle version).

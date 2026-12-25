@@ -5359,7 +5359,7 @@ await test('v14.78 : nouveautés 3D reprises des v14.73 à v14.77 (rendu haute q
   assert.match(A, /cfg\.pieces = cfg\.pieces \|\| \{\}/, 'modèles NASA sans table de pièces chargés sans erreur');
   assert.match(A, /modeleGLB\.position\.y -= bb\.min\.y/, 'modèle posé sur le sol');
   assert.match(A, /o\.material\.side = THREE\.DoubleSide/, 'faces visibles des deux côtés');
-  assert.match(A, /cfg\.texte \+ ' ' \+ cfg\.credits/, 'texte propre au modèle affiché');
+  assert.match(A, /T\(cfg\.texte\) \+ ' ' \+ T\(cfg\.credits\)/, 'texte propre au modèle affiché (v15.47 : traduit)');
   assert.ok(!/pieceDefaut:'(principal|etage1|cabine_c|corps_s)'/.test(A), 'pas d’étiquette trompeuse sur les modèles NASA');
   assert.match(A, /la NASA ne soutient ni ne parraine Ami des mots/); assert.match(A, /vinish\.dev — CC BY 4\.0/);
   assert.match(H, /id="bloc-reel"/); assert.match(A, /localStorage\.setItem\('atelier3d-reel'/); assert.match(A, /if\((?:reelAtelier|reelPour\(k\)|reelVisible\(k\))\) chargerModeleReelAtelier\(k, modele\)/, 'maquette pédagogique toujours disponible');   // v15.03 : + reelVisible ; v14.95 : choix mémorisé par modèle
@@ -5431,6 +5431,275 @@ await test('v14.82 : histoire, découvertes, nouveautés et avenir pour informat
   for(const L of ['en', 'es', 'de', 'it', 'pt']){ const Ml = page(L === 'en' ? 'en-GB' : L).MATIERES;
     for(const [mat, ids] of Object.entries(lot)){ const mm = Ml.trouver(mat); for(const id of ids){ const c = mm.chapitres.find(x => x.id === id); assert.notStrictEqual(Ml.nomChap(mm, c), c.nom, L + ' ' + id); assert.notStrictEqual(Ml.nomDom(mm, c.dom), c.dom, L + ' dom ' + id); } } }
 });
+await test('v15.48 : 🫀 atlas anatomique 3D — noms des structures, fiches, organes, chapitres, maladies, gestes, repères, corps vivant et quiz en anglais, espagnol, allemand, italien et portugais (contenus pédagogiques, sans posologie)', async () => {
+  const vm = require('vm'), L = ['en', 'es', 'de', 'it', 'pt'], EX = ['id', 'sys', 'focus', 'mid', 'trans'];
+  const tables = {};
+  for(const l of L){ const w = {}; vm.runInNewContext(lire('js/trad-3d/anatomie-' + l + '.js'), { window:w }); tables[l] = w.TRAD3D_DONNEES; assert.ok(Object.keys(tables[l]).length >= 770, 'anatomie ' + l); }
+  for(const l of L) assert.strictEqual(Object.keys(tables[l]).sort().join('|'), Object.keys(tables.en).sort().join('|'), 'anatomie ' + l + ' : mêmes textes');
+  for(const l of L) for(const [fr, v] of Object.entries(tables[l])){ assert.ok(typeof v === 'string' && v.trim(), l + ' : vide pour ' + fr); assert.strictEqual(fr.includes('{X}'), v.includes('{X}'), l + ' : repère de côté {X} : ' + fr); }
+  // les clés techniques (identifiants de structures, de modes, couleurs, genres) ne sont jamais traduites
+  for(const k of Object.keys(tables.en)) assert.ok(!/^[a-z0-9-]+$/.test(k) || ['gauche', 'droit', 'ralenti'].includes(k), 'clé technique dans la table : ' + k);
+  for(const k of ['f', 'm', 'mp', 'fp', 'pouls', 'coeur', 'perfuser', 'injection', 'heart', '#4f8cff']) assert.ok(!(k in tables.en), k);
+  const w0 = {}; vm.runInNewContext(lire('js/anatomie-3d-donnees.js'), { window:w0 });
+  const textes = new Set();
+  (function marcher(x, k){ if(typeof x === 'string'){ if(!EX.includes(k) && /[A-Za-zÀ-ÿ]/.test(x) && !/^[a-z0-9-]+$/.test(x) && !/^#[0-9a-f]+$/i.test(x) && !['f', 'm', 'mp', 'fp'].includes(x)) textes.add(x); } else if(Array.isArray(x)) x.forEach(v => marcher(v, k)); else if(x && typeof x === 'object') for(const [c, v] of Object.entries(x)) marcher(v, c); })(w0.ANATOMIE, '');
+  assert.ok(textes.size >= 640);
+  for(const x of textes) for(const l of L) assert.ok(tables[l][x], l + ' : sans traduction : ' + x);
+  const J = lire('js/anatomie-3d.js'), U = vm.runInNewContext('(' + lire('js/langue-3d.js').match(/const T = (\{[\s\S]*?\n  \});/)[1] + ')');
+  const duCode = [...J.matchAll(/T\('([^']*)'\)/g)].map(m => m[1].trim());
+  assert.ok(duCode.length >= 120);
+  for(const x of duCode) for(const l of L) assert.ok(U[x] || tables[l][x], 'code : sans traduction (' + l + ') : ' + x.slice(0, 80));
+  for(const x of ["nom:'Peau'", "'Touche : '+nomFr", '<h2>Rôle</h2>', '<h2>Signes d’alerte</h2>', "'⏸ Arrêter le battement':'▶ Faire battre';", 'battements/min · ${V.rpm} respirations/min', "nom:'Pouls radial ('"]) assert.ok(!J.includes(x), 'reste en dur : ' + x);
+  assert.ok(J.includes('CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nomFr||c.nom))'), 'le chapitre par défaut reste Cardiologie une fois traduit');
+  assert.ok(J.includes('const TG=TXT_GESTES[g];') && !J.includes('const T=TXT_GESTES[g];'), 'plus de variable T locale qui masquerait la traduction');
+  // chargement de bout en bout en espagnol
+  const charger = lang => { const w = {}; const doc = { readyState:'loading', addEventListener(){}, documentElement:{}, currentScript:{ dataset:{ trad:'anatomie' } }, write(h){ vm.runInNewContext(lire((h.match(/src="([^"]+)"/) || [])[1]), bac); } };
+    const bac = { window:w, location:{ search:'?lang=' + lang }, URLSearchParams, localStorage:{ getItem:() => null }, document:doc, MutationObserver:function(){} };
+    vm.runInNewContext(lire('js/langue-3d.js'), bac); vm.runInNewContext(lire('js/anatomie-3d-donnees.js'), bac); return w; };
+  const es = charger('es'), A = es.ANATOMIE;
+  assert.strictEqual(A.organes[0][0], 'heart', 'identifiant intact'); assert.strictEqual(A.organes[0][1], 'Corazón');
+  assert.strictEqual(JSON.stringify(A.noms['bones-of-X-hand']), JSON.stringify(['Huesos de la mano ({X})', 'f']), 'nom traduit, genre intact');
+  const card = A.chapitres.find(c => /^Cardiologie/.test(c.nomFr)); assert.ok(card && card.nom.startsWith('Cardiología'));
+  assert.ok(A.chapitres.some(c => (c.modes || []).includes('pouls')), 'modes des chapitres intacts');
+  assert.strictEqual(es.T3D('gauche'), 'lado izquierdo');
+  const fr = charger('fr'); assert.strictEqual(fr.ANATOMIE.organes[0][1], 'Cœur'); assert.strictEqual(JSON.stringify(fr.ANATOMIE.noms['bones-of-X-hand']), JSON.stringify(['Os de la main {X}', 'f']), 'français inchangé');
+  // côté : en français l’accord est gardé (« droite »), ailleurs « (left) » sans accord
+  assert.ok(J.includes("if(!LANGUE_FR) adj = T(cote==='left' ? 'gauche' : 'droit');") && J.includes("if(!cote) return LANGUE_FR ? lib.replace(' {X}','') :"));
+  assert.ok(lire('anatomie-3d.html').includes('<script src="js/langue-3d.js" data-trad="anatomie"></script>'));
+  const S = lire('sw.js'); for(const l of L) assert.ok(S.includes('js/trad-3d/anatomie-' + l + '.js'));
+});
+
+await test('v15.47 : 🛩️ atelier du prototypiste en 3D — les 12 modèles (pièces, matériaux, fabrication, gestes, faits), animations, modèles réalistes, fiche et quiz en anglais, espagnol, allemand, italien et portugais ; pièce choisie sur un modèle GLB sans planter le rendu', async () => {
+  const vm = require('vm'), L = ['en', 'es', 'de', 'it', 'pt'], EX = ['mat', 'icone'];
+  const tables = {};
+  for(const l of L){ const w = {}; vm.runInNewContext(lire('js/trad-3d/atelier-' + l + '.js'), { window:w }); tables[l] = w.TRAD3D_DONNEES; assert.ok(Object.keys(tables[l]).length >= 620, 'atelier ' + l); }
+  for(const l of L) assert.strictEqual(Object.keys(tables[l]).sort().join('|'), Object.keys(tables.en).sort().join('|'), 'atelier ' + l + ' : mêmes textes');
+  for(const l of L) for(const [fr, v] of Object.entries(tables[l])) assert.ok(typeof v === 'string' && v.trim(), l + ' : vide pour ' + fr);
+  const w0 = {}; vm.runInNewContext(lire('js/atelier-aero-3d-donnees.js'), { window:w0 });
+  const textes = new Set();
+  (function marcher(x, k){ if(typeof x === 'string'){ if(!EX.includes(k) && /[A-Za-zÀ-ÿ]/.test(x)) textes.add(x); } else if(Array.isArray(x)) x.forEach(v => marcher(v, k)); else if(x && typeof x === 'object') for(const [c, v] of Object.entries(x)) marcher(v, c); })(w0.ATELIER3D, '');
+  assert.ok(textes.size >= 590);
+  for(const x of textes) for(const l of L) assert.ok(tables[l][x], l + ' : sans traduction : ' + x);
+  // textes du code : chaque T('…'), et les textes et crédits des modèles réalistes
+  const J = lire('js/atelier-aero-3d.js'), U = vm.runInNewContext('(' + lire('js/langue-3d.js').match(/const T = (\{[\s\S]*?\n  \});/)[1] + ')');
+  const duCode = new Set();
+  for(const x of J.matchAll(/T\(([^()]*)\)/g)) for(const y of x[1].matchAll(/'([^']+)'/g)) if(/[A-Za-zÀ-ÿ]/.test(y[1]) && !['avion', 'helico'].includes(y[1])) duCode.add(y[1].trim());
+  for(const x of J.matchAll(/(?:texte|credits):'([^']+)'/g)) duCode.add(x[1]);
+  assert.ok(duCode.size >= 40);
+  for(const x of duCode) for(const l of L) assert.ok(U[x] || tables[l][x], 'code : sans traduction (' + l + ') : ' + x);
+  assert.ok(J.includes('intro.textContent = T(cfg.texte) + \' \' + T(cfg.credits)'), 'texte et crédits du modèle réaliste traduits');
+  for(const x of ["'😅 Presque : ça, c’est ' +", "'✅ Exact : ' +", "'👉 Touche : ' +", "nom:'▶", "<td>Matériau</td>", "'Score : ' +"]) assert.ok(!J.includes(x), 'reste en dur : ' + x);
+  // chargement de bout en bout en allemand
+  const charger = lang => { const w = {}; const doc = { readyState:'loading', addEventListener(){}, documentElement:{}, currentScript:{ dataset:{ trad:'atelier' } }, write(h){ vm.runInNewContext(lire((h.match(/src="([^"]+)"/) || [])[1]), bac); } };
+    const bac = { window:w, location:{ search:'?lang=' + lang }, URLSearchParams, localStorage:{ getItem:() => null }, document:doc, MutationObserver:function(){} };
+    vm.runInNewContext(lire('js/langue-3d.js'), bac); vm.runInNewContext(lire('js/atelier-aero-3d-donnees.js'), bac); return w; };
+  const de = charger('de'), A = de.ATELIER3D;
+  assert.strictEqual(A.modeles.avion.nom, 'Verkehrsflugzeug'); assert.strictEqual(A.modeles.avion.nomFr, 'Avion de ligne');
+  assert.strictEqual(A.modeles.avion.pieces.radome.mat, 'gfrp', 'clé technique intacte'); assert.strictEqual(A.materiaux.titane.nom, 'Titan');
+  assert.strictEqual(de.T3D('😅 Presque : ça, c’est'), '😅 Fast: Das ist');
+  const fr = charger('fr'); assert.strictEqual(fr.ATELIER3D.modeles.avion.nom, 'Avion de ligne'); assert.strictEqual(fr.T3D('Matériau'), 'Matériau', 'français inchangé');
+  // le quiz garde en français exactement le même message qu’avant
+  assert.ok(J.includes("T('😅 Presque : ça, c’est') + ' ' + P[id].nom + '. ' + P[id].role + ' ' + T('La pièce demandée,') + ' ' + P[a].nom + T(', est affichée maintenant.')"));
+  // pièce choisie : un matériau sans éclairage (MeshBasicMaterial) n’a pas d’émissif — lui en ajouter un faisait planter le rendu (hélicoptère réaliste)
+  assert.ok(J.includes('if(m.emissive){ m.emissive = new THREE.Color(0x3d7bff);') && !/m = m\.clone\(\); m\.emissive = new/.test(J));
+  assert.ok(lire('atelier-aero-3d.html').includes('<script src="js/langue-3d.js" data-trad="atelier"></script>'));
+  const S = lire('sw.js'); for(const l of L) assert.ok(S.includes('js/trad-3d/atelier-' + l + '.js'));
+});
+
+await test('v15.46 : 🛰️ galerie 3D (espace et aéronautique) — les 89 fiches (nom, présentation, faits, métiers), les familles, les crédits et le quiz en anglais, espagnol, allemand, italien et portugais', async () => {
+  const vm = require('vm'), L = ['en', 'es', 'de', 'it', 'pt'], EX = ['famille', 'fichier', 'annee', 'source', 'titre'];
+  const tables = {};
+  for(const l of L){ const w = {}; vm.runInNewContext(lire('js/trad-3d/galerie-' + l + '.js'), { window:w }); tables[l] = w.TRAD3D_DONNEES; assert.ok(Object.keys(tables[l]).length >= 640, 'galerie ' + l); }
+  for(const l of L) assert.strictEqual(Object.keys(tables[l]).sort().join('|'), Object.keys(tables.en).sort().join('|'), 'galerie ' + l + ' : mêmes textes');
+  for(const l of L) for(const [fr, v] of Object.entries(tables[l])) assert.ok(typeof v === 'string' && v.trim(), l + ' : vide pour ' + fr);
+  const w0 = {}; vm.runInNewContext(lire('js/galerie-nasa-3d-donnees.js'), { window:w0 });
+  const ids = new Set(w0.GALERIE_NASA.familles.map(f => f[0])), textes = new Set();
+  (function marcher(x, k){ if(typeof x === 'string'){ if(!EX.includes(k) && !ids.has(x) && /[A-Za-zÀ-ÿ]/.test(x)) textes.add(x); } else if(Array.isArray(x)) x.forEach(v => marcher(v, k)); else if(x && typeof x === 'object') for(const [c, v] of Object.entries(x)) if(typeof v !== 'function') marcher(v, c); })(w0.GALERIE_NASA, '');
+  assert.ok(textes.size >= 630);
+  for(const x of textes) for(const l of L) assert.ok(tables[l][x], l + ' : sans traduction : ' + x);
+  const charger = lang => { const w = {}; const doc = { readyState:'loading', addEventListener(){}, documentElement:{}, currentScript:{ dataset:{ trad:'galerie' } }, write(h){ vm.runInNewContext(lire((h.match(/src="([^"]+)"/) || [])[1]), bac); } };
+    const bac = { window:w, location:{ search:'?lang=' + lang }, URLSearchParams, localStorage:{ getItem:() => null }, document:doc, MutationObserver:function(){} };
+    vm.runInNewContext(lire('js/langue-3d.js'), bac); vm.runInNewContext(lire('js/galerie-nasa-3d-donnees.js'), bac); return w; };
+  const it = charger('it'), G = it.GALERIE_NASA, iss = Object.values(G.modeles)[0];
+  assert.ok(iss.nom.startsWith('Stazione spaziale internazionale') && iss.nomFr.startsWith('Station spatiale internationale'));
+  assert.strictEqual(iss.famille, 'station', 'clé technique intacte');
+  assert.ok(/^Modello 3D: «Bell» di vinish\.dev/.test(G.creditVinish('Bell')) && /^Modello 3D: «X» di Space Radar/.test(G.creditSpaceRadar('X')), 'crédits traduits, titre gardé');
+  assert.ok(G.credit.startsWith('Modelli 3D: NASA'));
+  const fr = charger('fr'); assert.ok(Object.values(fr.GALERIE_NASA.modeles)[0].nom.startsWith('Station spatiale'));
+  assert.ok(fr.GALERIE_NASA.creditVinish('Bell').startsWith('Modèle 3D : « Bell » par vinish.dev'), 'français inchangé');
+  const J = lire('js/galerie-nasa-3d.js');
+  for(const m of J.match(/T\('([^']+)'\)/g)){ const k = m.slice(3, -2); for(const l of L) assert.ok(tables[l][k], 'T(' + k + ') sans traduction (' + l + ')'); }
+  assert.ok(!J.includes("'🤔 Presque ! C’était : ' +") && !J.includes('>Engin suivant ➜<'), 'quiz : plus de texte en dur');
+  assert.ok(lire('galerie-nasa-3d.html').includes('<script src="js/langue-3d.js" data-trad="galerie"></script>'));
+  const S = lire('sw.js'); for(const l of L) assert.ok(S.includes('js/trad-3d/galerie-' + l + '.js'));
+});
+
+await test('v15.45 : 🔥 chaudière murale d’après le matériel réel — 40 × 70 × 30 cm, échangeur en spirale d’inox autour d’un brûleur cylindrique, ventilateur prémix et vanne gaz, ventouse 60/100 coudée dans le mur, vase plat, bloc hydraulique, siphon, robinets', () => {
+  const B = lire('js/batiment-3d.js'), ch = B.slice(B.indexOf('function chaudiere(g){'), B.indexOf('// ---------- maquette 3'));
+  assert.ok(ch.includes('const S = 7, W = 0.4 * S, H = 0.7 * S, D = 0.3 * S'), 'à l’échelle : 40 × 70 × 30 cm');
+  for(const x of ['Math.PI * 2 * 9', 'grilleB', 'el.position', 'volute', 'vanneGaz', 'coude.rotation.y = -Math.PI / 2', 'rosace', '0.15 * S, 0.07 * S', 'plaques', 'voyant', 'coupe = cyl(0.09, 0.32', 'poig']) assert.ok(ch.includes(x), 'chaudière : ' + x);
+  for(const k of ["'carter', 'Carrosserie'", "'echangeur'", "'bruleur'", "'ventilateur'", "'ventouse'", "'vase'", "'circulateur'", "'soupape'", "'siphon'", "'raccords'", "'commande'"]) assert.ok(ch.includes(k), 'pièce gardée : ' + k);
+  assert.ok(!/helice\(0\.4, 6/.test(ch) && !/cyl\(0\.75, 0\.3, 0xe03131\)/.test(ch), 'plus de formes schématiques');
+  assert.ok(ch.includes('60, 0.06, false);'), 'l’eau du chauffage : retour → circulateur → échangeur → vanne 3 voies → départ');
+});
+
+await test('v15.44 : 🔧 climatiseur split et circuit frigorifique d’après le matériel réel — dimensions à l’échelle, batteries à ailettes (aluminium et cuivre), compresseur rotatif avec bouteille, vanne 4 voies et détendeur réels, fluide dans le vrai sens selon le mode', () => {
+  const B = lire('js/batiment-3d.js'), sp = B.slice(B.indexOf('function split(g){'), B.indexOf('// ---------- maquette 4')), cy = B.slice(B.indexOf('function cycle(g){'), B.indexOf('// ---------- interface'));
+  for(const f of ['function batterie(', 'function compresseurRotatif(', 'function vanne4voies(', 'function detendeurElec(', 'function heliceAxiale(', 'function grilleRonde(', 'function tambourTangentiel(', 'function circuitSeg(']) assert.ok(B.includes(f), f);
+  assert.ok(/new THREE\.InstancedMesh\(new THREE\.BoxGeometry\(ep, h, d\)/.test(B), 'ailettes instanciées (légères même nombreuses)');
+  assert.ok(sp.includes('const S = 3.2') && sp.includes('W = 0.8 * S, H = 0.28 * S, D = 0.2 * S') && sp.includes('We = 0.8 * S, He = 0.55 * S, De = 0.28 * S') && sp.includes('yi = F + 2.2 * S'), 'split à l’échelle : 80 × 28 × 20 cm à 2,2 m ; 80 × 55 × 28 cm');
+  for(const f of ['batterie(', 'compresseurRotatif(', 'vanne4voies(', 'detendeurElec(', 'heliceAxiale(', 'grilleRonde(', 'tambourTangentiel(']) assert.ok(sp.includes(f), 'split utilise ' + f);
+  assert.ok(!/ailettes\(/.test(sp) && !/ailettes\(/.test(cy), 'plus de blocs d’ailettes schématiques');
+  assert.ok(cy.includes('compresseurRotatif(0.45)') && cy.includes('batterie(4, 1.2, 0.36') && cy.includes('bulbe sur la sortie de l’évaporateur'), 'circuit frigorifique : compresseur, batteries et détendeur thermostatique réels');
+  assert.ok(sp.includes("'froid');") && sp.includes("'chaud');") && sp.includes("const inverse = ['gaz', 'evaporateur', 'detente', 'liquide', 'condenseur', 'v4cond']"), 'deux circuits : sens réel en froid et en chauffage');
+  assert.ok(B.includes("const vis = f.okEcl !== false && (!f.mode || (f.mode === 'chaud') === modeChaud);"), 'seul le circuit du mode choisi est montré');
+  for(const k of ["'ui', 'Unité intérieure'", "'evaporateur', 'Échangeur intérieur", "'tangentiel'", "'filtre'", "'bac'", "'ue', 'Unité extérieure'", "'condenseur', 'Échangeur extérieur", "'helicoide'", "'compresseur'", "'vanne4'", "'detendeur'", "'liaisons'", "'evacuation'"]) assert.ok(sp.includes(k), 'pièce gardée : ' + k);
+  assert.ok(!/https?:\/\//.test(B), 'aucune ressource externe');
+});
+
+await test('v15.43 : 🔧 atelier du bâtiment — la pièce touchée sort de l’ensemble (le reste devient transparent, coupe de 0 à 100 %) et zoom petit à petit (+ / −, glissière, molette, pincer), comme l’atlas du corps humain', () => {
+  const B = lire('js/batiment-3d.js'), H = lire('batiment-3d.html');
+  for(const x of ['function examiner(p)', 'function quitterExamen(silence)', 'function appliquerExamen()', 'function majCoupeEx()', 'rendu.localClippingEnabled = true', 'c.opacity = Math.min(c.opacity ?? 1, 0.07)', 'c.clippingPlanes = [PLANEX]', "if(e.key === 'Escape' && examen)"])
+    assert.ok(B.includes(x), 'examen : ' + x);
+  assert.ok(B.includes('function choisir(p){ if(quiz) quizRepondre(p); else { examiner(p); fiche(p); } }'), 'toucher une pièce la fait sortir (hors quiz)');
+  assert.ok(B.includes('if(!quiz) quitterExamen(false);') && B.includes('quitterExamen(true); vider();'), 'le quiz et le changement de maquette remettent tout en place');
+  assert.ok(B.includes('if(p.sortie) p.obj.position.add(p.sortie);'), 'la sortie s’ajoute à la vue éclatée');
+  assert.ok(B.includes('let sens = p.ecl.clone();') && !B.includes('tout.max.y - b0.min.y'), 'la pièce sort comme on la démonterait (sens de sa vue éclatée), sans s’envoler au-dessus');
+  for(const x of ['function zoomA(p)', 'function majZoom()', 'function pasZoom(sens)', "addEventListener('wheel'", 'ctl.enableZoom = false', 'deplacement3D({ cam, ctl, ancre:$(\'zoom\')', 'ctl.minDistance = d.dist / 12; ctl.maxDistance = d.dist * 2.6'])
+    assert.ok(B.includes(x), 'zoom : ' + x);
+  assert.ok(/majZoom\(\); ultra\.rendre\(\);/.test(B), 'le zoom suit chaque image');
+  for(const id of ['bloc-examen', 'ex-nom', 'coupe-ex', 'coupe-ex-txt', 'quitter-ex', 'zoom', 'zoom-plus', 'zoom-moins', 'zoom-val', 'zoom-pct']) assert.ok(H.includes('id="' + id + '"'), 'HTML : #' + id);
+  const w = {}; require('vm').runInNewContext(lire('js/langue-3d.js'), { window:w, location:{ search:'?lang=en' }, URLSearchParams, localStorage:{ getItem:() => null }, document:{ readyState:'loading', addEventListener(){}, documentElement:{} }, MutationObserver:function(){} });
+  for(const k of ['🔍 Examen :', 'La pièce sort de l’ensemble ; le reste devient transparent. Tourne autour, zoome, et coupe-la pour voir l’intérieur.', 'Coupe', 'Coupe de la pièce de 0 à 100 %', '↩ Revenir à l’ensemble', 'Agrandir', 'Rétrécir', 'Zoom de 0 à 100 %']) assert.ok(w.TRAD_3D[k], 'traduit : ' + k);
+});
+
+await test('v15.42 : 🪐 système solaire et 🔧 atelier du bâtiment en 3D — toutes les fiches (planètes, lunes, étoiles, galaxies, intérieurs ; pièces, présentations, étiquettes) et les textes composés en anglais, espagnol, allemand, italien et portugais', async () => {
+  const vm = require('vm');
+  const L = ['en', 'es', 'de', 'it', 'pt'], EX = ['id', 'tex', 'de', 'coul', 'perihelie'];
+  const tables = {};
+  for(const l of L){ const w = {}; vm.runInNewContext(lire('js/trad-3d/univers-' + l + '.js'), { window:w }); tables[l] = w.TRAD3D_DONNEES; assert.ok(tables[l] && Object.keys(tables[l]).length >= 400, l + ' : au moins 400 textes'); }
+  const cles = Object.keys(tables.en).sort().join('|'); for(const l of L) assert.strictEqual(Object.keys(tables[l]).sort().join('|'), cles, l + ' : mêmes textes que l’anglais');
+  for(const l of L) for(const [fr, v] of Object.entries(tables[l])) assert.ok(typeof v === 'string' && v.trim(), l + ' : traduction vide pour ' + fr);
+  // Chaque texte affichable des données a sa traduction.
+  const w0 = {}; vm.runInNewContext(lire('js/univers-3d-donnees.js'), { window:w0 });
+  const textes = new Set();
+  (function marcher(x, k){ if(typeof x === 'string'){ if(!EX.includes(k) && /[A-Za-zÀ-ÿ]/.test(x)) textes.add(x); } else if(Array.isArray(x)) x.forEach(v => marcher(v, k)); else if(x && typeof x === 'object') for(const [c, v] of Object.entries(x)) marcher(v, c); })(w0.UNIVERS3D, '');
+  assert.ok(textes.size >= 380);
+  for(const x of textes) for(const l of L) assert.ok(tables[l][x], l + ' : sans traduction : ' + x);
+  // De bout en bout : langue-3d.js (allemand) → fichier de traductions → données.
+  const charger = (lang) => { const w = {}; const doc = { readyState:'loading', addEventListener(){}, documentElement:{}, currentScript:{ dataset:{ trad:'univers' } }, write(h){ const f = (h.match(/src="([^"]+)"/) || [])[1]; vm.runInNewContext(lire(f), bac); } };
+    const bac = { window:w, location:{ search:'?lang=' + lang }, URLSearchParams, localStorage:{ getItem:() => null }, document:doc, MutationObserver:function(){} };
+    vm.runInNewContext(lire('js/langue-3d.js'), bac); vm.runInNewContext(lire('js/univers-3d-donnees.js'), bac); return w; };
+  const de = charger('de');
+  assert.strictEqual(de.UNIVERS3D.planetes[2].nom, 'Erde'); assert.strictEqual(de.UNIVERS3D.planetes[2].nomFr, 'Terre');
+  assert.strictEqual(de.UNIVERS3D.planetes[2].tex, 'terre', 'clé technique intacte');
+  assert.strictEqual(de.UNIVERS3D.soleil.nom, 'Sonne');
+  assert.strictEqual(de.T3D('Lune de'), 'Mond von'); assert.strictEqual(de.T3D('1 seconde ='), '1 Sekunde =');
+  const fr = charger('fr'); assert.strictEqual(fr.UNIVERS3D.planetes[2].nom, 'Terre'); assert.ok(!('nomFr' in fr.UNIVERS3D.planetes[2]), 'en français, rien ne change');
+  // Le code : textes composés passés par T(), plus de comparaison au nom français traduit.
+  const J = lire('js/univers-3d.js');
+  assert.ok(J.includes("(a.nomFr || a.nom) === 'Lune'"), 'la Lune reste reconnue une fois son nom traduit');
+  for(const m of J.match(/T\('([^']+)'\)/g)){ const k = m.slice(3, -2); for(const l of L) assert.ok(tables[l][k] || de.TRAD_3D[k], 'T(' + k + ') sans traduction (' + l + ')'); }
+  for(const x of ["'Lune de ' +", "'1 seconde = ' +", "'✅ Exact : ' +", "'Étoile — ' +"]) assert.ok(!J.includes(x), 'reste en dur : ' + x);
+  assert.ok(lire('univers-3d.html').includes('<script src="js/langue-3d.js" data-trad="univers"></script>'));
+  const S = lire('sw.js'); for(const l of L) assert.ok(S.includes('js/trad-3d/univers-' + l + '.js'), 'hors ligne : univers-' + l);
+  assert.ok(/js\\\/trad-3d\\\//.test(lire('outils/construire-sw.js')), 'traductions gardées seulement une fois l’espace ouvert');
+  assert.ok(de.TRAD_3D['DÉPLACER'] && de.TRAD_3D['Recentrer la vue'], 'flèches de déplacement traduites');
+  // 🔧 Atelier du bâtiment : pièces, fiches, présentations, étiquettes peintes et quiz.
+  const tb = {};
+  for(const l of L){ const w = {}; vm.runInNewContext(lire('js/trad-3d/batiment-' + l + '.js'), { window:w }); tb[l] = w.TRAD3D_DONNEES; assert.ok(Object.keys(tb[l]).length >= 180, 'bâtiment ' + l); }
+  for(const l of L) assert.strictEqual(Object.keys(tb[l]).sort().join('|'), Object.keys(tb.en).sort().join('|'), 'bâtiment ' + l + ' : mêmes textes');
+  for(const k of ['Disjoncteur de branchement', 'Vanne quatre voies', 'INTÉRIEUR', 'Il protège le circuit des prises contre les surcharges et les courts-circuits.']) for(const l of L) assert.ok(tb[l][k], 'bâtiment ' + l + ' : ' + k);
+  const B = lire('js/batiment-3d.js');
+  assert.ok(B.includes("const nomCourt = T(nom.split(' : ')[0]), etiq = T(court || nom.split(' : ')[0]); nom = T(nom); role = T(role); plus = T(plus);"), 'pièces traduites, nom court pris sur le français');
+  assert.ok(B.includes('function texte(t, w, h, o = {}){ t = T(t); '), 'étiquettes peintes traduites');
+  assert.ok(B.includes("$('intro').textContent = T(d.intro)") && B.includes('T(f).replace('), 'présentation et faits traduits');
+  assert.ok(!B.includes("'Il protège le circuit de ' + quoi"), 'français corrigé : « du lave-linge », « des prises »');
+  for(const m of B.match(/T\('([^']+)'\)/g)){ const k = m.slice(3, -2); for(const l of L) assert.ok(tb[l][k], 'bâtiment T(' + k + ') sans traduction (' + l + ')'); }
+  assert.ok(lire('batiment-3d.html').includes('<script src="js/langue-3d.js" data-trad="batiment"></script>'));
+  for(const l of L) assert.ok(S.includes('js/trad-3d/batiment-' + l + '.js'), 'hors ligne : batiment-' + l);
+});
+
+await test('v15.41 : 💶 budget mensuel de l’IA — coût estimé par fonction, modèles moins chers à 80 et 90 %, pause au plafond, réponses déjà faites resservies, réglage dans l’admin', async () => {
+  const B = lire('serveur-php/ia-budget-lib.php'), L = lire('serveur-php/lib.php'), A = lire('serveur-php/admin/index.php'), X = lire('serveur-php/explique.php');
+  for(const x of ["'claude-opus-5-5'   => [4.0, 20.0, 5.0, 0.20]", "'claude-sonnet-5-5' => [2.0, 10.0, 2.5, 0.10]", "'claude-haiku-5-5'  => [0.10, 0.50, 0.125, 0.01]", 'web_search_requests', '100000', 'AMI_IA_PLAFOND_DEFAUT = 20.0', "'ia_alerte_email'", 'CREATE TABLE IF NOT EXISTS ami_ia_conso', 'CREATE TABLE IF NOT EXISTS ami_ia_cache'])
+    assert.ok(B.includes(x), 'ia-budget-lib.php : ' + x);
+  assert.ok(/\$r >= 1\) return null;/.test(B) && /\$r >= 0\.9 && !str_starts_with\(\$modele, 'claude-haiku'\)\) return 'claude-haiku-5-5'/.test(B) && /\$r >= 0\.8 && str_starts_with\(\$modele, 'claude-opus'\)\) return 'claude-sonnet-5-5'/.test(B), 'paliers 80 / 90 / 100 %');
+  const fn = L.slice(L.indexOf('function ami_claude('), L.indexOf("require_once __DIR__ . '/paiement-lib.php'"));
+  assert.ok(fn.indexOf('ami_ia_modele_selon_budget($modele)') > 0 && fn.indexOf('ami_ia_modele_selon_budget($modele)') < fn.indexOf('ami_http('), 'le budget est vérifié AVANT tout appel');
+  assert.ok(/'budget_mensuel'/.test(fn) && /ami_ia_noter\(\$modele, \$d\['usage'\]\)/.test(fn), 'pause au plafond et consommation notée');
+  assert.ok(L.includes("require_once __DIR__ . '/ia-budget-lib.php';"));
+  assert.match(lire('serveur-php/.htaccess'), /ia-budget-lib\\\.php/, 'ia-budget-lib.php non accessible du web');
+  assert.ok(X.indexOf('ami_ia_cache_lire($cleCache)') > 0 && X.indexOf('ami_ia_cache_lire($cleCache)') < X.indexOf('ami_credits_garde('), 'explication déjà faite : resservie avant de prendre des plumes');
+  assert.ok(X.includes('ami_ia_cache_ecrire($cleCache, $t)'));
+  for(const f of ['devoirs.php', 'correction.php', 'copie.php', 'controle.php', 'lecon-photo.php', 'verif-controle.php', 'orientation.php', 'vannes-direct.php', 'vanne-juge.php']) assert.ok(!lire('serveur-php/' + f).includes('ami_ia_cache_'), f + ' : jamais de réponse resservie (travail ou texte de l’enfant)');
+  assert.ok(A.includes('function section_budget_ia(') && A.includes("$a === 'ia_budget'") && A.includes('section_budget_ia($db, $j, $e,'), 'section 💶 de l’admin');
+  const E = lire('serveur-php/etat.php'); assert.ok(E.includes("$r['ia_en_pause']") && !E.includes('ami_ia_depense_mois'), 'etat.php (public) ne montre aucun montant');
+  const S = lire('serveur-php/schema.sql'); assert.ok(S.includes('CREATE TABLE IF NOT EXISTS ami_ia_conso') && S.includes('CREATE TABLE IF NOT EXISTS ami_ia_cache'));
+  assert.ok(lire('serveur-php/config.exemple.php').includes("'ia_plafond_mensuel_usd' => 20"));
+  const pk = JSON.parse(lire('package.json')); assert.ok(/tests\/budget-ia\.test\.js/.test(pk.scripts.test) && /tests\/budget-ia\.test\.js/.test(pk.scripts['test:independants']), 'le test PHP du budget fait partie de npm test');
+  try { const ex = require('child_process').execFileSync; for(const f of ['ia-budget-lib.php', 'lib.php', 'explique.php', 'etat.php', 'admin/index.php']) ex('php', ['-l', path.join(ICI, 'serveur-php', f)], { stdio:'pipe' }); } catch(e){ if(e.code !== 'ENOENT') throw e; }
+});
+
+await test('v15.40 : espaces 3D dans la langue de l’appli — boutons, menus, titres, consignes et quiz en anglais, espagnol, allemand, italien et portugais', async () => {
+  const vm = require('vm');
+  const J = lire('js/langue-3d.js');
+  const fenetre = {};
+  const bac = { window:fenetre, location:{ search:'?lang=de' }, URLSearchParams, localStorage:{ getItem:() => null },
+    document:{ readyState:'loading', addEventListener(){}, documentElement:{} }, MutationObserver:function(){} };
+  vm.runInNewContext(J, bac);
+  assert.strictEqual(fenetre.LANGUE_3D, 'de', '?lang=de est lu');
+  const T = fenetre.TRAD_3D;
+  assert.ok(T && Object.keys(T).length >= 160, 'au moins 160 textes traduits');
+  for(const [fr, v] of Object.entries(T)) assert.ok(Array.isArray(v) && v.length === 5 && v.every(x => typeof x === 'string' && x.trim()), 'cinq traductions non vides : ' + fr);
+  assert.strictEqual(fenetre.T3D('⏹️ Arrêter le quiz'), '⏹️ Quiz beenden');
+  assert.strictEqual(fenetre.T3D('Score : 2 / 3'), 'Punkte: 2 / 3');
+  // La langue du profil d’Ami des mots est reprise ; le français ne change rien.
+  const f2 = {}; vm.runInNewContext(J, Object.assign({}, bac, { window:f2, location:{ search:'' }, localStorage:{ getItem:k => k === 'amidesmots:v2' ? JSON.stringify({ ui:'pt' }) : null } }));
+  assert.strictEqual(f2.LANGUE_3D, 'pt');
+  const f3 = {}; vm.runInNewContext(J, Object.assign({}, bac, { window:f3, location:{ search:'?lang=fr' } }));
+  assert.strictEqual(f3.LANGUE_3D, 'fr'); assert.ok(!f3.TRAD_3D, 'en français, rien n’est remplacé');
+  const PAS = new Set(['CC BY-SA 4.0', 'Z-Anatomy', 'ZOOM', 'assets/anatomie/LICENSE.md']);
+  for(const page of ['batiment-3d', 'univers-3d', 'galerie-nasa-3d', 'atelier-aero-3d', 'anatomie-3d']){
+    const H = lire(page + '.html');
+    assert.ok(H.indexOf('js/langue-3d.js') > 0 && H.indexOf('js/langue-3d.js') < H.indexOf('type="importmap"'), page + ' : langue-3d.js chargé avant la 3D');
+    const nu = H.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '');
+    const textes = [...nu.matchAll(/>([^<]+)</g)].map(m => m[1].trim()).concat([...nu.matchAll(/(?:title|aria-label|placeholder)="([^"]+)"/g)].map(m => m[1].trim()))
+      .filter(x => /[a-zA-Zéè]/.test(x) && !PAS.has(x));
+    for(const x of textes) assert.ok(T[x], page + ' : texte sans traduction : ' + x);
+  }
+  for(const js of ['batiment-3d', 'univers-3d', 'atelier-aero-3d']) for(const m of (lire('js/' + js + '.js').match(/'(⏹️ Arrêter le quiz|🎯 Lancer le quiz[^']*)'/g) || [])) assert.ok(T[m.slice(1, -1)], js + ' : ' + m);
+  assert.ok(lire('sw.js').includes('js/langue-3d.js'), 'langue-3d.js part dans le hors-ligne');
+});
+
+await test('v15.39 : ✨ Ultra dans l’atelier du bâtiment, le système solaire et la galerie 3D — halo lumineux, contours lissés, arrivée de caméra cinéma, qualité adaptative', async () => {
+  const U = lire('js/ultra-3d.js');
+  for(const x of ['UnrealBloomPass', 'SMAAPass', 'OutputPass', 'HalfFloatType', 'prefers-reduced-motion', "get('ultra')", 'ami3d-ultra']) assert.ok(U.includes(x), 'ultra-3d.js : ' + x);
+  assert.match(U, /export function ultraVoulu\(mobile\)/); assert.match(U, /return !mobile;/, 'Ultra éteint par défaut sur téléphone');
+  assert.match(U, /o\.post !== false/, 'post-traitement facultatif (scènes très transparentes)');
+  for(const [h, js] of [['batiment-3d.html', 'js/batiment-3d.js'], ['univers-3d.html', 'js/univers-3d.js'], ['galerie-nasa-3d.html', 'js/galerie-nasa-3d.js']]){
+    const H = lire(h), J = lire(js);
+    assert.match(H, /<input type="checkbox" id="ultra">/, h); assert.match(J, /from '\.\/ultra-3d\.js'/, js); assert.match(J, /ultra\.rendre\(\)/, js);
+    assert.match(J, /surBas:\(\) => \{ ultra\.regler\(false\); \$\('ultra'\)\.checked = false; \}/, js + ' : l’appareil qui peine éteint Ultra');
+    assert.match(J, /retenirUltra\(ultra\.actif\)/, js); assert.ok(!/rendu\.render\(scene, cam\)/.test(J), js + ' : tout passe par ultra.rendre()'); }
+  assert.match(lire('js/batiment-3d.js'), /post:false/, 'bâtiment : rendu direct, transparences intactes'); assert.match(lire('js/batiment-3d.js'), /qualiteAuto\(/);
+  for(const js of ['js/batiment-3d.js', 'js/galerie-nasa-3d.js']) assert.match(lire(js), /arriveeCinema\(cam, ctl, /, js);
+  assert.match(lire('sw.js'), /js\/ultra-3d\.js/);
+});
+
+await test('v15.38 : 🎯 quiz « trouve la pièce » dans l’atelier du bâtiment, l’atelier du prototypiste et le système solaire ; boutons 🧊 sur les 30 chapitres du bâtiment', async () => {
+  const M = page('fr').MATIERES, jeu = lire('js/jeu.js'), V = JSON.parse(jeu.match(/const VUE_3D = (\{.*\});/)[1]);
+  const bat = M.trouver('batiment'); assert.ok(bat.chapitres.length >= 30);
+  for(const c of bat.chapitres) assert.match(V.batiment[c.id] || '', /^batiment-3d\.html\?m=(tableau|chaudiere|split|cycle)$/, '🧊 ' + c.id);
+  for(const [h, js, texte] of [['batiment-3d.html', 'js/batiment-3d.js', 'trouve la pièce'], ['atelier-aero-3d.html', 'js/atelier-aero-3d.js', 'trouve la pièce'], ['univers-3d.html', 'js/univers-3d.js', 'trouve l’astre']]){
+    const H = lire(h), J = lire(js);
+    assert.match(H, /id="quiz-btn"/, h); assert.match(H, /id="quiz-q"/, h); assert.match(H, /id="quiz-r" aria-live="polite"/, h); assert.match(H, /id="quiz-score"/, h);
+    assert.ok(J.includes('Lancer le quiz : ' + texte), js); assert.match(J, /window\.QUIZ_3D = \{/, js); assert.match(J, /if\(quiz\) quizRepondre|if\(quiz && !quiz\.montre\)\{ quizRepondre/, js);
+    assert.ok(J.includes('😅 Presque : ça, c’est'), js + ' : l’erreur explique la confusion, sans se moquer (v15.42 : texte passé par T() dans l’univers)');
+    for(const m of J.match(/'(😅 Presque[^']*|✅ Exact[^']*)'/g) || []) assert.ok(page('fr').JUGE.juger(m.slice(1, -1)).ok, m); }
+  assert.match(lire('sw.js'), /batiment-3d\.html/); assert.match(lire('sw.js'), /univers-3d\.js/);
+});
+
 await test('v15.37 : 🇵🇹 Português, História, Ciências e Filosofia — mais 29 capítulos por disciplina, 30 por ano, em português, cada um com uma ficha', async () => {
   const w = page(), M = w.MATIERES, F = w.AMI_COURS, J = w.JUGE;
   const lots = [['pt-portugues', w.AMI_PAYS_PT_PORTUGUES_V1537, ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle']], ['pt-historia', w.AMI_PAYS_PT_HISTORIA_V1537, ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle']], ['pt-ciencias', w.AMI_PAYS_PT_CIENCIAS_V1537, ['6e', '5e', '4e', '3e', '2nde', '1re', 'Tle']], ['pt-filosofia', w.AMI_PAYS_PT_FILOSOFIA_V1537, ['2nde', '1re', 'Tle']]];
@@ -6841,7 +7110,7 @@ await test('v15.08 : nouvelle matière « Métiers du bâtiment : électricité,
   // la carte apparaît en 3e (comme le prototypiste) ; la 3D s’ouvre seulement par le bouton « 🌐 3D », après « Après le bac »
   const d = w.document; w.AMI_MODULES.actions['matieres'](); d.querySelector('.ma-classe [data-a="ma-classe"][data-v^="3e|"]').click();
   assert.ok(d.querySelector('[data-a="matiere"][data-v="batiment"]'), 'carte Métiers du bâtiment en 3e');
-  const jeu = lire('js/jeu.js'); assert.ok(!/"bat-[a-z-]+":"batiment-3d/.test(jeu), 'un seul bouton pour la 3D : pas de bouton 3D dans les chapitres du bâtiment');
+  const jeu = lire('js/jeu.js'); assert.ok(/"bat-[a-z-]+":"batiment-3d/.test(jeu), 'v15.38 : à la demande, les chapitres du bâtiment ont aussi leur bouton 🧊 (le bouton « 🌐 3D » reste)');
   // l’atelier 3D : même politique de sécurité que les autres pages 3D, aucune ressource externe, quatre maquettes
   const h = lire('batiment-3d.html'), js = lire('js/batiment-3d.js'), a = lire('atelier-aero-3d.html');
   const csp = s => s.match(/Content-Security-Policy" content="([^"]+)"/)[1]; assert.strictEqual(csp(h), csp(a));
@@ -7884,7 +8153,7 @@ await test('v14.38 : vraies cartes des planètes, vrai rover Opportunity de la N
 await test('v14.37 : quiz de l’atlas — la bonne réponse est rendue visible (les autres structures deviennent transparentes) et nommée', async () => {
   const A = lire('js/anatomie-3d.js');
   for(const f of ['function reveler(o)', 'function lever()', 'opac(m,0.1)', 'reveler(attendu); cadrer(attendu,4)', 'function choisirMode(m){ lever();', 'lever(); if(selection) eteindre(selection); attendu=']) assert.ok(A.includes(f), f);
-  assert.match(A, /La bonne réponse, \$\{nomFr\(attendu\.name\)\}, brille en vert/);
+  assert.ok(A.includes("${T('La bonne réponse,')} ${nomFr(attendu.name)}${T(', brille en vert : les autres structures deviennent transparentes pour la montrer.')}"), 'bonne réponse nommée (v15.48 : traduite)');
 
   // étiquettes sur l’organe sorti du corps, repères détaillés, coupes pleines
   for(const f of ['const REPERES_AT={', 'if(atelier){ poserLabelsAt(); return; }', "'Lobe frontal'", "'Lobe droit du foie'", 'o.inter=[0.80,0.70,0.66]', 'o.inter=[0.46,0.13,0.11]', "if(!gl_FrontFacing) outgoingLight = diffuseColor.rgb * 0.9;", 'float lob = ']) assert.ok(A.includes(f), f);
@@ -7914,7 +8183,7 @@ await test('v14.34 : écorché de l’hélicoptère, de l’avion à hydrogène 
   assert.match(J, /COUPABLE\[cle\] && COUPABLE\[cle\]\.has\(id\)/); assert.match(J, /bloc-coupe'\)\.style\.display = COUPABLE\[k\]/); assert.match(J, /function sieges\(M, id, xs, zs, y, dir/);
   assert.match(J, /sieges\(M, 'cellule'/); assert.match(J, /sieges\(M, 'fus_hy'/); assert.match(J, /poser\(M, 'esm', new THREE\.SphereGeometry/); assert.match(H, /structure, cabine et systèmes intérieurs/);
   const G = lire('js/galerie-nasa-3d.js'), GH = lire('galerie-nasa-3d.html');
-  assert.match(GH, /id="quiz"/); for(const f of ['function lancerQuiz(', 'function questionQuiz(', 'function suivante(', 'Quel est cet engin', 'Score : ']) assert.ok(G.includes(f), f);
+  assert.match(GH, /id="quiz"/); for(const f of ['function lancerQuiz(', 'function questionQuiz(', 'function suivante(', 'Quel est cet engin', 'Score :']) assert.ok(G.includes(f), f);
   assert.match(G, /classList\.toggle\('actif', !cache && b\.dataset\.m === k\)/, 'le quiz ne révèle pas la réponse dans la liste');
   assert.match(G, /if\(!cache\) try\{ history\.replaceState/, 'ni dans l’adresse'); assert.ok(!/nul|idiot|bête/i.test(G.match(/Bravo[^']*'[^']*'[^']*/)[0]));
 });
@@ -8006,7 +8275,7 @@ await test('v14.29 : aéronautique et spatial poussés plus loin — 5 modèles 
   for(const id of ['zoom-val', 'zoom-plus', 'zoom-moins', 'zoom-pct', 'bloc-examen', 'coupe-ex', 'quitter-ex']) assert.ok(html.includes('id="' + id + '"'), id);
   for(const f of ['function majZoom(', 'function zoomA(', 'function examiner(', 'function quitterExamen(', 'function majCoupeEx(', 'Examiner la pièce']) assert.ok(js.includes(f), f);
   assert.ok(js.includes('GTAOPass') && js.includes('function texPanneaux('));
-  const U = lire('univers-3d.html'), UJ = lire('js/univers-3d.js'); assert.ok(U.includes('id="zoom-val"') && UJ.includes('function majZoom(') && /majZoom\(\);[^\n]*rendu\.render/.test(UJ))   /* v14.36 : position du Soleil mise à jour entre les deux */;
+  const U = lire('univers-3d.html'), UJ = lire('js/univers-3d.js'); assert.ok(U.includes('id="zoom-val"') && UJ.includes('function majZoom(') && /majZoom\(\);[^\n]*(rendu\.render|ultra\.rendre)/.test(UJ))   /* v15.39 : le rendu passe par ✨ Ultra */   /* v14.36 : position du Soleil mise à jour entre les deux */;
   // chaque chapitre relié à sa 3D
   const jeu = lire('js/jeu.js'), V = JSON.parse(jeu.match(/const VUE_3D = (\{.*\});/)[1]), L = JSON.parse(jeu.match(/const ATLAS_LIEN = (\{.*\});/)[1]);
   assert.match(jeu, /ATELIER_3D = new Set\(\['prototypiste-aero', 'aerospatial'\]\)/);

@@ -5,6 +5,128 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.48 — 🌍 Atlas anatomique 3D traduit : tous les espaces 3D sont dans les 6 langues
+
+- L’atlas anatomique en anglais, espagnol, allemand, italien et portugais : noms des ~150 structures, fiches d’information, 25 organes (rôle, examens, maladies fréquentes), 183 chapitres de Médecine, Infirmier et ST2S avec leurs notes, 13 maladies (signes d’alerte, prise en charge), 3 gestes de soins, repères de perfusion, de pouls et d’auscultation, organes sortis du corps et leurs repères, corps vivant, quiz. 777 textes × 5 langues. Contenus pédagogiques, sans posologie ; les sigles propres à la France (PASS/LAS, IFSI, AFGSU, ST2S…) sont gardés et signalés, les numéros d’urgence aussi (« 15 ou 112 en France »).
+- Côté droit / gauche : en français l’accord reste (« Patella (rotule) droite ») ; dans les autres langues le côté s’écrit entre parenthèses, sans accord (« Bones of the hand (left) »).
+- Le chapitre ouvert par défaut reste Cardiologie une fois traduit ; une variable locale qui masquait la traduction dans les gestes de soins a été renommée.
+- Avec l’univers, le bâtiment, la galerie et l’atelier, tous les espaces 3D sont maintenant traduits.
+- Test v15.48 (tables complètes et identiques, clés techniques jamais traduites, chaque texte des données et du code couvert, chargement de bout en bout en espagnol, français inchangé) ; test navigateur test-langue-3d.py : vérifie aussi l’atlas en portugais.
+- Résultat : suite complète 827 ✔ / 0 ✘ ; test navigateur test-langue-3d.py 6/6.
+
+## Version 15.47 — 🌍 Atelier du prototypiste 3D traduit (aéronautique et spatial)
+
+- Les 12 modèles de l’atelier (avion de ligne, turboréacteur, Open Fan, lanceur, hélicoptère, avion à hydrogène, satellite, station spatiale, capsule, rover martien, lanceur réutilisable, matériaux) en anglais, espagnol, allemand, italien et portugais : nom des pièces, rôle, matériau, fabrication, geste du prototypiste, « le savais-tu », faits datés, présentations, noms des animations, textes et crédits des modèles réalistes (NASA, vinish.dev — titres des modèles gardés), fiche de la pièce et quiz « trouve la pièce ». 629 textes × 5 langues.
+- Même mécanisme que l’univers, le bâtiment et la galerie (js/trad-3d/atelier-xx.js, chargé seulement dans la langue choisie, gardé hors ligne une fois l’atelier ouvert). En français, le message du quiz reste mot pour mot le même.
+- Correction : sur un modèle réaliste (hélicoptère notamment), choisir une pièce faisait planter le rendu (« Cannot read properties of undefined (reading 'value') ») : la surbrillance ajoutait un émissif à un matériau sans éclairage. La pièce choisie est maintenant teintée en bleu à la place.
+- Reste à traduire : l’atlas anatomique.
+- Test v15.47 (tables complètes et identiques, chaque texte des données et du code couvert, chargement de bout en bout en allemand, clés techniques intactes, français inchangé, correction du rendu) ; test navigateur test-langue-3d.py : vérifie aussi l’atelier en italien.
+- Résultat : suite complète 826 ✔ / 0 ✘ ; test navigateur test-langue-3d.py 6/6.
+
+## Version 15.46 — 🌍 Galerie 3D traduite (espace et aéronautique)
+
+- Les 89 fiches de la galerie (stations, télescopes, rovers, sondes, satellites, plateformes, CubeSats, étages de fusées, hélicoptères, avions, drone, montgolfière) en anglais, espagnol, allemand, italien et portugais : nom, présentation, quatre faits, encart « métier », familles, crédits (NASA, vinish.dev, Space Radar — les titres des modèles restent ceux de leurs auteurs) et le quiz « reconnais l’engin ». 642 textes × 5 langues.
+- Même mécanisme que l’univers et le bâtiment (js/trad-3d/galerie-xx.js, chargé seulement dans la langue choisie, gardé hors ligne une fois la galerie ouverte).
+- Reste à traduire : l’atelier du prototypiste et l’atlas anatomique.
+- Test v15.46 (tables complètes et identiques, chaque texte des données couvert, chargement de bout en bout en italien, crédits, français inchangé) ; test navigateur test-langue-3d.py : vérifie aussi les fiches de la galerie (6/6).
+- Résultat : suite complète 824 ✔ / 1 ✘ — l’échec (v14.34 cherchait « Score : » écrit en dur dans le quiz, désormais traduit) a été corrigé puis relancé : v14.34 et v15.46 ✔ (825 tests au total).
+
+## Version 15.45 — 🔥 Chaudière murale d’après le matériel réel
+
+- À l’échelle d’une chaudière gaz murale à condensation du commerce (≈ 40 × 70 × 30 cm ; 1 m = 7 unités), sur un mur.
+- Carrosserie en tôle laquée (capot avant, flancs, dessus) ; dos en tôle ; chambre étanche (caisson sombre, transparent pour voir dedans).
+- Échangeur : spirale de tube inox (9 spires) dans une virole, fond arrière, piquages départ et retour ; brûleur : cylindre de grille perforée dans l’axe, couronne de petites flammes bleues, porte avec électrodes d’allumage.
+- Ventilateur prémix (volute, turbine, moteur) accolé au brûleur, alimenté par la vanne gaz (bloc noir à deux bobines) ; ventouse concentrique 60/100 : manchon, coude à 90° vers l’arrière, traversée du mur et rosace.
+- Vase d’expansion plat vertical contre le dos, avec sa valve de gonflage ; bloc hydraulique : circulateur à rotor noyé (volute en fonte, orifices et écrous, tête ailetée, façade avec voyant), vanne 3 voies motorisée, échangeur à plaques sanitaire, soupape de sécurité à bouton rouge ; siphon des condensats transparent et son évacuation ; boîtier de commande (écran, boutons, manomètre à aiguille).
+- Cinq raccords sous l’appareil (départ, eau chaude, gaz, eau froide, retour) avec robinets en laiton et poignées de couleur, puis tubes cuivre vers le mur.
+- L’eau du chauffage suit son vrai chemin : retour → circulateur → échangeur → vanne 3 voies → départ.
+- Mêmes pièces, mêmes textes, mêmes traductions qu’avant ; l’examen d’une pièce et le zoom fonctionnent pareil.
+- Test v15.45 ; test navigateur test-examen-batiment.py : 9/9.
+- Résultat : au premier passage complet, 824 tests passent et 0 échoue.
+
+## Version 15.44 — 🔧 Climatiseur split et circuit frigorifique d’après le matériel réel
+
+- Demande : « je veux quelque chose proche du réel, pas une fantaisie » (aspect des pièces, proportions). Pas de modèle 3D libre téléchargeable depuis ici (Sketchfab demande un compte) : les maquettes sont refaites d’après des appareils du commerce, toujours générées dans l’appli.
+- Climatiseur split à l’échelle (1 m = 3,2 unités) : unité intérieure ≈ 80 × 28 × 20 cm posée à 2,2 m sur le mur du fond ; unité extérieure ≈ 80 × 55 × 28 cm sur plots antivibratiles, à 15 cm de la façade ; mur de 25 cm et fourreau ; liaisons gaz et liquide sous isolant qui sortent à l’arrière de l’unité intérieure, traversent le mur et longent la façade jusqu’aux vannes de service ; évacuation PVC jusqu’au sol.
+- Pièces réalistes : batteries à ailettes d’aluminium serrées et tubes de cuivre en épingle avec coudes en U (échangeur intérieur replié en trois pans autour du tambour ; batterie extérieure en L au dos et sur le côté) ; tambour tangentiel à lames et disques ; filtres en nid d’abeille ; hélice à pales en faucille vrillées derrière une grille ronde ; façade en tôle percée ; cloison entre chambre de l’hélice et chambre du compresseur ; compresseur rotatif (virole noire, fonds bombés, capot de bornes, silentblocs, bouteille anti-coups de liquide reliée par l’aspiration) ; vanne 4 voies en laiton avec bobine pilote ; détendeur électronique à moteur pas à pas ; vannes de service en laiton ; tuyauteries de cuivre internes.
+- Le fluide circule dans le vrai sens selon le mode : en froid, compresseur → vanne 4 voies → batterie extérieure → détendeur → liaison liquide → échangeur intérieur → liaison gaz → bouteille ; en chauffage, le sens s’inverse entre la vanne 4 voies et les deux échangeurs (le refoulement et l’aspiration du compresseur gardent le leur). Couleurs par tronçon (gaz chaud, liquide tiède, mélange froid, gaz froid).
+- Circuit frigorifique (schéma de base) : compresseur rotatif réel, batteries aluminium-cuivre, détendeur thermostatique en laiton avec tête à membrane, capillaire et bulbe posé sur la sortie de l’évaporateur.
+- Vue éclatée réglée pour la nouvelle échelle (rien ne sort du cadre, la batterie extérieure ne rentre plus dans la façade).
+- Restent à refaire de la même façon : la chaudière murale, puis le tableau électrique.
+- Test v15.44 ; test navigateur test-examen-batiment.py étendu (mode chauffage, circuit frigorifique) : 9/9, aucune erreur.
+- Résultat : au premier passage complet, 823 tests passent et 0 échoue.
+
+## Version 15.43 — 🔧 Atelier du bâtiment : la pièce sort, zoom petit à petit
+
+- Demande : « quand je clique sur les pièces, j’aimerais que cela apparaisse, dans le même esprit que le corps humain » et « qu’on puisse agrandir petit à petit ».
+- Toucher une pièce (sur la maquette ou dans la liste) la fait sortir de sa place comme on la démonterait (dans le sens de sa vue éclatée : un disjoncteur glisse vers l’avant hors du rail), sans s’envoler — demande « quelque chose proche du réel, pas une fantaisie » ; tout le reste devient presque transparent ; la caméra vient vers elle en douceur. Bloc « 🔍 Examen » : coupe de la pièce de 0 à 100 % (vue de l’intérieur, côté caméra) et « ↩ Revenir à l’ensemble » (ou touche Échap). Toucher une autre pièce passe directement à elle. Le quiz et le changement de maquette remettent tout en place.
+- Zoom de 0 à 100 % à droite, comme l’atlas et l’atelier du prototypiste : boutons + / − (5 % par appui, appui long pour continuer), glissière, molette ou pavé tactile (environ 4 % par cran, en douceur), pincer à deux doigts sur téléphone. Croix de déplacement et recentrage dessous.
+- Textes du bloc d’examen et du zoom déjà traduits dans les 5 langues.
+- Test v15.43 et test navigateur outils/tests-navigateur/test-examen-batiment.py (9/9 : zoom qui avance, examen ouvert, coupe, retour, autre maquette, quiz qui quitte l’examen, aucune erreur).
+- Résultat : au premier passage complet, 822 tests passent et 0 échoue.
+
+## Version 15.42 — 🌍 Fiches 3D traduites : système solaire et atelier du bâtiment
+
+- Système solaire et univers : toutes les fiches traduites en anglais, espagnol, allemand, italien et portugais — Soleil, planètes, planètes naines, comète, lunes, étoiles voisines, galaxies, nébuleuses, textes de chaque échelle et « Voir l’intérieur » (couches de chaque astre). 386 textes de données + 33 textes composés par le code (« Lune de… », « 1 seconde = … », étiquettes de l’univers, retours du quiz).
+- Atelier du bâtiment : les 4 maquettes (tableau électrique, chaudière, climatiseur split, circuit frigorifique) — noms des pièces, rôles, conseils, présentations, faits, étiquettes peintes sur les maquettes (INTÉRIEUR / EXTÉRIEUR, J/N…), zones HP/BP et retours du quiz : 185 textes. Les repères techniques (C16, 40 A 30 mA, R32…) restent tels quels.
+- Fonctionnement : js/langue-3d.js charge, seulement dans la langue choisie, js/trad-3d/<espace>-<langue>.js (balise data-trad), avant les données ; TRADUIRE_3D() traduit les données sur place (clés techniques exclues, nom français gardé dans nomFr) et T() traduit les textes composés. En français, aucun fichier en plus n’est téléchargé. Les fichiers de traduction ne sont gardés hors ligne qu’une fois l’espace ouvert.
+- Les nombres suivent la langue en anglais (0.39 AU, 12,742 km) ; unité astronomique en AE en allemand.
+- Français corrigé au passage : « Il protège le circuit de les prises / de le lave-linge » devient « des prises », « du lave-linge ».
+- Flèches de déplacement (DÉPLACER, aides des boutons) traduites dans les 5 espaces.
+- Reste à traduire : galerie spatiale, atelier du prototypiste, atlas anatomique.
+- Test v15.42 (tables complètes et identiques dans les 5 langues, chaque texte des données couvert, chargement de bout en bout en allemand, français inchangé) ; test v15.38 adapté (le retour « 😅 Presque » passe par T()). Test navigateur test-langue-3d.py : vérifie aussi les fiches de l’univers et que chaque texte des 4 maquettes du bâtiment a sa traduction (6/6).
+- Résultat : au premier passage complet, 821 tests passent et 0 échoue.
+
+## Version 15.41 — 💶 Budget mensuel de l’IA
+
+- Nouveau fichier serveur-php/ia-budget-lib.php, branché dans ami_claude() : chaque réponse de Claude donne ses jetons exacts (bloc « usage ») ; le serveur les note par mois, modèle et fonction, avec le coût estimé selon les tarifs publics d’Anthropic (Opus 5.5 : 4 $ / 20 $ le million de jetons, Sonnet 5.5 : 2 $ / 10 $, Haiku 5.5 : 0,10 $ / 0,50 $, ×5 au-delà de 100 000 jetons lus ; recherche web 10 $ les 1 000).
+- Plafond mensuel (20 $ par défaut, réglable dans le coin admin ou par ia_plafond_mensuel_usd) : à 80 %, Opus passe sur Sonnet ; à 90 %, tout passe sur Haiku ; à 100 %, plus aucun appel jusqu’au 1er du mois suivant (vérifié avant l’envoi ; les plumes sont rendues par les points d’entrée, l’appli affiche « pas disponible pour l’instant »).
+- E-mail facultatif à 80 % puis à 100 % (ia_alerte_email).
+- Coin admin : nouvelle section « 💶 Budget IA du mois » (dépense, état, tableau par fonction et modèle, coût par appel, mois précédents) et réglage du plafond. etat.php (public) dit seulement si l’IA est en pause, sans montant.
+- « Réexplique-moi » (explique.php, rien de personnel envoyé) : une notion déjà réexpliquée dans la même langue est resservie pendant 30 jours, sans appel ni plumes. Aucune autre fonction ne resservira de réponse : elles contiennent le travail ou le texte de l’enfant.
+- Mise en cache des consignes (prompt caching) étudiée et écartée : toutes les consignes font moins de 1 024 jetons, sous le minimum de l’API ; elle n’apporterait rien.
+- ia-budget-lib.php est interdit d’accès direct (.htaccess). Tables ami_ia_conso et ami_ia_cache ajoutées à schema.sql (et créées toutes seules au premier appel).
+- Nouveau test tests/budget-ia.test.js sur le vrai serveur PHP et une base SQLite (11 vérifications : comptage, paliers 80 / 90 %, pause sans appel au plafond, etat.php sans montant, réponse resservie, admin) ; ajouté à npm test. Nouveau test v15.41 dans jeu.test.js.
+- Résultat : au premier passage complet, 820 tests passent et 0 échoue ; tests/budget-ia.test.js : 11 sur 11 ; tests/accord-ia.test.js : 35 sur 35.
+
+## Version 15.40 — 🌍 Les espaces 3D dans la langue de l’appli
+
+- Nouveau fichier js/langue-3d.js, chargé par les cinq espaces 3D (atelier du bâtiment, atelier du prototypiste, système solaire, galerie spatiale, atlas anatomique). Il reprend la langue d’interface du profil d’Ami des mots (ou ?lang=xx) et traduit en anglais, espagnol, allemand, italien et portugais : titres de page, en-têtes, boutons, cases à cocher, menus, messages de chargement, consignes, avertissements, crédits et boutons du quiz (170 textes × 5 langues).
+- Les textes qui changent en cours de route (« ⏹️ Arrêter le quiz », « ▶ Faire battre », échelles de l’univers…) sont traduits dès qu’ils apparaissent.
+- Pas encore traduit : les fiches détaillées (descriptions des pièces, des organes, des astres, des engins), les noms des pièces et les retours détaillés du quiz. Ils restent en français ; ce sera la prochaine étape, page par page.
+- En français, rien ne change.
+- Nouveau test v15.40 et test navigateur outils/tests-navigateur/test-langue-3d.py (6/6 : une page par langue, plus le français).
+- Résultat : au premier passage complet, 819 tests passent et 0 échoue.
+
+## Version 15.39 — ✨ Ultra dans la 3D : halo lumineux, contours lissés, caméra cinéma
+
+- Nouveau module partagé `js/ultra-3d.js`, branché sur l’**atelier du bâtiment**, le **système solaire et l’univers** et la **galerie 3D espace et aéronautique** (l’atlas du corps humain et l’atelier du prototypiste avaient déjà leur mode Ultra).
+  - **Système solaire et galerie** : halo lumineux (bloom) seulement sur ce qui brille vraiment (le Soleil, les réacteurs…), anticrénelage SMAA, image intermédiaire en haute dynamique, puis tone mapping ACES et sRGB appliqués une seule fois à la sortie.
+  - **Atelier du bâtiment** : les maquettes ont beaucoup de carrosseries transparentes, que le post-traitement rendait laiteuses (essai comparé en capture). Ultra y garde donc le rendu direct et monte la finesse : définition d’écran complète (jusqu’à 3) et ombres en 4096 × 4096.
+  - **Arrivée de caméra cinéma** à l’ouverture d’un modèle (bâtiment, galerie) : la caméra arrive de plus loin en tournant et se pose en douceur. Toucher la vue l’arrête. Rien ne bouge si l’appareil demande de réduire les animations.
+  - **Qualité adaptative** : l’atelier du bâtiment la reçoit (elle existait déjà ailleurs). Si l’appareil n’arrive plus à suivre, la définition baisse puis Ultra s’éteint tout seul.
+  - Case **« ✨ Ultra »** dans l’affichage : allumée par défaut sur ordinateur, éteinte sur téléphone, choix gardé. « ?ultra=1 » ou « ?ultra=0 » dans l’adresse force le choix (captures).
+- Vérifié dans Chrome sans carte graphique : sur les trois pages, avec et sans Ultra, la case suit l’adresse et il n’y a aucune erreur de page ; les quiz de la v15.38 repassent (3 sur 3). Nouveau script `outils/tests-navigateur/test-ultra-3d.py` (captures avant/après). Le rendu final se juge sur un vrai écran avec carte graphique.
+- Avec Ultra, le Soleil apparaît blanc et éclatant avec un halo orangé, plus proche de sa vraie couleur, au lieu du disque jaune ; la case permet de comparer.
+- Nouveau test v15.39. Un premier passage complet a trouvé 1 échec : le vieux test v14.29 cherchait « rendu.render » juste après la mise à jour du zoom du système solaire ; le rendu passe maintenant par « ultra.rendre() », le test l’accepte (l’ordre zoom puis rendu reste vérifié).
+- Résultat : au second passage complet, 818 tests passent et 0 échoue.
+
+---
+
+## Version 15.38 — 🎯 Quiz dans la 3D et boutons 🧊 pour les métiers du bâtiment
+
+- 🎯 **Quiz « trouve la pièce »** dans l’**atelier du bâtiment** (tableau électrique, chaudière, climatiseur, circuit frigorifique) et l’**atelier du prototypiste** (avion, fusées, drones…), et **« trouve l’astre »** dans le **système solaire** (le Soleil, les planètes et les planètes naines).
+  - Une pièce (ou un astre) est demandée ; on la touche sur le modèle. Pendant le quiz, les noms et la liste des pièces sont masqués, et le survol affiche « ❓ ».
+  - Bonne réponse : « ✅ Exact », la pièce brille en vert (ou la caméra vole jusqu’à l’astre). Erreur : « 😅 Presque : ça, c’est… », avec le rôle de la pièce touchée (la confusion est expliquée, jamais la personne), puis la bonne pièce est montrée.
+  - Score affiché ; toutes les pièces passent une fois avant de revenir ; changer de maquette relance le quiz.
+  - L’atlas du corps humain et la galerie NASA avaient déjà leur quiz : ils ne changent pas.
+- 🧊 **Boutons « Voir en 3D » sur les 30 chapitres du bâtiment**, à ta demande : électricité, éclairage, IRVE, photovoltaïque… → tableau électrique ; chauffage, gaz, eau chaude, émetteurs, ventilation… → chaudière ; climatisation, pompe à chaleur, géothermie → climatiseur ; froid → circuit frigorifique. Le bouton « 🌐 3D » du choix de la classe reste. Le test v15.08, qui interdisait ces boutons, suit la nouvelle décision.
+- Nouveau test v15.38 ; nouveau test en vrai navigateur `outils/tests-navigateur/test-quiz-3d.py` (Chrome sans carte graphique) : sur les trois pages, une bonne réponse puis une erreur donnent bien « ✅ », « 😅 » et « Score : 1 / 2 », sans aucune erreur de page (3 sur 3).
+- Un premier passage complet a trouvé 1 échec : le vieux test v14.58 vérifie la fin exacte du chargement d’un modèle de l’atelier, que la relance du quiz modifiait. La relance est déplacée au début du chargement ; v14.58 repasse.
+- Résultat : au second passage complet, 817 tests passent et 0 échoue.
+
+---
+
 ## Version 15.37 — Programme portugais complet : Português, História, Ciências et Filosofia à 30 capítulos par classe
 
 - 🇵🇹 Quatre matières du programme portugais gagnent chacune **29 capítulos**, rédigés en portugais européen : Português (grammaire, écriture, littérature des cantigas à Saramago), História (de la Préhistoire au monde actuel), Ciências (biologie, géologie, physique et chimie) et Filosofia (lycée seulement).
