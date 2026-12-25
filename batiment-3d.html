@@ -27,8 +27,19 @@ input[type=range]{width:100%}
 .etiq{color:#fff;font-size:11.5px;padding:2px 6px;border-radius:6px;background:rgba(8,12,22,.65);white-space:nowrap;pointer-events:auto;cursor:pointer;user-select:none}
 #chargement{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fond);z-index:10}
 @media (max-width:700px){#panneau{width:auto;right:12px;max-height:36vh;top:auto;bottom:12px}#info{bottom:auto;top:12px;max-height:32vh}#panneau.replie>*:not(.toujours){display:none}.etiq{font-size:10px}}
+#zoom{position:fixed;right:16px;top:16px;z-index:4;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid var(--bord);border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
+#zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
+#zoom button{width:34px;height:34px;border-radius:10px;border:1px solid var(--bord);background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0;touch-action:none}
+#zoom button:active{background:var(--accent);color:#2a1a00}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--accent);cursor:pointer;touch-action:none}
+#zoom-pct{font-variant-numeric:tabular-nums;min-width:38px;text-align:center;font-weight:600}
+@media (max-width:700px){#zoom{top:auto;bottom:calc(36vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
+#bloc-examen{border:1px solid var(--accent);border-radius:10px;padding:8px;margin:8px 0;background:rgba(255,181,71,.08)}
+#bloc-examen input{width:100%}
 #plier{display:none}@media (max-width:700px){#plier{display:inline-block}}
 </style>
+<script src="js/langue-3d.js" data-trad="batiment"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module" src="js/batiment-3d.js"></script>
 </head><body><main id="page-3d">
@@ -50,14 +61,23 @@ input[type=range]{width:100%}
   <h2>Affichage</h2>
   <label class="opt"><input type="checkbox" id="noms"> Noms des pièces (sinon : survole une pièce)</label>
   <label class="opt"><input type="checkbox" id="anim" checked> Animation (fluides, ventilateurs)</label>
+  <label class="opt"><input type="checkbox" id="ultra"> ✨ Ultra : définition maximale, ombres fines, caméra cinéma</label>
   <label class="opt" id="bloc-mode"><input type="checkbox" id="chaud"> Mode chauffage (cycle inversé)</label>
   <p class="note">Rouge : chaud ou haute pression. Bleu : froid ou basse pression.</p>
+  <h2>Quiz</h2>
+  <button class="btn" id="quiz-btn">🎯 Lancer le quiz : trouve la pièce</button>
+  <p class="note" id="quiz-q"></p><p class="note" id="quiz-r" aria-live="polite"></p><p class="note" id="quiz-score"></p>
+  <div id="bloc-examen" style="display:none"><b>🔍 Examen : <span id="ex-nom"></span></b>
+    <p class="note" style="margin:4px 0">La pièce sort de l’ensemble ; le reste devient transparent. Tourne autour, zoome, et coupe-la pour voir l’intérieur.</p>
+    <h2 style="margin-top:6px">Coupe <span id="coupe-ex-txt">0 %</span></h2><input type="range" id="coupe-ex" min="0" max="100" value="0" aria-label="Coupe de la pièce de 0 à 100 %">
+    <button class="btn" id="quitter-ex" style="width:100%;margin-top:6px">↩ Revenir à l’ensemble</button></div>
   <h2>Pièces</h2>
   <div class="pieces" id="pieces"></div>
   <h2>Comprendre</h2>
   <div id="faits" class="note"></div>
   <p class="note">Maquettes génériques construites pour apprendre : ce ne sont pas des plans d’installation. Toute intervention réelle demande une formation et, en électricité, une habilitation.</p>
 </div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <div id="survol"></div>
 <div id="info" tabindex="0" role="region" aria-label="Fiche"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
 <script src="js/config-site.js"></script><script src="js/compter-3d.js" data-page="batiment"></script></main></body></html>

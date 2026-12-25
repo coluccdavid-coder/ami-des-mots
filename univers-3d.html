@@ -41,6 +41,7 @@ input[type=range]{width:100%}
 @media (min-width:701px){#info{right:76px}}
 @media (max-width:700px){#zoom{top:auto;bottom:calc(34vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
+<script src="js/langue-3d.js" data-trad="univers"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/univers-3d-donnees.js"></script>
 <script type="module" src="js/univers-3d.js"></script>
@@ -63,6 +64,9 @@ input[type=range]{width:100%}
   <div id="bloc-solaire">
     <h2>Astres</h2>
     <div class="astres" id="astres"></div>
+    <h2>Quiz</h2>
+    <button class="btn" id="quiz-btn">🎯 Lancer le quiz : trouve l’astre</button>
+    <p class="note" id="quiz-q"></p><p class="note" id="quiz-r" aria-live="polite"></p><p class="note" id="quiz-score"></p>
     <h2>Temps</h2>
     <label class="opt"><input type="checkbox" id="pause"> Pause</label>
     <input type="range" id="vitesse" min="0" max="100" value="45" aria-label="Vitesse du temps">
@@ -70,6 +74,7 @@ input[type=range]{width:100%}
     <h2>Affichage</h2>
     <label class="opt"><input type="checkbox" id="orbites" checked> Orbites</label>
     <label class="opt"><input type="checkbox" id="noms" checked> Noms</label>
+    <label class="opt"><input type="checkbox" id="ultra"> ✨ Ultra : halo du Soleil, contours lissés</label>
     <label class="opt"><input type="checkbox" id="lunes" checked> Lunes principales</label>
     <label class="opt"><input type="checkbox" id="ceinture" checked> Ceinture d’astéroïdes et de Kuiper</label>
     <label class="opt"><input type="checkbox" id="reel"> Distances à l’échelle réelle</label>

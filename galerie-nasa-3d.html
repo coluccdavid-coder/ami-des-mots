@@ -33,6 +33,7 @@ label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;f
 @media (max-width:700px){#panneau{width:auto;right:12px;max-height:38vh;top:auto;bottom:12px}#info{right:12px;bottom:auto;top:12px;max-height:22vh;width:auto;left:12px}#info b.nom{cursor:pointer;padding-right:22px;position:relative}#info b.nom::after{content:'▾';position:absolute;right:0;top:0;opacity:.7}#info.plie>*:not(b.nom){display:none}#info.plie b.nom::after{content:'▴'}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}
   #zoom{top:auto;bottom:calc(38vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
+<script src="js/langue-3d.js" data-trad="galerie"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/galerie-nasa-3d-donnees.js"></script>
 <script type="module" src="js/galerie-nasa-3d.js"></script>
@@ -48,6 +49,7 @@ label.opt{display:flex;align-items:center;gap:8px;padding:2px 0;cursor:pointer;f
   <h2>Affichage</h2>
   <label class="opt"><input type="checkbox" id="espace"> 🌌 Fond étoilé (sinon studio sombre)</label>
   <label class="opt"><input type="checkbox" id="tourne" checked> 🔄 Rotation automatique</label>
+  <label class="opt"><input type="checkbox" id="ultra"> ✨ Ultra : halo lumineux, contours lissés, caméra cinéma</label>
 </div>
 <div id="info" tabindex="0" role="region" aria-label="Fiche"></div>
 <div id="attente">Chargement du modèle…</div>

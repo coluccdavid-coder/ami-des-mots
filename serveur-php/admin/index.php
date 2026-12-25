@@ -48,11 +48,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (preg_match(AMI_FORMAT_CODE, $co)) { $db->prepare("UPDATE ami_abonnements SET statut = 'retire', maj = ? WHERE code = ? AND client LIKE 'offert:%'")->execute([ami_maintenant(), $co]); $msgOffert = '🗑️ Accès offert retiré à ' . $co . '.'; } }
   if ($a === 'geste') { $cg = strtoupper(trim((string) ($_POST['code'] ?? ''))); $ng = max(1, min(5000, (int) ($_POST['plumes'] ?? 0)));
     $msgPlumes = preg_match(AMI_FORMAT_CODE, $cg) && ami_credits_ajouter($db, $cg, $ng, 'geste:' . bin2hex(random_bytes(8)), 'geste ' . mb_substr((string) ($_POST['raison'] ?? ''), 0, 40)) ? '✅ ' . $ng . ' plumes ajoutées à ' . $cg . '.' : '⚠️ Code invalide.'; }
+  // v15.41 : 💶 plafond mensuel de l'IA.
+  if ($a === 'ia_budget') { $msgBudget = ami_ia_regler_plafond($db, str_replace(',', '.', (string) ($_POST['plafond'] ?? ''))) ? '✅ Plafond enregistré.' : '⚠️ Montant invalide.'; }
   if ($a === 'cadeaux') { $nouveauxCadeaux = ami_cadeaux_actifs() ? creer_cadeaux($db, $_POST) : []; }
   $s = $db->prepare("SELECT * FROM ami_veille WHERE id = ? AND statut = 'a_valider'"); $s->execute([$id]); $v = $s->fetch();
   if ($v && $a === 'rejeter') $db->prepare("UPDATE ami_veille SET statut = 'rejete', decide = ? WHERE id = ?")->execute([ami_maintenant(), $id]);
   if ($v && $a === 'publier') { publier($db, json_decode($v['proposition'], true)); $db->prepare("UPDATE ami_veille SET statut = 'publie', decide = ? WHERE id = ?")->execute([ami_maintenant(), $id]); }
-  if (!in_array($a, ['cadeaux', 'geste', 'offrir', 'retirer'], true)) { header('Location: ./'); exit; }
+  if (!in_array($a, ['cadeaux', 'geste', 'offrir', 'retirer', 'ia_budget'], true)) { header('Location: ./'); exit; }
 }
 // ── L'offre : seules les valeurs du catalogue (catalogue.json, fabriqué depuis le jeu) sont acceptées. ──
 function catalogue(): array { $c = json_decode((string) @file_get_contents(__DIR__ . '/catalogue.json'), true); return is_array($c) ? $c : ['themes' => [], 'jeux' => [], 'coins' => []]; }
@@ -346,10 +348,33 @@ function section_atelier(PDO $db, string $j, callable $e, string $msg): string {
     $h .= '</table>'; }
   return $h . '</section>';
 }
+// v15.41 : 💶 budget IA — dépense estimée du mois, par fonction et par modèle, et réglage du plafond.
+function section_budget_ia(PDO $db, string $j, callable $e, string $msg): string {
+  $pl = ami_ia_plafond(); $dep = ami_ia_depense_mois(true); $part = $pl > 0 ? $dep / $pl : 1;
+  $etat = $part >= 1 ? '⏸️ En pause jusqu’au 1er du mois prochain (plafond atteint)' : ($part >= 0.9 ? '🟠 Économie forte : tout passe sur Haiku' : ($part >= 0.8 ? '🟡 Économie : Opus passe sur Sonnet' : '🟢 Normal'));
+  $usd = fn($v) => number_format((float) $v, 2, ',', ' ') . ' $';
+  $h = '<section id="budget-ia"><h2>💶 Budget IA du mois</h2>' . ($msg !== '' ? '<p><strong>' . $e($msg) . '</strong></p>' : '')
+    . '<p><strong>' . $usd($dep) . '</strong> dépensés sur un plafond de <strong>' . $usd($pl) . '</strong> (' . (int) round(min(9.99, $part) * 100) . ' %) — ' . $e($etat) . '</p>'
+    . '<p class="petit">Estimation calculée à partir des jetons renvoyés par Claude et des tarifs publics. La facture qui fait foi est celle de la console Anthropic : réglez-y aussi une limite de dépense, c’est le garde-fou ultime. '
+    . 'À 80 % du plafond, Opus passe sur Sonnet ; à 90 %, tout passe sur Haiku ; à 100 %, l’IA se met en pause jusqu’au mois suivant (les plumes sont rendues).</p>'
+    . '<form method="post"><input type="hidden" name="jeton" value="' . $j . '"><input type="hidden" name="action" value="ia_budget">'
+    . '<label>Plafond mensuel (dollars) <input name="plafond" inputmode="decimal" size="8" value="' . $e(rtrim(rtrim(number_format($pl, 2, '.', ''), '0'), '.')) . '"></label> <button>Enregistrer</button></form>';
+  try {
+    $l = $db->prepare('SELECT fonction, modele, appels, entree, sortie, recherches, cout_micro FROM ami_ia_conso WHERE mois = ? ORDER BY cout_micro DESC'); $l->execute([ami_ia_mois()]); $l = $l->fetchAll();
+    $hist = $db->query('SELECT mois, SUM(appels) AS appels, SUM(cout_micro) AS cout FROM ami_ia_conso GROUP BY mois ORDER BY mois DESC LIMIT 6')->fetchAll();
+  } catch (Throwable $x) { return $h . '<p>Aucune consommation enregistrée pour l’instant.</p></section>'; }
+  if ($l) { $h .= '<table><tr><th>Fonction</th><th>Modèle</th><th>Appels</th><th>Jetons lus</th><th>Jetons écrits</th><th>Coût estimé</th><th>Par appel</th></tr>';
+    foreach ($l as $r) $h .= '<tr><td>' . $e($r['fonction']) . '</td><td>' . $e(str_replace('claude-', '', (string) $r['modele'])) . '</td><td>' . (int) $r['appels'] . '</td><td>' . number_format((int) $r['entree'], 0, ',', ' ') . '</td><td>' . number_format((int) $r['sortie'], 0, ',', ' ')
+      . '</td><td>' . $usd($r['cout_micro'] / 1e6) . '</td><td>' . number_format($r['cout_micro'] / 1e6 / max(1, (int) $r['appels']), 4, ',', ' ') . ' $</td></tr>';
+    $h .= '</table>'; }
+  else $h .= '<p>Aucun appel à l’IA ce mois-ci.</p>';
+  if (count($hist) > 1) { $h .= '<p class="petit">Mois précédents : ' . implode(' · ', array_map(fn($m) => $e($m['mois']) . ' : ' . $usd($m['cout'] / 1e6) . ' (' . (int) $m['appels'] . ' appels)', array_slice($hist, 1))) . '</p>'; }
+  return $h . '</section>';
+}
 // publier() : voir veille-publier.php (partagé avec la publication automatique de la veille).
 $j = $e($_SESSION['jeton']);
 $l = $db->query("SELECT * FROM ami_veille WHERE statut = 'a_valider' ORDER BY id")->fetchAll();
-$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_frequentation($db, $e) . section_sections($db, $e) . section_parents($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []);
+$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_budget_ia($db, $j, $e, $msgBudget ?? '') . section_frequentation($db, $e) . section_sections($db, $e) . section_parents($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []);
 // v13.69 : la veille (titre, explication et propositions à valider) reste groupée dans un même bloc, suivie de l’atelier IA.
 $veille = '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
 $atelier = section_atelier($db, $j, $e, $msgAtelier ?? '');

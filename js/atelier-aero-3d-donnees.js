@@ -251,3 +251,5 @@ window.ATELIER3D = {
     }
   }
 };
+// v15.47 : fiches dans la langue de l’appli (js/langue-3d.js + js/trad-3d/atelier-xx.js) ; rien ne change en français.
+if(window.TRADUIRE_3D) window.TRADUIRE_3D(window.ATELIER3D, ['mat', 'icone']);

@@ -4,9 +4,9 @@
 window.GALERIE_NASA = {
   credit: 'Modèles 3D : NASA, dépôt public « NASA 3D Resources » (github.com/nasa/NASA-3D-Resources), compressés pour Ami des mots. La NASA ne soutient ni ne parraine cette application.',
   // v14.47 : hélicoptères et avions de vinish.dev (licence CC BY 4.0) — crédit propre à chaque modèle, sans mention de la NASA
-  creditVinish: t => 'Modèle 3D : « ' + t + ' » par vinish.dev (vinish.dev/free-3d-models), licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), compressé pour Ami des mots.',
+  creditVinish: t => (window.T3D || (x => x))('Modèle 3D : « %s » par vinish.dev (vinish.dev/free-3d-models), licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), compressé pour Ami des mots.').replace('%s', t),   // v15.42+ : dans la langue de l’appli
   // v14.48 : modèles de Space Radar (spaceradar.ai), offerts sous licence MIT ou CC BY 4.0 au choix ; Ami des mots retient CC BY 4.0. Ce sont des reconstitutions illustratives à partir de dimensions publiées.
-  creditSpaceRadar: t => 'Modèle 3D : « ' + t + ' » par Space Radar (spaceradar.ai), reconstitution à partir de dimensions publiées, licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), présenté tel quel dans Ami des mots.',
+  creditSpaceRadar: t => (window.T3D || (x => x))('Modèle 3D : « %s » par Space Radar (spaceradar.ai), reconstitution à partir de dimensions publiées, licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), présenté tel quel dans Ami des mots.').replace('%s', t),
   familles: [['station', '🛰️ Stations et télescopes'], ['mars', '🔴 Mars'], ['fusee', '🚀 Fusées et vaisseaux'], ['sonde', '🪐 Sondes lointaines'], ['humain', '🧑‍🚀 Astronaute'], ['satellite', '📡 Satellites autour de la Terre'], ['plateforme', '🧱 Plateformes de satellites et CubeSats'], ['etage', '🔥 Étages supérieurs de fusées'], ['helico', '🚁 Hélicoptères'], ['avion', '✈️ Avions, drone et ballon']],
   modeles: {
     iss: { nom:'Station spatiale internationale (ISS)', famille:'station', fichier:'iss', annee:'1998',
@@ -369,3 +369,5 @@ window.GALERIE_NASA = {
       metier:'Les pilotes de montgolfière étudient la météo avec soin : le vent décide de tout le trajet.' }
   }
 };
+// v15.46 : fiches dans la langue de l’appli (js/langue-3d.js + js/trad-3d/galerie-xx.js) ; rien ne change en français.
+if(window.TRADUIRE_3D) window.TRADUIRE_3D(window.GALERIE_NASA, ['famille', 'fichier', 'annee', 'source', 'titre']);

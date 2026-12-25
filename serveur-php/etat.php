@@ -23,6 +23,8 @@ $r = [
 ];
 try {
   $db = ami_db(); $r['base'] = true;
+  ami_ia_table($db); ami_ia_cache_table($db);   // v15.41 : créées toutes seules si besoin
+  $r['ia_en_pause'] = ami_ia_part() >= 1;   // v15.41 : vrai seulement si le budget du mois est épuisé (les montants restent dans l’admin)
   $attendues = [];
   if (is_file(__DIR__ . '/schema.sql') && preg_match_all('/CREATE TABLE IF NOT EXISTS (\w+)/', (string) file_get_contents(__DIR__ . '/schema.sql'), $m)) $attendues = array_values(array_unique($m[1]));
   $presentes = array_map('strval', $db->query('SHOW TABLES')->fetchAll(PDO::FETCH_COLUMN));

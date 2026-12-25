@@ -52,6 +52,10 @@ return [
 
   // Claude (vannes proposées par l'IA, veille des programmes). Vide : fonctions désactivées.
   'anthropic_cle' => '',
+  // v15.41 : 💶 budget IA. Plafond mensuel en dollars (réglable aussi dans le coin admin, qui a le dernier mot) et adresse
+  // qui reçoit un e-mail à 80 % puis à 100 %. Sans réglage : 20 $. Mettez AUSSI une limite dans la console Anthropic.
+  'ia_plafond_mensuel_usd' => 20,
+  'ia_alerte_email' => '',
   'anthropic_modele' => 'claude-haiku-5-5',          // vannes : rapide, peu cher
   'anthropic_modele_veille' => 'claude-sonnet-5-5',  // lecture des programmes et annales
   // v6.35 : aide aux devoirs (devoirs.php). Lit aussi les photos et les PDF de devoirs. Un modèle plus solide guide mieux.

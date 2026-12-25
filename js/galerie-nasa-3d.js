@@ -9,6 +9,8 @@ import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   //
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {preparerRotors} from './rotors-3d.js';   // v15.03
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {ultraVoulu, retenirUltra, rendreUltra, arriveeCinema} from './ultra-3d.js';   // v15.39 : ✨ Ultra (halo, SMAA, caméra cinéma)
+const T = s => (window.T3D ? window.T3D(s) : s);   // v15.46 : textes composés dans la langue de l’appli
 const G = window.GALERIE_NASA, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches, TAILLE = 10;
 
@@ -19,6 +21,7 @@ rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.0
 const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
 const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 500);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.6; ctl.minDistance = TAILLE * 0.25; ctl.maxDistance = TAILLE * 6;
+const ultra = rendreUltra(rendu, scene, cam, { force:0.3, rayon:0.45, seuil:1.6 }); let cine = null; const ultraDepart = ultraVoulu(mobile);   // v15.39 : ✨ Ultra et arrivée cinéma
 const hemi = new THREE.HemisphereLight(0xffffff, 0xa9c4c8, 0.8); scene.add(hemi);
 const soleil = new THREE.DirectionalLight(0xffffff, 2.3); soleil.position.set(12, 20, 14); soleil.castShadow = !mobile; soleil.shadow.mapSize.set(mobile ? 1024 : 4096, mobile ? 1024 : 4096);
 Object.assign(soleil.shadow.camera, { left:-12, right:12, top:12, bottom:-12, near:1, far:60 }); soleil.shadow.bias = -0.0006; soleil.shadow.normalBias = 0.03; scene.add(soleil);
@@ -50,7 +53,7 @@ function charger(k, cache = false){ const d = G.modeles[k]; if(!d) return; const
     objet = gltf.scene.clone(true); finitionModele3D(objet, rendu, { intensiteEnvironnement:1.2 }); objet.traverse(o => { if(o.isMesh && o.material) o.material.side = THREE.DoubleSide; });
     const b = new THREE.Box3().setFromObject(objet), s = b.getSize(new THREE.Vector3()), m = Math.max(s.x, s.y, s.z) || 1; objet.scale.multiplyScalar(TAILLE / m);
     objet.updateMatrixWorld(true); poserObjet(); scene.add(objet); helices(objet);
-    const b2 = new THREE.Box3().setFromObject(objet), c2 = b2.getCenter(new THREE.Vector3()); ctl.target.copy(c2); cam.position.copy(c2).add(new THREE.Vector3(1, 0.45, 1).normalize().multiplyScalar(TAILLE * 2.4)); ctl.update();
+    const b2 = new THREE.Box3().setFromObject(objet), c2 = b2.getCenter(new THREE.Vector3()); ctl.target.copy(c2); cam.position.copy(c2).add(new THREE.Vector3(1, 0.45, 1).normalize().multiplyScalar(TAILLE * 2.4)); ctl.update(); cine = arriveeCinema(cam, ctl, c2.clone(), cam.position.clone(), 1700);   // v15.39
     window.__pret = true; };
   if(cacheGLB[k]) return fini(cacheGLB[k]);
   chargeur.load(({ vinish:'assets/vinish/', spaceradar:'assets/spaceradar/' }[d.source] || 'assets/nasa/') + d.fichier + '.glb',   // v14.48 : dossier selon la source
@@ -73,10 +76,10 @@ const melange = t => { for(let i = t.length - 1; i > 0; i--){ const j = Math.flo
 function lancerQuiz(){ quiz.actif = true; quiz.score = 0; quiz.total = 0; suivante(); }
 function suivante(){ const ks = Object.keys(G.modeles).filter(k => k !== quiz.avant); const k = ks[Math.floor(Math.random() * ks.length)]; quiz.avant = k; quiz.rep = false; quiz.actif = true; charger(k, true); }
 function questionQuiz(){ const d = G.modeles[cle], autres = melange(Object.keys(G.modeles).filter(k => k !== cle)), meme = autres.filter(k => G.modeles[k].famille === d.famille), choix = melange([cle, ...[...meme, ...autres.filter(k => !meme.includes(k))].slice(0, 3)]);
-  $('info').innerHTML = '<b class="nom">🎯 Quel est cet engin ?</b><span class="type">Score : ' + quiz.score + ' / ' + quiz.total + '</span><p class="note">Tourne autour du modèle et observe ses détails avant de choisir.</p><div class="liste" id="choix">' + choix.map(k => '<button class="btn" data-k="' + k + '">' + G.modeles[k].nom + '</button>').join('') + '</div>';
+  $('info').innerHTML = '<b class="nom">' + T('🎯 Quel est cet engin ?') + '</b><span class="type">' + T('Score :') + ' ' + quiz.score + ' / ' + quiz.total + '</span><p class="note">' + T('Tourne autour du modèle et observe ses détails avant de choisir.') + '</p><div class="liste" id="choix">' + choix.map(k => '<button class="btn" data-k="' + k + '">' + G.modeles[k].nom + '</button>').join('') + '</div>';
   $('choix').onclick = e => { const b = e.target.closest('button'); if(!b || quiz.rep) return; quiz.rep = true; quiz.total++; const bon = b.dataset.k === cle; if(bon) quiz.score++;
     $('choix').querySelectorAll('button').forEach(x => { x.disabled = true; if(x.dataset.k === cle) x.classList.add('actif'); });
-    fiche(cle); $('info').insertAdjacentHTML('afterbegin', '<p style="margin:0 0 6px;font-weight:700">' + (bon ? '✅ Bravo, c’est bien ça !' : '🤔 Presque ! C’était : ' + G.modeles[cle].nom + '.') + ' Score : ' + quiz.score + ' / ' + quiz.total + '</p><div class="liste" style="margin-bottom:8px"><button class="btn actif" id="q-suite">Engin suivant ➜</button><button class="btn" id="q-stop">Arrêter le quiz</button></div>');
+    fiche(cle); $('info').insertAdjacentHTML('afterbegin', '<p style="margin:0 0 6px;font-weight:700">' + (bon ? T('✅ Bravo, c’est bien ça !') : T('🤔 Presque ! C’était :') + ' ' + G.modeles[cle].nom + '.') + ' ' + T('Score :') + ' ' + quiz.score + ' / ' + quiz.total + '</p><div class="liste" style="margin-bottom:8px"><button class="btn actif" id="q-suite">' + T('Engin suivant ➜') + '</button><button class="btn" id="q-stop">' + T('Arrêter le quiz') + '</button></div>');
     $('q-suite').onclick = suivante; $('q-stop').onclick = () => { quiz.actif = false; charger(cle); }; }; }
 
 // ---------- panneau ----------
@@ -107,15 +110,17 @@ addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.pre
 
 // sur grand écran, le modèle est décalé vers la gauche pour ne pas être caché par la fiche
 function cadrer(){ cam.aspect = innerWidth / innerHeight; if(!mobile && innerWidth > 900) cam.setViewOffset(innerWidth, innerHeight, Math.round(innerWidth * 0.035), 0, innerWidth, innerHeight); else cam.clearViewOffset(); cam.updateProjectionMatrix(); }
-addEventListener('resize', () => { cadrer(); rendu.setSize(innerWidth, innerHeight); }); cadrer();
+addEventListener('resize', () => { cadrer(); rendu.setSize(innerWidth, innerHeight); ultra.taille(); }); cadrer();
 const prm = new URLSearchParams(location.search); if(prm.get('espace') === '1' || prm.get('espace') === '0'){ espace = espaceChoisi = prm.get('espace') === '1'; $('espace').checked = espace; }
 if(prm.get('tourne') === '0'){ ctl.autoRotate = false; $('tourne').checked = false; }
 ambiance(); charger(G.modeles[prm.get('m')] ? prm.get('m') : 'iss');
 $('chargement').remove();
 // v14.46 : qualité adaptative — si l’appareil peine, la définition de rendu baisse d’un cran, puis remonte quand tout redevient fluide
-const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); } });
+const qa = qualiteAuto({ max:rendu.getPixelRatio(), min:mobile ? 0.75 : 1, lire:() => rendu.getPixelRatio(), ecrire:r => { rendu.setPixelRatio(r); rendu.setSize(innerWidth, innerHeight); ultra.taille(); },
+  surBas:() => { ultra.regler(false); $('ultra').checked = false; } });
+ultra.regler(ultraDepart); $('ultra').checked = ultra.actif; $('ultra').addEventListener('change', e => { ultra.regler(e.target.checked); ultra.taille(); retenirUltra(ultra.actif); });
 let tAnim = performance.now();
-rendu.setAnimationLoop(() => { qa.tic(); { const t = performance.now(), dt = Math.min(0.05, (t - tAnim) / 1000); tAnim = t; for(const r of tournants) r.n.rotation[r.ax] += dt * r.v; } ctl.update(); majZoom(); rendu.render(scene, cam); });
+rendu.setAnimationLoop(() => { qa.tic(); { const t = performance.now(), dt = Math.min(0.05, (t - tAnim) / 1000); tAnim = t; for(const r of tournants) r.n.rotation[r.ax] += dt * r.v; } if(!(cine && cine())){ cine = null; ctl.update(); } majZoom(); ultra.rendre(); });
 // v14.83 : sur téléphone, la fiche se plie en touchant son titre (elle cachait une bonne partie du modèle et passait sous le zoom).
 (() => { const i = document.getElementById('info'); if(!i) return; i.addEventListener('click', e => { if(innerWidth <= 700 && e.target.closest('b.nom')) i.classList.toggle('plie'); });
   new MutationObserver(() => i.classList.remove('plie')).observe(i, { childList:true }); })();

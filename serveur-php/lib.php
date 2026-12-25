@@ -223,6 +223,10 @@ function ami_claude(string $systeme, array $contenu, string $modele, int $max = 
   $GLOBALS['ami_claude_erreur'] = null;
   $cle = ami_config()['anthropic_cle'] ?? '';
   if ($cle === '') { $GLOBALS['ami_claude_erreur'] = 'cle_absente'; error_log('ami claude cle_absente'); return null; }
+  // v15.41 : 💶 budget mensuel (ia-budget-lib.php) — modèle moins cher près du plafond, pause au plafond.
+  $choisi = ami_ia_modele_selon_budget($modele);
+  if ($choisi === null) { $GLOBALS['ami_claude_erreur'] = 'budget_mensuel'; error_log('ami claude budget_mensuel'); return null; }
+  $modele = $choisi;
   $req = ['model' => $modele, 'max_tokens' => $max, 'system' => $systeme, 'messages' => [['role' => 'user', 'content' => $contenu]]];
   if ($outils) $req['tools'] = $outils;
   $corps = json_encode($req);
@@ -239,6 +243,7 @@ function ami_claude(string $systeme, array $contenu, string $modele, int $max = 
     sleep(2);
   }
   $d = json_decode($r, true);
+  if (is_array($d['usage'] ?? null)) ami_ia_noter($modele, $d['usage']);
   $t = '';
   foreach (($d['content'] ?? []) as $b) if (($b['type'] ?? '') === 'text') $t .= $b['text'];
   if (($d['stop_reason'] ?? '') === 'max_tokens') { $GLOBALS['ami_claude_erreur'] = 'reponse_trop_longue'; error_log('ami claude max_tokens modele=' . $modele); }
@@ -249,3 +254,4 @@ function ami_claude(string $systeme, array $contenu, string $modele, int $max = 
 
 require_once __DIR__ . '/paiement-lib.php';
 require_once __DIR__ . '/credits-lib.php';
+require_once __DIR__ . '/ia-budget-lib.php';

@@ -16,18 +16,21 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : finition des couches anatomiques
+const T = s => { if(typeof s !== 'string' || !s) return s; (window.__T3D_VUS || (window.__T3D_VUS = new Set())).add(s); return window.T3D ? window.T3D(s) : s; };   // v15.48 : langue de l’appli (__T3D_VUS : textes vus, pour les tests)
+const LANGUE_FR = !window.T3D || window.T3D('gauche') === 'gauche';
 
 const SYS = {
-  integumentary:{nom:'Peau', coul:0xd9a184}, muscular:{nom:'Muscles', coul:0x9c2e28}, skeletal:{nom:'Squelette', coul:0xe8dcc0},
-  cardiovascular:{nom:'Cœur et vaisseaux', coul:0xb3121e}, nervous:{nom:'Système nerveux', coul:0xf0cf5e},
-  respiratory:{nom:'Appareil respiratoire', coul:0xd98a96}, digestive:{nom:'Appareil digestif', coul:0xc97a62}, other:{nom:'Autres organes (glandes, yeux, rate)', coul:0x8a3040}
+  integumentary:{nom:T('Peau'), coul:0xd9a184}, muscular:{nom:T('Muscles'), coul:0x9c2e28}, skeletal:{nom:T('Squelette'), coul:0xe8dcc0},
+  cardiovascular:{nom:T('Cœur et vaisseaux'), coul:0xb3121e}, nervous:{nom:T('Système nerveux'), coul:0xf0cf5e},
+  respiratory:{nom:T('Appareil respiratoire'), coul:0xd98a96}, digestive:{nom:T('Appareil digestif'), coul:0xc97a62}, other:{nom:T('Autres organes (glandes, yeux, rate)'), coul:0x8a3040}
 };
 const FR = D.noms;
 const INFO = D.infos;
 function nomFr(n){ let cote=null, b=n; let m=n.match(/^(.*)-(left|right)$/); if(m){ b=m[1]; cote=m[2]; }
   m=b.match(/^(.*of-)(left|right)-(.*)$/); if(m){ b=m[1]+'X-'+m[3]; cote=m[2]; }
   const e=FR[b]; if(!e) return n; const [lib, genre]=e; let adj = cote==='left' ? 'gauche' : (genre[0]==='f' ? 'droite' : 'droit'); if(genre.endsWith('p')) adj+='s';
-  if(!cote) return lib.replace(' {X}',''); return lib.includes('{X}') ? lib.replace('{X}', adj) : lib+' '+adj; }
+  if(!LANGUE_FR) adj = T(cote==='left' ? 'gauche' : 'droit');   // v15.48 : hors français, côté sans accord (« (left) »)
+  if(!cote) return LANGUE_FR ? lib.replace(' {X}','') : lib.replace(/ ?\(\{X\}\)| ?\{X\}/,''); return lib.includes('{X}') ? lib.replace('{X}', adj) : (LANGUE_FR ? lib+' '+adj : lib+' ('+adj+')'); }
 const base = n => n.replace(/-(left|right)$/,'').replace(/(of-)(left|right)-/,'$1X-');
 
 
@@ -222,7 +225,7 @@ await Promise.all(Object.keys(SYS).map(s => fetch('assets/anatomie/'+s+'.glb').t
   chargeur.parse(buf, '', g=>{
     g.scene.traverse(o=>{ if(o.isMesh){ if(!o.name) o.name=o.parent.name; o.material=materiau(s,o.name); o.castShadow=true; o.receiveShadow=true;
       o.userData={sys:s}; boucher(o); meshes.push(o); parNom[o.name]=o; }}); finitionModele3D(g.scene, rendu, { intensiteEnvironnement:1.0 });
-    groupes[s]=g.scene; scene.add(g.scene); nCharges++; if(txtCharge) txtCharge.textContent=nCharges+' / 8 systèmes chargés'; ok(); }, ko); }))));
+    groupes[s]=g.scene; scene.add(g.scene); nCharges++; if(txtCharge) txtCharge.textContent=nCharges+' / 8 '+T('systèmes chargés'); ok(); }, ko); }))));
 scene.updateMatrixWorld(true);
 document.getElementById('chargement').remove();
 
@@ -275,34 +278,34 @@ function pointVeineCoude(c){ if(veineCoude[c]) return veineCoude[c];
   return veineCoude[c]=res; }
 
 // ---------- repères cliniques ----------
-function R(cote){ return cote==='left'?'gauche':'droit'; }
+function R(cote){ return T(cote==='left'?'gauche':'droit'); }
 function calculRepères(){
   const L={perfuser:[], pouls:[], coeur:[], injection:[]};
   for(const c of ['left','right']){
     const hum=bout('humerus-'+c,false), rad0=bout('radius-'+c,false), radM=aHauteur('radius-'+c,0.5), ulnM=aHauteur('ulna-'+c,0.5), main=centre('bones-of-'+c+'-hand');
     const coude=hum.clone().add(new THREE.Vector3(0,-0.015,0));
-    L.perfuser.push({pos:surPeau(pointVeineCoude(c).p,AV), nom:'Veine médiane du coude ('+R(c)+')', coul:'#4f8cff', cle:'mediane'});
-    L.perfuser.push({pos:surPeau(radM.clone().add(lat(c).multiplyScalar(0.008)), AV.clone().add(lat(c).multiplyScalar(0.6))), nom:'Veine céphalique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'cephalique'});
-    L.perfuser.push({pos:surPeau(ulnM, AV.clone().add(lat(c).multiplyScalar(-0.6))), nom:'Veine basilique, avant-bras ('+R(c)+')', coul:'#4f8cff', cle:'basilique'});
-    L.perfuser.push({pos:surPeau(main, AR), nom:'Veines du dos de la main ('+R(c)+')', coul:'#4f8cff', cle:'main'});
-    L.pouls.push({pos:surPeau(rad0.clone().add(new THREE.Vector3(0,0.025,0)), AV), nom:'Pouls radial ('+R(c)+')', coul:'#ff5a6a', cle:'radial'});
-    L.pouls.push({pos:surPeau(hum.clone().add(lat(c).multiplyScalar(-0.02)).add(new THREE.Vector3(0,0.01,0)), AV.clone().add(lat(c).multiplyScalar(-0.4))), nom:'Pouls huméral, pli du coude ('+R(c)+')', coul:'#ff5a6a', cle:'humeral'});
-    L.pouls.push({pos:surPeau(bout('femur-'+c,true).add(new THREE.Vector3(0,-0.03,0)).add(lat(c).multiplyScalar(-0.03)), AV), nom:'Pouls fémoral ('+R(c)+')', coul:'#ff5a6a', cle:'femoral'});
-    L.pouls.push({pos:surPeau(bout('femur-'+c,false).add(new THREE.Vector3(0,0.02,0)), AR), nom:'Pouls poplité ('+R(c)+')', coul:'#ff5a6a', cle:'poplite'});
+    L.perfuser.push({pos:surPeau(pointVeineCoude(c).p,AV), nom:T('Veine médiane du coude')+' ('+R(c)+')', coul:'#4f8cff', cle:'mediane'});
+    L.perfuser.push({pos:surPeau(radM.clone().add(lat(c).multiplyScalar(0.008)), AV.clone().add(lat(c).multiplyScalar(0.6))), nom:T('Veine céphalique, avant-bras')+' ('+R(c)+')', coul:'#4f8cff', cle:'cephalique'});
+    L.perfuser.push({pos:surPeau(ulnM, AV.clone().add(lat(c).multiplyScalar(-0.6))), nom:T('Veine basilique, avant-bras')+' ('+R(c)+')', coul:'#4f8cff', cle:'basilique'});
+    L.perfuser.push({pos:surPeau(main, AR), nom:T('Veines du dos de la main')+' ('+R(c)+')', coul:'#4f8cff', cle:'main'});
+    L.pouls.push({pos:surPeau(rad0.clone().add(new THREE.Vector3(0,0.025,0)), AV), nom:T('Pouls radial')+' ('+R(c)+')', coul:'#ff5a6a', cle:'radial'});
+    L.pouls.push({pos:surPeau(hum.clone().add(lat(c).multiplyScalar(-0.02)).add(new THREE.Vector3(0,0.01,0)), AV.clone().add(lat(c).multiplyScalar(-0.4))), nom:T('Pouls huméral, pli du coude')+' ('+R(c)+')', coul:'#ff5a6a', cle:'humeral'});
+    L.pouls.push({pos:surPeau(bout('femur-'+c,true).add(new THREE.Vector3(0,-0.03,0)).add(lat(c).multiplyScalar(-0.03)), AV), nom:T('Pouls fémoral')+' ('+R(c)+')', coul:'#ff5a6a', cle:'femoral'});
+    L.pouls.push({pos:surPeau(bout('femur-'+c,false).add(new THREE.Vector3(0,0.02,0)), AR), nom:T('Pouls poplité')+' ('+R(c)+')', coul:'#ff5a6a', cle:'poplite'});
     const pied=boite('bones-of-'+c+'-foot'), dp=new THREE.Vector3((pied.min.x+pied.max.x)/2, pied.max.y, pied.min.z+(pied.max.z-pied.min.z)*0.6);
-    L.pouls.push({pos:surPeau(dp, new THREE.Vector3(0,1,0.35)), nom:'Pouls pédieux ('+R(c)+')', coul:'#ff5a6a', cle:'pedieux'});
-    L.pouls.push({pos:surPeau(bout('tibia-'+c,false).add(new THREE.Vector3(0,0.01,-0.015)), AR.clone().add(lat(c).multiplyScalar(-0.8))), nom:'Pouls tibial postérieur ('+R(c)+')', coul:'#ff5a6a', cle:'tibial'});
-    const lar=centre('larynx'); L.pouls.push({pos:surPeau(lar.clone().add(lat(c).multiplyScalar(0.03)), AV.clone().add(lat(c).multiplyScalar(0.5))), nom:'Pouls carotidien ('+R(c)+')', coul:'#ff5a6a', cle:'carotidien'});
-    L.injection.push({pos:surPeau(aHauteur('deltoid-'+c,0.62), lat(c).add(new THREE.Vector3(0,0,0.15))), nom:'Deltoïde ('+R(c)+')', coul:'#2ed3a3', cle:'deltoide'});
-    const hb=boite('hip-bone-'+c); L.injection.push({pos:surPeau(new THREE.Vector3(c==='left'?hb.max.x*0+ (gaucheX>0?hb.max.x:hb.min.x) : (gaucheX>0?hb.min.x:hb.max.x), hb.min.y+(hb.max.y-hb.min.y)*0.72, (hb.min.z+hb.max.z)/2), lat(c)), nom:'Ventro-glutéal, moyen fessier ('+R(c)+')', coul:'#2ed3a3', cle:'ventrogluteal'});
-    const fm=aHauteur('femur-'+c,0.5); L.injection.push({pos:surPeau(fm, lat(c).add(new THREE.Vector3(0,0,0.25))), nom:'Vaste latéral, cuisse ('+R(c)+')', coul:'#2ed3a3', cle:'vastelateral'});
+    L.pouls.push({pos:surPeau(dp, new THREE.Vector3(0,1,0.35)), nom:T('Pouls pédieux')+' ('+R(c)+')', coul:'#ff5a6a', cle:'pedieux'});
+    L.pouls.push({pos:surPeau(bout('tibia-'+c,false).add(new THREE.Vector3(0,0.01,-0.015)), AR.clone().add(lat(c).multiplyScalar(-0.8))), nom:T('Pouls tibial postérieur')+' ('+R(c)+')', coul:'#ff5a6a', cle:'tibial'});
+    const lar=centre('larynx'); L.pouls.push({pos:surPeau(lar.clone().add(lat(c).multiplyScalar(0.03)), AV.clone().add(lat(c).multiplyScalar(0.5))), nom:T('Pouls carotidien')+' ('+R(c)+')', coul:'#ff5a6a', cle:'carotidien'});
+    L.injection.push({pos:surPeau(aHauteur('deltoid-'+c,0.62), lat(c).add(new THREE.Vector3(0,0,0.15))), nom:T('Deltoïde')+' ('+R(c)+')', coul:'#2ed3a3', cle:'deltoide'});
+    const hb=boite('hip-bone-'+c); L.injection.push({pos:surPeau(new THREE.Vector3(c==='left'?hb.max.x*0+ (gaucheX>0?hb.max.x:hb.min.x) : (gaucheX>0?hb.min.x:hb.max.x), hb.min.y+(hb.max.y-hb.min.y)*0.72, (hb.min.z+hb.max.z)/2), lat(c)), nom:T('Ventro-glutéal, moyen fessier')+' ('+R(c)+')', coul:'#2ed3a3', cle:'ventrogluteal'});
+    const fm=aHauteur('femur-'+c,0.5); L.injection.push({pos:surPeau(fm, lat(c).add(new THREE.Vector3(0,0,0.25))), nom:T('Vaste latéral, cuisse')+' ('+R(c)+')', coul:'#2ed3a3', cle:'vastelateral'});
   }
   const st=boite('sternum'), h=st.max.y-st.min.y, cx=(st.min.x+st.max.x)/2, z=st.max.z, w=(st.max.x-st.min.x)/2+0.012;
   const midClav=centre('clavicle-left').x;
-  L.coeur.push({pos:surPeau(new THREE.Vector3(cx-gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:'Foyer aortique', coul:'#ffb84d', cle:'aortique'});
-  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:'Foyer pulmonaire', coul:'#ffb84d', cle:'pulmonaire'});
-  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w*0.6, st.min.y+h*0.12, z-0.01), AV), nom:'Foyer tricuspide', coul:'#ffb84d', cle:'tricuspide'});
-  L.coeur.push({pos:surPeau(new THREE.Vector3(midClav, st.min.y+h*0.05, z-0.03), AV), nom:'Foyer mitral (pointe)', coul:'#ffb84d', cle:'mitral'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx-gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:T('Foyer aortique'), coul:'#ffb84d', cle:'aortique'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w, st.max.y-h*0.27, z-0.01), AV), nom:T('Foyer pulmonaire'), coul:'#ffb84d', cle:'pulmonaire'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(cx+gaucheX*w*0.6, st.min.y+h*0.12, z-0.01), AV), nom:T('Foyer tricuspide'), coul:'#ffb84d', cle:'tricuspide'});
+  L.coeur.push({pos:surPeau(new THREE.Vector3(midClav, st.min.y+h*0.05, z-0.03), AV), nom:T('Foyer mitral (pointe)'), coul:'#ffb84d', cle:'mitral'});
   return L;
 }
 const REPERES=calculRepères();
@@ -317,9 +320,9 @@ document.getElementById('info-plier').onclick=()=>{ info.classList.toggle('plie'
 new MutationObserver(()=>{ info.classList.remove('plie'); document.getElementById('info-plier').textContent='▾'; }).observe(infoCorps,{childList:true});
 const MOBILE=matchMedia('(max-width:700px)').matches, panneau=document.getElementById('panneau');
 if(MOBILE) panneau.classList.add('replie');
-document.getElementById('options').onclick=e=>{ const r=panneau.classList.toggle('replie'); e.target.setAttribute('aria-expanded', String(!r)); e.target.textContent=r?'⚙️ Options et systèmes':'✕ Fermer les options'; };
+document.getElementById('options').onclick=e=>{ const r=panneau.classList.toggle('replie'); e.target.setAttribute('aria-expanded', String(!r)); e.target.textContent=T(r?'⚙️ Options et systèmes':'✕ Fermer les options'); };
 function ficheRepère(r){ const f=FICHES[r.cle]||{}; info.style.display='block';
-  infoCorps.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">🔍 Zoomer</button> <button class="btn" id="fe">Fermer</button>`;
+  infoCorps.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">${T('🔍 Zoomer')}</button> <button class="btn" id="fe">${T('Fermer')}</button>`;
   document.getElementById('zr').onclick=()=>{ const n=r.pos.clone(), dir=cam.position.clone().sub(ctl.target).normalize(); allerA(n, n.clone().add(dir.multiplyScalar(0.55))); };
   document.getElementById('fe').onclick=()=>info.style.display='none'; }
 
@@ -343,7 +346,7 @@ const ray=new THREE.Raycaster(), souris=new THREE.Vector2(); let selection=null,
 function surligner(o, coul=0x2ed3a3, k=0.45){ if(selection&&selection!==o) eteindre(selection); selection=o; o.material.emissive=new THREE.Color(coul); o.material.emissiveIntensity=o===peauMesh?0.2:k; }
 function eteindre(o){ o.material.emissive=new THREE.Color(0); }
 function afficher(o){ if(o.userData.clone){ info.style.display='block'; infoCorps.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${INFO[base(o.name)]?`<p>${INFO[base(o.name)]}</p>`:''}`; return; } const i=INFO[base(o.name)]; info.style.display='block';
-  infoCorps.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${i?`<p>${i}</p>`:''}<button class="btn" id="zr">🔍 Zoomer dessus</button> <button class="btn" id="fe">Fermer</button>`;
+  infoCorps.innerHTML=`<b class="nom">${nomFr(o.name)}</b><span class="sys">${SYS[o.userData.sys].nom}</span>${i?`<p>${i}</p>`:''}<button class="btn" id="zr">${T('🔍 Zoomer dessus')}</button> <button class="btn" id="fe">${T('Fermer')}</button>`;
   document.getElementById('zr').onclick=()=>cadrer(o); document.getElementById('fe').onclick=()=>{ info.style.display='none'; if(selection){ eteindre(selection); selection=null; } }; }
 function pointe(ev){ const r=rendu.domElement.getBoundingClientRect(); souris.set((ev.clientX-r.left)/r.width*2-1, -(ev.clientY-r.top)/r.height*2+1); ray.setFromCamera(souris,cam);
   const cibles=meshes.filter(m=>{ let p=m; while(p){ if(!p.visible) return false; p=p.parent; } return !(m.material.transparent && m.material.opacity<0.6); });
@@ -372,11 +375,11 @@ function vivantPas(dt){ const lent=document.getElementById('viv-lent').checked?0
     if(DIAPH){ DIAPH.position.copy(DIAPH.userData.p0); DIAPH.position.y-=0.022*b; const s=DIAPH.userData.s0; DIAPH.scale.set(s.x, s.y*(1-0.18*b), s.z); }
     U.uAir.value=0.9; U.uAirT.value += (ph<0.4 ? 1 : -0.67) * dt * 9;
     for(const n of ['lung-left','lung-right']){ const o=parNom[n]; if(o){ if(!o.userData.lv){ o.material.emissive=new THREE.Color(0x7fc8ff); o.userData.lv=1; } o.material.emissiveIntensity=0.02+0.07*b; } }
-    etat.push(ph<0.4?'🫁 Inspiration : le diaphragme se contracte et descend, l’air entre':'🫁 Expiration : le diaphragme se relâche et remonte, l’air sort'); } else repos();
+    etat.push(T(ph<0.4?'🫁 Inspiration : le diaphragme se contracte et descend, l’air entre':'🫁 Expiration : le diaphragme se relâche et remonte, l’air sort')); } else repos();
   if(document.getElementById('viv-bat').checked){ const ph=V.pc, k=ph<0.15?Math.sin(ph/0.15*Math.PI)*0.03:(ph<0.45?-Math.sin((ph-0.15)/0.3*Math.PI)*0.07:0); coeur.scale.setScalar(coeurBase.x*(1+k)); { const h=parNom['heart']; if(!h.userData.lv){ h.material.emissive=new THREE.Color(0xff2a2a); h.userData.lv=1; } h.material.emissiveIntensity=Math.max(0,-k)*3.2+Math.max(0,k)*2; }
-    etat.push(ph<0.15?'🫀 Les oreillettes se contractent':(ph<0.45?'🫀 Systole : les ventricules se contractent et éjectent le sang':'🫀 Diastole : le cœur se relâche et se remplit')); } else coeur.scale.copy(coeurBase);
+    etat.push(T(ph<0.15?'🫀 Les oreillettes se contractent':(ph<0.45?'🫀 Systole : les ventricules se contractent et éjectent le sang':'🫀 Diastole : le cœur se relâche et se remplit'))); } else coeur.scale.copy(coeurBase);
   U.uFlux.value=document.getElementById('viv-sang').checked?1:0; U.uNerf.value=document.getElementById('viv-nerf').checked?1:0; U.uDigest.value=document.getElementById('viv-dig').checked?1:0;
-  const txt=`<div class="vl1">${V.bpm} battements/min · ${V.rpm} respirations/min${lent<1?' · ralenti':''}</div>`+etat.map(e=>'<div class="vl">'+e+'</div>').join('');   /* v14.31 : chaque ligne a une hauteur fixe, le panneau ne saute plus */ const el=document.getElementById('viv-etat'); if(el.innerHTML!==txt) el.innerHTML=txt; }
+  const txt=`<div class="vl1">${V.bpm} ${T('battements/min')} · ${V.rpm} ${T('respirations/min')}${lent<1?' · '+T('ralenti'):''}</div>`+etat.map(e=>'<div class="vl">'+e+'</div>').join('');   /* v14.31 : chaque ligne a une hauteur fixe, le panneau ne saute plus */ const el=document.getElementById('viv-etat'); if(el.innerHTML!==txt) el.innerHTML=txt; }
 document.getElementById('viv-rythme').onchange=e=>{ const [b,r]=e.target.value.split('|').map(Number); V.bpm=b; V.rpm=r; };
 const MODES = D.modes;
 const MALADIES = D.maladies;
@@ -394,7 +397,7 @@ function choisirMode(m){ lever();
     const bras=centre('radius-left'); allerA(bras.clone().add(new THREE.Vector3(0,0.12,0)), bras.clone().add(new THREE.Vector3(gaucheX*0.55,0.35,1.25))); }
   if(m==='pouls'){ montrer(['integumentary','skeletal','cardiovascular']); peau(0.5); transparent('skeletal',0.45); poserRepères(REPERES.pouls); vue(0.15,3.9); }
   if(m==='coeur'){ montrer(['integumentary','skeletal','cardiovascular','respiratory']); peau(0.15); transparent('skeletal',0.35); transparent('respiratory',0.22);
-    bat=true; document.getElementById('bat').textContent='⏸ Arrêter le battement'; poserRepères(REPERES.coeur); const c=centre('heart'); allerA(c.clone().add(new THREE.Vector3(0,0.03,0)), c.clone().add(new THREE.Vector3(0.18,0.1,0.9))); }
+    bat=true; document.getElementById('bat').textContent=T('⏸ Arrêter le battement'); poserRepères(REPERES.coeur); const c=centre('heart'); allerA(c.clone().add(new THREE.Vector3(0,0.03,0)), c.clone().add(new THREE.Vector3(0.18,0.1,0.9))); }
   if(m==='injection'){ montrer(['integumentary','muscular','skeletal']); peau(0.3); poserRepères(REPERES.injection); vue(0.9,3.4);
     for(const n of ['deltoid-left','deltoid-right','gluteus-medius-left','gluteus-medius-right','quadriceps-femoris-left','quadriceps-femoris-right']){ const o=parNom[n]; o.material.emissive=new THREE.Color(0x1fd09a); o.material.emissiveIntensity=0.35; }
     for(const n of ['gluteus-maximus-left','gluteus-maximus-right']){ const o=parNom[n]; o.material.emissive=new THREE.Color(0x802020); o.material.emissiveIntensity=0.25; } }
@@ -409,7 +412,7 @@ function choisirMode(m){ lever();
   if(M.leg) for(const [c,t] of M.leg){ const d=document.createElement('div'); d.innerHTML=`<i style="background:${c}"></i><span>${t}</span>`; legende.appendChild(d); }
 }
 document.querySelectorAll('.onglets button').forEach(b=>b.onclick=()=>choisirMode(b.dataset.mode));
-document.getElementById('bat').onclick=e=>{ bat=!bat; e.target.textContent=bat?'⏸ Arrêter le battement':'▶ Faire battre'; if(!bat) coeur.scale.copy(coeurBase); };
+document.getElementById('bat').onclick=e=>{ bat=!bat; e.target.textContent=T(bat?'⏸ Arrêter le battement':'▶ Faire battre'); if(!bat) coeur.scale.copy(coeurBase); };
 document.getElementById('coro').onclick=()=>{ const c=parNom['coronary-arteries']; surligner(c,0x2ed3a3,0.7); afficher(c); };
 document.getElementById('face').onclick=()=>vue(0); document.getElementById('dos').onclick=()=>vue(Math.PI); document.getElementById('profil').onclick=()=>vue(Math.PI/2); document.getElementById('reinit').onclick=()=>choisirMode(mode);
 
@@ -425,16 +428,16 @@ const blocOrg=document.getElementById('bloc-organes');
 for(const [n,lib] of ORGANES){ const b=document.createElement('button'); b.className='btn'; b.textContent=lib; b.dataset.o=n; b.onclick=()=>organe(n); blocOrg.appendChild(b); }
 function organe(n){ blocOrg.querySelectorAll('.btn').forEach(b=>b.classList.toggle('actif',b.dataset.o===n)); const [,lib,f]=ORGANES.find(x=>x[0]===n); if(selCoupe.value){ selCoupe.value=''; majCoupe(); }
   peau(n==='skin'?1:0); if(n==='skin'){ meshes.forEach(o=>{ if(o!==peauMesh) opac(o,1); }); cadrer(peauMesh,0.9); } else { groupes.integumentary.visible=false; isoler(n.startsWith('adrenal')?['adrenal-gland-left','adrenal-gland-right']:n.startsWith('eye')?['eye-left','eye-right']:[n]); }
-  info.style.display='block'; infoCorps.innerHTML=`<b class="nom">${lib}</b><span class="sys">${SYS[parNom[n].userData.sys].nom}</span><h2>Rôle</h2><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Examens</h2><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul><h2>Maladies fréquentes</h2><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">Tourne autour de l’organe pour le voir sous toutes ses faces. Le modèle montre sa forme extérieure, pas sa structure interne.</p>`; majEtiquettes(); }
+  info.style.display='block'; infoCorps.innerHTML=`<b class="nom">${lib}</b><span class="sys">${SYS[parNom[n].userData.sys].nom}</span><h2>${T('Rôle')}</h2><ul>${f.r.map(x=>`<li>${x}</li>`).join('')}</ul><h2>${T('Examens')}</h2><ul>${f.e.map(x=>`<li>${x}</li>`).join('')}</ul><h2>${T('Maladies fréquentes')}</h2><ul>${f.p.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T('Tourne autour de l’organe pour le voir sous toutes ses faces. Le modèle montre sa forme extérieure, pas sa structure interne.')}</p>`; majEtiquettes(); }
 const selChap=document.getElementById('chap'); { let g=null, cur=null; CHAPITRES.forEach((c,i)=>{ if(c.m!==cur){ g=document.createElement('optgroup'); g.label=c.m; selChap.appendChild(g); cur=c.m; } const op=document.createElement('option'); op.value=i; op.textContent=c.nom; g.appendChild(op); }); }
 selChap.onchange=()=>chapitre(+selChap.value);
-const NOM_MODES={perfuser:'💉 Perfuser',pouls:'❤️ Pouls',coeur:'🫀 Cœur',injection:'💉 Injection IM'};
-selChap.value=String(Math.max(0,CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nom))));
+const NOM_MODES={perfuser:T('💉 Perfuser'),pouls:T('❤️ Pouls'),coeur:T('🫀 Cœur'),injection:T('💉 Injection IM')};
+selChap.value=String(Math.max(0,CHAPITRES.findIndex(c=>/^Cardiologie/.test(c.nomFr||c.nom))));
 // v14.82 : les systèmes des structures citées sont affichés (la moelle épinière était invisible, système nerveux décoché).
 function chapitre(i){ const c=CHAPITRES[i]; montrer([...new Set([...c.sys, ...c.focus.filter(n=>parNom[n]).map(n=>parNom[n].userData.sys)])]); peau(c.sys.includes('integumentary')?0.35:0); viderRepères();
   if(c.focus.length) isoler(c.focus, 0.05, c.sys.includes('skeletal') ? 0.45 : null); else vue(0.3);
   const liste=c.focus.filter(n=>parNom[n]).map(n=>`<li><a href="#" data-z="${n}" style="color:#9fe8d2">${nomFr(n)}</a></li>`).join('');
-  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>Structures concernées</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>Gestes associés</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${c.m}</span><b class="nom">${c.nom}</b>${liste?`<h2>${T('Structures concernées')}</h2><ul>${liste}</ul>`:''}${c.note?`<p class="note">${c.note}</p>`:''}${(c.modes||[]).length?`<h2>${T('Gestes associés')}</h2>${c.modes.map(m=>`<button class="btn" data-m="${m}">${NOM_MODES[m]}</button>`).join(' ')}`:''}`;
   info.querySelectorAll('[data-z]').forEach(a=>a.onclick=e=>{ e.preventDefault(); const o=parNom[a.dataset.z]; surligner(o,0x2ed3a3,0.6); cadrer(o,2.5); });
   info.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>choisirMode(b.dataset.m)); majEtiquettes(); }
 
@@ -497,7 +500,7 @@ function maladie(i){ const M=MALADIES[i]; retirerMaladie(); blocMal.querySelecto
   meshes.forEach(o=>{ o.material.emissive=new THREE.Color(0); opac(o,1); o.visible=true; }); montrer(M.sys); peau(M.sys.includes('integumentary')?0.3:0);
   if(M.trans) for(const [sname,op] of M.trans) transparent(sname,op);
   EFFETS[M.id](); if(M.focus) isoler(M.focus, 0.18);
-  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Maladie</span><b class="nom">${M.nom}</b><p>${M.txt}</p>${M.signes?`<h2>Signes d’alerte</h2><ul>${M.signes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${M.soins?`<h2>Prise en charge et surveillance</h2><ul>${M.soins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="note">${M.rendu}</p>`; majEtiquettes(); }
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${T('Maladie')}</span><b class="nom">${M.nom}</b><p>${M.txt}</p>${M.signes?`<h2>${T('Signes d’alerte')}</h2><ul>${M.signes.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${M.soins?`<h2>${T('Prise en charge et surveillance')}</h2><ul>${M.soins.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<p class="note">${M.rendu}</p>`; majEtiquettes(); }
 
 // ---------- gestes animés ----------
 let gesteAnim=null; const objGeste=[];
@@ -533,24 +536,24 @@ function geste(g){ arreterGeste(); document.querySelectorAll('#bloc-gestes .btn'
   if(g==='catheter'){ const perp=n.clone().cross(dirAxe).normalize(); if(perp.dot(AV)<0) perp.negate(); camDir=AV.clone().add(perp.multiplyScalar(0.12)).add(new THREE.Vector3(0,0.05,0)); }   // dans l’axe de projection du point sur la peau : le repère tombe pile sur la veine   // v14.46 : vue de face sur le pli du coude, légèrement de biais pour voir l’angle de l’aiguille
   if(g!=='catheter'){ const perp=n.clone().cross(new THREE.Vector3(0,1,0)); if(perp.z<0) perp.negate(); camDir=perp.normalize().multiplyScalar(0.9).add(n.clone().multiplyScalar(0.45)).add(new THREE.Vector3(0,0.15,0)); }
   allerA(cible.p, cible.p.clone().add(camDir.normalize().multiplyScalar(g==='catheter'?0.3:0.3)));
-  const T=TXT_GESTES[g]; info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Geste de soin (animation pédagogique)</span><b class="nom">${T.nom}</b><ul>${T.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${T.note}</p>`; }
+  const TG=TXT_GESTES[g]; info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${T('Geste de soin (animation pédagogique)')}</span><b class="nom">${TG.nom}</b><ul>${TG.pts.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">${TG.note}</p>`; }
 document.querySelectorAll('#bloc-gestes .btn').forEach(b=>b.onclick=()=>geste(b.dataset.g));
 
 
 // ---------- atelier : sortir un organe du corps ----------
 const ATELIER={
-  coeur:{nom:'Cœur', noms:['heart','coronary-arteries','cardiac-veins'], txt:'Coupé de face, le cœur montre ses quatre cavités : oreillettes en haut, ventricules en bas, séparés par les valves. La paroi du ventricule gauche est la plus épaisse : c’est lui qui envoie le sang dans tout le corps. Fais défiler la coupe pour voir les valves, les cordages et les piliers.'},
-  poumons:{nom:'Poumons', noms:['lung-left','lung-right','trachea','bronchi','pulmonary-arteries','pulmonary-veins'], txt:'La trachée se divise en deux bronches souches, qui se ramifient dans chaque poumon. Les artères pulmonaires (en bleu : ce sont des artères, mais elles portent du sang pauvre en dioxygène) et les veines pulmonaires (en rouge, sang riche en dioxygène) suivent cet arbre jusqu’aux alvéoles. Coupe les poumons pour voir l’arbre bronchique à l’intérieur.'},
-  cerveau:{nom:'Encéphale', noms:['brain','cerebellum','brainstem','cerebrum-deep-structures','arteries-of-brain','pituitary-gland','pineal-gland'], txt:'L’encéphale comprend le cerveau (deux hémisphères plissés de circonvolutions), le cervelet à l’arrière et le tronc cérébral qui le relie à la moelle. En coupe, on voit le cortex replié et les structures profondes (noyaux gris), ainsi que les artères qui l’irriguent.'},
-  foie:{nom:'Foie et vésicule', noms:['liver','gallbladder'], txt:'Le foie reçoit le sang de l’intestin par la veine porte, chargé des nutriments absorbés, pour les transformer et les stocker. Ses deux lobes principaux (droit, volumineux, et gauche) sont bien visibles. La vésicule biliaire, sous le foie, stocke la bile.'},
-  estomac:{nom:'Estomac et œsophage', noms:['stomach','esophagus'], txt:'L’œsophage débouche dans l’estomac par le cardia ; l’estomac se vide dans le duodénum par le pylore. Coupé, il montre sa poche creuse où les aliments sont brassés.'},
-  pancreas:{nom:'Pancréas et rate', noms:['pancreas','spleen'], txt:'Le pancréas, couché derrière l’estomac, fabrique le suc pancréatique et l’insuline. La rate, à son extrémité gauche, filtre le sang.'},
-  intestins:{nom:'Intestins', noms:['small-intestine','large-intestine'], txt:'L’intestin grêle, très long, est replié en anses au centre de l’abdomen ; le côlon l’encadre comme un cadre. Coupe-les pour voir leur lumière creuse.'},
-  cou:{nom:'Larynx, thyroïde, trachée', noms:['larynx','thyroid','trachea','pharynx'], txt:'Le larynx, qui contient les cordes vocales, surmonte la trachée ; la thyroïde, en forme de papillon, l’entoure en avant.'},
-  oeil:{nom:'Œil et ses muscles', noms:['eye-left','extraocular-muscles-left'], txt:'Le globe oculaire est mis en mouvement par six muscles. Coupé, il montre sa cavité.'},
-  crane:{nom:'Crâne', noms:['skull','mandible','upper-teeth','lower-teeth'], txt:'Le crâne protège l’encéphale ; la mandibule est le seul os mobile de la tête. Coupe-le pour voir la boîte crânienne et les sinus.'},
-  bassin:{nom:'Bassin', noms:['hip-bone-left','hip-bone-right','sacrum','coccyx'], txt:'Les deux os coxaux, le sacrum et le coccyx forment le bassin, qui transmet le poids du tronc aux jambes et protège les organes du petit bassin.'},
-  genou:{nom:'Fémur, rotule et tibia', noms:['femur-left','patella-left','tibia-left','fibula-left'], txt:'Le fémur, l’os le plus long du corps, s’articule avec le tibia au genou ; la rotule glisse en avant. Coupe-les pour voir l’intérieur des os.'},
+  coeur:{nom:T('Cœur'), noms:['heart','coronary-arteries','cardiac-veins'], txt:T('Coupé de face, le cœur montre ses quatre cavités : oreillettes en haut, ventricules en bas, séparés par les valves. La paroi du ventricule gauche est la plus épaisse : c’est lui qui envoie le sang dans tout le corps. Fais défiler la coupe pour voir les valves, les cordages et les piliers.')},
+  poumons:{nom:T('Poumons'), noms:['lung-left','lung-right','trachea','bronchi','pulmonary-arteries','pulmonary-veins'], txt:T('La trachée se divise en deux bronches souches, qui se ramifient dans chaque poumon. Les artères pulmonaires (en bleu : ce sont des artères, mais elles portent du sang pauvre en dioxygène) et les veines pulmonaires (en rouge, sang riche en dioxygène) suivent cet arbre jusqu’aux alvéoles. Coupe les poumons pour voir l’arbre bronchique à l’intérieur.')},
+  cerveau:{nom:T('Encéphale'), noms:['brain','cerebellum','brainstem','cerebrum-deep-structures','arteries-of-brain','pituitary-gland','pineal-gland'], txt:T('L’encéphale comprend le cerveau (deux hémisphères plissés de circonvolutions), le cervelet à l’arrière et le tronc cérébral qui le relie à la moelle. En coupe, on voit le cortex replié et les structures profondes (noyaux gris), ainsi que les artères qui l’irriguent.')},
+  foie:{nom:T('Foie et vésicule'), noms:['liver','gallbladder'], txt:T('Le foie reçoit le sang de l’intestin par la veine porte, chargé des nutriments absorbés, pour les transformer et les stocker. Ses deux lobes principaux (droit, volumineux, et gauche) sont bien visibles. La vésicule biliaire, sous le foie, stocke la bile.')},
+  estomac:{nom:T('Estomac et œsophage'), noms:['stomach','esophagus'], txt:T('L’œsophage débouche dans l’estomac par le cardia ; l’estomac se vide dans le duodénum par le pylore. Coupé, il montre sa poche creuse où les aliments sont brassés.')},
+  pancreas:{nom:T('Pancréas et rate'), noms:['pancreas','spleen'], txt:T('Le pancréas, couché derrière l’estomac, fabrique le suc pancréatique et l’insuline. La rate, à son extrémité gauche, filtre le sang.')},
+  intestins:{nom:T('Intestins'), noms:['small-intestine','large-intestine'], txt:T('L’intestin grêle, très long, est replié en anses au centre de l’abdomen ; le côlon l’encadre comme un cadre. Coupe-les pour voir leur lumière creuse.')},
+  cou:{nom:T('Larynx, thyroïde, trachée'), noms:['larynx','thyroid','trachea','pharynx'], txt:T('Le larynx, qui contient les cordes vocales, surmonte la trachée ; la thyroïde, en forme de papillon, l’entoure en avant.')},
+  oeil:{nom:T('Œil et ses muscles'), noms:['eye-left','extraocular-muscles-left'], txt:T('Le globe oculaire est mis en mouvement par six muscles. Coupé, il montre sa cavité.')},
+  crane:{nom:T('Crâne'), noms:['skull','mandible','upper-teeth','lower-teeth'], txt:T('Le crâne protège l’encéphale ; la mandibule est le seul os mobile de la tête. Coupe-le pour voir la boîte crânienne et les sinus.')},
+  bassin:{nom:T('Bassin'), noms:['hip-bone-left','hip-bone-right','sacrum','coccyx'], txt:T('Les deux os coxaux, le sacrum et le coccyx forment le bassin, qui transmet le poids du tronc aux jambes et protège les organes du petit bassin.')},
+  genou:{nom:T('Fémur, rotule et tibia'), noms:['femur-left','patella-left','tibia-left','fibula-left'], txt:T('Le fémur, l’os le plus long du corps, s’articule avec le tibia au genou ; la rotule glisse en avant. Coupe-les pour voir l’intérieur des os.')},
 };
 const blocAt=document.getElementById('liste-atelier');
 for(const [k,v] of Object.entries(ATELIER)){ const b=document.createElement('button'); b.className='btn'; b.textContent=v.nom; b.dataset.a=k; b.onclick=()=>sortir(k); blocAt.appendChild(b); }
@@ -567,7 +570,7 @@ function sortir(k){ fermerAtelier(); const A=ATELIER[k]; blocAt.querySelectorAll
   majEtiquettes(); setTimeout(()=>{ if(atelier && atelier.g===g) for(const s in groupes) groupes[s].visible=false; }, 450);
   const d=0.42*1.9; allerA(SCENE_C, SCENE_C.clone().add(new THREE.Vector3(0.25*d,0.12*d,d)), 1300);
   majCoupeAt(); poserLabelsAt();
-  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">Organe sorti du corps (agrandi ×${echelle.toFixed(1)})</span><b class="nom">${A.nom}</b><p>${A.txt}</p><p class="note">Tourne autour avec la souris ou le doigt, zoome, et fais défiler la coupe pour explorer l’intérieur. Touche une partie pour son nom.</p>`; }
+  info.style.display='block'; infoCorps.innerHTML=`<span class="sys">${T('Organe sorti du corps (agrandi')} ×${echelle.toFixed(1)})</span><b class="nom">${A.nom}</b><p>${A.txt}</p><p class="note">${T('Tourne autour avec la souris ou le doigt, zoome, et fais défiler la coupe pour explorer l’intérieur. Touche une partie pour son nom.')}</p>`; }
 function majCoupeAt(){ if(!atelier) return; const a=document.getElementById('at-axe').value, k=document.getElementById('at-pos').value/1000; document.getElementById('at-pct').textContent = a ? Math.round(k*100)+' %' : '—';
   const b=new THREE.Box3().setFromObject(atelier.g); if(!a){ planAt.set(new THREE.Vector3(0,-1,0), 1e3); return; }
   if(a==='f'){ planAt.normal.set(0,0,-1); planAt.constant=b.min.z+(b.max.z-b.min.z)*k; }
@@ -580,15 +583,15 @@ document.getElementById('at-retour').onclick=()=>{ if(!atelier) return; atelier.
 // repères des cavités du cœur (approximatifs, placés par quadrants de la boîte englobante, vue de face)
 // v14.37 : repères anatomiques détaillés sur les organes sortis du corps — [structure, nom, fx (côté droit du patient → côté gauche), fy (bas → haut), fz (arrière → avant)]
 const REPERES_AT={
-  cerveau:[['brain','Lobe frontal',0.6,0.72,0.92],['brain','Lobe pariétal',0.62,0.97,0.42],['brain','Lobe occipital',0.6,0.55,0.04],['brain','Lobe temporal',0.98,0.32,0.62],['brain','Scissure entre les hémisphères',0.5,1.0,0.6],['brain','Sillon central',0.75,0.95,0.58]],
-  poumons:[['lung-right','Lobe supérieur droit',0.45,0.82,0.6],['lung-right','Lobe moyen',0.4,0.42,0.92],['lung-right','Lobe inférieur droit',0.45,0.15,0.3],['lung-right','Apex',0.6,1.0,0.55],['lung-right','Hile pulmonaire',0.92,0.55,0.5],['lung-left','Lobe supérieur gauche',0.55,0.78,0.65],['lung-left','Lobe inférieur gauche',0.55,0.15,0.3],['lung-left','Incisure cardiaque',0.12,0.32,0.92]],
-  foie:[['liver','Lobe droit du foie',0.25,0.6,0.7],['liver','Lobe gauche du foie',0.85,0.62,0.75],['liver','Lobe caudé',0.55,0.62,0.12],['liver','Ligament falciforme',0.62,0.85,0.95]],
-  estomac:[['stomach','Fundus',0.7,0.96,0.45],['stomach','Corps de l’estomac',0.7,0.55,0.85],['stomach','Antre',0.32,0.25,0.85],['stomach','Pylore',0.06,0.3,0.6],['stomach','Grande courbure',0.98,0.35,0.6],['stomach','Cardia',0.45,0.9,0.5]],
-  crane:[['skull','Os frontal',0.5,0.82,0.96],['skull','Os pariétal',0.78,0.98,0.45],['skull','Os occipital',0.5,0.55,0.02],['skull','Os temporal',0.98,0.45,0.5],['skull','Orbite',0.32,0.55,1.0],['skull','Os nasal',0.5,0.48,1.0]],
-  bassin:[['hip-bone-left','Aile iliaque',0.65,0.92,0.4],['hip-bone-left','Acétabulum (cotyle)',0.75,0.38,0.62],['hip-bone-left','Trou obturé',0.45,0.18,0.75],['hip-bone-left','Symphyse pubienne',0.02,0.15,0.95],['hip-bone-right','Épine iliaque antérosupérieure',0.25,0.85,0.98]],
-  genou:[['femur-left','Tête du fémur',0.08,0.98,0.5],['femur-left','Col du fémur',0.25,0.94,0.5],['femur-left','Grand trochanter',0.95,0.96,0.4],['femur-left','Condyles du fémur',0.5,0.02,0.35],['tibia-left','Plateau tibial',0.5,0.98,0.5],['tibia-left','Malléole médiale',0.1,0.02,0.5],['fibula-left','Malléole latérale',0.6,0.02,0.4]],
-  oeil:[['eye-left','Cornée',0.5,0.5,1.0],['eye-left','Nerf optique (sortie)',0.4,0.5,0.0]],
-  pancreas:[['pancreas','Tête du pancréas',0.08,0.4,0.6],['pancreas','Queue du pancréas',0.97,0.7,0.4],['spleen','Rate',0.5,0.6,0.5]] };
+  cerveau:[['brain',T('Lobe frontal'),0.6,0.72,0.92],['brain',T('Lobe pariétal'),0.62,0.97,0.42],['brain',T('Lobe occipital'),0.6,0.55,0.04],['brain',T('Lobe temporal'),0.98,0.32,0.62],['brain',T('Scissure entre les hémisphères'),0.5,1.0,0.6],['brain',T('Sillon central'),0.75,0.95,0.58]],
+  poumons:[['lung-right',T('Lobe supérieur droit'),0.45,0.82,0.6],['lung-right',T('Lobe moyen'),0.4,0.42,0.92],['lung-right',T('Lobe inférieur droit'),0.45,0.15,0.3],['lung-right',T('Apex'),0.6,1.0,0.55],['lung-right',T('Hile pulmonaire'),0.92,0.55,0.5],['lung-left',T('Lobe supérieur gauche'),0.55,0.78,0.65],['lung-left',T('Lobe inférieur gauche'),0.55,0.15,0.3],['lung-left',T('Incisure cardiaque'),0.12,0.32,0.92]],
+  foie:[['liver',T('Lobe droit du foie'),0.25,0.6,0.7],['liver',T('Lobe gauche du foie'),0.85,0.62,0.75],['liver',T('Lobe caudé'),0.55,0.62,0.12],['liver',T('Ligament falciforme'),0.62,0.85,0.95]],
+  estomac:[['stomach',T('Fundus'),0.7,0.96,0.45],['stomach',T('Corps de l’estomac'),0.7,0.55,0.85],['stomach',T('Antre'),0.32,0.25,0.85],['stomach',T('Pylore'),0.06,0.3,0.6],['stomach',T('Grande courbure'),0.98,0.35,0.6],['stomach',T('Cardia'),0.45,0.9,0.5]],
+  crane:[['skull',T('Os frontal'),0.5,0.82,0.96],['skull',T('Os pariétal'),0.78,0.98,0.45],['skull',T('Os occipital'),0.5,0.55,0.02],['skull',T('Os temporal'),0.98,0.45,0.5],['skull',T('Orbite'),0.32,0.55,1.0],['skull',T('Os nasal'),0.5,0.48,1.0]],
+  bassin:[['hip-bone-left',T('Aile iliaque'),0.65,0.92,0.4],['hip-bone-left',T('Acétabulum (cotyle)'),0.75,0.38,0.62],['hip-bone-left',T('Trou obturé'),0.45,0.18,0.75],['hip-bone-left',T('Symphyse pubienne'),0.02,0.15,0.95],['hip-bone-right',T('Épine iliaque antérosupérieure'),0.25,0.85,0.98]],
+  genou:[['femur-left',T('Tête du fémur'),0.08,0.98,0.5],['femur-left',T('Col du fémur'),0.25,0.94,0.5],['femur-left',T('Grand trochanter'),0.95,0.96,0.4],['femur-left',T('Condyles du fémur'),0.5,0.02,0.35],['tibia-left',T('Plateau tibial'),0.5,0.98,0.5],['tibia-left',T('Malléole médiale'),0.1,0.02,0.5],['fibula-left',T('Malléole latérale'),0.6,0.02,0.4]],
+  oeil:[['eye-left',T('Cornée'),0.5,0.5,1.0],['eye-left',T('Nerf optique (sortie)'),0.4,0.5,0.0]],
+  pancreas:[['pancreas',T('Tête du pancréas'),0.08,0.4,0.6],['pancreas',T('Queue du pancréas'),0.97,0.7,0.4],['spleen',T('Rate'),0.5,0.6,0.5]] };
 function poserLabelsAt(){ if(!atelier) return; atelier.labels.forEach(o=>{ o.parent && o.parent.remove(o); o.element.remove(); }); atelier.labels=[];
   if(!document.getElementById('at-etiq').checked && !document.getElementById('etiq').checked) return;
   // v14.37 : nom de chaque partie de l’organe sorti (poumons, trachée, bronches, vaisseaux…)
@@ -601,7 +604,7 @@ function poserLabelsAt(){ if(!atelier) return; atelier.labels.forEach(o=>{ o.par
   if(atelier.k!=='coeur') return;
   const h=atelier.g.children.find(o=>o.name==='heart'), b=new THREE.Box3().setFromObject(h); const L=(x,y,z)=>new THREE.Vector3(x,y,z);
   const sx=b.max.x-b.min.x, sy=b.max.y-b.min.y, gx=gaucheX; const mx=(b.min.x+b.max.x)/2, z=(b.min.z+b.max.z)/2;
-  const pts=[['Oreillette droite', L(mx-gx*sx*0.28, b.min.y+sy*0.62, z)],['Ventricule droit', L(mx-gx*sx*0.1, b.min.y+sy*0.3, z)],['Oreillette gauche', L(mx+gx*sx*0.12, b.min.y+sy*0.7, z)],['Ventricule gauche', L(mx+gx*sx*0.25, b.min.y+sy*0.28, z)]];
+  const pts=[[T('Oreillette droite'), L(mx-gx*sx*0.28, b.min.y+sy*0.62, z)],[T('Ventricule droit'), L(mx-gx*sx*0.1, b.min.y+sy*0.3, z)],[T('Oreillette gauche'), L(mx+gx*sx*0.12, b.min.y+sy*0.7, z)],[T('Ventricule gauche'), L(mx+gx*sx*0.25, b.min.y+sy*0.28, z)]];
   for(const [t,p] of pts){ const d=document.createElement('div'); d.className='repere'; d.style.color='#ffd166'; d.innerHTML=`<span class="pt" style="width:10px;height:10px;inset:2px"></span><span class="lb">${t}</span>`;
     const o=new CSS2DObject(d); atelier.g.worldToLocal(p); o.position.copy(p); atelier.g.add(o); atelier.labels.push(o); } }
 function animerAtelier(){ if(!atelier) return; const A=atelier;
@@ -611,15 +614,15 @@ function animerAtelier(){ if(!atelier) return; const A=atelier;
 // ---------- quiz ----------
 let attendu=null, score=[0,0]; const repQuiz=document.getElementById('quiz-r');
 function question(){ const vis=meshes.filter(o=>groupes[o.userData.sys].visible && o.userData.sys!=='integumentary' && FR[base(o.name)] && !/nerves|veins-of|arteries-of|sympathetic|nerve-roots|cardiac-veins/.test(o.name));
-  lever(); if(selection) eteindre(selection); attendu=vis[Math.floor(Math.random()*vis.length)]; document.getElementById('quiz-q').textContent='Touche : '+nomFr(attendu.name); repQuiz.textContent=''; majScore(); }
+  lever(); if(selection) eteindre(selection); attendu=vis[Math.floor(Math.random()*vis.length)]; document.getElementById('quiz-q').textContent=T('Touche :')+' '+nomFr(attendu.name); repQuiz.textContent=''; majScore(); }
 // v14.36 : en quiz, la bonne réponse devient visible même cachée derrière d’autres structures (les autres passent en transparence)
 let voile=[];
 function reveler(o){ lever(); meshes.forEach(m=>{ if(m!==o && m.visible && m.material.opacity>0.2){ voile.push([m,m.material.opacity]); opac(m,0.1); } }); o.visible=true; opac(o,1); o.material.emissive=new THREE.Color(0x19ff7a); o.material.emissiveIntensity=0.9; o.renderOrder=5; }
 function lever(){ voile.forEach(([m,op])=>opac(m,op)); voile=[]; }
-function majScore(){ document.getElementById('quiz-score').textContent=`Score : ${score[0]} / ${score[1]}`; }
+function majScore(){ document.getElementById('quiz-score').textContent=`${T('Score :')} ${score[0]} / ${score[1]}`; }
 function repondre(o){ if(!attendu) return; score[1]++;
-  if(o===attendu){ score[0]++; repQuiz.innerHTML='<span class="ok">Bravo, c’est bien ça ! ✅</span>'; surligner(o); setTimeout(question,1200); }
-  else { repQuiz.innerHTML=`<span class="ko">Tu as touché : ${nomFr(o.name)}. La bonne réponse, ${nomFr(attendu.name)}, brille en vert : les autres structures deviennent transparentes pour la montrer.</span>`; surligner(attendu); reveler(attendu); cadrer(attendu,4); attendu=null; } majScore(); }
+  if(o===attendu){ score[0]++; repQuiz.innerHTML='<span class="ok">'+T('Bravo, c’est bien ça ! ✅')+'</span>'; surligner(o); setTimeout(question,1200); }
+  else { repQuiz.innerHTML=`<span class="ko">${T('Tu as touché :')} ${nomFr(o.name)}. ${T('La bonne réponse,')} ${nomFr(attendu.name)}${T(', brille en vert : les autres structures deviennent transparentes pour la montrer.')}</span>`; surligner(attendu); reveler(attendu); cadrer(attendu,4); attendu=null; } majScore(); }
 document.getElementById('quiz-suiv').onclick=question;
 
 { const q=new URLSearchParams(location.search), chap=q.get('chap'), mid=q.get('m');
