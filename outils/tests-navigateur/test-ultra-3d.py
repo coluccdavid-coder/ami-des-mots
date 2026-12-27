@@ -15,5 +15,6 @@ async def run():
             nm=os.path.join(os.environ.get('CAPTURES', tempfile.gettempdir()), 'u_'+u.split('.')[0]+('_on' if 'ultra=1' in u else '_off')+'.png')
             await pg.screenshot(path=nm)
             print(u, 'ultra coché:', ch, 'erreurs:', errs[:3], [c for c in cons if 'google' not in c][:3])
+            await pg.close()   # v15.53 : une page à la fois (les espaces 3D laissés ouverts tournaient en arrière-plan et ralentissaient les suivants)
         await b.close()
 asyncio.run(run()); srv.terminate()

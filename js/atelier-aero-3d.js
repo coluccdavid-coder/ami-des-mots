@@ -16,6 +16,7 @@ import {qualiteAuto, aoDemiDefinition} from './perf-3d.js';   // v14.46 : vitess
 import {deplacement3D} from './deplacement-3d.js';   // v14.56 : croix de déplacement sous le zoom
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';
 import {preparerRotors} from './rotors-3d.js';   // v15.03 : rotors sur leur vrai moyeu   // v14.73 : finition haute qualité
+import {eclairagePhoto} from './eclairage-photo-3d.js';
 const T = s => { if(typeof s !== 'string' || !s) return s; (window.__T3D_VUS || (window.__T3D_VUS = new Set())).add(s); return window.T3D ? window.T3D(s) : s; };   // v15.47 : langue de l’appli (__T3D_VUS : textes vus, pour les tests)
 const D = window.ATELIER3D, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
@@ -26,7 +27,7 @@ reglerRenduHauteQualite(rendu, { exposition:1.05, mobile });
 rendu.localClippingEnabled = true; rendu.shadowMap.enabled = !mobile; rendu.shadowMap.type = THREE.PCFSoftShadowMap; rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.05; $('scene').appendChild(rendu.domElement);
 const etiq = new CSS2DRenderer(); etiq.setSize(innerWidth, innerHeight); Object.assign(etiq.domElement.style, { position:'fixed', inset:'0', pointerEvents:'none' }); document.body.appendChild(etiq.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x10141c);
-const pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; eclairagePhoto(rendu, scene, 'warehouse', { intensite:0.8 });   // v15.53 : reflets d’une vraie photo à 360° (CC0)
 const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 2000);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08;
 scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2420, 0.6));

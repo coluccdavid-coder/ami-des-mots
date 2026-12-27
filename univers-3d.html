@@ -42,6 +42,7 @@ input[type=range]{width:100%}
 @media (max-width:700px){#zoom{top:auto;bottom:calc(34vh + 20px);right:6px;padding:6px 4px;gap:4px}#zoom .zr{height:84px}#zoom input{width:84px}#zoom button{width:30px;height:30px;font-size:18px}#zoom .zt{display:none}}
 </style>
 <script src="js/langue-3d.js" data-trad="univers"></script>
+<script src="js/secours-3d.js" data-page="univers"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script src="js/univers-3d-donnees.js"></script>
 <script type="module" src="js/univers-3d.js"></script>
@@ -82,7 +83,7 @@ input[type=range]{width:100%}
   </div>
   <h2>Comprendre</h2>
   <div id="faits" class="note"></div>
-  <p class="note" id="credits-cartes">Cartes des planètes : Terre d’après Natural Earth II (domaine public, tuiles de CesiumJS) ; Mars, Jupiter, Saturne, Neptune et Pluton d’après NASA 3D Resources. La NASA ne soutient ni ne parraine cette application.</p>
+  <p class="note" id="credits-cartes">Cartes des planètes : Soleil, Mercure, Terre (jour, relief, océans, nuages), Lune, Mars, Jupiter, Saturne et ses anneaux, Uranus, Neptune et carte du ciel d’après Solar System Scope (solarsystemscope.com/textures), licence CC BY 4.0 (creativecommons.org/licenses/by/4.0), anneaux redécoupés et ciel éclairci. Lumières des villes : NASA. Pluton et cartes de secours : NASA 3D Resources et Natural Earth II (domaine public). La NASA ne soutient ni ne parraine cette application.</p>
 </div>
 <div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="50" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">50 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <div id="info" tabindex="0" role="region" aria-label="Fiche"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>

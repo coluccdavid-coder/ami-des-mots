@@ -222,6 +222,16 @@
     s = s.replace(/(−?\d[\d,]*(?:\.\d+)?) €/g, (m, x) => '€' + (/\.\d$/.test(x) ? x + '0' : x));
     return s.replace(/([\[\]])([^\[\]]*?, [^\[\]]*?)([\[\]])/g, (m, a, x, b) => (a === ']' ? '(' : '[') + x + (b === '[' ? ')' : ']')); };
 
+  // v15.52 : exposants écrits en vrais exposants — « 10^−4 » → « 10⁻⁴ », « e^(3x) » → « e³ˣ », « 2^8 » → « 2⁸ ».
+  // On ne convertit que ce qui s'écrit proprement en exposant (chiffres, signes, parenthèses, lettres sauf q) ; le reste
+  // (« e^(x²) », « 2^0,5 ») garde le « ^ ». question() garde l'écriture d'origine si deux réponses se confondaient.
+  const SUPS = { 0:'⁰', 1:'¹', 2:'²', 3:'³', 4:'⁴', 5:'⁵', 6:'⁶', 7:'⁷', 8:'⁸', 9:'⁹', '+':'⁺', '-':'⁻', '−':'⁻', '=':'⁼', '(':'⁽', ')':'⁾',
+    a:'ᵃ', b:'ᵇ', c:'ᶜ', d:'ᵈ', e:'ᵉ', f:'ᶠ', g:'ᵍ', h:'ʰ', i:'ⁱ', j:'ʲ', k:'ᵏ', l:'ˡ', m:'ᵐ', n:'ⁿ', o:'ᵒ', p:'ᵖ', r:'ʳ', s:'ˢ', t:'ᵗ', u:'ᵘ', v:'ᵛ', w:'ʷ', x:'ˣ', y:'ʸ', z:'ᶻ' };
+  const enSup = t => { const c = t.replace(/ /g, ''); return c && !/ln|sin|cos|tan|exp|log|[a-z] [a-z]/.test(t) && [...c].every(x => SUPS[x]) ? [...c].map(x => SUPS[x]).join('') : null; };
+  const expo = s => typeof s !== 'string' || !s.includes('^') ? s : s
+    .replace(/\^\(([^()]*)\)/g, (m, x) => enSup(x) || m)
+    .replace(/\^([−-]?[0-9a-z]+)(?![,.]\d|[A-Za-zÀ-ÿ])/g, (m, x) => enSup(x) || m);
+
   // ── Générateurs, niveau par niveau ────────────────────────────────
   // Chaque générateur (r) → Q(...). Les mauvaises réponses portent la clé de l'erreur qu'elles représentent.
   const G = {};
@@ -455,9 +465,11 @@
   }
 
   // Une question prête à afficher : options (bonne + erreurs typiques), vanne de Prof Pi par mauvaise réponse.
+  const finTypo = s => fin(s);
   function question(id, r, ton){
     const g = G[id]; if(!g) return null;
-    const q = g(r), v = Object.assign({ j:fin(q.bon) }, q.valeurs || {});
+    const q0 = g(r), opts = [q0.bon, ...q0.faux.map(f => f.v)], sur = new Set(opts.map(expo)).size === new Set(opts).size;
+    const fin = sur ? x => finTypo(expo(x)) : finTypo, q = q0, v = Object.assign({ j:fin(q.bon) }, q.valeurs || {});
     return { id, chap:id, enonce:fin(q.enonce), bon:fin(q.bon), regle:fin(q.expl), lang:LANGUE(), ...(q.fig ? { figure:q.fig } : {}),
       faux:q.faux.map(f => { const vals = Object.assign({ f:fin(f.v) }, v); f = Object.assign({}, f, { v:fin(f.v) });
         // fraiche(memoire) : la vanne est choisie au moment où elle s'affiche, parmi celles pas encore dites.
@@ -493,7 +505,7 @@
   // v12.17 : exemples corrigés d'un chapitre, un par type d'exercice (au plus n), même graine = mêmes exemples.
   function exemples(id, n, graine){ const l = VARIANTES[id] || (G[id] ? [G[id]] : []); n = n || 10;
     return l.slice(0, n).map((v, i) => { let q = null; try{ q = v(hasard((graine || 2027) + 7919 * (i + 1))); }catch(e){ q = null; }
-      return q && { enonce:fin(q.enonce), bon:fin(q.bon), regle:fin(q.expl), ...(q.fig ? { figure:q.fig } : {}) }; }).filter(Boolean); }
+      return q && { enonce:fin(expo(q.enonce)), bon:fin(expo(q.bon)), regle:fin(expo(q.expl)), ...(q.fig ? { figure:q.fig } : {}) }; }).filter(Boolean); }
   const nbTypes = id => (VARIANTES[id] || (G[id] ? [G[id]] : [])).length;
   function ajouter(x){
     const L = window.MATHS_LANGUES || {};
@@ -514,7 +526,7 @@
     return v ? s.replace(/\{(\w+)\}/g, (m, k) => v[k] != null ? v[k] : m) : s; };
   // v10.86 : figure de l'exercice (js/figures.js) — fg(F => spec) renvoie { fig } à passer en 5e argument de Q.
   function fg(f){ const F = window.FIGURES && window.FIGURES.fab; if(!F) return undefined; try{ return { fig:f(F) }; }catch(e){ return undefined; } }
-  const outils = { Q, E, C, S, pgcd, ppcm, fr, frb, nb, poly, LANGUE, MOINS, fg };
+  const outils = { Q, E, C, S, pgcd, ppcm, fr, frb, nb, poly, LANGUE, MOINS, fg, expo };
 
   window.MATHS = { exemples, nbTypes, VARIANTES, ajouter, tx, outils, tr, NIVEAUX, PROGRAMME, EXAMENS, ERREURS, G, hasard, nb, fr, poly, question, serie, questionsSalon, vanne, disponible, chapitresDe, adopterCarte, get carte(){ return carte; } };
 })();

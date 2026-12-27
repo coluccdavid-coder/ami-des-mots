@@ -36,7 +36,7 @@
       { id:'T2', mois:'décembre → mars', themes:'Logarithme, sinus et cosinus, dénombrement, loi binomiale, droites de l’espace',
         chap:['T-logarithme', 'T-ln-equations', 'T-croissances-comparees', 'T-derivees-trigo', 'T-denombrement', 'T-binomiale', 'T-espace-parametrique', 'T-ln-derivee', 'T-kuplets', 'T-orthogonalite', 'T-plan-cartesien'] },
       { id:'T3', mois:'mars → juin', themes:'Primitives, calcul intégral, intégration par parties, équations différentielles, sommes de variables aléatoires (avant les épreuves de juin)',
-        chap:['T-primitives', 'T-primitives-exp', 'T-integrales', 'T-ipp', 'T-equa-diff', 'T-binomiale-esperance', 'T-grands-nombres', 'T-valeur-moyenne'] }
+        chap:['T-primitives', 'T-primitives-exp', 'T-integrales', 'T-ipp', 'T-equa-diff', 'T-binomiale-esperance', 'T-grands-nombres', 'T-estimation', 'T-valeur-moyenne'] }
     ]
   };
   const N = 20, MINUTES = 40;
@@ -150,6 +150,13 @@
       ecran:'mat-tri', entr:'mat-tri-entr', ctrl:'mat-tri-ctrl', v:t => id + '|' + t, retour:'matiere', retourTx:'📚 Matière', retourV:id, id };
   }
 
+  // v15.50 : 🧾 « Contrôle comme en classe » (js/mod-controle-classe.js) — maths de la 6e à la 3e : une vraie copie, barème sur 20, corrigé détaillé.
+  // v15.51 : toutes les classes et toutes les matières (le module dit lui-même ce qu’il sait fabriquer).
+  const CC = () => window.AMI_CONTROLE_CLASSE;
+  const copieOk = S => !!(S && CC() && CC().dispo(S));
+  const copieBouton = (S, t) => { if(!copieOk(S) || !CC().possible(S, t)) return ''; const a = CC().actionDe(CC().srcDe(S));
+    return '<button class="moyen plein ccl-bouton" data-a="' + a.a + '" data-v="' + api().esc(a.v(t)) + '">' + api().esc(tx('🧾 Contrôle comme en classe')) + '</button>'; };
+  const copieNote = (S, t) => { if(!copieOk(S)) return ''; const l = CC().ligneNote(S, t); return l ? '<p class="petit note-tri">' + api().esc(l) + '</p>' : ''; };
   function accueil(S){
     const A = api(), esc = A.esc;
     if(!S) return window.MATHS && A.etatMaths ? A.poser(A.barre('maths') + '<main class="coin-anglais"><p class="pieges-intro">' + esc(tx('Ces contrôles existent pour la 1re et la terminale : choisis l’onglet 1re ou Tle.')) + '</p><div class="actions serrees"><button class="moyen" data-a="maths">' + esc(tx('🔢 Coin maths')) + '</button></div></main>') : A.accueil();
@@ -157,16 +164,17 @@
     A.poser(A.barre(S.cle === 'maths' ? 'maths' : 'matieres') + '<main class="coin-anglais coin-maths trimestres-ecran"><h2>' + esc(S.titre) + ' · ' + esc(S.niv) + '</h2>' +
       '<p class="pieges-intro">' + esc(S.cle === 'maths' ? tx('Chaque trimestre : un entraînement (corrigé, sans chrono) et un contrôle de {0} questions en {1} minutes, noté sur 20.', N, MINUTES) : tx('Chaque trimestre : un entraînement (corrigé, sans chrono) et un contrôle de {0} questions au plus en {1} minutes, noté sur 20.', N, MINUTES)) + '</p>' +
       '<p class="petit">' + esc(tx('Pendant le contrôle : ni vanne ni correction, comme en classe. La correction détaillée arrive à la fin.')) + '</p>' +
+      (copieOk(S) ? '<p class="petit">🧾 ' + esc(tx(CC().intro(S))) + '</p>' : '') +
       (S.pieges ? '<p class="petit">' + esc(tx('En contrôle, pas de réponse farfelue pour deviner : les pièges sont de vraies notions du chapitre.')) + '</p>' : '') +
       '<p class="petit">' + esc(tx(S.repere)) + '</p>' +
       '<div class="domaines">' + TR.map(t => '<section class="domaine trimestre"><h3>' + esc(tx(NOMS[t])) + ' <small>' + esc(tx(MOIS[t])) + '</small></h3>' +
         (S.themes(t) ? '<p><strong>' + esc(S.themes(t)) + '</strong></p>' : '') +
         '<p class="petit">' + esc(tx('Chapitres du trimestre :')) + ' ' + esc(S.noms(t).join(' · ')) + '</p>' +
         '<div class="actions serrees"><button class="moyen" data-a="' + S.entr + '" data-v="' + esc(S.v(t)) + '">' + esc(tx('🏋️ S’entraîner')) + '</button>' +
-        '<button class="moyen plein" data-a="' + S.ctrl + '" data-v="' + esc(S.v(t)) + '">' + esc(tx('📝 Contrôle')) + '</button></div>' +
-        '<p class="petit note-tri">' + esc(ligneNote(t)) + '</p></section>').join('') +
+        '<button class="moyen plein" data-a="' + S.ctrl + '" data-v="' + esc(S.v(t)) + '">' + esc(tx('📝 Contrôle')) + '</button>' + copieBouton(S, t) + '</div>' +
+        '<p class="petit note-tri">' + esc(ligneNote(t)) + '</p>' + copieNote(S, t) + '</section>').join('') +
       '<section class="domaine trimestre"><h3>' + esc(tx('🏆 Contrôle bilan de l’année')) + '</h3><p class="petit">' + esc(tx('Les trois trimestres mélangés, comme un dernier contrôle avant l’examen.')) + '</p>' +
-        '<div class="actions serrees"><button class="moyen plein" data-a="' + S.ctrl + '" data-v="' + esc(S.v('bilan')) + '">' + esc(tx('📝 Contrôle')) + '</button></div><p class="petit note-tri">' + esc(ligneNote('bilan')) + '</p></section></div>' +
+        '<div class="actions serrees"><button class="moyen plein" data-a="' + S.ctrl + '" data-v="' + esc(S.v('bilan')) + '">' + esc(tx('📝 Contrôle')) + '</button>' + copieBouton(S, 'bilan') + '</div><p class="petit note-tri">' + esc(ligneNote('bilan')) + '</p>' + copieNote(S, 'bilan') + '</section></div>' +
       '<div class="actions serrees"><button class="moyen" data-a="' + S.retour + '"' + (S.retourV ? ' data-v="' + esc(S.retourV) + '"' : '') + '>' + esc(tx(S.retourTx)) + '</button></div></main>');
   }
 

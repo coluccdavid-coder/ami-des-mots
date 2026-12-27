@@ -42,3 +42,9 @@ Ami des mots n’utilise aucun logo NASA dans son interface et indique sous chaq
 - mars.jpg, jupiter.jpg, saturne.jpg, neptune.jpg, pluton.jpg : NASA 3D Resources, dossier « Images and Textures ».
 
 La NASA ne soutient ni ne parraine cette application.
+
+## Cartes haute définition (v15.53, dossier assets/planetes, fichiers hd-*.jpg, hd-anneaux-saturne.png, voie-lactee.jpg)
+
+- hd-soleil, hd-mercure (+ relief), hd-terre (+ relief, rugosité tirée de la carte des océans, nuages), hd-lune (+ relief), hd-mars (+ relief), hd-jupiter, hd-saturne, hd-anneaux-saturne, hd-uranus, hd-neptune, voie-lactee : Solar System Scope (https://www.solarsystemscope.com/textures/), licence Creative Commons Attribution 4.0 (https://creativecommons.org/licenses/by/4.0/), copiées depuis l’exemple « planets-qml » de Qt 3D. Modifications : réencodage JPEG ; rugosité = inverse de la carte des océans ; anneaux redécoupés en bande radiale ; carte du ciel éclaircie.
+- hd-terre-nuit : lumières des villes, NASA (Earth Observatory), copiée depuis les exemples de three.js (r160).
+- Les anciennes cartes (terre, mars, jupiter, saturne, neptune, pluton) restent comme secours.

@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-dd244206e0';
+const CACHE = 'amidesmots-c583f948c9';
 const FICHIERS = [
  "./",
  "index.html",
@@ -31,6 +31,7 @@ const FICHIERS = [
  "js/apprentissage-adaptatif.js",
  "js/tuteur-pedagogique.js",
  "js/professeur-ia.js",
+ "js/difficulte.js",
  "js/jeu.js",
  "js/mod-base.js",
  "js/mod-ligue.js",
@@ -59,6 +60,8 @@ const FICHIERS = [
  "js/mod-documents.js",
  "js/mod-ifsi.js",
  "js/mod-avocat.js",
+ "js/mod-concours-pts.js",
+ "js/mod-labo-pts.js",
  "js/mod-grandes-ecoles.js",
  "js/mod-liens-specialites.js",
  "js/mod-cahier.js",
@@ -980,6 +983,14 @@ const FICHIERS = [
  "js/mat-snt-30-1.js",
  "js/mat-ens-sci-1re-30-1.js",
  "js/mat-rh-30-2.js",
+ "js/mat-police-scientifique-30-1.js",
+ "js/mat-police-scientifique-30-2.js",
+ "js/mat-police-scientifique-30-3.js",
+ "js/mat-police-scientifique-30-4.js",
+ "js/mat-police-scientifique-30-5.js",
+ "js/mat-police-scientifique-30-6.js",
+ "js/mat-police-scientifique-exos.js",
+ "js/mat-police-scientifique-niveau.js",
  "js/mat-batiment-30-2.js",
  "js/mat-banque-30-1.js",
  "js/mat-juriste-30-1.js",
@@ -1128,6 +1139,8 @@ const FICHIERS = [
  "js/mat-psychologie-20-1.js",
  "js/mat-psychologie-20-2.js",
  "js/cours-fiches-mathematicien-infini-en.js",
+ "js/maths-chapeau.js",
+ "js/rappels-definitions.js",
  "js/mat-defis-plus.js",
  "js/mat-defis-francais.js",
  "js/mat-defis-histoire.js",
@@ -1204,6 +1217,9 @@ const FICHIERS = [
  "js/perf-3d.js",
  "js/ultra-3d.js",
  "js/langue-3d.js",
+ "js/secours-3d.js",
+ "js/mod-controle-classe.js",
+ "js/eclairage-photo-3d.js",
  "js/deplacement-3d.js",
  "js/realisme-3d.js",
  "js/rotors-3d.js",
@@ -1228,6 +1244,7 @@ const FICHIERS = [
  "js/capacitor-voix.js",
  "js/figures.js",
  "js/figures-questions.js",
+ "js/figures-pts.js",
  "js/maths-en.js",
  "js/maths-es.js",
  "js/maths-de.js",
@@ -1654,7 +1671,7 @@ const FICHIERS = [
  "img/ombres/2744.webp",
  "img/ombres/2b50.webp"
 ];
-// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 39 Mo) n'est plus téléchargée d'avance :
+// v5.75 : la 3D (village, Mots City, three.js, modèles — environ 45 Mo) n'est plus téléchargée d'avance :
 // elle est gardée seulement quand on l'ouvre. Le premier lancement est plus rapide et consomme moins de données.
 const LOURDS = [
  "monde-3d.html",
@@ -1852,7 +1869,37 @@ const LOURDS = [
  "js/trad-3d/univers-en.js",
  "js/trad-3d/univers-es.js",
  "js/trad-3d/univers-it.js",
- "js/trad-3d/univers-pt.js"
+ "js/trad-3d/univers-pt.js",
+ "assets/planetes/hd-anneaux-saturne.png",
+ "assets/planetes/hd-jupiter.jpg",
+ "assets/planetes/hd-lune-relief.jpg",
+ "assets/planetes/hd-lune.jpg",
+ "assets/planetes/hd-mars-relief.jpg",
+ "assets/planetes/hd-mars.jpg",
+ "assets/planetes/hd-mercure-relief.jpg",
+ "assets/planetes/hd-mercure.jpg",
+ "assets/planetes/hd-neptune.jpg",
+ "assets/planetes/hd-saturne.jpg",
+ "assets/planetes/hd-soleil.jpg",
+ "assets/planetes/hd-terre-nuages.jpg",
+ "assets/planetes/hd-terre-nuit.jpg",
+ "assets/planetes/hd-terre-relief.jpg",
+ "assets/planetes/hd-terre-rugosite.jpg",
+ "assets/planetes/hd-terre.jpg",
+ "assets/planetes/hd-uranus.jpg",
+ "assets/planetes/jupiter.jpg",
+ "assets/planetes/mars.jpg",
+ "assets/planetes/neptune.jpg",
+ "assets/planetes/pluton.jpg",
+ "assets/planetes/saturne.jpg",
+ "assets/planetes/terre.jpg",
+ "assets/planetes/voie-lactee.jpg",
+ "assets/hdri/lab.exr",
+ "assets/hdri/park.exr",
+ "assets/hdri/studio.exr",
+ "assets/hdri/warehouse.exr",
+ "vendor/jsm/loaders/EXRLoader.js",
+ "vendor/jsm/libs/fflate.module.js"
 ];
 // v10.9 : cache:'reload' — les fichiers de la nouvelle version sont pris sur le serveur, jamais dans le cache HTTP du navigateur
 // (sinon, sur un hébergement qui garde les fichiers quelques minutes, d'anciens fichiers pouvaient entrer dans la nouvelle version).

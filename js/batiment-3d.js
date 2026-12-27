@@ -12,6 +12,7 @@ import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.j
 import {ultraVoulu, retenirUltra, rendreUltra, arriveeCinema} from './ultra-3d.js';   // v15.39 : ✨ Ultra (halo, SMAA, caméra cinéma)
 import {qualiteAuto} from './perf-3d.js';
 import {deplacement3D} from './deplacement-3d.js';   // v15.43 : croix de déplacement sous le zoom   // v15.39 : qualité adaptative, comme les autres vues 3D
+import {eclairagePhoto} from './eclairage-photo-3d.js';
 const T = s => { if(typeof s !== 'string' || !s) return s; (window.__T3D_VUS || (window.__T3D_VUS = new Set())).add(s); return window.T3D ? window.T3D(s) : s; };   // v15.42 : langue de l’appli (__T3D_VUS : textes vus, pour les tests)
 const $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches;
@@ -22,7 +23,7 @@ rendu.outputColorSpace = THREE.SRGBColorSpace; rendu.toneMapping = THREE.ACESFil
 rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFSoftShadowMap;
 const etiq = new CSS2DRenderer(); etiq.setSize(innerWidth, innerHeight); Object.assign(etiq.domElement.style, { position:'fixed', inset:'0', pointerEvents:'none' }); document.body.appendChild(etiq.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x10141c);
-const pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; eclairagePhoto(rendu, scene, 'lab', { intensite:0.8 });   // v15.53 : reflets d’une vraie photo à 360° (CC0)
 const cam = new THREE.PerspectiveCamera(40, innerWidth / innerHeight, 0.1, 500);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.enableZoom = false;   // v15.43 : zoom doux maison (molette, + / −, glissière)
 rendu.localClippingEnabled = true;   // v15.43 : coupe de la pièce examinée
