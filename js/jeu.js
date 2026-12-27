@@ -3031,7 +3031,7 @@
   const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup', 'Metiers'];
   // v14.84 : les métiers et études supérieures sont comptés à part (niveau « Metiers ») au lieu d’être noyés dans la classe de l’élève.
   const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'police-scientifique', 'master', 'sophrologue',
-    'prototypiste-aero', 'batiment', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles'];
+    'prototypiste-aero', 'batiment', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles', 'scientifique'];
   function compterSection(niveau, matiere){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
     const m = String(matiere || ''), n = METIERS_SECTION.includes(m) ? 'Metiers' : String(niveau || ''); if(!NIV_SECTION.includes(n) || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(m)) return;
@@ -4180,7 +4180,8 @@
     const M = window.MATIERES, e = etatMatieres(); if(!M) return '';
     const v3 = ecran === 'matieres' && e.vue3d;   // v15.05 : la 3D se choisit comme une classe
     const chips = M.NIVEAUX.map(n => '<button class="petit-bouton' + (n === e.classe && !v3 ? ' actif' : '') + '" data-a="ma-classe" data-v="' + n + '|' + ecran + '" aria-pressed="' + (n === e.classe && !v3) + '">' + esc(nomClasse(n)) + '</button>').join('') +
-      (ecran === 'matieres' ? '<button class="petit-bouton choix-3d' + (v3 ? ' actif' : '') + '" data-a="ma-3d" aria-pressed="' + v3 + '">' + esc(TXT('🌐 3D')) + '</button>' : '');
+      (ecran === 'matieres' ? '<button class="petit-bouton choix-3d' + (v3 ? ' actif' : '') + '" data-a="ma-3d" aria-pressed="' + v3 + '">' + esc(TXT('🌐 3D')) + '</button>' : '') +
+      (ecran === 'matieres' && MODULES.actions && MODULES.actions.metiers ? '<button class="petit-bouton choix-metiers" data-a="metiers">' + esc(MODULES.tx ? MODULES.tx('💼 Métiers') : '💼 Métiers') + '</button>' : '');   // v15.63 : onglet Métiers
     return (e.classe ? '' : '<p class="pieges-intro ma-classe-question">🎒 ' + TXT('Tu es en quelle classe ? Choisis-la : on ne te montre que tes matières, et chacune s’ouvre directement à ton niveau.') + '</p>') +
       '<div class="ma-classe" role="group" aria-label="' + esc(TXT('Ma classe :')) + '">' +
       (e.classe ? '<span class="petit">🎒 ' + TXT('Ma classe :') + '</span> ' : '') +
@@ -4922,6 +4923,7 @@
       case 'ma-classe': { const [n, ecran] = String(v).split('|'), M = window.MATIERES;
         if(M && M.NIVEAUX.includes(n)){ const e = etatMatieres(); e.classe = n; e.niveau = n; e.tout = false; e.vue3d = false; if(window.MATHS && MATHS.NIVEAUX.includes(n)) etatMaths().niveau = n; garder(); }
         return ecran === 'examens' ? examensAccueil() : ecran === 'annales' ? annalesAccueil() : matieresAccueil(); }
+      case 'metiers': { if(MODULES.actions.metiers) return MODULES.actions.metiers(); return matieresAccueil(); }   // v15.63 : onglet Métiers (js/mod-metiers.js)
       case 'ma-3d': { if(window.MATIERES){ const e = etatMatieres(); e.vue3d = !e.vue3d; garder(); } return matieresAccueil(); }   // v15.05
       case 'matieres-tout': { if(window.MATIERES){ const e = etatMatieres(); e.tout = !e.tout; garder(); }
         return v === 'examens' ? examensAccueil() : v === 'annales' ? annalesAccueil() : matieresAccueil(); }

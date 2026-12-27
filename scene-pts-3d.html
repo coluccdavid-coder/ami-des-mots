@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1RkuOKYlCLaXova92cwjAggvNsoscp/c4ZI4DMO7ziw='; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="img/icone.svg">
+<title>Ami des mots — Scène d’infraction en 3D</title>
+<!-- v15.62 : scène d’infraction en 3D pour le concours de technicien de police scientifique (cambriolage d’un appartement).
+     Pièce, mobilier et traces construits en code ; on s’équipe, on photographie, on cherche les traces (lumière spécialisée),
+     on choisit la bonne technique, on place les cavaliers numérotés et les scellés, puis on lit le rapport. Code : js/scene-pts-3d.js -->
+<style>
+:root{--fond:#0d1118;--bord:#2f3a56;--texte:#eef1fb;--doux:#a9b2cf;--accent:#ffcc33}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--fond);color:var(--texte);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0}
+#panneau{position:fixed;top:12px;left:12px;width:320px;max-height:calc(100% - 24px);overflow:auto;background:rgba(16,21,36,.93);backdrop-filter:blur(6px);border:1px solid var(--bord);border-radius:14px;padding:12px 14px;z-index:3}
+h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--doux);margin:14px 0 6px}
+.btn{background:#1d2542;color:var(--texte);border:1px solid var(--bord);border-radius:9px;padding:7px 9px;cursor:pointer;font:inherit;font-size:13.5px;margin:2px 0}
+.btn.actif{background:var(--accent);color:#2a1800;border-color:var(--accent);font-weight:700}.btn:hover{filter:brightness(1.15)}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:4px;align-items:center}.grille3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}.grille3 a{text-align:center;text-decoration:none;font-size:12.5px}.grille3 a.actif{background:var(--accent);color:#2a1800;font-weight:700}#rapport textarea{width:100%;min-height:220px;font:inherit;background:#0f1424;color:var(--texte);border:1px solid var(--bord);border-radius:10px;padding:10px}.large{width:100%}
+.note{font-size:12.5px;color:var(--doux)}
+#etapes{list-style:none;margin:0;padding:0}#etapes li{font-size:13.5px;padding:2px 0}#etapes li.ok::before{content:"✅ "}#etapes li:not(.ok)::before{content:"⬜ "}
+#scelles{font-size:13px;margin:0;padding-left:18px}
+#info{position:fixed;right:12px;bottom:12px;width:410px;max-width:calc(100% - 24px);max-height:70%;overflow:auto;background:rgba(16,21,36,.96);border:1px solid var(--bord);border-radius:14px;padding:14px;z-index:3;display:none}
+#info b.nom{font-size:18px;display:block}#info p{margin:6px 0}#info .choix .btn{display:block;width:100%;text-align:left;margin:4px 0}
+#info .bien{color:#8ff0a4}#info .mal{color:#ffb0a0}
+#fermer{float:right;background:none;border:none;color:var(--doux);font-size:20px;cursor:pointer}
+#message{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:rgba(16,21,36,.95);border:1px solid var(--accent);border-radius:10px;padding:8px 14px;z-index:5;display:none;max-width:90%}
+#rapport{position:fixed;inset:0;background:rgba(5,8,14,.92);z-index:8;display:none;overflow:auto;padding:24px 16px}
+#rapport .boite{max-width:720px;margin:0 auto;background:#141b2e;border:1px solid var(--bord);border-radius:16px;padding:18px 20px}
+#rapport td{padding:3px 10px 3px 0;vertical-align:top}
+#viseur{position:fixed;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid rgba(255,255,255,.55);border-radius:50%;pointer-events:none;z-index:2}
+#chargement{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fond);z-index:10}
+#plier{display:none}
+@media (max-width:700px){#panneau{width:auto;right:12px;max-height:40vh;top:auto;bottom:12px}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}#info{bottom:auto;top:12px;max-height:46vh}}
+</style>
+<script src="js/langue-3d.js" data-trad="scenepts"></script>
+<script src="js/scene-pts-3d-donnees.js"></script>
+<script src="js/secours-3d.js" data-page="scenepts"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
+<script type="module" src="js/scene-pts-3d.js"></script>
+</head><body><main id="page-3d">
+<div id="chargement">Préparation de la scène d’infraction…</div>
+<div id="scene"></div>
+<div id="viseur"></div>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="panneau">
+  <div class="toujours"><a href="index.html" class="btn" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a> <button class="btn" id="plier">▾ Options</button></div>
+  <h1 class="toujours">🚨 Scène d’infraction en 3D</h1>
+  <div class="grille3" id="choix-scene" role="group" aria-label="Scène"></div>
+  <div class="grille2" style="margin-top:6px"><button class="btn" id="b-examen" title="Mode examen : 15 minutes, sans aide, rapport à rédiger">🎓 Mode examen</button><span class="note" id="chrono-examen" aria-live="polite"></span></div>
+  <p class="note" id="intro">Cambriolage d’un appartement en journée. La porte a été forcée, la fenêtre est brisée, la commode a été fouillée. Tu es le technicien de police scientifique : fais les constatations dans l’ordre.</p>
+  <h2>Étapes</h2>
+  <ul id="etapes">
+    <li id="et-tenue">S’équiper : tenue de protection complète</li>
+    <li id="et-ensemble">Photographier la vue d’ensemble</li>
+    <li id="et-traces">Traiter les traces : <span id="nb-traces">0</span> sur <span id="tot-traces">10</span></li>
+    <li id="et-clore">Clore la scène et lire le rapport</li>
+  </ul>
+  <div class="grille2" style="margin-top:8px">
+    <button class="btn" id="b-tenue">🥼 S’équiper</button>
+    <button class="btn" id="b-ensemble">📷 Vue d’ensemble</button>
+    <button class="btn" id="b-lumiere">🔦 Lumière spécialisée</button>
+    <button class="btn" id="b-cavaliers">🔢 Cavaliers</button>
+  </div>
+  <p class="note">Touche un objet pour l’examiner. Certaines traces sont latentes : elles n’apparaissent qu’avec la lumière spécialisée.</p>
+  <h2>Se placer</h2>
+  <div class="grille2" id="vues">
+    <button class="btn" data-v="ensemble">🏠 Vue d’ensemble</button>
+    <button class="btn" data-v="porte">🚪 Porte d’entrée</button>
+    <button class="btn" data-v="fenetre">🪟 Fenêtre</button>
+    <button class="btn" data-v="table">🍽️ Table</button>
+    <button class="btn" data-v="commode">🗄️ Commode</button>
+    <button class="btn" data-v="sol">👣 Sol</button>
+  </div>
+  <h2>Scellés <span id="nb-scelles">0</span></h2>
+  <ol id="scelles"></ol>
+  <h2>Score <span id="score">0</span> / 100</h2>
+  <button class="btn large" id="b-clore">✅ Clore la scène</button>
+  <button class="btn large" id="b-recommencer">🔁 Recommencer</button>
+  <p class="note" id="meilleur"></p>
+  <p class="note">Simulation pédagogique construite pour l’appli : pièce, objets et traces sont imaginaires.</p>
+</div>
+<div id="info" tabindex="0" role="region" aria-label="Fiche"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
+<div id="rapport" role="dialog" aria-modal="true"><div class="boite" id="rapport-corps"></div></div>
+<script src="js/config-site.js"></script><script src="js/compter-3d.js" data-page="scenepts"></script></main></body></html>

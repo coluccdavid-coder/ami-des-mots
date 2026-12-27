@@ -82,7 +82,7 @@
       const bon = nb === 1 ? 'un seul contributeur, homozygote à ce marqueur' : nb === 2 ? 'un seul contributeur, hétérozygote à ce marqueur' : 'un mélange d’au moins deux personnes';
       return item('adn', n, 'Un électrophorégramme montre ' + nb + (nb > 1 ? ' pics nets' : ' pic net') + ' à ce marqueur. Quelle lecture est la plus probable ?', bon,
         [['un seul contributeur, homozygote à ce marqueur', 'Homozygote : un seul pic.'], ['un seul contributeur, hétérozygote à ce marqueur', 'Hétérozygote : deux pics.'], ['un mélange d’au moins deux personnes', 'Un mélange donne en général plus de deux pics à un marqueur.'], ['un résultat forcément contaminé', 'Le nombre de pics se lit avant de parler de contamination.']],
-        'Une personne a au plus deux allèles par marqueur : un pic = homozygote, deux pics = hétérozygote, trois pics nets ou plus = mélange.', { figure:{ t:'pts', k:'egram', locus:pick(LOCI, r)[0], pics } });
+        'Une personne a au plus deux allèles par marqueur : un pic = homozygote, deux pics = hétérozygote, trois pics nets ou plus = mélange.', { contexte:'Situation : l’électrophorégramme montre, pour un marqueur, un pic par allèle détecté dans la trace. L’axe horizontal donne le numéro de l’allèle ; un pic net est un allèle présent.', figure:{ t:'pts', k:'egram', locus:pick(LOCI, r)[0], pics } });
     }
     const loci = melange(LOCI, r).slice(0, 4);
     const geno = () => loci.map(([, a, b]) => { const x = a + Math.floor(r() * (b - a + 1)), y = a + Math.floor(r() * (b - a + 1)); return [Math.min(x, y), Math.max(x, y)]; });
@@ -90,13 +90,17 @@
     const autre = (g, k) => g.map((p, i) => { if(!k.includes(i)) return p; const [, a, b] = loci[i]; let q; do { q = [a + Math.floor(r() * (b - a + 1)), p[1]]; q.sort((u, v) => u - v); } while(q[0] === p[0] && q[1] === p[1]); return q; });
     const diff1 = Math.floor(r() * 4), refs = [trace, autre(trace, [diff1]), autre(trace, [(diff1 + 1) % 4, (diff1 + 2) % 4])];
     const ligne = (nom, g) => nom + ' : ' + loci.map(([l], i) => l + ' (' + g[i][0] + ', ' + g[i][1] + ')').join(' ; ');
-    const contexte = [ligne('Trace', trace), ...refs.map((g, i) => ligne(noms[i], g))].join(' — ');
+    // v15.63 : le tableau des profils est dessiné (figure « profils ») ; la situation dit sur quoi repose l’exercice ; chaque erreur est expliquée marqueur par marqueur.
+    const figure = { t:'pts', k:'profils', loci:loci.map(([l]) => l), lignes:[['Trace', trace], ...noms.map((nm, i) => [nm, refs[i]]).sort((a, b) => a[0] < b[0] ? -1 : 1)] };
+    const contexte = 'Situation : une trace prélevée sur la scène a été analysée sur quatre marqueurs génétiques (STR). À chaque marqueur, une personne a deux allèles, un de chaque parent ; les nombres sont des nombres de répétitions. Compare la trace aux profils du tableau.';
+    const ecarts = g => loci.map(([l], i) => g[i][0] === trace[i][0] && g[i][1] === trace[i][1] ? null : l + ' : ' + g[i][0] + ' et ' + g[i][1] + ' au lieu de ' + trace[i][0] + ' et ' + trace[i][1]).filter(Boolean);
+    const detail = k => noms[k] + ' diffère : ' + ecarts(refs[k]).join(' ; ') + '. Une seule différence nette suffit à l’exclure.';
     if(t === 0) return item('adn', n, 'Quel profil de référence correspond à la trace sur les quatre marqueurs ?', noms[0],
-      [[noms[1], noms[1] + ' diffère au marqueur ' + loci[diff1][0] + '.'], [noms[2], noms[2] + ' diffère à deux marqueurs.'], ['aucun profil', 'Compare marqueur par marqueur : un profil concorde partout.']],
-      noms[0] + ' concorde sur les quatre marqueurs ; une seule différence suffit à exclure. Une concordance se pèse ensuite par un calcul statistique.', { contexte });
+      [[noms[1], detail(1)], [noms[2], detail(2)], ['aucun profil', noms[0] + ' a exactement les mêmes allèles que la trace sur les quatre marqueurs : compare colonne par colonne.']],
+      'Méthode : comparer la trace à chaque profil, marqueur par marqueur. ' + noms[0] + ' concorde partout ; ' + noms[1] + ' et ' + noms[2] + ' sont exclus. Une concordance se pèse ensuite par un rapport de vraisemblance.', { contexte, figure });
     return item('adn', n, 'À quel marqueur ' + noms[1] + ' diffère-t-il de la trace ?', loci[diff1][0],
-      loci.filter((_, i) => i !== diff1).map(([l]) => [l, 'À ' + l + ', ' + noms[1] + ' et la trace ont les mêmes allèles.']),
-      'Une seule différence nette suffit à exclure ' + noms[1] + ' comme source de la trace, quel que soit le nombre de concordances ailleurs.', { contexte });
+      loci.filter((_, i) => i !== diff1).map(([l], k) => [l, 'À ' + l + ', ' + noms[1] + ' a les mêmes allèles que la trace. ' + detail(1)]),
+      'Méthode : lire chaque colonne du tableau. ' + detail(1), { contexte, figure });
   }
 
   // 📐 Dosage : A = k × c ; lecture, absorbance attendue, dilution.
@@ -147,11 +151,19 @@
     { id:'alcool', ic:'🌬️', nom:'Mesurer l’alcoolémie', sous:'De l’air expiré à l’alcoolémie, et les seuils de la loi', gen:genAlcool },
     { id:'stries', ic:'🔬', nom:'Microscope de comparaison', sous:'Concordance ou discordance des stries ?', gen:genStries }
   ];
+  // v15.63 : sur quoi repose chaque manipulation (affiché en « Énoncé » au-dessus de la question).
+  const SITUATION = {
+    revelation:'Situation : cambriolage. Le révélateur dépend du support : poreux (papier, carton), non poreux et sec (verre, plastique, peinture), adhésif ou mouillé. Les méthodes optiques passent toujours en premier.',
+    chromato:'Situation : une poudre saisie est analysée par chromatographie sur couche mince. Rf = distance de la tache ÷ distance du front de l’éluant ; dans les mêmes conditions, une même substance a le même Rf.',
+    dosage:'Situation : le laboratoire dose une substance par spectrophotométrie. Des étalons de concentration connue donnent la droite A = k × c (loi de Beer-Lambert) : on y lit la concentration de l’échantillon.',
+    alcool:'Situation : contrôle à l’éthylomètre homologué. En France, 1 mg/L d’air expiré correspond à 2 g/L d’alcoolémie. Seuils : 0,25 mg/L (0,10 en permis probatoire) pour la contravention, 0,40 mg/L pour le délit.',
+    stries:'Situation : le projectile A, retrouvé sur la scène, est comparé au projectile B, tiré au laboratoire pour comparaison. Le canon laisse des stries : si elles se prolongent de A à B, elles concordent.'
+  };
   function serie(id, nb, graine){
     const L = LABOS.find(l => l.id === id); if(!L) return [];
     let s = graine == null ? Math.floor(Math.random() * 1e9) : graine; const r = () => (s = (s * 1103515245 + 12345) % 2147483648) / 2147483648;
     const out = [], vus = new Set(); let n = 0, essais = 0;
-    while(out.length < (nb || 6) && essais++ < 200){ const q = L.gen(r, n); if(q && !vus.has(q.enonce + '|' + (q.contexte || '') + '|' + JSON.stringify(q.figure || ''))){ vus.add(q.enonce + '|' + (q.contexte || '') + '|' + JSON.stringify(q.figure || '')); q.id = 'pts-labo:' + id + ':' + out.length; q.consigne = L.ic + ' ' + tx(L.nom) + ' — ' + (out.length + 1) + '/' + (nb || 6); out.push(q); n++; } }
+    while(out.length < (nb || 6) && essais++ < 200){ const q = L.gen(r, n); if(q && !vus.has(q.enonce + '|' + (q.contexte || '') + '|' + JSON.stringify(q.figure || ''))){ vus.add(q.enonce + '|' + (q.contexte || '') + '|' + JSON.stringify(q.figure || '')); q.id = 'pts-labo:' + id + ':' + out.length; if(!q.contexte && SITUATION[id]) q.contexte = SITUATION[id]; q.consigne = L.ic + ' ' + tx(L.nom) + ' — ' + (out.length + 1) + '/' + (nb || 6); out.push(q); n++; } }
     return out;
   }
 
@@ -173,5 +185,5 @@
   M.cartes['matiere-ecran'].push(() => { const A = api(); if(A.etatMatieres().derniere !== 'police-scientifique') return '';
     return '<div class="cartes-anglais">' + M.carte('pts-labo', '', '🧪', A.esc(tx('🧪 Laboratoire virtuel')).replace(/^🧪 /, ''), A.esc(tx('Six manipulations générées à chaque séance, corrigées pas à pas'))) + '</div>'; });
   Object.assign(M.actions, { 'pts-labo':v => v ? lancer(v) : accueil() });
-  window.AMI_LABO_PTS = { LABOS, serie };
+  window.AMI_LABO_PTS = { LABOS, serie, SITUATION };
 })();

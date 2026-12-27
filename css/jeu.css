@@ -2457,3 +2457,21 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .pts-grille label, .pts-grille-oral label{ display:flex; gap:.5em; align-items:flex-start; }
 .pts-grille-oral{ list-style:none; padding:0; display:grid; gap:.3em; }
 .pts-question{ font-size:1.1em; }
+
+/* v15.61 : 📚 Préparer le concours PTS */
+.pts-prepa-bloc { text-align:left; margin:.8em 0; padding:.6em .9em; border-radius:12px; background:var(--carte, rgba(255,255,255,.06)); }
+.pts-prepa-bloc h3 { margin:.2em 0 .4em; } .pts-prepa-bloc h4 { margin:.6em 0 .2em; }
+.pts-prepa-bloc ul, .pts-prepa-bloc ol { padding-left:1.3em; margin:.2em 0; } .pts-prepa-bloc li { margin:.25em 0; line-height:1.45; }
+.pts-sommaire { text-align:left; } .pts-sommaire ol { padding-left:1.3em; columns:2 14em; } .pts-sommaire a { color:inherit; }
+
+/* v15.63 : tableau de profils génétiques */
+.fig-svg .fig-cadre{ fill:none; stroke:currentColor; stroke-opacity:.25; }
+
+/* v15.65 : 🩺 QCM à réponses multiples (concours blanc santé) */
+.sante-props{ display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+.sante-prop{ text-align:left; padding:12px 14px; border-radius:12px; border:2px solid rgba(127,127,160,.35); background:var(--carte, rgba(255,255,255,.06)); color:inherit; font:inherit; cursor:pointer; line-height:1.4; }
+.sante-prop b{ display:inline-block; min-width:1.6em; }
+.sante-prop.coche{ border-color:#3fb37f; background:rgba(63,179,127,.18); }
+.sante-prop:disabled{ opacity:.75; cursor:default; }
+.sante-corr{ list-style:none; padding:0; text-align:left; } .sante-corr li{ margin:6px 0; padding:8px 10px; border-radius:10px; }
+.sante-corr li.bien{ background:rgba(63,179,127,.14); } .sante-corr li.mal{ background:rgba(230,90,70,.16); }

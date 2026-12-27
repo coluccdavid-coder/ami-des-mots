@@ -235,6 +235,42 @@ function section_parents(PDO $db, callable $e): string {
   return $h . '</section>';
 }
 
+// ── v15.63 : 💼 métiers étudiés — quels métiers et études supérieures sont utilisés, sur 7, 30 et 90 jours, avec des noms lisibles.
+// Source : les compteurs anonymes des sections (niveau « Metiers », envoyé par jeu.js quand une série est lancée dans un métier)
+// et des pages 3D propres à un métier. Un appareil compte au plus une fois par jour et par métier. ──
+const NOMS_METIERS = ['medecine' => '🩺 Médecine (PASS, LAS)', 'medecine-clinique' => '🏥 Médecine clinique et internat', 'infirmier' => '💉 Infirmier (IFSI)', 'psychologie' => '🧠 Psychologue',
+  'sophrologue' => '🧘 Sophrologue', 'police-scientifique' => '🔬 Technicien de police scientifique', 'droit' => '⚖️ Droit', 'juriste' => '📜 Juriste', 'astro' => '🔭 Astrophysique',
+  'astrophysicien' => '🌌 Astrophysicien', 'mathematicien' => '🧮 Mathématicien', 'geneticien' => '🧬 Généticien', 'geophysicien' => '🌋 Géophysicien', 'geologue' => '🪨 Géologue et climatologue',
+  'scientifique' => '⚗️ Chercheur scientifique', 'nasa' => '🚀 Objectif NASA', 'ingenieur' => '⚙️ Ingénieur', 'informatique' => '💻 Informatique et cybersécurité',
+  'prototypiste-aero' => '🛩️ Prototypiste en aéronautique', 'aerospatial' => '✈️ Aéronautique et spatial', 'batiment' => '🔧 Métiers du bâtiment', 'architecte' => '🏛️ Architecte',
+  'enseignant' => '🍎 Enseignant', 'banque' => '🏦 Banque, finance et assurance', 'rh' => '👥 Ressources humaines', 'grandes-ecoles' => '🎓 Grandes écoles', 'master' => '🎓 Niveau master'];
+const PAGES3D_METIERS = ['scenepts' => 'police-scientifique', 'batiment' => 'batiment', 'atelier' => 'prototypiste-aero', 'atlas' => 'medecine'];
+function section_metiers(PDO $db, callable $e): string {
+  $t = '<section><h2>💼 Métiers étudiés</h2>';
+  try { $l = $db->query("SELECT jour, niveau, matiere, SUM(n) n FROM ami_sections WHERE jour >= '" . gmdate('Y-m-d', time() - 89 * 86400) . "' AND niveau IN ('Metiers', '3D') GROUP BY jour, niveau, matiere")->fetchAll(); }
+  catch (Throwable $x) { return $t . '<p>Table <code>ami_sections</code> absente : relancez <code>schema.sql</code>.</p></section>'; }
+  $t .= '<p class="petit">Compteurs anonymes : un appareil compte au plus une fois par jour pour chaque métier où il lance une série (et pour la page 3D du métier). Aucun identifiant, aucun nom.</p>';
+  $j7 = gmdate('Y-m-d', time() - 6 * 86400); $j30 = gmdate('Y-m-d', time() - 29 * 86400); $j14 = gmdate('Y-m-d', time() - 13 * 86400);
+  $m = []; $tri = [];
+  foreach ($l as $r) {
+    $id = $r['niveau'] === '3D' ? (PAGES3D_METIERS[$r['matiere']] ?? null) : $r['matiere']; if ($id === null) continue;
+    $c = $r['niveau'] === '3D' ? 'p3d' : 'series'; $n = (int) $r['n'];
+    $m[$id] = $m[$id] ?? ['j7' => 0, 'j30' => 0, 'j90' => 0, 'prec7' => 0, 'p3d' => 0];
+    $m[$id]['j90'] += $n; if ($r['jour'] >= $j30) $m[$id]['j30'] += $n; if ($r['jour'] >= $j7) $m[$id]['j7'] += $n; elseif ($r['jour'] >= $j14) $m[$id]['prec7'] += $n;
+    if ($c === 'p3d' && $r['jour'] >= $j30) $m[$id]['p3d'] += $n;
+  }
+  if (!$m) return $t . '<p>Pas encore de données : elles apparaîtront dès qu’un élève lancera une série dans un métier.</p></section>';
+  uasort($m, fn($a, $b) => [$b['j30'], $b['j90']] <=> [$a['j30'], $a['j90']]); $tot = max(1, array_sum(array_column($m, 'j30'))); $haut = max(1, max(array_column($m, 'j30')));
+  $h = '<table><tr><th>Métier</th><th>7 jours</th><th>Évolution</th><th>30 jours</th><th>Part</th><th>dont 3D</th><th>90 jours</th><th style="width:22%"></th></tr>';
+  foreach ($m as $id => $x) {
+    $evo = $x['prec7'] ? round(100 * ($x['j7'] - $x['prec7']) / $x['prec7']) : null;
+    $h .= '<tr><td>' . $e(NOMS_METIERS[$id] ?? $id) . '</td><td><strong>' . $x['j7'] . '</strong></td><td>' . ($evo === null ? ($x['j7'] ? '🆕' : '—') : ($evo >= 0 ? '▲ +' : '▼ ') . $evo . ' %') . '</td><td><strong>' . $x['j30'] . '</strong></td><td>' . round(100 * $x['j30'] / $tot) . ' %</td><td>' . ($x['p3d'] ?: '—') . '</td><td>' . $x['j90'] . '</td>'
+      . '<td><span style="display:inline-block;height:10px;background:#f0a83a;width:' . round(100 * $x['j30'] / $haut) . '%"></span></td></tr>';
+  }
+  $jamais = array_diff(array_keys(NOMS_METIERS), array_keys($m));
+  return $t . $h . '</table>' . ($jamais ? '<p class="petit">Pas encore étudiés sur 90 jours : ' . $e(implode(', ', array_map(fn($k) => NOMS_METIERS[$k], $jamais))) . '.</p>' : '') . '</section>';
+}
+
 // ── v13.46 : sections les plus utilisées sur 30 jours : par niveau (CM2, 6e…), par matière et par couple niveau + matière.
 // Chaque appareil compte au plus une fois par jour et par section : le nombre approche les « élèves-jours » de chaque section. ──
 function section_sections(PDO $db, callable $e): string {
@@ -374,7 +410,7 @@ function section_budget_ia(PDO $db, string $j, callable $e, string $msg): string
 // publier() : voir veille-publier.php (partagé avec la publication automatique de la veille).
 $j = $e($_SESSION['jeton']);
 $l = $db->query("SELECT * FROM ami_veille WHERE statut = 'a_valider' ORDER BY id")->fetchAll();
-$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_budget_ia($db, $j, $e, $msgBudget ?? '') . section_frequentation($db, $e) . section_sections($db, $e) . section_parents($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []);
+$out = (($_GET['ok'] ?? '') === 'offre' ? '<section>✅ Offre enregistrée et publiée.</section>' : '') . section_budget_ia($db, $j, $e, $msgBudget ?? '') . section_frequentation($db, $e) . section_sections($db, $e) . section_metiers($db, $e) . section_parents($db, $e) . section_appareils($db, $e) . section_entonnoir($db, $e) . section_paiements($db, $e) . section_offerts($db, $j, $e, $msgOffert ?? '') . section_plumes($db, $j, $e, $msgPlumes ?? '') . formulaire_offre($db, $j, $e) . section_cadeaux($db, $j, $e, $nouveauxCadeaux ?? []);
 // v13.69 : la veille (titre, explication et propositions à valider) reste groupée dans un même bloc, suivie de l’atelier IA.
 $veille = '<h1>🛠️ Veille des programmes et annales</h1><p class="petit">L’IA a lu les documents officiels. Vérifie, puis publie : le jeu l’affiche à la prochaine ouverture du coin maths.</p>';
 $atelier = section_atelier($db, $j, $e, $msgAtelier ?? '');

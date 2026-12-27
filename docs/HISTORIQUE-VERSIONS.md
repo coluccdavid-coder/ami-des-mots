@@ -5,6 +5,101 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.68 — 🩺 au moins 3 QCM par fiche de cours santé
+
+- 11 nouveaux QCM (js/qcm-sante-4.js), écrits pour l’appli, pour les chapitres qui en avaient le moins : acides nucléiques (composition en bases avec la règle de Chargaff, ADN comparé à l’ARN), chaîne respiratoire, tissus musculaires et conduction nerveuse, fécondation et ovulation, trachée et muscles respiratoires, immunité adaptative, loi de Poiseuille (calcul), probabilités (calcul), acteurs du système de santé, annonce d’une maladie grave.
+- Banque : 161 QCM ; chacune des 46 fiches a désormais au moins 3 QCM, donc « 🎯 S’entraîner sur ce chapitre » propose toujours une vraie série.
+- Test v15.67 renforcé (au moins 3 QCM par fiche).
+- Résultat : suite complète 846 ✔ / 0 ✘.
+
+---
+
+## Version 15.67 — 📖 cours complet santé relié aux QCM
+
+- Nouveau « 📖 Cours complet » dans le concours blanc santé (js/cours-sante.js) : 46 fiches, de 4 à 5 par UE, 268 points de cours écrits pour l’appli (biochimie, biologie cellulaire, histologie et embryologie, anatomie, physiologie, biophysique, biostatistiques, chimie, pharmacologie, santé publique et SHS).
+- Chacun des 150 QCM est relié à sa fiche : après une erreur, la correction propose « 📖 Revoir le cours » vers la bonne fiche (en entraînement, en épreuve par UE et au concours blanc).
+- Depuis une fiche, « 🎯 S’entraîner sur ce chapitre » ne propose que les QCM de ce chapitre.
+- Test v15.67.
+- Résultat : suite complète 846 ✔ / 0 ✘.
+
+---
+
+## Version 15.66 — 🩺 150 QCM santé et concours blanc au format réel
+
+- Banque portée de 48 à 150 QCM à réponses multiples, 15 par UE (js/qcm-sante-2.js et js/qcm-sante-3.js, questions écrites pour l’appli) :
+  - biochimie (Krebs, structure des protéines et de l’ADN, hémoglobine, bêta-oxydation, glycogène, vitamines, néoglucogenèse, cholestérol) ;
+  - biologie cellulaire (mitochondrie, noyau, cytosquelette, transports, mitose, signalisation, réplication, code génétique, réticulum et Golgi) ;
+  - histologie et embryologie (fécondation, implantation, gastrulation, tissus conjonctif, cartilagineux et nerveux, peau, gamétogenèse, placenta, glandes, neurulation) ;
+  - anatomie (reins, nerfs du membre supérieur, foie, membre inférieur, lobes du cerveau, gros vaisseaux, nerfs crâniens, poumons, petit bassin, cœur) ;
+  - physiologie (hémostase, thyroïde, calcium, digestion, système nerveux autonome, acido-basique, contraction musculaire, pression artérielle, reproduction, cellules circulantes) ;
+  - biophysique, biostatistiques (dont deux calculs corrigés), chimie (dont un calcul de dilution), pharmacologie (dont un calcul de pharmacocinétique), santé publique et SHS (indicateurs, prévention, dépistages organisés, histoire, loi de 2002, fin de vie, bioéthique, financement, santé mondiale, relation de soin).
+- Nombre de bonnes réponses varié (de 1 à 5), pour qu’on ne puisse pas deviner en comptant.
+- Concours blanc au format réel : 40 QCM (4 par UE) en 60 minutes.
+- Test v15.65 renforcé (150 QCM, 15 par UE, concours blanc de 40 QCM couvrant les 10 UE).
+- Résultat : suite complète 845 ✔ / 0 ✘.
+
+---
+
+## Version 15.65 — 🩺 concours blanc santé (PASS, L.AS, licence portail santé)
+
+- Nouvelle carte « 🩺 Concours blanc santé » dans la matière Médecine (js/mod-concours-sante.js) :
+  - banque de 48 QCM à réponses multiples écrits pour l’appli (js/qcm-sante.js), sur 10 UE : biochimie, biologie cellulaire, histologie et embryologie, anatomie, physiologie, biophysique, biostatistiques, chimie, pharmacologie, santé publique et SHS ; cinq propositions, de une à cinq vraies, chacune avec sa correction ;
+  - notation par discordances (0 = 1 point, 1 = 0,5, 2 = 0,2, 3 ou plus = 0 ; le barème varie selon les facultés) et note sur 20 ;
+  - 🎯 entraînement corrigé proposition par proposition ; 📚 épreuve par UE chronométrée (1 min 30 par QCM) ; 🎓 concours blanc de 24 QCM de toutes les UE en 36 minutes, note par UE et correction complète ;
+  - 🎤 oraux du second groupe : 12 sujets de 10 minutes (mises en situation, éthique, analyse de document, culture scientifique, jamais sur le projet professionnel), attendus du jury, grille d’auto-évaluation, et évaluation par l’IA de l’appli (barème « sante-oral » dans copie.php et mod-copie.js, avec plafond de budget et secours gratuit inchangés) ;
+  - 📘 règles : licence portail santé dès la rentrée 2027 (décret n° 2026-988 du 23 octobre 2026 : blocs santé, disciplinaire et transversal, deux candidatures, interclassement sur le bloc santé), PASS et L.AS jusqu’en 2028-2029, méthode des QCM ;
+  - 📈 mes résultats : moyenne par UE, UE à retravailler en priorité ; 🫀 accès direct à l’atlas anatomique 3D.
+- Test v15.65.
+- Résultat : suite complète 844 ✔ et 1 ✘ (le test v15.61 attendait l’ancienne liste des copies courtes ; liste élargie à « sante-oral », test v15.61 relancé : ✔), soit 845 ✔ / 0 ✘.
+
+---
+
+## Version 15.64 — 🚨 deux nouvelles scènes 3D et mode examen
+
+- Scène d’infraction en 3D : trois scènes au choix en haut du panneau (adresse « ?s=appartement|vehicule|incendie »).
+  - 🚗 Véhicule volé retrouvé dans un parking souterrain : voiture construite en code (habitacle ouvert, capot levé, vitre du conducteur brisée), néons, piliers ; 10 traces (éclats de verre trempé, antivol forcé, ADN de contact sur le volant et le levier, rétroviseur et poignée latents, ticket de péage latent, mégot, semelle sur le tapis, cheveux, numéro de série meulé).
+  - 🔥 Départ de feu dans un local à poubelles : mur au cône de suie en V, conteneur calciné, sol mouillé, projecteur des pompiers ; 10 traces (cône de suie, débris en contenant hermétique, traînée avec échantillon témoin, jerrican, briquet, semelle dans la suie au film gélatine, cadenas sectionné, multiprise pour l’hypothèse électrique, vitre et interrupteur latents).
+- 🎓 Mode examen pour les trois scènes : 15 minutes chronométrées, un seul essai par trace, aucune correction ni indice pendant l’épreuve ; à la fin, compte rendu de constatations à rédiger, noté sur 20 (traces citées, photos, scellés, tenue, témoin métrique, lumière spécialisée) ; score final = gestes sur 80 + compte rendu sur 20 ; correction complète dans le rapport ; meilleurs scores gardés par scène et par mode.
+- Une trace latente ne peut plus être traitée sans la lumière spécialisée.
+- Moteur réorganisé : une fonction par scène (appartement, vehicule, incendie) qui décrit ses objets, traces, points de vue, éclairage et cavaliers.
+- Traductions des nouveaux textes (js/trad-3d/scenepts-*.js) ; test navigateur étendu aux trois scènes et au mode examen ; test v15.64.
+- Résultat : suite complète 844 ✔ / 0 ✘ ; test navigateur des trois scènes et du mode examen : tout est bon.
+
+## Version 15.63 — 💼 onglet Métiers, métiers étudiés dans l’admin, laboratoire virtuel mieux expliqué
+
+- Nouveau module js/mod-metiers.js : bouton « 💼 Métiers » à côté du choix de la classe, dans l’écran des matières. Les 27 métiers et études supérieures sont rangés en 6 familles (santé et soin, justice et sécurité, sciences et recherche, ingénierie et technique, éducation et entreprise, grandes études), avec une recherche sans accents, le dernier métier ouvert en tête, et un accès direct.
+- Coin admin (serveur-php/admin/index.php) : nouvelle section « 💼 Métiers étudiés » — par métier, utilisations sur 7, 30 et 90 jours, évolution sur une semaine, part, utilisations de la page 3D du métier (la scène d’infraction compte pour la police scientifique), et liste des métiers pas encore étudiés. Le compteur « Métiers » de jeu.js compte aussi « Niveau grand scientifique ».
+- Laboratoire virtuel : chaque manipulation commence par une « Situation » qui dit sur quoi reposent les données et la règle à appliquer ; les profils ADN s’affichent dans un tableau (nouvelle figure « profils ») au lieu d’une ligne de texte ; chaque mauvaise réponse est expliquée marqueur par marqueur, avec une ligne « Méthode ».
+- Test v15.63, et contrôles du laboratoire ajoutés au test v15.62.
+- Résultat : suite complète 841 ✔ / 2 ✘ (versions 15.60 à 15.63 testées ensemble) ; les 2 échecs (ordre des sections du coin admin, critère de langue dans la grille « pts-oral ») ont été corrigés et leurs tests repassés (5 ✔ / 0 ✘) ; test navigateur de la scène 3D : tout est bon.
+
+## Version 15.62 — 🚨 scène d’infraction en 3D
+
+- Nouvelle page scene-pts-3d.html (js/scene-pts-3d.js, données js/scene-pts-3d-donnees.js) : un appartement cambriolé construit en code (parquet, enduit, porte forcée, fenêtre brisée, commode fouillée, mobilier aux arêtes adoucies), ombres douces, occlusion ambiante, éclairage photographique, qualité adaptative.
+- Déroulé d’une constatation : s’équiper, photographier la vue d’ensemble, examiner les objets, photographier avec un témoin métrique, choisir la technique parmi quatre ; cavalier numéroté posé dans la scène et scellé ajouté ; lumière spécialisée qui fait apparaître les traces latentes (verre, poignée, lettre) ; rapport noté sur 100 avec les erreurs à retravailler ; meilleur score gardé sur l’appareil.
+- 10 traces : pesée sur la porte, fragments de verre, fibres, traces de semelles, canette, gant, verre (latente), poignée (latente), lettre (latente), tournevis.
+- Interface traduite (js/trad-3d/scenepts-*.js), version simple sans 3D (js/secours-3d.js), hors ligne (sw.js), carte « 🚨 Scène d’infraction en 3D » dans la matière. Test navigateur : outils/tests-navigateur/test-scene-pts-3d.py.
+- Test v15.62.
+- Résultat : suite complète 841 ✔ / 2 ✘ (versions 15.60 à 15.63 testées ensemble) ; les 2 échecs (ordre des sections du coin admin, critère de langue dans la grille « pts-oral ») ont été corrigés et leurs tests repassés (5 ✔ / 0 ✘) ; test navigateur de la scène 3D : tout est bon.
+
+## Version 15.61 — 📚 préparer le concours PTS, sujets corrigés renforcés, mode IA
+
+- Nouveau module js/mod-prepa-pts.js, carte « 📚 Préparer le concours » : guide du concours, méthode de l’étude de texte et de la composition, méthode et formulaire de sciences, tests psychotechniques, entretien, planning de révision sur 12 semaines, cours complet par domaine (toutes les fiches, avec sommaire).
+- Sujets corrigés : 6 sujets écrits pour l’appli au format du concours (aucune annale recopiée) ; deux nouveaux textes plus longs et plus exigeants (« L’expert, le juge et la tentation de la certitude », « Identifier, une œuvre collective ») ; épreuve de sciences fixe de niveau renforcé (les 20 questions les plus difficiles parmi 80, équilibrées entre maths, biologie et chimie) ; corrigé type de chaque composition (problématique, introduction et conclusion rédigées, plan détaillé).
+- 🤖 Mode IA : la composition et les réponses aux questions du jury passent par « Rédiger ma copie » (vérification gratuite, correction détaillée par l’IA en option) ; nouveaux barèmes « pts » et « pts-oral » dans serveur-php/copie.php ; bouton « Écrire ma réponse et la faire évaluer » dans l’entretien.
+- Test v15.61.
+- Résultat : suite complète 841 ✔ / 2 ✘ (versions 15.60 à 15.63 testées ensemble) ; les 2 échecs (ordre des sections du coin admin, critère de langue dans la grille « pts-oral ») ont été corrigés et leurs tests repassés (5 ✔ / 0 ✘) ; test navigateur de la scène 3D : tout est bon.
+
+## Version 15.60 — 🔬 police scientifique : grandes découvertes, nouveautés, textes et scènes
+
+- Nouveau lot js/mat-police-scientifique-30-7.js : chapitres « Les grandes découvertes de la police scientifique » (Bertillon, Locard et le principe d’échange, Faulds, Galton, Vucetich, Henry, affaire Scheffer, Orfila, Marsh, Lacassagne, Goddard, Landsteiner, Jeffreys, PCR, ninhydrine, cyanoacrylate, FAED et FNAEG) et « Nouveautés et recherche en police scientifique » (SNPS depuis 2021 et ses cinq laboratoires, SILAB, UNPJ depuis 2025, Lab’ADN, GendSAG, kit ADN à puce RFID, portrait-robot génétique admis le 25 juin 2014, recherche en parentèle, généalogie génétique d’investigation autorisée par la loi adoptée le 9 juillet 2026, Janus, séquençage, génotypage probabiliste, isotopes, IA sous contrôle humain), 20 questions et une fiche chacun. La matière passe à 46 chapitres et 920 questions.
+- Mise à jour : l’IRCGN fait partie depuis le 1er septembre 2025 de l’Unité nationale de police judiciaire (UNPJ), qui a succédé au PJGN (chapitre gendarmerie corrigé).
+- Concours blanc : deux nouveaux textes originaux (« Ce que le témoin croit avoir vu », « Le progrès et la mémoire des affaires ») avec 8 questions et un sujet chacun, et un bouton « Un autre texte ».
+- Scènes d’infraction : quatre nouvelles scènes de 7 étapes (accident avec délit de fuite, tags sur une école, vol dans une boutique, sachets de poudre suspecte) et un écran de choix des 8 scènes avec le meilleur résultat de chacune.
+- Sources consultées le 27/12/2026 : gendarmerie.interieur.gouv.fr (UNPJ, Gendinfo), choisirleservicepublic.gouv.fr (SNPS), assemblee-nationale.fr, CNCDH, justice.gouv.fr, rfgenealogie.com.
+- Test v15.60 ; le test v15.58 compte désormais au moins 4 scènes.
+- Résultat : suite complète 841 ✔ / 2 ✘ (versions 15.60 à 15.63 testées ensemble) ; les 2 échecs (ordre des sections du coin admin, critère de langue dans la grille « pts-oral ») ont été corrigés et leurs tests repassés (5 ✔ / 0 ✘) ; test navigateur de la scène 3D : tout est bon.
+
 ## Version 15.59 — 🧪 laboratoire virtuel, concours d’ingénieur PTS et gendarmerie
 
 - Nouveau module js/mod-labo-pts.js, carte « 🧪 Laboratoire virtuel » dans la matière police scientifique : six manipulations générées à chaque séance (valeurs nouvelles, correction calculée, schémas de js/figures-pts.js) :
