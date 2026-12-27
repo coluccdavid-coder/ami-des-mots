@@ -5,6 +5,153 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.59 — 🧪 laboratoire virtuel, concours d’ingénieur PTS et gendarmerie
+
+- Nouveau module js/mod-labo-pts.js, carte « 🧪 Laboratoire virtuel » dans la matière police scientifique : six manipulations générées à chaque séance (valeurs nouvelles, correction calculée, schémas de js/figures-pts.js) :
+  - révéler des traces papillaires selon le support (méthodes optiques d’abord) ;
+  - chromatographie sur couche mince (rapport frontal, comparaison aux références) ;
+  - comparer des profils génétiques sur quatre marqueurs (correspondance, exclusion, lecture d’électrophorégramme) ;
+  - doser avec une droite d’étalonnage (lecture, absorbance attendue, dilution) ;
+  - mesurer l’alcoolémie (air expiré × 2, seuils 0,25 et 0,10 mg/L, délit dès 0,40 mg/L) ;
+  - microscope de comparaison (concordance ou discordance des stries).
+  Meilleur résultat gardé par manipulation ; simulation pédagogique, aucune IA.
+- Nouveau lot js/mat-police-scientifique-30-6.js : chapitres « Devenir ingénieur de police scientifique » et « La police scientifique en gendarmerie » (20 questions et une fiche chacun) ; le corps des ASPTS, supprimé et remplacé par les techniciens PTS, y est expliqué. La matière passe à 44 chapitres et 880 questions.
+- Entretien ingénieur dans le concours blanc : exposé de 15 minutes chronométré et 10 questions du jury ingénieur avec les attendus.
+- Sources consultées le 27/12/2026 : fonction-publique.gouv.fr, Légifrance, fiches de profil de poste de la police nationale, gendarmerie.interieur.gouv.fr et Gendinfo, police-nationale.net.
+- Test v15.59 ; le test v15.57 compte désormais au moins 42 chapitres.
+- Résultat : suite complète 839 ✔ / 0 ✘.
+
+## Version 15.58 — 🎓 concours blanc PTS et entraînement à l’entretien
+
+- Nouveau module js/mod-concours-pts.js, carte « 🎓 Concours blanc PTS » dans la matière (rubrique « Pour aller plus loin »), sur la forme officielle de l’admissibilité :
+  - épreuve 1, étude de texte (coefficient 2) : deux textes originaux écrits pour l’appli (« La trace et le doute », « Nos vies laissent des traces »), 8 questions de compréhension notées sur 8, puis une composition rédigée sur l’appareil et auto-évaluée avec la grille du correcteur (12 points : introduction, problématique, plan, arguments et exemples, conclusion, expression) ;
+  - épreuve 2, sciences (coefficient 3, chrono de 2 heures) : 20 questions tirées des banques et des exercices générés de maths, biologie et chimie, sans vanne ni correction pendant l’épreuve ;
+  - tests psychotechniques (non notés) : 20 questions chronométrées, banque et suites générées ;
+  - note d’admissibilité = (texte × 2 + sciences × 3) / 5, avec l’alerte « note éliminatoire » sous 5/20 à une épreuve ;
+  - entretien : présentation de 5 minutes chronométrée, 18 questions du jury tirées au hasard avec les attendus, grille d’auto-évaluation.
+- 🚨 Scènes d’infraction pas à pas : 4 affaires (cambriolage d’un appartement, véhicule volé retrouvé, incendie d’un local, faux document présenté à un guichet), 7 étapes chacune, de l’arrivée sur les lieux jusqu’au scellé et au compte rendu ; à chaque étape, le bon geste parmi quatre et l’explication ; meilleur score gardé par scène.
+- Tout reste sur l’appareil ; aucun sujet d’annale recopié ; aucune IA.
+- Test v15.58.
+- Résultat : suite complète 838 ✔ / 0 ✘ (versions 15.57 et 15.58 testées ensemble).
+
+## Version 15.57 — 🔬 police scientifique : exercices générés, schémas et vocabulaire
+
+- Exercices de sciences générés à l’infini (js/mat-police-scientifique-exos.js), comme à l’épreuve scientifique : 29 types dans 9 chapitres (suites, fonctions, intégrales, statistiques, génétique moléculaire, hérédité, matière et solutions, réactions et radioactivité, analyses chimiques). Nouvelles valeurs à chaque série, correction calculée, mauvaises réponses qui sont de vraies erreurs de calcul (formule inversée, facteur oublié, unité non convertie…). Les banques de 20 questions restent et se mélangent aux exercices générés.
+- Nouveau chapitre « Lire des documents et des schémas » : 20 questions dont 19 illustrées par des schémas originaux (js/figures-pts.js) — dessins papillaires (arc, boucle, verticille), minuties, plaques de chromatographie, électrophorégrammes (homozygote, hétérozygote, mélange, amélogénine), stries de comparaison, spectres infrarouges, droite d’étalonnage.
+- Nouveau chapitre « Le vocabulaire de la police scientifique » : 20 questions et une fiche-glossaire (criminalistique, forensique, trace et empreinte, indice, réquisition, primo-intervenant, support, présomptif, persistance, profil génétique…).
+- La matière compte 42 chapitres et 840 questions de banque, plus les exercices générés.
+- Test v15.57.
+- Résultat : suite complète 838 ✔ / 0 ✘ (versions 15.57 et 15.58 testées ensemble).
+
+## Version 15.56 — 🔬 police scientifique : niveau concours et techniques
+
+- Recherches et vérification des sources (26 décembre 2026) : page officielle du concours, arrêté du 26 juin 2020, justice.fr et CNIL (FAED, FNAEG), gendarmerie IRCGN (STR, électrophorèse capillaire, traces papillaires), Cofrac (réactifs de révélation accrédités au SNPS), Société chimique de France (réactifs, luminol).
+- Niveau relevé sur les 600 premières questions (js/mat-police-scientifique-niveau.js) : 423 jeux de mauvaises réponses remplacés. Fini les réponses absurdes faciles à écarter : chaque mauvaise réponse est crédible, du même registre que la bonne, et repose sur une vraie confusion (FAED / FNAEG, éthylotest / éthylomètre, flagrance / préliminaire, ninhydrine / cyanoacrylate, coefficients du concours, mitose / méiose…). Le petit mot qui l’accompagne explique l’erreur.
+- Nouveau bloc « Techniques de police scientifique » (js/mat-police-scientifique-30-4.js), 10 chapitres de 20 questions et une fiche chacun :
+  - révéler les traces papillaires (séquences, ninhydrine, DFO, indanedione, cyanoacrylate, révélateur physique, noir soudan, métallisation sous vide, lumières et filtres) ;
+  - biologie forensique (STR, allèles, extraction, quantification, PCR, électrophorèse capillaire, amélogénine, Y-STR, ADN mitochondrial, mélanges, tests d’orientation, Bluestar) ;
+  - analyses instrumentales (GC-MS, HPLC, IR, Raman, MEB-EDX, fluorescence X, étalons, blancs, validation, limite de détection) ;
+  - traces de semelles, d’outils et de pneumatiques ; lumières, photographie et relevés 3D ;
+  - criminalistique numérique ; identité judiciaire et fichiers (FAED, FNAEG, TAJ, FNIB) ;
+  - qualité et accréditation (ISO/IEC 17025 et 17020, Cofrac) ; stupéfiants au laboratoire ; interpréter et rendre compte (hypothèses, rapport de vraisemblance, sophisme du procureur, source et activité, biais).
+- La matière compte désormais 40 chapitres et 800 questions.
+- Test v15.56 ; le test v15.54 accepte maintenant plus de 30 chapitres (le lot 4 s’ajoute).
+- Résultat : suite complète 836 ✔ / 0 ✘.
+
+## Version 15.55 — 🎩 le chapeau en maths et ⭐ niveaux de difficulté
+
+- Le « chapeau » en maths (js/maths-chapeau.js), dans les 6 langues :
+  - nouveau chapitre de 6e « Nommer un angle : la notation chapeau », 10 types d’exercices : AB̂C (« angle ABC chapeau »), le chapeau est sur le sommet, la lettre du milieu (trouver le sommet, les côtés, noter un angle, même angle ou non, angles d’un triangle, d’un rectangle, d’un triangle isocèle, angles adjacents) ;
+  - nouveau chapitre de Terminale « Estimer à partir d’un échantillon : p̂ et x̄ », 10 types : p̂ (« p chapeau ») = fréquence observée, qui estime la proportion p ; μ̂ (« mu chapeau ») = x̄ (« x barre »), qui estime la moyenne μ ; fluctuation, intervalle de confiance p̂ ± 1/√n, taille d’échantillon, moyenne pondérée ;
+  - chaque mauvaise réponse est une erreur classique expliquée ; une fiche de cours par chapitre, et la définition est aussi ajoutée aux fiches « Angles » (6e), « Angles et parallélisme » (5e), « Simulation » (2de) et « Loi des grands nombres » (Tle).
+- ⭐ Niveaux de difficulté (js/difficulte.js), en maths et dans toutes les matières :
+  - avant la série, on choisit 🌈 Tous niveaux (comme avant), ⭐ Facile, ⭐⭐ Moyen, ⭐⭐⭐ Difficile ou 🔄 Auto ; le choix est gardé ;
+  - chaque question affiche sa cote ⭐ / ⭐⭐ / ⭐⭐⭐, calculée sur la série tirée (taille des nombres, virgules, fractions, puissances, longueur de l’énoncé), donc relative au chapitre choisi ;
+  - Auto : on commence au niveau moyen ; deux bonnes réponses de suite font monter, une erreur fait redescendre ; aucune question n’est reposée ;
+  - les examens blancs ne sont pas dosés.
+- 📌 Définition d’un multiple (js/rappels-definitions.js), à la demande : elle est ajoutée en tête des leçons de maths qui en parlent (divisibilité, nombres premiers, arithmétique, tables, divisions…) et s’affiche en rappel au-dessus de la première question de la série qui emploie le mot « multiple », dans les 6 langues ; elle ne se répète pas aux questions suivantes. La table est prête pour d’autres définitions.
+- Tests v15.55.
+- Le nouveau chapitre de Terminale est rangé au 3e trimestre de spécialité maths (après la loi des grands nombres).
+- Résultat : suite complète 834 ✔ / 1 ✘ (chapitre de Terminale absent des trimestres) ; corrigé, puis v6.65, v6.66, v15.50, v15.51 et les deux tests v15.55 ✔.
+
+## Version 15.54 — 🔬 Concours technicien de police scientifique
+
+- Nouvelle matière « Concours technicien de police scientifique » (après le bac, niveaux Terminale et supérieur), 30 chapitres de 20 questions et une fiche de cours par chapitre, en 8 domaines :
+  - Métier et concours : missions, conditions d’inscription, épreuves et coefficients, organisation (SNPS, laboratoires, fichiers), carrière et formation à Écully ;
+  - Scène d’infraction et traces : gel des lieux, traces papillaires, ADN, scellés, photographie ;
+  - Procédure et déontologie : cadre judiciaire, secret, probité, impartialité ;
+  - Mathématiques, Biologie et SVT, Chimie : le programme de l’épreuve scientifique fixé par l’arrêté du 26 juin 2020 ;
+  - Criminalistique : toxicologie, balistique, faux documents et traces numériques, microtraces, identification des personnes ;
+  - Préparer les épreuves : étude de texte, entretien avec le jury, tests psychotechniques.
+- Les faits sur le concours (durées, coefficients, note éliminatoire, entretien de 25 minutes avec psychologue, formation) viennent de la page officielle du concours et de l’arrêté, vérifiés le 26 décembre 2026. Aucun sujet d’annale n’est recopié.
+- Fichiers : js/mat-police-scientifique-30-1.js, -30-2.js, -30-3.js ; carte « Après le bac » et compteur Métiers dans js/jeu.js ; noms traduits dans js/textes-ecrans.js.
+- Test v15.54 : 30 chapitres, 600 questions sans doublon dans toute l’appli, 3 mauvaises réponses distinctes, explications de 80 à 300 caractères, juge de contenu, fiches, traductions en 5 langues, séries de 20 questions, carte présente.
+- Résultat : suite complète 833 ✔ / 0 ✘.
+
+## Version 15.53 — 🌍 3D plus réaliste : vraies photos des planètes, éclairage photographique, halo sans taches
+
+- Système solaire : vraies photos haute définition de Solar System Scope (CC BY 4.0) pour le Soleil, Mercure, la Terre, la Lune, Mars, Jupiter, Saturne, Uranus et Neptune, avec cartes de relief (cratères, volcans, montagnes) pour Mercure, la Terre, la Lune et Mars.
+  - Terre : vraie photo, océans qui renvoient le Soleil, vrais nuages, vraies lumières des villes (NASA) côté nuit, atmosphère en liseré fin, bleu côté jour et orangé au bord de la nuit.
+  - Saturne : vrais anneaux. Soleil : vraie photosphère, toujours animée. Lune : vraie surface.
+  - Fond : vraie carte du ciel avec la Voie lactée, inclinée de 60° comme le plan de la Galaxie, seulement au niveau « Système solaire » et pas en mode léger.
+  - Hors ligne, si une photo manque : l’ancienne carte, puis la texture calculée, comme avant.
+- Galerie NASA, atelier du prototypiste, atelier du bâtiment, atlas anatomique : éclairage tiré de vraies photos à 360° (HDRI Poly Haven, CC0). Le métal, le verre et les organes reflètent une vraie pièce, avec une intensité réglée pour chaque espace (faible dans l’espace). En mode léger ou sans réseau, l’ancien éclairage reste.
+- ✨ Ultra : correction d’un défaut qui existait avant. Un reflet très intense (le Soleil sur l’océan, du métal poli) pouvait produire un pixel invalide que le halo étalait en carré blanc ou en grande tache noire, au point d’avaler la Terre. Chaque pixel est désormais assaini et la lumière plafonnée avant le halo, dans les 5 espaces. Mesure : un seul pixel invalide noircissait 36 200 pixels sur 40 000 ; maintenant 36.
+- Hors connexion : photos et éclairages gardés à l’ouverture de l’espace, comme les modèles 3D.
+- Crédits : page du système solaire, assets/nasa/LISEZMOI.md, assets/hdri/LISEZMOI.md.
+- Tests : v15.53 ; nouveau test navigateur outils/tests-navigateur/test-realisme-3d.py (10 vérifications, dont un contrôle déterministe du halo) ; test-ultra-3d.py ferme maintenant chaque page après sa vérification (les espaces laissés ouverts ralentissaient les suivants jusqu’au délai dépassé) ; test v14.38 actualisé (la fonction des cartes prend un paramètre de plus pour la Lune, même secours hors ligne).
+- Résultat : suite complète 831 ✔ / 1 ✘. L’échec (v15.40 : le nouveau crédit des cartes n’était pas encore traduit) a été corrigé, avec un crédit en un seul texte et ses 5 traductions, puis relancé : v15.40, v15.42, v14.38 et v15.53 ✔ (832 tests au total). Tests navigateur : réalisme 3D 10/10, Ultra ✔ (6 adresses), secours 11/11, langues 3D 6/6, bâtiment 9/9, quiz 3D 3/0.
+
+## Version 15.52 — Exposants en vrais exposants dans le coin maths
+
+- Les questions de maths écrivaient « 10^7 », « 2,7 × 10^6 », « 2^8 », « e^(3x) » ou « x^(n + 1) » dès que l’exposant dépassait 6, était négatif ou contenait une lettre. Elles écrivent maintenant 10⁷, 2,7 × 10⁶, 2⁸, e³ˣ, xⁿ⁺¹, i⁷, ∫₀³…, dans l’énoncé, les réponses proposées et la règle, dans toutes les langues.
+- Une seule conversion, à la sortie du moteur (js/maths.js), pour la quarantaine de chapitres concernés (notation scientifique, puissances, exponentielle, équations différentielles, primitives, suites, loi binomiale…).
+- Ce qui ne s’écrit pas proprement en exposant garde le « ^ » : exposant qui contient déjà un ² (« e^(x²) »), un nombre décimal (« e^(−0,3) »), ln/sin/cos (« e^(ln a) ») ou des parenthèses imbriquées. Si la conversion pouvait confondre deux réponses proposées, la question garde son écriture d’origine.
+- Test v15.52 (plus de 3 000 questions en français et en anglais : réponses toujours distinctes, aucun exposant convertible oublié).
+- Résultat : suite complète 831 ✔ / 0 ✘ ; contrôle visuel sur téléphone (copie de terminale) sans erreur.
+
+## Version 15.51 — 🧾 Contrôle comme en classe : toutes les classes, toutes les matières
+
+- Maths : la copie existe maintenant du CP à la terminale (elle était réservée à la 6e → 3e).
+  - CP et CE1 : 10 questions rapides (1 point chacune) et un problème en 5 questions (2 points chacune), sans calculatrice, 20 et 25 minutes ; pas de vrai/faux justifié à cet âge.
+  - CE2, CM1, CM2 : la forme du collège (6 automatismes, 3 vrai/faux justifiés, un problème en 4 questions), sans calculatrice, 30 à 40 minutes.
+  - 15 nouveaux problèmes de primaire écrits pour l’appli, un par trimestre et par classe : le goûter, le marché, la sortie au parc (CP) ; la bibliothèque, la fête de l’école, les billes (CE1) ; la classe découverte, le potager, la kermesse (CE2) ; le club de foot, la cantine, le voyage scolaire (CM1) ; le marché du samedi, les crêpes de la Chandeleur, la course d’orientation (CM2). Nombres tirés au hasard à chaque copie.
+  - Lycée (2nde, 1re, terminale) : 6 automatismes, 3 vrai/faux justifiés et un exercice d’approfondissement, avec 4 questions sur un même chapitre du trimestre ; 55 à 60 minutes.
+- Toutes les matières scolaires qui ont « Mes trimestres » (français, histoire-géo, SVT, physique-chimie, langues, SES, philosophie, spécialités…) : 8 questions de cours, 3 vrai/faux justifiés, un approfondissement de 3 questions sur un chapitre (au CP et au CE1 : 10 questions de cours et un approfondissement de 5 questions), sans document ; 20 à 55 minutes selon la classe.
+- Le bouton « 🧾 Contrôle comme en classe » n’apparaît que là où une copie complète peut être fabriquée ; la présentation et le barème s’adaptent à la classe. Notes des matières gardées à part (dernière et meilleure), vérifiées à la lecture.
+- Test v15.51 (toutes les classes en maths, chaque matière à chaque classe : barème sur 20, aucune question en double, bonne réponse toujours proposée) ; test navigateur test-controle-classe.py passé à 18 vérifications (CP, terminale, SVT 4e, histoire CE1).
+- Résultat : suite complète 830 ✔ / 0 ✘ ; test navigateur contrôle comme en classe 18/18 ; vérification hors suite : 4 968 copies (toutes classes, toutes matières), aucune anomalie.
+
+## Version 15.50 — 🧾 Contrôle comme en classe (maths, 6e → 3e)
+
+- Nouveau js/mod-controle-classe.js : une vraie copie de contrôle, inspirée de la forme des contrôles de collège (rien n’est copié d’un sujet existant : tous les énoncés sont fabriqués par l’appli).
+  - En-tête comme sur une copie : classe, trimestre, durée (45 min en 6e et 5e, 55 min en 4e et 3e), consignes (partie A sans calculatrice, exercices indépendants).
+  - Exercice A — Automatismes (6 points) : 6 questions rapides du trimestre.
+  - Exercice B — Vrai ou faux ? Justifie (6 points) : 3 affirmations, 1 point pour le vrai/faux et 1 point pour la bonne justification.
+  - Exercice C — Problème (8 points) : une situation de la vie courante en 4 questions qui s’enchaînent. 12 problèmes : kermesse, rénovation d’une salle, jardin rond (6e) ; sortie en montagne, club de jeux, aquarium (5e) ; rampe d’accès, cross du collège, cabane (4e) ; dalles, forfait téléphone, château d’eau (3e).
+  - Chrono visible ; à la fin du temps, la copie est ramassée. « Rendre ma copie » demande confirmation s’il reste des questions sans réponse.
+  - Pas de vanne ni de correction pendant le contrôle. Après : note sur 20, détail par exercice, corrigé question par question avec le barème et l’explication, chapitres à revoir.
+  - Dernière et meilleure note gardées sur l’appareil, vérifiées et bornées à la lecture.
+- Sur l’écran des trimestres (6e → 3e) : un bouton « 🧾 Contrôle comme en classe » par trimestre et pour le bilan de l’année.
+- Le texte des problèmes est en français ; l’interface de la copie est traduite dans les 6 langues, avec une note quand l’appli n’est pas en français.
+- Test v15.50 (1 920 copies générées vérifiées : tailles, aucune valeur cassée, bonne réponse présente, aucun doublon) ; nouveau test navigateur outils/tests-navigateur/test-controle-classe.py (téléphone 390×844).
+- Résultat : suite complète 829 ✔ / 0 ✘ ; test navigateur contrôle comme en classe 12/12. (Un premier essai avait pris par erreur le nom de fichier du module « Rédiger sa copie » de la v7.7 : ce module est remis à l’identique et le nouveau vit dans js/mod-controle-classe.js.)
+
+## Version 15.49 — 📱 La 3D sur téléphone, sans page blanche
+
+- Nouveau js/secours-3d.js, chargé par les cinq espaces 3D (pas par le village) :
+  - appareil sans 3D (WebGL absent ou bloqué) : écran clair « La 3D n’est pas disponible sur cet appareil » et, tout de suite, la version simple ;
+  - démarrage raté (fichier manquant, erreur au lancement) : « La 3D n’a pas pu démarrer », avec « Réessayer en mode léger » ou « Version simple » ;
+  - chargement qui traîne (25 s, 45 s pour l’atlas) : bandeau « Continuer à attendre / Mode léger / Version simple » ;
+  - 3D coupée en cours de route parce que le téléphone a manqué de mémoire : « La 3D s’est arrêtée », pour relancer en mode léger.
+- Mode léger : définition 1×, rendu Ultra coupé, occlusion et ombres coûteuses coupées dès le départ. Il s’allume seul sur les appareils à 2 Go de mémoire ou moins, ou à la demande ; le choix est gardé, et un message de 8 secondes en haut de l’écran permet de revenir à la qualité normale.
+- Version simple : les mêmes fiches en texte, repliables, dans la langue de l’appli — système solaire, lunes et galaxies ; les 89 engins de la galerie par famille ; les 12 modèles de l’atelier avec leurs pièces et matériaux ; organes, maladies et gestes de l’atlas. Pour l’atelier du bâtiment, elle n’existe pas encore et l’écran le dit.
+- Sur écran tactile, les boutons font au moins 40 px de haut (les listes de pièces faisaient 30 px).
+- Vérifié sur téléphone (360×740 et 390×844) : les cinq espaces s’ouvrent en 1 à 3 s sans débordement (la barre d’onglets de l’atlas défile, c’est voulu).
+- Rien n’est envoyé ni compté. Textes de secours traduits dans les 6 langues.
+- Test v15.49 ; nouveau test navigateur outils/tests-navigateur/test-secours-3d.py (sans WebGL, script manquant, contexte perdu, chargement lent → mode léger → retour, téléphone normal).
+- Résultat : suite complète 827 ✔ / 1 ✘ — l’échec (v14.46 charge perf-3d.js sans navigateur : « window is not defined ») a été corrigé (globalThis) puis relancé : v14.46 et v15.49 ✔ (828 tests au total) ; tests navigateur : secours 11/11, langues 3D 6/6, bâtiment 9/9, quiz 3D 3/3, Ultra ✔.
+
 ## Version 15.48 — 🌍 Atlas anatomique 3D traduit : tous les espaces 3D sont dans les 6 langues
 
 - L’atlas anatomique en anglais, espagnol, allemand, italien et portugais : noms des ~150 structures, fiches d’information, 25 organes (rôle, examens, maladies fréquentes), 183 chapitres de Médecine, Infirmier et ST2S avec leurs notes, 13 maladies (signes d’alerte, prise en charge), 3 gestes de soins, repères de perfusion, de pouls et d’auscultation, organes sortis du corps et leurs repères, corps vivant, quiz. 777 textes × 5 langues. Contenus pédagogiques, sans posologie ; les sigles propres à la France (PASS/LAS, IFSI, AFGSU, ST2S…) sont gardés et signalés, les numéros d’urgence aussi (« 15 ou 112 en France »).

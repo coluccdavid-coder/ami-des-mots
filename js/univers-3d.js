@@ -76,11 +76,26 @@ function villesReelles(img){ const w = TW, h = TH, c = document.createElement('c
         v = n > 0.6 && m > 0.5 ? Math.min(1, (n - 0.6) * 5) * (0.5 + m) * vert : 0; }
       d[k] = v * 255; d[k + 1] = v * 0.78 * 255; d[k + 2] = v * 0.45 * 255; d[k + 3] = 255; } }
   g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
-function carteReelle(m, p){ const f = CARTES[p.id]; if(!f) return;
-  new THREE.TextureLoader().load('assets/planetes/' + f + '.jpg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const ancien = m.material.map;
-    m.material.map = t; if(m.material.bumpMap === ancien){ m.material.bumpMap = t; m.material.bumpScale = p.id === 'terre' ? 0.25 : 1.2; }
-    if(p.id === 'terre'){ const e = m.material.emissiveMap; m.material.emissiveMap = villesReelles(t.image); if(e) e.dispose(); }
-    m.material.needsUpdate = true; ancien.dispose(); m.userData.carte = f; }, undefined, () => {});   // hors ligne : on garde la texture calculée
+// v15.53 : photos haute définition de Solar System Scope (CC BY 4.0), avec cartes de relief (normal maps) ; Terre : océans brillants,
+// vrais nuages, vraies lumières des villes (NASA). Si une photo HD manque (hors ligne), on reprend l’ancienne carte, puis la texture calculée.
+const HD = { mercure:{ map:'hd-mercure', relief:'hd-mercure-relief' }, terre:{ map:'hd-terre', relief:'hd-terre-relief', rugosite:'hd-terre-rugosite', nuit:'hd-terre-nuit', nuages:'hd-terre-nuages' },
+  mars:{ map:'hd-mars', relief:'hd-mars-relief' }, jupiter:{ map:'hd-jupiter' }, saturne:{ map:'hd-saturne', anneaux:'hd-anneaux-saturne' }, uranus:{ map:'hd-uranus' }, neptune:{ map:'hd-neptune' },
+  lune:{ map:'hd-lune', relief:'hd-lune-relief' } };
+const chargeur = new THREE.TextureLoader();
+const photo = (f, srgb, ok, ko) => chargeur.load('assets/planetes/' + f, t => { if(srgb) t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = rendu.capabilities.getMaxAnisotropy ? Math.min(16, rendu.capabilities.getMaxAnisotropy()) : 8; ok(t); }, undefined, ko || (() => {}));
+function habiller(m, cle, h){ const mat = m.material;
+  if(h.relief) photo(h.relief + '.jpg', false, t => { mat.normalMap = t; mat.normalScale = new THREE.Vector2(cle === 'terre' ? 0.6 : 1.1, cle === 'terre' ? 0.6 : 1.1); if(mat.bumpMap){ mat.bumpMap = null; } mat.needsUpdate = true; });
+  if(h.rugosite) photo(h.rugosite + '.jpg', false, t => { mat.roughnessMap = t; mat.roughness = 1; mat.needsUpdate = true; });
+  if(h.nuit) photo(h.nuit + '.jpg', true, t => { const e = mat.emissiveMap; mat.emissiveMap = t; mat.emissiveIntensity = 1.6; mat.needsUpdate = true; if(e && e !== t) e.dispose(); });
+  if(h.nuages && m.userData.nuages) photo(h.nuages + '.jpg', false, t => { const n = m.userData.nuages.material, e = n.alphaMap; n.alphaMap = t; n.needsUpdate = true; if(e) e.dispose(); });
+}
+function carteReelle(m, p, cle){ cle = cle || p.id; const h = HD[cle], f = CARTES[cle]; if(!h && !f) return;
+  const poser = (t, nom, hd) => { const ancien = m.material.map;
+    m.material.map = t; if(m.material.bumpMap === ancien){ m.material.bumpMap = t; m.material.bumpScale = cle === 'terre' ? 0.25 : 1.2; }
+    if(cle === 'terre' && !hd){ const e = m.material.emissiveMap; m.material.emissiveMap = villesReelles(t.image); if(e) e.dispose(); }
+    m.material.needsUpdate = true; if(ancien) ancien.dispose(); m.userData.carte = nom; if(hd) habiller(m, cle, h); };
+  const ancienne = () => { if(f) photo(f + '.jpg', true, t => poser(t, f, false)); };   // hors ligne : ancienne carte, sinon la texture calculée reste
+  if(h) photo(h.map + '.jpg', true, t => poser(t, h.map, true), ancienne); else ancienne();
 }
 
 // ---------- scène ----------
@@ -108,6 +123,11 @@ function ciel(n, rayon, taille){ const g = new THREE.BufferGeometry(), pos = new
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   return new THREE.Points(g, new THREE.PointsMaterial({ size:taille, sizeAttenuation:false, map:pointRond(), alphaTest:0.2, vertexColors:true, transparent:true, opacity:0.9, depthWrite:false })); }
 const fond = ciel(mobile ? 5000 : 9000, 5e6, 1.6); scene.add(fond);
+// v15.53 : vraie carte du ciel (Voie lactée, Solar System Scope, CC BY 4.0) derrière les étoiles brillantes, inclinée de 60° comme le plan
+// de la Galaxie par rapport à celui des planètes. Seulement au niveau « Système solaire » (les autres niveaux montrent la Galaxie de l’extérieur).
+const voieLactee = new THREE.Mesh(new THREE.SphereGeometry(4e6, 64, 32), new THREE.MeshBasicMaterial({ side:THREE.BackSide, depthWrite:false, toneMapped:false, color:0xb8b8c4, transparent:true, opacity:0 }));
+voieLactee.rotation.x = THREE.MathUtils.degToRad(60.2); voieLactee.renderOrder = -2; voieLactee.visible = false; scene.add(voieLactee);
+if(!window.MODE_LEGER_3D) photo('voie-lactee.jpg', true, t => { const m = voieLactee.material; m.map = t; m.opacity = 1; m.transparent = false; m.needsUpdate = true; voieLactee.visible = niveau === 'solaire'; document.documentElement.dataset.voieLactee = '1'; });
 
 // halo doux (sprite)
 function halo(c1, c2, taille){ const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -119,16 +139,18 @@ function label(txt, petit, fn){ const d = document.createElement('div'); d.class
 const SOL = new THREE.Group(); scene.add(SOL);
 const echelleRayon = r => Math.pow(r / 6371, 0.55) * 0.42;   // tailles exagérées mais ordonnées
 let reel = false; const distance = a => reel ? a * 60 : (a < 2 ? 3 + a * 12 : 27 + Math.pow(a - 2, 0.72) * 12);
-const soleilMat = new THREE.ShaderMaterial({ uniforms:{ t:{ value:0 } },
-  vertexShader:'varying vec3 vP; varying vec3 vN; void main(){ vP = position; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-  fragmentShader:`uniform float t; varying vec3 vP; varying vec3 vN;
+const soleilMat = new THREE.ShaderMaterial({ uniforms:{ t:{ value:0 }, carte:{ value:null }, aCarte:{ value:0 } },
+  vertexShader:'varying vec3 vP; varying vec3 vN; varying vec2 vU; void main(){ vP = position; vU = uv; vN = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader:`uniform float t; uniform sampler2D carte; uniform float aCarte; varying vec3 vP; varying vec3 vN; varying vec2 vU;
     float h(vec3 p){ return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
     float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
       return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
     void main(){ vec3 p = normalize(vP) * 4.0; float n = n3(p + t * 0.05) * 0.5 + n3(p * 2.3 - t * 0.08) * 0.3 + n3(p * 6.0 + t * 0.1) * 0.2;
       float bord = pow(max(dot(vN, vec3(0,0,1)), 0.0), 0.45);
       vec3 c = mix(vec3(1.0, 0.45, 0.08), vec3(1.0, 0.9, 0.55), n) * (0.55 + 0.6 * bord);
+      if(aCarte > 0.0){ vec3 ph = texture2D(carte, vU + vec2(t * 0.002, 0.0)).rgb * (0.8 + 0.4 * n) * (0.5 + 0.65 * bord) * 1.05; c = mix(c, ph, aCarte * 0.82); }   // v15.53 : vraie photosphère
       gl_FragColor = vec4(c * 1.6, 1.0); }` });
+photo('hd-soleil.jpg', false, t => { t.wrapS = THREE.RepeatWrapping; soleilMat.uniforms.carte.value = t; soleilMat.uniforms.aCarte.value = 1; });
 const soleil = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48), soleilMat); soleil.userData = { astre:D.soleil }; SOL.add(soleil);
 SOL.add(halo('rgba(255,240,200,0.9)', 'rgba(255,170,60,0.35)', 16)); SOL.add(halo('rgba(255,200,120,0.25)', 'rgba(255,120,40,0.08)', 40));
 const lSoleil = label('Soleil', false, () => choisir(soleil)); lSoleil.position.set(0, 3.2, 0); soleil.add(lSoleil);
@@ -137,8 +159,11 @@ const J0 = (Date.now() - Date.UTC(2000, 0, 1, 12)) / 864e5;
 // v14.35 : halo d’atmosphère réutilisable (Terre, Vénus, Mars) et position du Soleil vue par la caméra (lumières de la face nuit)
 const uSoleilVue = { value:new THREE.Vector3() };
 function atmosphere(r, c, k){ return new THREE.Mesh(new THREE.SphereGeometry(r * 1.045, mobile ? 64 : 128, mobile ? 48 : 96), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.BackSide, blending:THREE.AdditiveBlending,
-  vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
-  fragmentShader:'varying vec3 vN; varying vec3 vV; void main(){ float k = pow(1.0 - abs(dot(vN, vV)), 3.0); gl_FragColor = vec4(' + c.map(x => x.toFixed(2)).join(', ') + ', 1.0) * k * ' + k.toFixed(2) + '; }' })); }   // v14.28 : jours depuis J2000, pour placer les planètes à la date affichée
+  uniforms:{ uSoleil:uSoleilVue },
+  vertexShader:'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vP = mv.xyz; vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+  // v15.53 : liseré fin, vif côté jour, presque éteint côté nuit, légèrement orangé au terminateur (diffusion de Rayleigh, version simple).
+  fragmentShader:'uniform vec3 uSoleil; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float k = pow(1.0 - abs(dot(vN, vV)), 4.5); float j = dot(vN, normalize(uSoleil - vP)); float jour = smoothstep(-0.35, 0.3, j);' +
+    ' vec3 c = mix(vec3(1.0, 0.55, 0.3), vec3(' + c.map(x => x.toFixed(2)).join(', ') + '), smoothstep(-0.1, 0.35, j)); gl_FragColor = vec4(c, 1.0) * k * (0.12 + 0.88 * jour) * ' + (k * 1.25).toFixed(2) + '; }' })); }   // v14.28 : jours depuis J2000, pour placer les planètes à la date affichée
 const hdAFaire = [];   // v14.78 : planètes à passer en haute définition après l’affichage
 D.planetes.forEach(p => {
   const pivot = new THREE.Group(); SOL.add(pivot);
@@ -170,7 +195,9 @@ D.planetes.forEach(p => {
       else { a = Math.max(0, 0.3 - (R0 - 2.27) * 8); c = [200, 186, 155]; }
       gc.fillStyle = `rgba(${c[0]},${c[1]},${c[2]},${a.toFixed(3)})`; gc.fillRect(i, 0, 1, 4); }
     const an = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map:new THREE.CanvasTexture(cv), transparent:true, side:THREE.DoubleSide, depthWrite:false, roughness:1 }));
-    an.rotation.x = Math.PI / 2; corps.add(an); }
+    an.rotation.x = Math.PI / 2; corps.add(an);
+    if(HD[p.id] && HD[p.id].anneaux) photo(HD[p.id].anneaux + '.png', true, t => { const e = an.material.map; an.material.map = t; an.material.needsUpdate = true; if(e) e.dispose(); });   // v15.53 : vrais anneaux (Cassini)
+  }
   const lab = label(p.nom, p.naine, () => choisir(m)); lab.position.set(0, r + 0.5, 0); m.add(lab); m.userData.label = lab;
   const pl = { p, pivot, corps, m, r, phase:p.l0 != null ? THREE.MathUtils.degToRad(p.l0) + 2 * Math.PI * J0 / p.rev : rnd() * Math.PI * 2 }; planetes.push(pl);
   const pts = []; for(let i = 0; i <= 256; i++){ const a = i / 256 * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a), 0, Math.sin(a))); }
@@ -189,6 +216,7 @@ D.lunes.forEach(l => { const hote = planetes.find(x => x.p.id === l.de); if(!hot
   // v14.84 : les lunes sont rangées dans l’ordre réel de leur distance, au-delà des anneaux, sans que deux orbites se touchent.
   // Avant, Titan et Encelade étaient dans les anneaux de Saturne, presque à la même distance et dans le mauvais ordre : Encelade traversait Titan.
   mm.position.x = distanceLune(l, hote); piv.add(mm);
+  if(l.de === 'terre' && l.nom === 'Lune') carteReelle(mm, null, 'lune');   // v15.53 : vraie Lune, relief compris
   mm.userData = { astre:{ nom:l.nom, type:T('Lune de') + ' ' + hote.p.nom, tab:[[T('Rayon'), String(l.r).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], [T('Distance à sa planète'), String(l.a).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' km'], [T('Révolution'), dec(Math.abs(l.rev)) + ' ' + T('jours') + (l.rev < 0 ? T(', sens rétrograde') : '')]], faits:[l.fait] } };
   const lb = label(l.nom, true, () => choisir(mm)); lb.position.set(0, r + 0.25, 0); mm.add(lb); astres.push(mm); lunes.push({ l, piv, mm, lb }); });
 // ceintures : astéroïdes (entre Mars et Jupiter) et Kuiper (au-delà de Neptune)
@@ -348,7 +376,7 @@ rendu.domElement.addEventListener('pointerup', e => { if(!bas || Math.hypot(e.cl
 let niveau = 'solaire';
 const CAM = { solaire:[0, 45, 85], voisinage:[0, 18, 40], galaxie:[0, 70, 90], groupe:[125, 95, 275], univers:[0, 600, 1500] };
 const montrer = (g, v) => { g.visible = v; g.traverse(o => { if(o.isCSS2DObject){ o.visible = v; o.element.style.display = v ? '' : 'none'; } }); };
-function changerNiveau(n){ niveau = n; montrer(SOL, n === 'solaire'); montrer(VOIS, n === 'voisinage'); montrer(GAL, n === 'galaxie'); montrer(GRP, n === 'groupe'); montrer(UNI, n === 'univers');
+function changerNiveau(n){ niveau = n; montrer(SOL, n === 'solaire'); voieLactee.visible = n === 'solaire' && !!voieLactee.material.map; montrer(VOIS, n === 'voisinage'); montrer(GAL, n === 'galaxie'); montrer(GRP, n === 'groupe'); montrer(UNI, n === 'univers');
   document.querySelectorAll('#niveaux button').forEach(b => b.classList.toggle('actif', b.dataset.n === n)); $('bloc-solaire').style.display = n === 'solaire' ? '' : 'none';
   $('niv-note').textContent = D.niveaux[n]; $('faits').innerHTML = '<ul style="margin:0 0 0 16px;padding:0">' + D.faits[n].map(f => '<li>' + f + '</li>').join('') + '</ul>';
   suivi = null; vol = null; decal.set(0, 0, 0); $('info').style.display = 'none'; ctl.target.set(n === 'groupe' ? 100 : 0, 0, 0); cam.position.set(...CAM[n]); ctl.maxDistance = CAM[n][2] * 4; ctl.minDistance = n === 'solaire' ? 0.3 : 1; soleilLum.visible = n === 'solaire'; }

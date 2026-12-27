@@ -10,6 +10,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {preparerRotors} from './rotors-3d.js';   // v15.03
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {ultraVoulu, retenirUltra, rendreUltra, arriveeCinema} from './ultra-3d.js';   // v15.39 : ✨ Ultra (halo, SMAA, caméra cinéma)
+import {eclairagePhoto} from './eclairage-photo-3d.js';
 const T = s => (window.T3D ? window.T3D(s) : s);   // v15.46 : textes composés dans la langue de l’appli
 const G = window.GALERIE_NASA, $ = id => document.getElementById(id);
 const mobile = matchMedia('(max-width:700px)').matches, TAILLE = 10;
@@ -18,7 +19,7 @@ const mobile = matchMedia('(max-width:700px)').matches, TAILLE = 10;
 const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.75 : 3)); rendu.setSize(innerWidth, innerHeight);
 reglerRenduHauteQualite(rendu, { exposition:1.05, mobile });
 rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 1.0; rendu.shadowMap.enabled = !mobile; rendu.shadowMap.type = THREE.PCFSoftShadowMap; $('scene').appendChild(rendu.domElement);
-const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
+const scene = new THREE.Scene(), pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; eclairagePhoto(rendu, scene, 'studio', { intensite:0.28 });   // v15.53 : reflets d’une vraie photo à 360° (CC0)
 const cam = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.05, 500);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.autoRotate = true; ctl.autoRotateSpeed = 0.6; ctl.minDistance = TAILLE * 0.25; ctl.maxDistance = TAILLE * 6;
 const ultra = rendreUltra(rendu, scene, cam, { force:0.3, rayon:0.45, seuil:1.6 }); let cine = null; const ultraDepart = ultraVoulu(mobile);   // v15.39 : ✨ Ultra et arrivée cinéma

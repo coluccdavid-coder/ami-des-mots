@@ -21,6 +21,9 @@ python3 outils/tests-navigateur/test-quiz-3d.py . # v15.38 : quiz 3D (bâtiment,
 python3 outils/tests-navigateur/test-ultra-3d.py . # v15.39 : ✨ Ultra (bâtiment, système solaire, galerie), captures avant/après (6)
 python3 outils/tests-navigateur/test-langue-3d.py . # v15.40 : interface des 5 espaces 3D en en, de, es, it, pt (+ fr inchangé), captures (6)
 python3 outils/tests-navigateur/test-examen-batiment.py . # v15.43-44 : atelier du bâtiment — pièce qui sort, coupe, zoom petit à petit, mode chauffage, circuit frigorifique (9)
+python3 outils/tests-navigateur/test-secours-3d.py .   # v15.49 : 3D sur téléphone — sans WebGL, script manquant, mémoire pleine, chargement lent, mode léger, version simple (11)
+python3 outils/tests-navigateur/test-controle-classe.py . # v15.50-51 : contrôle comme en classe — copie, chrono, 20/20, copie vide, note gardée, temps écoulé, CP, Tle, SVT, CE1 (18)
+python3 outils/tests-navigateur/test-realisme-3d.py .   # v15.53 : photos des planètes, éclairage photo, Terre visible en Ultra, garde-fou du halo, mode léger (10)
 ```
 Salon par le serveur PHP : `SERVEUR=http://127.0.0.1:8770/ node outils/tests-navigateur/test-salon-direct.js` (avec `php -S 127.0.0.1:8770 -t serveur-php`).
 Serveur PHP seul : `outils/tests-serveur/test-serveur-php.js` (33 vérifications, MariaDB).

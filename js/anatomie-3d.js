@@ -16,6 +16,7 @@ import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {CSS2DRenderer, CSS2DObject} from 'three/addons/renderers/CSS2DRenderer.js';
 import {finitionModele3D, reglerRenduHauteQualite} from './realisme-3d.js';   // v14.73 : finition des couches anatomiques
+import {eclairagePhoto} from './eclairage-photo-3d.js';
 const T = s => { if(typeof s !== 'string' || !s) return s; (window.__T3D_VUS || (window.__T3D_VUS = new Set())).add(s); return window.T3D ? window.T3D(s) : s; };   // v15.48 : langue de l’appli (__T3D_VUS : textes vus, pour les tests)
 const LANGUE_FR = !window.T3D || window.T3D('gauche') === 'gauche';
 
@@ -148,7 +149,7 @@ rendu.outputColorSpace=THREE.SRGBColorSpace; rendu.toneMapping=THREE.ACESFilmicT
 rendu.shadowMap.enabled=true; rendu.shadowMap.type=THREE.PCFSoftShadowMap; el.appendChild(rendu.domElement);
 const etiquettes=new CSS2DRenderer(); etiquettes.setSize(innerWidth,innerHeight); Object.assign(etiquettes.domElement.style,{position:'fixed',inset:'0',pointerEvents:'none',zIndex:2}); document.body.appendChild(etiquettes.domElement);
 const scene=new THREE.Scene();
-const pmrem=new THREE.PMREMGenerator(rendu); scene.environment=pmrem.fromScene(new RoomEnvironment(rendu),0.04).texture; scene.environmentIntensity=0.85;
+const pmrem=new THREE.PMREMGenerator(rendu); scene.environment=pmrem.fromScene(new RoomEnvironment(rendu),0.04).texture; eclairagePhoto(rendu, scene, 'studio', { intensite:0.75 });   // v15.53 : reflets d’une vraie photo à 360° (CC0) scene.environmentIntensity=0.85;
 const cle=new THREE.DirectionalLight(0xfff2e6,2.2); cle.position.set(1.6,3.2,2.6); cle.castShadow=true; cle.shadow.mapSize.set(2048,2048);
 Object.assign(cle.shadow.camera,{left:-1.2,right:1.2,top:2.4,bottom:-0.2,near:0.5,far:8}); cle.shadow.bias=-0.0004; cle.shadow.normalBias=0.02; scene.add(cle);
 const contre=new THREE.DirectionalLight(0x9ec2ff,1.1); contre.position.set(-2.2,2,-2.6); scene.add(contre);

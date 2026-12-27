@@ -2416,6 +2416,15 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 .choix-discipline{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
 .choix-discipline > span{ font-weight:600; margin-right:.3em; }
 .choix-discipline .petit-bouton.actif{ outline:2px solid var(--lune, #FFC93C); }
+/* v15.55 : niveau de difficulté choisi avant la série, et cote ⭐ de chaque question */
+.choix-difficulte{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
+.choix-difficulte > span{ font-weight:600; margin-right:.3em; }
+.choix-difficulte .petit-bouton.actif{ outline:2px solid var(--lune, #FFC93C); }
+.choix-difficulte > p{ flex-basis:100%; margin:.2em 0 0; }
+.rappel-def{ margin:.4em 0 .8em; padding:.6em .9em; border-radius:12px; background:rgba(255,201,60,.12); border:1px solid rgba(255,201,60,.45); }
+.rappel-def summary{ font-weight:700; cursor:pointer; }
+.rappel-def p{ margin:.4em 0 0; }
+.qz-difficulte{ margin:0 0 .2em; font-size:.95em; letter-spacing:.1em; }
 .recherche-notion{ display:flex; flex-wrap:wrap; gap:.4em; align-items:center; margin:.6em 0; }
 .recherche-notion label{ flex:1 1 100%; font-weight:600; }
 .recherche-notion input{ flex:1 1 12em; min-width:0; padding:.45em .6em; border-radius:.6em; border:1px solid rgba(127,127,127,.5); font:inherit; color:inherit; background:rgba(255,255,255,.08); }
@@ -2423,3 +2432,28 @@ html[data-facile] .ami-3d-wrap,html[data-facile] .ami-3d-corps,html[data-facile]
 /* v15.05 : « 🌐 3D » dans le sélecteur de classe */
 .ma-classe .choix-3d { font-weight: 700; }
 .espace-3d .carte-3d { text-decoration: none; }
+/* v15.50 : 🧾 Contrôle comme en classe (js/mod-controle-classe.js) — une copie sobre, lisible, sans vanne */
+.ccl-ecran{max-width:860px;margin:0 auto;padding:12px}
+.ccl{background:#fffdf7;color:#1d2433;border-radius:14px;padding:18px 16px;box-shadow:0 2px 14px rgba(0,0,0,.18);line-height:1.5}
+.ccl h2,.ccl h3{color:#1d2433}
+.ccl-entete{border-bottom:2px solid #d9d2bf;padding-bottom:10px;margin-bottom:12px}
+.ccl-ex{border-top:1px dashed #d9d2bf;padding-top:10px;margin-top:14px}
+.ccl-ex ol{padding-left:1.3em}.ccl-ex li{margin:12px 0}
+.ccl-contexte{background:#f3eedf;border-left:4px solid #b9a77a;padding:8px 10px;border-radius:6px}
+.ccl-choix-liste{display:grid;gap:6px;margin:6px 0}.ccl-choix-liste.en-ligne{grid-template-columns:repeat(2,minmax(0,160px))}
+.ccl-choix{display:flex;gap:8px;align-items:center;min-height:40px;padding:6px 10px;border:1px solid #d9d2bf;border-radius:10px;background:#fff;cursor:pointer}
+.ccl-choix:has(input:checked){border-color:#3b6fd8;background:#eaf1ff}
+.ccl-choix input{width:20px;height:20px;flex:none}
+#ccl-temps{font-weight:700}#ccl-temps.presque{color:#b3261e}
+.ccl .petit{color:#4a5368}
+.ccl-corrige li.ok{border-left:4px solid #2e9d5b;padding-left:8px}.ccl-corrige li.rate{border-left:4px solid #d0473f;padding-left:8px}
+
+.ccl-corrige li::before{content:none}.ccl-corrige li{padding-left:14px}.ccl-corrige li.ok,.ccl-corrige li.rate{padding-left:14px}
+
+/* v15.58 : concours blanc PTS */
+.pts-texte-corps{ background:rgba(255,255,255,.06); border-radius:12px; padding:.8em 1em; line-height:1.6; text-align:justify; }
+.pts-compo textarea{ width:100%; box-sizing:border-box; font:inherit; padding:.6em; border-radius:10px; }
+.pts-grille{ display:grid; gap:.4em; border:none; padding:0; margin:.8em 0; }
+.pts-grille label, .pts-grille-oral label{ display:flex; gap:.5em; align-items:flex-start; }
+.pts-grille-oral{ list-style:none; padding:0; display:grid; gap:.3em; }
+.pts-question{ font-size:1.1em; }

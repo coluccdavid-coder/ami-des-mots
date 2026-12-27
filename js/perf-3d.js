@@ -12,6 +12,7 @@ export function qualiteAuto(o){
   return {
     tic(){ const t = performance.now(), dt = t - dernier; dernier = t;
       if(off || dt > 250 || (o.actif && !o.actif())) return;   // onglet en arrière-plan, chargement, capture : on ne mesure pas
+      if(globalThis.MODE_LEGER_3D && !bas && t - t0 > 1000){ bas = true; o.surBas && o.surBas(); }   // v15.49 : mode léger, effets coûteux coupés d’emblée
       ema += (dt - ema) * 0.08; if(t - t0 < 1000) return; t0 = t; r = o.lire();
       if(ema > 30){ rapide = 0; if(++lent >= 2){ lent = 0;
           if(r > min + 0.01){ max = Math.max(min, r - PAS); regler(max); }

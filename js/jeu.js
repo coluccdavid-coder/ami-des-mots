@@ -3030,7 +3030,7 @@
   // v13.46 : sections les plus utilisées (coin admin) — anonyme : niveau + matière, au plus une fois par jour et par appareil.
   const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup', 'Metiers'];
   // v14.84 : les métiers et études supérieures sont comptés à part (niveau « Metiers ») au lieu d’être noyés dans la classe de l’élève.
-  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'master', 'sophrologue',
+  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'police-scientifique', 'master', 'sophrologue',
     'prototypiste-aero', 'batiment', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles'];
   function compterSection(niveau, matiere){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
@@ -3144,10 +3144,15 @@
     const q = z.liste[z.i]; z.repondu = false; z.options = A_EN().melanger([q.bon].concat(q.faux.map(f => f.en)));
     z.libre = libreActif(z, q); z.libreRate = false; z.libreOk = false;
     z.confiance = '';
+    // v15.55 : 📌 rappel de définition (ex. « multiple ») à la première question de la série qui en parle.
+    const RA = window.AMI_RAPPELS; let rappel = null;
+    if(RA && (z.prof || q.matiere || z.sujet)){ if(z.rappelAt && z.rappelAt.i === z.i) rappel = z.rappelAt.r;
+      else { z.rappels = z.rappels || new Set(); rappel = RA.pour(q, z.lang, z.rappels); if(rappel){ z.rappels.add(rappel.cle); z.rappelAt = { i:z.i, r:rappel }; } } }
     poser(barre(z.retour || 'anglais') + '<main class="piege-ecran">' + (z.finA ? '<p class="chrono-veille" id="chrono-veille" role="timer">⏱️ ' + chrono(z.finA) + '</p>' : z.chronoPropose ? '<p class="chrono-veille" id="chrono-veille">' + esc(TXT('⏱️ Sans chrono : prends ton temps.')) + '</p>' : '') + chronoReglage(z) + '<p class="piege-cat">' + esc(z.titre) + ' · ' + (z.i + 1) + '/' + z.liste.length + '</p>' +
+      (rappel ? '<details class="rappel-def" open><summary>' + esc(rappel.titre) + '</summary><p>' + esc(rappel.texte) + '</p></details>' : '') +
       (q.contexte ? TXT('<details class="contexte-exo" open><summary>📄 Énoncé de l’exercice</summary><p>') + esc(q.contexte).replace(/\n/g, '<br>') + '</p></details>' : '') +
       '<div class="piege-haut"><div class="ami-moyen" id="ami-qz">' + (q.image ? image(q.image, 'pic-moyenne') : z.prof ? profPi('content') : ami('content')) + '</div>' +
-      '<div><p class="piege-consigne">' + esc(q.consigne) + '</p><p class="piege-fr' + (/\n/.test(q.enonce || '') ? ' piege-code' : '') + '">' + esc(q.enonce || '') + (q.ecoute ? ' <button class="bouton-rond" data-a="qz-ecouter" aria-label="Écouter">🔊</button>' + (q.lent ? ' <button class="bouton-rond" data-a="qz-lent" aria-label="Écouter lentement">🐢</button>' : '') : '') + '</p>' + (q.trad ? traduire(q.trad) : '') + figureExo(q) + '</div></div>' +
+      '<div>' + badgeDifficulte(q) + '<p class="piege-consigne">' + esc(q.consigne) + '</p><p class="piege-fr' + (/\n/.test(q.enonce || '') ? ' piege-code' : '') + '">' + esc(q.enonce || '') + (q.ecoute ? ' <button class="bouton-rond" data-a="qz-ecouter" aria-label="Écouter">🔊</button>' + (q.lent ? ' <button class="bouton-rond" data-a="qz-lent" aria-label="Écouter lentement">🐢</button>' : '') : '') + '</p>' + (q.trad ? traduire(q.trad) : '') + figureExo(q) + '</div></div>' +
       // v6.74 : avant de répondre, l'élève peut dire s'il est sûr de lui (facultatif).
       ((z.prof || q.matiere) && !q.vanneDe && !z.sansVanne ? '<p class="confiance" role="group" aria-label="' + esc(TXT('Avant de répondre :')) + '"><span>' + esc(TXT('Avant de répondre :')) + '</span> ' +
         '<button class="petit-bouton" data-a="qz-conf" data-v="sur" aria-pressed="false">🎯 ' + esc(TXT('Sûr(e)')) + '</button> <button class="petit-bouton" data-a="qz-conf" data-v="doute" aria-pressed="false">🤔 ' + esc(TXT('Pas sûr(e)')) + '</button></p>' : '') +
@@ -4027,6 +4032,31 @@
       .then(c => { if(!c) return; let maj = false; if(c.carte && MATHS.adopterCarte(c.carte)) maj = true;
         if(c.annales && typeof c.annales === 'object'){ annalesMaths = c.annales; maj = true; } if(maj && $('#app').dataset.ecran === 'maths') mathsAccueil(); }).catch(() => {});
   }
+  // v15.55 : ⭐ niveau de difficulté choisi avant la série (maths et matières) — js/difficulte.js.
+  Object.assign(window.TRAD_ECRANS || {}, {
+    'Niveau de difficulté :':['Difficulty level:', 'Nivel de dificultad:', 'Schwierigkeitsgrad:', 'Livello di difficoltà:', 'Nível de dificuldade:'],
+    '🌈 Tous niveaux':['🌈 All levels', '🌈 Todos los niveles', '🌈 Alle Stufen', '🌈 Tutti i livelli', '🌈 Todos os níveis'],
+    '⭐ Facile':['⭐ Easy', '⭐ Fácil', '⭐ Leicht', '⭐ Facile', '⭐ Fácil'],
+    '⭐⭐ Moyen':['⭐⭐ Medium', '⭐⭐ Medio', '⭐⭐ Mittel', '⭐⭐ Medio', '⭐⭐ Médio'],
+    '⭐⭐⭐ Difficile':['⭐⭐⭐ Hard', '⭐⭐⭐ Difícil', '⭐⭐⭐ Schwer', '⭐⭐⭐ Difficile', '⭐⭐⭐ Difícil'],
+    '🔄 Auto':['🔄 Auto', '🔄 Auto', '🔄 Auto', '🔄 Auto', '🔄 Auto'],
+    'Auto : la difficulté monte après deux bonnes réponses de suite et redescend après une erreur.':['Auto: the difficulty goes up after two correct answers in a row and goes down after a mistake.', 'Auto: la dificultad sube tras dos respuestas correctas seguidas y baja tras un error.', 'Auto: Nach zwei richtigen Antworten in Folge wird es schwerer, nach einem Fehler leichter.', 'Auto: la difficoltà sale dopo due risposte giuste di fila e scende dopo un errore.', 'Auto: a dificuldade sobe após duas respostas certas seguidas e desce após um erro.'],
+    'Difficulté : facile':['Difficulty: easy', 'Dificultad: fácil', 'Schwierigkeit: leicht', 'Difficoltà: facile', 'Dificuldade: fácil'],
+    'Difficulté : moyenne':['Difficulty: medium', 'Dificultad: media', 'Schwierigkeit: mittel', 'Difficoltà: media', 'Dificuldade: média'],
+    'Difficulté : difficile':['Difficulty: hard', 'Dificultad: difícil', 'Schwierigkeit: schwer', 'Difficoltà: difficile', 'Dificuldade: difícil']
+  });
+  const DIFFS = [['', '🌈 Tous niveaux'], ['facile', '⭐ Facile'], ['moyen', '⭐⭐ Moyen'], ['difficile', '⭐⭐⭐ Difficile'], ['auto', '🔄 Auto']];
+  const difficulte = () => { const d = J().difficulte; return DIFFS.some(x => x[0] === d) ? d : ''; };
+  const choixDifficulte = retour => { const d = difficulte();
+    return '<div class="choix-difficulte" role="group" aria-label="' + esc(TXT('Niveau de difficulté :')) + '"><span>' + esc(TXT('Niveau de difficulté :')) + '</span> ' +
+      DIFFS.map(([k, l]) => '<button class="petit-bouton' + (k === d ? ' actif' : '') + '" data-a="difficulte" data-v="' + esc(k + '|' + retour) + '" aria-pressed="' + (k === d) + '">' + esc(TXT(l)) + '</button>').join(' ') +
+      (d === 'auto' ? '<p class="petit">' + esc(TXT('Auto : la difficulté monte après deux bonnes réponses de suite et redescend après une erreur.')) + '</p>' : '') + '</div>'; };
+  // Tire 3 fois plus de questions, les cote ⭐ / ⭐⭐ / ⭐⭐⭐ et garde celles du niveau choisi.
+  const serieDosee = (tirer, n) => { const D = window.AMI_DIFFICULTE; if(!D) return { liste:tirer(n), apres(){} };
+    const mode = difficulte(); return D.preparer(tirer(mode ? n * 3 : n), n, mode); };
+  const badgeDifficulte = q => { const D = window.AMI_DIFFICULTE; if(!D || !q || !q.diff) return '';
+    const l = ['', 'Difficulté : facile', 'Difficulté : moyenne', 'Difficulté : difficile'][q.diff];
+    return '<p class="qz-difficulte" aria-label="' + esc(TXT(l)) + '" title="' + esc(TXT(l)) + '">' + D.etoiles(q.diff) + '</p>'; };
   function mathsAccueil(){
     qz = null; const M = window.MATHS; if(!M) return accueil(); chargerCarteMaths();
     const e = etatMaths(), niv = M.carte.niveaux[e.niveau], doms = [];
@@ -4038,7 +4068,7 @@
       TXT('<p class="pieges-intro">Trompe-toi : je vanne. Réussis : je m’incline. Programme ') + esc(M.carte.annee) + '.</p></div></div>' +
       '<div class="onglets-niveaux" role="tablist">' + M.NIVEAUX.map(n => '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + '" data-a="maths-niveau" data-v="' + n + '">' + n + '</button>').join('') + '</div>' +
       '<p class="petit">📚 ' + esc(M.tr.niveau(e.niveau)) + ' — ' + esc(M.tr.niveau(e.niveau, 'note') || '') + '</p>' +
-      TXT('<p class="ton-prof">Ton de Prof Pi : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === e.ton ? ' actif' : '') + '" data-a="maths-ton" data-v="' + k + '" aria-pressed="' + (k === e.ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
+      TXT('<p class="ton-prof">Ton de Prof Pi : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === e.ton ? ' actif' : '') + '" data-a="maths-ton" data-v="' + k + '" aria-pressed="' + (k === e.ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() + choixDifficulte('maths') +
       (doms.length >= 2 ? '<div class="choix-discipline" role="group" aria-label="' + esc(TXT('Sur quoi veux-tu travailler ?')) + '"><span>' + esc(TXT('Sur quoi veux-tu travailler ?')) + '</span> ' +
         [['', TXT('Tout'), 0]].concat(doms.map(x => [x.d, M.tr.domaine(x.d), x.l.length])).map(([k, l, n]) => '<button class="petit-bouton' + (k === dsel ? ' actif' : '') + '" data-a="maths-dom" data-v="' + esc(k) + '" aria-pressed="' + (k === dsel) + '">' + esc(l) + (n ? ' (' + n + ')' : '') + '</button>').join(' ') + '</div>' : '') +
       '<p class="recherche-notion"><label for="maths-recherche">' + esc(TXT('🔎 Réviser une notion précise (fractions, Pythagore, pourcentages…)')) + '</label> <input id="maths-recherche" maxlength="60" autocomplete="off" placeholder="' + esc(TXT('ex. : fractions')) + '"> <button class="moyen" data-a="maths-chercher">' + esc(TXT('Chercher')) + '</button></p>' +
@@ -4100,11 +4130,12 @@
       '<div class="actions serrees"><button class="moyen" data-a="maths">' + esc(TXT('↩️ Retour au coin maths')) + '</button></div></main>', 'maths');
   }
   function mathsSerie(cible, n, titre, fin){
-    const M = window.MATHS, e = etatMaths(), liste = M.serie(cible, n, Math.floor(Math.random() * 1e9), e.ton);
+    const M = window.MATHS, e = etatMaths(), g = Math.floor(Math.random() * 1e9);
+    const dose = fin ? { liste:M.serie(cible, n, g, e.ton), apres(){} } : serieDosee(k => M.serie(cible, k, g, e.ton), n), liste = dose.liste;   // v15.55
     if(!liste.length) return mathsAccueil();
     compterSection(e.niveau, 'maths');
     questionsGo(liste, { titre, retour:'maths', prof:true, lang:M.tr.langue(), bravo:() => bravoVarie(BRAVO_PROF(), M.tr.langue()),
-      onReponse:(juste, q) => { const s = e.chap[q.chap] || (e.chap[q.chap] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('maths:' + q.chap); garder(); },
+      onReponse:(juste, q) => { const s = e.chap[q.chap] || (e.chap[q.chap] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('maths:' + q.chap); garder(); dose.apres(juste, q); },
       fin:fin || (z => finJeuMaths(z, titre)) });
   }
   function finJeuMaths(z, titre, note){
@@ -4194,6 +4225,7 @@
        (M.trouver('enseignant') ? cs('matiere', 'enseignant', '🍎', TXT('Devenir enseignant : concours, école et pédagogie'), TXT('CRPE, CAPES, agrégation, cycles, évaluation, moyennes')) : '') + (M.trouver('architecte') ? cs('matiere', 'architecte', '📐', TXT('Devenir architecte : études, chantier et conception'), TXT('Acteurs du chantier, permis, échelles, styles, bioclimatique')) : '') +   // v13.47
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        (M.trouver('rh') ? cs('matiere', 'rh', '👥', TXT('Études RH et RRH : ressources humaines'), TXT('Métiers, études, recrutement, contrat, temps de travail, paie, formation, CSE, santé, égalité')) : '') +   // v15.07
+       (M.trouver('police-scientifique') ? cs('matiere', 'police-scientifique', '🔬', TXT('Concours technicien de police scientifique'), TXT('Métier, épreuves, scène d’infraction, traces, ADN, procédure, maths, biologie, chimie, entretien')) : '') +   // v15.54
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
         (M.trouver('sophrologue') ? cs('matiere', 'sophrologue', '🧘', TXT('Métier : sophrologue'), TXT('Histoire, découvertes, respiration, émotions, stress, sommeil, techniques, sport, travail, nouveautés et avenir')) : '') +   // v14.69, v14.71
@@ -4348,7 +4380,7 @@
       (pr ? '<p class="petit ref-programme">📜 Programme officiel (' + esc(pr[0]) + ') : ' + esc(pr[2]) + ' · <a href="' + esc(pr[1]) + TXT('" target="_blank" rel="noopener">voir sur éduscol</a></p>') : '') +
       '<div class="onglets-niveaux" role="tablist">' + niveaux.map(n => { const vide = !M.chapitres(id, n).length;
         return '<button role="tab" aria-selected="' + (n === e.niveau) + '" class="onglet' + (n === e.niveau ? ' actif' : '') + (vide ? ' vide' : '') + '" data-a="matiere-niveau" data-v="' + id + '|' + n + '">' + n + '</button>'; }).join('') + '</div>' +
-      TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() +
+      TXT('<p class="ton-prof">Ton de Plumo : ') + TONS_PROF.map(([k, l]) => '<button class="petit-bouton' + (k === ton ? ' actif' : '') + '" data-a="maths-ton-matiere" data-v="' + id + '|' + k + '" aria-pressed="' + (k === ton) + '">' + TXT(l) + '</button>').join(' ') + '</p>' + tonAide() + choixDifficulte('mat:' + id) +
       (chs.length && ds.length >= 2 ? '<div class="choix-discipline" role="group" aria-label="' + esc(TXT('Sur quoi veux-tu travailler ?')) + '"><span>' + esc(TXT('Sur quoi veux-tu travailler ?')) + '</span> ' +
         [['', TXT('Tout')]].concat(ds.map(x => [x.d, discNom(m, x.d, e.niveau) + ' (' + x.n + ')'])).map(([k, l]) => '<button class="petit-bouton' + (k === dsel ? ' actif' : '') + '" data-a="matiere-disc" data-v="' + id + '|' + esc(k) + '" aria-pressed="' + (k === dsel) + '">' + esc(l) + '</button>').join(' ') + '</div>' : '') +
       (chs.length && M.chercher ? '<p class="recherche-notion"><label for="notion-recherche">' + esc(TXT('🔎 Réviser une notion précise (un contrôle sur les pyramides, les volcans…)')) + '</label> <input id="notion-recherche" maxlength="60" autocomplete="off" placeholder="' + esc(TXT('ex. : pyramides')) + '"> <button class="moyen" data-a="matiere-chercher" data-v="' + id + '">' + esc(TXT('Chercher')) + '</button></p>' : '') +
@@ -4396,12 +4428,13 @@
   }
   // Une série de questions d'une matière. fin(z) facultatif (examens).
   function matiereSerie(id, cible, n, titre, fin){
-    const M = window.MATIERES, e = etatMatieres(), liste = M.serie(id, cible, e.niveau, n, Math.floor(Math.random() * 1e9), etatMaths().ton);
+    const M = window.MATIERES, e = etatMatieres(), g = Math.floor(Math.random() * 1e9);
+    const dose = fin ? { liste:M.serie(id, cible, e.niveau, n, g, etatMaths().ton), apres(){} } : serieDosee(k => M.serie(id, cible, e.niveau, k, g, etatMaths().ton), n), liste = dose.liste;   // v15.55
     if(!liste.length) return matiereAccueil(id);
     compterSection(e.niveau, id);
     const lq = liste.every(q => q.lang && q.lang !== 'fr') ? liste[0].lang : 'fr', BR = lq !== 'fr' && window.MATIERES_LANGUES && MATIERES_LANGUES[lq] && MATIERES_LANGUES[lq].bravo;
     questionsGo(liste, { titre, retour:'matiere', lang:lq, sujet:id, bravo:BR ? () => bravoVarie(BR, lq) : undefined,
-      onReponse:(juste, q) => { const k = id + ':' + q.chap, s = e.chap[k] || (e.chap[k] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('mat:' + id + ':' + q.chap); garder(); },
+      onReponse:(juste, q) => { const k = id + ':' + q.chap, s = e.chap[k] || (e.chap[k] = { ok:0, n:0 }); s.n++; if(juste) s.ok++; else noterErreur('mat:' + id + ':' + q.chap); garder(); dose.apres(juste, q); },
       fin:fin || (z => finMatiere(z, titre, id, undefined, cible)) });
   }
   function finMatiere(z, titre, id, note, cible){
@@ -4893,6 +4926,9 @@
       case 'matieres-tout': { if(window.MATIERES){ const e = etatMatieres(); e.tout = !e.tout; garder(); }
         return v === 'examens' ? examensAccueil() : v === 'annales' ? annalesAccueil() : matieresAccueil(); }
       case 'matiere-niveau': { const [id, n] = String(v).split('|'); if(window.MATIERES && MATIERES.NIVEAUX.includes(n)){ etatMatieres().niveau = n; garder(); } return matiereAccueil(id); }
+      case 'difficulte': { const s = String(v || ''), i = s.indexOf('|'), k = s.slice(0, i), ret = s.slice(i + 1);
+        if(DIFFS.some(x => x[0] === k)){ J().difficulte = k; garder(); }
+        return ret.startsWith('mat:') && window.MATIERES && MATIERES.trouver(ret.slice(4)) ? matiereAccueil(ret.slice(4)) : mathsAccueil(); }
       case 'maths-ton-matiere': { const [id, k] = String(v).split('|'); if(TONS_PROF.some(x => x[0] === k)){ etatMaths().ton = k; garder(); } return matiereAccueil(id); }
       case 'lecon-chap': return matieresAccueil();   // v6.54 : réponse normale dans js/mod-lecon.js (repli si le module manque)
       case 'matiere-chap': { const [id, c] = String(v).split('|'), m = window.MATIERES && MATIERES.trouver(id), ch = m && m.chapitres.find(x => x.id === c); return ch ? matiereSerie(id, c, SERIE_N, m.ic + ' ' + MATIERES.nomChap(m, ch, etatMatieres().niveau)) : matieresAccueil(); }

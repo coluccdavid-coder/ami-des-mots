@@ -10,10 +10,24 @@ import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {SMAAPass} from 'three/addons/postprocessing/SMAAPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js';
+
+// v15.53 : garde-fou avant le halo. Un reflet très intense (Soleil sur l’océan, métal poli) peut dépasser ce que l’image intermédiaire
+// sait stocker (valeur infinie) ou donner un calcul invalide sur un pixel ; le flou du halo l’étalait alors en grand carré blanc ou en
+// tache noire qui avalait la Terre. On remplace les pixels invalides par du noir et on plafonne la lumière à 48 avant le halo.
+export const ASSAINIR = { uniforms:{ tDiffuse:{ value:null } },
+  vertexShader:'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader:`uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv);
+      #if __VERSION__ >= 300
+      if(any(isnan(c)) || any(isinf(c.rgb))) c = vec4(clamp(c.rgb, 0.0, 48.0) * 0.0, 1.0);
+      #endif
+      gl_FragColor = vec4(clamp(c.rgb, 0.0, 48.0), clamp(c.a, 0.0, 1.0)); }` };
 
 const CLE = 'ami3d-ultra';
 export function ultraVoulu(mobile){
   const q = new URLSearchParams(location.search).get('ultra'); if(q === '0' || q === '1') return q === '1';
+  if(window.MODE_LEGER_3D) return false;   // v15.49 : mode léger (js/secours-3d.js)
   try{ const v = localStorage.getItem(CLE); if(v === '0' || v === '1') return v === '1'; }catch(e){}
   return !mobile;
 }
@@ -27,6 +41,7 @@ export function rendreUltra(rendu, scene, cam, o = {}){
     const t = new THREE.Vector2(); rendu.getDrawingBufferSize(t);
     composeur = new EffectComposer(rendu, new THREE.WebGLRenderTarget(t.x, t.y, { type:THREE.HalfFloatType, samples:4 }));
     composeur.addPass(new RenderPass(scene, cam));
+    composeur.addPass(new ShaderPass(ASSAINIR));
     bloom = new UnrealBloomPass(new THREE.Vector2(t.x, t.y), o.force ?? 0.35, o.rayon ?? 0.5, o.seuil ?? 0.82); composeur.addPass(bloom);
     composeur.addPass(new SMAAPass(t.x, t.y));
     composeur.addPass(new OutputPass());
