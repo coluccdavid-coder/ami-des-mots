@@ -65,7 +65,7 @@
     return d ? { key:'eaf:d' + d.idx, sorte:'dissertation', titre:'Dissertation — « ' + d.oeuvre + ' »', sujet:d.sujet, texteSujet:'', oeuvre:d.auteur + ', « ' + d.oeuvre + ' » — parcours « ' + d.parcours + ' »', cles, titreOeuvre:d.oeuvre }
       : { key:'eaf:c' + S.com.idx, sorte:'commentaire', titre:'Commentaire — « ' + S.com.titre + ' »', sujet:'Vous commenterez ce texte (objet d’étude : ' + S.com.objet + ').', texteSujet:'« ' + S.com.titre + ' »\n' + S.com.texte, oeuvre:'', cles:'', titreOeuvre:'' };
   }
-  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', hlp:'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle', msgn:'Tle', droiteco:'Tle', i2d:'Tle', pcm:'Tle', spemaths:'Tle', spepc:'Tle', spesvt:'Tle', spensi:'Tle', nsiprat:'Tle' }, COURTS = ['redaction', 'developpement'];
+  const NIVEAU = { commentaire:'1re', dissertation:'1re', philo:'Tle', redaction:'3e', developpement:'3e', ses:'Tle', hggsp:'Tle', 'hggsp-etude':'Tle', hlp:'Tle', synthese:'Sup', stss:'Tle', cbph:'Tle', msgn:'Tle', droiteco:'Tle', i2d:'Tle', pcm:'Tle', spemaths:'Tle', spepc:'Tle', spesvt:'Tle', spensi:'Tle', nsiprat:'Tle', pts:'Sup', 'pts-oral':'Sup', 'sante-oral':'Sup' }, COURTS = ['redaction', 'developpement', 'pts-oral', 'sante-oral'];
   // v7.8 : les autres écrits d'examen (rédaction du brevet, développement construit d'histoire-géo, dissertation de philosophie).
   function depuisEcrit(ep, i){ const e = ep && ep.ecrits && ep.ecrits[+i]; if(!e) return null;
     return Object.assign({ key:'ecrit:' + e.key, sorte:e.sorte, genre:e.genre || '', titre:e.titre, sujet:e.sujet, texteSujet:e.texteSujet || '', oeuvre:'', cles:'', titreOeuvre:'', duree:e.duree || 240 }, e.corrige ? { corrige:e.corrige } : {}); }
@@ -103,12 +103,16 @@
     nsiprat:{ mots:150, court:80, paras:6, connect:2, pages:'ton programme final, recopié depuis l’éditeur Python, avec ses tests' },
     spensi:{ mots:450, court:220, paras:12, connect:4, pages:'une réponse par question : requêtes SQL, code Python indenté, traces et justifications courtes' },
     spepc:{ mots:450, court:220, paras:9, connect:5, pages:'une réponse rédigée par question : formule littérale, application numérique, résultat avec unité, phrase de conclusion' },
+    // v15.61 : concours de technicien de police scientifique — composition de l’étude de texte et réponse écrite à une question du jury.
+    pts:{ mots:550, court:280, paras:4, connect:6, pages:'en 2 h 30 avec les questions, environ 550 à 900 mots : introduction, deux ou trois parties, conclusion' },
+    'sante-oral':{ mots:150, court:80, paras:2, connect:3, pages:'ce que tu dirais en 10 minutes d’oral, soit environ 200 à 600 mots' },
+    'pts-oral':{ mots:150, court:80, paras:2, connect:3, pages:'ce que tu dirais en 2 à 3 minutes, soit environ 150 à 350 mots' },
     spesvt:{ mots:600, court:300, paras:7, connect:6, pages:'exercice 1 : une synthèse construite (introduction, paragraphes, conclusion, schéma) ; exercice 2 : une réponse par question appuyée sur les documents' }
   };
   const AUTEURS = /\b(Platon|Socrate|Aristote|Épicure|Épictète|Sénèque|Marc Aurèle|Augustin|Thomas d[’']Aquin|Montaigne|Machiavel|Descartes|Pascal|Spinoza|Hobbes|Locke|Leibniz|Hume|Rousseau|Voltaire|Diderot|Kant|Hegel|Marx|Nietzsche|Schopenhauer|Kierkegaard|Freud|Bergson|Alain|Husserl|Heidegger|Sartre|Beauvoir|Camus|Arendt|Merleau-Ponty|Levinas|Weil|Lévi-Strauss|Foucault|Bachelard|Popper|Rawls|Jonas|Tocqueville|Mill|Durkheim|Weber)\b/gu;
   function analyser(x){
     const t = String(x.texte || ''), mots = (t.match(/[\p{L}\p{N}’'-]+/gu) || []).length, so = PROFILS[x.sorte] ? x.sorte : 'commentaire', P = PROFILS[so];
-    const com = so === 'commentaire', bac = ['commentaire', 'dissertation', 'philo', 'ses', 'hggsp', 'hlp'].includes(so), synth = so === 'synthese';
+    const com = so === 'commentaire', bac = ['commentaire', 'dissertation', 'philo', 'ses', 'hggsp', 'hlp', 'pts'].includes(so), synth = so === 'synthese';
     const paras = t.split(/\n\s*\n/).map(p => p.trim()).filter(p => p.length > 30);
     const blocs = paras.length >= 2 ? paras : t.split(/\n+/).map(p => p.trim()).filter(p => p.length > 30);
     const intro = blocs[0] || '', concl = blocs.length > 1 ? blocs[blocs.length - 1] : '';
@@ -312,6 +316,9 @@
     commentaire:{ sur:20, l:[['Mon introduction présente le texte, pose une problématique et annonce le plan', 3], ['Mon plan répond à la problématique et progresse', 4], ['J’analyse des citations précises (procédé → effet → interprétation)', 6], ['Ma conclusion répond à la problématique et ouvre', 3]].concat(LANGUE) },
     dissertation:{ sur:20, l:[['J’analyse les termes du sujet et pose une problématique', 3], ['Mon plan est logique et progressif', 4], ['Chaque argument s’appuie sur un exemple précis de l’œuvre', 6], ['J’utilise le parcours et ma culture littéraire', 3]].concat(LANGUE) },
     hlp:{ sur:10, l:[['Je reformule la question et pose un problème', 2], ['Ma réflexion est organisée et progresse', 2], ['Je mobilise des références littéraires et philosophiques précises', 3], ['Ma conclusion prend position', 1], ['Langue correcte et vocabulaire précis', 2]] },
+    pts:{ sur:20, l:[['Mon introduction amène le sujet, pose une problématique et annonce le plan', 4], ['Mon plan en deux ou trois parties répond à la problématique', 4], ['Chaque argument est expliqué et illustré par un exemple précis', 6], ['Ma conclusion répond à la question et ouvre', 2]].concat(LANGUE) },
+    'sante-oral':{ sur:20, l:[['Je reformule la question et je l’ai bien comprise', 4], ['Mon raisonnement est structuré et nuancé', 4], ['J’appuie mes idées sur des connaissances exactes', 4], ['Je prends en compte l’éthique et le patient', 4]].concat(LANGUE) },
+    'pts-oral':{ sur:20, l:[['Je réponds exactement à la question posée', 4], ['Je montre que je connais le métier et l’institution', 4], ['Ma réponse est structurée et illustrée par un exemple', 4], ['Je montre rigueur, déontologie et esprit d’équipe', 4]].concat(LANGUE) },
     philo:{ sur:20, l:[['Je définis les notions et formule le problème', 4], ['Ma réflexion progresse en étapes (thèse, objection, dépassement)', 5], ['J’appuie mes idées sur des auteurs et des exemples analysés', 5], ['Ma conclusion répond clairement à la question', 2]].concat(LANGUE) }
   };
   function grilleHtml(x){

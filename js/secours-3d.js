@@ -100,6 +100,9 @@
       for(const m of Object.values(A.modeles || {})){
         const pieces = Object.values(m.pieces || {}).map(p => '<li><b>' + esc(p.nom) + '</b> — ' + esc(p.role) + (A.materiaux && A.materiaux[p.mat] ? ' <small>(' + esc(A.materiaux[p.mat].nom) + ')</small>' : '') + '</li>').join('');
         h += fiche((m.icone ? m.icone + ' ' : '') + m.nom, '', '<p>' + esc(m.intro) + '</p>' + liste(m.faits) + (pieces ? '<ul>' + pieces + '</ul>' : '')); }
+    } else if(PAGE === 'scenepts' && window.SCENE_PTS){ const S = window.SCENE_PTS;   // v15.62 : scène d’infraction (police scientifique)
+      h += titre(T(S.titre)) + '<p>' + esc(T(S.intro)) + '</p>' + liste(S.regles.map(T));
+      h += S.traces.map(t => fiche(T(t.nom), '', '<p>' + esc(T(t.latent ? t.vueLatente : t.vue)) + '</p><p><b>✅ ' + esc(T(t.bon)) + '</b></p><p>' + esc(T(t.expl)) + '</p>')).join('');
     } else if(PAGE === 'atlas' && window.ANATOMIE){ const N = window.ANATOMIE;
       h += titre(T('Organes')) + (N.organes || []).map(o => { const f = o[2] || {};
         return fiche(o[1], '', (f.r ? '<p><b>' + esc(T('Rôle')) + '</b></p>' + liste(f.r) : '') + (f.e ? '<p><b>' + esc(T('Examens')) + '</b></p>' + liste(f.e) : '') + (f.p ? '<p><b>' + esc(T('Maladies fréquentes')) + '</b></p>' + liste(f.p) : '')); }).join('');

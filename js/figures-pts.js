@@ -66,7 +66,14 @@
     s += L(x0, Y(sp.A), X(sp.A / sp.pente), Y(sp.A), 'fig-pointille') + L(X(sp.A / sp.pente), Y(sp.A), X(sp.A / sp.pente), y0, 'fig-pointille') + T(X(sp.A / sp.pente), y0 - 8, '?', 'fig-inconnue');
     return S(s + T(236, y0 + 22, 'mg/L', 'fig-grad', 'end') + T(x0, 12, 'A', 'fig-grad'), 'droite d’étalonnage'); }
 
-  const K = { arc, boucle, verticille, minutie, ccm, egram, amelo, stries, ir, etalon };
+  // v15.63 : tableau de profils génétiques (lignes : trace et profils de référence ; colonnes : marqueurs ; cases : les deux allèles).
+  function profils(sp){ const loci = sp.loci || [], lignes = sp.lignes || [], x0 = 62, cw = (W - x0 - 6) / Math.max(1, loci.length), rh = Math.min(34, (H - 8) / (lignes.length + 1)); let s = '';
+    loci.forEach((l, j) => { s += T(x0 + cw * j + cw / 2, 4 + rh / 2, l, 'fig-nom'); });
+    lignes.forEach(([nom, g], i) => { const y = 4 + rh * (i + 1); s += '<rect x="2" y="' + r1(y) + '" width="' + (W - 4) + '" height="' + r1(rh) + '" class="' + (i === 0 ? 'fig-forme' : 'fig-cadre') + '"' + (i === 0 ? '' : ' fill="none"') + '/>';
+      s += T(6, y + rh / 2, nom, 'fig-nom', 'start'); g.forEach((a, j) => { s += T(x0 + cw * j + cw / 2, y + rh / 2, a[0] + ' – ' + a[1]); }); });
+    for(let j = 0; j <= loci.length; j++) s += L(x0 + cw * j, 4 + rh, x0 + cw * j, 4 + rh * (lignes.length + 1), 'fig-pointille');
+    return S(s, 'tableau de profils génétiques'); }
+  const K = { arc, boucle, verticille, minutie, ccm, egram, amelo, stries, ir, etalon, profils };
   F.TYPES.pts = sp => (K[sp.k] ? K[sp.k](sp) : '');
   window.FIGURES_PTS = { types:Object.keys(K) };
 })();

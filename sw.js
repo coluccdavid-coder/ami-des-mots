@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-c583f948c9';
+const CACHE = 'amidesmots-a685b22e8e';
 const FICHIERS = [
  "./",
  "index.html",
@@ -62,6 +62,14 @@ const FICHIERS = [
  "js/mod-avocat.js",
  "js/mod-concours-pts.js",
  "js/mod-labo-pts.js",
+ "js/mod-prepa-pts.js",
+ "js/mod-metiers.js",
+ "js/qcm-sante.js",
+ "js/qcm-sante-2.js",
+ "js/qcm-sante-3.js",
+ "js/qcm-sante-4.js",
+ "js/cours-sante.js",
+ "js/mod-concours-sante.js",
  "js/mod-grandes-ecoles.js",
  "js/mod-liens-specialites.js",
  "js/mod-cahier.js",
@@ -989,6 +997,7 @@ const FICHIERS = [
  "js/mat-police-scientifique-30-4.js",
  "js/mat-police-scientifique-30-5.js",
  "js/mat-police-scientifique-30-6.js",
+ "js/mat-police-scientifique-30-7.js",
  "js/mat-police-scientifique-exos.js",
  "js/mat-police-scientifique-niveau.js",
  "js/mat-batiment-30-2.js",
@@ -1206,6 +1215,9 @@ const FICHIERS = [
  "js/labo-programmes.js",
  "js/labo-3d.js",
  "css/labo-maths.css",
+ "scene-pts-3d.html",
+ "js/scene-pts-3d.js",
+ "js/scene-pts-3d-donnees.js",
  "batiment-3d.html",
  "js/batiment-3d.js",
  "univers-3d.html",
@@ -1865,6 +1877,11 @@ const LOURDS = [
  "js/trad-3d/galerie-es.js",
  "js/trad-3d/galerie-it.js",
  "js/trad-3d/galerie-pt.js",
+ "js/trad-3d/scenepts-de.js",
+ "js/trad-3d/scenepts-en.js",
+ "js/trad-3d/scenepts-es.js",
+ "js/trad-3d/scenepts-it.js",
+ "js/trad-3d/scenepts-pt.js",
  "js/trad-3d/univers-de.js",
  "js/trad-3d/univers-en.js",
  "js/trad-3d/univers-es.js",
