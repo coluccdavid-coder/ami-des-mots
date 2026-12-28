@@ -1,7 +1,7 @@
 // GÉNÉRÉ par outils/construire-sw.js — ne pas éditer.
 // Les ressources locales sont gardées pour jouer hors connexion. Le module 3D charge Three.js en ligne. Les voix (autre site)
 // ne sont pas gardées ici : sans réseau, c'est la voix du téléphone.
-const CACHE = 'amidesmots-a685b22e8e';
+const CACHE = 'amidesmots-f1ee8f99e5';
 const FICHIERS = [
  "./",
  "index.html",
@@ -70,6 +70,8 @@ const FICHIERS = [
  "js/qcm-sante-4.js",
  "js/cours-sante.js",
  "js/mod-concours-sante.js",
+ "js/mod-niveaux-bachelor.js",
+ "js/mod-niveaux.js",
  "js/mod-grandes-ecoles.js",
  "js/mod-liens-specialites.js",
  "js/mod-cahier.js",
@@ -991,6 +993,11 @@ const FICHIERS = [
  "js/mat-snt-30-1.js",
  "js/mat-ens-sci-1re-30-1.js",
  "js/mat-rh-30-2.js",
+ "js/mat-bachelor-commerce-1.js",
+ "js/mat-bachelor-commerce-2.js",
+ "js/mat-bachelor-commerce-3.js",
+ "js/mat-bachelor-commerce-4.js",
+ "js/mat-bachelor-commerce-5.js",
  "js/mat-police-scientifique-30-1.js",
  "js/mat-police-scientifique-30-2.js",
  "js/mat-police-scientifique-30-3.js",
@@ -998,6 +1005,11 @@ const FICHIERS = [
  "js/mat-police-scientifique-30-5.js",
  "js/mat-police-scientifique-30-6.js",
  "js/mat-police-scientifique-30-7.js",
+ "js/mat-police-scientifique-30-8.js",
+ "js/mat-medecine-50-1.js",
+ "js/mat-medecine-50-2.js",
+ "js/mat-medecine-50-3.js",
+ "js/mat-medecine-50-4.js",
  "js/mat-police-scientifique-exos.js",
  "js/mat-police-scientifique-niveau.js",
  "js/mat-batiment-30-2.js",

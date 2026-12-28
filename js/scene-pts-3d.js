@@ -25,6 +25,12 @@ const rendu = new THREE.WebGLRenderer({ antialias:true }); rendu.setPixelRatio(M
 rendu.outputColorSpace = THREE.SRGBColorSpace; rendu.toneMapping = THREE.ACESFilmicToneMapping; rendu.toneMappingExposure = 0.92;
 rendu.shadowMap.enabled = true; rendu.shadowMap.type = THREE.PCFSoftShadowMap; $('scene').appendChild(rendu.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0d1118);
+// visibilité réglable de 0 à 100 % (50 % = réglage d'origine)
+let VISI = 50; try{ const v = parseInt(localStorage.getItem('ami-pts-visi'), 10); if(v >= 0 && v <= 100) VISI = v; }catch(e){}
+const facteurVisi = v => v <= 50 ? 0.25 + 0.75 * v / 50 : 1 + 1.4 * (v - 50) / 50;
+const ambVisi = new THREE.AmbientLight(0xffffff, 0); scene.add(ambVisi);
+function expo(base){ return base * facteurVisi(VISI); }
+function appliquerVisi(){ rendu.toneMappingExposure = expo(typeof E !== 'undefined' && E.lumiere ? 1.2 : 0.92); ambVisi.intensity = (typeof E !== 'undefined' && E.lumiere) ? 0 : Math.max(0, (VISI - 50) / 50) * 0.8; }
 const pm = new THREE.PMREMGenerator(rendu); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; eclairagePhoto(rendu, scene, 'studio', { intensite:0.55 });
 const cam = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.03, 60);
 const ctl = new OrbitControls(cam, rendu.domElement); ctl.enableDamping = true; ctl.dampingFactor = 0.08; ctl.minDistance = 0.25; ctl.maxDistance = 3.4; ctl.maxPolarAngle = Math.PI * 0.92; ctl.screenSpacePanning = true;
@@ -65,6 +71,18 @@ function boiteRonde(l, h, p){ const k = [l, h, p].map(v => v.toFixed(3)).join('|
   const f = new THREE.Shape(), w = l / 2 - r, hh = h / 2 - r; f.moveTo(-w, -h / 2); f.lineTo(w, -h / 2); f.quadraticCurveTo(l / 2, -h / 2, l / 2, -hh); f.lineTo(l / 2, hh); f.quadraticCurveTo(l / 2, h / 2, w, h / 2); f.lineTo(-w, h / 2); f.quadraticCurveTo(-l / 2, h / 2, -l / 2, hh); f.lineTo(-l / 2, -hh); f.quadraticCurveTo(-l / 2, -h / 2, -w, -h / 2);
   const g = new THREE.ExtrudeGeometry(f, { depth:Math.max(0.001, p - 2 * r), bevelEnabled:true, bevelThickness:r, bevelSize:r * 0.6, bevelSegments:2, curveSegments:3 }); g.translate(0, 0, -(p - 2 * r) / 2); g.computeVertexNormals(); CACHE.set(k, g); return g; }
 const boite = (l, h, p, m, x, y, z, parent = scene) => { const o = new THREE.Mesh(boiteRonde(l, h, p), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+// v15.70 : volume aux arêtes arrondies d’un rayon choisi (coussins, plateaux, pare-chocs), et extrusion d’un profil.
+const CACHE_R = new Map();
+function geoArrondie(l, h, p, r){ const k = [l, h, p, r].map(v => v.toFixed(3)).join('|'); if(CACHE_R.has(k)) return CACHE_R.get(k);
+  r = Math.max(0.002, Math.min(r, l / 2 - 0.001, h / 2 - 0.001, p / 2 - 0.001)); const f = new THREE.Shape(), w = l / 2 - r, hh = h / 2 - r;
+  f.moveTo(-w, -h / 2); f.lineTo(w, -h / 2); f.absarc(w, -hh, r, -Math.PI / 2, 0, false); f.lineTo(l / 2, hh); f.absarc(w, hh, r, 0, Math.PI / 2, false); f.lineTo(-w, h / 2); f.absarc(-w, hh, r, Math.PI / 2, Math.PI, false); f.lineTo(-l / 2, -hh); f.absarc(-w, -hh, r, Math.PI, Math.PI * 1.5, false);
+  const b = Math.max(0.001, Math.min(r, p / 2 - 0.001, Math.min(l, h) * 0.3));
+  const g = new THREE.ExtrudeGeometry(f, { depth:Math.max(0.001, p - 2 * b), bevelEnabled:true, bevelThickness:b, bevelSize:b, bevelOffset:-b, bevelSegments:5, curveSegments:6 }); g.translate(0, 0, -(p - 2 * b) / 2); g.computeVertexNormals(); CACHE_R.set(k, g); return g; }
+const boiteR = (l, h, p, r, m, x, y, z, parent = scene) => { const o = new THREE.Mesh(geoArrondie(l, h, p, r), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+const extrude = (forme, prof, biseau, m, parent, z = 0) => { const g = new THREE.ExtrudeGeometry(forme, { depth:prof, bevelEnabled:biseau > 0, bevelThickness:biseau, bevelSize:biseau, bevelSegments:6, curveSegments:28 }); g.translate(0, 0, -prof / 2); g.computeVertexNormals();
+  const o = new THREE.Mesh(g, m); o.position.z = z; o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
+const poly = (pts, trous = []) => { const f = new THREE.Shape(); pts.forEach(([x, y], i) => i ? f.lineTo(x, y) : f.moveTo(x, y)); for(const t of trous){ const h = new THREE.Path(); t.forEach(([x, y], i) => i ? h.lineTo(x, y) : h.moveTo(x, y)); f.holes.push(h); } return f; };
+const cyl = (rh, rb, h, m, x, y, z, parent = scene, seg = 20) => { const o = new THREE.Mesh(new THREE.CylinderGeometry(rh, rb, h, seg), m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
 const matLatente = new THREE.MeshBasicMaterial({ map:texEmpreinte, transparent:true, opacity:0.9, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending });
 const latente = (w, h, parent, x, y, z, rx = 0, ry = 0) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), matLatente); m.position.set(x, y, z); m.rotation.set(rx, ry, 0); m.visible = false; parent.add(m); return m; };
 const plan = (w, h, m, x, y, z, rx = 0, ry = 0, parent = scene) => { const o = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); o.position.set(x, y, z); o.rotation.set(rx, ry, 0); o.receiveShadow = true; parent.add(o); return o; };
@@ -83,7 +101,16 @@ function appartement(){
   const porte = new THREE.Group(); porte.position.set(LX - 0.01, 0, 1.2); scene.add(porte);
   boite(0.06, 2.12, 0.08, M.plinthe, 0, 1.06, -0.47, porte); boite(0.06, 2.12, 0.08, M.plinthe, 0, 1.06, 0.47, porte); boite(0.06, 0.08, 1.02, M.plinthe, 0, 2.14, 0, porte);
   const battant = new THREE.Group(); battant.position.set(-0.02, 0, -0.43); porte.add(battant); battant.rotation.y = -0.55;
-  boite(0.045, 2.04, 0.86, mat(0x8f6a46, { roughness:0.45 }), 0, 1.03, 0.43, battant); const poignee = boite(0.08, 0.025, 0.12, M.laiton, -0.05, 1.02, 0.78, battant);
+  const matPorte = mat(0x8f6a46, { roughness:0.42 });
+  boiteR(0.045, 2.04, 0.86, 0.006, matPorte, 0, 1.03, 0.43, battant);
+  for(const sx of [-1, 1]) for(const [py, ph] of [[1.52, 0.78], [0.55, 0.78]]) for(const pz of [0.22, 0.64]){ boiteR(0.012, ph, 0.3, 0.004, matPorte, sx * 0.026, py, pz, battant); boiteR(0.008, ph - 0.06, 0.24, 0.003, matPorte, sx * 0.031, py, pz, battant); }
+  for(const hy of [0.25, 1.03, 1.8]) cyl(0.011, 0.011, 0.1, M.laiton, 0, hy, 0.005, battant, 12);
+  cyl(0.022, 0.022, 0.012, M.laiton, -0.03, 1.02, 0.78, battant, 20).rotation.z = Math.PI / 2;
+  const poignee = boiteR(0.03, 0.022, 0.14, 0.009, M.laiton, -0.05, 1.02, 0.73, battant);
+  boiteR(0.008, 0.16, 0.035, 0.004, M.laiton, -0.026, 0.9, 0.78, battant); cyl(0.006, 0.006, 0.012, M.noir, -0.03, 0.86, 0.78, battant, 10).rotation.z = Math.PI / 2;
+  // interrupteur et prise à côté de la porte
+  boiteR(0.012, 0.085, 0.085, 0.008, M.plinthe, LX - 0.012, 1.1, 0.55); boiteR(0.008, 0.05, 0.03, 0.006, mat(0xe9e6df), LX - 0.02, 1.1, 0.55);
+  boiteR(0.012, 0.075, 0.075, 0.008, M.plinthe, LX - 0.012, 0.3, -0.6); for(const dz of [-0.012, 0.012]) cyl(0.004, 0.004, 0.02, M.noir, LX - 0.018, 0.3, -0.6 + dz, scene, 8).rotation.z = Math.PI / 2;
   const pesee = boite(0.012, 0.09, 0.03, mat(0x4b3420, { roughness:0.9 }), -0.03, 1.05, 0.43, porte);   // marques d’outil sur le chambranle
   for(let i = 0; i < 4; i++){ const e = boite(0.004, 0.01, 0.012, mat(0xd8c6a8), -0.036, 1.02 + i * 0.018, 0.43, porte); e.castShadow = false; }
 
@@ -97,6 +124,15 @@ function appartement(){
   const vitre2 = new THREE.Mesh(new THREE.ShapeGeometry(brise), M.verre); vitre2.position.set(-0.31, 1.56, 0.03); fen.add(vitre2);
   const fele = new THREE.LineBasicMaterial({ color:0xdde6ee, transparent:true, opacity:0.9 }); const bord = new THREE.Line(new THREE.BufferGeometry().setFromPoints(trou.getPoints().map(p => new THREE.Vector3(p.x, p.y, 0))), fele); bord.position.copy(vitre2.position); bord.position.z += 0.002; fen.add(bord);
   for(const [a, b] of [[[0.02, 0.2], [0.12, 0.55]], [[0.14, 0.06], [0.27, 0.12]], [[0.08, -0.18], [0.2, -0.55]], [[-0.12, -0.05], [-0.27, -0.2]], [[-0.05, -0.12], [-0.1, -0.6]]]){ const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(a[0], a[1], 0), new THREE.Vector3(b[0], b[1], 0)]), fele); l.position.copy(bord.position); fen.add(l); }
+  boiteR(1.42, 0.035, 0.2, 0.012, M.plinthe, 0, 0.885, 0.09, fen);
+  const radiateur = new THREE.Group(); radiateur.position.set(0, 0.2, 0.1); fen.add(radiateur); const matRad = mat(0xf2f0ea, { roughness:0.35, metalness:0.2 });
+  for(let i = 0; i < 16; i++) boiteR(0.05, 0.56, 0.07, 0.02, matRad, -0.45 + i * 0.06, 0.32, 0, radiateur);
+  for(const y of [0.06, 0.58]) cyl(0.014, 0.014, 0.98, matRad, 0, y, 0, radiateur, 12).rotation.z = Math.PI / 2;
+  cyl(0.016, 0.016, 0.05, M.metal, 0.52, 0.06, 0, radiateur, 12); cyl(0.022, 0.022, 0.045, mat(0xffffff, { roughness:0.4 }), 0.52, 0.12, 0, radiateur, 16);
+  const matRideau = mat(0xd9cdb6, { roughness:0.95, side:THREE.DoubleSide });
+  for(const sx of [-1, 1]){ const g = new THREE.PlaneGeometry(0.42, 2.25, 40, 1), pa = g.attributes.position; for(let i = 0; i < pa.count; i++){ const x = pa.getX(i); pa.setZ(i, Math.sin((x + 0.21) * 38) * 0.035 + 0.035); } g.computeVertexNormals();
+    const r = new THREE.Mesh(g, matRideau); r.position.set(sx * 0.86, 1.27, 0.1); r.castShadow = r.receiveShadow = true; fen.add(r); }
+  cyl(0.012, 0.012, 2.1, M.metal, 0, 2.43, 0.16, fen, 12).rotation.z = Math.PI / 2; for(const sx of [-1, 1]) cyl(0.022, 0.022, 0.03, M.metal, sx * 1.06, 2.43, 0.16, fen, 14).rotation.z = Math.PI / 2;
   const fibres = new THREE.Group(); fen.add(fibres); fibres.position.set(-0.6, 1.42, 0.085);
   for(let i = 0; i < 6; i++){ const f = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0012, 0.03 + alea() * 0.03, 4), M.fibre); f.position.set(alea() * 0.03, alea() * 0.08, 0); f.rotation.z = alea() * 3; fibres.add(f); }
   const eclats = new THREE.Group(); eclats.position.set(-1.45, 0.003, -LZ + 0.35); scene.add(eclats);
@@ -105,9 +141,16 @@ function appartement(){
   // Tapis, table, chaises, verre.
   const tapis = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.6), M.tapis); tapis.rotation.x = -Math.PI / 2; tapis.position.set(0.4, 0.004, 0.3); tapis.receiveShadow = true; scene.add(tapis);
   const table = new THREE.Group(); table.position.set(0.4, 0, 0.3); scene.add(table);
-  boite(1.3, 0.04, 0.8, M.boisClair, 0, 0.74, 0, table); for(const [x, z] of [[-0.6, -0.35], [0.6, -0.35], [-0.6, 0.35], [0.6, 0.35]]) boite(0.05, 0.72, 0.05, M.boisClair, x, 0.36, z, table);
+  boiteR(1.3, 0.04, 0.8, 0.016, M.boisClair, 0, 0.74, 0, table);
+  boite(1.12, 0.08, 0.025, M.boisClair, 0, 0.68, -0.33, table); boite(1.12, 0.08, 0.025, M.boisClair, 0, 0.68, 0.33, table); boite(0.025, 0.08, 0.62, M.boisClair, -0.56, 0.68, 0, table); boite(0.025, 0.08, 0.62, M.boisClair, 0.56, 0.68, 0, table);
+  for(const [x, z] of [[-0.58, -0.33], [0.58, -0.33], [-0.58, 0.33], [0.58, 0.33]]) cyl(0.024, 0.015, 0.72, M.boisClair, x, 0.36, z, table, 16);
+  const matAssise = mat(0x5d6b5a, { roughness:0.9 });
   function chaise(x, z, ry, renversee){ const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = ry; scene.add(c);
-    boite(0.44, 0.04, 0.42, M.bois, 0, 0.45, 0, c); for(const [a, b] of [[-0.19, -0.18], [0.19, -0.18], [-0.19, 0.18], [0.19, 0.18]]) boite(0.035, 0.45, 0.035, M.bois, a, 0.225, b, c); boite(0.44, 0.46, 0.03, M.bois, 0, 0.7, -0.2, c);
+    boiteR(0.44, 0.035, 0.42, 0.012, M.bois, 0, 0.445, 0, c); boiteR(0.4, 0.04, 0.38, 0.018, matAssise, 0, 0.48, 0.01, c);
+    for(const [a, b] of [[-0.19, 0.18], [0.19, 0.18]]) cyl(0.018, 0.013, 0.43, M.bois, a, 0.215, b, c, 12);
+    for(const a of [-0.19, 0.19]){ const pm = cyl(0.018, 0.014, 0.9, M.bois, a, 0.45, -0.19, c, 12); pm.rotation.x = -0.06; }
+    for(const y of [0.62, 0.78]){ const tr = boiteR(0.38, 0.07, 0.022, 0.01, M.bois, 0, y, -0.2, c); tr.rotation.x = -0.06; }
+    boite(0.36, 0.02, 0.02, M.bois, 0, 0.14, 0, c).rotation.y = Math.PI / 2;
     if(renversee){ c.rotation.x = -Math.PI / 2; c.position.y = 0.2; } return c; }
   chaise(0.4, -0.35, 0, false); chaise(1.35, 0.95, -2.2, true);
   const verreTable = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.11, 24, 1, true), M.verre); verreTable.position.set(0.15, 0.815, 0.4); scene.add(verreTable);
@@ -115,19 +158,44 @@ function appartement(){
 
   // Commode fouillée (mur gauche) : tiroirs tirés, un tiroir au sol, papiers.
   const commode = new THREE.Group(); commode.position.set(-LX + 0.3, 0, 0.9); commode.rotation.y = Math.PI / 2; scene.add(commode);
-  boite(1.1, 0.9, 0.5, M.vernis, 0, 0.47, 0, commode); boite(1.12, 0.03, 0.52, M.vernis, 0, 0.935, 0, commode);
+  boite(1.06, 0.06, 0.46, M.noir, 0, 0.03, -0.01, commode);
+  boite(1.1, 0.86, 0.04, M.vernis, 0, 0.49, -0.23, commode); for(const sx of [-0.53, 0.53]) boiteR(0.04, 0.86, 0.5, 0.008, M.vernis, sx, 0.49, 0, commode);
+  boiteR(1.16, 0.035, 0.54, 0.014, M.vernis, 0, 0.935, 0.005, commode); boite(1.02, 0.02, 0.46, M.vernis, 0, 0.07, 0, commode);
+  for(const [x, z] of [[-0.5, 0.21], [0.5, 0.21], [-0.5, -0.21], [0.5, -0.21]]) cyl(0.022, 0.016, 0.06, M.noir, x, 0.03, z, commode, 12);
   const poignees = [];
-  [[0.72, 0.28], [0.44, 0.12], [0.18, 0]].forEach(([y, sortie], i) => { const t = boite(1.0, 0.24, 0.48, M.vernis, 0, y, 0.02 + sortie, commode); const p = boite(0.16, 0.025, 0.03, M.laiton, 0, y, 0.27 + sortie, commode); poignees.push(p); if(i === 0) t.material = mat(0x6a4429, { roughness:0.3 }); });
-  const tiroirSol = boite(1.0, 0.2, 0.46, M.vernis, 0.3, 0.1, 0.9, commode); tiroirSol.rotation.y = 0.35;
+  [[0.72, 0.28], [0.44, 0.12], [0.18, 0]].forEach(([y, sortie], i) => { const t = new THREE.Group(); t.position.set(0, y, 0.02 + sortie); commode.add(t);
+    boiteR(1.0, 0.24, 0.02, 0.006, M.vernis, 0, 0, 0.23, t); boiteR(0.86, 0.15, 0.012, 0.004, M.vernis, 0, 0, 0.243, t);
+    for(const sx of [-0.49, 0.49]) boite(0.015, 0.2, 0.44, M.boisClair, sx, -0.01, 0, t); boite(0.98, 0.012, 0.44, M.boisClair, 0, -0.105, 0, t); boite(0.98, 0.18, 0.012, M.boisClair, 0, -0.02, -0.215, t);
+    if(sortie > 0) for(let k = 0; k < 3; k++){ const v = boite(0.2 + alea() * 0.15, 0.02, 0.18, M.livre[k % M.livre.length], -0.3 + k * 0.28, -0.085, -0.05 + alea() * 0.1, t); v.rotation.y = alea() - 0.5; }
+    t.material = t.children[0].material;
+    const p = new THREE.Group(); p.position.set(0, y, 0.27 + sortie); commode.add(p);
+    const barre = cyl(0.006, 0.006, 0.16, M.laiton, 0, 0, 0.012, p, 12); barre.rotation.z = Math.PI / 2; for(const sx of [-0.07, 0.07]) cyl(0.006, 0.006, 0.024, M.laiton, sx, 0, 0, p, 10).rotation.x = Math.PI / 2;
+    const zoneP = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.025, 0.03), new THREE.MeshBasicMaterial({ visible:false })); p.add(zoneP); poignees.push(p); if(i === 0) t.children[0].material = t.children[1].material = mat(0x6a4429, { roughness:0.3 }); });
+  const tiroirSol = new THREE.Group(); tiroirSol.position.set(0.3, 0.1, 0.9); tiroirSol.rotation.y = 0.35; commode.add(tiroirSol);
+  boiteR(1.0, 0.22, 0.02, 0.006, M.vernis, 0, 0, 0.23, tiroirSol); boiteR(0.86, 0.13, 0.012, 0.004, M.vernis, 0, 0, 0.243, tiroirSol); for(const sx of [-0.49, 0.49]) boite(0.015, 0.18, 0.44, M.boisClair, sx, -0.01, 0, tiroirSol); boite(0.98, 0.012, 0.44, M.boisClair, 0, -0.1, 0, tiroirSol); boite(0.98, 0.16, 0.012, M.boisClair, 0, -0.02, -0.215, tiroirSol);
   const papiers = []; for(let i = 0; i < 6; i++){ const p = new THREE.Mesh(new THREE.PlaneGeometry(0.21, 0.28), M.papier); p.rotation.x = -Math.PI / 2; p.rotation.z = alea() * 6; p.position.set(-LX + 0.9 + alea() * 0.8, 0.006 + i * 0.001, 0.4 + alea() * 1.2); p.receiveShadow = true; scene.add(p); papiers.push(p); }
   const lettre = papiers[2];
 
   // Canapé, bibliothèque, plafonnier, cadre.
   const canape = new THREE.Group(); canape.position.set(1.7, 0, -LZ + 0.55); scene.add(canape);
-  boite(1.9, 0.42, 0.85, M.tissu, 0, 0.21, 0, canape); boite(1.9, 0.5, 0.2, M.tissu, 0, 0.66, -0.33, canape); boite(0.2, 0.62, 0.85, M.tissu, -0.95, 0.31, 0, canape); boite(0.2, 0.62, 0.85, M.tissu, 0.95, 0.31, 0, canape);
-  boite(0.82, 0.14, 0.62, M.tissu2, -0.42, 0.49, 0.06, canape); boite(0.82, 0.14, 0.62, M.tissu2, 0.42, 0.49, 0.06, canape);
+  boiteR(1.86, 0.26, 0.84, 0.05, M.tissu, 0, 0.21, 0, canape); boiteR(1.86, 0.56, 0.2, 0.08, M.tissu, 0, 0.6, -0.33, canape);
+  for(const sx of [-0.92, 0.92]) boiteR(0.2, 0.6, 0.86, 0.09, M.tissu, sx, 0.36, 0.005, canape);
+  for(const [x, z] of [[-0.85, 0.36], [0.85, 0.36], [-0.85, -0.36], [0.85, -0.36]]) cyl(0.022, 0.014, 0.08, M.boisClair, x, 0.04, z, canape, 12);
+  for(const sx of [-0.41, 0.41]){ boiteR(0.8, 0.16, 0.64, 0.07, M.tissu2, sx, 0.42, 0.06, canape); const d = boiteR(0.78, 0.4, 0.16, 0.08, M.tissu2, sx, 0.66, -0.2, canape); d.rotation.x = -0.18; }
+  const cous1 = boiteR(0.4, 0.38, 0.13, 0.08, mat(0xc4884d, { roughness:0.95 }), -0.66, 0.68, -0.05, canape); cous1.rotation.set(-0.25, 0.35, 0.12);
+  const cous2 = boiteR(0.36, 0.34, 0.12, 0.08, mat(0x40566b, { roughness:0.95 }), 0.7, 0.66, -0.06, canape); cous2.rotation.set(-0.25, -0.3, -0.1);
+  const plaid = boiteR(0.55, 0.025, 0.7, 0.012, mat(0x9a8c7a, { roughness:1 }), 0.55, 0.51, 0.08, canape); plaid.rotation.z = 0.04;
+  // table basse, plante, lampadaire
+  const tb = new THREE.Group(); tb.position.set(1.7, 0, -LZ + 1.45); scene.add(tb); boiteR(0.9, 0.035, 0.5, 0.015, M.boisClair, 0, 0.42, 0, tb); boite(0.84, 0.02, 0.44, M.boisClair, 0, 0.12, 0, tb); for(const [x, z] of [[-0.41, -0.21], [0.41, -0.21], [-0.41, 0.21], [0.41, 0.21]]) cyl(0.018, 0.013, 0.42, M.noir, x, 0.21, z, tb, 10);
+  const mag = boite(0.22, 0.01, 0.3, M.papier, -0.2, 0.443, 0.03, tb); mag.rotation.y = 0.3; const tasse = cyl(0.04, 0.035, 0.08, mat(0xf3efe6, { roughness:0.3 }), 0.2, 0.478, -0.05, tb, 20);
+  const plante = new THREE.Group(); plante.position.set(LX - 0.35, 0, -LZ + 0.35); scene.add(plante); cyl(0.17, 0.13, 0.36, mat(0xb9693f, { roughness:0.8 }), 0, 0.18, 0, plante, 24); cyl(0.155, 0.155, 0.02, mat(0x3b2a1d, { roughness:1 }), 0, 0.35, 0, plante, 24);
+  const matFeuille = mat(0x2f6b35, { roughness:0.6, side:THREE.DoubleSide });
+  for(let i = 0; i < 14; i++){ const a = i * 2.4, hgt = 0.5 + alea() * 0.6; const tige = cyl(0.006, 0.008, hgt, mat(0x4d6b2e), Math.cos(a) * 0.04, 0.36 + hgt / 2, Math.sin(a) * 0.04, plante, 6); tige.rotation.set(Math.sin(a) * 0.25, 0, -Math.cos(a) * 0.25);
+    const f = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 8), matFeuille); f.scale.set(0.5, 0.05, 1.2); f.position.set(Math.cos(a) * (0.05 + hgt * 0.25), 0.36 + hgt, Math.sin(a) * (0.05 + hgt * 0.25)); f.rotation.set(0.5 * Math.sin(a), -a, 0.6); f.castShadow = true; plante.add(f); }
+  const lampad = new THREE.Group(); lampad.position.set(0.55, 0, -LZ + 0.3); scene.add(lampad); cyl(0.16, 0.17, 0.025, M.noir, 0, 0.012, 0, lampad, 28); cyl(0.012, 0.012, 1.5, M.noir, 0, 0.77, 0, lampad, 10);
+  const abatL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.2, 0.26, 32, 1, true), mat(0xeee3cf, { side:THREE.DoubleSide, emissive:0x8a7450, emissiveIntensity:0.5 })); abatL.position.y = 1.6; lampad.add(abatL);
   const biblio = new THREE.Group(); biblio.position.set(-0.2, 0, LZ - 0.2); biblio.rotation.y = Math.PI; scene.add(biblio);
-  boite(1.4, 1.9, 0.32, M.bois, 0, 0.95, 0, biblio).material = mat(0x6b4a30, { roughness:0.6 });
+  const matBib = mat(0x6b4a30, { roughness:0.6 }); boite(1.4, 1.9, 0.02, matBib, 0, 0.95, -0.15, biblio); for(const sx of [-0.69, 0.69]) boiteR(0.025, 1.9, 0.32, 0.005, matBib, sx, 0.95, 0, biblio); boiteR(1.42, 0.03, 0.33, 0.008, matBib, 0, 1.9, 0, biblio); boite(1.36, 0.08, 0.3, matBib, 0, 0.05, 0.005, biblio);
   for(let r = 0; r < 4; r++){ boite(1.34, 0.025, 0.3, M.boisClair, 0, 0.3 + r * 0.42, 0.02, biblio); let x = -0.62; while(x < 0.6){ const e = 0.025 + alea() * 0.03, hh = 0.24 + alea() * 0.1; if(alea() < 0.12 && r === 2){ x += 0.08; continue; }
     boite(e, hh, 0.2, M.livre[Math.floor(alea() * M.livre.length)], x + e / 2, 0.31 + r * 0.42 + hh / 2, 0.04, biblio).rotation.z = r === 2 && x > 0.2 ? 0.25 : 0; x += e + 0.004; } }
   const livresSol = []; for(let i = 0; i < 3; i++){ const l = boite(0.16, 0.035, 0.24, M.livre[i], -0.2 + (alea() - 0.5) * 0.8, 0.018, LZ - 0.75 + alea() * 0.3); l.rotation.y = alea() * 3; livresSol.push(l); }
@@ -181,7 +249,7 @@ const MV = { carrosserie:new THREE.MeshPhysicalMaterial({ color:0x1d3557, metaln
   chrome:mat(0xe4e6ea, { metalness:1, roughness:0.12 }), siege:mat(0x2a2a2e, { roughness:0.85 }), plastique:mat(0x232427, { roughness:0.6 }), tapis:mat(0x343438, { roughness:1 }), phare:mat(0xffffff, { emissive:0xfff3d0, emissiveIntensity:0.4, roughness:0.2 }),
   feu:mat(0x7a0e0e, { emissive:0x2a0000, roughness:0.3 }), moteur:mat(0x3b3f45, { metalness:0.5, roughness:0.5 }), meule:mat(0xffffff, { map:texMeule, metalness:0.6, roughness:0.5 }), ticket:mat(0xffffff, { map:texTicket, roughness:0.9, side:THREE.DoubleSide }),
   megot:mat(0xe8d6b0, { roughness:0.9 }), cheveu:mat(0x3a2414, { roughness:0.8 }), neon:mat(0xffffff, { emissive:0xeef6ff, emissiveIntensity:1.6 }), ligne:mat(0xf3f3ee, { roughness:0.8 }), jaune:mat(0xe6b422, { roughness:0.6 }),
-  calcine:mat(0x161412, { roughness:1 }), bac:mat(0x3d5a45, { roughness:0.7 }), bacSuie:mat(0x2a2f2b, { roughness:0.9 }), rouge:mat(0x9c1b16, { roughness:0.5 }), eau:new THREE.MeshPhysicalMaterial({ color:0x202326, roughness:0.05, metalness:0, transparent:true, opacity:0.55 }),
+  calcine:mat(0x161412, { roughness:1 }), bac:mat(0x3d5a45, { roughness:0.7 }), bacSuie:mat(0x2a2f2b, { roughness:0.9 }), rouge:mat(0x9c1b16, { roughness:0.5 }), eau:new THREE.MeshPhysicalMaterial({ color:0x202326, roughness:0.04, metalness:0, transparent:true, opacity:0.32 }),
   porteMetal:mat(0x5d646b, { metalness:0.7, roughness:0.45 }) };
 
 // ---------- scène 2 : véhicule volé retrouvé dans un parking souterrain (9 × 7 m) ----------
@@ -195,50 +263,108 @@ function vehicule(){
   for(const z of [-1.35, 1.35]){ const l = boite(4.8, 0.004, 0.1, MV.ligne, 0.1, 0.002, z); l.castShadow = false; }
   for(const x of [-3.6, 3.6]) for(const z of [-2.6, 2.6]){ boite(0.45, H, 0.45, mm, x, H / 2, z); boite(0.46, 0.5, 0.46, MV.jaune, x, 0.25, z); }
   for(const x of [-2.5, 2.5]){ boite(1.2, 0.05, 0.12, MV.neon, x, H - 0.05, 0); }
+  { const jaune = mat(0xe0b419, { roughness:0.6 }), gris = mat(0xb9b6ae, { roughness:0.9 });
+    for(const [px, pz] of [[-3.2, -1.9], [3.2, -1.9], [-3.2, 1.9], [3.2, 1.9]]){ if(Math.abs(px) > LX - 0.1 || Math.abs(pz) > LZ - 0.1) continue; boiteR(0.4, H, 0.4, 0.02, gris, px, H / 2, pz); for(let k = 0; k < 4; k++) boite(0.41, 0.12, 0.41, k % 2 ? M.noir : jaune, px, 0.1 + k * 0.12, pz); }
+    const num = toile(256, 128, (g, w, h) => { g.fillStyle = 'rgba(0,0,0,0)'; g.clearRect(0, 0, w, h); g.fillStyle = '#e8e6df'; g.font = 'bold 96px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('B 27', w / 2, h / 2); });
+    const pn = plan(0.7, 0.35, new THREE.MeshStandardMaterial({ map:num, transparent:true, roughness:0.9, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1 }), -2.15, 0.003, 0, -Math.PI / 2); pn.rotation.z = -Math.PI / 2;
+    for(const z of [-0.55, 0.55]) boiteR(0.12, 0.1, 0.5, 0.03, jaune, -2.55, 0.05, z);
+    const flecheT = toile(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#e8e6df'; g.beginPath(); g.moveTo(128, 20); g.lineTo(220, 130); g.lineTo(160, 130); g.lineTo(160, 236); g.lineTo(96, 236); g.lineTo(96, 130); g.lineTo(36, 130); g.closePath(); g.fill(); });
+    const fl = plan(0.6, 0.6, new THREE.MeshStandardMaterial({ map:flecheT, transparent:true, roughness:0.9, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1 }), 2.6, 0.003, -1.9, -Math.PI / 2); if(Math.abs(-1.9) > LZ - 0.2) fl.visible = false; }
   boite(LX * 2, 0.12, 0.12, mat(0x8e3b2b, { roughness:0.6 }), 0, H - 0.25, -LZ + 0.4); boite(LX * 2, 0.08, 0.08, mat(0x9c9c9c, { metalness:0.7, roughness:0.4 }), 0, H - 0.35, -LZ + 0.6);
-  // Voiture : longueur sur x (avant en +x), conducteur à gauche (z < 0).
-  const v = new THREE.Group(); scene.add(v);
-  boite(4.2, 0.12, 1.78, MV.carrosserie, 0, 0.3, 0, v);                         // plancher
-  boite(1.2, 0.62, 1.8, MV.carrosserie, 1.5, 0.62, 0, v);                       // bloc avant
-  boite(0.9, 0.66, 1.8, MV.carrosserie, -1.65, 0.64, 0, v);                     // coffre
-  const porteC = boite(2.1, 0.6, 0.06, MV.carrosserie, -0.15, 0.65, -0.87, v); boite(2.1, 0.6, 0.06, MV.carrosserie, -0.15, 0.65, 0.87, v);
-  boite(0.1, 0.08, 0.06, MV.plastique, 0.0, 0.95, -0.87, v);                    // joint de vitre brisée
-  for(const [x, z] of [[1.35, -0.85], [1.35, 0.85], [-1.35, -0.85], [-1.35, 0.85]]){ const r = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.22, 32), MV.pneu); r.rotation.x = Math.PI / 2; r.position.set(x, 0.33, z); r.castShadow = true; v.add(r);
-    const j = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.235, 20), MV.jante); j.rotation.x = Math.PI / 2; j.position.set(x, 0.33, z); v.add(j); }
-  for(const z of [-0.6, 0.6]){ boite(0.04, 0.12, 0.32, MV.phare, 2.1, 0.75, z, v); boite(0.04, 0.1, 0.3, MV.feu, -2.1, 0.8, z, v); }
-  boite(0.06, 0.2, 1.5, MV.plastique, 2.12, 0.5, 0, v); boite(0.06, 0.2, 1.5, MV.plastique, -2.12, 0.5, 0, v);
-  // Toit, montants, vitres (la vitre du conducteur manque).
-  boite(1.5, 0.05, 1.66, MV.carrosserie, -0.35, 1.46, 0, v);
-  for(const z of [-0.84, 0.84]){ boite(0.06, 0.55, 0.06, MV.carrosserie, 0.62, 1.2, z, v).rotation.z = 0.75; boite(0.06, 0.5, 0.06, MV.carrosserie, -1.1, 1.2, z, v).rotation.z = -0.6; boite(0.05, 0.5, 0.05, MV.carrosserie, -0.3, 1.2, z, v); }
-  const pare = plan(1.66, 0.7, M.verre, 0.68, 1.2, 0, 0, Math.PI / 2, v); pare.rotation.set(0, Math.PI / 2, 0); pare.rotateX(-0.85);
-  const lunette = plan(1.66, 0.6, M.verre, -1.25, 1.2, 0, 0, -Math.PI / 2, v); lunette.rotateX(-0.7);
-  plan(0.75, 0.42, M.verre, -0.7, 1.18, 0.86, 0, 0, v); plan(0.75, 0.42, M.verre, 0.12, 1.18, 0.86, 0, 0, v); plan(0.75, 0.42, M.verre, -0.7, 1.18, -0.86, 0, Math.PI, v);
-  // Capot ouvert, moteur, numéro de série meulé sur la traverse avant.
-  const capot = new THREE.Group(); capot.position.set(0.9, 0.95, 0); capot.rotation.z = 0.8; v.add(capot); boite(1.2, 0.04, 1.7, MV.carrosserie, 0.6, 0, 0, capot);
-  boite(0.7, 0.35, 0.9, MV.moteur, 1.45, 1.05, 0, v); boite(0.25, 0.2, 0.3, MV.plastique, 1.35, 1.1, 0.55, v);
-  const numero = boite(0.03, 0.09, 0.34, MV.meule, 2.02, 0.98, -0.25, v);
-  // Habitacle : sièges, volant, tableau de bord, levier, rétroviseur, cendrier, ticket, cheveux, tapis.
-  boite(0.5, 0.3, 1.6, MV.plastique, 0.7, 0.88, 0, v);
-  for(const z of [-0.42, 0.42]){ boite(0.5, 0.12, 0.5, MV.siege, -0.1, 0.55, z, v); const d = boite(0.1, 0.6, 0.48, MV.siege, -0.38, 0.88, z, v); d.rotation.z = 0.15; boite(0.08, 0.18, 0.26, MV.siege, -0.45, 1.27, z, v); }
-  boite(0.5, 0.12, 1.5, MV.siege, -0.95, 0.55, 0, v); boite(0.1, 0.55, 1.5, MV.siege, -1.18, 0.86, 0, v);
-  const volant = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.022, 12, 40), MV.plastique); volant.position.set(0.38, 1.0, -0.42); volant.rotation.y = Math.PI / 2; volant.rotateX(0.35); volant.castShadow = true; v.add(volant);
+  // Voiture (v15.70) : berline compacte sculptée — longueur sur x (avant en +x), conducteur à gauche (z < 0).
+  // Flancs extrudés selon un vrai profil (passages de roue, capot plongeant, coffre), pavillon vitré avec montants, roues détaillées.
+  const v = new THREE.Group(); scene.add(v); const mC = MV.carrosserie;
+  const ARC = (x) => [x - 0.42, x + 0.42];
+  const flanc = new THREE.Shape(); flanc.moveTo(-2.02, 0.22); flanc.lineTo(ARC(-1.35)[0], 0.22); flanc.absarc(-1.35, 0.33, 0.42, Math.PI + 0.266, -0.266, true);
+  flanc.lineTo(ARC(1.35)[0], 0.22); flanc.absarc(1.35, 0.33, 0.42, Math.PI + 0.266, -0.266, true); flanc.lineTo(2.02, 0.22);
+  flanc.quadraticCurveTo(2.16, 0.24, 2.16, 0.42); flanc.quadraticCurveTo(2.15, 0.7, 2.05, 0.78); flanc.quadraticCurveTo(1.5, 0.9, 0.98, 0.96);
+  flanc.lineTo(-1.3, 0.99); flanc.quadraticCurveTo(-1.85, 1.0, -2.05, 0.95); flanc.quadraticCurveTo(-2.17, 0.9, -2.16, 0.72); flanc.lineTo(-2.15, 0.36); flanc.quadraticCurveTo(-2.14, 0.23, -2.02, 0.22);
+  for(const z of [-0.835, 0.835]) extrude(flanc, 0.07, 0.012, mC, v, z);
+  // Nez (baie moteur en creux) et coffre, pleins entre les flancs ; plancher entre les roues.
+  extrude(poly([[0.98, 0.7], [0.98, 0.78], [1.9, 0.76], [2.06, 0.7], [2.1, 0.5], [2.1, 0.3], [2.0, 0.26], [1.8, 0.26], [1.8, 0.7]]), 1.6, 0.03, mC, v);
+  extrude(poly([[-1.3, 0.76], [-1.3, 0.95], [-1.9, 0.94], [-2.06, 0.88], [-2.08, 0.34], [-2.0, 0.27], [-1.8, 0.27], [-1.8, 0.76]]), 1.6, 0.03, mC, v);
+  boite(1.86, 0.1, 1.66, MV.plastique, 0.01, 0.28, 0, v);
+  // Passages de roue noirs (doublure) pour masquer l’intérieur.
+  for(const x of [-1.35, 1.35]){ const d = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 1.62, 28, 1, true, -Math.PI / 2, Math.PI), mat(0x0c0c0d, { roughness:1, side:THREE.DoubleSide })); d.rotation.x = Math.PI / 2; d.position.set(x, 0.33, 0); v.add(d); }
+  // Pavillon : cadres latéraux (montants A, B, C) percés des vitres, toit bombé.
+  const vitreAv = [[0.86, 0.99], [0.33, 1.41], [-0.24, 1.41], [-0.24, 0.99]], vitreAr = [[-0.32, 0.99], [-0.32, 1.41], [-0.93, 1.41], [-1.2, 0.99]];
+  const cadre = poly([[1.0, 0.94], [0.34, 1.47], [-1.0, 1.47], [-1.36, 0.96]], [vitreAv, vitreAr]);
+  for(const z of [-0.79, 0.79]) extrude(cadre, 0.035, 0.01, mC, v, z);
+  const toit = boiteR(1.36, 0.05, 1.62, 0.025, mC, -0.33, 1.475, 0, v);
+  const verreD = M.verre.clone(); verreD.side = THREE.DoubleSide; verreD.color = new THREE.Color(0x9fb3bd);
+  const pare = plan(1.56, 0.85, verreD, 0.67, 1.205, 0, 0, 0, v); pare.rotation.set(0, Math.PI / 2, 0); pare.rotateX(-0.894);
+  const lunette = plan(1.5, 0.62, verreD, -1.18, 1.215, 0, 0, 0, v); lunette.rotation.set(0, -Math.PI / 2, 0); lunette.rotateX(-0.59);
+  const vitreSurface = (pts, z) => { const o = new THREE.Mesh(new THREE.ShapeGeometry(poly(pts)), verreD); o.position.z = z; v.add(o); return o; };
+  const verreT = verreD.clone(); verreT.color = new THREE.Color(0x3c4a52); verreT.opacity = Math.min(0.85, (verreD.opacity || 0.3) + 0.35); verreT.transparent = true;
+  vitreSurface(vitreAv, 0.79); { const a = vitreSurface(vitreAr, 0.79), b = vitreSurface(vitreAr, -0.79); a.material = b.material = verreT; }   // la vitre avant du conducteur manque (brisée)
+  const joint = boite(0.1, 0.012, 0.03, MV.plastique, 0.2, 0.995, -0.79, v); joint.castShadow = false;   // reste de vitre dans le joint
+  // Lignes d’ouvrants, poignées, rétroviseurs extérieurs.
+  const ligneMat = mat(0x0a0a0b, { roughness:0.8 });
+  for(const [z, ry] of [[-0.884, Math.PI], [0.884, 0]]) for(const x of [0.93, -0.28, -1.27]){ const l = plan(0.006, 0.66, ligneMat, x, 0.64, z, 0, ry, v); l.castShadow = false; }
+  for(const x of [-0.75]){ boiteR(0.13, 0.024, 0.03, 0.01, MV.chrome, x, 0.82, -0.9, v); }
+  for(const x of [0.35, -0.75]) boiteR(0.13, 0.024, 0.03, 0.01, MV.chrome, x, 0.82, 0.9, v);
+  for(const z of [-1, 1]){ const bras = boiteR(0.08, 0.03, 0.1, 0.012, mC, 0.8, 1.0, z * 0.9, v); const coque = boiteR(0.13, 0.1, 0.17, 0.045, mC, 0.76, 1.04, z * 0.99, v); const glace = plan(0.1, 0.07, MV.chrome, 0.69, 1.04, z * 0.99, 0, -Math.PI / 2, v); }
+  // Face avant et arrière : calandre, optiques, pare-chocs, plaques.
+  boiteR(0.16, 0.17, 1.8, 0.07, MV.plastique, 2.12, 0.33, 0, v); boiteR(0.16, 0.17, 1.8, 0.07, MV.plastique, -2.12, 0.34, 0, v);
+  boiteR(0.04, 0.15, 0.78, 0.03, mat(0x0e0f11, { roughness:0.5 }), 2.14, 0.56, 0, v); for(let k = 0; k < 3; k++) boite(0.012, 0.012, 0.74, MV.chrome, 2.165, 0.51 + k * 0.045, 0, v);
+  // Optiques : bloc phare (boîtier sombre, réflecteur chromé, lentille, verre bombé, feu de jour) et feux arrière (rouge, clignotant orange, recul blanc).
+  const verrePhare = new THREE.MeshPhysicalMaterial({ color:0xffffff, roughness:0.02, transmission:0.9, thickness:0.02, transparent:true, opacity:0.35 });
+  const orange = mat(0xff8a1c, { emissive:0x7a3300, emissiveIntensity:0.4, roughness:0.25 }), blancFeu = mat(0xf4f4f4, { roughness:0.2 });
+  for(const z of [-0.6, 0.6]){ const s = z > 0 ? 1 : -1, ph = new THREE.Group(); ph.position.set(2.085, 0.68, z); ph.rotation.y = -s * 0.18; v.add(ph);
+    boiteR(0.06, 0.13, 0.38, 0.03, MV.plastique, -0.01, 0, 0, ph); boiteR(0.02, 0.11, 0.35, 0.025, MV.chrome, 0.015, 0, 0, ph);
+    const lentille = new THREE.Mesh(new THREE.SphereGeometry(0.038, 20, 12, 0, Math.PI), MV.phare); lentille.rotation.y = Math.PI / 2; lentille.position.set(0.025, 0, s * -0.07); ph.add(lentille);
+    const anneau = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.006, 8, 24), MV.chrome); anneau.rotation.y = Math.PI / 2; anneau.position.set(0.026, 0, s * -0.07); ph.add(anneau);
+    boiteR(0.012, 0.018, 0.2, 0.008, MV.phare, 0.03, -0.045, s * 0.06, ph); boiteR(0.02, 0.06, 0.08, 0.02, orange, 0.022, 0.01, s * 0.12, ph);
+    const verreP = boiteR(0.03, 0.13, 0.37, 0.03, verrePhare, 0.04, 0, 0, ph); verreP.castShadow = false;
+    const fr = new THREE.Group(); fr.position.set(-2.115, 0.82, z); v.add(fr); boiteR(0.05, 0.14, 0.36, 0.035, MV.plastique, 0.01, 0, 0, fr);
+    boiteR(0.02, 0.07, 0.34, 0.03, MV.feu, -0.02, 0.03, 0, fr); boiteR(0.02, 0.04, 0.12, 0.015, orange, -0.02, -0.035, s * 0.1, fr); boiteR(0.02, 0.04, 0.1, 0.015, blancFeu, -0.02, -0.035, -s * 0.06, fr);
+    const verreF = boiteR(0.025, 0.14, 0.35, 0.03, verrePhare, -0.035, 0, 0, fr); verreF.castShadow = false; }
+  boiteR(0.02, 0.025, 0.7, 0.01, MV.feu, -2.12, 0.92, 0, v);   // troisième feu stop
+  const antenne = cyl(0.004, 0.008, 0.3, M.noir, -0.6, 1.62, 0, v, 8); antenne.rotation.z = 0.35;
+  const texPlaque = toile(256, 56, (g, w, h) => { g.fillStyle = '#f5f5f2'; g.fillRect(0, 0, w, h); g.fillStyle = '#1f4fb4'; g.fillRect(0, 0, 22, h); g.fillRect(w - 22, 0, 22, h); g.fillStyle = '#111'; g.font = 'bold 34px system-ui,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('AB-123-CD', w / 2, h / 2 + 2); });
+  const mPlaque = mat(0xffffff, { map:texPlaque, roughness:0.5 }); plan(0.5, 0.11, mPlaque, 2.205, 0.36, 0, 0, Math.PI / 2, v); plan(0.5, 0.11, mPlaque, -2.165, 0.58, 0, 0, -Math.PI / 2, v);
+  // Roues : pneus profilés (révolution), jantes à 5 branches, moyeu, disque de frein.
+  const profil = [[0.2, -0.11], [0.29, -0.118], [0.322, -0.095], [0.335, -0.04], [0.336, 0], [0.335, 0.04], [0.322, 0.095], [0.29, 0.118], [0.2, 0.11]].map(([r, y]) => new THREE.Vector2(r, y));
+  const geoPneu = new THREE.LatheGeometry(profil, 48);
+  for(const [x, z] of [[1.35, -0.8], [1.35, 0.8], [-1.35, -0.8], [-1.35, 0.8]]){ const roue = new THREE.Group(); roue.position.set(x, 0.335, z); roue.rotation.x = Math.PI / 2; v.add(roue);
+    const pneu = new THREE.Mesh(geoPneu, MV.pneu); pneu.castShadow = true; roue.add(pneu);
+    const s = Math.sign(z), jante = new THREE.Mesh(new THREE.CylinderGeometry(0.205, 0.205, 0.2, 40, 1, true), MV.jante); roue.add(jante);
+    const fond = new THREE.Mesh(new THREE.CircleGeometry(0.2, 40), mat(0x2a2c30, { metalness:0.6, roughness:0.5, side:THREE.DoubleSide })); fond.rotation.x = -Math.PI / 2; fond.position.y = s * 0.04; roue.add(fond);
+    const disque = cyl(0.15, 0.15, 0.02, mat(0x6b6d70, { metalness:0.8, roughness:0.45 }), 0, s * 0.02, 0, roue, 32);
+    for(let k = 0; k < 5; k++){ const b = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 0.17), MV.jante); const a = k * Math.PI * 2 / 5; b.position.set(Math.sin(a) * 0.1, s * 0.085, Math.cos(a) * 0.1); b.rotation.y = a; roue.add(b); }
+    cyl(0.045, 0.045, 0.03, MV.chrome, 0, s * 0.095, 0, roue, 24); }
+  // Capot ouvert (béquille), moteur détaillé, numéro de série meulé sur la traverse avant.
+  const capot = new THREE.Group(); capot.position.set(0.98, 0.84, 0); capot.rotation.z = 0.95; v.add(capot); boiteR(1.15, 0.035, 1.62, 0.017, mC, 0.575, 0, 0, capot);
+  const bequille = cyl(0.006, 0.006, 0.75, MV.chrome, 1.65, 1.175, 0.55, v, 8); bequille.rotation.z = 0.566;
+  boiteR(0.66, 0.3, 0.86, 0.04, MV.moteur, 1.42, 0.97, 0, v); boiteR(0.62, 0.05, 0.5, 0.02, mat(0x8a8f96, { metalness:0.8, roughness:0.35 }), 1.42, 1.14, -0.05, v);
+  cyl(0.09, 0.09, 0.08, mat(0x1d1e21, { roughness:0.6 }), 1.25, 1.2, 0.3, v, 28); boiteR(0.22, 0.17, 0.16, 0.02, mat(0x141518, { roughness:0.5 }), 1.75, 0.95, 0.56, v);
+  for(const z of [-0.2, 0.15]){ const durite = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.016, 10, 24, Math.PI), mat(0x111113, { roughness:0.7 })); durite.position.set(1.72, 0.92, z); durite.rotation.y = Math.PI / 2; v.add(durite); }
+  boiteR(0.6, 0.18, 0.05, 0.02, mat(0x3a3d42, { metalness:0.6, roughness:0.4 }), 1.95, 0.88, 0, v).rotation.y = Math.PI / 2;
+  const numero = boite(0.03, 0.09, 0.34, MV.meule, 2.0, 0.9, -0.25, v);
+  // Habitacle : planche de bord, sièges galbés, volant, levier, rétroviseur, cendrier, ticket, cheveux, tapis.
+  boiteR(0.46, 0.27, 1.58, 0.05, MV.plastique, 0.62, 0.86, 0, v); boiteR(0.2, 0.06, 1.5, 0.025, mat(0x34363b, { roughness:0.5 }), 0.47, 0.96, 0, v);
+  for(const z of [-0.42, 0.42]){ boiteR(0.52, 0.13, 0.5, 0.05, MV.siege, -0.1, 0.55, z, v); const d = boiteR(0.12, 0.62, 0.48, 0.05, MV.siege, -0.38, 0.88, z, v); d.rotation.z = 0.15; boiteR(0.09, 0.18, 0.27, 0.04, MV.siege, -0.46, 1.27, z, v); }
+  boiteR(0.52, 0.13, 1.5, 0.05, MV.siege, -0.95, 0.55, 0, v); boiteR(0.12, 0.56, 1.5, 0.05, MV.siege, -1.18, 0.86, 0, v);
+  const volant = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.022, 14, 48), MV.plastique); volant.position.set(0.38, 1.0, -0.42); volant.rotation.y = Math.PI / 2; volant.rotateX(0.35); volant.castShadow = true; v.add(volant);
+  const moyeu = cyl(0.05, 0.05, 0.04, MV.plastique, 0.38, 1.0, -0.42, v, 20); moyeu.rotation.z = Math.PI / 2 + 0.35;
   const colonne = boite(0.25, 0.06, 0.06, MV.plastique, 0.5, 0.95, -0.42, v); colonne.rotation.z = -0.35;
   const neiman = boite(0.08, 0.06, 0.07, mat(0x5a5b5f, { metalness:0.7, roughness:0.4 }), 0.45, 0.86, -0.3, v); boite(0.02, 0.012, 0.03, mat(0xd9d2c0), 0.405, 0.87, -0.3, v).castShadow = false;
   const cache = boite(0.12, 0.02, 0.15, MV.plastique, 0.2, 0.32, -0.55, v); cache.rotation.y = 0.6;
   const levier = new THREE.Group(); levier.position.set(0.25, 0.62, 0); v.add(levier); const tige = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.18, 8), MV.chrome); tige.position.y = 0.09; levier.add(tige); const pommeau = new THREE.Mesh(new THREE.SphereGeometry(0.035, 16, 12), MV.plastique); pommeau.position.y = 0.2; levier.add(pommeau);
-  const retro = boite(0.03, 0.07, 0.24, MV.plastique, 0.6, 1.36, 0, v); retro.rotation.y = 0.25; const miroir = plan(0.22, 0.06, MV.chrome, 0.583, 1.36, 0, 0, -Math.PI / 2 + 0.25, v);
+  boiteR(0.5, 0.12, 0.2, 0.03, MV.plastique, 0.15, 0.4, 0, v);   // console centrale
+  const retro = boiteR(0.03, 0.07, 0.24, 0.012, MV.plastique, 0.4, 1.36, 0, v); retro.rotation.y = 0.25; const miroir = plan(0.22, 0.06, MV.chrome, 0.383, 1.36, 0, 0, -Math.PI / 2 + 0.25, v);
   const cendrier = boite(0.08, 0.03, 0.1, MV.plastique, 0.42, 0.72, 0.0, v); const megot = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.035, 8), MV.megot); megot.position.set(0.42, 0.745, 0.01); megot.rotation.z = 1.3; v.add(megot);
-  const ticket = plan(0.06, 0.12, MV.ticket, -0.1, 0.615, 0.45, -Math.PI / 2, 0, v); ticket.rotation.z = 0.5;
-  const cheveux = new THREE.Group(); cheveux.position.set(-0.4, 1.3, -0.42); v.add(cheveux); for(let i = 0; i < 4; i++){ const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0008, 0.0008, 0.12, 4), MV.cheveu); c.position.set(-0.02 + alea() * 0.02, alea() * 0.04, (alea() - 0.5) * 0.12); c.rotation.set(alea(), 0, 0.8 + alea()); cheveux.add(c); }
-  const tapis = plan(0.45, 0.5, MV.tapis, 0.15, 0.37, -0.42, -Math.PI / 2, 0, v);
+  const ticket = plan(0.06, 0.12, MV.ticket, -0.1, 0.62, 0.45, -Math.PI / 2, 0, v); ticket.rotation.z = 0.5;
+  const cheveux = new THREE.Group(); cheveux.position.set(-0.41, 1.3, -0.42); v.add(cheveux); for(let i = 0; i < 4; i++){ const c = new THREE.Mesh(new THREE.CylinderGeometry(0.0008, 0.0008, 0.12, 4), MV.cheveu); c.position.set(-0.02 + alea() * 0.02, alea() * 0.04, (alea() - 0.5) * 0.12); c.rotation.set(alea(), 0, 0.8 + alea()); cheveux.add(c); }
+  const tapis = plan(0.45, 0.5, MV.tapis, 0.15, 0.335, -0.42, -Math.PI / 2, 0, v);
   const matSemV = new THREE.MeshStandardMaterial({ map:texSemelle, transparent:true, opacity:0.45, roughness:1, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2 });
-  const semelle = plan(0.1, 0.26, matSemV, 0.15, 0.372, -0.42, -Math.PI / 2, 0, v); semelle.rotation.z = 0.2;
-  const poignee = boite(0.14, 0.025, 0.03, MV.chrome, 0.35, 0.82, -0.905, v);
+  const semelle = plan(0.1, 0.26, matSemV, 0.15, 0.337, -0.42, -Math.PI / 2, 0, v); semelle.rotation.z = 0.2;
+  const poignee = boiteR(0.13, 0.024, 0.03, 0.01, MV.chrome, 0.35, 0.82, -0.9, v);
   // Éclats de verre trempé : sur le siège et au sol, sous la portière.
   const eclats = new THREE.Group(); v.add(eclats);
   for(let i = 0; i < 40; i++){ const s = 0.008 + alea() * 0.012, e = new THREE.Mesh(new THREE.BoxGeometry(s, s * 0.5, s), M.verre); const auSol = i < 26; e.position.set(-0.3 + alea() * 0.6, auSol ? 0.004 : 0.62, auSol ? -1.05 - alea() * 0.35 : -0.42 + (alea() - 0.5) * 0.3); e.rotation.y = alea() * 3; eclats.add(e); }
   // Traces latentes.
-  const latRetro = latente(0.04, 0.05, v, 0.581, 1.37, 0.05, 0, -Math.PI / 2 + 0.25), latPoignee = latente(0.04, 0.04, v, 0.35, 0.83, -0.922, 0, Math.PI), latTicket = latente(0.04, 0.05, ticket, 0, 0, 0.001);
+  const latRetro = latente(0.04, 0.05, v, 0.381, 1.37, 0.05, 0, -Math.PI / 2 + 0.25), latPoignee = latente(0.04, 0.04, v, 0.35, 0.83, -0.918, 0, Math.PI), latTicket = latente(0.04, 0.05, ticket, 0, 0, 0.001);
   // Éclairage : néons du parking, éclairage de secours.
   const hemi = new THREE.HemisphereLight(0xdfe7ff, 0x2a2a2a, 0.35); scene.add(hemi);
   const n1 = new THREE.PointLight(0xeef4ff, 6, 10, 2), n2 = n1.clone(); n1.position.set(-2.5, H - 0.25, 0); n2.position.set(2.5, H - 0.25, 0); n1.castShadow = true; n1.shadow.mapSize.set(1024, 1024); n1.shadow.bias = -0.002; scene.add(n1, n2);
@@ -267,9 +393,41 @@ function incendie(){
   const imposte = plan(0.9, 0.18, mat(0x151311, { roughness:0.4, metalness:0.1, transparent:true, opacity:0.9 }), 1.2, 2.16, LZ - 0.01, 0, Math.PI);
   const inter = boite(0.08, 0.08, 0.02, mat(0xece8de, { roughness:0.5 }), 0.4, 1.1, LZ - 0.015);
   // Conteneurs : celui du foyer est calciné et affaissé.
-  const conteneur = (x, z, m, ecrase) => { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g); boite(0.7, 0.95 * ecrase, 0.6, m, 0, 0.475 * ecrase, 0, g); boite(0.74, 0.04, 0.64, m, 0, 0.95 * ecrase + 0.02, 0, g).rotation.z = ecrase < 1 ? 0.25 : 0;
-    for(const dx of [-0.28, 0.28]){ const r = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 12), MV.pneu); r.rotation.x = Math.PI / 2; r.position.set(dx, 0.05, 0.3); g.add(r); } return g; };
-  const bacFoyer = conteneur(-0.5, -1.15, MV.calcine, 0.62); conteneur(0.45, -1.15, MV.bacSuie, 1); conteneur(1.35, -1.15, MV.bac, 1);
+  // Conteneurs roulants moulés : cuve effilée à bords arrondis, rebord, couvercle à charnière et poignée, nervures, essieu et roues.
+  // Celui du foyer a fondu : cuve affaissée et déformée, couvercle tombé, roues noircies.
+  const conteneur = (x, z, m, ecrase, couvercle) => { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    const hh = 0.92, geo = geoArrondie(0.66, hh, 0.58, 0.05).clone(), pa = geo.attributes.position;
+    for(let i = 0; i < pa.count; i++){ const yy = pa.getY(i), t = (yy + hh / 2) / hh, f = 0.84 + 0.16 * t; let px = pa.getX(i) * f, pz = pa.getZ(i) * f, py = yy;
+      if(ecrase < 1){ const fonte = Math.max(0, t - 0.35); py = yy - fonte * hh * (1 - ecrase) * 1.5 + Math.sin(px * 11 + pz * 7) * 0.06 * fonte + Math.cos(pz * 13) * 0.03 * fonte; px *= 1 + fonte * 0.35 * Math.sin(pz * 6 + 1); pz *= 1 - fonte * 0.25 + 0.08 * Math.sin(px * 9); }
+      pa.setXYZ(i, px, py, pz); }
+    geo.computeVertexNormals(); const cuve = new THREE.Mesh(geo, m); cuve.position.y = hh / 2 + 0.07; cuve.castShadow = cuve.receiveShadow = true; g.add(cuve);
+    const haut = ecrase < 1 ? hh * (0.35 + 0.65 * ecrase) : hh;
+    if(ecrase >= 1){ boiteR(0.7, 0.035, 0.62, 0.015, m, 0, hh + 0.07, 0, g); for(const dx of [-0.2, 0, 0.2]) boiteR(0.05, hh * 0.7, 0.012, 0.005, m, dx, hh * 0.5 + 0.06, 0.25, g); }
+    if(couvercle){ const lid = new THREE.Group(); lid.position.set(0, haut + 0.09, -0.31); g.add(lid); lid.rotation.x = couvercle;
+      boiteR(0.72, 0.04, 0.64, 0.02, m, 0, 0, 0.32, lid); boiteR(0.3, 0.025, 0.04, 0.012, m, 0, 0.02, 0.62, lid);
+      for(const dx of [-0.25, 0.25]) cyl(0.018, 0.018, 0.08, MV.plastique, dx, 0, 0, lid, 10).rotation.z = Math.PI / 2; }
+    cyl(0.012, 0.012, 0.62, MV.chrome, 0, 0.065, -0.24, g, 8).rotation.z = Math.PI / 2;
+    for(const dx of [-0.27, 0.27]){ const r = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.045, 20), ecrase < 1 ? MV.calcine : MV.pneu); r.rotation.z = Math.PI / 2; r.position.set(dx, 0.065, -0.24); r.castShadow = true; g.add(r);
+      const moy = cyl(0.03, 0.03, 0.05, mat(0x6b6b6b, { metalness:0.6, roughness:0.4 }), dx, 0.065, -0.24, g, 12); moy.rotation.z = Math.PI / 2; }
+    boiteR(0.42, 0.05, 0.05, 0.02, m, 0, haut + 0.03, -0.3, g); return g; };
+  const bacFoyer = conteneur(-0.5, -1.15, MV.calcine, 0.62, 0); const lidSol = boiteR(0.7, 0.035, 0.6, 0.015, MV.calcine, -0.85, 0.02, -0.55); lidSol.rotation.set(0.05, 0.6, 0.12);
+  conteneur(0.45, -1.15, MV.bacSuie, 1, 0); conteneur(1.35, -1.15, MV.bac, 1, -0.35);
+  // Équipements du local : extincteur, gaine et tuyaux au plafond, hublot grillagé, grille de ventilation, cartons à demi brûlés, boîte de dérivation.
+  const ext = new THREE.Group(); ext.position.set(-LX + 0.12, 0, 0.9); scene.add(ext); cyl(0.075, 0.075, 0.5, MV.rouge, 0, 0.75, 0, ext, 24); const domeE = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), MV.rouge); domeE.position.y = 1.0; ext.add(domeE);
+  cyl(0.02, 0.02, 0.06, M.noir, 0, 1.08, 0, ext, 10); boiteR(0.09, 0.02, 0.03, 0.008, M.noir, 0.03, 1.12, 0, ext); const tuyau = cyl(0.01, 0.01, 0.4, M.noir, 0.06, 0.88, 0.04, ext, 8); tuyau.rotation.z = 0.15; boiteR(0.12, 0.08, 0.005, 0.004, mat(0xf2efe6), 0, 0.72, 0.076, ext); boite(0.02, 0.12, 0.16, MV.chrome, -0.08, 0.92, 0, ext);
+  for(const [zz, rr] of [[-0.9, 0.06], [-0.6, 0.035]]){ const t = cyl(rr, rr, LX * 2, mat(0x8f8b84, { metalness:0.5, roughness:0.5 }), 0, H - 0.12 - rr, zz, scene, 16); t.rotation.z = Math.PI / 2; for(const xx of [-1.4, 0, 1.4]) boite(0.03, 0.12, 0.03, M.noir, xx, H - 0.06, zz); }
+  const hublot = new THREE.Group(); hublot.position.set(0.3, H - 0.05, 0.3); scene.add(hublot); cyl(0.16, 0.16, 0.06, mat(0x2c2c2c, { roughness:0.6 }), 0, 0, 0, hublot, 24); const globe = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), mat(0xfff4d6, { emissive:0xffe9b0, emissiveIntensity:0.6, roughness:0.3, transparent:true, opacity:0.9 })); globe.position.y = -0.03; hublot.add(globe);
+  for(let k = -2; k <= 2; k++) boite(0.006, 0.01, 0.26, M.noir, k * 0.05, -0.1, 0, hublot);
+  const grille = new THREE.Group(); grille.position.set(LX - 0.012, H - 0.45, -0.6); scene.add(grille); boiteR(0.02, 0.3, 0.42, 0.006, mat(0x9a968e, { metalness:0.4, roughness:0.5 }), 0, 0, 0, grille); for(let k = 0; k < 8; k++) boite(0.025, 0.012, 0.38, M.noir, -0.004, -0.12 + k * 0.034, 0, grille);
+  const matCarton = mat(0x9b7a4f, { roughness:0.95 }), matCartonB = mat(0x2a2118, { roughness:1 });
+  for(const [cx, cz, ry, br] of [[1.45, -0.35, 0.3, false], [1.5, 0.1, -0.2, false], [-1.4, -0.65, 0.5, true]]){ const c = new THREE.Group(); c.position.set(cx, 0, cz); c.rotation.y = ry; scene.add(c); boiteR(0.42, 0.32, 0.34, 0.01, br ? matCartonB : matCarton, 0, 0.16, 0, c);
+    if(!br){ boite(0.42, 0.004, 0.06, mat(0xc9b48a, { roughness:0.6 }), 0, 0.322, 0, c); } else { const rab = boite(0.42, 0.01, 0.17, matCartonB, 0, 0.33, 0.2, c); rab.rotation.x = 0.9; } }
+  boiteR(0.12, 0.12, 0.05, 0.01, mat(0x5a5650, { roughness:0.7 }), -1.25, 1.9, -LZ + 0.03); const gaine = cyl(0.012, 0.012, 1.8, MV.calcine, -1.25, 0.95, -LZ + 0.03, scene, 8);
+  // Suie en V au-dessus du foyer et coulures sur le mur du fond.
+  const matV = new THREE.MeshBasicMaterial({ color:0x060504, transparent:true, opacity:0.55, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1 });
+  const formeV = poly([[-0.25, 0], [0.25, 0], [0.75, 1.75], [-0.85, 1.75]]); const v = new THREE.Mesh(new THREE.ShapeGeometry(formeV), matV); v.position.set(-0.5, 0.5, -LZ + 0.006); scene.add(v);
+  const matV2 = matV.clone(); matV2.opacity = 0.3; const v2 = new THREE.Mesh(new THREE.ShapeGeometry(poly([[-0.45, 0], [0.45, 0], [1.1, 2.0], [-1.25, 2.0]])), matV2); v2.position.set(-0.5, 0.4, -LZ + 0.004); scene.add(v2);
+  const plafSuie = plan(1.8, 1.4, new THREE.MeshBasicMaterial({ color:0x050403, transparent:true, opacity:0.6, depthWrite:false }), -0.5, H - 0.005, -0.9, Math.PI / 2);
   const debris = new THREE.Group(); debris.position.set(-0.5, 0, -0.75); scene.add(debris);
   for(let i = 0; i < 26; i++){ const s = 0.03 + alea() * 0.09; const d = boite(s, s * 0.4, s * 1.3, MV.calcine, (alea() - 0.5) * 0.7, s * 0.2, (alea() - 0.5) * 0.4, debris); d.rotation.set(alea(), alea() * 3, alea()); }
   const trainee = plan(0.35, 2.0, mat(0x0d0c0b, { roughness:1, transparent:true, opacity:0.85, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-1 }), 0.25, 0.003, 0.2, -Math.PI / 2); trainee.rotation.z = -0.5;
@@ -284,7 +442,7 @@ function incendie(){
   const latVitre = latente(0.06, 0.05, imposte, 0.15, 0, -0.002, 0, Math.PI), latInter = latente(0.04, 0.04, inter, 0, 0, -0.012, 0, Math.PI);
   // Éclairage : jour par la porte, projecteur de chantier des pompiers, ampoule nue.
   const hemi = new THREE.HemisphereLight(0xd8dde6, 0x1a1816, 0.18); scene.add(hemi);
-  const dehors = new THREE.SpotLight(0xf4f1ea, 3.2, 8, 0.7, 0.6, 1.2); dehors.position.set(1.3, 1.8, LZ + 1.2); dehors.target.position.set(0, 0, -0.6); dehors.castShadow = true; dehors.shadow.mapSize.set(1024, 1024); dehors.shadow.bias = -0.002; scene.add(dehors, dehors.target);
+  const dehors = new THREE.SpotLight(0xf4f1ea, 3.2, 8, 0.7, 0.6, 1.2); dehors.position.set(1.3, 1.8, LZ + 1.2); dehors.target.position.set(0, 0, -0.6); dehors.castShadow = true; dehors.shadow.mapSize.set(2048, 2048); dehors.shadow.bias = -0.0002; dehors.shadow.normalBias = 0.06; dehors.shadow.radius = 3; scene.add(dehors, dehors.target);
   const projecteur = new THREE.SpotLight(0xfff1cc, 2.6, 7, 0.55, 0.5, 1.2); projecteur.position.set(1.6, 1.9, 0.6); projecteur.target.position.set(-0.6, 0.6, -1.4); scene.add(projecteur, projecteur.target);
   const pied = new THREE.Group(); pied.position.set(1.7, 0, 0.7); scene.add(pied); for(const a of [0, 2.1, 4.2]){ const j = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.9, 6), mat(0x222222)); j.position.set(Math.cos(a) * 0.12, 0.95, Math.sin(a) * 0.12); j.rotation.set(Math.sin(a) * 0.06, 0, -Math.cos(a) * 0.06); pied.add(j); } boite(0.25, 0.18, 0.12, mat(0xf2c200, { roughness:0.5 }), -0.05, 1.95, -0.05, pied);
   const VUES = { ensemble:[[1.5, 1.85, 1.35], [-0.5, 0.5, -0.9]], mur:[[0.6, 1.45, 0.9], [-0.45, 1.1, -1.5]], foyer:[[0.4, 1.25, 0.25], [-0.5, 0.25, -1.0]], porte:[[-0.6, 1.55, -0.2], [0.8, 1.1, 1.5]], sol:[[-0.3, 1.8, -0.4], [0.5, 0, 0.8]] };
@@ -376,7 +534,7 @@ $('b-tenue').onclick = () => { if(E.tenue) return; E.tenue = true; message(T('�
 $('b-ensemble').onclick = () => { if(E.ensemble) return; if(E.tenueAvant === null){ E.tenueAvant = E.tenue; if(!E.tenue) E.erreurs.push(T('Entrée sur la scène sans tenue de protection : risque de contamination.')); }
   E.ensemble = true; if(E.ensembleAvant === null) E.ensembleAvant = true; aller('ensemble'); flash(); message(T('📷 Vue d’ensemble photographiée depuis l’entrée, avant tout déplacement.')); maj(); };
 $('b-lumiere').onclick = () => { E.lumiere = !E.lumiere; for(const m of Object.values(LATENTES)) m.visible = E.lumiere;
-  for(const [l, normal, special] of B.lumieres) l.intensity = E.lumiere ? special : normal; lampe.intensity = E.lumiere ? 26 : 0; rendu.toneMappingExposure = E.lumiere ? 1.2 : 0.92;
+  for(const [l, normal, special] of B.lumieres) l.intensity = E.lumiere ? special : normal; lampe.intensity = E.lumiere ? 26 : 0; appliquerVisi();
   scene.traverse(o => { if(o.isMesh && o.material && 'envMapIntensity' in o.material) o.material.envMapIntensity = E.lumiere ? 0.08 : (B.env ?? 1); });
   if(B.special) B.special(E.lumiere); message(E.lumiere ? T('🔦 Lumière spécialisée allumée : balaye la pièce, les traces latentes ressortent.') : T('💡 Éclairage normal.')); maj(); };
 $('b-cavaliers').onclick = () => { cavaliers.visible = !cavaliers.visible; $('b-cavaliers').classList.toggle('actif', !cavaliers.visible); };
@@ -385,6 +543,8 @@ $('b-examen').onclick = () => { const ex = !E.examen; viderScene(); neuf(ex); if
 function viderScene(){ while(cavaliers.children.length) cavaliers.remove(cavaliers.children[0]); if(E.lumiere) $('b-lumiere').onclick(); for(const m of Object.values(LATENTES)) m.visible = false; $('info').style.display = 'none'; $('rapport').style.display = 'none'; }
 $('b-recommencer').onclick = () => { const ex = E.examen; viderScene(); neuf(ex); if(ex) lancerChrono(); aller('ensemble'); maj(); };
 $('plier').onclick = () => $('panneau').classList.toggle('replie');
+{ const r = $('visibilite'), o = $('v-visi'); if(r){ r.value = VISI; o.textContent = VISI + ' %'; appliquerVisi();
+  r.oninput = () => { VISI = Math.max(0, Math.min(100, parseInt(r.value, 10) || 0)); o.textContent = VISI + ' %'; appliquerVisi(); try{ localStorage.setItem('ami-pts-visi', String(VISI)); }catch(e){} }; } }
 
 // ---------- rapport ----------
 function rapport(force){
