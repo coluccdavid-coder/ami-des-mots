@@ -243,7 +243,7 @@ const NOMS_METIERS = ['medecine' => '🩺 Médecine (PASS, LAS)', 'medecine-clin
   'astrophysicien' => '🌌 Astrophysicien', 'mathematicien' => '🧮 Mathématicien', 'geneticien' => '🧬 Généticien', 'geophysicien' => '🌋 Géophysicien', 'geologue' => '🪨 Géologue et climatologue',
   'scientifique' => '⚗️ Chercheur scientifique', 'nasa' => '🚀 Objectif NASA', 'ingenieur' => '⚙️ Ingénieur', 'informatique' => '💻 Informatique et cybersécurité',
   'prototypiste-aero' => '🛩️ Prototypiste en aéronautique', 'aerospatial' => '✈️ Aéronautique et spatial', 'batiment' => '🔧 Métiers du bâtiment', 'architecte' => '🏛️ Architecte',
-  'enseignant' => '🍎 Enseignant', 'banque' => '🏦 Banque, finance et assurance', 'rh' => '👥 Ressources humaines', 'grandes-ecoles' => '🎓 Grandes écoles', 'master' => '🎓 Niveau master'];
+  'enseignant' => '🍎 Enseignant', 'banque' => '🏦 Banque, finance et assurance', 'rh' => '👥 Ressources humaines', 'bachelor-commerce' => '📈 Bachelor commerce', 'grandes-ecoles' => '🎓 Grandes écoles', 'master' => '🎓 Niveau master'];
 const PAGES3D_METIERS = ['scenepts' => 'police-scientifique', 'batiment' => 'batiment', 'atelier' => 'prototypiste-aero', 'atlas' => 'medecine'];
 function section_metiers(PDO $db, callable $e): string {
   $t = '<section><h2>💼 Métiers étudiés</h2>';

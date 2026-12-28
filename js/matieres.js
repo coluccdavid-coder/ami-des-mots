@@ -57,6 +57,21 @@
       .replace(/\b(Years|Klassen) (\d+)\s?[-–]\s?(\d+)/g, (x, w, a, b) => k >= 0 && +a + k <= +b ? (w === 'Years' ? 'Year ' : 'Klasse ') + (+a + k) : x); };
   const nomChap = (m, c, niv) => { const d = D(); for(const x of nomsDe(d, m, 'ch')) if(x[c.id]) return auCollege(auNiveau(x[c.id], niv), niv, c.nom); return auCollege(auNiveau(c.nom, niv), niv); };
   const nomDom = (m, dom, niv) => { const d = D(); for(const x of nomsDe(d, m, 'dom')) if(x[dom]) return auCollege(auNiveau(x[dom], niv, true), niv, dom); return auCollege(auNiveau(dom, niv, true), niv); };
+  // v15.71 : équilibrage des réponses — quand la bonne réponse est bien plus longue que les trois mauvaises, elle se devinait à sa longueur
+  // (un QCM sur trois environ). On affiche une version courte, obtenue seulement en retirant une précision finale (parenthèse, « comme… »,
+  // « : … », une seule incise), sans jamais la rendre identique ou préfixe d’une mauvaise réponse ; la réponse complète reste dans la correction.
+  const COUPES = [/\s*\([^)]*\)\s*$/, /\s*\([^)]*\)/, /,\s*(comme|par exemple|notamment|soit|c’est-à-dire|donc|dont|avec|sans|qui|que|où|ce qui|afin|pour|en|puisque|lorsque|quand|selon|grâce|sous|avant|après|surtout|souvent|parfois|même|car|tandis)\b.*$/i, /\s*[:;—–]\s.*$/, /^([^,]+),\s(?:[^\s,]+\s){3,}[^\s,]+$/];
+  function equilibrer(bon, faux){
+    if(typeof bon !== 'string' || !Array.isArray(faux) || faux.length < 2 || /[{}\d]/.test(bon)) return bon;
+    const fx = faux.map(f => String(f && f.en || '')), mx = Math.max(...fx.map(f => f.length)), trop = t => t.length > mx * 1.8 && t.length - mx > 25;
+    let t = bon;
+    for(let k = 0; k < 4 && trop(t); k++){ let ok = false;
+      for(const re of COUPES){ const u = (re.source.startsWith('^(') ? t.replace(re, '$1') : t.replace(re, '')).trim();
+        const net = u.split('(').length === u.split(')').length && u.split('«').length === u.split('»').length && !/[,;:(]$/.test(u);
+        if(net && u !== t && u.length >= Math.max(12, mx * 0.7) && u.split(' ').length >= 2){ t = u; ok = true; break; } }
+      if(!ok) break; }
+    return t !== bon && !fx.some(f => f === t || f.startsWith(t) || t.startsWith(f)) ? t : bon;
+  }
   function enQuestion(m, ch, x, ton, r, idx){
     // v10.86 : figure de l'exercice — portée par la question (x.figure) ou par le registre js/figures-questions.js (énoncé français d'origine).
     const x0 = x, figure = (x0 && !Array.isArray(x0) && x0.figure) || (window.FIGURES_QUESTIONS && window.FIGURES_QUESTIONS[Array.isArray(x0) ? x0[0] : x0 && x0.enonce]) || null;
@@ -70,8 +85,10 @@
       else if(ton === 'sanspitie') v = CX[Math.floor(r() * CX.length)] + ' ' + v;
       return { en:f.en, vanne:v };
     });
+    const court = lx === 'fr' && !figure ? equilibrer(base.bon, faux) : base.bon, plein = court !== base.bon;
     return { id:m.id + ':' + ch.id + ':' + (idx != null ? '#' + idx : base.enonce.slice(0, 40)), chap:ch.id, matiere:m.id, lang:lx,
-      consigne:(m.ic + ' ' + (base.consigne || (lx !== 'fr' ? nomChap(m, ch) : ch.nom))), enonce:base.enonce, bon:base.bon, faux, regle:base.regle, ...(figure ? { figure } : {}) };
+      consigne:(m.ic + ' ' + (base.consigne || (lx !== 'fr' ? nomChap(m, ch) : ch.nom))), enonce:base.enonce, bon:court, faux,
+      regle:plein ? 'Réponse complète : ' + base.bon + (base.regle ? '. ' + base.regle : '') : base.regle, ...(plein ? { bonComplet:base.bon } : {}), ...(figure ? { figure } : {}) };
   }
   function trouver(id){ return LISTE.find(m => m.id === id) || null; }
   // v10.70 : retrouve un chapitre par sa clé de traduction ou de fiche « matière/chapitre », même s'il a changé de matière
@@ -251,5 +268,5 @@
     return Object.assign(tout.nq > ici.nq ? tout : ici, { niveau, partout:tout.nq > ici.nq });
   }
   function ajouter(m){ if(!trouver(m.id)) LISTE.push(m); }
-  window.MATIERES = { NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, discipline, disciplines, chercher, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom, auNiveau };
+  window.MATIERES = { equilibrer, NIVEAUX, LISTE, ajouter, trouver, parCle, chapitres, indicesNiveau, niveauxDe, serie, trimestres, serieParts, piegesSerieux, discipline, disciplines, chercher, hasard, melanger, langue:LANGUE, langueDe, traduit, nom, nomChap, nomDom, auNiveau };
 })();

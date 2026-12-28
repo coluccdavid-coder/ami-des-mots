@@ -5,6 +5,50 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.71 — 🎚️ niveaux partout, police scientifique et médecine à 50 chapitres, réponses équilibrées, 3D plus réaliste
+
+- 🎚️ « Choisir mon niveau » dans toutes les matières qui ont au moins 12 chapitres au niveau choisi (js/mod-niveaux.js) : 4 paliers 🟢 Découvrir, 🟡 Consolider, 🟠 Approfondir, 🔴 Expert, rangés selon la place du chapitre dans le programme et la longueur moyenne de ses questions ; paliers sur mesure pour la police scientifique et la médecine ; traduit en 5 langues.
+- 🔬 Concours technicien de police scientifique : 50 chapitres (js/mat-police-scientifique-30-8.js) — études de cas « appartement cambriolé » et « véhicule volé et départ de feu » reliées aux scènes 3D, traces de contact (verre, fibres, peintures, sols, poils), calculs de laboratoire (concentrations, dilutions, incertitudes, échelles) ; 80 questions et 4 fiches.
+- 🩺 Médecine (licence portail santé, PASS, LAS) : 50 chapitres (js/mat-medecine-50-1 à 4.js) — neurophysiologie, digestion et foie, muscle, eau et équilibre acido-basique, chimie, biophysique des fluides, rayonnements et radioprotection, enzymologie et métabolisme, membranes, génétique humaine, infectiologie, épidémiologie, pharmacocinétique, sciences humaines et sociales, cas cliniques intégrés, défis experts ; 320 questions et 16 fiches, contenu éducatif.
+- ⚖️ Réponses équilibrées : dans environ 40 % des QCM, la bonne réponse était nettement plus longue que les mauvaises et se devinait. Quand c’est le cas, la série affiche une version courte obtenue seulement en retirant une précision finale (parenthèse, « comme… », « : … », une incise), jamais dans une liste ni avec des chiffres, jamais identique à une mauvaise réponse ; la réponse complète apparaît dans la correction (« Réponse complète : … »). Environ 12 000 questions en profitent ; les autres restent à reprendre à la main.
+- 🔥 Scène « départ de feu » : conteneurs roulants moulés (cuve effilée, rebord, couvercle à charnière, nervures, essieu), celui du foyer fondu et déformé avec son couvercle tombé, extincteur, gaines et tuyaux au plafond, hublot grillagé, grille de ventilation, cartons dont un brûlé, suie en V au-dessus du foyer, flaques plus discrètes, bandes d’ombre corrigées.
+- 🚗 Voiture : blocs optiques (réflecteur chromé, lentille, feu de jour, clignotant), feux arrière rouge, orange et blanc, troisième feu stop, antenne, vitres arrière teintées ; parking avec piliers rayés, numéro de place, butées et flèche au sol.
+- Atlas anatomique 3D : les 16 nouveaux chapitres de médecine y sont reliés et traduits en 5 langues ; chapitres de médecine regroupés par domaine.
+- Test v15.71.
+- Résultat : suite complète 843 réussis, 6 échecs (ordre des domaines de médecine et atlas) ; après correction, ces 6 tests, v15.71 et les 117 tests liés à la santé et à l’atlas passent ; test navigateur des 3 scènes 3D : tout est bon.
+
+---
+
+## Version 15.70 — 📈 Bachelor commerce à 50 chapitres et choix du niveau
+
+- 20 chapitres de plus (400 questions écrites pour l’appli, une fiche par chapitre), dans js/mat-bachelor-commerce-4.js et -5.js :
+  - niveau 3 : marketing avancé, vente B2B et grands comptes, contrôle de gestion avancé, fiscalité de l’entreprise (TVA, impôt sur les sociétés à 25 % et 15 %), secteurs (luxe, grande consommation, services, sport, tourisme, plateformes), data marketing, propriété intellectuelle et droit du numérique, gestion de projet ;
+  - niveau 4 « master » (nouveau domaine « Cas pratiques et niveau expert ») : trois études de cas chiffrées (lancer un produit, ouvrir un magasin, exporter au Japon), finance d’entreprise (VAN, TRI, emprunts), marchés financiers, stratégie avancée, négociation d’achats, géopolitique des affaires, statistiques pour décider, préparation au TAGE MAGE et au GMAT, entretiens de cas, défis experts.
+- 🎚️ « Choisir mon niveau » (js/mod-niveaux-bachelor.js) : les 50 chapitres rangés en 4 paliers de plus en plus forts — 🟢 Bachelor 1, 🟡 Bachelor 2, 🟠 Bachelor 3, 🔴 Master ; dans chaque série, le choix Facile, Moyen, Difficile ou Auto reste disponible.
+- 🚨 La scène d’infraction en 3D (police scientifique) apparaît désormais dans l’onglet « 🌐 La 3D », traduite en 5 langues.
+- 🚗 Scène « véhicule volé » : la voiture n’est plus un assemblage de cubes — carrosserie sculptée (flancs galbés, passages de roue, capot et coffre arrondis), pare-brise et lunette inclinés, montants, poignées chromées, rétroviseurs, calandre, phares et feux, plaques, pneus et jantes à 5 branches, disques de frein, moteur détaillé sous le capot ouvert, tableau de bord, sièges arrondis.
+- 🔆 Curseur « Visibilité » de 0 à 100 % dans le panneau de la scène 3D (50 % = réglage d’origine, 100 % éclaircit nettement la scène de l’incendie), mémorisé et traduit en 5 langues.
+- 🏠 Appartement cambriolé beaucoup plus réaliste : porte à panneaux moulurés avec paumelles et béquille, interrupteur et prise, radiateur et rideaux à plis sous et autour de la fenêtre, table aux pieds fuselés, chaises à assise rembourrée et dossier à barreaux, commode avec socle, plateau débordant et vrais tiroirs ouverts (caisson, fond, objets fouillés), canapé moelleux avec coussins et plaid, table basse, lampadaire, plante, bibliothèque ouverte où les livres se voient enfin. Toutes les traces restent au même endroit.
+- Faits datés relus : deux formulations reprises pour l’outil de péremption (Incoterms, CSRD).
+- Test v15.70 (bachelor, curseur de visibilité, voiture, appartement) ; test v15.69 adapté à 50 chapitres ; test v15.15 : la scène 3D de police scientifique est dans « La 3D ».
+- Résultat : 848 tests réussis, 0 échec ; test navigateur des 3 scènes 3D : tout est bon (appartement, véhicule, incendie, mode examen, anglais, aucune erreur) ; curseur vérifié à 0 %, 50 % et 100 %.
+
+---
+
+## Version 15.69 — 📈 nouvelle matière « Bachelor commerce »
+
+- Nouvelle matière « Après le bac » (Tle et supérieur) : « Bachelor commerce : école de commerce après le bac », 30 chapitres de 20 questions (600 questions écrites pour l’appli) et une fiche de cours par chapitre (js/mat-bachelor-commerce-1.js, -2.js, -3.js), en 4 domaines :
+  - Études et admission : le bachelor (visa, grade de licence, RNCP, crédits, alternance), les concours post-bac 2027 (Ecricome Bachelor, Sésame, Accès, EGC, Parcoursup), l’oral de motivation et d’anglais, choisir son école (dont le projet de loi sur le supérieur privé adopté au Sénat le 1er juin 2026), après le bachelor, les métiers ;
+  - Marketing et vente : fondamentaux, études de marché, prix et marges (HT, TTC, TVA, taux de marge et de marque), vente, négociation, marketing digital, distribution, relation client, communication ;
+  - Gestion, finance et droit : comptabilité, analyse financière, seuil de rentabilité, droit des affaires, droit de la consommation, économie, maths commerciales, entrepreneuriat ;
+  - Stratégie, international et numérique : stratégie, management, commerce international (Incoterms 2020), supply chain, e-commerce, data et IA, RSE, anglais des affaires.
+- Faits vérifiés en décembre 2026 (concours et calendrier Parcoursup 2027, démarchage téléphonique avec accord préalable depuis le 11 août 2026, fin de Bloctel) ; noms des chapitres et des domaines en 6 langues.
+- Carte dans « 🎓 Après le bac », entrée dans l’onglet 💼 Métiers et dans le suivi des métiers de l’administration.
+- Test v15.69.
+- Résultat : livrée avec la v15.70 (même zip) ; 848 tests réussis, 0 échec.
+
+---
+
 ## Version 15.68 — 🩺 au moins 3 QCM par fiche de cours santé
 
 - 11 nouveaux QCM (js/qcm-sante-4.js), écrits pour l’appli, pour les chapitres qui en avaient le moins : acides nucléiques (composition en bases avec la règle de Chargaff, ADN comparé à l’ARN), chaîne respiratoire, tissus musculaires et conduction nerveuse, fécondation et ovulation, trachée et muscles respiratoires, immunité adaptative, loi de Poiseuille (calcul), probabilités (calcul), acteurs du système de santé, annonce d’une maladie grave.

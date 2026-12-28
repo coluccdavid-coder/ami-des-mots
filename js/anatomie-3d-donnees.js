@@ -1250,6 +1250,249 @@ window.ANATOMIE = {
 "chapitres": [
 {
 "m": "Médecine (PASS/LAS)",
+"id": "med50-neuro",
+"nom": "Neurophysiologie : neurone, potentiel d’action, synapse",
+"sys": [
+"skeletal",
+"nervous"
+],
+"focus": [
+"brain",
+"spinal-cord",
+"cerebellum"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-digestion",
+"nom": "Digestion, foie et absorption",
+"sys": [
+"skeletal",
+"digestive"
+],
+"focus": [
+"stomach",
+"liver",
+"small-intestine",
+"pancreas"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-muscle",
+"nom": "Muscle et contraction",
+"sys": [
+"skeletal",
+"muscular"
+],
+"focus": [
+"heart",
+"diaphragm"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-eau-acide-base",
+"nom": "Eau, électrolytes et équilibre acido-basique",
+"sys": [
+"skeletal",
+"respiratory",
+"other"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"adrenal-gland-left"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-chimie",
+"nom": "Chimie générale et organique pour la santé",
+"sys": [
+"skeletal",
+"cardiovascular"
+],
+"focus": [
+"heart",
+"aorta"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-biophysique-fluides",
+"nom": "Biophysique : fluides, pressions, diffusion et osmose",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory"
+],
+"focus": [
+"aorta",
+"arteries-of-abdomen",
+"lung-left",
+"lung-right"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-radio",
+"nom": "Rayonnements, radioactivité, imagerie et radioprotection",
+"sys": [
+"skeletal"
+],
+"focus": [
+"skull",
+"femur-left",
+"thyroid"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-enzymes",
+"nom": "Enzymologie et métabolisme énergétique",
+"sys": [
+"skeletal",
+"digestive",
+"muscular"
+],
+"focus": [
+"liver",
+"pancreas"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-membranes",
+"nom": "Membranes, transports et organites de la cellule",
+"sys": [
+"skeletal",
+"digestive"
+],
+"focus": [
+"small-intestine",
+"brain"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-genetique-humaine",
+"nom": "Génétique humaine : caryotype, modes de transmission, conseil génétique",
+"sys": [
+"skeletal",
+"respiratory"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"pancreas"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-infectio",
+"nom": "Infectiologie : bactéries, virus, antibiotiques et vaccins",
+"sys": [
+"skeletal",
+"respiratory",
+"other"
+],
+"focus": [
+"lung-left",
+"lung-right",
+"spleen",
+"thymus"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-epidemio",
+"nom": "Épidémiologie : études, biais, tests et mesures de risque",
+"sys": [
+"skeletal",
+"cardiovascular"
+],
+"focus": [
+"heart",
+"coronary-arteries"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-pharmacocinetique",
+"nom": "Pharmacocinétique et pharmacodynamie : ADME, demi-vie, interactions",
+"sys": [
+"skeletal",
+"digestive",
+"other"
+],
+"focus": [
+"liver",
+"stomach",
+"small-intestine"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-shs",
+"nom": "Sciences humaines et sociales : éthique, droits des patients, société",
+"sys": [
+"skeletal",
+"nervous"
+],
+"focus": [
+"brain"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-cas",
+"nom": "Cas cliniques intégrés : raisonner devant un patient",
+"sys": [
+"skeletal",
+"cardiovascular",
+"respiratory",
+"nervous"
+],
+"focus": [
+"heart",
+"lung-left",
+"brain"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
+"id": "med50-defis",
+"nom": "Défis experts PASS / LAS : calculs et pièges multi-notions",
+"sys": [
+"skeletal",
+"cardiovascular",
+"digestive"
+],
+"focus": [
+"heart",
+"liver",
+"aorta"
+],
+"mid": "medecine"
+},
+{
+"m": "Médecine (PASS/LAS)",
 "id": "physio",
 "nom": "Physiologie, microbes et essais cliniques",
 "sys": [

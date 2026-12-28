@@ -64,6 +64,7 @@ window.TRAD3D_DONNEES = Object.assign(window.TRAD3D_DONNEES || {}, {
 "Aucune erreur : bravo !": "Ningún error: ¡bravo!",
 "Les bons réflexes": "Los buenos reflejos",
 "Revoir la scène": "Volver a la escena",
+"🔆 Visibilité": "🔆 Visibilidad",
 "🎓 Mode examen": "🎓 Modo examen",
 "Scène": "Escena",
 "Mode examen : 15 minutes, sans aide, rapport à rédiger": "Modo examen: 15 minutos, sin ayuda, informe por redactar",

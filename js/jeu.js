@@ -3030,7 +3030,7 @@
   // v13.46 : sections les plus utilisées (coin admin) — anonyme : niveau + matière, au plus une fois par jour et par appareil.
   const NIV_SECTION = ['CP', 'CE1', 'CE2', 'CM1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle', 'Sup', 'Metiers'];
   // v14.84 : les métiers et études supérieures sont comptés à part (niveau « Metiers ») au lieu d’être noyés dans la classe de l’élève.
-  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'police-scientifique', 'master', 'sophrologue',
+  const METIERS_SECTION = ['medecine', 'medecine-clinique', 'infirmier', 'droit', 'juriste', 'banque', 'ingenieur', 'informatique', 'enseignant', 'architecte', 'psychologie', 'rh', 'bachelor-commerce', 'police-scientifique', 'master', 'sophrologue',
     'prototypiste-aero', 'batiment', 'aerospatial', 'astro', 'astrophysicien', 'mathematicien', 'geneticien', 'geophysicien', 'geologue', 'nasa', 'grandes-ecoles', 'scientifique'];
   function compterSection(niveau, matiere){
     if(!CONFIG.API_VISITE || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
@@ -4226,6 +4226,7 @@
        (M.trouver('enseignant') ? cs('matiere', 'enseignant', '🍎', TXT('Devenir enseignant : concours, école et pédagogie'), TXT('CRPE, CAPES, agrégation, cycles, évaluation, moyennes')) : '') + (M.trouver('architecte') ? cs('matiere', 'architecte', '📐', TXT('Devenir architecte : études, chantier et conception'), TXT('Acteurs du chantier, permis, échelles, styles, bioclimatique')) : '') +   // v13.47
        (M.trouver('psychologie') ? cs('matiere', 'psychologie', '🧠', TXT('Études de psychologie : esprit, cerveau et comportements'), TXT('Métiers, grands courants, expériences, mémoire, biais, Piaget, statistiques')) : '') +   // v13.51
        (M.trouver('rh') ? cs('matiere', 'rh', '👥', TXT('Études RH et RRH : ressources humaines'), TXT('Métiers, études, recrutement, contrat, temps de travail, paie, formation, CSE, santé, égalité')) : '') +   // v15.07
+       (M.trouver('bachelor-commerce') ? cs('matiere', 'bachelor-commerce', '📈', TXT('Bachelor commerce : école de commerce après le bac'), TXT('Concours post-bac, oral, marketing, vente, prix, finance, droit, stratégie, international, numérique, RSE, anglais')) : '') +   // v15.69
        (M.trouver('police-scientifique') ? cs('matiere', 'police-scientifique', '🔬', TXT('Concours technicien de police scientifique'), TXT('Métier, épreuves, scène d’infraction, traces, ADN, procédure, maths, biologie, chimie, entretien')) : '') +   // v15.54
        (M.trouver('master') ? cs('matiere', 'master', '🎓', TXT('Niveau master : mathématiques, médecine, droit, physique'), TXT('Topologie et mesure, pharmacologie et essais cliniques, grands arrêts, relativité et quantique')) : '') +   // v13.61
        
@@ -4265,6 +4266,7 @@
       k('atelier-aero-3d.html', '🛩️', 'Atelier du prototypiste en 3D', 'Avion, réacteurs, hélicoptère, lanceur, satellite, station, rover : vue éclatée et fiches des pièces') +
       k('galerie-nasa-3d.html', '🚀', 'Galerie 3D : espace et aéronautique', 'Fusées, sondes, satellites, hélicoptères, avions : des dizaines d’engins à faire tourner') +
       k('batiment-3d.html', '🔧', 'Atelier du bâtiment en 3D', 'Tableau électrique, chaudière, climatiseur, circuit frigorifique : vue éclatée et fiches des pièces') +
+      k('scene-pts-3d.html', '🚨', 'Scène d’infraction en 3D', 'Police scientifique : appartement, véhicule, départ de feu ; relever les traces, mode examen chronométré') +   // v15.70
       k('anatomie-3d.html', '🫀', 'Atlas du corps humain en 3D', 'Squelette, muscles, organes : explore le corps couche par couche') +
       k('univers-3d.html', '🪐', 'Système solaire et Univers en 3D', 'Planètes, lunes, étoiles voisines et galaxies, à la bonne échelle') +
       (CONFIG.VILLAGE_CACHE ? '' : k('monde-3d.html', '🌍', 'Le quartier des découvertes', 'Un village en 3D à explorer, avec des jeux de mots et des défis')) +   // v15.15 : village masqué → pas de carte qui renvoie à l’accueil

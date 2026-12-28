@@ -48,6 +48,7 @@
     ['enseignant', 'Éducation et entreprise', '🍎', 'Enseignant', 'CRPE, CAPES, agrégation, pédagogie, évaluation'],
     ['banque', 'Éducation et entreprise', '🏦', 'Banque, finance et assurance', 'Crédit, placements, risques, réglementation'],
     ['rh', 'Éducation et entreprise', '👥', 'Ressources humaines (RH, RRH)', 'Recrutement, contrat, paie, formation, CSE'],
+    ['bachelor-commerce', 'Éducation et entreprise', '📈', 'Commerce, marketing et vente (bachelor)', 'Concours post-bac, marketing, vente, finance, international'],
     ['grandes-ecoles', 'Grandes études', '🎓', 'Grandes écoles', 'Prépas, concours, écoles d’ingénieurs et de commerce'],
     ['master', 'Grandes études', '🎓', 'Niveau master', 'Mathématiques, médecine, droit, physique']
   ];

@@ -48,6 +48,7 @@ h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;le
   <h1 class="toujours">🚨 Scène d’infraction en 3D</h1>
   <div class="grille3" id="choix-scene" role="group" aria-label="Scène"></div>
   <div class="grille2" style="margin-top:6px"><button class="btn" id="b-examen" title="Mode examen : 15 minutes, sans aide, rapport à rédiger">🎓 Mode examen</button><span class="note" id="chrono-examen" aria-live="polite"></span></div>
+  <label class="note" id="l-visi" style="display:flex;align-items:center;gap:8px;margin-top:6px"><span>🔆 Visibilité</span> <input type="range" id="visibilite" min="0" max="100" step="5" value="50" style="flex:1" aria-describedby="v-visi"> <output id="v-visi">50 %</output></label>
   <p class="note" id="intro">Cambriolage d’un appartement en journée. La porte a été forcée, la fenêtre est brisée, la commode a été fouillée. Tu es le technicien de police scientifique : fais les constatations dans l’ordre.</p>
   <h2>Étapes</h2>
   <ul id="etapes">

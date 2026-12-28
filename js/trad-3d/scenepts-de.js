@@ -64,6 +64,7 @@ window.TRAD3D_DONNEES = Object.assign(window.TRAD3D_DONNEES || {}, {
 "Aucune erreur : bravo !": "Kein Fehler: bravo!",
 "Les bons réflexes": "Die richtigen Handgriffe",
 "Revoir la scène": "Zurück zum Tatort",
+"🔆 Visibilité": "🔆 Sichtbarkeit",
 "🎓 Mode examen": "🎓 Prüfungsmodus",
 "Scène": "Tatort",
 "Mode examen : 15 minutes, sans aide, rapport à rédiger": "Prüfungsmodus: 15 Minuten, ohne Hilfe, Bericht schreiben",
