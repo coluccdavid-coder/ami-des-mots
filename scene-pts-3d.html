@@ -32,12 +32,21 @@ h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;le
 #chargement{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--fond);z-index:10}
 #plier{display:none}
 @media (max-width:700px){#panneau{width:auto;right:12px;max-height:40vh;top:auto;bottom:12px}#panneau.replie>*:not(.toujours){display:none}#plier{display:inline-block}#info{bottom:auto;top:12px;max-height:46vh}}
+#zoom{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;background:rgba(20,26,46,.9);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:8px 6px;color:#e8eefc;font-size:12px;user-select:none}
+#zoom .zt{font-size:11px;opacity:.8;letter-spacing:.04em}
+#zoom button{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:#243052;color:#e8eefc;font-size:20px;line-height:1;cursor:pointer;padding:0}
+#zoom button:active{background:#2ed3a3;color:#0b1020}
+#zoom .zr{position:relative;width:28px;height:200px;margin:2px 0;flex:none}
+#zoom input{position:absolute;left:50%;top:50%;width:200px;height:28px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);accent-color:#2ed3a3;cursor:pointer;touch-action:none}
+#zoom-pct{font-variant-numeric:tabular-nums;min-width:40px;text-align:center;font-weight:600}
+@media (max-width:700px){ #zoom{right:6px;padding:6px 4px;gap:4px} #zoom .zr{height:110px} #zoom input{width:110px} #zoom button{width:34px;height:34px;font-size:18px} }
 </style>
 <script src="js/langue-3d.js" data-trad="scenepts"></script>
 <script src="js/scene-pts-3d-donnees.js"></script>
 <script src="js/secours-3d.js" data-page="scenepts"></script>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/jsm/"}}</script>
 <script type="module" src="js/scene-pts-3d.js"></script>
+<link rel="stylesheet" href="css/dys.css"><script src="js/dys.js"></script>
 </head><body><main id="page-3d">
 <div id="chargement">Préparation de la scène d’infraction…</div>
 <div id="scene"></div>
@@ -83,4 +92,5 @@ h1{font-size:17px;margin:0 0 8px}h2{font-size:12.5px;text-transform:uppercase;le
 </div>
 <div id="info" tabindex="0" role="region" aria-label="Fiche"><button id="fermer" aria-label="Fermer">×</button><div id="info-corps"></div></div>
 <div id="rapport" role="dialog" aria-modal="true"><div class="boite" id="rapport-corps"></div></div>
+<div id="zoom" role="group" aria-label="Zoom"><span class="zt">ZOOM</span><button id="zoom-plus" title="Agrandir" aria-label="Agrandir">+</button><span class="zr"><input type="range" id="zoom-val" min="0" max="100" step="1" value="40" aria-label="Zoom de 0 à 100 %"></span><span id="zoom-pct">40 %</span><button id="zoom-moins" title="Rétrécir" aria-label="Rétrécir">−</button></div>
 <script src="js/config-site.js"></script><script src="js/compter-3d.js" data-page="scenepts"></script></main></body></html>

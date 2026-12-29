@@ -195,13 +195,24 @@ function formulaire_formules(array $o, callable $e): string {
       . '<td><input type="checkbox" name="' . $n('magasin') . '" value="1"' . (!empty($x['magasin']) ? ' checked' : '') . '></td></tr>'; }
   return $h . '</table>';
 }
+// ── v15.73 : période au choix de 1 à 30 jours pour « Fréquentation » (?jf=) et « Sections les plus utilisées » (?js=).
+// Chaque choix est indépendant et garde l’autre dans l’adresse ; toute valeur hors de 1 à 30 revient à 30. ──
+function jours_choisis(string $cle): int { $n = filter_var($_GET[$cle] ?? 30, FILTER_VALIDATE_INT); return ($n === false || $n < 1 || $n > 30) ? 30 : (int) $n; }
+function choix_jours(string $cle, int $n, string $ancre): string {
+  $garde = ''; foreach (['jf', 'js'] as $k) if ($k !== $cle && isset($_GET[$k])) $garde .= '<input type="hidden" name="' . $k . '" value="' . jours_choisis($k) . '">';
+  $o = ''; for ($i = 1; $i <= 30; $i++) $o .= '<option value="' . $i . '"' . ($i === $n ? ' selected' : '') . '>' . $i . ' jour' . ($i > 1 ? 's' : '') . '</option>';
+  return '<form method="get" action="#' . $ancre . '" class="choix-jours" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 10px">' . $garde
+    . '<label for="' . $cle . '">Période :</label><select id="' . $cle . '" name="' . $cle . '">' . $o . '</select><button type="submit">Afficher</button>'
+    . ' <span class="petit">Raccourcis :</span> ' . implode(' ', array_map(fn($k) => '<button type="submit" name="' . $cle . '" value="' . $k . '">' . $k . ' j</button>', [1, 7, 14, 30])) . '</form>';
+}
 // ── v5.95 : fréquentation anonyme des 30 derniers jours (aucune donnée personnelle). ──
 function section_frequentation(PDO $db, callable $e): string {
-  try { $l = $db->query("SELECT jour, evenement, plateforme, n FROM ami_visites WHERE jour >= '" . gmdate('Y-m-d', time() - 29 * 86400) . "' ORDER BY jour DESC")->fetchAll(); }
+  $nj = jours_choisis('jf'); $pj = $nj . ' jour' . ($nj > 1 ? 's' : '');
+  try { $l = $db->query("SELECT jour, evenement, plateforme, n FROM ami_visites WHERE jour >= '" . gmdate('Y-m-d', time() - ($nj - 1) * 86400) . "' ORDER BY jour DESC")->fetchAll(); }
   catch (Throwable $x) { return '<section><h2>📈 Fréquentation</h2><p>Table <code>ami_visites</code> absente : relancez <code>schema.sql</code>.</p></section>'; }
   $j = []; $tot = ['ouverture' => 0, 'partie' => 0]; $pf = ['web' => 0, 'android' => 0, 'ios' => 0];
   foreach ($l as $r) { $j[$r['jour']][$r['evenement']] = ($j[$r['jour']][$r['evenement']] ?? 0) + (int) $r['n']; $tot[$r['evenement']] = ($tot[$r['evenement']] ?? 0) + (int) $r['n']; if ($r['evenement'] === 'ouverture') $pf[$r['plateforme']] = ($pf[$r['plateforme']] ?? 0) + (int) $r['n']; }
-  $h = '<section><h2>📈 Fréquentation (30 jours)</h2><p class="petit">Compteurs anonymes : un appareil compte une « ouverture » par jour au plus. Aucun cookie, aucun identifiant, aucune adresse IP gardée.</p>'
+  $h = '<section id="frequentation"><h2>📈 Fréquentation (' . $pj . ')</h2>' . choix_jours('jf', $nj, 'frequentation') . '<p class="petit">Compteurs anonymes : un appareil compte une « ouverture » par jour au plus. Aucun cookie, aucun identifiant, aucune adresse IP gardée.</p>'
     . '<p><strong>' . $tot['ouverture'] . '</strong> ouvertures · <strong>' . $tot['partie'] . '</strong> parties · web ' . $pf['web'] . ' · Android ' . $pf['android'] . ' · iOS ' . $pf['ios'] . '</p>';
   if (!$j) return $h . '<p>Pas encore de visite.</p></section>';
   $max = max(1, max(array_map(fn($x) => $x['ouverture'] ?? 0, $j)));
@@ -274,8 +285,9 @@ function section_metiers(PDO $db, callable $e): string {
 // ── v13.46 : sections les plus utilisées sur 30 jours : par niveau (CM2, 6e…), par matière et par couple niveau + matière.
 // Chaque appareil compte au plus une fois par jour et par section : le nombre approche les « élèves-jours » de chaque section. ──
 function section_sections(PDO $db, callable $e): string {
-  $t = '<section><h2>📊 Sections les plus utilisées (30 jours)</h2>';
-  try { $l = $db->query("SELECT niveau, matiere, SUM(n) n FROM ami_sections WHERE jour >= '" . gmdate('Y-m-d', time() - 29 * 86400) . "' GROUP BY niveau, matiere")->fetchAll(); }
+  $nj = jours_choisis('js'); $pj = $nj . ' jour' . ($nj > 1 ? 's' : '');
+  $t = '<section id="sections"><h2>📊 Sections les plus utilisées (' . $pj . ')</h2>' . choix_jours('js', $nj, 'sections');
+  try { $l = $db->query("SELECT niveau, matiere, SUM(n) n FROM ami_sections WHERE jour >= '" . gmdate('Y-m-d', time() - ($nj - 1) * 86400) . "' GROUP BY niveau, matiere")->fetchAll(); }
   catch (Throwable $x) { return $t . '<p>Table <code>ami_sections</code> absente : relancez <code>schema.sql</code>.</p></section>'; }
   $t .= '<p class="petit">Compteurs anonymes : un appareil compte au plus une fois par jour pour chaque section (niveau + matière) où il lance une série, et pour chaque page 3D qu’il ouvre ; les métiers sont regroupés sous « Métiers ». Aucun identifiant, aucune adresse IP.</p>';
   if (!$l) return $t . '<p>Pas encore de données (compteur ajouté en v13.46).</p></section>';

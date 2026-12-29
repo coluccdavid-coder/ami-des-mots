@@ -539,7 +539,7 @@ $('b-lumiere').onclick = () => { E.lumiere = !E.lumiere; for(const m of Object.v
   if(B.special) B.special(E.lumiere); message(E.lumiere ? T('🔦 Lumière spécialisée allumée : balaye la pièce, les traces latentes ressortent.') : T('💡 Éclairage normal.')); maj(); };
 $('b-cavaliers').onclick = () => { cavaliers.visible = !cavaliers.visible; $('b-cavaliers').classList.toggle('actif', !cavaliers.visible); };
 $('b-clore').onclick = () => rapport();
-$('b-examen').onclick = () => { const ex = !E.examen; viderScene(); neuf(ex); if(ex){ lancerChrono(); message(T('🎓 Mode examen : 15 minutes, un seul essai par trace, aucune aide. La correction viendra dans le rapport.')); } else { arreterChrono(); $('chrono-examen').textContent = ''; } maj(); };
+$('b-examen').onclick = () => { const ex = !E.examen; viderScene(); neuf(ex); if(ex){ lancerChrono(); message(sansLimite() ? T('🎓 Mode examen sans limite de temps (Lecture facile) : un seul essai par trace, aucune aide. La correction viendra dans le rapport.') : T('🎓 Mode examen : 15 minutes, un seul essai par trace, aucune aide. La correction viendra dans le rapport.')); } else { arreterChrono(); $('chrono-examen').textContent = ''; } maj(); };
 function viderScene(){ while(cavaliers.children.length) cavaliers.remove(cavaliers.children[0]); if(E.lumiere) $('b-lumiere').onclick(); for(const m of Object.values(LATENTES)) m.visible = false; $('info').style.display = 'none'; $('rapport').style.display = 'none'; }
 $('b-recommencer').onclick = () => { const ex = E.examen; viderScene(); neuf(ex); if(ex) lancerChrono(); aller('ensemble'); maj(); };
 $('plier').onclick = () => $('panneau').classList.toggle('replie');
@@ -576,7 +576,10 @@ function redaction(){ arreterChrono();
   $('rapport').style.display = 'block'; $('cr-rendre').onclick = () => { E.texte = $('cr-texte').value; E.rapportPts = noterRapport(E.texte); rapport(true); }; }
 let chrono = 0;
 function arreterChrono(){ clearInterval(chrono); chrono = 0; }
+// v15.73 : en Lecture facile (profil dys), l’examen garde ses règles mais sans limite de temps : le chrono compte le temps passé.
+const sansLimite = () => !!(window.AMI_DYS && window.AMI_DYS.facile());
 function lancerChrono(){ arreterChrono(); const fin = E.debut + 15 * 60000;
+  if(sansLimite()){ const tac = () => { const r = Math.round((Date.now() - E.debut) / 1000); $('chrono-examen').textContent = '⏱️ ' + T('temps libre') + ' ' + Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); }; tac(); chrono = setInterval(tac, 1000); return; }
   const tic = () => { const r = Math.max(0, Math.round((fin - Date.now()) / 1000)); $('chrono-examen').textContent = '⏱️ ' + Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0'); if(r <= 0){ arreterChrono(); message(T('⏱️ Temps écoulé : rédige ton compte rendu.')); redaction(); } };
   tic(); chrono = setInterval(tic, 1000); }
 // ---------- points de vue ----------
@@ -603,7 +606,23 @@ const composeur = new EffectComposer(rendu, new THREE.WebGLRenderTarget(innerWid
 composeur.addPass(new RenderPass(scene, cam));
 const ao = new GTAOPass(scene, cam, innerWidth, innerHeight); ao.updateGtaoMaterial({ radius:0.25, distanceExponent:1.4, thickness:1, scale:1 }); ao.blendIntensity = 0.85; aoDemiDefinition(ao); composeur.addPass(ao);
 composeur.addPass(new OutputPass()); let aoActif = !window.MODE_LEGER_3D;
-function boucle(t){ requestAnimationFrame(boucle);
+// v15.73 : zoom de 0 à 100 % — barre, boutons + et − (pas de 5 %), et molette maîtrisée : chaque cran avance d’environ 3 %, en douceur,
+// au lieu de passer d’un coup du plus loin au plus près. Le pincement à deux doigts reste géré par les contrôles d’orbite.
+const zVal = $('zoom-val'), zPct = $('zoom-pct'); let zTouche = false, zCible = null;
+const zLog = () => [Math.log(ctl.maxDistance), Math.log(ctl.minDistance)];
+const pctF = d => { const [a, b] = zLog(); return Math.max(0, Math.min(100, 100 * (a - Math.log(d)) / (a - b))); };
+function zoomA(p){ p = Math.max(0, Math.min(100, p)); const [a, b] = zLog(), d = Math.exp(a - (a - b) * p / 100); vol = null;
+  const dir = cam.position.clone().sub(ctl.target); if(dir.length() < 1e-6) dir.set(0, 0, 1); cam.position.copy(ctl.target).add(dir.normalize().multiplyScalar(d)); ctl.update();
+  zVal.value = String(Math.round(p)); zPct.textContent = Math.round(p) + ' %'; }
+if(zVal){ zVal.addEventListener('input', () => { zCible = null; zoomA(+zVal.value); }); zVal.addEventListener('pointerdown', () => zTouche = true); addEventListener('pointerup', () => zTouche = false);
+  $('zoom-plus').onclick = () => { zCible = Math.min(100, Math.round(pctF(cam.position.distanceTo(ctl.target))) + 5); }; $('zoom-moins').onclick = () => { zCible = Math.max(0, Math.round(pctF(cam.position.distanceTo(ctl.target))) - 5); };
+  addEventListener('wheel', e => { if(e.target !== rendu.domElement) return; e.preventDefault(); e.stopImmediatePropagation();
+    const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY, pas = Math.max(-3, Math.min(3, d * 0.03));
+    zCible = Math.max(0, Math.min(100, (zCible ?? pctF(cam.position.distanceTo(ctl.target))) - pas)); }, { capture:true, passive:false }); }
+function majZoom(){ if(!zVal) return; if(zCible !== null){ const c = pctF(cam.position.distanceTo(ctl.target)), s = zCible - c; if(Math.abs(s) < 0.3){ zoomA(zCible); zCible = null; } else zoomA(c + Math.max(-1, Math.min(1, s))); return; }
+  if(zTouche) return; const p = Math.round(pctF(cam.position.distanceTo(ctl.target))); if(String(p) !== zVal.value){ zVal.value = String(p); zPct.textContent = p + ' %'; } }
+window.__zoomPts = { zoomA, pct:() => pctF(cam.position.distanceTo(ctl.target)) };
+function boucle(t){ requestAnimationFrame(boucle); majZoom();
   if(vol){ const k = Math.min(1, (t - vol.t0) / 900), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; cam.position.lerpVectors(vol.p0, vol.p1, e); ctl.target.lerpVectors(vol.c0, vol.c1, e); if(k >= 1) vol = null; }
   ctl.update(); borne(cam.position); borne(ctl.target); qa.tic(); if(aoActif) composeur.render(); else rendu.render(scene, cam); }
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); rendu.setSize(innerWidth, innerHeight); composeur.setPixelRatio(rendu.getPixelRatio()); composeur.setSize(innerWidth, innerHeight); });

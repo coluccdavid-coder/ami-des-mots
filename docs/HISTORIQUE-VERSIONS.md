@@ -5,6 +5,150 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.82 — 🔬 grand scientifique à 50 chapitres et 4 niveaux
+
+- 🔬 Grand scientifique : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Penser comme un scientifique : modèles et simulations, controverses et consensus, éthique de la recherche.
+  - Histoire des sciences : sciences de l’Antiquité au Moyen Âge, grands instruments.
+  - Infiniment petit et matière : la lumière, radioactivité et énergie nucléaire, l’eau, chimie verte, polymères et plastiques.
+  - Univers et mathématiques : vie et mort des étoiles, exploration spatiale, gravitation de Newton à Einstein, nombres remarquables, géométries et fractales.
+  - Vivant et numérique : génétique moderne, origine de la vie, sens et perception, ordinateur quantique, supercalculateurs et données.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Les nouveaux chapitres sont en français pour l’instant (aucune traduction inventée).
+- Test v15.82.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 860 réussis, 0 échoué.
+
+## Version 15.81 — 💻 SNT à 50 chapitres et 4 niveaux
+
+- 💻 SNT (seconde) : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Réseaux et Web : réseaux sans fil et mobiles, courrier électronique, droit d’auteur et licences, respect en ligne et cyberharcèlement, voyage d’un paquet et routage, écrans et attention, IA générative.
+  - Données et localisation : graphes des réseaux sociaux, données ouvertes, calculs de géolocalisation, cartographie collaborative, fonctions et listes en Python, fichiers CSV, données personnelles et RGPD.
+  - Objets et images : traitement d’images, métadonnées, carte micro:bit, maison connectée, véhicule autonome, impression 3D.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Les nouveaux chapitres sont en français pour l’instant (aucune traduction inventée).
+- Test v15.81.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 859 réussis, 0 échoué.
+
+## Version 15.80 — 🪨 géologue à 50 chapitres et 4 niveaux
+
+- 🪨 Géologue : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - La Terre solide : cristallographie, sédimentologie, pétrographie au microscope, géochimie et isotopes, géologie structurale.
+  - Risques et ressources : géotechnique, pétrole et gaz, géothermie, mines et carrières, stockage géologique (CO2, déchets, énergie).
+  - Climat et océans : glaciations, archives du climat (glaces, sédiments, cernes), Anthropocène.
+  - Histoire de la Terre : Précambrien, grandes extinctions, supercontinents, histoire des vertébrés.
+  - Surface de la Terre : rivières et deltas, déserts et vent, le géologue sur le terrain.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Les nouveaux chapitres sont en français pour l’instant (aucune traduction inventée).
+- Test v15.80 ; le test ancien qui comptait 30 chapitres de géologue en attend désormais 50, et le test v10.73 met de côté les chapitres geol50 (en français seul), comme les geol30.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 858 réussis, 0 échoué.
+
+## Version 15.79 — ⚖️ juriste à 50 chapitres et 4 niveaux
+
+- ⚖️ Juriste : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Jurisprudence : interpréter les textes, rédaction juridique, recherche juridique (Légifrance, Judilibre, Eur-Lex, HUDOC), déontologie, grands procès de l’histoire, métiers du droit.
+  - Procès et justice : droit pénal général, procédure pénale, exécution des décisions, conseil de prud’hommes, voies de recours.
+  - Droit contemporain : conformité (Sapin II, vigilance, RGPD), droit immobilier, droit pénal des affaires, lutte contre les discriminations, legaltech et IA.
+  - Économie et fiscalité : droit commercial, fiscalité de l’entreprise, droit des start-up, droit international des affaires.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Les nouveaux chapitres sont en français pour l’instant (aucune traduction inventée).
+- Test v15.79 ; peremption : 0 fait à revoir.
+- Résultat : suite complète 857 réussis, 0 échoué.
+
+## Version 15.78 — 🌍 géophysicien à 50 chapitres et 4 niveaux
+
+- 🌍 Géophysicien : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Sismologie : failles et cycle sismique, grands séismes de l’histoire, séismes induits par les activités humaines, sismomètres et réseaux.
+  - Géodynamique : tectonique des plaques, montagnes et isostasie, géochronologie, points chauds et panaches.
+  - Volcanologie et planétologie : types d’éruptions et dangers, volcans de France (Réunion, Antilles, Auvergne, Mayotte), Mars et la Lune, lunes glacées.
+  - Climat : physique de l’effet de serre, le GIEC et l’accord de Paris, événements extrêmes, modèles de climat.
+  - Eau et océans : circulation océanique et El Niño, acidification, littoral et montée des mers, fonds marins.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Questions en français (frSeul) : noms des chapitres traduits, questions à faire relire par des natifs avant toute traduction.
+- Test v15.78 ; le test ancien v9.8 exclut aussi les fiches gph50 en français seul.
+- Résultat : suite complète 856 réussis, 0 échoué.
+
+## Version 15.77 — 🧬 généticien à 50 chapitres et 4 niveaux
+
+- 🧬 Généticien : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Génétique moléculaire : des gènes aux protéines, organisation du génome humain, cycle cellulaire et mitose, thérapies et vaccins à ARN.
+  - Hérédité : arbres généalogiques, au-delà de Mendel (codominance, épistasie, empreinte parentale), génétique animale, jumeaux et part de l’hérédité.
+  - Évolution : ADN ancien et paléogénomique, évo-dévo, évolution des résistances, génétique de la conservation.
+  - Génétique médicale : maladies monogéniques, diagnostic prénatal et dépistage néonatal, thérapie génique et cellulaire, maladies complexes et pharmacogénétique.
+  - Outils et biotechnologies : organismes modèles, métiers et études, séquençage nouvelle génération, bioinformatique pratique.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif : il ne remplace pas l’avis d’un professionnel de santé.
+- Questions en français (frSeul) : noms des chapitres traduits, questions à faire relire par des natifs avant toute traduction.
+- Test v15.77 ; le test ancien v9.8 exclut aussi les fiches gen50 en français seul.
+- Résultat : suite complète 854 réussis, 1 échoué (v13.40 : le mot « classement » d’une fiche était pris pour un fait daté à revoir ; reformulé, v13.40, v13.39 et v15.77 repassés : 0 échec).
+
+## Version 15.76 — 🦉 philosophie à 50 chapitres et 4 niveaux
+
+- 🦉 Philosophie : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Philosophes : Moyen Âge (Augustin, Avicenne, Averroès, Maïmonide, Thomas d’Aquin), Renaissance (Montaigne, Machiavel, Érasme, More, Bacon), contemporains (Rawls, Habermas, Levinas, Ricœur, Camus, Sen), femmes philosophes, sagesses d’Asie.
+  - Grands domaines : épistémologie, philosophie de l’esprit, philosophie du langage, éthique appliquée, esthétique, métaphysique, liberté politique et démocratie, existentialisme, expériences de pensée.
+  - Les épreuves de terminale : vocabulaire philosophique, dissertation experte, explication de texte experte, références à connaître, bons exemples par notion, sujets types.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Citations : formules courtes et célèbres seulement, avec l’auteur et l’œuvre ; aucun texte protégé reproduit.
+- Questions en français (frSeul) : noms des chapitres traduits, questions à faire relire par des natifs avant toute traduction.
+- Test v15.76 ; le test ancien v6.60 du droit ignore désormais les chapitres en français seul pour la vérification des traductions.
+- Résultat : 69 tests ciblés (philosophie, droit v6.60, v15.73 à v15.76) : 0 échec.
+
+## Version 15.75 — 🧠 psychologie à 50 chapitres et 4 niveaux
+
+- 🧠 Psychologie : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Cerveau et cognition : intelligence, neurosciences cognitives, apprentissage et conditionnement, métacognition, créativité.
+  - Grands courants et expériences : psychologie positive, influence et persuasion, cognition sociale, relations, psychologie interculturelle.
+  - Développement et méthodes : vieillissement, statistiques avancées, éthique de la recherche et science ouverte, psychométrie.
+  - Études et métiers : psychologie du sport, psychologie clinique, psychologue de l’Éducation nationale (dont les troubles dys et les aménagements), psychologie de la santé, neuropsychologie clinique, ergonomie.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif : il ne remplace pas l’avis d’un professionnel ; les numéros d’aide cités sont le 15, le 3114 et le 3018.
+- Questions en français (frSeul) : noms des chapitres traduits, questions à faire relire par des natifs avant toute traduction.
+- Test v15.75.
+- Résultat : suite complète sur l’état v15.75 : 852 réussis, 1 échoué (v6.60, ancien test du droit qui exigeait des traductions pour tous les chapitres ; corrigé en v15.76 et repassé).
+
+## Version 15.74 — ⚖️ droit à 50 chapitres et 4 niveaux
+
+- ⚖️ Droit : 17 chapitres de plus (340 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Droit public : droit de l’environnement, contentieux administratif, collectivités territoriales.
+  - Droit privé et pénal : consommation, propriété intellectuelle, procédure civile, sécurité sociale, entreprises en difficulté, régimes matrimoniaux, droit du numérique (RGPD, plateformes, contrats en ligne), droit bancaire et des assurances.
+  - Fondamentaux : philosophie du droit, grands arrêts.
+  - Droit européen et international : droit international privé, concurrence et marché intérieur.
+  - Préparer le CRFPA : cas pratiques experts en droit des obligations, défis du grand oral.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres), de « Découvrir » à « Expert ».
+- 🗂️ Chapitres regroupés par domaine dans la liste.
+- Questions en français (frSeul) : noms des chapitres traduits, questions à faire relire par des natifs avant toute traduction.
+- ♿ Outils dys : sans profil de joueur (visiteur), « Lecture facile » et la taille du texte marchent aussi ; le réglage est gardé sur l’appareil (défaut vu en vérifiant dans un vrai navigateur).
+- Test v15.74.
+- Résultat : tests ciblés droit et dys (61 tests, dont v15.74, v15.73 et les anciens tests du droit mis à jour pour les nouveaux chapitres) : 0 échec ; vérification dans Chromium : Lecture facile appliquée sur une page sans profil (police Andika), zoom de la scène 3D par paliers sans erreur.
+
+## Version 15.73 — ♿ dys sur toutes les pages, zoom de 0 à 100 % dans la scène de police scientifique
+
+- ♿ Outils dys sur les 13 pages (appli, espaces 3D, labo de maths, Mots City, espace professeur, mentions légales…) : js/dys.js et css/dys.css.
+  - Bouton « Aa » toujours accessible (clavier, lecteur d’écran, Échap pour fermer), panneau traduit en 6 langues.
+  - Lecture facile du joueur actif appliquée partout : police Andika, espacements des lettres, des mots et des lignes, pas d’italique, animations coupées, lignes de 70 caractères au plus, cibles d’au moins 44 pixels (dyspraxie) ; réglable aussi depuis les pages hors de l’appli, avec la taille du texte (A, A+, A++).
+  - 📏 Règle de lecture : bande qui suit le doigt, la souris ou le clavier et assombrit le reste de l’écran ; mémorisée.
+  - 🔊 Lecture à voix haute de la sélection (ou du titre et du premier paragraphe), avec la voix choisie dans l’appli, plus lente en Lecture facile.
+  - Dans l’appli, la Lecture facile et la taille restent dans Réglages (pas de double réglage) ; le panneau ajoute la règle et la lecture.
+- 🎓 Scène 3D de police scientifique : en Lecture facile, le mode examen garde ses règles mais sans limite de temps (le chrono compte le temps passé).
+- 🔍 Zoom de 0 à 100 % dans la scène de police scientifique : barre verticale avec pourcentage, boutons + et − (pas de 5 %), molette maîtrisée (environ 3 % par cran, en douceur) au lieu de passer d’un coup du plus loin au plus près ; le pincement à deux doigts reste possible.
+- 🛠️ Coin admin : « Fréquentation » et « Sections les plus utilisées » se consultent sur la période choisie, de 1 à 30 jours (liste déroulante et raccourcis 1, 7, 14, 30 jours), chacune indépendamment ; titres, totaux et tableaux suivent la période ; toute valeur hors de 1 à 30 revient à 30.
+- Test v15.73.
+- Résultat : suite complète 851 réussis, 0 échoué.
+
+---
+
+## Version 15.72 — 💻 informatique et cybersécurité à 50 chapitres
+
+- 18 nouveaux chapitres (js/mat-info-50-1 à 4.js), 360 questions et 18 fiches : langages compilés et interprétés (C, Java, mémoire), programmation orientée objet, récursivité et programmation dynamique, algorithmes sur les graphes, bases de données avancées, administration Linux, réseaux avancés (sous-réseaux, VLAN, IPv6), développement web avancé (API REST, sécurité, accessibilité), applications mobiles et ergonomie, science des données, IA avancée, informatique théorique (calculabilité, P et NP), tests d’intrusion éthiques, SOC et détection, investigation numérique, gouvernance (ISO 27001, EBIOS, NIS 2, RGPD), étude de cas « une PME face à un rançongiciel », défis d’entretien technique.
+- 🎚️ Paliers sur mesure pour « Choisir mon niveau » : 13 + 13 + 13 + 11 chapitres, études de cas et défis au niveau expert ; chapitres regroupés par domaine.
+- Test v15.72.
+- Résultat : compris dans la suite complète de la v15.73 (851 réussis, 0 échoué).
+
+---
+
 ## Version 15.71 — 🎚️ niveaux partout, police scientifique et médecine à 50 chapitres, réponses équilibrées, 3D plus réaliste
 
 - 🎚️ « Choisir mon niveau » dans toutes les matières qui ont au moins 12 chapitres au niveau choisi (js/mod-niveaux.js) : 4 paliers 🟢 Découvrir, 🟡 Consolider, 🟠 Approfondir, 🔴 Expert, rangés selon la place du chapitre dans le programme et la longueur moyenne de ses questions ; paliers sur mesure pour la police scientifique et la médecine ; traduit en 5 langues.

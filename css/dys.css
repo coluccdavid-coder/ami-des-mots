@@ -1,0 +1,34 @@
+/* Ami des mots — v15.73 : accessibilité dys sur toutes les pages (pages 3D, labo, légal, professeur…).
+   Chargée par js/dys.js. La Lecture facile vient du profil du joueur actif (amidesmots:v2) ; le reste de ami-dys. */
+/* Andika (SIL, OFL) : police conçue pour apprendre à lire — a, g, l, I bien distincts. Lecture facile. */
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:400; src:url(../fonts/andika-latin-400-normal.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:700; src:url(../fonts/andika-latin-700-normal.woff2) format("woff2"); unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:400; src:url(../fonts/andika-latin-ext-400-normal.woff2) format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:700; src:url(../fonts/andika-latin-ext-700-normal.woff2) format("woff2"); unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:400; src:url(../fonts/andika-cyrillic-400-normal.woff2) format("woff2"); unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+@font-face{ font-family:"Andika"; font-display:swap; font-weight:700; src:url(../fonts/andika-cyrillic-700-normal.woff2) format("woff2"); unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116; }
+
+/* Lecture facile : police Andika, espacements, pas d’italique, moins de mouvement, grandes cibles (dyspraxie). */
+html[data-facile]:not([data-dys-app]) body, html[data-facile]:not([data-dys-app]) body *:not(svg):not(path):not(canvas){ font-family:"Andika","Nunito",system-ui,sans-serif !important; }
+html[data-facile]:not([data-dys-app]) body{ letter-spacing:.05em; word-spacing:.14em; line-height:1.65; }
+html[data-facile]:not([data-dys-app]) p, html[data-facile]:not([data-dys-app]) li, html[data-facile]:not([data-dys-app]) label, html[data-facile]:not([data-dys-app]) td, html[data-facile]:not([data-dys-app]) .note, html[data-facile]:not([data-dys-app]) small{ line-height:1.7; }
+html[data-facile]:not([data-dys-app]) em, html[data-facile]:not([data-dys-app]) i{ font-style:normal; font-weight:700; }
+html[data-facile]:not([data-dys-app]) button, html[data-facile]:not([data-dys-app]) select, html[data-facile]:not([data-dys-app]) [role="button"], html[data-facile]:not([data-dys-app]) a.btn, html[data-facile]:not([data-dys-app]) input[type="range"]{ min-height:44px; min-width:44px; letter-spacing:.05em; }
+html[data-facile]:not([data-dys-app]) *, html[data-facile]:not([data-dys-app]) *::before, html[data-facile]:not([data-dys-app]) *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+html[data-facile]:not([data-dys-app]) p, html[data-facile]:not([data-dys-app]) li{ max-width:70ch; }
+html[data-texte="grand"]:not([data-dys-app]){ font-size:112.5%; } html[data-texte="tres-grand"]:not([data-dys-app]){ font-size:125%; }
+
+/* Outils dys : bouton, panneau, règle de lecture, lecture de la sélection. */
+.ami-dys-btn{ position:fixed; z-index:2147483000; right:12px; bottom:12px; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:#1f4d8f; color:#fff; font:700 18px/1 system-ui,sans-serif; box-shadow:0 3px 10px rgba(0,0,0,.35); cursor:pointer; }
+.ami-dys-btn:focus-visible, .ami-dys-panneau button:focus-visible{ outline:3px solid #ffd23f; outline-offset:2px; }
+.ami-dys-panneau{ position:fixed; z-index:2147483001; right:12px; bottom:70px; width:min(330px, calc(100vw - 24px)); max-height:calc(100vh - 90px); overflow:auto; background:#fffdf6; color:#1d1d1d; border-radius:14px; padding:12px; box-shadow:0 6px 24px rgba(0,0,0,.4); font:16px/1.5 "Andika","Nunito",system-ui,sans-serif; }
+.ami-dys-panneau[hidden]{ display:none; }
+.ami-dys-panneau h2{ font-size:1.05rem; margin:0 0 8px; color:#1f4d8f; }
+.ami-dys-panneau button{ display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; min-height:46px; margin:6px 0; padding:8px 12px; border-radius:10px; border:2px solid #1f4d8f; background:#fff; color:#1d1d1d; font:inherit; text-align:left; cursor:pointer; }
+.ami-dys-panneau button[aria-pressed="true"]{ background:#1f4d8f; color:#fff; }
+.ami-dys-panneau .ami-dys-tailles{ display:flex; gap:6px; } .ami-dys-panneau .ami-dys-tailles button{ justify-content:center; }
+.ami-dys-panneau p{ margin:6px 0 0; font-size:.85rem; color:#444; }
+.ami-dys-regle{ position:fixed; z-index:2147482999; left:0; right:0; height:2.6em; pointer-events:none; background:rgba(255,236,140,.28); border-top:2px solid rgba(31,77,143,.75); border-bottom:2px solid rgba(31,77,143,.75); box-shadow:0 0 0 100vmax rgba(0,0,0,.28); }
+.ami-dys-regle[hidden]{ display:none; }
+html[data-dys-app] .ami-dys-btn{ bottom:84px; }
+@media print{ .ami-dys-btn, .ami-dys-panneau, .ami-dys-regle{ display:none !important; } }
