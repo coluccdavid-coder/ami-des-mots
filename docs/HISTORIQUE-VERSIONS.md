@@ -5,18 +5,6 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
-## Version 15.96 — 🌍 physique-chimie : 8 chapitres de plus dans les 5 langues
-
-- 🌍 8 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout) :
-  - dosage par étalonnage (2nde) ; avancement d’une transformation, synthèse organique, dissolution des solides ioniques, miscibilité et extraction, chimie verte et sécurité (1re) ; circuits en série et en dérivation, propagation de la lumière (5e).
-- Au total, 40 chapitres de physique-chimie sont disponibles dans les 5 langues.
-- ✏️ Correction en français : la question « Dans l’exemple précédent, combien reste-t-il de dioxygène… » renvoyait à des données absentes (les questions sont tirées dans le désordre) et ne collait pas avec la question d’avant. Elle donne maintenant elle-même son équation et ses quantités (2 H₂ + O₂ → 2 H₂O, 4 mol et 3 mol ; il reste 1 mol de dioxygène).
-  - Même correction en STI2D (gestion de projet) : la question sur la marge de la suite de tâches C-D redonne maintenant les durées du projet.
-- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
-- Test v15.96.
-- Peremption : 0 fait à revoir.
-- Résultat : suite complète 874 réussis, 0 échoué.
-
 ## Version 15.95 — 🌍 physique-chimie : 12 chapitres de plus dans les 5 langues, et menu de l’atlas qui se réduit
 
 - 🌍 12 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (240 questions par langue, 1 200 en tout) :
