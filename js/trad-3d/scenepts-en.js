@@ -1,5 +1,6 @@
 // v15.62 : scène d’infraction en 3D — boutons, consignes et rapport traduits (en). Clé : texte français exact. Les fiches des traces restent en français.
 window.TRAD3D_DONNEES = Object.assign(window.TRAD3D_DONNEES || {}, {
+"Touche une portière, le capot ou le coffre pour l’ouvrir ou le fermer.": "Tap a door, the bonnet or the boot to open or close it.",
 "Ami des mots — Scène d’infraction en 3D": "Ami des mots — 3D crime scene",
 "Préparation de la scène d’infraction…": "Preparing the crime scene…",
 "← Retour à Ami des mots": "← Back to Ami des mots",

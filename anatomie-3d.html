@@ -63,6 +63,10 @@ input[type=range]{width:100%}
   #info b.nom{font-size:16px}
   .repere .lb{font-size:11px;padding:1px 5px}
 }
+#panneau-ouvrir{display:none}#panneau-reduire{float:right;margin:0 0 6px 6px;padding:5px 9px;font-size:12.5px}
+#panneau.mini{width:auto!important;right:auto!important;padding:4px!important;overflow:visible;max-height:none}
+#panneau.mini>*{display:none!important}#panneau.mini>#panneau-ouvrir{display:inline-block!important;margin:0;padding:8px 12px;font-size:13.5px;font-weight:600}
+@media (max-width:700px){body.panneau-mini #zoom{top:56px}}
 #viv-etat .vl1{min-height:1.4em}#viv-etat .vl{height:2.8em;line-height:1.4;overflow:hidden}
 </style>
 <script src="js/langue-3d.js" data-trad="anatomie"></script>
@@ -76,6 +80,8 @@ input[type=range]{width:100%}
 <div id="chargement"><div>Chargement du corps humain en 3D…</div><div class="note">environ 6 Mo, quelques secondes</div></div>
 <div id="scene"></div>
 <div id="panneau">
+  <button class="btn" id="panneau-ouvrir" aria-expanded="false" aria-controls="panneau">☰ Menu de l’atlas ▾</button>
+  <button class="btn" id="panneau-reduire" title="Réduire le menu pour voir tout l’organe" aria-label="Réduire le menu">▴ Réduire</button>
   <a href="index.html" class="btn retour" style="display:inline-block;text-decoration:none;margin-bottom:8px">← Retour à Ami des mots</a>
   <h1>🩺 Atlas anatomique 3D</h1>
   <button class="btn" id="options" aria-expanded="false">⚙️ Options et systèmes</button>
