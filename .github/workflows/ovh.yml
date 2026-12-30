@@ -63,6 +63,14 @@ jobs:
           sudo apt-get install -y -qq lftp >/dev/null
           test -n "$EMPREINTE" || { echo "Secret OVH_KNOWN_HOSTS manquant (empreinte du serveur, voir la doc)."; exit 1; }
           mkdir -p ~/.ssh && printf '%s\n' "$EMPREINTE" > ~/.ssh/known_hosts && chmod 600 ~/.ssh/known_hosts
+          # v15.83 : diagnostic de l'empreinte (rien n'est accepté automatiquement : auto-confirm reste à no).
+          H="${HOTE#sftp://}"; H="${H%%/*}"; P=22
+          case "$H" in *:*) P="${H##*:}"; H="${H%%:*}";; esac
+          if [ "$P" = 22 ]; then CLE="$H"; else CLE="[$H]:$P"; fi
+          ssh-keygen -F "$CLE" -f ~/.ssh/known_hosts >/dev/null || echo "::error::OVH_KNOWN_HOSTS ne contient aucune ligne pour l'adresse de OVH_HOTE : refaire ssh-keyscan avec exactement la même adresse que OVH_HOTE (voir docs/MISE-EN-LIGNE-OVH.md)."
+          ssh-keyscan -T 10 -p "$P" "$H" 2>/dev/null > /tmp/empreintes-serveur || true
+          echo "Empreintes annoncées par le serveur :"; ssh-keygen -lf /tmp/empreintes-serveur || echo "(aucune réponse du serveur)"
+          echo "Empreintes enregistrées dans OVH_KNOWN_HOSTS :"; ssh-keygen -lf ~/.ssh/known_hosts || echo "(secret illisible : mal collé ?)"
           lftp -u "$UTILISATEUR,$MOT_DE_PASSE" "sftp://$HOTE" -e "set sftp:auto-confirm no; set net:max-retries 2; mirror --reverse --only-newer --parallel=4 --verbose=1 _ovh ${DOSSIER:-www}; bye"
       - name: Vérifier le site
         if: steps.pret.outputs.ok == '1' && vars.OVH_ADRESSE != ''

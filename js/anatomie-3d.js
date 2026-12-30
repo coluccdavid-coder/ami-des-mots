@@ -322,6 +322,12 @@ new MutationObserver(()=>{ info.classList.remove('plie'); document.getElementByI
 const MOBILE=matchMedia('(max-width:700px)').matches, panneau=document.getElementById('panneau');
 if(MOBILE) panneau.classList.add('replie');
 document.getElementById('options').onclick=e=>{ const r=panneau.classList.toggle('replie'); e.target.setAttribute('aria-expanded', String(!r)); e.target.textContent=T(r?'⚙️ Options et systèmes':'✕ Fermer les options'); };
+// v15.95 : le menu du haut se réduit à un onglet (bouton « Réduire », ou dès qu’on touche la scène sur téléphone) ; toucher l’onglet le fait réapparaître.
+const btnOuvrir=document.getElementById('panneau-ouvrir');
+function menuMini(m){ panneau.classList.toggle('mini', m); document.body.classList.toggle('panneau-mini', m); btnOuvrir.setAttribute('aria-expanded', String(!m)); if(!m) panneau.scrollTop=0; }
+document.getElementById('panneau-reduire').onclick=()=>menuMini(true);
+btnOuvrir.onclick=()=>menuMini(false);
+document.getElementById('scene').addEventListener('pointerdown',()=>{ if(MOBILE && !panneau.classList.contains('mini')) menuMini(true); });
 function ficheRepère(r){ const f=FICHES[r.cle]||{}; info.style.display='block';
   infoCorps.innerHTML=`<b class="nom">${r.nom}</b><span class="sys">${f.cat||''}</span>${f.txt?`<p>${f.txt}</p>`:''}${f.pts?`<ul>${f.pts.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button class="btn" id="zr">${T('🔍 Zoomer')}</button> <button class="btn" id="fe">${T('Fermer')}</button>`;
   document.getElementById('zr').onclick=()=>{ const n=r.pos.clone(), dir=cam.position.clone().sub(ctl.target).normalize(); allerA(n, n.clone().add(dir.multiplyScalar(0.55))); };

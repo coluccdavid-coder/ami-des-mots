@@ -35,7 +35,7 @@ Dans le dépôt GitHub : Settings → Secrets and variables → Actions.
 | `OVH_HOTE` | Hébergement → FTP-SSH : **serveur FTP et SFTP**, ex. `ftp.cluster130.hosting.ovh.net` (pas `ssh.…` : le SSH peut rester désactivé, l'envoi passe par SFTP) |
 | `OVH_UTILISATEUR` | même page : identifiant principal |
 | `OVH_MOT_DE_PASSE` | même page (bouton « Modifier le mot de passe ») |
-| `OVH_KNOWN_HOSTS` | dans le Codespace : `ssh-keyscan ftp.cluster130.hosting.ovh.net 2>/dev/null` → coller toutes les lignes |
+| `OVH_KNOWN_HOSTS` | dans le Codespace : `ssh-keyscan <exactement la valeur de OVH_HOTE> 2>/dev/null` (ex. `ssh-keyscan ftp.cluster130.hosting.ovh.net 2>/dev/null`) → coller toutes les lignes. Si l'envoi échoue avec « Host key verification failed », c'est que l'adresse ou le numéro de cluster diffère de `OVH_HOTE`, ou qu'OVH a changé la clé du serveur : refaire cette commande et remplacer le secret. |
 | `OVH_DOSSIER` (facultatif) | `www` par défaut |
 
 Et dans l'onglet **Variables** : `OVH_ADRESSE` = `https://ami-des-mots.fr` (pour la vérification après envoi).

@@ -5,6 +5,192 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.96 — 🌍 physique-chimie : 8 chapitres de plus dans les 5 langues
+
+- 🌍 8 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout) :
+  - dosage par étalonnage (2nde) ; avancement d’une transformation, synthèse organique, dissolution des solides ioniques, miscibilité et extraction, chimie verte et sécurité (1re) ; circuits en série et en dérivation, propagation de la lumière (5e).
+- Au total, 40 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- ✏️ Correction en français : la question « Dans l’exemple précédent, combien reste-t-il de dioxygène… » renvoyait à des données absentes (les questions sont tirées dans le désordre) et ne collait pas avec la question d’avant. Elle donne maintenant elle-même son équation et ses quantités (2 H₂ + O₂ → 2 H₂O, 4 mol et 3 mol ; il reste 1 mol de dioxygène).
+  - Même correction en STI2D (gestion de projet) : la question sur la marge de la suite de tâches C-D redonne maintenant les durées du projet.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.96.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 874 réussis, 0 échoué.
+
+## Version 15.95 — 🌍 physique-chimie : 12 chapitres de plus dans les 5 langues, et menu de l’atlas qui se réduit
+
+- 🌍 12 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (240 questions par langue, 1 200 en tout) :
+  - énergie des combustions (1re) ; sécurité au laboratoire, eau potable (5e) ; démarche expérimentale, corrosion des métaux (4e) ; synthèse chimique, piles et batteries, polymères et plastiques, concentration et dilution (3e) ; tableau périodique, ions et stabilité, la mole (2nde).
+- Au total, 32 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- 🫀 Atlas 3D sur téléphone : un bouton « ▴ Réduire » replie le menu du haut en un petit onglet « ☰ Menu de l’atlas ▾ », pour voir l’organe en entier (les boutons de zoom remontent aussi).
+  - Le menu se replie aussi tout seul quand on touche la scène 3D ; toucher l’onglet le fait réapparaître.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.95.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 873 réussis, 0 échoué.
+
+## Version 15.94 — 🌍 tronc commun traduit : physique-chimie de 2nde et de 1re dans les 5 langues
+
+- 🌍 8 chapitres de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout, avec leurs pièges et leurs explications).
+  - 2nde : identifier une espèce chimique.
+  - 1re : quantité de matière, spectrophotométrie, oxydoréduction, titrages, schémas de Lewis et géométrie, polarité et cohésion, chimie organique.
+- Au total, 20 chapitres de physique-chimie sont désormais disponibles dans les 5 langues.
+- Fichiers chargés à la demande, vérifiés par outils/verifier-langues-a-la-demande.js (0 différence).
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.94.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 872 réussis, 0 échoué.
+
+## Version 15.93 — 🌍 tronc commun traduit : physique-chimie de la 5e à la 2nde dans les 5 langues
+
+- 🌍 Début de la mise à niveau des autres langues : 12 chapitres de physique-chimie traduits en anglais, espagnol, allemand, italien et portugais (240 questions par langue, 1 200 en tout, avec leurs pièges et leurs explications).
+  - 5e : séparer un mélange, dissolution et solutions, changements d’état, l’air qui nous entoure, masse et volume.
+  - 4e : transformations chimiques, combustions, atomes et molécules.
+  - 3e : structure de l’atome, ions et tests chimiques.
+  - 2nde : réactif limitant et stœchiométrie, synthèse et extraction.
+- Dans ces langues, ces chapitres ne sont plus proposés en français : la série sort entièrement dans la langue choisie.
+- Fichiers chargés à la demande (seulement pour la langue choisie), vérifiés par outils/verifier-langues-a-la-demande.js (0 différence).
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.93.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 871 réussis, 0 échoué.
+
+## Version 15.92 — 🎓 master à 50 chapitres et 4 niveaux
+
+- 🎓 Master : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Mathématiques : géométrie différentielle, statistique inférentielle, cryptographie, théorie des graphes.
+  - Médecine : pharmacologie, endocrinologie, épidémiologie clinique et médecine fondée sur les preuves, éthique médicale et bioéthique.
+  - Droit : droit du numérique et des données, droit de l’environnement et du climat, libertés fondamentales, procédure civile.
+  - Physique fondamentale : physique des particules, mécanique des fluides avancée, optique quantique et lasers, plasmas et fusion.
+  - Histoire et grandes découvertes : la crise des fondements (Cantor, Hilbert, Gödel, Turing), grandes étapes de l’histoire du droit.
+  - Nouveautés et avenir : l’IA dans la recherche, médecine personnalisée et thérapies innovantes.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les contenus médicaux restent éducatifs et ne remplacent pas un avis médical.
+- 🧊 Bouton 3D aussi sur les 20 nouveaux chapitres du bâtiment (tableau, chaudière, climatiseur, cycle du froid) et les 20 de l’aérospatial (atelier, système solaire, galerie NASA).
+- Fiches « BIM » et « EPS » : titres en toutes lettres.
+- Tests v14.29 et v15.38 mis à jour (aérospatial à 50 chapitres, boutons 3D du bâtiment).
+- Test v15.92.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.91 — ✈️ aérospatial à 50 chapitres et 4 niveaux
+
+- ✈️ Aérospatial : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Voler : avions de ligne, instruments de bord, décoller et atterrir, vol supersonique, le corps humain en vol.
+  - Espace : la Lune d’Apollo à Artemis, télescopes spatiaux, exploration des planètes, propulsion spatiale, observation de la Terre.
+  - Ingénierie et fabrication : essais en vol, industrie aéronautique et spatiale, moteurs de fusée, souffleries et simulation.
+  - Histoire et métiers : grands programmes européens, devenir pilote, agences spatiales du monde.
+  - Nouveautés et futur : avion électrique et nouvelles énergies, tourisme spatial, taxis volants.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les âges, seuils et calendriers qui évoluent renvoient aux règles en vigueur.
+- Test v15.91.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.90 — 🔭 grandes découvertes à 50 chapitres et 4 niveaux
+
+- 🔭 Découvertes : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Mathématiques : histoire des nombres, naissance du calcul infinitésimal, histoire de l’algèbre, naissance des statistiques.
+  - Sciences de la matière : thermodynamique, relativité d’Einstein, son et ondes, instruments scientifiques, histoire du vol, cosmologie et Big Bang.
+  - Sciences du vivant et de la Terre : découverte des microbes, antibiotiques et résistances, naissance de l’écologie, classification du vivant, paléontologie, imagerie médicale.
+  - Numérique : histoire des ordinateurs, internet et le web, des automates aux robots, données et algorithmes.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; contenu médical éducatif uniquement.
+- Test v15.90.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.89 — 🏛️ architecte à 50 chapitres et 4 niveaux
+
+- 🏛️ Architecte : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Études et métiers : études d’architecture, gérer une agence, concours et commande publique.
+  - Urbanisme et chantier : économie de la construction, sécurité et prévention sur le chantier, aménagement urbain et mobilités, pathologies du bâtiment.
+  - Conception : composition et proportions, équipements publics, maquette et représentation, couleur et matière, architecture intérieure et ergonomie, construire en terre et en pierre.
+  - Histoire et grandes découvertes : Moyen Âge, Renaissance et classicisme, XIXe siècle (Haussmann, architecture du fer), Reconstruction et grands ensembles.
+  - Nouveautés et avenir : adapter la ville et les bâtiments au climat, habitat de demain, sobriété foncière et zéro artificialisation nette.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les seuils et règles qui évoluent (recours à l’architecte, marchés publics, artificialisation) renvoient aux textes en vigueur.
+- Test v15.89.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.88 — 🍎 enseignant à 50 chapitres et 4 niveaux
+
+- 🍎 Enseignant : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Études et métiers : préparer un concours d’enseignement, la première année, déontologie de l’enseignant, travailler en équipe et avec les partenaires.
+  - Pédagogie : grammaire et orthographe, histoire-géographie et EMC, arts et musique, EPS, motivation, autorité et climat de classe, devoirs et travail personnel, pédagogie de projet et sorties.
+  - Histoire et grandes découvertes : psychologie du développement de l’enfant, l’éducation dans l’histoire du monde, grandes recherches en éducation.
+  - Nouveautés et avenir : intelligence artificielle à l’école, développement durable, bien-être des élèves, écrans et éducation aux médias, classe dehors.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les règles qui évoluent (concours, réseaux sociaux, téléphones, IA) renvoient aux textes en vigueur.
+- Test v15.88.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.87 — ⚙️ ingénieur à 50 chapitres et 4 niveaux
+
+- ⚙️ Ingénieur : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Études et métiers : métiers de l’ingénieur, carrière internationale, entrepreneuriat et start-up, management de projet et d’équipe.
+  - Sciences de l’ingénieur : statique, cinématique, transmissions de puissance, métrologie, fluidique, algorithmique, optimisation, simulation numérique, matériaux composites, industrie 4.0.
+  - Histoire et grandes découvertes : révolution industrielle, grands ouvrages d’art, histoire de l’électricité.
+  - Nouveautés et avenir : hydrogène, intelligence artificielle en ingénierie, nucléaire de demain (fission, petits réacteurs, fusion, déchets).
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs).
+- Test v15.87.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.86 — 🏗️ bâtiment à 50 chapitres et 4 niveaux
+
+- 🏗️ Bâtiment : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Électricité : calculs électriques, moteurs, sécurité incendie, batteries et stockage, gestion technique du bâtiment.
+  - Chauffage et gaz : hydraulique, combustion, traitement de l’eau, chaufferie, assemblages et soudure.
+  - Froid, climatisation et pompes à chaleur : cycle frigorifique, froid commercial, fluides frigorigènes, qualité de l’air, confort d’été.
+  - Énergie, sécurité et métiers : audit énergétique, BIM, déchets de chantier, établissements recevant du public, créer son entreprise artisanale.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les règles techniques qui évoluent renvoient aux normes en vigueur.
+- Test v15.86.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.85 — 👥 RH à 50 chapitres et 4 niveaux
+
+- 👥 Ressources humaines : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Métiers et études : chargé de recrutement, gestionnaire de paie, consultant RH, histoire de la fonction RH, bien candidater.
+  - Gestion des ressources humaines : politique de rémunération et épargne salariale, engagement et reconnaissance, calculs RH, RSE, gestion des talents.
+  - Droit du travail : hiérarchie des normes et accords collectifs, congés familiaux, licenciement économique, temps partiel et aménagements du temps, droit social européen et international.
+  - Santé, égalité et inclusion : accidents du travail et maladies professionnelles, santé au travail, âges de la vie au travail, égalité salariale, ergonomie.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs) ; les règles qui changent souvent (âge de départ à la retraite, obligations européennes) renvoient à la législation en vigueur.
+- Test v15.85.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 870 réussis, 0 échoué.
+
+## Version 15.84 — 🚗 la voiture de la scène d’infraction, refaite pour de vrai
+
+- 🚗 Carrosserie entièrement refaite : elle est maintenant construite par sections arrondies (bas de caisse, flancs bombés, épaules, dessus galbé) qui s’affinent vers l’avant et l’arrière — fini la caisse carrée. Passages de roue découpés proprement, pare-brise et lunette bombés, pavillon galbé, montants inclinés.
+- 🔧 Le moteur loge enfin SOUS la ligne du capot (bloc, couvre-culasse, filtre à air, batterie, vase d’expansion, radiateur) : le capot peut se refermer. Baie moteur avec tablier et joues, béquille visible seulement capot ouvert.
+- 🚪 Les quatre portières, le capot et le coffre s’ouvrent et se ferment au toucher, avec une rotation douce sur leurs charnières ; vitres, poignées et rétroviseurs suivent la portière ; doublure intérieure visible porte ouverte. Consigne affichée et traduite en 5 langues.
+- Jantes plus lisibles (voile, lèvre et branches), calandre, prises d’air et boucliers sur la face avant.
+- La constatation reste identique (10 traces, 100 / 100 possible) : vérifiée dans un vrai navigateur.
+- Test v15.84 ; le test v15.70 accepte la nouvelle construction de la carrosserie (nappes par sections au lieu d’un profil extrudé), avec la même exigence : plus de caisse en cube.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 862 réussis, 0 échoué.
+
+## Version 15.83 — 🏦 banque à 50 chapitres et 4 niveaux
+
+- 🏦 Banque : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
+  - Le secteur et ses métiers : conseiller bancaire, paysage bancaire, cybersécurité, données et IA, formations et voies d’accès.
+  - Les produits : assurance-vie, livrets réglementés, fonds et ETF, PEA et compte-titres, nouveaux moyens de paiement.
+  - Règles et économie : politique monétaire et taux directeurs, règles prudentielles, fiscalité de l’épargne, finance et géopolitique, protection du client.
+  - Entreprises et calculs : tableau d’amortissement, analyse financière d’une entreprise, capital-investissement, valorisation, intérêts composés.
+- 🎚️ « Choisir mon niveau » : 4 paliers faits à la main (13 + 13 + 13 + 11 chapitres).
+- 🚀 Mise en ligne OVH : en cas d’échec « Host key verification failed », le robot affiche maintenant les empreintes du serveur et celles du secret pour trouver la cause (rien n’est accepté automatiquement) ; la documentation précise la marche à suivre.
+- Contenu éducatif en français (traductions des nouveaux chapitres à faire relire par des locuteurs natifs).
+- Test v5.85 fiabilisé : la signature volontairement abîmée l’est maintenant à coup sûr (avant, de temps en temps, elle restait valide par hasard).
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 861 réussis, 0 échoué.
+
 ## Version 15.82 — 🔬 grand scientifique à 50 chapitres et 4 niveaux
 
 - 🔬 Grand scientifique : 20 chapitres de plus (400 questions nouvelles, chacune avec explication, et une fiche de cours par chapitre).
