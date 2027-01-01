@@ -5,6 +5,48 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.98 — 🌍 physique-chimie : 8 chapitres de plus dans les 5 langues
+
+- 🌍 8 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout) :
+  - gravitation universelle, énergie des changements d’état (2nde) ;
+  - champs et interactions, statique des fluides, travail et énergie mécanique, ondes mécaniques, lentilles, couleurs et photon (1re) ;
+  - les planètes du Système solaire (5e).
+- Au total, 60 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- ✏️ Corrections en français, là où la forme des pièges trahissait la bonne réponse :
+  - « Un pneu gonflé est dur au toucher » : les pièges commençaient par « par … » alors que la réponse est une phrase ; ils sont maintenant écrits comme elle.
+  - « Un serveur porte un plateau… pourquoi la force ne travaille-t-elle pas ? » : les propositions commençaient par « quand… » ; elles répondent maintenant toutes au « pourquoi » (« elle est perpendiculaire au déplacement »…).
+  - « Une vapeur de sodium… que vivent ses atomes ? » : la réponse était au pluriel et les pièges au singulier ; tout est au pluriel.
+  - Accord : « que mesurent ces 10 cm ? » ; piège « la lumière n’entre pas dans son œil » mis sous la même forme que la réponse.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.98.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 876 réussis, 0 échoué.
+
+## Version 15.97 — 🌍 physique-chimie : 12 chapitres de plus dans les 5 langues
+
+- 🌍 12 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (240 questions par langue, 1 200 en tout) :
+  - sources et conversions d’énergie, mouvements et vitesse, Soleil-Terre-Lune (5e) ;
+  - tension et intensité, le son, lumière et couleurs, interactions et forces, signaux et information (4e) ;
+  - poids et gravitation, énergie cinétique et sécurité routière, puissance et énergie électriques, loi d’Ohm (3e).
+- Au total, 52 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- ✏️ Correction en français (loi d’Ohm) : la question « que devient le courant ? » avait la réponse « il double aussi » mais des pièges au féminin (« elle est divisée par deux »…), ce qui trahissait la bonne réponse. La question parle maintenant de « l’intensité du courant » et toutes les propositions sont au féminin.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.97.
+- Peremption : 0 fait à revoir.
+- Résultat : livrée avec la 15.98 ; suite complète 876 réussis, 0 échoué.
+
+## Version 15.96 — 🌍 physique-chimie : 8 chapitres de plus dans les 5 langues
+
+- 🌍 8 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout) :
+  - dosage par étalonnage (2nde) ; avancement d’une transformation, synthèse organique, dissolution des solides ioniques, miscibilité et extraction, chimie verte et sécurité (1re) ; circuits en série et en dérivation, propagation de la lumière (5e).
+- Au total, 40 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- ✏️ Correction en français : la question « Dans l’exemple précédent, combien reste-t-il de dioxygène… » renvoyait à des données absentes (les questions sont tirées dans le désordre) et ne collait pas avec la question d’avant. Elle donne maintenant elle-même son équation et ses quantités (2 H₂ + O₂ → 2 H₂O, 4 mol et 3 mol ; il reste 1 mol de dioxygène).
+  - Même correction en STI2D (gestion de projet) : la question sur la marge de la suite de tâches C-D redonne maintenant les durées du projet.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.96.
+- Peremption : 0 fait à revoir.
+- Résultat : suite complète 874 réussis, 0 échoué.
+
 ## Version 15.95 — 🌍 physique-chimie : 12 chapitres de plus dans les 5 langues, et menu de l’atlas qui se réduit
 
 - 🌍 12 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (240 questions par langue, 1 200 en tout) :
