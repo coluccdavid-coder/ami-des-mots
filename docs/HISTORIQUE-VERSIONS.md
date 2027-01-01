@@ -5,6 +5,18 @@ Avant la v6.44, chaque version avait son propre fichier VERSION-x.y.txt à la ra
 
 ---
 
+## Version 15.99 — ✅ tests GitHub au vert + 4 chapitres de physique-chimie dans les 5 langues
+
+- ✅ Correction du test qui échouait sur GitHub (« tests / paquet (0) », étape « Autres tests ») : tests/paquet.test.js attendait exactement 148 traductions italiennes et portugaises chargées à la demande. Ce nombre n’avait plus bougé depuis la v13.94, alors qu’il y en a aujourd’hui 180 : le test échouait sans que le jeu soit en cause.
+  - Le test ne compte plus un nombre écrit en dur : il vérifie que chaque fichier de traduction italien ou portugais présent dans js/ est bien chargé à la demande, une seule fois, et jamais directement par la page.
+  - Le nombre exact reste vérifié dans tests/jeu.test.js (v8.7), qui est mis à jour à chaque version.
+  - Le test de préparation du dossier _site a maintenant 5 minutes au lieu de 2 : sur une machine lente, il pouvait dépasser la limite.
+- 🌍 4 chapitres de physique-chimie de 5e de plus traduits en anglais, espagnol, allemand, italien et portugais (80 questions par langue) : engrenages et transmission du mouvement, coder l’information (binaire), mesurer le temps, réseaux informatiques et Internet. Au total, 64 chapitres de physique-chimie sont disponibles dans les 5 langues.
+- ✏️ Deux questions corrigées en français (transmission du mouvement) : les pièges commençaient par « pour … » ou « parce qu’… » alors que la réponse était une phrase ; ils sont maintenant écrits comme elle.
+- Traductions faites par l’assistant, à faire relire par des locuteurs natifs avant une diffusion large.
+- Test v15.99.
+- Résultat : suite complète 877 réussis, 0 échoué ; tests/paquet.test.js 7 réussis, 0 échoué ; autres fichiers de tests réussis.
+
 ## Version 15.98 — 🌍 physique-chimie : 8 chapitres de plus dans les 5 langues
 
 - 🌍 8 chapitres de physique-chimie de plus traduits en anglais, espagnol, allemand, italien et portugais (160 questions par langue, 800 en tout) :
